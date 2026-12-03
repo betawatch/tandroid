@@ -1,29 +1,41 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class h8f implements y8f {
-    public final ArrayList a;
-
-    public h8f(Context context, p7f p7fVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        p7fVar.getClass();
-        arrayList.add(new caf(context, p7fVar));
-    }
-
-    @Override // y8f
-    public final void a(dy dyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
+public abstract class h8f {
+    public static occ a(occ occVar, String[] strArr, Map map) {
         int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((y8f) obj).a(dyVar);
+        if (occVar == null) {
+            if (strArr == null) {
+                return null;
+            }
+            if (strArr.length == 1) {
+                return (occ) map.get(strArr[0]);
+            }
+            if (strArr.length > 1) {
+                occ occVar2 = new occ();
+                int length = strArr.length;
+                while (i < length) {
+                    occVar2.a((occ) map.get(strArr[i]));
+                    i++;
+                }
+                return occVar2;
+            }
+        } else if (strArr != null) {
+            if (strArr.length == 1) {
+                occVar.a((occ) map.get(strArr[0]));
+                return occVar;
+            }
+            if (strArr.length > 1) {
+                int length2 = strArr.length;
+                while (i < length2) {
+                    occVar.a((occ) map.get(strArr[i]));
+                    i++;
+                }
+            }
         }
+        return occVar;
     }
 }

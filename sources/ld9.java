@@ -1,115 +1,35 @@
 // default package
 
-import android.graphics.PointF;
-import android.util.Log;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ld9 {
-    public int a = -1;
-    public RecyclerView b;
-    public ad9 c;
-    public boolean d;
-    public boolean e;
-    public View f;
-    public final kd9 g;
+public final class ld9 {
+    public int a;
+    public int b;
+    public int c;
+    public byte d;
+    public int e;
+    public boolean f;
+    public boolean g;
     public boolean h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public long m;
+    public int n;
 
-    public ld9() {
-        kd9 kd9Var = new kd9();
-        kd9Var.d = -1;
-        kd9Var.f = false;
-        kd9Var.g = 0;
-        kd9Var.a = 0;
-        kd9Var.b = 0;
-        kd9Var.c = TLObject.FLAG_31;
-        kd9Var.e = null;
-        this.g = kd9Var;
+    public final void a(int i) {
+        if ((this.d & i) != 0) {
+            return;
+        }
+        throw new IllegalStateException("Layout state should be one of " + Integer.toBinaryString(i) + " but it is " + Integer.toBinaryString(this.d));
     }
 
-    public static void b(PointF pointF) {
-        float f = pointF.x;
-        float f2 = pointF.y;
-        float sqrt = (float) Math.sqrt((f2 * f2) + (f * f));
-        pointF.x /= sqrt;
-        pointF.y /= sqrt;
+    public final int b() {
+        return this.g ? this.b - this.c : this.e;
     }
 
-    public PointF a(int i) {
-        ad9 ad9Var = this.c;
-        if (ad9Var instanceof v86) {
-            return ((v86) ad9Var).D0(i);
-        }
-        Log.w("RecyclerView", "You should override computeScrollVectorForPosition when the LayoutManager does not implement " + v86.class.getCanonicalName());
-        return null;
-    }
-
-    public final void c(int i, int i2) {
-        PointF a;
-        RecyclerView recyclerView = this.b;
-        if (this.a == -1 || recyclerView == null) {
-            h();
-        }
-        if (this.d && this.f == null && this.c != null && (a = a(this.a)) != null) {
-            float f = a.x;
-            if (f != 0.0f || a.y != 0.0f) {
-                recyclerView.y0((int) Math.signum(f), (int) Math.signum(a.y), null);
-            }
-        }
-        this.d = false;
-        View view = this.f;
-        kd9 kd9Var = this.g;
-        if (view != null) {
-            this.b.getClass();
-            if (RecyclerView.T(view) == this.a) {
-                View view2 = this.f;
-                md9 md9Var = recyclerView.v0;
-                g(view2, kd9Var);
-                kd9Var.a(recyclerView);
-                h();
-            } else {
-                Log.e("RecyclerView", "Passed over target position while smooth scrolling.");
-                this.f = null;
-            }
-        }
-        if (this.e) {
-            md9 md9Var2 = recyclerView.v0;
-            d(i, i2, kd9Var);
-            boolean z = kd9Var.d >= 0;
-            kd9Var.a(recyclerView);
-            if (z && this.e) {
-                this.d = true;
-                recyclerView.s0.a();
-            }
-        }
-    }
-
-    public abstract void d(int i, int i2, kd9 kd9Var);
-
-    public abstract void f();
-
-    public abstract void g(View view, kd9 kd9Var);
-
-    public final void h() {
-        if (this.e) {
-            this.e = false;
-            f();
-            this.b.v0.a = -1;
-            this.f = null;
-            this.a = -1;
-            this.d = false;
-            ad9 ad9Var = this.c;
-            if (ad9Var.e == this) {
-                ad9Var.e = null;
-            }
-            this.c = null;
-            this.b = null;
-        }
-    }
-
-    public void e() {
+    public final String toString() {
+        return "State{mTargetPosition=" + this.a + ", mData=null, mItemCount=" + this.e + ", mIsMeasuring=" + this.i + ", mPreviousLayoutItemCount=" + this.b + ", mDeletedInvisibleItemCountSincePreviousLayout=" + this.c + ", mStructureChanged=" + this.f + ", mInPreLayout=" + this.g + ", mRunSimpleAnimations=" + this.j + ", mRunPredictiveAnimations=" + this.k + '}';
     }
 }

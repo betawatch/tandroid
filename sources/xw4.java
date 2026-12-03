@@ -1,83 +1,27 @@
 // default package
 
-import android.text.TextUtils;
-import android.util.SparseArray;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xw4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ax4 b;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class xw4 {
-    public final SparseArray a;
+    public /* synthetic */ xw4(ax4 ax4Var, byte b) {
+        this.a = b;
+        this.b = ax4Var;
+    }
 
-    public xw4(byte b) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ax4 ax4Var = this.b;
         switch (b) {
-            case 1:
-                this.a = new SparseArray();
+            case 0:
+                ax4Var.dismiss();
                 break;
             default:
-                this.a = new SparseArray();
+                ax4Var.z0();
                 break;
-        }
-    }
-
-    public final ls6 a(ew4 ew4Var) {
-        int i = ew4Var.a;
-        SparseArray sparseArray = this.a;
-        ww4 ww4Var = (ww4) sparseArray.get(i);
-        if (ww4Var == null) {
-            int i2 = ew4Var.b;
-            int i3 = ew4Var.a;
-            long j = ew4Var.d;
-            String str = ew4Var.e;
-            ww4Var = new ww4(ew4Var, new ls6(i2, i3, ew4Var.f, ew4Var.g, ew4Var.h, ew4Var.i, j, ew4Var.j, str, ew4Var.c));
-            sparseArray.put(i3, ww4Var);
-        }
-        return ww4Var.b;
-    }
-
-    public final ew4 b(ls6 ls6Var) {
-        ww4 ww4Var = (ww4) this.a.get(ls6Var.C);
-        if (ww4Var == null || ww4Var.b != ls6Var) {
-            return null;
-        }
-        return ww4Var.a;
-    }
-
-    public final void c(ex4 ex4Var, vw4 vw4Var) {
-        for (int size = this.a.size() - 1; size >= 0; size--) {
-            ww4 ww4Var = (ww4) this.a.valueAt(size);
-            ew4 ew4Var = ww4Var.a;
-            ew4 c = ex4Var.c(ew4Var.a, ew4Var.c);
-            if (c == null) {
-                c = ex4Var.c(ww4Var.a.a, !r3.c);
-            }
-            if (c == null) {
-                if (!vw4Var.c(ww4Var.b)) {
-                    this.a.removeAt(size);
-                }
-            } else if (c != ww4Var.a) {
-                ls6 ls6Var = ww4Var.b;
-                boolean z = (TextUtils.equals(ls6Var.I, c.e) && ls6Var.H == c.j && ls6Var.D == c.d) ? false : true;
-                ls6Var.B = c.b;
-                ls6Var.D = c.d;
-                ls6Var.I = c.e;
-                ls6Var.J = c.f;
-                ls6Var.E = c.g;
-                ls6Var.F = c.h;
-                ls6Var.G = c.i;
-                ls6Var.H = c.j;
-                if (z) {
-                    synchronized (ls6Var) {
-                        ls6Var.V = false;
-                        ls6Var.W = false;
-                        ls6Var.m = 0L;
-                        ls6Var.P = 0L;
-                        ls6Var.b = c.c;
-                    }
-                }
-                ww4Var.a = c;
-            } else {
-                continue;
-            }
         }
     }
 }

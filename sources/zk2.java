@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zk2 implements ky9 {
-    public final ky9 a;
+public final class zk2 implements jy9 {
+    public final jy9 a;
     public final boolean b;
     public boolean c;
     public final /* synthetic */ al2 d;
 
-    public zk2(al2 al2Var, ky9 ky9Var, boolean z) {
+    public zk2(al2 al2Var, jy9 jy9Var, boolean z) {
         this.d = al2Var;
-        this.a = ky9Var;
+        this.a = jy9Var;
         this.b = z;
     }
 
-    @Override // ky9
+    @Override // jy9
     public final int a() {
         int a = this.a.a();
         if (this.d.r != Long.MIN_VALUE) {
@@ -23,17 +23,17 @@ public final class zk2 implements ky9 {
         return this.b ? (a & (-3)) | 4 : a;
     }
 
-    @Override // ky9
+    @Override // jy9
     public final void g() {
         this.a.g();
     }
 
-    @Override // ky9
+    @Override // jy9
     public final boolean i() {
         return !this.d.b() && this.a.i();
     }
 
-    @Override // ky9
+    @Override // jy9
     public final int m(long j) {
         if (this.d.b()) {
             return -3;
@@ -41,8 +41,8 @@ public final class zk2 implements ky9 {
         return this.a.m(j);
     }
 
-    @Override // ky9
-    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+    @Override // jy9
+    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
         al2 al2Var = this.d;
         if (al2Var.b()) {
             return -3;
@@ -52,7 +52,7 @@ public final class zk2 implements ky9 {
             return -4;
         }
         long s = al2Var.s();
-        int p = this.a.p(em4Var, rb3Var, i);
+        int p = this.a.p(dm4Var, rb3Var, i);
         if (al2Var.h != -9223372036854775807L && p != -3) {
             al2Var.h = -9223372036854775807L;
         }
@@ -68,10 +68,10 @@ public final class zk2 implements ky9 {
         }
         long j2 = al2Var.n;
         long j3 = al2Var.r;
-        dr4 dr4Var = (dr4) em4Var.c;
-        dr4Var.getClass();
-        int i2 = dr4Var.S;
-        int i3 = dr4Var.R;
+        cr4 cr4Var = (cr4) dm4Var.c;
+        cr4Var.getClass();
+        int i2 = cr4Var.S;
+        int i3 = cr4Var.R;
         if (i3 != 0 || i2 != 0) {
             if (j2 != 0) {
                 i3 = 0;
@@ -79,10 +79,10 @@ public final class zk2 implements ky9 {
             if (j3 != Long.MIN_VALUE) {
                 i2 = 0;
             }
-            cr4 a = dr4Var.a();
+            br4 a = cr4Var.a();
             a.Q = i3;
             a.R = i2;
-            em4Var.c = new dr4(a);
+            dm4Var.c = new cr4(a);
         }
         return -5;
     }

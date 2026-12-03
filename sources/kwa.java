@@ -1,288 +1,112 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.Editable;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
+import android.view.MenuItem;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TableRow;
-import android.widget.TextView;
-import java.util.regex.Pattern;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import androidx.appcompat.widget.ActionBarContextView;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class kwa extends lz0 {
-    public static final /* synthetic */ int U1 = 0;
-    public final ff0 O1;
-    public final LinearLayout P1;
-    public final LinearLayout Q1;
-    public boolean R1;
-    public boolean S1;
-    public lfc T1;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class kwa extends f9 implements a67 {
+    public Context c;
+    public ActionBarContextView d;
+    public aj2 e;
+    public WeakReference f;
+    public boolean h;
+    public c67 n;
 
-    public kwa(final Context context, final int i, final stb stbVar, final y0 y0Var) {
-        super(1, stbVar, context, true);
-        this.a = i;
-        this.q1 = 0.2f;
-        this.O0 = true;
-        this.P0 = true;
-        ff0 ff0Var = new ff0(context, i, wj.b, stbVar);
-        this.O1 = ff0Var;
-        ff0Var.setScaleX(0.6f);
-        ff0Var.setScaleY(0.6f);
-        ff0Var.setAlpha(0.0f);
-        this.c.addView(ff0Var, 0, tye.d(-2, -2.0f, 49, 0.0f, 48.0f, 0.0f, 0.0f));
-        e5f.a(ff0Var);
-        ff0Var.setOnClickListener(new jz(context, stbVar, (byte) 2));
-        TLRPC.EmojiGameInfo emojiGameInfo = zg7.s1(i).m5;
-        if (!(emojiGameInfo instanceof TLRPC.TL_emojiGameDiceInfo)) {
+    @Override // a67
+    public final boolean B(c67 c67Var, MenuItem menuItem) {
+        return ((gea) this.e.b).z(this, menuItem);
+    }
+
+    @Override // a67
+    public final void Q1(c67 c67Var) {
+        h();
+        b9 b9Var = this.d.d;
+        if (b9Var != null) {
+            b9Var.l();
+        }
+    }
+
+    @Override // f9
+    public final void b() {
+        if (this.h) {
             return;
         }
-        TLRPC.TL_emojiGameDiceInfo tL_emojiGameDiceInfo = (TLRPC.TL_emojiGameDiceInfo) emojiGameInfo;
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.P1 = linearLayout;
-        linearLayout.setOrientation(1);
-        linearLayout.setPadding(ol.M(16.0f), ol.M(20.0f), ol.M(16.0f), ol.M(4.0f));
-        linearLayout.setClipChildren(false);
-        linearLayout.setClipToPadding(false);
-        ImageView imageView = new ImageView(context);
-        imageView.setImageResource(R.drawable.dice6);
-        linearLayout.addView(imageView, tye.t(80, 80, 1, 0, 0, 0, 8));
-        int i2 = xtb.j5;
-        TextView b = u6f.b(context, 20.0f, i2, true, null);
-        b.setGravity(17);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pf6.M0(2131744881, null));
-        spannableStringBuilder.append((CharSequence) " ");
-        int length = spannableStringBuilder.length();
-        spannableStringBuilder.append((CharSequence) pf6.M0(2131744880, null));
-        spannableStringBuilder.setSpan(new fd6(stbVar), length, spannableStringBuilder.length(), 33);
-        b.setText(spannableStringBuilder);
-        linearLayout.addView(b, tye.k(32.0f, 0.0f, 32.0f, 8.0f, -1, -2));
-        TextView b2 = u6f.b(context, 14.0f, i2, false, null);
-        dn9.q(b2, 17, null, 2131744882);
-        linearLayout.addView(b2, tye.k(32.0f, 0.0f, 32.0f, 12.0f, -1, -2));
-        LinearLayout linearLayout2 = new LinearLayout(context);
-        linearLayout2.setOrientation(1);
-        TextView b3 = u6f.b(context, 14.0f, xtb.L6, true, null);
-        b3.setText(pf6.M0(2131744884, null));
-        linearLayout2.addView(b3, tye.k(0.0f, 0.0f, 0.0f, 8.0f, -1, -2));
-        epb epbVar = new epb(context, stbVar);
-        linearLayout2.addView(epbVar, tye.k(0.0f, 0.0f, 0.0f, 0.0f, -1, -2));
-        TableRow tableRow = new TableRow(context);
-        epbVar.addView(tableRow);
-        TableRow tableRow2 = new TableRow(context);
-        epbVar.addView(tableRow2);
-        au auVar = new au((Object) context, (Object) new int[]{R.drawable.dice1, R.drawable.dice2, R.drawable.dice3, R.drawable.dice4, R.drawable.dice5, R.drawable.dice6, R.drawable.dice6}, (Object) stbVar, (Object) epbVar, (byte) 23);
-        if (tL_emojiGameDiceInfo.params.size() == 7) {
-            tableRow.addView((View) auVar.g(1, Float.valueOf(tL_emojiGameDiceInfo.params.get(0).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) auVar.g(2, Float.valueOf(tL_emojiGameDiceInfo.params.get(1).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) auVar.g(3, Float.valueOf(tL_emojiGameDiceInfo.params.get(2).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow.addView((View) auVar.g(4, Float.valueOf(tL_emojiGameDiceInfo.params.get(3).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) auVar.g(5, Float.valueOf(tL_emojiGameDiceInfo.params.get(4).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) auVar.g(6, Float.valueOf(tL_emojiGameDiceInfo.params.get(5).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 1.0f));
-            tableRow2.addView((View) auVar.g(7, Float.valueOf(tL_emojiGameDiceInfo.params.get(6).intValue() / 1000.0f)), new TableRow.LayoutParams(0, -1, 2.0f));
+        this.h = true;
+        this.e.G(this);
+    }
+
+    @Override // f9
+    public final View c() {
+        WeakReference weakReference = this.f;
+        if (weakReference != null) {
+            return (View) weakReference.get();
         }
-        TextView b4 = u6f.b(context, 14.0f, xtb.y6, false, null);
-        b4.setGravity(17);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("🎲");
-        mo2 mo2Var = new mo2(R.drawable.dice6, 0);
-        mo2Var.d = false;
-        mo2Var.I = 0.8f;
-        mo2Var.J = 0.8f;
-        spannableStringBuilder2.setSpan(mo2Var, 0, spannableStringBuilder2.length(), 33);
-        b4.setText(ol.J2(pf6.M0(2131744883, null), spannableStringBuilder2, "🎲"));
-        linearLayout2.addView(b4, tye.k(0.0f, 4.0f, 0.0f, 16.0f, -1, -2));
-        linearLayout.addView(linearLayout2, tye.k(8.0f, 0.0f, 8.0f, 0.0f, -1, -2));
-        LinearLayout linearLayout3 = new LinearLayout(context);
-        this.Q1 = linearLayout3;
-        linearLayout3.setOrientation(1);
-        linearLayout3.setPadding(ol.M(42.0f), ol.M(0.0f), ol.M(42.0f), ol.M(7.0f));
-        linearLayout3.setClipToPadding(false);
-        final EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-        final iz7 iz7Var = new iz7(context, stbVar);
-        iz7Var.setForceForceUseCenter(true);
-        iz7Var.setText(pf6.M0(2131744885, null));
-        iz7Var.setLeftPadding(ol.M(36.0f));
-        vub.X(editTextBoldCursor, xtb.G6, stbVar);
-        editTextBoldCursor.setCursorSize(ol.M(20.0f));
-        editTextBoldCursor.setCursorWidth(1.5f);
-        editTextBoldCursor.setBackground(null);
-        editTextBoldCursor.setTextSize(1, 18.0f);
-        editTextBoldCursor.setMaxLines(1);
-        int M = ol.M(16.0f);
-        editTextBoldCursor.setPadding(ol.M(6.0f), M, M, M);
-        editTextBoldCursor.setInputType(8194);
-        editTextBoldCursor.setTypeface(Typeface.DEFAULT);
-        editTextBoldCursor.setSelectAllOnFocus(true);
-        vub.C(editTextBoldCursor, xtb.lg, stbVar);
-        vub.l(editTextBoldCursor, 36, xtb.mg, stbVar);
-        editTextBoldCursor.setGravity(pf6.a0 ? 5 : 3);
-        editTextBoldCursor.setOnFocusChangeListener(new pu0(iz7Var, editTextBoldCursor, (byte) 1));
-        LinearLayout linearLayout4 = new LinearLayout(context);
-        linearLayout4.setOrientation(0);
-        ImageView imageView2 = new ImageView(context);
-        imageView2.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        imageView2.setImageResource(R.drawable.diamond);
-        linearLayout4.addView(imageView2, tye.q(-2, -2, 0.0f, 19, 14, 0, 0, 0));
-        linearLayout4.addView(editTextBoldCursor, tye.p(-1, -2, 1.0f, es7.D1));
-        iz7Var.e(editTextBoldCursor);
-        iz7Var.addView(linearLayout4, tye.e(-1, -2, 48));
-        linearLayout3.addView(iz7Var, tye.o(-1, -2));
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        vub.X(textView, xtb.A6, null);
-        iz7Var.addView(textView, tye.d(-2, -2.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
-        long j = tL_emojiGameDiceInfo.prev_stake;
-        j = j <= 0 ? 1000000000L : j;
-        editTextBoldCursor.setText(f5b.K0(j));
-        float f = 1.0f;
-        textView.setAlpha(1.0f);
-        StringBuilder sb = new StringBuilder("≈");
-        aj0.h();
-        sb.append(aj0.f("USD", 2, (long) ((j / 1.0E9d) * zg7.s1(i).l4.k.i * 100.0d), false));
-        textView.setText(sb.toString());
-        final int[] iArr = {2};
-        iz7Var.c(false, !TextUtils.isEmpty(editTextBoldCursor.getText()));
-        editTextBoldCursor.addTextChangedListener(new jwa(i, editTextBoldCursor, iz7Var, iArr, textView));
-        r rVar = new r(context, stbVar, editTextBoldCursor);
-        long[] jArr = zg7.s1(i).V3;
-        int i3 = 0;
-        while (true) {
-            int length2 = jArr.length;
-            Pattern pattern = Utilities.a;
-            int i4 = 3;
-            if (i3 >= (length2 + 2) / 3) {
-                a61 a61Var = new a61(stbVar, context, true);
-                SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder("🎲");
-                mo2 mo2Var2 = new mo2(R.drawable.mini_roll, 0);
-                mo2Var2.s = ol.M(f);
-                spannableStringBuilder3.setSpan(mo2Var2, 0, spannableStringBuilder3.length(), 33);
-                spannableStringBuilder3.append((CharSequence) "  ").append((CharSequence) pf6.M0(2131744886, null));
-                a61Var.i(spannableStringBuilder3, false, true);
-                a61Var.setOnClickListener(new View.OnClickListener() { // from class: iwa
-                    @Override // android.view.View.OnClickListener
-                    public final void onClick(View view) {
-                        EditTextBoldCursor editTextBoldCursor2 = editTextBoldCursor;
-                        Editable text = editTextBoldCursor2.getText();
-                        try {
-                            double parseDouble = TextUtils.isEmpty(text) ? 0.0d : Double.parseDouble(text.toString());
-                            int i5 = i;
-                            double f2 = zg7.s1(i5).l4.W2.f() / 1.0E9d;
-                            iz7 iz7Var2 = iz7Var;
-                            int[] iArr2 = iArr;
-                            if (parseDouble > f2) {
-                                editTextBoldCursor2.setText(Double.toString(zg7.s1(i5).l4.W2.f() / 1.0E9d));
-                                editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                                int i6 = -iArr2[0];
-                                iArr2[0] = i6;
-                                ol.B3(i6, iz7Var2, null);
-                                return;
-                            }
-                            if (TextUtils.isEmpty(text) || parseDouble >= zg7.s1(i5).l4.V2.f() / 1.0E9d) {
-                                if (c3b.v(i5, true).f.toDouble() < parseDouble) {
-                                    new onb(context, stbVar, vj.j((long) (parseDouble * 1.0E9d), wj.b), new rc((byte) 10));
-                                    return;
-                                } else {
-                                    y0Var.a(Long.valueOf((long) (parseDouble * 1.0E9d)));
-                                    kwa.this.dismiss();
-                                    return;
-                                }
-                            }
-                            editTextBoldCursor2.setText(Double.toString(zg7.s1(i5).l4.V2.f() / 1.0E9d));
-                            editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
-                            int i7 = -iArr2[0];
-                            iArr2[0] = i7;
-                            ol.B3(i7, iz7Var2, null);
-                        } catch (Exception unused) {
-                        }
-                    }
-                });
-                FrameLayout frameLayout = new FrameLayout(context);
-                frameLayout.addView(a61Var, tye.t(-1, 48, 87, 16, 0, 16, 10));
-                ViewGroup viewGroup = this.b;
-                int i5 = this.s0;
-                viewGroup.addView(frameLayout, tye.f(-2.0f, -1, 87, i5, 0, i5, 0));
-                mc9 mc9Var = this.j1;
-                int i6 = this.s0;
-                mc9Var.setPadding(i6, 0, i6, ol.M(68.0f));
-                this.T1.O(false);
-                return;
-            }
-            LinearLayout j2 = dn9.j(context, 0);
-            int i7 = 0;
-            float f2 = f;
-            while (true) {
-                int i8 = i3 * 3;
-                if (i7 < Math.min(i4, jArr.length - i8)) {
-                    j2.addView((View) rVar.a(Long.valueOf(jArr[i8 + i7])), tye.q(0, 26, 1.0f, es7.w1, 0, 0, i7 == 2 ? 0 : 6, 0));
-                    i7++;
-                    i4 = 3;
-                }
-            }
-            this.Q1.addView(j2, tye.k(0.0f, 7.0f, 0.0f, 0.0f, -1, -2));
-            i3++;
-            f = f2;
-        }
+        return null;
     }
 
-    @Override // lz0
-    public final lc9 B0(mc9 mc9Var) {
-        lfc lfcVar = new lfc(mc9Var, getContext(), this.a, 0, false, new rn8(this, (byte) 23), this.H0);
-        this.T1 = lfcVar;
-        return lfcVar;
+    @Override // f9
+    public final c67 d() {
+        return this.n;
     }
 
-    @Override // lz0
-    public final CharSequence E0() {
-        return pf6.M0(2131744881, null);
+    @Override // f9
+    public final olb e() {
+        return new olb(this.d.getContext());
     }
 
-    @Override // ky0
-    public final boolean R(float f, float f2) {
-        ff0 ff0Var = this.O1;
-        if (f < ff0Var.getX() || f > ff0Var.getX() + ff0Var.getWidth() || f2 < ff0Var.getY() || f2 > ff0Var.getY() + ff0Var.getHeight()) {
-            return super.R(f, f2);
-        }
-        return false;
+    @Override // f9
+    public final CharSequence f() {
+        return this.d.getSubtitle();
     }
 
-    public final void T0() {
-        boolean z = (!this.R1 || this.I || this.d) ? false : true;
-        if (this.S1 != z) {
-            this.S1 = z;
-            ff0 ff0Var = this.O1;
-            if (ff0Var != null) {
-                ff0Var.setEnabled(z);
-                ff0Var.setClickable(z);
-                op8.s(ff0Var.animate().scaleX(z ? 1.0f : 0.6f).scaleY(z ? 1.0f : 0.6f), z ? 1.0f : 0.0f, 180L);
-            }
-        }
+    @Override // f9
+    public final CharSequence g() {
+        return this.d.getTitle();
     }
 
-    @Override // ky0
-    public final void a0(float f) {
-        super.a0(f);
-        T0();
+    @Override // f9
+    public final void h() {
+        this.e.K(this, this.n);
     }
 
-    @Override // ky0
-    public final void g0() {
-        this.R1 = false;
-        T0();
+    @Override // f9
+    public final boolean i() {
+        return this.d.J;
     }
 
-    @Override // ky0
-    public final void i0() {
-        this.R1 = true;
-        T0();
+    @Override // f9
+    public final void l(View view) {
+        this.d.setCustomView(view);
+        this.f = view != null ? new WeakReference(view) : null;
+    }
+
+    @Override // f9
+    public final void m(int i) {
+        n(this.c.getString(i));
+    }
+
+    @Override // f9
+    public final void n(CharSequence charSequence) {
+        this.d.setSubtitle(charSequence);
+    }
+
+    @Override // f9
+    public final void o(int i) {
+        p(this.c.getString(i));
+    }
+
+    @Override // f9
+    public final void p(CharSequence charSequence) {
+        this.d.setTitle(charSequence);
+    }
+
+    @Override // f9
+    public final void q(boolean z) {
+        this.a = z;
+        this.d.setTitleOptional(z);
     }
 }

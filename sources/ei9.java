@@ -2,35 +2,27 @@
 
 import android.content.Context;
 import android.view.View;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ei9 extends a8 {
-    public final int W;
-    public long a0;
-    public ci9 b0;
-
-    public ei9(int i, stb stbVar, Context context) {
-        super(0, stbVar, context, false, false);
-        this.W = i;
-        setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-        c(xtb.E8, xtb.F8);
-        setIconColor(-1);
-        this.c.setTranslationX(ol.M(2.0f));
-        this.c.setScaleX(1.2f);
-        this.c.setScaleY(1.2f);
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new ed(this, (byte) 15));
+public final class ei9 extends aec {
+    static {
+        aec.h(new ei9());
     }
 
-    @Override // a8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = ol.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    public static bec i(String str) {
+        bec L = bec.L(ei9.class);
+        L.m = str;
+        return L;
+    }
+
+    @Override // aec
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        ((fi9) view).set(becVar.m);
+    }
+
+    @Override // aec
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new fi9(context, rtbVar);
     }
 }

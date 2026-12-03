@@ -1,18 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public interface e6e {
-    Object a();
+public final class e6e implements wv7 {
+    public static final e6e a = new e6e();
 
-    void b(Object obj);
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)));
+    }
 
-    void c(Object obj, byte[] bArr, int i, int i2, emd emdVar);
-
-    void d(fud fudVar, fud fudVar2);
-
-    int e(fud fudVar);
-
-    boolean f(fud fudVar, fud fudVar2);
-
-    boolean g(Object obj);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
+    }
 }

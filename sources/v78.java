@@ -1,165 +1,201 @@
 // default package
 
 import android.text.Editable;
+import android.text.TextUtils;
 import android.text.TextWatcher;
+import java.util.Calendar;
+import org.telegram.messenger.Utilities;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
 public final class v78 implements TextWatcher {
-    public final String[] a = {"34", "37"};
-    public final String[] b = {"300", "301", "302", "303", "304", "305", "309", "36", "38", "39"};
-    public final String[] c = {"2221", "2222", "2223", "2224", "2225", "2226", "2227", "2228", "2229", "2200", "2201", "2202", "2203", "2204", "8600", "9860", "223", "224", "225", "226", "227", "228", "229", "23", "24", "25", "26", "270", "271", "2720", "50", "51", "52", "53", "54", "55", "4", "60", "62", "64", "65", "35"};
-    public int d = -1;
-    public int e;
-    public final /* synthetic */ p f;
+    public int a = -1;
+    public boolean b;
+    public int c;
+    public final /* synthetic */ p d;
 
     public v78(p pVar) {
-        this.f = pVar;
+        this.d = pVar;
     }
 
+    /* JADX WARN: Removed duplicated region for block: B:47:0x0155  */
+    /* JADX WARN: Removed duplicated region for block: B:51:0x0161  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x016f  */
+    /* JADX WARN: Removed duplicated region for block: B:59:0x018a  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0175  */
     @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void afterTextChanged(Editable editable) {
         int i;
-        boolean z;
         int i2;
         int i3;
-        String[] strArr;
-        int i4;
-        String str;
-        p pVar = this.f;
+        d03 d03Var;
+        p pVar = this.d;
         if (pVar.p0) {
             return;
         }
-        int i5 = 0;
-        EditTextBoldCursor editTextBoldCursor = pVar.f[0];
+        boolean z = true;
+        EditTextBoldCursor editTextBoldCursor = pVar.f[1];
         int selectionStart = editTextBoldCursor.getSelectionStart();
         String obj = editTextBoldCursor.getText().toString();
-        int i6 = 3;
-        int i7 = 1;
-        if (this.d == 3) {
-            obj = obj.substring(0, this.e).concat(obj.substring(this.e + 1));
+        if (this.a == 3) {
+            obj = obj.substring(0, this.c).concat(obj.substring(this.c + 1));
             selectionStart--;
         }
         StringBuilder sb = new StringBuilder(obj.length());
-        int i8 = 0;
-        while (i8 < obj.length()) {
-            int i9 = i8 + 1;
-            String substring = obj.substring(i8, i9);
+        int i4 = 0;
+        while (i4 < obj.length()) {
+            int i5 = i4 + 1;
+            String substring = obj.substring(i4, i5);
             if ("0123456789".contains(substring)) {
                 sb.append(substring);
             }
-            i8 = i9;
+            i4 = i5;
         }
         pVar.p0 = true;
-        String str2 = null;
-        int i10 = 100;
-        if (sb.length() > 0) {
-            String sb2 = sb.toString();
-            int i11 = 0;
-            while (true) {
-                if (i11 >= i6) {
-                    i = i7;
-                    break;
+        uub.X(pVar.f[1], wtb.G6, pVar.Z0);
+        if (sb.length() > 4) {
+            sb.setLength(4);
+        }
+        if (sb.length() < 2) {
+            this.b = false;
+        }
+        if (!this.b) {
+            if (sb.length() == 1) {
+                int intValue = Utilities.z(sb.toString()).intValue();
+                if (intValue != 1 && intValue != 0) {
+                    sb.insert(0, "0");
+                    selectionStart++;
                 }
-                if (i11 == 0) {
-                    strArr = this.c;
-                    i4 = 16;
-                    str = "xxxx xxxx xxxx xxxx";
-                } else if (i11 != i7) {
-                    strArr = this.b;
-                    i4 = 14;
-                    str = "xxxx xxxx xxxx xx";
+            } else if (sb.length() == 2) {
+                int intValue2 = Utilities.z(sb.toString()).intValue();
+                if (intValue2 > 12 || intValue2 == 0) {
+                    uub.X(pVar.f[1], wtb.p7, pVar.Z0);
                 } else {
-                    strArr = this.a;
-                    i4 = 15;
-                    str = "xxxx xxxx xxxx xxx";
+                    z = false;
                 }
-                i = i7;
-                for (int i12 = i5; i12 < strArr.length; i12++) {
-                    String str3 = strArr[i12];
-                    if (sb2.length() <= str3.length()) {
-                        if (str3.startsWith(sb2)) {
-                            i10 = i4;
-                            str2 = str;
-                            break;
-                        }
-                    } else {
-                        if (sb2.startsWith(str3)) {
-                            i10 = i4;
-                            str2 = str;
-                            break;
-                        }
-                    }
+                selectionStart++;
+                if (!z) {
                 }
-                if (str2 != null) {
-                    break;
+                if (sb.length() == 2) {
                 }
-                i11++;
-                i7 = i;
-                i5 = 0;
-                i6 = 3;
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                pVar.p0 = false;
             }
-            if (sb.length() > i10) {
-                sb.setLength(i10);
-            }
-        } else {
-            i = 1;
-        }
-        if (str2 != null) {
-            if (sb.length() == i10) {
-                pVar.f[i].requestFocus();
-            }
-            vub.X(editTextBoldCursor, xtb.G6, pVar.Z0);
-            int i13 = 0;
-            while (true) {
-                if (i13 >= sb.length()) {
-                    break;
-                }
-                if (i13 < str2.length()) {
-                    if (str2.charAt(i13) == ' ') {
-                        sb.insert(i13, ' ');
-                        i13++;
-                        if (selectionStart == i13 && (i3 = this.d) != 2 && i3 != 3) {
-                            selectionStart++;
-                        }
-                    }
-                    i13++;
-                } else {
-                    sb.insert(i13, ' ');
-                    if (selectionStart == i13 + 1 && (i2 = this.d) != 2 && i2 != 3) {
-                        selectionStart++;
-                    }
-                }
-            }
-        }
-        if (sb.toString().equals(editable.toString())) {
             z = false;
-        } else {
-            z = false;
-            editable.replace(0, editable.length(), sb);
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
         }
+        int i6 = sb.length() > 2 ? 2 : 1;
+        String[] strArr = new String[i6];
+        strArr[0] = sb.substring(0, 2);
+        if (i6 == 2) {
+            strArr[1] = sb.substring(2);
+        }
+        if (sb.length() == 4 && i6 == 2) {
+            int intValue3 = Utilities.z(strArr[0]).intValue();
+            int intValue4 = Utilities.z(strArr[1]).intValue() + 2000;
+            Calendar calendar = Calendar.getInstance();
+            i = ((e) pVar).currentAccount;
+            if (xgc.h(i).d().startsWith("7") || ((d03Var = pVar.B0) != null && d03Var.c.equals("7"))) {
+                i2 = 2022;
+                i3 = 1;
+            } else {
+                i2 = calendar.get(1);
+                i3 = calendar.get(2) + 1;
+            }
+            if (intValue4 < i2 || (intValue4 == i2 && intValue3 < i3)) {
+                uub.X(pVar.f[1], wtb.p7, pVar.Z0);
+                if (!z) {
+                }
+                if (sb.length() == 2) {
+                }
+                selectionStart++;
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                }
+                pVar.p0 = false;
+            }
+            z = false;
+            if (!z) {
+            }
+            if (sb.length() == 2) {
+            }
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
+        }
+        int intValue5 = Utilities.z(strArr[0]).intValue();
+        if (intValue5 > 12 || intValue5 == 0) {
+            uub.X(pVar.f[1], wtb.p7, pVar.Z0);
+            if (!z && sb.length() == 4) {
+                pVar.f[pVar.j0 ? (char) 2 : (char) 3].requestFocus();
+            }
+            if (sb.length() == 2) {
+                if (sb.length() > 2 && sb.charAt(2) != '/') {
+                    sb.insert(2, '/');
+                }
+                editTextBoldCursor.setText(sb);
+                if (selectionStart >= 0) {
+                    editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
+                }
+                pVar.p0 = false;
+            }
+            sb.append('/');
+            selectionStart++;
+            editTextBoldCursor.setText(sb);
+            if (selectionStart >= 0) {
+            }
+            pVar.p0 = false;
+        }
+        z = false;
+        if (!z) {
+            pVar.f[pVar.j0 ? (char) 2 : (char) 3].requestFocus();
+        }
+        if (sb.length() == 2) {
+        }
+        selectionStart++;
+        editTextBoldCursor.setText(sb);
         if (selectionStart >= 0) {
-            editTextBoldCursor.setSelection(Math.min(selectionStart, editTextBoldCursor.length()));
         }
-        pVar.p0 = z;
+        pVar.p0 = false;
     }
 
     @Override // android.text.TextWatcher
     public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
         if (i2 == 0 && i3 == 1) {
-            this.d = 1;
+            this.b = TextUtils.indexOf((CharSequence) this.d.f[1].getText(), '/') != -1;
+            this.a = 1;
             return;
         }
         if (i2 != 1 || i3 != 0) {
-            this.d = -1;
-        } else if (charSequence.charAt(i) != ' ' || i <= 0) {
-            this.d = 2;
-        } else {
-            this.d = 3;
-            this.e = i - 1;
+            this.a = -1;
+            return;
         }
+        if (charSequence.charAt(i) != '/' || i <= 0) {
+            this.a = 2;
+            return;
+        }
+        this.b = false;
+        this.a = 3;
+        this.c = i - 1;
     }
 
     @Override // android.text.TextWatcher

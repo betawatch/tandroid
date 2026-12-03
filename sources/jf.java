@@ -23,9 +23,9 @@ import org.telegram.ui.PasscodeActivity;
 import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class jf implements md, kv2, oic, vm7, mic, ew6, omb, NativeInstance.PayloadCallback {
+public final /* synthetic */ class jf implements md, kv2, nic, um7, lic, dw6, nmb, NativeInstance.PayloadCallback {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int b;
     public final /* synthetic */ Object c;
@@ -38,16 +38,16 @@ public final /* synthetic */ class jf implements md, kv2, oic, vm7, mic, ew6, om
         this.d = tL_messages_stickerSet;
     }
 
-    @Override // vm7
+    @Override // um7
     public final void a(Canvas canvas) {
-        qq9 qq9Var = (qq9) this.c;
+        pq9 pq9Var = (pq9) this.c;
         View view = (View) this.d;
-        AtomicReference atomicReference = qq9Var.E;
-        StaticLayout staticLayout = qq9Var.b;
-        ArrayList arrayList = qq9Var.x;
-        fva.h(view, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
-        pva.a(canvas, qq9Var.b);
-        om.drawAnimatedEmojis(canvas, qq9Var.b, qq9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
+        AtomicReference atomicReference = pq9Var.E;
+        StaticLayout staticLayout = pq9Var.b;
+        ArrayList arrayList = pq9Var.x;
+        eva.h(view, false, this.b, 0, atomicReference, 0, staticLayout, arrayList, canvas, false);
+        ova.a(canvas, pq9Var.b);
+        om.drawAnimatedEmojis(canvas, pq9Var.b, pq9Var.F, 0.0f, arrayList, 0.0f, 0.0f, 0.0f, 1.0f);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:11:0x002a  */
@@ -57,79 +57,79 @@ public final /* synthetic */ class jf implements md, kv2, oic, vm7, mic, ew6, om
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void accept(Object obj) {
-        tfa tfaVar;
-        v17 v17Var = (v17) this.c;
-        u07 u07Var = (u07) this.d;
+        sfa sfaVar;
+        u17 u17Var = (u17) this.c;
+        t07 t07Var = (t07) this.d;
         try {
-            tfaVar = (tfa) ((vb6) obj).get();
-            w2f.l(tfaVar, "SessionResult must not be null");
+            sfaVar = (sfa) ((ub6) obj).get();
+            v2f.l(sfaVar, "SessionResult must not be null");
         } catch (InterruptedException e) {
             e = e;
-            bmd.g("MediaSessionStub", "Session operation failed", e);
-            tfaVar = new tfa(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
+            amd.g("MediaSessionStub", "Session operation failed", e);
+            sfaVar = new sfa(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
         } catch (CancellationException e2) {
-            bmd.g("MediaSessionStub", "Session operation cancelled", e2);
-            tfaVar = new tfa(1);
+            amd.g("MediaSessionStub", "Session operation cancelled", e2);
+            sfaVar = new sfa(1);
         } catch (ExecutionException e3) {
             e = e3;
-            bmd.g("MediaSessionStub", "Session operation failed", e);
-            tfaVar = new tfa(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
+            amd.g("MediaSessionStub", "Session operation failed", e);
+            sfaVar = new sfa(!(e.getCause() instanceof UnsupportedOperationException) ? -6 : -1);
         }
-        p37.W(v17Var, u07Var, this.b, tfaVar);
+        o37.W(u17Var, t07Var, this.b, sfaVar);
     }
 
-    @Override // ew6
+    @Override // dw6
     public final void b(String str, ArrayList arrayList) {
-        tab tabVar = (tab) this.c;
+        sab sabVar = (sab) this.c;
         HashMap hashMap = (HashMap) this.d;
-        uab uabVar = tabVar.a;
-        int i = uabVar.Q;
-        HashMap hashMap2 = uabVar.J;
+        tab tabVar = sabVar.a;
+        int i = tabVar.Q;
+        HashMap hashMap2 = tabVar.J;
         if (this.b == i) {
             int size = arrayList.size();
             boolean z = false;
             for (int i2 = 0; i2 < size; i2++) {
-                String str2 = ((dw6) arrayList.get(i2)).a;
+                String str2 = ((cw6) arrayList.get(i2)).a;
                 ArrayList arrayList2 = (ArrayList) hashMap.get(str2);
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    tabVar.a();
+                    sabVar.a();
                     if (!hashMap2.containsKey(arrayList2)) {
                         hashMap2.put(arrayList2, str2);
-                        uabVar.K.add(arrayList2);
+                        tabVar.K.add(arrayList2);
                         z = true;
                     }
                 }
             }
             if (z) {
-                uabVar.f();
+                tabVar.f();
             }
         }
     }
 
-    @Override // oic
+    @Override // nic
     public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        ((xq7) this.c).M0(this.b, (uq7) this.d, (cec) obj, (View) obj2, (Float) serializable, (Float) serializable2);
+        ((wq7) this.c).M0(this.b, (tq7) this.d, (bec) obj, (View) obj2, (Float) serializable, (Float) serializable2);
     }
 
-    @Override // mic
+    @Override // lic
     public final void g(Object obj, TLRPC.Document document, Boolean bool) {
         Context context = (Context) this.c;
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) this.d;
         int i = this.b;
-        String V = t87.V(document, "😀", Integer.valueOf(i));
+        String V = s87.V(document, "😀", Integer.valueOf(i));
         String str = TextUtils.isEmpty(V) ? "😀" : V;
         pd pdVar = new pd(3, null, context);
         TLRPC.TL_stickers_addStickerToSet tL_stickers_addStickerToSet = new TLRPC.TL_stickers_addStickerToSet();
-        tL_stickers_addStickerToSet.stickerset = hw6.b0(tL_messages_stickerSet.set);
-        tL_stickers_addStickerToSet.sticker = hw6.c0(document, str);
-        ConnectionsManager.getInstance(ygc.t0).sendRequest(tL_stickers_addStickerToSet, new cv0((Object) pdVar, i, (Object) document, obj, (Object) tL_stickers_addStickerToSet, (byte) 13));
+        tL_stickers_addStickerToSet.stickerset = gw6.b0(tL_messages_stickerSet.set);
+        tL_stickers_addStickerToSet.sticker = gw6.c0(document, str);
+        ConnectionsManager.getInstance(xgc.t0).sendRequest(tL_stickers_addStickerToSet, new cv0((Object) pdVar, i, (Object) document, obj, (Object) tL_stickers_addStickerToSet, (byte) 13));
         try {
             pdVar.q(350L);
         } catch (Exception unused) {
         }
     }
 
-    @Override // omb
+    @Override // nmb
     public final Object m() {
         ya0 ya0Var = (ya0) this.c;
         ((no3) ya0Var.d).F((qb0) this.d, this.b + 1, false);
@@ -145,10 +145,10 @@ public final /* synthetic */ class jf implements md, kv2, oic, vm7, mic, ew6, om
         switch (b) {
             case 0:
                 pj pjVar = (pj) obj2;
-                nj7 nj7Var = (nj7) obj;
+                mj7 mj7Var = (mj7) obj;
                 String trim = pjVar.getText().toString().trim();
                 if (trim.length() <= i2 && !trim.isEmpty()) {
-                    nj7Var.a(trim);
+                    mj7Var.a(trim);
                     pdVar.dismiss();
                     break;
                 } else {
@@ -185,7 +185,7 @@ public final /* synthetic */ class jf implements md, kv2, oic, vm7, mic, ew6, om
                 x21Var.postDelayed(new h21(x21Var, (byte) 2), 550L);
                 break;
             case 3:
-                ((bw1) obj2).C9(i2, (t87) obj);
+                ((bw1) obj2).C9(i2, (s87) obj);
                 break;
             case 4:
             case 5:
@@ -198,10 +198,10 @@ public final /* synthetic */ class jf implements md, kv2, oic, vm7, mic, ew6, om
                 break;
             case 6:
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj;
-                ed5 ed5Var = ((ac5) obj2).n1.b;
-                ed5Var.P2.C(i2, editTextBoldCursor.getText().toString());
+                dd5 dd5Var = ((zb5) obj2).n1.b;
+                dd5Var.P2.C(i2, editTextBoldCursor.getText().toString());
                 ol.u1(editTextBoldCursor);
-                ed5Var.X0().j(i2 == 0 ? 39 : 100, 0L, null);
+                dd5Var.X0().j(i2 == 0 ? 39 : 100, 0L, null);
                 if (VoIPService.getSharedInstance() != null) {
                     VoIPService.getSharedInstance().playStartRecordSound();
                     break;
@@ -213,31 +213,31 @@ public final /* synthetic */ class jf implements md, kv2, oic, vm7, mic, ew6, om
                 String str = LaunchActivity.C1;
                 ArrayList arrayList = launchActivity.e0;
                 if (!arrayList.isEmpty() && ol.I1((e) z00.g(1, arrayList))) {
-                    vg6 vg6Var = new vg6(0);
-                    vg6Var.M0 = new dh((Object) hashMap, i2, (byte) 9);
-                    launchActivity.t0(vg6Var);
+                    ug6 ug6Var = new ug6(0);
+                    ug6Var.M0 = new dh((Object) hashMap, i2, (byte) 9);
+                    launchActivity.t0(ug6Var);
                     break;
                 }
                 break;
             case 8:
-                ((vg6) obj2).I0(900, i2, (TLRPC.User) obj);
+                ((ug6) obj2).I0(900, i2, (TLRPC.User) obj);
                 break;
             case 11:
-                ywc.O0(i2, (stb) obj, (Context) obj2);
+                xwc.O0(i2, (rtb) obj, (Context) obj2);
                 break;
             case 12:
-                ((PasscodeActivity) obj2).r0((fv7) obj, i2);
+                ((PasscodeActivity) obj2).r0((ev7) obj, i2);
                 break;
             case 15:
-                u1a u1aVar = (u1a) obj2;
+                t1a t1aVar = (t1a) obj2;
                 TLRPC.Reaction reaction = (TLRPC.Reaction) obj;
-                String obj4 = u1aVar.getText().toString();
+                String obj4 = t1aVar.getText().toString();
                 if (obj4.length() <= 12) {
-                    zg7.s1(i2).v4(fa9.d(reaction), obj4);
+                    yg7.s1(i2).v4(ea9.d(reaction), obj4);
                     pdVar.dismiss();
                     break;
                 } else {
-                    ol.A3(u1aVar);
+                    ol.A3(t1aVar);
                     break;
                 }
             case 16:

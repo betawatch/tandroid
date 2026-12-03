@@ -1,72 +1,35 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
+import java.util.function.ToDoubleFunction;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iu7 implements Runnable {
+public final /* synthetic */ class iu7 implements ToDoubleFunction {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ NotificationsCustomSettingsActivity b;
-    public final /* synthetic */ View c;
-    public final /* synthetic */ int d;
 
-    public /* synthetic */ iu7(NotificationsCustomSettingsActivity notificationsCustomSettingsActivity, View view, int i, byte b) {
+    public /* synthetic */ iu7(byte b) {
         this.a = b;
-        this.b = notificationsCustomSettingsActivity;
-        this.c = view;
-        this.d = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.d;
-        View view = this.c;
-        NotificationsCustomSettingsActivity notificationsCustomSettingsActivity = this.b;
-        switch (b) {
+    @Override // java.util.function.ToDoubleFunction
+    public final double applyAsDouble(Object obj) {
+        switch (this.a) {
             case 0:
-                ArrayList arrayList = notificationsCustomSettingsActivity.J;
-                if (!(view instanceof wqb)) {
-                    notificationsCustomSettingsActivity.q0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList.size()) {
-                        ((ou7) arrayList.get(i)).h = notificationsCustomSettingsActivity.g0();
-                    }
-                    ((wqb) view).b(notificationsCustomSettingsActivity.g0(), pf6.M0(2131748732, "LedColor"), true);
-                    break;
-                }
-                break;
+                return ((TLRPC.TL_topPeer) obj).rating;
             case 1:
-                ArrayList arrayList2 = notificationsCustomSettingsActivity.J;
-                if (!(view instanceof osb)) {
-                    notificationsCustomSettingsActivity.q0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList2.size()) {
-                        ((ou7) arrayList2.get(i)).f = notificationsCustomSettingsActivity.h0();
-                    }
-                    osb osbVar = (osb) view;
-                    osbVar.c(pf6.M0(2131746812, "PopupNotification"), notificationsCustomSettingsActivity.h0(), true, osbVar.h);
-                    break;
-                }
-                break;
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 2:
+                return ((TLRPC.TL_topPeer) obj).rating;
+            case 3:
+                return xwa.U0((TL_stars.starGiftAttributeBackdrop) obj);
+            case 4:
+                return xwa.U0((TL_stars.starGiftAttributePattern) obj);
+            case 5:
+                return xwa.U0((TL_stars.starGiftAttributeModel) obj);
             default:
-                ArrayList arrayList3 = notificationsCustomSettingsActivity.J;
-                if (!(view instanceof osb)) {
-                    notificationsCustomSettingsActivity.q0(true);
-                    break;
-                } else {
-                    if (i >= 0 && i < arrayList3.size()) {
-                        ((ou7) arrayList3.get(i)).f = notificationsCustomSettingsActivity.i0();
-                    }
-                    osb osbVar2 = (osb) view;
-                    osbVar2.c(pf6.M0(2131747620, "NotificationsImportance"), notificationsCustomSettingsActivity.i0(), true, osbVar2.h);
-                    break;
-                }
-                break;
+                return ((cmc) obj).a;
         }
     }
 }

@@ -3,98 +3,98 @@
 import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class he3 implements fa4 {
+public final class he3 implements ea4 {
     public final /* synthetic */ byte a;
     public final Object b;
 
     public he3() {
         this.a = (byte) 1;
-        this.b = new bm7(mkb.B, 16);
+        this.b = new am7(lkb.B, 16);
     }
 
-    @Override // fa4
-    public final fa4 a() {
+    @Override // ea4
+    public final ea4 a() {
         switch (this.a) {
             case 0:
                 return this;
             default:
-                return (bm7) this.b;
+                return (am7) this.b;
         }
     }
 
-    @Override // fa4
-    public final int b(ga4 ga4Var, t21 t21Var) {
+    @Override // ea4
+    public final int b(fa4 fa4Var, t21 t21Var) {
         switch (this.a) {
             case 0:
-                return ((bd3) ga4Var).k(ConnectionsManager.DEFAULT_DATACENTER_ID) != -1 ? 0 : -1;
+                return ((bd3) fa4Var).k(ConnectionsManager.DEFAULT_DATACENTER_ID) != -1 ? 0 : -1;
             default:
-                return ((bm7) this.b).b(ga4Var, t21Var);
+                return ((am7) this.b).b(fa4Var, t21Var);
         }
     }
 
-    @Override // fa4
-    public final boolean c(ga4 ga4Var) {
+    @Override // ea4
+    public final boolean c(fa4 fa4Var) {
         switch (this.a) {
             case 0:
                 return true;
             default:
-                return ((bm7) this.b).c(ga4Var);
+                return ((am7) this.b).c(fa4Var);
         }
     }
 
-    @Override // fa4
+    @Override // ea4
     public final void d(long j, long j2) {
         switch (this.a) {
             case 0:
                 break;
             default:
-                ((bm7) this.b).d(j, j2);
+                ((am7) this.b).d(j, j2);
                 break;
         }
     }
 
-    @Override // fa4
+    @Override // ea4
     public final List e() {
         switch (this.a) {
             case 0:
-                hs5 hs5Var = js5.b;
-                return te9.e;
+                gs5 gs5Var = is5.b;
+                return se9.e;
             default:
-                return ((bm7) this.b).m;
+                return ((am7) this.b).m;
         }
     }
 
-    @Override // fa4
-    public final void f(ha4 ha4Var) {
+    @Override // ea4
+    public final void f(ga4 ga4Var) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                v7c e0 = ha4Var.e0(0, 3);
-                ha4Var.m0(new nd0(-9223372036854775807L));
-                ha4Var.B();
-                dr4 dr4Var = (dr4) obj;
-                cr4 a = dr4Var.a();
-                a.s = jk7.n("text/x-unknown");
-                a.k = dr4Var.t;
-                utb.v(a, e0);
+                u7c e0 = ga4Var.e0(0, 3);
+                ga4Var.m0(new nd0(-9223372036854775807L));
+                ga4Var.B();
+                cr4 cr4Var = (cr4) obj;
+                br4 a = cr4Var.a();
+                a.s = ik7.n("text/x-unknown");
+                a.k = cr4Var.t;
+                ttb.v(a, e0);
                 break;
             default:
-                ((bm7) obj).f(new gw8((Object) ha4Var, (byte) 10));
+                ((am7) obj).f(new fw8((Object) ga4Var, (byte) 10));
                 break;
         }
     }
 
-    @Override // fa4
+    @Override // ea4
     public final void release() {
         byte b = this.a;
     }
 
-    public he3(dr4 dr4Var) {
+    public he3(cr4 cr4Var) {
         this.a = (byte) 0;
-        this.b = dr4Var;
+        this.b = cr4Var;
     }
 
     private final void g() {

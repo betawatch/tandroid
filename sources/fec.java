@@ -1,59 +1,53 @@
 // default package
 
-import android.graphics.Typeface;
+import android.net.Uri;
 import android.text.TextPaint;
-import android.text.style.MetricAffectingSpan;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class fec extends MetricAffectingSpan {
-    public final CharSequence a;
-    public final int b;
-    public final int c;
-    public final byte d;
-    public final psb e;
+public class fec extends URLSpan {
+    public final boolean a;
+    public final osb b;
+    public TLObject c;
+    public String d;
 
-    public fec(CharSequence charSequence, int i, int i2, byte b, psb psbVar) {
-        this.a = charSequence;
-        this.b = i;
-        this.c = i2;
-        this.d = b;
-        this.e = psbVar;
+    public fec(String str, osb osbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = false;
+        this.b = osbVar;
     }
 
-    public final void a() {
-        ol.g(this.a.subSequence(this.b, this.c).toString());
-    }
-
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setTextSize(ol.M(mka.R0 - 1));
-        byte b = this.d;
-        if (b == 2) {
-            textPaint.setColor(-1);
-        } else if (b == 1) {
-            textPaint.setColor(xtb.w0(null, xtb.Wc, false));
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public void onClick(View view) {
+        String url = getURL();
+        if (!url.startsWith("@")) {
+            k11.u(view.getContext(), url);
         } else {
-            textPaint.setColor(xtb.w0(null, xtb.Vc, false));
-        }
-        psb psbVar = this.e;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
-            textPaint.setUnderlineText(false);
+            k11.r(view.getContext(), Uri.parse("https://t.me/".concat(url.substring(1))), true, true);
         }
     }
 
-    @Override // android.text.style.MetricAffectingSpan
-    public final void updateMeasureState(TextPaint textPaint) {
-        textPaint.setTextSize(ol.M(mka.R0 - 1));
-        textPaint.setFlags(textPaint.getFlags() | 128);
-        psb psbVar = this.e;
-        if (psbVar != null) {
-            psbVar.a(textPaint);
-        } else {
-            textPaint.setTypeface(Typeface.MONOSPACE);
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        int i = textPaint.linkColor;
+        int color = textPaint.getColor();
+        super.updateDrawState(textPaint);
+        osb osbVar = this.b;
+        if (osbVar != null) {
+            osbVar.a(textPaint);
         }
+        textPaint.setUnderlineText(i == color && !this.a);
+    }
+
+    public fec(String str, int i) {
+        this(str, (osb) null);
+        this.a = true;
+    }
+
+    public fec(String str) {
+        this(str, (osb) null);
     }
 }

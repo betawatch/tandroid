@@ -1,35 +1,41 @@
 // default package
 
+import java.util.HashSet;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class prc implements Runnable {
+public final /* synthetic */ class prc implements RequestDelegate {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ HashSet d;
+    public final /* synthetic */ AtomicInteger e;
+    public final /* synthetic */ int f;
+    public final /* synthetic */ String g;
 
-    public /* synthetic */ prc(VoIPService voIPService, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ prc(VoIPService voIPService, long j, HashSet hashSet, AtomicInteger atomicInteger, int i, String str, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = tL_error;
+        this.c = j;
+        this.d = hashSet;
+        this.e = atomicInteger;
+        this.f = i;
+        this.g = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        VoIPService voIPService = this.b;
-        switch (b) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        switch (this.a) {
             case 0:
-                voIPService.lambda$startGroupCall$31(tL_error);
-                break;
-            case 1:
-                voIPService.lambda$startScreenCapture$62(tL_error);
+                this.b.lambda$startConferenceGroupCall$54(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
                 break;
             default:
-                voIPService.lambda$startGroupCall$25(tL_error);
+                this.b.lambda$startConferenceGroupCall$46(this.c, this.d, this.e, this.f, this.g, tLObject, tL_error);
                 break;
         }
     }

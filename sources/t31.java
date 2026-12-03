@@ -8,14 +8,14 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class t31 {
     public static t31 x;
     public int a;
     public int b;
     public g21 c;
-    public nva d;
+    public mva d;
     public final x21 e;
     public final j21 f;
     public final e g;
@@ -71,7 +71,7 @@ public class t31 {
             i++;
         }
         if (t31Var != null) {
-            t31Var.c(0L, zg7.e1().getBoolean("view_animations", true));
+            t31Var.c(0L, yg7.e1().getBoolean("view_animations", true));
         }
     }
 
@@ -91,10 +91,10 @@ public class t31 {
             return new q21();
         }
         if (eVar instanceof bw1) {
-            nn4 nn4Var = x21.IN_OUT_OFFSET_Y;
+            mn4 mn4Var = x21.IN_OUT_OFFSET_Y;
             x21Var.e(-2, 1);
         } else if (eVar instanceof rl3) {
-            nn4 nn4Var2 = x21.IN_OUT_OFFSET_Y;
+            mn4 mn4Var2 = x21.IN_OUT_OFFSET_Y;
             x21Var.e(-1, 0);
         }
         return new t31(eVar, eVar.getBulletinLayoutContainer(), x21Var, i);
@@ -107,7 +107,7 @@ public class t31 {
     }
 
     public final void b() {
-        c(0L, zg7.e1().getBoolean("view_animations", true));
+        c(0L, yg7.e1().getBoolean("view_animations", true));
     }
 
     public final void c(long j, boolean z) {
@@ -120,7 +120,7 @@ public class t31 {
         if (x == this) {
             x = null;
         }
-        WeakHashMap weakHashMap = knc.a;
+        WeakHashMap weakHashMap = jnc.a;
         byte b2 = 1;
         if (x21Var.isLaidOut() || this.u) {
             x21Var.removeCallbacks(this.i);
@@ -199,7 +199,7 @@ public class t31 {
         ViewParent parent = x21Var.getParent();
         j21 j21Var = this.f;
         if (parent != j21Var) {
-            knb.g("Layout has incorrect parent");
+            jnb.g("Layout has incorrect parent");
             return;
         }
         t31 t31Var = x;
@@ -218,20 +218,20 @@ public class t31 {
                     int e = p21Var2 != null ? p21Var2.e(t31Var2.a) : 0;
                     int i9 = t31Var2.p;
                     if (i9 != e) {
-                        nva nvaVar = t31Var2.d;
-                        if (nvaVar == null || !nvaVar.f) {
-                            nva nvaVar2 = new nva(new pn4(i9));
-                            ova ovaVar = new ova();
-                            ovaVar.i = e;
-                            ovaVar.b(900.0f);
-                            ovaVar.a(1.0f);
-                            nvaVar2.m = ovaVar;
-                            t31Var2.d = nvaVar2;
+                        mva mvaVar = t31Var2.d;
+                        if (mvaVar == null || !mvaVar.f) {
+                            mva mvaVar2 = new mva(new on4(i9));
+                            nva nvaVar = new nva();
+                            nvaVar.i = e;
+                            nvaVar.b(900.0f);
+                            nvaVar.a(1.0f);
+                            mvaVar2.m = nvaVar;
+                            t31Var2.d = mvaVar2;
                             byte b = 1;
-                            nvaVar2.b(new f20(t31Var2, b));
+                            mvaVar2.b(new f20(t31Var2, b));
                             t31Var2.d.a(new fx0(t31Var2, b));
                         } else {
-                            nvaVar.m.i = e;
+                            mvaVar.m.i = e;
                         }
                         t31Var2.d.h();
                     }

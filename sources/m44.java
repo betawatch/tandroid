@@ -16,9 +16,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class m44 extends lc9 {
+public final class m44 extends kc9 {
     public boolean E;
     public int M;
     public int N;
@@ -58,12 +58,12 @@ public final class m44 extends lc9 {
         m34Var.setOnTouchListener(new n34(this, (byte) 2));
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return pd9Var.f == 7;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        return od9Var.f == 7;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         int i = this.y;
         if (i != 1) {
@@ -72,7 +72,7 @@ public final class m44 extends lc9 {
         return 2;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         if (this.d != 0 && i == b() - 1) {
             return 8;
@@ -96,7 +96,7 @@ public final class m44 extends lc9 {
         return obj instanceof TLRPC.StickerSetCovered ? 3 : 2;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void f() {
         int i;
         int i2;
@@ -134,7 +134,7 @@ public final class m44 extends lc9 {
                 sparseArray2.put(i7, "packs");
                 int i8 = this.y;
                 this.y = i8 + 1;
-                sparseArray2.put(i8, pf6.G(this.e.count, "Stickers", new Object[0]));
+                sparseArray2.put(i8, of6.G(this.e.count, "Stickers", new Object[0]));
                 i4 = 3;
             } else {
                 i4 = 1;
@@ -153,7 +153,7 @@ public final class m44 extends lc9 {
                 sparseArray2.put(i11, document);
                 ArrayList arrayList2 = arrayList;
                 int i13 = i9;
-                TLRPC.TL_messages_stickerSet p0 = hw6.d0(i5).p0(hw6.r0(document));
+                TLRPC.TL_messages_stickerSet p0 = gw6.d0(i5).p0(gw6.r0(document));
                 if (p0 != null) {
                     sparseArray4.put(i11, p0);
                 }
@@ -191,7 +191,7 @@ public final class m44 extends lc9 {
             } else {
                 int i17 = this.y;
                 this.y = i17 + 1;
-                sparseArray2.put(i17, pf6.M0(2131744517, null));
+                sparseArray2.put(i17, of6.M0(2131744517, null));
                 int i18 = i + 1;
                 int size3 = this.J.size();
                 int i19 = 0;
@@ -221,7 +221,7 @@ public final class m44 extends lc9 {
                         sparseArray2.put(i23, document2);
                         String str4 = str;
                         int i26 = i18;
-                        TLRPC.TL_messages_stickerSet p02 = hw6.d0(i2).p0(hw6.r0(document2));
+                        TLRPC.TL_messages_stickerSet p02 = gw6.d0(i2).p0(gw6.r0(document2));
                         if (p02 != null) {
                             sparseArray4.put(i23, p02);
                         }
@@ -253,7 +253,7 @@ public final class m44 extends lc9 {
             if (z2) {
                 int i29 = this.y;
                 this.y = i29 + 1;
-                sparseArray2.put(i29, pf6.M0(2131744518, null));
+                sparseArray2.put(i29, of6.M0(2131744518, null));
                 int i30 = i + 1;
                 String str5 = (String) this.I.get(this.L);
                 if (str5 != null) {
@@ -266,7 +266,7 @@ public final class m44 extends lc9 {
                     int i34 = (i31 / j44Var.d) + i30;
                     TLRPC.Document document3 = (TLRPC.Document) this.L.get(i32);
                     sparseArray2.put(i33, document3);
-                    TLRPC.TL_messages_stickerSet p03 = hw6.d0(i2).p0(hw6.r0(document3));
+                    TLRPC.TL_messages_stickerSet p03 = gw6.d0(i2).p0(gw6.r0(document3));
                     if (p03 != null) {
                         sparseArray4.put(i33, p03);
                     }
@@ -290,27 +290,27 @@ public final class m44 extends lc9 {
     
         if (r8 != 0) goto L23;
      */
-    @Override // sc9
+    @Override // rc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         r44 r44Var = this.R;
         LongSparseArray longSparseArray = r44Var.A1;
         LongSparseArray longSparseArray2 = r44Var.z1;
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
+        int i2 = od9Var.f;
+        View view = od9Var.a;
         SparseArray sparseArray = this.r;
         boolean z = true;
         z = true;
         if (i2 == 0) {
             TLRPC.Document document = (TLRPC.Document) sparseArray.get(i);
-            r8b r8bVar = (r8b) view;
-            r8bVar.d(document, null, this.s.get(i), (String) this.x.get(i), false, false);
+            q8b q8bVar = (q8b) view;
+            q8bVar.d(document, null, this.s.get(i), (String) this.x.get(i), false, false);
             if (!r44Var.k1.contains(document) && !r44Var.l1.contains(document)) {
                 z = false;
             }
-            r8bVar.setRecent(z);
+            q8bVar.setRecent(z);
             return;
         }
         Integer num = null;
@@ -344,12 +344,12 @@ public final class m44 extends lc9 {
             }
         }
         if (i2 == 2) {
-            o9b o9bVar = (o9b) view;
+            n9b n9bVar = (n9b) view;
             Object obj2 = sparseArray.get(i);
             if (!(obj2 instanceof TLRPC.TL_messages_stickerSet)) {
                 if (obj2 instanceof String) {
-                    o9bVar.a(0, (String) obj2);
-                    o9bVar.c(0, null);
+                    n9bVar.a(0, (String) obj2);
+                    n9bVar.c(0, null);
                     return;
                 }
                 return;
@@ -358,100 +358,100 @@ public final class m44 extends lc9 {
             if (!TextUtils.isEmpty(this.O) && this.G.containsKey(tL_messages_stickerSet)) {
                 TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
                 if (stickerSet != null) {
-                    o9bVar.a(0, stickerSet.title);
+                    n9bVar.a(0, stickerSet.title);
                 }
-                o9bVar.c(this.O.length(), tL_messages_stickerSet.set.short_name);
+                n9bVar.c(this.O.length(), tL_messages_stickerSet.set.short_name);
                 return;
             }
             Integer num2 = (Integer) this.H.get(tL_messages_stickerSet);
             TLRPC.StickerSet stickerSet2 = tL_messages_stickerSet.set;
             if (stickerSet2 != null && num2 != null) {
-                o9bVar.b(stickerSet2.title, 0, null, num2.intValue(), !TextUtils.isEmpty(this.O) ? this.O.length() : 0);
+                n9bVar.b(stickerSet2.title, 0, null, num2.intValue(), !TextUtils.isEmpty(this.O) ? this.O.length() : 0);
             }
-            o9bVar.c(0, null);
+            n9bVar.c(0, null);
             return;
         }
         if (i2 == 3) {
             TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) sparseArray.get(i);
-            ib4 ib4Var = (ib4) view;
+            hb4 hb4Var = (hb4) view;
             boolean z2 = longSparseArray2.indexOfKey(stickerSetCovered.set.id) >= 0;
             char c = longSparseArray.indexOfKey(stickerSetCovered.set.id) < 0 ? (char) 0 : (char) 1;
             if (z2) {
-                if (ib4Var.r) {
+                if (hb4Var.r) {
                     longSparseArray2.remove(stickerSetCovered.set.id);
                     z2 = false;
                 }
-                if (c != 0 && !ib4Var.r) {
+                if (c != 0 && !hb4Var.r) {
                     longSparseArray.remove(stickerSetCovered.set.id);
                 }
             }
-            ib4Var.b(z2, false);
+            hb4Var.b(z2, false);
             int z1 = TextUtils.isEmpty(this.O) ? -1 : ol.z1(stickerSetCovered.set.title, this.O);
             if (z1 >= 0) {
-                ib4Var.c(stickerSetCovered, false, false, z1, this.O.length(), false);
+                hb4Var.c(stickerSetCovered, false, false, z1, this.O.length(), false);
                 return;
             }
-            ib4Var.c(stickerSetCovered, false, false, 0, 0, false);
+            hb4Var.c(stickerSetCovered, false, false, 0, 0, false);
             if (TextUtils.isEmpty(this.O) || ol.z1(stickerSetCovered.set.short_name, this.O) != 0) {
                 return;
             }
-            ib4Var.d(this.O.length(), stickerSetCovered.set.short_name);
+            hb4Var.d(this.O.length(), stickerSetCovered.set.short_name);
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         r44 r44Var = this.R;
-        stb stbVar = r44Var.a2;
+        rtb rtbVar = r44Var.a2;
         boolean z = true;
         char c = 1;
         Context context = this.h;
         View view = null;
         switch (i) {
             case 0:
-                view = new i44(context, z, stbVar, c == true ? 1 : 0);
+                view = new i44(context, z, rtbVar, c == true ? 1 : 0);
                 break;
             case 1:
                 view = new w44(context);
                 break;
             case 2:
-                view = new o9b(this.h, false, false, r44Var.a2, r44Var.j2);
+                view = new n9b(this.h, false, false, r44Var.a2, r44Var.j2);
                 break;
             case 3:
-                ib4 ib4Var = new ib4(17, r44Var.a2, this.h, false, true);
-                ib4Var.setAddOnClickListener(new kj3(this, (byte) 8));
-                view = ib4Var;
+                hb4 hb4Var = new hb4(17, r44Var.a2, this.h, false, true);
+                hb4Var.setAddOnClickListener(new kj3(this, (byte) 8));
+                view = hb4Var;
                 break;
             case 4:
                 view = new View(context);
-                view.setLayoutParams(new bd9(-1, r44Var.c1));
+                view.setLayoutParams(new ad9(-1, r44Var.c1));
                 break;
             case 5:
                 gd gdVar = new gd((byte) 19, context, this);
                 ImageView imageView = new ImageView(context);
                 imageView.setScaleType(ImageView.ScaleType.CENTER);
                 imageView.setImageResource(R.drawable.stickers_empty);
-                int i2 = xtb.Df;
-                vub.s(imageView, i2, stbVar, PorterDuff.Mode.MULTIPLY);
+                int i2 = wtb.Df;
+                uub.s(imageView, i2, rtbVar, PorterDuff.Mode.MULTIPLY);
                 imageView.setTranslationY(-ol.M(24.0f));
-                gdVar.addView(imageView, tye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
+                gdVar.addView(imageView, sye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 28.0f));
                 TextView textView = new TextView(context);
-                jg4.u(16.0f, 2131747867, 1, textView, null);
-                vub.X(textView, i2, stbVar);
-                gdVar.addView(textView, tye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
-                gdVar.setLayoutParams(new bd9(-1, -2));
+                ig4.u(16.0f, 2131747867, 1, textView, null);
+                uub.X(textView, i2, rtbVar);
+                gdVar.addView(textView, sye.d(-2, -2.0f, 17, 0.0f, 42.0f, 0.0f, 9.0f));
+                gdVar.setLayoutParams(new ad9(-1, -2));
                 view = gdVar;
                 break;
             case 7:
-                bd9 bd9Var = new bd9(-1, ol.M(79.0f));
+                ad9 ad9Var = new ad9(-1, ol.M(79.0f));
                 view = this.c;
-                view.setLayoutParams(bd9Var);
+                view.setLayoutParams(ad9Var);
                 break;
             case 8:
                 view = new View(r44Var.getContext());
-                view.setLayoutParams(new bd9(-1, ol.M(68.0f)));
+                view.setLayoutParams(new ad9(-1, ol.M(68.0f)));
                 break;
         }
-        return new wb9(view);
+        return new vb9(view);
     }
 }

@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class o7f implements xv7 {
-    public static final o7f a = new o7f();
+public final class o7f {
+    public final String a;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    public o7f(String str) {
+        this.a = str;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        throw null;
+        return (obj instanceof o7f) && this.a.equals(((o7f) obj).a);
+    }
+
+    public final int hashCode() {
+        return ((((this.a.hashCode() ^ 1000003) * 1000003) ^ 1231) * 1000003) ^ 1;
+    }
+
+    public final String toString() {
+        return ig4.y("MLKitLoggingOptions{libraryName=", this.a, ", enableFirelog=true, firelogEventType=1}");
     }
 }

@@ -5,7 +5,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vw2 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class vw2 implements RequestDelegate {
                         ix2Var.getUserConfig().u(false);
                         ol.d3(new mw2(ix2Var, (byte) 7));
                         if (d21.a) {
-                            ve4.b("load contacts don't change");
+                            ue4.b("load contacts don't change");
                             break;
                         }
                     } else {
@@ -52,46 +52,46 @@ public final /* synthetic */ class vw2 implements RequestDelegate {
                 }
                 break;
             case 1:
-                vg6 vg6Var = (vg6) obj;
+                ug6 ug6Var = (ug6) obj;
                 if (tLObject != null) {
-                    ol.d3(new kg2(vg6Var, tLObject, this.b, (byte) 28));
+                    ol.d3(new kg2(ug6Var, tLObject, this.b, (byte) 28));
                     break;
                 }
                 break;
             case 2:
-                jh6 jh6Var = (jh6) obj;
+                ih6 ih6Var = (ih6) obj;
                 if (tL_error == null) {
-                    ol.d3(new kg2(jh6Var, this.b, tLObject, (byte) 1));
+                    ol.d3(new kg2(ih6Var, this.b, tLObject, (byte) 1));
                     break;
                 }
                 break;
             case 3:
-                ol.d3(new zt6(obj, (Object) tLObject, this.b, (byte) 24));
+                ol.d3(new yt6(obj, (Object) tLObject, this.b, (byte) 24));
                 break;
             case 4:
-                h3a h3aVar = (h3a) obj;
+                g3a g3aVar = (g3a) obj;
                 if (j != 0) {
-                    h3aVar.getMessagesStorage().r1(j);
+                    g3aVar.getMessagesStorage().r1(j);
                     break;
                 }
                 break;
             case 5:
-                dda ddaVar = (dda) obj;
+                cda cdaVar = (cda) obj;
                 if (tL_error == null) {
-                    ddaVar.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    cdaVar.getMessagesController().X3((TLRPC.Updates) tLObject, false);
                 }
                 if (j != 0) {
-                    ddaVar.getMessagesStorage().r1(j);
+                    cdaVar.getMessagesStorage().r1(j);
                     break;
                 }
                 break;
             case 6:
-                ol.d3(new ebb((xbb) obj, this.b, tLObject, (byte) 0));
+                ol.d3(new dbb((wbb) obj, this.b, tLObject, (byte) 0));
                 break;
             default:
-                q4c q4cVar = (q4c) obj;
-                q4cVar.getClass();
-                ol.d3(new ebb(q4cVar, this.b, tLObject, (byte) 7));
+                p4c p4cVar = (p4c) obj;
+                p4cVar.getClass();
+                ol.d3(new dbb(p4cVar, this.b, tLObject, (byte) 7));
                 break;
         }
     }

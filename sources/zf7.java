@@ -1,40 +1,37 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zf7 extends z71 {
-    public final /* synthetic */ zg7 e;
+    public final /* synthetic */ yg7 e;
 
-    public zf7(zg7 zg7Var) {
-        this.e = zg7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zf7(yg7 yg7Var) {
+        super(3600000);
+        this.e = yg7Var;
     }
 
     @Override // z71
-    public final boolean b(Object obj) {
-        return true;
-    }
-
-    @Override // z71
-    public final void e(int i, Object obj, jic jicVar) {
-        this.e.getMessagesStorage().a.c(new vf7(i, (f) jicVar, (byte) 1));
+    public final void e(int i, Object obj, iic iicVar) {
+        oj7.a0(i).a.c(new en3(i, iicVar, (byte) 28));
     }
 
     @Override // z71
     public final void f(int i, Object obj, long j, y71 y71Var) {
-        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
-        tL_messages_getAvailableEffects.hash = (int) j;
-        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new wf7(y71Var, (byte) 1));
+        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
+        getwebbrowsersettings.hash = j;
+        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new pc((byte) 0), new yw4((Object) y71Var, (byte) 21));
     }
 
     @Override // z71
     public final void g(int i, Object obj, Object obj2) {
-        pj7.a0(i).a.c(new en3(i, obj2, (byte) 27));
+        oj7.a0(i).a.c(new en3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
     }
 
     @Override // z71
-    public final void h(int i, long j) {
-        this.e.Y3.edit().putLong("effects_last_" + i, j).apply();
+    public final boolean j(Object obj) {
+        return false;
     }
 }

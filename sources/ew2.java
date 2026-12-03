@@ -4,29 +4,29 @@ import android.content.Context;
 import java.util.ArrayList;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ew2 extends v0a {
+public final class ew2 extends u0a {
     public final /* synthetic */ ContactsActivity L;
 
-    public ew2(ContactsActivity contactsActivity, Context context, am6 am6Var, boolean z, boolean z2, boolean z3) {
+    public ew2(ContactsActivity contactsActivity, Context context, zl6 zl6Var, boolean z, boolean z2, boolean z3) {
         this.L = contactsActivity;
         this.d = new ArrayList();
         this.e = new ArrayList();
         this.I = new ArrayList();
         this.c = context;
-        this.h = am6Var;
+        this.h = zl6Var;
         this.r = z;
         this.s = z2;
         this.y = 0L;
         this.w = z3;
         this.x = true;
-        c1a c1aVar = new c1a(true);
-        this.f = c1aVar;
-        c1aVar.a = new t0a(this);
+        b1a b1aVar = new b1a(true);
+        this.f = b1aVar;
+        b1aVar.a = new s0a(this);
     }
 
-    @Override // v0a
+    @Override // u0a
     public final void F() {
         if (this.E || this.f.e() || b() != 0) {
             return;

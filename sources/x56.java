@@ -1,47 +1,21 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
+import android.window.OnBackInvokedCallback;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class x56 implements OnBackAnimationCallback {
-    public boolean b;
-    public boolean e;
-    public final /* synthetic */ LaunchActivity f;
-    public final bo a = new bo((int[]) null);
-    public boolean c = false;
-    public boolean d = false;
+public final class x56 implements OnBackInvokedCallback {
+    public final /* synthetic */ LaunchActivity a;
 
     public x56(LaunchActivity launchActivity) {
-        this.f = launchActivity;
-    }
-
-    public final void onBackCancelled() {
-        ActionBarLayout actionBarLayout;
-        this.c = false;
-        this.d = false;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
-        if (ol.P1() || (actionBarLayout = this.f.p0) == null || !actionBarLayout.j1) {
-            return;
-        }
-        actionBarLayout.j1 = false;
-        actionBarLayout.d(true);
+        this.a = launchActivity;
     }
 
     public final void onBackInvoked() {
-        this.d = true;
-        if (this.b) {
-            this.a.e();
-            this.b = false;
-        }
         boolean P1 = ol.P1();
-        LaunchActivity launchActivity = this.f;
+        LaunchActivity launchActivity = this.a;
         if (P1) {
             launchActivity.onBackPressed();
             return;
@@ -57,37 +31,5 @@ public final class x56 implements OnBackAnimationCallback {
                 actionBarLayout.d(false);
             }
         }
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        ActionBarLayout actionBarLayout;
-        ActionBarLayout actionBarLayout2;
-        if (this.c && this.d) {
-            return;
-        }
-        float progress = backEvent.getProgress();
-        boolean z = this.e;
-        LaunchActivity launchActivity = this.f;
-        if (!z && progress > 0.015f) {
-            this.e = true;
-            if (!ol.P1() && launchActivity.d0(false) && (actionBarLayout2 = launchActivity.p0) != null && actionBarLayout2.H(backEvent.getTouchX(), backEvent.getTouchY()) && !this.b) {
-                this.a.d();
-                this.b = true;
-            }
-        }
-        float max = Math.max(0.0f, progress - 0.015f) / 0.985f;
-        if (ol.P1() || (actionBarLayout = launchActivity.p0) == null || !actionBarLayout.j1) {
-            return;
-        }
-        float interpolation = j63.l.getInterpolation(max) * ol.M(56.0f);
-        actionBarLayout.l1 = max > 0.0f;
-        actionBarLayout.s.setTranslationX(interpolation);
-        actionBarLayout.setInnerTranslationX(interpolation);
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        this.c = true;
-        this.d = false;
-        this.e = false;
     }
 }

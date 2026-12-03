@@ -1,229 +1,126 @@
 // default package
 
 import android.hardware.camera2.CameraCaptureSession;
-import android.hardware.camera2.CameraDevice;
 import android.hardware.camera2.CaptureRequest;
-import android.os.Handler;
-import android.util.Size;
-import android.view.Surface;
+import android.hardware.camera2.CaptureResult;
+import android.hardware.camera2.TotalCaptureResult;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class us9 extends CameraCaptureSession.StateCallback {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ at9 b;
+public final class us9 extends CameraCaptureSession.CaptureCallback {
+    public final /* synthetic */ zs9 a;
 
-    public /* synthetic */ us9(at9 at9Var, byte b) {
-        this.a = b;
-        this.b = at9Var;
+    public us9(zs9 zs9Var) {
+        this.a = zs9Var;
     }
 
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onClosed(CameraCaptureSession cameraCaptureSession) {
-        byte b = this.a;
-        at9 at9Var = this.b;
-        switch (b) {
-            case 0:
-                if (at9Var.A == cameraCaptureSession) {
-                    at9Var.A = null;
-                    at9Var.C = null;
-                    at9Var.m0 = false;
-                    break;
-                }
-                break;
-            default:
-                if (at9Var.z == cameraCaptureSession) {
-                    at9Var.z = null;
-                    at9Var.B = null;
-                    at9Var.P = false;
-                    at9Var.j.b("capture session closed");
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onConfigureFailed(CameraCaptureSession cameraCaptureSession) {
-        switch (this.a) {
-            case 0:
-                cameraCaptureSession.close();
-                at9 at9Var = this.b;
-                if (at9Var.k0 && at9Var.o0 != null && cameraCaptureSession.getDevice() == at9Var.o0) {
-                    at9Var.y("standby session configuration failed", null, true);
-                    break;
-                }
-                break;
-            default:
-                cameraCaptureSession.close();
-                at9 at9Var2 = this.b;
-                if (at9Var2.y != null) {
-                    CameraDevice device = cameraCaptureSession.getDevice();
-                    at9 at9Var3 = this.b;
-                    if (device == at9Var3.y) {
-                        if (at9Var3.z == cameraCaptureSession) {
-                            at9Var3.z = null;
-                            at9Var3.B = null;
-                        }
-                        if (at9Var3.U) {
-                            at9 at9Var4 = this.b;
-                            if (at9Var4.y != null && !at9Var4.Y) {
-                                at9 at9Var5 = this.b;
-                                if (!at9Var5.k0) {
-                                    if (at9Var5.I != ou9.c) {
-                                        at9Var5.M(new IllegalStateException("Camera capture session configuration failed"));
-                                        break;
-                                    } else {
-                                        at9Var5.z("60 fps session configuration failed", null);
-                                        break;
-                                    }
-                                } else {
-                                    at9Var5.y("active session configuration failed", null, false);
-                                    break;
-                                }
-                            }
-                        }
-                        this.b.j.b("stale capture session configuration failure ignored");
-                        break;
+    @Override // android.hardware.camera2.CameraCaptureSession.CaptureCallback
+    public final void onCaptureCompleted(CameraCaptureSession cameraCaptureSession, CaptureRequest captureRequest, TotalCaptureResult totalCaptureResult) {
+        int i;
+        zs9 zs9Var = this.a;
+        dt9 dt9Var = zs9Var.j;
+        if (cameraCaptureSession == zs9Var.z) {
+            if (zs9Var.P) {
+                Object tag = captureRequest.getTag();
+                if ((tag instanceof Integer) && ((Integer) tag).intValue() == zs9Var.T) {
+                    zs9Var.Q++;
+                    Integer num = (Integer) totalCaptureResult.get(CaptureResult.FLASH_MODE);
+                    Integer num2 = (Integer) totalCaptureResult.get(CaptureResult.FLASH_STATE);
+                    boolean z = !zs9Var.O ? !(num == null || num.intValue() == 0) : !(num != null && num.intValue() == 2);
+                    boolean z2 = !zs9Var.O || num2 == null || num2.intValue() == 3 || num2.intValue() == 4;
+                    if (z && z2) {
+                        dt9Var.b("torch result confirmed: enabled=" + zs9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", frames=" + zs9Var.Q + ", retries=" + zs9Var.R);
+                        zs9Var.P = false;
                     } else {
-                        at9Var2 = at9Var3;
-                    }
-                }
-                at9Var2.j.b("stale capture session configuration failure ignored: id=" + cameraCaptureSession.getDevice().getId());
-                break;
-        }
-    }
-
-    @Override // android.hardware.camera2.CameraCaptureSession.StateCallback
-    public final void onConfigured(CameraCaptureSession cameraCaptureSession) {
-        Surface surface;
-        xs9 xs9Var;
-        String str;
-        switch (this.a) {
-            case 0:
-                if (this.b.U) {
-                    at9 at9Var = this.b;
-                    if (at9Var.k0 && at9Var.o0 != null) {
-                        CameraDevice device = cameraCaptureSession.getDevice();
-                        at9 at9Var2 = this.b;
-                        CameraDevice cameraDevice = at9Var2.o0;
-                        if (device == cameraDevice && (surface = at9Var2.u) != null && (xs9Var = at9Var2.p0) != null) {
-                            try {
-                                at9Var2.A = cameraCaptureSession;
-                                at9Var2.C = at9Var2.u(cameraDevice, surface, xs9Var, false, true);
-                                CaptureRequest build = this.b.C.build();
-                                at9 at9Var3 = this.b;
-                                cameraCaptureSession.setRepeatingRequest(build, at9Var3.r1, at9Var3.n);
-                                at9 at9Var4 = this.b;
-                                at9Var4.m0 = true;
-                                at9Var4.j.b("standby capture session configured: id=" + cameraCaptureSession.getDevice().getId() + ", elapsedMs=" + at9.x(this.b.E0));
-                                this.b.n();
-                                return;
-                            } catch (Exception e) {
-                                this.b.y("standby request submission failed", e, true);
-                                return;
-                            }
+                        int i2 = zs9Var.Q;
+                        if (i2 == 3 && (i = zs9Var.R) == 0) {
+                            zs9Var.R = i + 1;
+                            zs9Var.Q = 0;
+                            dt9Var.b("torch result not applied; rebuilding request: enabled=" + zs9Var.O + ", resultMode=" + num + ", flashState=" + num2);
+                            zs9Var.a();
+                        } else if (i2 >= 6) {
+                            dt9Var.b("torch result failed: enabled=" + zs9Var.O + ", resultMode=" + num + ", flashState=" + num2 + ", retries=" + zs9Var.R);
+                            zs9Var.P = false;
                         }
                     }
                 }
-                this.b.j.b("stale standby capture session ignored: id=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
+            }
+            Long l = (Long) totalCaptureResult.get(CaptureResult.SENSOR_TIMESTAMP);
+            if (l == null || l.longValue() <= zs9Var.W0) {
                 return;
-            default:
-                if (this.b.U && this.b.y != null) {
-                    CameraDevice device2 = cameraCaptureSession.getDevice();
-                    at9 at9Var5 = this.b;
-                    CameraDevice cameraDevice2 = at9Var5.y;
-                    if (device2 == cameraDevice2) {
-                        at9Var5.z = cameraCaptureSession;
-                        try {
-                            at9Var5.F = at9Var5.G;
-                            if (cameraDevice2 == null || at9Var5.t == null) {
-                                throw new IllegalStateException("Camera request surfaces are unavailable");
-                            }
-                            at9Var5.B = at9Var5.u(cameraDevice2, at9Var5.t, at9Var5.g(), true, true);
-                            jt9 jt9Var = this.b.v;
-                            if (jt9Var != null) {
-                                Handler handler = jt9Var.u;
-                                if (jt9Var.r0 && handler != null) {
-                                    handler.post(new gt9(jt9Var, (byte) 0));
-                                }
-                            }
-                            at9 at9Var6 = this.b;
-                            boolean z = at9Var6.k0 && at9Var6.q0 != null;
-                            boolean z2 = at9Var6.W && !z;
-                            CameraCaptureSession cameraCaptureSession2 = at9Var6.z;
-                            CaptureRequest.Builder builder = at9Var6.B;
-                            if (cameraCaptureSession2 != null && builder != null) {
-                                cameraCaptureSession2.setRepeatingRequest(builder.build(), at9Var6.r1, at9Var6.n);
-                            }
-                            at9 at9Var7 = this.b;
-                            if (at9Var7.k0) {
-                                at9Var7.l0 = true;
-                            }
-                            if (!z) {
-                                at9Var7.W = false;
-                            }
-                            if (z2) {
-                                at9Var7.V = false;
-                            }
-                            at9Var7.X = z2;
-                            et9 et9Var = this.b.j;
-                            StringBuilder sb = new StringBuilder("capture session configured: facing=");
-                            sb.append(this.b.F);
-                            sb.append(", fpsRange=");
-                            sb.append(this.b.J);
-                            sb.append(", elapsedMs=");
-                            sb.append(at9.x(this.b.E0));
-                            sb.append(", segmentElapsedMs=");
-                            sb.append(at9.x(this.b.C0));
-                            if (z2) {
-                                str = ", switchPath=SEQUENTIAL, switchElapsedMs=" + at9.x(this.b.F0);
-                            } else {
-                                str = "";
-                            }
-                            sb.append(str);
-                            et9Var.b(sb.toString());
-                            at9 at9Var8 = this.b;
-                            at9Var8.c.post(new ps9(at9Var8, (byte) 4));
-                            at9 at9Var9 = this.b;
-                            yc9 yc9Var = at9Var9.k;
-                            mu9 mu9Var = at9Var9.F;
-                            nu9 nu9Var = at9Var9.H;
-                            ou9 ou9Var = at9Var9.I;
-                            Size size = at9Var9.q;
-                            at9 at9Var10 = this.b;
-                            ((tu9) yc9Var.b).i.post(new sv6((Object) yc9Var, (Object) new ws9(mu9Var, nu9Var, ou9Var, size, at9Var10.N, at9Var10.E()), z2, (byte) 20));
-                            at9 at9Var11 = this.b;
-                            if (z) {
-                                at9Var11.n();
-                                return;
-                            }
-                            mu9 mu9Var2 = at9Var11.E;
-                            at9 at9Var12 = this.b;
-                            if (mu9Var2 != at9Var12.F) {
-                                at9Var12.Y(at9Var12.E);
-                                return;
-                            }
-                            return;
-                        } catch (Exception e2) {
-                            at9 at9Var13 = this.b;
-                            if (at9Var13.k0) {
-                                at9Var13.y("active request submission failed", e2, false);
-                                return;
-                            } else if (at9Var13.I == ou9.c) {
-                                at9Var13.z("60 fps request submission rejected", e2);
-                                return;
-                            } else {
-                                at9Var13.M(e2);
-                                return;
-                            }
-                        }
-                    }
+            }
+            long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+            if (zs9Var.V0 == 0) {
+                zs9Var.V0 = l.longValue();
+                zs9Var.X0 = 1L;
+            } else {
+                long longValue = l.longValue() - zs9Var.W0;
+                zs9Var.Z0++;
+                zs9Var.a1 += longValue;
+                double d = longValue;
+                zs9Var.b1 = (d * d) + zs9Var.b1;
+                long j = zs9Var.c1;
+                if (j == 0 || longValue < j) {
+                    zs9Var.c1 = longValue;
                 }
-                this.b.j.b("stale capture session ignored: deviceId=" + cameraCaptureSession.getDevice().getId());
-                cameraCaptureSession.close();
-                return;
+                zs9Var.d1 = Math.max(zs9Var.d1, longValue);
+                if (longValue > 50000000) {
+                    zs9Var.e1++;
+                }
+                if (longValue > 100000000) {
+                    zs9Var.f1++;
+                }
+                zs9Var.X0++;
+            }
+            long j2 = zs9Var.Y0;
+            if (j2 != 0) {
+                long j3 = elapsedRealtimeNanos - j2;
+                zs9Var.g1++;
+                zs9Var.h1 += j3;
+                zs9Var.i1 = Math.max(zs9Var.i1, j3);
+            }
+            zs9Var.Y0 = elapsedRealtimeNanos;
+            zs9Var.W0 = l.longValue();
+            long longValue2 = l.longValue() - zs9Var.V0;
+            if (longValue2 >= 3000000000L) {
+                float f = ((zs9Var.X0 - 1) * 1.0E9f) / longValue2;
+                nu9 nu9Var = zs9Var.I;
+                byte b = nu9Var == null ? (byte) 0 : nu9Var.a;
+                StringBuilder sb = new StringBuilder("camera capture rate: measuredFps=");
+                sb.append(f);
+                sb.append(", requestedFps=");
+                sb.append((int) zs9Var.h.a);
+                sb.append(", activeFps=");
+                sb.append(b == 0 ? "unknown" : Integer.valueOf(b));
+                sb.append(", targetMet=");
+                sb.append(b == 0 || f >= ((float) b) * 0.85f);
+                sb.append(", fpsRange=");
+                sb.append(zs9Var.J);
+                sb.append(", sensorIntervalMs={avg=");
+                sb.append(zs9.d(zs9Var.a1, zs9Var.Z0));
+                sb.append(", min=");
+                sb.append(zs9Var.c1 / 1000000.0f);
+                sb.append(", max=");
+                sb.append(zs9Var.d1 / 1000000.0f);
+                sb.append(", jitter=");
+                sb.append(zs9.U(zs9Var.b1, zs9Var.a1, zs9Var.Z0));
+                sb.append("}, sensorGaps={over50ms=");
+                sb.append(zs9Var.e1);
+                sb.append(", over100ms=");
+                sb.append(zs9Var.f1);
+                sb.append("}, callbackIntervalMs={avg=");
+                sb.append(zs9.d(zs9Var.h1, zs9Var.g1));
+                sb.append(", max=");
+                sb.append(zs9Var.i1 / 1000000.0f);
+                sb.append("}");
+                dt9Var.b(sb.toString());
+                zs9Var.N();
+                zs9Var.V0 = l.longValue();
+                zs9Var.W0 = l.longValue();
+                zs9Var.X0 = 1L;
+                zs9Var.Y0 = elapsedRealtimeNanos;
+            }
         }
     }
 }

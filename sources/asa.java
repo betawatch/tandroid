@@ -1,192 +1,92 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicInteger;
-import org.telegram.tgnet.TLObject;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class asa implements iv5 {
-    public final zn7 a = new zn7();
-    public final sfd b = new sfd((byte) 7);
-    public final v59 c = new v59(new zra(2, null), 6);
+public final class asa implements ea4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public int d;
+    public byte e;
+    public ga4 f;
+    public u7c g;
 
-    public asa(String str) {
+    public asa(int i, int i2, String str) {
+        this.a = i;
+        this.b = i2;
+        this.c = str;
     }
 
-    @Override // iv5
-    public final Object a(ma3 ma3Var) {
-        return new Integer(((AtomicInteger) this.b.a).incrementAndGet());
-    }
-
-    @Override // iv5
-    public final Object b(wy2 wy2Var) {
-        return new Integer(((AtomicInteger) this.b.a).get());
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x005a, code lost:
-    
-        if (r8 != r5) goto L23;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x005c, code lost:
-    
-        return r5;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004e, code lost:
-    
-        if (r8 != r5) goto L20;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x0023  */
-    /* JADX WARN: Type inference failed for: r6v0, types: [asa] */
-    /* JADX WARN: Type inference failed for: r6v1 */
-    /* JADX WARN: Type inference failed for: r6v6, types: [zn7] */
-    @Override // iv5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object c(mu4 mu4Var, wy2 wy2Var) {
-        xra xraVar;
-        int i;
-        Object obj;
-        Object obj2;
-        try {
-            if (wy2Var instanceof xra) {
-                xraVar = (xra) wy2Var;
-                int i2 = xraVar.e;
-                if ((i2 & TLObject.FLAG_31) != 0) {
-                    xraVar.e = i2 - TLObject.FLAG_31;
-                    Object obj3 = xraVar.c;
-                    i = xraVar.e;
-                    sz2 sz2Var = sz2.a;
-                    if (i != 0) {
-                        k4f.b(obj3);
-                        xraVar.a = mu4Var;
-                        zn7 zn7Var = this.a;
-                        xraVar.b = zn7Var;
-                        xraVar.e = 1;
-                        Object d = zn7Var.d(xraVar);
-                        obj = zn7Var;
-                    } else {
-                        if (i != 1) {
-                            if (i != 2) {
-                                knb.g("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            Object obj4 = (xn7) xraVar.a;
-                            k4f.b(obj3);
-                            obj2 = obj4;
-                            return obj3;
-                        }
-                        Object obj5 = xraVar.b;
-                        mu4Var = (mu4) xraVar.a;
-                        k4f.b(obj3);
-                        obj = obj5;
-                    }
-                    xraVar.a = obj;
-                    xraVar.b = null;
-                    xraVar.e = 2;
-                    obj3 = mu4Var.invoke(xraVar);
-                    obj2 = obj;
-                }
+    @Override // ea4
+    public final int b(fa4 fa4Var, t21 t21Var) {
+        byte b = this.e;
+        if (b != 1) {
+            if (b == 2) {
+                return -1;
             }
-            if (i != 0) {
-            }
-            xraVar.a = obj;
-            xraVar.b = null;
-            xraVar.e = 2;
-            obj3 = mu4Var.invoke(xraVar);
-            obj2 = obj;
-        } finally {
-            ((zn7) this).f(null);
+            jnb.c();
+            return 0;
         }
-        xraVar = new xra(this, wy2Var);
-        Object obj32 = xraVar.c;
-        i = xraVar.e;
-        sz2 sz2Var2 = sz2.a;
+        u7c u7cVar = this.g;
+        u7cVar.getClass();
+        int f = u7cVar.f(fa4Var, 1024, true);
+        if (f != -1) {
+            this.d += f;
+            return 0;
+        }
+        this.e = (byte) 2;
+        this.g.a(0L, 1, this.d, 0, null);
+        this.d = 0;
+        return 0;
     }
 
-    @Override // iv5
-    public final fp4 d() {
-        return this.c;
+    @Override // ea4
+    public final boolean c(fa4 fa4Var) {
+        int i = this.b;
+        int i2 = this.a;
+        v2f.p((i2 == -1 || i == -1) ? false : true);
+        c38 c38Var = new c38(i);
+        ((bd3) fa4Var).d(c38Var.a, 0, i, false);
+        return c38Var.H() == i2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0054  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x005f  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0032  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0020  */
-    @Override // iv5
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object e(av4 av4Var, wy2 wy2Var) {
-        yra yraVar;
-        int i;
-        zn7 zn7Var;
-        boolean z;
-        Throwable th;
-        if (wy2Var instanceof yra) {
-            yraVar = (yra) wy2Var;
-            int i2 = yraVar.e;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                yraVar.e = i2 - TLObject.FLAG_31;
-                Object obj = yraVar.c;
-                i = yraVar.e;
-                if (i != 0) {
-                    k4f.b(obj);
-                    zn7 zn7Var2 = this.a;
-                    boolean e = zn7Var2.e();
-                    try {
-                        Object valueOf = Boolean.valueOf(e);
-                        yraVar.a = zn7Var2;
-                        yraVar.b = e;
-                        yraVar.e = 1;
-                        Object invoke = av4Var.invoke(valueOf, yraVar);
-                        Object obj2 = sz2.a;
-                        if (invoke == obj2) {
-                            return obj2;
-                        }
-                        zn7Var = zn7Var2;
-                        z = e;
-                        obj = invoke;
-                    } catch (Throwable th2) {
-                        zn7Var = zn7Var2;
-                        z = e;
-                        th = th2;
-                        if (z) {
-                            zn7Var.f(null);
-                        }
-                        throw th;
-                    }
-                } else {
-                    if (i != 1) {
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    z = yraVar.b;
-                    zn7Var = yraVar.a;
-                    try {
-                        k4f.b(obj);
-                    } catch (Throwable th3) {
-                        th = th3;
-                        if (z) {
-                        }
-                        throw th;
-                    }
-                }
-                if (z) {
-                    zn7Var.f(null);
-                }
-                return obj;
-            }
+    @Override // ea4
+    public final void d(long j, long j2) {
+        if (j == 0 || this.e == 1) {
+            this.e = (byte) 1;
+            this.d = 0;
         }
-        yraVar = new yra(this, wy2Var);
-        Object obj3 = yraVar.c;
-        i = yraVar.e;
-        if (i != 0) {
-        }
-        if (z) {
-        }
-        return obj3;
+    }
+
+    @Override // ea4
+    public final List e() {
+        gs5 gs5Var = is5.b;
+        return se9.e;
+    }
+
+    @Override // ea4
+    public final void f(ga4 ga4Var) {
+        this.f = ga4Var;
+        u7c e0 = ga4Var.e0(1024, 4);
+        this.g = e0;
+        br4 br4Var = new br4();
+        String str = this.c;
+        br4Var.r = ik7.n(str);
+        br4Var.s = ik7.n(str);
+        ttb.v(br4Var, e0);
+        this.f.B();
+        this.f.m0(new csa());
+        this.e = (byte) 1;
+    }
+
+    @Override // ea4
+    public final ea4 a() {
+        return this;
+    }
+
+    @Override // ea4
+    public final void release() {
     }
 }

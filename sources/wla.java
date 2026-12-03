@@ -1,86 +1,55 @@
 // default package
 
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class wla extends r94 {
-    public final gsa X;
-    public final /* synthetic */ vla Y;
-    public final /* synthetic */ uoa Z;
+public final class wla extends kp {
+    public final /* synthetic */ ula c;
+    public final /* synthetic */ toa d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wla(uoa uoaVar, vla vlaVar) {
-        super(100, false);
-        this.Z = uoaVar;
-        this.Y = vlaVar;
-        this.X = new gsa();
+    public wla(toa toaVar, ula ulaVar) {
+        this.d = toaVar;
+        this.c = ulaVar;
     }
 
-    @Override // r94
-    public final gsa B1(int i) {
-        int i2;
-        int i3;
-        sc9 adapter = this.Y.h.getAdapter();
-        uoa uoaVar = this.Z;
-        joa[] joaVarArr = uoaVar.w1;
-        TLRPC.Document F0 = (adapter != uoaVar.R || joaVarArr[5].a.isEmpty()) ? null : ((t87) joaVarArr[5].a.get(i)).F0();
-        gsa gsaVar = this.X;
-        gsaVar.b = 100.0f;
-        gsaVar.a = 100.0f;
-        if (F0 != null) {
-            TLRPC.PhotoSize x = qe4.x(F0.thumbs, 90, false, null, false);
-            if (x != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
-                gsaVar.a = i2;
-                gsaVar.b = i3;
-            }
-            ArrayList<TLRPC.DocumentAttribute> arrayList = F0.attributes;
-            for (int i4 = 0; i4 < arrayList.size(); i4++) {
-                TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
-                if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    gsaVar.a = documentAttribute.w;
-                    gsaVar.b = documentAttribute.h;
-                    break;
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x003a, code lost:
+    
+        if (r4.getAdapter().d(r9) != 2) goto L11;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:4:0x0020, code lost:
+    
+        if (r4.d(r9) == 2) goto L21;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x003c, code lost:
+    
+        r1 = 1;
+     */
+    @Override // kp
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int i(int i) {
+        toa toaVar = this.d;
+        int[] iArr = toaVar.p1;
+        ina inaVar = toaVar.R;
+        ula ulaVar = this.c;
+        int i2 = iArr[toa.j0(ulaVar.F) ? 1 : 0];
+        rc9 adapter = ulaVar.h.getAdapter();
+        zma zmaVar = toaVar.K;
+        if (adapter != zmaVar) {
+            int x1 = toaVar.x1(ulaVar.h.getAdapter());
+            xla xlaVar = ulaVar.h;
+            if (x1 == -1) {
+                if (xlaVar.getAdapter() != inaVar) {
+                    i2 = ulaVar.x.J;
+                } else if (ulaVar.h.getAdapter() == inaVar && toaVar.w1[5].a.isEmpty()) {
+                    i2 = ulaVar.x.J;
+                } else {
+                    vla vlaVar = ulaVar.x;
+                    vlaVar.z1();
+                    i2 = vlaVar.R.get(i);
                 }
             }
         }
-        return gsaVar;
-    }
-
-    @Override // m95, ad9
-    public final void S(dj2 dj2Var, md9 md9Var, View view, v4 v4Var) {
-        super.S(dj2Var, md9Var, view, v4Var);
-        AccessibilityNodeInfo accessibilityNodeInfo = v4Var.a;
-        AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo = accessibilityNodeInfo.getCollectionItemInfo();
-        uu2 uu2Var = collectionItemInfo != null ? new uu2(collectionItemInfo) : null;
-        if (uu2Var != null) {
-            AccessibilityNodeInfo.CollectionItemInfo collectionItemInfo2 = (AccessibilityNodeInfo.CollectionItemInfo) uu2Var.a;
-            if (collectionItemInfo2.isHeading()) {
-                accessibilityNodeInfo.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo2.getRowIndex(), collectionItemInfo2.getRowSpan(), collectionItemInfo2.getColumnIndex(), collectionItemInfo2.getColumnSpan(), false));
-            }
-        }
-    }
-
-    @Override // v86
-    public final void y0(md9 md9Var, int[] iArr) {
-        super.y0(md9Var, iArr);
-        vla vlaVar = this.Y;
-        int i = vlaVar.F;
-        if (i == 0 || uoa.j0(i)) {
-            iArr[1] = Math.max(iArr[1], zoa.a(1) << 1);
-        } else if (vlaVar.F == 1) {
-            iArr[1] = Math.max(iArr[1], ol.M(56.0f) << 1);
-        }
-    }
-
-    @Override // ad9
-    public final int z() {
-        if (this.Y.h.getAdapter() != this.Z.R) {
-            return 0;
-        }
-        return A();
+        return Math.min(i2, ulaVar.x.J);
     }
 }

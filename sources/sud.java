@@ -1,25 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class sud {
-    public static final sud c;
-    public static final sud d;
-    public final boolean a;
-    public final RuntimeException b;
+public final class sud implements Runnable {
+    public final b0e a;
+    public final hyd b;
 
-    static {
-        if (kvd.f) {
-            d = null;
-            c = null;
-        } else {
-            d = new sud(false, null);
-            c = new sud(true, null);
-        }
+    public sud(b0e b0eVar, hyd hydVar) {
+        this.a = b0eVar;
+        this.b = hydVar;
     }
 
-    public sud(boolean z, RuntimeException runtimeException) {
-        this.a = z;
-        this.b = runtimeException;
+    @Override // java.lang.Runnable
+    public final void run() {
+        if (this.a.a == this) {
+            hyd hydVar = this.b;
+            if (jvd.h.f(this.a, this, b0e.h(hydVar))) {
+                b0e.j(this.a);
+            }
+        }
     }
 }

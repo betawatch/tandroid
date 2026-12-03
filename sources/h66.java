@@ -1,35 +1,9 @@
 // default package
 
-import j$.util.DesugarCollections;
-import j$.util.concurrent.ConcurrentHashMap;
-import java.util.Collections;
-import java.util.Iterator;
-import java.util.Set;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class h66 implements f29 {
-    public volatile Set a;
-    public volatile Set b;
-
-    public final synchronized void a() {
-        Iterator it = this.a.iterator();
-        while (it.hasNext()) {
-            this.b.add(((f29) it.next()).get());
-        }
-        this.a = null;
-    }
-
-    @Override // f29
-    public final Object get() {
-        if (this.b == null) {
-            synchronized (this) {
-                if (this.b == null) {
-                    this.b = Collections.newSetFromMap(new ConcurrentHashMap());
-                    a();
-                }
-            }
-        }
-        return DesugarCollections.unmodifiableSet(this.b);
-    }
+public interface h66 extends List {
+    Object a();
 }

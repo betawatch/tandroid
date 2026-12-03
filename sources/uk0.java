@@ -6,9 +6,9 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class uk0 extends ora {
+public final class uk0 extends nra {
     public final Context r;
     public final int s;
 
@@ -18,7 +18,7 @@ public final class uk0 extends ora {
         this.s = -1;
     }
 
-    @Override // ora
+    @Override // nra
     public final tb3 g() {
         return new sk0(this);
     }
@@ -28,28 +28,28 @@ public final class uk0 extends ora {
         return "BitmapFactoryImageDecoder";
     }
 
-    @Override // ora
+    @Override // nra
     public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
         sk0 sk0Var = (sk0) tb3Var;
         ByteBuffer byteBuffer = rb3Var.c;
         byteBuffer.getClass();
-        w2f.p(byteBuffer.hasArray());
-        w2f.f(byteBuffer.arrayOffset() == 0);
+        v2f.p(byteBuffer.hasArray());
+        v2f.f(byteBuffer.arrayOffset() == 0);
         try {
             int i = this.s;
             if (i == -1) {
                 Context context = this.r;
                 if (context != null) {
-                    Point y = hic.y(context);
+                    Point y = gic.y(context);
                     int i2 = y.x;
                     int i3 = y.y;
-                    dr4 dr4Var = rb3Var.a;
-                    if (dr4Var != null) {
-                        int i4 = dr4Var.V;
+                    cr4 cr4Var = rb3Var.a;
+                    if (cr4Var != null) {
+                        int i4 = cr4Var.V;
                         if (i4 != -1) {
                             i2 *= i4;
                         }
-                        int i5 = dr4Var.W;
+                        int i5 = cr4Var.W;
                         if (i5 != -1) {
                             i3 *= i5;
                         }
@@ -62,10 +62,10 @@ public final class uk0 extends ora {
             sk0Var.a = uy.h(byteBuffer.remaining(), i, byteBuffer.array());
             sk0Var.timeUs = rb3Var.e;
             return null;
-        } catch (g38 e) {
-            return new zp5("Could not decode image data with BitmapFactory.", e);
+        } catch (f38 e) {
+            return new yp5("Could not decode image data with BitmapFactory.", e);
         } catch (IOException e2) {
-            return new zp5(e2);
+            return new yp5(e2);
         }
     }
 }

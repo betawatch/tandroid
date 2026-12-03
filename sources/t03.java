@@ -3,7 +3,7 @@
 import android.util.Log;
 import java.util.concurrent.Callable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class t03 implements Callable {
     public final /* synthetic */ long a;
@@ -16,8 +16,8 @@ public final class t03 implements Callable {
 
     @Override // java.util.concurrent.Callable
     public final Object call() {
-        ny6.j(1, "fatal").putLong("timestamp", this.a);
-        ((kj5) this.b.k.a.a).getClass();
+        my6.j(1, "fatal").putLong("timestamp", this.a);
+        ((jj5) this.b.k.a.a).getClass();
         if (Log.isLoggable("FirebaseCrashlytics", 3)) {
             Log.d("FirebaseCrashlytics", "Skipping logging Crashlytics event to Firebase, no Firebase Analytics", null);
         }

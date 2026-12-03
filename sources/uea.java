@@ -1,69 +1,35 @@
 // default package
 
-import android.os.Bundle;
-import android.text.TextUtils;
 import j$.util.Objects;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class uea {
-    public static final te9 d;
-    public static final te9 e;
-    public static final te9 f;
-    public static final te9 g;
-    public static final String h;
-    public static final String i;
-    public static final String j;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+    public static final uea b = new uea(new HashSet());
+    public static final String c;
+    public final us5 a;
 
     static {
-        hs5 hs5Var = js5.b;
-        te9 te9Var = te9.e;
-        d = te9Var;
-        e = js5.u(40010);
-        Object[] objArr = {50000, 50001, 50002, 50003, 50004, 50005, 50006};
-        m1f.a(7, objArr);
-        f = js5.o(7, objArr);
-        g = te9Var;
-        String str = hic.a;
-        h = "0";
-        i = "1";
-        j = "2";
+        String str = gic.a;
+        c = "0";
     }
 
-    public uea(int i2) {
-        w2f.e("commandCode shouldn't be COMMAND_CODE_CUSTOM", i2 != 0);
-        this.a = i2;
-        this.b = "";
-        this.c = Bundle.EMPTY;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(h, this.a);
-        bundle.putString(i, this.b);
-        bundle.putBundle(j, this.c);
-        return bundle;
+    public uea(HashSet hashSet) {
+        this.a = us5.q(hashSet);
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof uea)) {
-            return false;
+        if (this == obj) {
+            return true;
         }
-        uea ueaVar = (uea) obj;
-        return this.a == ueaVar.a && TextUtils.equals(this.b, ueaVar.b);
+        if (obj instanceof uea) {
+            return this.a.equals(((uea) obj).a);
+        }
+        return false;
     }
 
     public final int hashCode() {
-        return Objects.hash(this.b, Integer.valueOf(this.a));
-    }
-
-    public uea(String str, Bundle bundle) {
-        this.a = 0;
-        this.b = str;
-        bundle.getClass();
-        this.c = new Bundle(bundle);
+        return Objects.hash(this.a);
     }
 }

@@ -3,22 +3,22 @@
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class lj1 extends bg0 {
-    public fs5 i;
-    public fs5 j;
+    public es5 i;
+    public es5 j;
 
     @Override // m30
     public final void d(ByteBuffer byteBuffer) {
-        fs5 fs5Var = this.j;
-        fs5Var.getClass();
+        es5 es5Var = this.j;
+        es5Var.getClass();
         int position = byteBuffer.position();
         int limit = byteBuffer.limit();
         ByteBuffer l = l(((limit - position) / this.b.d) * this.c.d);
         while (position < limit) {
-            for (int i = 0; i < fs5Var.b; i++) {
-                int u = (hic.u(this.b.c) * fs5Var.b(i)) + position;
+            for (int i = 0; i < es5Var.b; i++) {
+                int u = (gic.u(this.b.c) * es5Var.b(i)) + position;
                 int i2 = this.b.c;
                 if (i2 != 2) {
                     if (i2 != 3) {
@@ -31,7 +31,7 @@ public final class lj1 extends bg0 {
                                                 if (i2 != 1879048192) {
                                                     if (i2 != 1895825408) {
                                                         if (i2 != 1912602624) {
-                                                            h7d.g(this.b.c, "Unexpected encoding: ");
+                                                            g7d.g(this.b.c, "Unexpected encoding: ");
                                                             return;
                                                         }
                                                     }
@@ -51,9 +51,9 @@ public final class lj1 extends bg0 {
                                 u += 2;
                             }
                             int i3 = ((((b << 24) & (-16777216)) | ((b2 << 16) & 16711680)) | ((byteBuffer.get(u) << 8) & 65280)) >> 8;
-                            w2f.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
-                            w2f.f(l.remaining() >= 3);
-                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & es7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & es7.d4 : (i3 & 16711680) >> 16));
+                            v2f.h(((-16777216) & i3) == 0 || (i3 & (-8388608)) == -8388608, "Value out of range of 24-bit integer: %s", Integer.toHexString(i3));
+                            v2f.f(l.remaining() >= 3);
+                            l.put((byte) (l.order() == byteOrder ? (i3 & 16711680) >> 16 : i3 & ds7.d4)).put((byte) ((65280 & i3) >> 8)).put((byte) (l.order() == byteOrder ? i3 & ds7.d4 : (i3 & 16711680) >> 16));
                         }
                         l.putFloat(byteBuffer.getFloat(u));
                     } else {
@@ -71,21 +71,21 @@ public final class lj1 extends bg0 {
     @Override // bg0
     public final i30 h(i30 i30Var) {
         int i = i30Var.c;
-        fs5 fs5Var = this.i;
-        if (fs5Var == null) {
+        es5 es5Var = this.i;
+        if (es5Var == null) {
             return i30.e;
         }
         int i2 = i30Var.b;
-        if (!hic.N(i)) {
+        if (!gic.N(i)) {
             throw new l30(i30Var);
         }
-        int i3 = fs5Var.b;
+        int i3 = es5Var.b;
         boolean z = i2 != i3;
         int i4 = 0;
         while (i4 < i3) {
-            int b = fs5Var.b(i4);
+            int b = es5Var.b(i4);
             if (b >= i2) {
-                throw new l30("Channel map (" + fs5Var + ") trying to access non-existent input channel.", i30Var);
+                throw new l30("Channel map (" + es5Var + ") trying to access non-existent input channel.", i30Var);
             }
             z |= b != i4;
             i4++;

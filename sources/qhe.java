@@ -1,38 +1,19 @@
 // default package
 
-import java.io.Serializable;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qhe extends ldf implements Serializable {
-    public final MessageDigest a;
-    public final int b;
-    public final boolean c;
-    public final String d;
+public final class qhe implements wv7 {
+    public static final qhe a = new qhe();
 
-    public qhe() {
-        boolean z;
-        try {
-            MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
-            this.a = messageDigest;
-            this.b = messageDigest.getDigestLength();
-            this.d = "Hashing.sha256()";
-            try {
-                messageDigest.clone();
-                z = true;
-            } catch (CloneNotSupportedException unused) {
-                z = false;
-            }
-            this.c = z;
-        } catch (NoSuchAlgorithmException e) {
-            b37.c(e);
-            throw null;
-        }
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)), 4)), 5)));
     }
 
-    public final String toString() {
-        return this.d;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

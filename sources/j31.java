@@ -6,7 +6,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class j31 extends FrameLayout {
     public final tm a;
@@ -50,11 +50,11 @@ public final class j31 extends FrameLayout {
         float currentTimeMillis = ((System.currentTimeMillis() - this.e) * 0.45f) % 5400.0f;
         float max = Math.max(0.0f, ((1520.0f * currentTimeMillis) / 5400.0f) - 20.0f);
         for (int i = 0; i < 4; i++) {
-            ya4 ya4Var = sj2.h;
-            ya4Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
-            max += ya4Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
+            xa4 xa4Var = sj2.h;
+            xa4Var.getInterpolation((currentTimeMillis - (i * 1350)) / 667.0f);
+            max += xa4Var.getInterpolation((currentTimeMillis - (r8 + 667)) / 667.0f) * 250.0f;
         }
-        int p1 = xtb.p1((1.0f - d) * 1.0f, -1);
+        int p1 = wtb.p1((1.0f - d) * 1.0f, -1);
         Paint paint = this.c;
         paint.setColor(p1);
         canvas.drawArc(rectF, (-90.0f) - max, Math.max(0.02f, e) * (-360.0f), false, paint);

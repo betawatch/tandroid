@@ -1,12 +1,78 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class et5 extends el0 {
-    public String g;
+public final class et5 implements j4a {
+    public final ld a;
+    public final ld b;
+    public long c;
 
-    @Override // ym6
-    public final void a(bxd bxdVar) {
-        bxdVar.j(this);
+    public et5(long j, long[] jArr, long[] jArr2) {
+        ld ldVar;
+        ld ldVar2;
+        v2f.f(jArr.length == jArr2.length);
+        int length = jArr2.length;
+        if (length <= 0 || jArr2[0] <= 0) {
+            ldVar = new ld(length, (byte) 9);
+            this.a = ldVar;
+            ldVar2 = new ld(length, (byte) 9);
+            this.b = ldVar2;
+        } else {
+            int i = length + 1;
+            ldVar = new ld(i, (byte) 9);
+            this.a = ldVar;
+            ldVar2 = new ld(i, (byte) 9);
+            this.b = ldVar2;
+            ldVar.Y(0L);
+            ldVar2.Y(0L);
+        }
+        ldVar.Z(jArr);
+        ldVar2.Z(jArr2);
+        this.c = j;
+    }
+
+    @Override // j4a
+    public final boolean c() {
+        return this.b.b > 0;
+    }
+
+    @Override // j4a
+    public final boolean d() {
+        return false;
+    }
+
+    @Override // j4a
+    public final i4a e(long j) {
+        ld ldVar = this.b;
+        if (ldVar.b == 0) {
+            l4a l4aVar = l4a.c;
+            return new i4a(l4aVar, l4aVar);
+        }
+        int c = gic.c(ldVar, j);
+        long i0 = ldVar.i0(c);
+        ld ldVar2 = this.a;
+        l4a l4aVar2 = new l4a(i0, ldVar2.i0(c));
+        if (i0 == j || c == ldVar.b - 1) {
+            return new i4a(l4aVar2, l4aVar2);
+        }
+        int i = c + 1;
+        return new i4a(l4aVar2, new l4a(ldVar.i0(i), ldVar2.i0(i)));
+    }
+
+    @Override // j4a
+    public final long h() {
+        return this.c;
+    }
+
+    public final void i(long j, long j2) {
+        ld ldVar = this.b;
+        int i = ldVar.b;
+        ld ldVar2 = this.a;
+        if (i == 0 && j > 0) {
+            ldVar2.Y(0L);
+            ldVar.Y(0L);
+        }
+        ldVar2.Y(j2);
+        ldVar.Y(j);
     }
 }

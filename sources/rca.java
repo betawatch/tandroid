@@ -4,19 +4,19 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class rca implements RequestDelegate {
-    public final /* synthetic */ TLRPC.TL_messages_initHistoryImport a;
-    public final /* synthetic */ uca b;
+    public final /* synthetic */ String a;
+    public final /* synthetic */ tca b;
 
-    public rca(uca ucaVar, TLRPC.TL_messages_initHistoryImport tL_messages_initHistoryImport) {
-        this.b = ucaVar;
-        this.a = tL_messages_initHistoryImport;
+    public rca(tca tcaVar, String str) {
+        this.b = tcaVar;
+        this.a = str;
     }
 
     @Override // org.telegram.tgnet.RequestDelegate
     public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ol.d3(new vu8((Object) this, tLObject, (Object) this.a, tL_error, (byte) 18));
+        ol.d3(new jca((Object) this, (Object) this.a, (byte) 1));
     }
 }

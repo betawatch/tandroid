@@ -1,21 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class xoe implements xv7 {
-    public static final xoe a = new xoe();
-    public static final ld4 b = new ld4("imageFormat", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("originalImageSize", z00.n(utb.p(qtd.class, new lrd(2))));
-    public static final ld4 d = new ld4("compressedImageSize", z00.n(utb.p(qtd.class, new lrd(3))));
-    public static final ld4 e = new ld4("isOdmlImage", z00.n(utb.p(qtd.class, new lrd(4))));
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 
-    @Override // o54
-    public final void a(Object obj, Object obj2) {
-        zef zefVar = (zef) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, zefVar.a);
-        yv7Var.a(c, zefVar.b);
-        yv7Var.a(d, null);
-        yv7Var.a(e, null);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class xoe {
+    protected int zza;
+
+    public static void a(List list, List list2) {
+        Charset charset = nze.a;
+        list.getClass();
+        if (list instanceof l2f) {
+            List zzd = ((l2f) list).zzd();
+            l2f l2fVar = (l2f) list2;
+            int size = list2.size();
+            for (Object obj : zzd) {
+                if (obj == null) {
+                    int size2 = l2fVar.size() - size;
+                    StringBuilder sb = new StringBuilder(37);
+                    sb.append("Element at index ");
+                    sb.append(size2);
+                    sb.append(" is null.");
+                    String sb2 = sb.toString();
+                    for (int size3 = l2fVar.size() - 1; size3 >= size; size3--) {
+                        l2fVar.remove(size3);
+                    }
+                    g7d.j(sb2);
+                    return;
+                }
+                if (obj instanceof zte) {
+                    l2fVar.e((zte) obj);
+                } else {
+                    l2fVar.add((String) obj);
+                }
+            }
+            return;
+        }
+        if (list instanceof f7f) {
+            list2.addAll(list);
+            return;
+        }
+        if ((list2 instanceof ArrayList) && (list instanceof Collection)) {
+            ((ArrayList) list2).ensureCapacity(list.size() + list2.size());
+        }
+        int size4 = list2.size();
+        for (Object obj2 : list) {
+            if (obj2 == null) {
+                int size5 = list2.size() - size4;
+                StringBuilder sb3 = new StringBuilder(37);
+                sb3.append("Element at index ");
+                sb3.append(size5);
+                sb3.append(" is null.");
+                String sb4 = sb3.toString();
+                for (int size6 = list2.size() - 1; size6 >= size4; size6--) {
+                    list2.remove(size6);
+                }
+                g7d.j(sb4);
+                return;
+            }
+            list2.add(obj2);
+        }
     }
+
+    public abstract void b(int i);
+
+    public abstract int c();
 }

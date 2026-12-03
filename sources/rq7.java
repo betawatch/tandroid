@@ -1,55 +1,20 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class rq7 extends Drawable {
-    public final Paint a;
-    public final RectF b;
-    public final float c;
-    public float d;
-    public final float e;
+public final class rq7 extends u86 {
+    public final /* synthetic */ int I;
+    public final /* synthetic */ sq7 J;
 
-    public rq7(float f, float f2, int i) {
-        Paint paint = new Paint(1);
-        this.a = paint;
-        this.b = new RectF();
-        paint.setColor(i);
-        this.c = f;
-        this.e = f2;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rq7(sq7 sq7Var, int i) {
+        super(1, false);
+        this.J = sq7Var;
+        this.I = i;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        RectF rectF = this.b;
-        rectF.set(bounds);
-        float M = ol.M(4.0f) / this.e;
-        int p1 = xtb.p1(this.d, 318767104);
-        Paint paint = this.a;
-        paint.setShadowLayer(M, 0.0f, 0.0f, p1);
-        float f = this.d;
-        float f2 = this.c;
-        canvas.drawRoundRect(rectF, f2 * f, f2 * f, paint);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // u86, zc9
+    public final boolean e() {
+        return !this.J.v3.F0(this.I) && super.e();
     }
 }

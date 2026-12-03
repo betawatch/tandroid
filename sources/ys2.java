@@ -2,38 +2,38 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ys2 implements vda {
-    public final vda a;
-    public final js5 b;
+public final class ys2 implements uda {
+    public final uda a;
+    public final is5 b;
 
-    public ys2(vda vdaVar, List list) {
-        this.a = vdaVar;
-        this.b = js5.q(list);
+    public ys2(uda udaVar, List list) {
+        this.a = udaVar;
+        this.b = is5.q(list);
     }
 
-    @Override // vda
+    @Override // uda
     public final long e() {
         return this.a.e();
     }
 
-    @Override // vda
+    @Override // uda
     public final boolean f() {
         return this.a.f();
     }
 
-    @Override // vda
-    public final boolean r(xe6 xe6Var) {
-        return this.a.r(xe6Var);
+    @Override // uda
+    public final boolean r(we6 we6Var) {
+        return this.a.r(we6Var);
     }
 
-    @Override // vda
+    @Override // uda
     public final long s() {
         return this.a.s();
     }
 
-    @Override // vda
+    @Override // uda
     public final void u(long j) {
         this.a.u(j);
     }

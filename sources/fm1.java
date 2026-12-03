@@ -8,9 +8,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a25, p02, u51, v51, ResultCallback, cc9, gg5, xv2, gw1, cn4 {
+public final /* synthetic */ class fm1 implements mb2, md, fj7, ru5, vu5, u89, z15, p02, u51, v51, ResultCallback, bc9, fg5, xv2, gw1, bn4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ bw1 b;
 
@@ -43,24 +43,24 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
         }
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
         bw1 bw1Var = this.b;
         boolean z = false;
         if (bw1Var.getParentActivity() != null) {
-            p57 adapter = bw1Var.X1.getAdapter();
+            o57 adapter = bw1Var.X1.getAdapter();
             if ((adapter.J != null || adapter.K != null) && i != 0) {
-                p57 adapter2 = bw1Var.X1.getAdapter();
+                o57 adapter2 = bw1Var.X1.getAdapter();
                 if (adapter2.x0 != null && !adapter2.i0) {
                     return false;
                 }
                 Object J = bw1Var.X1.getAdapter().J(i - 1);
-                if (J instanceof m57) {
-                    m57 m57Var = (m57) J;
-                    if (bw1Var.X1.getAdapter().K != null && dec.h) {
+                if (J instanceof l57) {
+                    l57 l57Var = (l57) J;
+                    if (bw1Var.X1.getAdapter().K != null && cec.h) {
                         bw1Var.a0.setFieldText("");
                         ns1 ns1Var = bw1Var.a0;
-                        String str = m57Var.a;
+                        String str = l57Var.a;
                         TLRPC.Chat chat = bw1Var.e;
                         if (chat != null && chat.megagroup) {
                             z = true;
@@ -71,16 +71,16 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
                 } else if (J instanceof String) {
                     if (bw1Var.X1.getAdapter().K == null) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, bw1Var.Da, bw1Var.getParentActivity());
-                        String M0 = pf6.M0(R.string.AppName, null);
+                        String M0 = of6.M0(R.string.AppName, null);
                         pd pdVar = alertDialog$Builder.a;
                         pdVar.S = M0;
-                        pdVar.U = pf6.M0(2131752019, null);
-                        alertDialog$Builder.j(pf6.M0(2131752056, null), new fm1(bw1Var, (byte) 22));
-                        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                        pdVar.U = of6.M0(2131752019, null);
+                        alertDialog$Builder.j(of6.M0(2131752056, null), new fm1(bw1Var, (byte) 22));
+                        alertDialog$Builder.g(of6.M0(2131752562, null), null);
                         bw1Var.showDialog(pdVar);
                         return true;
                     }
-                    if (dec.h) {
+                    if (cec.h) {
                         bw1Var.a0.setFieldText("");
                         ns1 ns1Var2 = bw1Var.a0;
                         String str2 = (String) J;
@@ -97,7 +97,7 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
         return false;
     }
 
-    @Override // v89
+    @Override // u89
     public final void d(ArrayList arrayList) {
         switch (this.a) {
             case 9:
@@ -135,7 +135,7 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
         bw1Var.b1.j(bw1Var.Ea.b(), z, z2);
     }
 
-    @Override // gg5
+    @Override // fg5
     public final void g(int i, ArrayList arrayList) {
         bw1 bw1Var = this.b;
         bw1Var.getMessagesController().l(bw1Var.e, bw1Var, arrayList, i, null, null, null);
@@ -182,15 +182,15 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
         }
     }
 
-    @Override // gj7
+    @Override // fj7
     public final void i(boolean z) {
         bw1 bw1Var = this.b;
-        es7 notificationCenter = bw1Var.getNotificationCenter();
-        int i = es7.s;
+        ds7 notificationCenter = bw1Var.getNotificationCenter();
+        int i = ds7.s;
         notificationCenter.n(bw1Var, i);
         bw1Var.getNotificationCenter().k(i, new Object[0]);
         bw1Var.finishFragment();
-        bw1Var.getNotificationCenter().k(es7.J2, Long.valueOf(bw1Var.l6), bw1Var.f, bw1Var.e, Boolean.valueOf(z));
+        bw1Var.getNotificationCenter().k(ds7.J2, Long.valueOf(bw1Var.l6), bw1Var.f, bw1Var.e, Boolean.valueOf(z));
     }
 
     @Override // md
@@ -199,9 +199,9 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
         bw1 bw1Var = this.b;
         switch (b) {
             case 2:
-                x87 x87Var = bw1Var.x5;
-                if (x87Var != null) {
-                    x87Var.d(null, bw1Var.l6);
+                w87 w87Var = bw1Var.x5;
+                if (w87Var != null) {
+                    w87Var.d(null, bw1Var.l6);
                 }
                 bw1Var.D6();
                 break;
@@ -220,13 +220,13 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
             case 17:
             case 18:
             default:
-                p57 adapter = bw1Var.X1.getAdapter();
+                o57 adapter = bw1Var.X1.getAdapter();
                 adapter.x.c();
                 adapter.J.clear();
                 adapter.f();
-                u57 u57Var = adapter.W;
-                if (u57Var != null) {
-                    u57Var.a(false);
+                t57 t57Var = adapter.W;
+                if (t57Var != null) {
+                    t57Var.a(false);
                     break;
                 }
                 break;
@@ -249,8 +249,8 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
                 bw1Var.getLocationController().k(bw1Var.l6);
                 break;
             case 15:
-                x87 x87Var2 = bw1Var.x5;
-                if (x87Var2 != null && x87Var2.d != null) {
+                w87 w87Var2 = bw1Var.x5;
+                if (w87Var2 != null && w87Var2.d != null) {
                     bw1Var.ra(0);
                     break;
                 }
@@ -259,16 +259,16 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
                 bw1Var.D7(true);
                 break;
             case 19:
-                t87 t87Var = (t87) bw1Var.X4.get(Integer.valueOf(bw1Var.Z4));
-                if (t87Var == null) {
-                    t87Var = (t87) bw1Var.G6[0].get(bw1Var.Z4);
+                s87 s87Var = (s87) bw1Var.X4.get(Integer.valueOf(bw1Var.Z4));
+                if (s87Var == null) {
+                    s87Var = (s87) bw1Var.G6[0].get(bw1Var.Z4);
                 }
-                bw1Var.Jc(t87Var);
+                bw1Var.Jc(s87Var);
                 break;
         }
     }
 
-    @Override // a25
+    @Override // z15
     public final void o(int i) {
         this.b.M7(i);
     }
@@ -281,7 +281,7 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
         zv1Var.q(h14Var, zv1Var.g, bw1Var.h6 != 0, null, false);
     }
 
-    @Override // cn4
+    @Override // bn4
     public final boolean run() {
         bw1 bw1Var = this.b;
         return bw1Var.h != null || bw1Var.Z7();
@@ -291,7 +291,7 @@ public final /* synthetic */ class fm1 implements mb2, md, gj7, su5, wu5, v89, a
     public final void onError(TLRPC.TL_error tL_error) {
     }
 
-    @Override // gg5
+    @Override // fg5
     public final void f(TLRPC.User user) {
     }
 

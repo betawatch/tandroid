@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class w11 implements ruc {
+public final class w11 implements quc {
     public Object a = z11.p;
     public vb1 b;
     public final /* synthetic */ x11 c;
@@ -13,15 +13,15 @@ public final class w11 implements ruc {
         this.c = x11Var;
     }
 
-    @Override // ruc
-    public final void a(s4a s4aVar, int i) {
+    @Override // quc
+    public final void a(r4a r4aVar, int i) {
         vb1 vb1Var = this.b;
         if (vb1Var != null) {
-            vb1Var.a(s4aVar, i);
+            vb1Var.a(r4aVar, i);
         }
     }
 
-    public final Object b(hp4 hp4Var) {
+    public final Object b(gp4 gp4Var) {
         rk1 rk1Var;
         rk1 rk1Var2;
         Object obj = this.a;
@@ -35,7 +35,7 @@ public final class w11 implements ruc {
                     this.a = z11.l;
                     Throwable k = x11Var.k();
                     if (k != null) {
-                        int i = dwa.a;
+                        int i = cwa.a;
                         throw k;
                     }
                     z = false;
@@ -55,27 +55,27 @@ public final class w11 implements ruc {
                         rk1Var = rk1Var3;
                     }
                     Object C = x11Var.C(rk1Var, i2, andIncrement, null);
-                    iu5 iu5Var = z11.m;
-                    if (C == iu5Var) {
-                        knb.g("unreachable");
+                    hu5 hu5Var = z11.m;
+                    if (C == hu5Var) {
+                        jnb.g("unreachable");
                         return null;
                     }
-                    iu5 iu5Var2 = z11.o;
-                    if (C == iu5Var2) {
+                    hu5 hu5Var2 = z11.o;
+                    if (C == hu5Var2) {
                         if (andIncrement < x11Var.o()) {
                             rk1Var.b();
                         }
                         rk1Var3 = rk1Var;
                     } else {
                         if (C == z11.n) {
-                            vb1 a = b2e.a(rwe.a(hp4Var));
+                            vb1 a = a2e.a(qwe.a(gp4Var));
                             try {
                                 this.b = a;
                                 Object C2 = x11Var.C(rk1Var, i2, andIncrement, this);
-                                if (C2 == iu5Var) {
+                                if (C2 == hu5Var) {
                                     a(rk1Var, i2);
                                 } else {
-                                    if (C2 == iu5Var2) {
+                                    if (C2 == hu5Var2) {
                                         if (andIncrement < x11Var.o()) {
                                             rk1Var.b();
                                         }
@@ -90,7 +90,7 @@ public final class w11 implements ruc {
                                                 if (k2 == null) {
                                                     vb1Var.resumeWith(Boolean.FALSE);
                                                 } else {
-                                                    vb1Var.resumeWith(new rj9(k2));
+                                                    vb1Var.resumeWith(new qj9(k2));
                                                 }
                                             } else {
                                                 long andIncrement2 = x11.c.getAndIncrement(x11Var);

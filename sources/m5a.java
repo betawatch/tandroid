@@ -1,42 +1,27 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class m5a extends m95 {
-    public final /* synthetic */ byte Q;
-    public final /* synthetic */ y6a R;
+public final class m5a extends t6a {
+    public final /* synthetic */ View R;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique S;
+    public final /* synthetic */ n5a T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m5a(y6a y6aVar, byte b) {
-        super(40);
-        this.Q = b;
-        this.R = y6aVar;
+    public m5a(n5a n5aVar, Context context, m6a m6aVar, View view, g6a g6aVar, rtb rtbVar, View view2, TL_stars.TL_starGiftUnique tL_starGiftUnique) {
+        super(n5aVar.e, context, m6aVar, view, g6aVar, rtbVar);
+        this.T = n5aVar;
+        this.R = view2;
+        this.S = tL_starGiftUnique;
     }
 
-    @Override // ad9
-    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
-        switch (this.Q) {
-            case 0:
-                try {
-                    ey3 ey3Var = new ey3((byte) 3, recyclerView.getContext(), this);
-                    ey3Var.a = i;
-                    v0(ey3Var);
-                    break;
-                } catch (Exception e) {
-                    ve4.g(e, true);
-                }
-            default:
-                try {
-                    ey3 ey3Var2 = new ey3((byte) 5, recyclerView.getContext(), this);
-                    ey3Var2.a = i;
-                    v0(ey3Var2);
-                    break;
-                } catch (Exception e2) {
-                    ve4.g(e2, true);
-                    return;
-                }
-        }
+    @Override // t6a, android.app.Dialog, android.content.DialogInterface
+    public final void dismiss() {
+        super.dismiss();
+        this.T.e.Y0 = null;
     }
 }

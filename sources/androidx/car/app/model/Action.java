@@ -2,7 +2,7 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class Action {
     public static final int FLAG_DEFAULT = 4;
@@ -15,7 +15,7 @@ public final class Action {
     private final int mFlags;
     private final CarIcon mIcon;
     private final boolean mIsEnabled;
-    private final ww7 mOnClickDelegate;
+    private final vw7 mOnClickDelegate;
     private final CarText mTitle;
     private final int mType;
     public static final Action APP_ICON = new Action(65538);
@@ -28,7 +28,7 @@ public final class Action {
 
     private Action(int i) {
         if (i == 1) {
-            of6.i("Standard action constructor used with non standard type");
+            nf6.i("Standard action constructor used with non standard type");
             throw null;
         }
         this.mTitle = null;
@@ -90,7 +90,7 @@ public final class Action {
         return this.mIcon;
     }
 
-    public ww7 getOnClickDelegate() {
+    public vw7 getOnClickDelegate() {
         return this.mOnClickDelegate;
     }
 

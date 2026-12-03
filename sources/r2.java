@@ -4,7 +4,7 @@ import java.lang.reflect.Field;
 import java.security.PrivilegedExceptionAction;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class r2 implements PrivilegedExceptionAction {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final class r2 implements PrivilegedExceptionAction {
                 }
                 return null;
             case 2:
-                Unsafe unsafe = dvd.a;
+                Unsafe unsafe = cvd.a;
                 Field[] declaredFields3 = Unsafe.class.getDeclaredFields();
                 int length3 = declaredFields3.length;
                 while (i < length3) {

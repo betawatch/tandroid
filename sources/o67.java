@@ -1,18 +1,12 @@
 // default package
 
-import android.widget.PopupWindow;
+import android.graphics.Point;
+import android.view.Display;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class o67 implements PopupWindow.OnDismissListener {
-    public final /* synthetic */ q67 a;
-
-    public o67(q67 q67Var) {
-        this.a = q67Var;
-    }
-
-    @Override // android.widget.PopupWindow.OnDismissListener
-    public final void onDismiss() {
-        this.a.c();
+public abstract class o67 {
+    public static void a(Display display, Point point) {
+        display.getRealSize(point);
     }
 }

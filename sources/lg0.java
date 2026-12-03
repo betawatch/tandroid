@@ -11,7 +11,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextPaint;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class lg0 {
     public int a;
@@ -60,7 +60,7 @@ public final class lg0 {
         float f4 = i2 * i;
         canvas.save();
         float f5 = 0.82f * f2;
-        canvas.translate(0.0f, jg4.A(1.0f, iuVar.H, f5, -ol.M(1.0f)));
+        canvas.translate(0.0f, ig4.A(1.0f, iuVar.H, f5, -ol.M(1.0f)));
         canvas.translate(0.0f, (-ol.M(4.0f)) * f4);
         float S1 = ol.S1(1.0f, 0.86f, f4) * iuVar.H;
         canvas.scale(S1, S1, 0.0f, 0.0f);
@@ -69,10 +69,10 @@ public final class lg0 {
         canvas.restore();
         float d = ((tm) this.f).d(this.b);
         canvas.save();
-        canvas.translate(0.0f, ny6.B(1.0f, f4, ol.M(4.0f), (ol.M(14.0f) * f4) + ((1.0f - iuVar.H) * f5 * f4) + (-ol.M(1.0f))));
+        canvas.translate(0.0f, my6.B(1.0f, f4, ol.M(4.0f), (ol.M(14.0f) * f4) + ((1.0f - iuVar.H) * f5 * f4) + (-ol.M(1.0f))));
         float S12 = ol.S1(1.15f, 0.9f, f4) * iuVar.H;
         canvas.scale(S12, S12, 0.0f, 0.0f);
-        tnVar2.u(lo2.f(d, this.a, xtb.w0(null, xtb.q7, false)));
+        tnVar2.u(lo2.f(d, this.a, wtb.w0(null, wtb.q7, false)));
         if (d > 0.0f) {
             if (this.c != textPaint.getColor()) {
                 int color = textPaint.getColor();
@@ -95,7 +95,7 @@ public final class lg0 {
         Canvas canvas;
         Paint paint = (Paint) this.g;
         RectF rectF = (RectF) this.f;
-        int v0 = xtb.v0(xtb.d6, (stb) this.h);
+        int v0 = wtb.v0(wtb.d6, (rtb) this.h);
         int i3 = (i + i2) << 10;
         if (i3 != this.a || this.b) {
             this.b = false;
@@ -115,7 +115,7 @@ public final class lg0 {
         return (Bitmap) this.d;
     }
 
-    public lg0(stb stbVar) {
+    public lg0(rtb rtbVar) {
         this.f = new RectF();
         Paint paint = new Paint(1);
         this.g = paint;
@@ -123,6 +123,6 @@ public final class lg0 {
         this.b = true;
         paint.setColor(0);
         paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.h = stbVar;
+        this.h = rtbVar;
     }
 }

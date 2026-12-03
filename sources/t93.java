@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class t93 extends ulb implements av4 {
+public final class t93 extends tlb implements zu4 {
     public final /* synthetic */ byte a;
     public boolean b;
     public final /* synthetic */ Object c;
@@ -22,19 +22,19 @@ public final class t93 extends ulb implements av4 {
             case 0:
                 return new t93((na3) obj2, wy2Var, (byte) 0);
             default:
-                return new t93((xy5) obj2, wy2Var, (byte) 1);
+                return new t93((wy5) obj2, wy2Var, (byte) 1);
         }
     }
 
-    @Override // av4
+    @Override // zu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                return ((t93) create((gp4) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((t93) create((fp4) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             default:
-                return ((t93) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((t93) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
         }
     }
 
@@ -47,38 +47,38 @@ public final class t93 extends ulb implements av4 {
             case 0:
                 boolean z = this.b;
                 if (!z) {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     this.b = true;
                     if (((na3) obj2).e(this) == sz2Var) {
                         return sz2Var;
                     }
                 } else {
                     if (!z) {
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        jnb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    k4f.b(obj);
+                    j4f.b(obj);
                 }
-                return gfc.a;
+                return ffc.a;
             default:
                 boolean z2 = this.b;
                 if (!z2) {
-                    k4f.b(obj);
-                    fp4 data = ((xy5) obj2).c.a.getData();
+                    j4f.b(obj);
+                    ep4 data = ((wy5) obj2).c.a.getData();
                     this.b = true;
-                    obj = rte.b(data, this);
+                    obj = qte.b(data, this);
                     if (obj == sz2Var) {
                         return sz2Var;
                     }
                 } else {
                     if (!z2) {
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        jnb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    k4f.b(obj);
+                    j4f.b(obj);
                 }
-                tn7 tn7Var = (tn7) obj;
-                return tn7Var != null ? tn7Var.a() : b54.a;
+                sn7 sn7Var = (sn7) obj;
+                return sn7Var != null ? sn7Var.a() : b54.a;
         }
     }
 }

@@ -1,38 +1,42 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class nod extends jkd implements Set {
-    public transient znd f;
+public abstract /* synthetic */ class nod {
+    public static final /* synthetic */ int[] a;
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this || obj == this) {
-            return true;
+    static {
+        int[] iArr = new int[TimeUnit.values().length];
+        a = iArr;
+        try {
+            iArr[TimeUnit.NANOSECONDS.ordinal()] = 1;
+        } catch (NoSuchFieldError unused) {
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (size() == set.size()) {
-                    return containsAll(set);
-                }
-            } catch (ClassCastException | NullPointerException unused) {
-            }
+        try {
+            a[TimeUnit.MICROSECONDS.ordinal()] = 2;
+        } catch (NoSuchFieldError unused2) {
         }
-        return false;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        Iterator it = iterator();
-        int i = 0;
-        while (it.hasNext()) {
-            Object next = it.next();
-            i += next != null ? next.hashCode() : 0;
+        try {
+            a[TimeUnit.MILLISECONDS.ordinal()] = 3;
+        } catch (NoSuchFieldError unused3) {
         }
-        return i;
+        try {
+            a[TimeUnit.SECONDS.ordinal()] = 4;
+        } catch (NoSuchFieldError unused4) {
+        }
+        try {
+            a[TimeUnit.MINUTES.ordinal()] = 5;
+        } catch (NoSuchFieldError unused5) {
+        }
+        try {
+            a[TimeUnit.HOURS.ordinal()] = 6;
+        } catch (NoSuchFieldError unused6) {
+        }
+        try {
+            a[TimeUnit.DAYS.ordinal()] = 7;
+        } catch (NoSuchFieldError unused7) {
+        }
     }
 }

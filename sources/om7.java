@@ -2,63 +2,46 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class om7 extends m8a {
-    public final /* synthetic */ byte L;
-    public boolean M;
-    public final /* synthetic */ lz0 N;
+public final class om7 extends a61 {
+    public final /* synthetic */ byte m0;
+    public final /* synthetic */ lz0 n0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ om7(lz0 lz0Var, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
-        this.L = b;
-        this.N = lz0Var;
+    public /* synthetic */ om7(lz0 lz0Var, Context context, rtb rtbVar, byte b) {
+        super(rtbVar, context, true);
+        this.m0 = b;
+        this.n0 = lz0Var;
     }
 
-    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        byte b = this.L;
-        lz0 lz0Var = this.N;
+    @Override // a61
+    public final float b(float f, float f2) {
+        boolean z;
+        byte b = this.m0;
+        lz0 lz0Var = this.n0;
         switch (b) {
             case 0:
-                super.onLayout(z, i, i2, i3, i4);
-                rm7 rm7Var = (rm7) lz0Var;
-                rm7Var.c2 = ol.M(64.0f) + getMeasuredHeight();
-                rm7Var.b2.G();
-                boolean z2 = this.M;
-                boolean z3 = rm7Var.d;
-                if (z2 != z3) {
-                    this.M = z3;
-                    if (z3) {
-                        mc9 mc9Var = rm7Var.j1;
-                        x86 x86Var = new x86(rm7Var.getContext(), 2, 0.6f);
-                        x86Var.a = 1;
-                        x86Var.p = ol.M(36.0f);
-                        mc9Var.getLayoutManager().v0(x86Var);
-                        break;
-                    }
+                qm7 qm7Var = (qm7) lz0Var;
+                z = qm7Var.e2 == 0.0f;
+                qm7Var.e2 = f;
+                if (z) {
+                    qm7Var.f2 = new ji2(qm7Var, (byte) 2);
+                    qm7Var.U0(false);
+                    break;
                 }
                 break;
             default:
-                super.onLayout(z, i, i2, i3, i4);
-                thc thcVar = (thc) lz0Var;
-                thcVar.g2 = ol.M(64.0f) + getMeasuredHeight();
-                thcVar.f2.G();
-                boolean z4 = this.M;
-                boolean z5 = thcVar.d;
-                if (z4 != z5) {
-                    this.M = z5;
-                    if (z5) {
-                        mc9 mc9Var2 = thcVar.j1;
-                        x86 x86Var2 = new x86(thcVar.getContext(), 2, 0.6f);
-                        x86Var2.a = 1;
-                        x86Var2.p = ol.M(36.0f);
-                        mc9Var2.getLayoutManager().v0(x86Var2);
-                        break;
-                    }
+                shc shcVar = (shc) lz0Var;
+                z = shcVar.j2 == 0.0f;
+                shcVar.j2 = f;
+                if (z) {
+                    shcVar.k2 = new ji2(shcVar, (byte) 4);
+                    shcVar.Z0(false);
+                    break;
                 }
                 break;
         }
+        return f;
     }
 }

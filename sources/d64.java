@@ -2,21 +2,21 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class d64 extends qt5 {
+public final class d64 extends pt5 {
     public static final Pattern e = Pattern.compile("^&(?:#x[a-f0-9]{1,6}|#[0-9]{1,7}|[a-z][a-z0-9]{1,31});", 2);
 
-    @Override // qt5
-    public final ym6 b() {
+    @Override // pt5
+    public final xm6 b() {
         String a = a(e);
         if (a != null) {
-            return e(yl5.a(a));
+            return e(xl5.a(a));
         }
         return null;
     }
 
-    @Override // qt5
+    @Override // pt5
     public final char c() {
         return '&';
     }

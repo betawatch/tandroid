@@ -1,23 +1,31 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class w7f extends c4 {
-    public static final Parcelable.Creator<w7f> CREATOR = new lbf((byte) 3);
-    public final int a;
+public final class w7f {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final rqf e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public w7f(int i) {
-        this.a = i;
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        w4f.s(parcel, r);
+    public /* synthetic */ w7f(w3f w3fVar) {
+        this.a = w3fVar.a;
+        this.b = w3fVar.b;
+        this.c = w3fVar.c;
+        this.d = w3fVar.d;
+        this.e = (rqf) w3fVar.k;
+        this.f = w3fVar.e;
+        this.g = w3fVar.f;
+        this.h = w3fVar.g;
+        this.i = w3fVar.h;
+        this.j = w3fVar.i;
+        this.k = w3fVar.j;
     }
 }

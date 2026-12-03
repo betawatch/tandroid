@@ -1,51 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fid extends lid {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ lid w;
+public final class fid {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fid(lid lidVar, int i, int i2) {
-        super((byte) 3);
-        this.w = lidVar;
-        this.r = i;
-        this.s = i2;
+    public fid(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        rff.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // tad
-    public final Object[] r() {
-        return this.w.r();
-    }
-
-    @Override // tad
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // tad
-    public final int t() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // lid, java.util.List
-    /* renamed from: z */
-    public final lid subList(int i, int i2) {
-        rff.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(my6.o(String.valueOf(obj), "=", String.valueOf(this.c), ttb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

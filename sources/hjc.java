@@ -1,35 +1,20 @@
 // default package
 
-import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hjc implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ OutputSerializedData b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class hjc extends ImageReceiver {
+    public final /* synthetic */ ijc K1;
 
-    public /* synthetic */ hjc(OutputSerializedData outputSerializedData, byte b) {
-        this.a = b;
-        this.b = outputSerializedData;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hjc(ijc ijcVar) {
+        super(null);
+        this.K1 = ijcVar;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        OutputSerializedData outputSerializedData = this.b;
-        switch (b) {
-            case 0:
-                outputSerializedData.writeInt64(((Long) obj).longValue());
-                break;
-            case 1:
-                outputSerializedData.writeInt32(((Integer) obj).intValue());
-                break;
-            case 2:
-                outputSerializedData.writeByteArray((byte[]) obj);
-                break;
-            default:
-                outputSerializedData.writeString((String) obj);
-                break;
-        }
+    @Override // org.telegram.messenger.ImageReceiver, lm
+    public final void invalidate() {
+        this.K1.invalidate();
     }
 }

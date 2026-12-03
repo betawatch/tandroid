@@ -1,39 +1,40 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
-public final class bud extends c4 {
-    public static final Parcelable.Creator<bud> CREATOR = new srd((byte) 13);
-    public final int a;
-    public final boolean b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+public final class bud implements x1e {
+    public static final bud b = new bud(0);
+    public final /* synthetic */ byte a;
 
-    public bud(int i, boolean z, boolean z2, boolean z3, boolean z4) {
-        this.a = i;
-        this.b = z;
-        this.c = z2;
-        this.d = z3;
-        this.e = z4;
+    public /* synthetic */ bud(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        w4f.s(parcel, r);
+    @Override // x1e
+    public final boolean zza(Class cls) {
+        switch (this.a) {
+            case 0:
+                return eud.class.isAssignableFrom(cls);
+            default:
+                return false;
+        }
+    }
+
+    @Override // x1e
+    public final n5e zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!eud.class.isAssignableFrom(cls)) {
+                    String name = cls.getName();
+                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
+                }
+                try {
+                    return (n5e) eud.d(cls.asSubclass(eud.class)).a(3);
+                } catch (Exception e) {
+                    String name2 = cls.getName();
+                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
+        }
     }
 }

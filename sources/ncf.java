@@ -1,16 +1,44 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ncf {
-    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, kvd kvdVar, Object obj, Object obj2) {
-        while (!atomicReferenceFieldUpdater.compareAndSet(kvdVar, obj, obj2)) {
-            if (atomicReferenceFieldUpdater.get(kvdVar) != obj && atomicReferenceFieldUpdater.get(kvdVar) != obj) {
-                return false;
-            }
-        }
-        return true;
+public final class ncf {
+    public static rqf j;
+    public static final htf k;
+    public final String a;
+    public final String b;
+    public final ecf c;
+    public final zoa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+
+    static {
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new htf(objArr);
+    }
+
+    public ncf(Context context, zoa zoaVar, ecf ecfVar) {
+        this.a = context.getPackageName();
+        this.b = xo2.a(context);
+        this.d = zoaVar;
+        this.c = ecfVar;
+        qdf.O3();
+        this.g = "vision-common";
+        hf9.I0();
+        this.e = hf9.O0(new xk7(this, (byte) 6));
+        hf9.I0();
+        zoaVar.getClass();
+        this.f = hf9.O0(new q8f(zoaVar, (byte) 1));
+        htf htfVar = k;
+        this.h = htfVar.containsKey("vision-common") ? xu3.d(context, (String) htfVar.get("vision-common"), false) : -1;
     }
 }

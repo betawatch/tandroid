@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class kz1 extends AnimatorListenerAdapter {
     public final /* synthetic */ boolean a;
@@ -32,9 +32,9 @@ public final class kz1 extends AnimatorListenerAdapter {
             int i = ChatActivityEnterView.Y7;
             chatActivityEnterView.i0();
         }
-        pda pdaVar = chatActivityEnterView.q0;
-        if (pdaVar != null) {
-            pdaVar.setVisibility(z ? 0 : 8);
+        oda odaVar = chatActivityEnterView.q0;
+        if (odaVar != null) {
+            odaVar.setVisibility(z ? 0 : 8);
             chatActivityEnterView.q0.setAlpha(this.d);
             chatActivityEnterView.q0.setTranslationX(this.e);
             f = chatActivityEnterView.q0.getTranslationX();
@@ -53,9 +53,9 @@ public final class kz1 extends AnimatorListenerAdapter {
             return;
         }
         ChatActivityEnterView chatActivityEnterView = this.f;
-        pda pdaVar = chatActivityEnterView.q0;
-        if (pdaVar != null) {
-            pdaVar.setVisibility(8);
+        oda odaVar = chatActivityEnterView.q0;
+        if (odaVar != null) {
+            odaVar.setVisibility(8);
         }
         chatActivityEnterView.R0.setTranslationX(0.0f);
         chatActivityEnterView.H = 0.0f;
@@ -72,9 +72,9 @@ public final class kz1 extends AnimatorListenerAdapter {
             chatActivityEnterView.i0();
             chatActivityEnterView.q0.setVisibility(0);
         }
-        pda pdaVar = chatActivityEnterView.q0;
-        if (pdaVar != null) {
-            pdaVar.setAlpha(this.b);
+        oda odaVar = chatActivityEnterView.q0;
+        if (odaVar != null) {
+            odaVar.setAlpha(this.b);
             chatActivityEnterView.q0.setTranslationX(this.c);
             f = chatActivityEnterView.q0.getTranslationX();
         } else {

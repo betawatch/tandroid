@@ -1,23 +1,16 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.drawable.BitmapDrawable;
-import java.util.List;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class u1d extends BitmapDrawable {
-    public final List a;
+public final class u1d {
+    public final RectF a;
+    public final Matrix b;
 
-    public u1d(Bitmap bitmap, List list) {
-        super(bitmap);
-        this.a = list;
-    }
-
-    public static BitmapDrawable a(Bitmap bitmap, List list) {
-        if (bitmap == null) {
-            return null;
-        }
-        return (list == null || list.isEmpty()) ? new BitmapDrawable(bitmap) : new u1d(bitmap, list);
+    public u1d(RectF rectF, Matrix matrix) {
+        this.a = rectF;
+        this.b = matrix;
     }
 }

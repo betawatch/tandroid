@@ -1,25 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lr7 extends wh6 implements bt5 {
-    @Override // wh6
-    public final boolean i() {
+public final class lr7 implements fr3, mi2 {
+    public static final lr7 a = new lr7();
+
+    @Override // mi2
+    public final boolean a(Throwable th) {
         return false;
     }
 
-    @Override // bt5
-    public final boolean isActive() {
-        return true;
+    @Override // mi2
+    public final az5 getParent() {
+        return null;
     }
 
-    @Override // wh6
     public final String toString() {
-        return super.toString();
+        return "NonDisposableHandle";
     }
 
-    @Override // bt5
-    public final lr7 b() {
-        return this;
+    @Override // fr3
+    public final void dispose() {
     }
 }

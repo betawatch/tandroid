@@ -1,107 +1,59 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class yc6 implements bc9, kic {
-    public final /* synthetic */ ba8 a;
+public final /* synthetic */ class yc6 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ aa8 b;
 
-    public /* synthetic */ yc6(ba8 ba8Var) {
-        this.a = ba8Var;
+    public /* synthetic */ yc6(aa8 aa8Var, byte b) {
+        this.a = b;
+        this.b = aa8Var;
     }
 
-    @Override // bc9
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // kic
-    public final Object g(Integer num, Object obj) {
-        return this.a.f((Long) obj);
-    }
-
-    @Override // bc9
-    public final void h(float f, float f2, int i, View view) {
-        int i2;
-        int i3;
-        int i4;
-        ba8 ba8Var = this.a;
-        ru ruVar = ba8Var.c;
-        ArrayList arrayList = ba8Var.r;
-        od6 od6Var = ((md6) view).f;
-        int i5 = ba8Var.O;
-        int currentTime = ConnectionsManager.getInstance(i5).getCurrentTime();
-        HashSet hashSet = new HashSet();
-        int i6 = 0;
-        int i7 = 0;
-        while (true) {
-            if (i7 >= od6Var.f.size()) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        aa8 aa8Var = this.b;
+        switch (b) {
+            case 0:
+                aa8Var.a();
                 break;
-            }
-            nd6 nd6Var = (nd6) od6Var.f.get(i7);
-            long j = nd6Var.g;
-            if (j > 0 && currentTime - nd6Var.d <= yj5.b(i5, (int) j, 0)) {
-                hashSet.add(Integer.valueOf(nd6Var.a));
-            }
-            i7++;
-        }
-        xd6 xd6Var = ba8Var.Q;
-        long m = xd6Var != null ? xd6Var.m() : 0L;
-        int i8 = 0;
-        int i9 = 0;
-        while (true) {
-            i2 = -1;
-            if (i8 >= arrayList.size()) {
-                i3 = -1;
-                break;
-            }
-            nd6 nd6Var2 = (nd6) arrayList.get(i8);
-            if (nd6Var2.b || !nd6Var2.e || nd6Var2.g >= m) {
-                if (!hashSet.contains(Integer.valueOf(nd6Var2.a)) || (ba8Var.x == od6Var.b && (i4 = ba8Var.y) != 0 && nd6Var2.a >= i4)) {
-                    i9++;
-                }
-            }
-            i8++;
-        }
-        if (i3 < 0) {
-            int i10 = 0;
-            while (true) {
-                if (i6 >= arrayList.size()) {
+            case 1:
+                if (aa8Var.P != null && !aa8Var.V) {
+                    ol.r(aa8Var.W);
+                    aa8Var.V = true;
+                    TL_phone.getGroupCallStars getgroupcallstars = new TL_phone.getGroupCallStars();
+                    getgroupcallstars.call = aa8Var.P;
+                    ConnectionsManager.getInstance(aa8Var.O).sendRequestTyped(getgroupcallstars, new pc((byte) 0), new gg2(aa8Var, getgroupcallstars, (byte) 27));
                     break;
                 }
-                nd6 nd6Var3 = (nd6) arrayList.get(i6);
-                if (nd6Var3.b || !nd6Var3.e || nd6Var3.g >= m) {
-                    if (hashSet.contains(Integer.valueOf(nd6Var3.a))) {
-                        i2 = nd6Var3.a;
-                        break;
-                    }
-                    i10++;
+                break;
+            case 2:
+                ol.r(aa8Var.e0);
+                t31 t31Var = aa8Var.a0;
+                if (t31Var != null) {
+                    t31Var.b();
+                    aa8Var.a0 = null;
                 }
-                i6++;
-            }
-            i9 = i10;
-        } else {
-            i2 = i3;
+                long j = aa8Var.S;
+                if (j <= 0) {
+                    aa8Var.i();
+                    break;
+                } else {
+                    aa8Var.S = 0L;
+                    aa8Var.T = true;
+                    aa8Var.n(new TLRPC.TL_textWithEntities(), j);
+                    break;
+                }
+            default:
+                aa8Var.e.O(true);
+                aa8Var.n.O(true);
+                break;
         }
-        if (i2 < 0) {
-            return;
-        }
-        ba8Var.x = od6Var.b;
-        ba8Var.y = i2;
-        ba8Var.E = true;
-        xc9 itemAnimator = ruVar.getItemAnimator();
-        ruVar.setItemAnimator(null);
-        ba8Var.d.h1(i9, ruVar.getHeight() / 2, true);
-        ba8Var.e.g(i9);
-        ruVar.setItemAnimator(itemAnimator);
-    }
-
-    @Override // bc9
-    public final void J(View view, float f, float f2) {
     }
 }

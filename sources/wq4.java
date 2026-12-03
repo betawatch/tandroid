@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class wq4 {
-    public final String a;
-    public final int b;
-    public final boolean c;
-    public final String d;
-    public final int e;
-    public final int f;
+public final class wq4 implements tq4 {
+    public final mq4 a;
+    public final mq4 b;
+    public final int c;
+    public final int d;
+    public final String e;
 
-    public wq4(String str, int i, boolean z, String str2, int i2, int i3) {
-        this.a = str;
-        this.b = i;
-        this.c = z;
-        this.d = str2;
-        this.e = i2;
-        this.f = i3;
+    public wq4(mq4 mq4Var, mq4 mq4Var2, int i, int i2, String str) {
+        this.a = mq4Var;
+        this.b = mq4Var2;
+        this.d = i;
+        this.c = i2;
+        this.e = str;
     }
 }

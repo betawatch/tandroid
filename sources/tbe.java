@@ -1,31 +1,42 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
-public final class tbe extends WeakReference {
-    public final int a;
+public abstract class tbe {
+    public static final ece a;
 
-    public tbe(Exception exc) {
-        super(exc, null);
-        this.a = System.identityHashCode(exc);
+    static {
+        a = (cbe.f && cbe.e) ? new ece((byte) 1) : new ece((byte) 0);
     }
 
-    public final boolean equals(Object obj) {
-        if (obj != null && obj.getClass() == tbe.class) {
-            if (this == obj) {
-                return true;
+    public static int a(int i, int i2, byte[] bArr) {
+        int i3;
+        int i4 = bArr[i - 1];
+        int i5 = i2 - i;
+        if (i5 == 0) {
+            if (i4 > -12) {
+                return -1;
             }
-            tbe tbeVar = (tbe) obj;
-            if (this.a == tbeVar.a && get() == tbeVar.get()) {
-                return true;
-            }
+            return i4;
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a;
+        if (i5 == 1) {
+            int i6 = bArr[i];
+            if (i4 > -12 || i6 > -65) {
+                return -1;
+            }
+            i3 = i6 << 8;
+        } else {
+            if (i5 != 2) {
+                u95.g();
+                return 0;
+            }
+            int i7 = bArr[i];
+            int i8 = bArr[i + 1];
+            if (i4 > -12 || i7 > -65 || i8 > -65) {
+                return -1;
+            }
+            i4 ^= i7 << 8;
+            i3 = i8 << 16;
+        }
+        return i4 ^ i3;
     }
 }

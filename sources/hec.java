@@ -1,18 +1,38 @@
 // default package
 
+import android.net.Uri;
 import android.text.TextPaint;
+import android.text.style.URLSpan;
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hec extends gec {
-    public hec(String str) {
-        super(str.replace((char) 8238, ' '), (psb) null);
+public final class hec extends URLSpan {
+    public final osb a;
+    public boolean b;
+
+    public hec(String str, osb osbVar) {
+        super(str != null ? str.replace((char) 8238, ' ') : str);
+        this.a = osbVar;
     }
 
-    @Override // gec, android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    @Override // android.text.style.URLSpan, android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        if (this.b && (view.getContext() instanceof LaunchActivity)) {
+            ((LaunchActivity) view.getContext()).X0 = true;
+        }
+        k11.r(view.getContext(), Uri.parse(getURL()), true, true);
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
     public final void updateDrawState(TextPaint textPaint) {
+        int color = textPaint.getColor();
         super.updateDrawState(textPaint);
-        textPaint.setTypeface(ol.o());
-        textPaint.setUnderlineText(false);
+        osb osbVar = this.a;
+        if (osbVar != null) {
+            osbVar.a(textPaint);
+            textPaint.setUnderlineText(textPaint.linkColor == color);
+        }
     }
 }

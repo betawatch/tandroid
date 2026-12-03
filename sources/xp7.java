@@ -1,34 +1,31 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class xp7 extends qt5 {
-    public static final Pattern e = Pattern.compile(" *$");
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class xp7 implements ob9, kw7 {
+    public final /* synthetic */ wq7 a;
 
-    @Override // qt5
-    public final ym6 b() {
-        this.d++;
-        ym6 ym6Var = (ym6) this.b.d;
-        if (ym6Var instanceof oqb) {
-            oqb oqbVar = (oqb) ym6Var;
-            if (oqbVar.g.endsWith(" ")) {
-                String str = oqbVar.g;
-                Matcher matcher = e.matcher(str);
-                int end = matcher.find() ? matcher.end() - matcher.start() : 0;
-                if (end > 0) {
-                    oqbVar.g = wt2.n(end, 0, str);
-                }
-                return end >= 2 ? new s44((byte) 1) : new s44((byte) 2);
-            }
-        }
-        return new s44((byte) 2);
+    public /* synthetic */ xp7(wq7 wq7Var) {
+        this.a = wq7Var;
     }
 
-    @Override // qt5
-    public final char c() {
-        return '\n';
+    @Override // ob9
+    public final void e() {
+        this.a.x1();
+    }
+
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
+        eu5 I0 = ol.I0(d9dVar, false);
+        int i = I0.d;
+        wq7 wq7Var = this.a;
+        wq7Var.H = i;
+        wq7Var.Q = d9dVar.a.f(8).d;
+        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
+        wq7Var.s1(false);
+        view.post(new zp7(wq7Var, (byte) 2));
+        return d9d.b;
     }
 }

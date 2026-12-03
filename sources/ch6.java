@@ -1,42 +1,33 @@
 // default package
 
-import android.location.Location;
-import org.telegram.messenger.Utilities;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ch6 implements lv2 {
+public final /* synthetic */ class ch6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jh6 b;
+    public final /* synthetic */ ih6 b;
+    public final /* synthetic */ Integer c;
 
-    public /* synthetic */ ch6(jh6 jh6Var, byte b) {
+    public /* synthetic */ ch6(ih6 ih6Var, Integer num, byte b) {
         this.a = b;
-        this.b = jh6Var;
+        this.b = ih6Var;
+        this.c = num;
     }
 
-    @Override // lv2
-    public final void accept(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        jh6 jh6Var = this.b;
+        byte b2 = 1;
+        Integer num = this.c;
+        ih6 ih6Var = this.b;
         switch (b) {
             case 0:
-                jh6Var.m((Location) obj);
-                break;
-            default:
-                Integer num = (Integer) obj;
-                jh6Var.getClass();
-                int intValue = num.intValue();
-                boolean z = true;
-                if (intValue == 0) {
-                    Utilities.d.c(new xgc((byte) 25, jh6Var, z));
-                    break;
-                } else if (intValue == 1) {
-                    Utilities.d.c(new dh6(jh6Var, num, (byte) 0));
-                    break;
-                } else if (intValue == 2) {
-                    Utilities.d.c(new ah6(jh6Var, (byte) 3));
+                if (!ih6Var.b.isEmpty()) {
+                    ol.d3(new ch6(ih6Var, num, b2));
                     break;
                 }
+                break;
+            default:
+                ih6Var.getNotificationCenter().k(77, num);
                 break;
         }
     }

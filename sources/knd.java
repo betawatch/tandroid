@@ -1,61 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.tasks.TaskCompletionSource;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class knd implements cf9 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ lqd b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ ff9 d;
+public final class knd implements ph1 {
+    public final bkd a;
 
-    public /* synthetic */ knd(lqd lqdVar, ff9 ff9Var, String str) {
-        this.b = lqdVar;
-        this.d = ff9Var;
-        this.c = str;
+    public knd(bkd bkdVar) {
+        this.a = bkdVar;
     }
 
-    @Override // cf9
-    public final void accept(Object obj, Object obj2) {
-        byte b = this.a;
-        ff9 ff9Var = this.d;
-        String str = this.c;
-        lqd lqdVar = this.b;
-        tsf tsfVar = (tsf) obj;
-        TaskCompletionSource taskCompletionSource = (TaskCompletionSource) obj2;
-        switch (b) {
-            case 0:
-                v2f.j("Not active connection", lqdVar.G != 1);
-                if (ff9Var != null) {
-                    iid iidVar = (iid) tsfVar.k();
-                    Parcel R = iidVar.R();
-                    R.writeString(str);
-                    iidVar.W(R, 12);
-                }
-                taskCompletionSource.setResult(null);
-                break;
-            default:
-                v2f.j("Not active connection", lqdVar.G != 1);
-                iid iidVar2 = (iid) tsfVar.k();
-                Parcel R2 = iidVar2.R();
-                R2.writeString(str);
-                iidVar2.W(R2, 12);
-                if (ff9Var != null) {
-                    iid iidVar3 = (iid) tsfVar.k();
-                    Parcel R3 = iidVar3.R();
-                    R3.writeString(str);
-                    iidVar3.W(R3, 11);
-                }
-                taskCompletionSource.setResult(null);
-                break;
+    @Override // ph1
+    public final void a(ypd ypdVar) {
+        u2f.i(ypdVar, "channel must not be null");
+    }
+
+    @Override // ph1
+    public final void b(ypd ypdVar) {
+        u2f.i(ypdVar, "channel must not be null");
+    }
+
+    @Override // ph1
+    public final void c(ypd ypdVar) {
+        u2f.i(ypdVar, "channel must not be null");
+    }
+
+    @Override // ph1
+    public final void d(ypd ypdVar) {
+        u2f.i(ypdVar, "channel must not be null");
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        return obj != null && knd.class == obj.getClass() && this.a == ((knd) obj).a;
     }
 
-    public /* synthetic */ knd(lqd lqdVar, String str, ff9 ff9Var) {
-        this.b = lqdVar;
-        this.c = str;
-        this.d = ff9Var;
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 }

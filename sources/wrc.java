@@ -1,38 +1,35 @@
 // default package
 
-import java.util.ArrayList;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class wrc implements RequestDelegate {
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class wrc implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ VoIPService b;
+    public final /* synthetic */ TLRPC.Updates c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ wrc(Object obj, Object obj2, Object obj3, byte b) {
+    public /* synthetic */ wrc(VoIPService voIPService, TLRPC.Updates updates, long j, byte b) {
         this.a = b;
-        this.b = obj;
-        this.c = obj2;
-        this.d = obj3;
+        this.b = voIPService;
+        this.c = updates;
+        this.d = j;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        Object obj3 = this.b;
+        long j = this.d;
+        TLRPC.Updates updates = this.c;
+        VoIPService voIPService = this.b;
         switch (b) {
             case 0:
-                VoIPService.lambda$startConferenceGroupCall$44((ArrayList) obj3, (ArrayList) obj2, (trc) obj, tLObject, tL_error);
+                voIPService.lambda$startConferenceGroupCall$49(updates, j);
                 break;
             default:
-                ol.d3(new c05(obj3, obj2, tLObject, (TLObject) obj, tL_error, (byte) 5));
+                voIPService.lambda$startConferenceGroupCall$41(updates, j);
                 break;
         }
     }

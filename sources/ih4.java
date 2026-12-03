@@ -1,26 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ih4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hi4 b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ ih4(hi4 hi4Var, byte b) {
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class ih4 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gi4 b;
+
+    public /* synthetic */ ih4(gi4 gi4Var, byte b) {
         this.a = b;
-        this.b = hi4Var;
+        this.b = gi4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        hi4 hi4Var = this.b;
+        gi4 gi4Var = this.b;
         switch (b) {
             case 0:
-                hi4Var.p0();
+                ol.d3(new c24(gi4Var, tLObject, (byte) 27));
                 break;
             default:
-                hi4Var.o0();
+                gi4Var.getClass();
+                ol.d3(new dx2(gi4Var, tL_error, tLObject, (byte) 29));
                 break;
         }
     }

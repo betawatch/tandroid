@@ -7,27 +7,27 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgressView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qc2 extends FrameLayout implements ptb {
+public final class qc2 extends FrameLayout implements otb {
     public final eu a;
     public final RadialProgressView b;
-    public final stb c;
+    public final rtb c;
     public float d;
     public int e;
 
-    public qc2(Context context, stb stbVar) {
+    public qc2(Context context, rtb rtbVar) {
         super(context);
-        this.c = stbVar;
+        this.c = rtbVar;
         eu euVar = new eu(this, context);
         this.a = euVar;
         euVar.setWillNotDraw(false);
-        addView(euVar, tye.e(36, 36, 17));
-        RadialProgressView radialProgressView = new RadialProgressView(context, stbVar);
+        addView(euVar, sye.e(36, 36, 17));
+        RadialProgressView radialProgressView = new RadialProgressView(context, rtbVar);
         this.b = radialProgressView;
         radialProgressView.setSize(ol.M(28.0f));
-        radialProgressView.setProgressColor(xtb.v0(xtb.g1(stbVar) ? xtb.Ka : xtb.Zc, stbVar));
-        euVar.addView(radialProgressView, tye.e(32, 32, 17));
+        radialProgressView.setProgressColor(wtb.v0(wtb.g1(rtbVar) ? wtb.Ka : wtb.Zc, rtbVar));
+        euVar.addView(radialProgressView, sye.e(32, 32, 17));
     }
 
     public final void a(float f, int i) {
@@ -47,18 +47,18 @@ public final class qc2 extends FrameLayout implements ptb {
         this.a.setVisibility(z ? 0 : 4);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
-        stb stbVar = this.c;
+        rtb rtbVar = this.c;
         try {
-            this.b.setProgressColor(xtb.v0(xtb.g1(stbVar) ? xtb.Ka : xtb.Zc, stbVar));
+            this.b.setProgressColor(wtb.v0(wtb.g1(rtbVar) ? wtb.Ka : wtb.Zc, rtbVar));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

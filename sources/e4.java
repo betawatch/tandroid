@@ -3,31 +3,31 @@
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class e4 extends yp4 implements Runnable {
-    public vb6 n;
+public final class e4 extends xp4 implements Runnable {
+    public ub6 n;
     public Object r;
 
-    public static e4 o(vb6 vb6Var, wu4 wu4Var) {
+    public static e4 o(ub6 ub6Var, vu4 vu4Var) {
         e4 e4Var = new e4();
-        vb6Var.getClass();
-        e4Var.n = vb6Var;
-        e4Var.r = wu4Var;
-        vb6Var.b(e4Var, nq3.a);
+        ub6Var.getClass();
+        e4Var.n = ub6Var;
+        e4Var.r = vu4Var;
+        ub6Var.b(e4Var, nq3.a);
         return e4Var;
     }
 
     @Override // u2
     public final void d() {
-        vb6 vb6Var = this.n;
+        ub6 ub6Var = this.n;
         boolean z = false;
-        if ((vb6Var != null) & (this.a instanceof i2)) {
+        if ((ub6Var != null) & (this.a instanceof i2)) {
             Object obj = this.a;
             if ((obj instanceof i2) && ((i2) obj).a) {
                 z = true;
             }
-            vb6Var.cancel(z);
+            ub6Var.cancel(z);
         }
         this.n = null;
         this.r = null;
@@ -36,11 +36,11 @@ public final class e4 extends yp4 implements Runnable {
     @Override // u2
     public final String j() {
         String str;
-        vb6 vb6Var = this.n;
+        ub6 ub6Var = this.n;
         Object obj = this.r;
         String j = super.j();
-        if (vb6Var != null) {
-            str = "inputFuture=[" + vb6Var + "], ";
+        if (ub6Var != null) {
+            str = "inputFuture=[" + ub6Var + "], ";
         } else {
             str = "";
         }
@@ -55,19 +55,19 @@ public final class e4 extends yp4 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        vb6 vb6Var = this.n;
+        ub6 ub6Var = this.n;
         Object obj = this.r;
-        if (((this.a instanceof i2) | (vb6Var == null)) || (obj == null)) {
+        if (((this.a instanceof i2) | (ub6Var == null)) || (obj == null)) {
             return;
         }
         this.n = null;
-        if (vb6Var.isCancelled()) {
-            n(vb6Var);
+        if (ub6Var.isCancelled()) {
+            n(ub6Var);
             return;
         }
         try {
             try {
-                Object apply = ((wu4) obj).apply(eue.a(vb6Var));
+                Object apply = ((vu4) obj).apply(due.a(ub6Var));
                 this.r = null;
                 l(apply);
             } catch (Throwable th) {

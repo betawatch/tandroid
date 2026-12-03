@@ -5,18 +5,18 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class o21 extends x21 {
     private n21 button;
     private int childrenMeasuredWidth;
-    stb resourcesProvider;
+    rtb resourcesProvider;
     public m31 timerView;
     private boolean wrapWidth;
 
-    public o21(Context context, stb stbVar) {
-        super(context, stbVar);
-        this.resourcesProvider = stbVar;
+    public o21(Context context, rtb rtbVar) {
+        super(context, rtbVar);
+        this.resourcesProvider = rtbVar;
     }
 
     public n21 getButton() {
@@ -58,7 +58,7 @@ public abstract class o21 extends x21 {
         this.button = n21Var;
         if (n21Var != null) {
             addCallback(n21Var);
-            addView(n21Var, 0, tye.h(-2.0f, -2.0f, 8388629));
+            addView(n21Var, 0, sye.h(-2.0f, -2.0f, 8388629));
         }
     }
 
@@ -66,7 +66,7 @@ public abstract class o21 extends x21 {
         m31 m31Var = new m31(getContext(), this.resourcesProvider);
         this.timerView = m31Var;
         m31Var.b = 5000L;
-        addView(m31Var, tye.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
+        addView(m31Var, sye.i(20.0f, 20.0f, 8388627, 21.0f, 0.0f, 21.0f, 0.0f));
     }
 
     public void setWrapWidth() {

@@ -1,10 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.io.Serializable;
+import java.util.regex.Pattern;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class de9 {
-    public static String a(kv4 kv4Var) {
-        String obj = kv4Var.getClass().getGenericInterfaces()[0].toString();
-        return obj.startsWith("kotlin.jvm.functions.") ? obj.substring(21) : obj;
+public final class de9 implements Serializable {
+    public final Pattern a;
+
+    public de9(String str) {
+        Pattern compile = Pattern.compile(str);
+        compile.getClass();
+        this.a = compile;
+    }
+
+    public final String toString() {
+        String pattern = this.a.toString();
+        pattern.getClass();
+        return pattern;
     }
 }

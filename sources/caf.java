@@ -1,27 +1,25 @@
 // default package
 
-import android.content.Context;
+import android.app.AppOpsManager;
+import android.os.Process;
+import android.text.TextUtils;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class caf implements y8f {
-    public final f66 a;
-    public final p7f b;
-
-    public caf(Context context, p7f p7fVar) {
-        this.b = p7fVar;
-        o61 o61Var = o61.e;
-        gbc.b(context);
-        ebc c = gbc.a().c(o61Var);
-        if (o61.d.contains(new q54("json"))) {
-            new f66(new s9f(c, (byte) 0));
+public abstract class caf {
+    public static boolean a() {
+        try {
+            AppOpsManager appOpsManager = (AppOpsManager) a.b.getSystemService("appops");
+            Class cls = Integer.TYPE;
+            return ((Integer) AppOpsManager.class.getMethod("checkOpNoThrow", cls, cls, String.class).invoke(appOpsManager, 10020, Integer.valueOf(Process.myUid()), a.b.getPackageName())).intValue() == 0;
+        } catch (Exception e) {
+            ue4.g(e, true);
+            return true;
         }
-        this.a = new f66(new s9f(c, (byte) 1));
     }
 
-    @Override // y8f
-    public final void a(dy dyVar) {
-        this.b.getClass();
-        ((fbc) this.a.get()).a(dyVar.b ? ma0.a(dyVar.k()) : new ma0(null, dyVar.k(), wr8.b, null), new knb((byte) 20));
+    public static boolean b() {
+        return !TextUtils.isEmpty(ol.k1("ro.miui.ui.version.name"));
     }
 }

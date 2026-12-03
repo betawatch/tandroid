@@ -1,56 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.widget.FrameLayout;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class pa9 extends FrameLayout implements ptb {
-    public final af0 a;
-    public final wv b;
-    public final Paint c;
-    public TLRPC.Chat d;
-    public final oc0 e;
+public final class pa9 extends AnimatorListenerAdapter {
+    public final /* synthetic */ oa9 a;
+    public final /* synthetic */ qa9 b;
 
-    public pa9(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        this.e = new oc0((stb) null);
-        af0 af0Var = new af0(getContext());
-        this.a = af0Var;
-        af0Var.setRoundRadius(ol.M(30.0f));
-        wv wvVar = new wv(context);
-        Paint paint2 = new Paint(1);
-        wvVar.b = paint2;
-        wvVar.c = wvVar.getContext().getDrawable(R.drawable.mini_boost_remove);
-        int i = xtb.h5;
-        paint2.setColor(xtb.w0(null, i, false));
-        this.b = wvVar;
-        wvVar.setAlpha(0.0f);
-        addView(af0Var, tye.d(-1, -1.0f, 0, 5.0f, 5.0f, 5.0f, 5.0f));
-        addView(wvVar, tye.d(28, 28.0f, 85, 0.0f, 0.0f, 0.0f, 3.0f));
-        paint.setColor(xtb.w0(null, i, false));
+    public pa9(qa9 qa9Var, oa9 oa9Var) {
+        this.b = qa9Var;
+        this.a = oa9Var;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.drawCircle(getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f, (getMeasuredHeight() / 2.0f) - ol.M(2.0f), this.c);
-        super.dispatchDraw(canvas);
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        this.c.setColor(xtb.w0(null, xtb.h5, false));
-        invalidate();
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        oa9 oa9Var = this.a;
+        oa9Var.setLayerType(0, null);
+        this.b.d.removeView(oa9Var);
     }
 }

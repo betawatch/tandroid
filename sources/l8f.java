@@ -1,54 +1,120 @@
 // default package
 
-import android.content.res.Resources;
-import android.content.res.TypedArray;
-import android.content.res.XmlResourceParser;
-import android.util.AttributeSet;
-import android.util.Log;
-import android.util.TypedValue;
-import org.xmlpull.v1.XmlPullParser;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class l8f {
-    public static wp a(TypedArray typedArray, XmlPullParser xmlPullParser, Resources.Theme theme, String str, int i) {
-        wp wpVar;
-        String attributeValue = xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str);
-        byte b = 3;
-        Object obj = null;
-        int i2 = 0;
-        if (attributeValue != null) {
-            TypedValue typedValue = new TypedValue();
-            typedArray.getValue(i, typedValue);
-            int i3 = typedValue.type;
-            if (i3 >= 28 && i3 <= 31) {
-                return new wp(obj, obj, typedValue.data, b);
+public final class l8f implements ofa {
+    public Object a;
+
+    @Override // ofa
+    public final void a(hea heaVar, int i) {
+        uj8 uj8Var = new uj8(9);
+        uj8Var.b = Integer.valueOf(i);
+        rn2 rn2Var = (rn2) this.a;
+        uj8Var.c = Boolean.valueOf(((zhd) rn2Var.c).c == 2);
+        rn2.L(rn2Var, new etf(uj8Var));
+        rn2Var.N();
+    }
+
+    @Override // ofa
+    public final void b(hea heaVar) {
+        me1 me1Var = (me1) heaVar;
+        uj8 uj8Var = new uj8(2);
+        rn2 rn2Var = (rn2) this.a;
+        uj8Var.c = Boolean.valueOf(((zhd) rn2Var.c).c == 2);
+        rn2.L(rn2Var, new etf(uj8Var));
+        tsf tsfVar = (tsf) rn2Var.e;
+        u2f.h(tsfVar);
+        tsfVar.a(me1Var);
+        me1Var.l = (mhe) rn2Var.f;
+    }
+
+    @Override // ofa
+    public final void c(hea heaVar, int i) {
+        uj8 uj8Var = new uj8(6);
+        uj8Var.b = Integer.valueOf(i);
+        etf etfVar = new etf(uj8Var);
+        rn2 rn2Var = (rn2) this.a;
+        rn2.L(rn2Var, etfVar);
+        tsf tsfVar = (tsf) rn2Var.e;
+        u2f.h(tsfVar);
+        tsfVar.a((me1) heaVar);
+    }
+
+    @Override // ofa
+    public final /* bridge */ /* synthetic */ void d(hea heaVar) {
+    }
+
+    @Override // ofa
+    public final /* bridge */ /* synthetic */ void f(hea heaVar, boolean z) {
+        etf etfVar = new etf(new uj8(4));
+        rn2 rn2Var = (rn2) this.a;
+        rn2.L(rn2Var, etfVar);
+        tsf tsfVar = (tsf) rn2Var.e;
+        u2f.h(tsfVar);
+        tsfVar.a((me1) heaVar);
+    }
+
+    @Override // ofa
+    public final void j(hea heaVar, int i) {
+        uj8 uj8Var = new uj8(8);
+        uj8Var.b = Integer.valueOf(i);
+        etf etfVar = new etf(uj8Var);
+        rn2 rn2Var = (rn2) this.a;
+        rn2.L(rn2Var, etfVar);
+        rn2Var.N();
+    }
+
+    @Override // ofa
+    public final void k(hea heaVar, int i) {
+        uj8 uj8Var = new uj8(5);
+        uj8Var.b = Integer.valueOf(i);
+        etf etfVar = new etf(uj8Var);
+        rn2 rn2Var = (rn2) this.a;
+        rn2.L(rn2Var, etfVar);
+        rn2Var.N();
+    }
+
+    @Override // ofa
+    public final void m(hea heaVar, String str) {
+        etf etfVar = new etf(new uj8(7));
+        rn2 rn2Var = (rn2) this.a;
+        rn2.L(rn2Var, etfVar);
+        tsf tsfVar = (tsf) rn2Var.e;
+        u2f.h(tsfVar);
+        tsfVar.a((me1) heaVar);
+        tsf tsfVar2 = (tsf) rn2Var.e;
+        u2f.h(tsfVar2);
+        String str2 = tsfVar2.k;
+        if (str2 == null) {
+            tsfVar2.k = str;
+        } else {
+            if (TextUtils.equals(str, str2)) {
+                return;
             }
-            try {
-                wpVar = wp.g(typedArray.getResources(), typedArray.getResourceId(i, 0), theme);
-            } catch (Exception e) {
-                Log.e("ComplexColorCompat", "Failed to inflate ComplexColor.", e);
-                wpVar = null;
-            }
-            if (wpVar != null) {
-                return wpVar;
-            }
+            tsfVar2.b(4);
         }
-        return new wp(obj, obj, i2, b);
     }
 
-    public static String b(TypedArray typedArray, XmlResourceParser xmlResourceParser, String str, int i) {
-        if (xmlResourceParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null) {
-            return typedArray.getString(i);
+    @Override // ofa
+    public final void o(hea heaVar, String str) {
+        etf etfVar = new etf(new uj8(4));
+        rn2 rn2Var = (rn2) this.a;
+        rn2.L(rn2Var, etfVar);
+        tsf tsfVar = (tsf) rn2Var.e;
+        u2f.h(tsfVar);
+        tsfVar.a((me1) heaVar);
+        tsf tsfVar2 = (tsf) rn2Var.e;
+        u2f.h(tsfVar2);
+        String str2 = tsfVar2.k;
+        if (str2 == null) {
+            tsfVar2.k = str;
+        } else {
+            if (TextUtils.equals(str, str2)) {
+                return;
+            }
+            tsfVar2.b(4);
         }
-        return null;
-    }
-
-    public static boolean c(XmlPullParser xmlPullParser, String str) {
-        return xmlPullParser.getAttributeValue("http://schemas.android.com/apk/res/android", str) != null;
-    }
-
-    public static TypedArray d(Resources resources, Resources.Theme theme, AttributeSet attributeSet, int[] iArr) {
-        return theme == null ? resources.obtainAttributes(attributeSet, iArr) : theme.obtainStyledAttributes(attributeSet, iArr, 0, 0);
     }
 }

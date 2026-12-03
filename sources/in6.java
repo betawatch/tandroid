@@ -2,128 +2,38 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class in6 extends FrameLayout {
-    public final ura a;
-    public final ura b;
-    public final ImageView c;
-    public boolean d;
-    public int e;
-    public int f;
+public final class in6 extends af0 {
+    public final /* synthetic */ rtb H;
+    public final /* synthetic */ kn6 I;
 
-    public in6(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public in6(kn6 kn6Var, Context context, rtb rtbVar) {
         super(context);
-        this.e = 0;
-        this.f = 71;
-        ura uraVar = new ura(context);
-        this.a = uraVar;
-        vub.W(uraVar, xtb.G6, null);
-        uraVar.setTextSize(16);
-        uraVar.setGravity(pf6.a0 ? 5 : 3);
-        addView(uraVar);
-        ura uraVar2 = new ura(context);
-        this.b = uraVar2;
-        vub.W(uraVar2, xtb.I6, null);
-        uraVar2.setTextSize(16);
-        uraVar2.setGravity(pf6.a0 ? 3 : 5);
-        addView(uraVar2);
-        ImageView imageView = new ImageView(context);
-        this.c = imageView;
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        vub.s(imageView, xtb.m6, null, PorterDuff.Mode.MULTIPLY);
-        addView(imageView);
+        this.I = kn6Var;
+        this.H = rtbVar;
     }
 
-    public final void a(int i, int i2) {
-        ura uraVar = this.a;
-        vub.W(uraVar, i2, null);
-        uraVar.setTag(Integer.valueOf(i2));
-        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        ImageView imageView = this.c;
-        vub.s(imageView, i, null, mode);
-        imageView.setTag(Integer.valueOf(i));
-    }
-
-    public final void b(int i, int i2, String str, boolean z) {
-        this.a.l(str, false);
-        this.b.setVisibility(4);
-        int M = ol.M(i2);
-        ImageView imageView = this.c;
-        imageView.setPadding(0, M, 0, 0);
-        imageView.setImageResource(i);
-        this.d = z;
-        setWillNotDraw(!z);
-    }
-
-    public int getFullHeight() {
-        return ol.M(56.0f);
-    }
-
-    public ura getTextView() {
-        return this.a;
-    }
-
-    public ura getValueTextView() {
-        return this.b;
-    }
-
-    @Override // android.view.View
+    @Override // af0, android.view.View
     public final void onDraw(Canvas canvas) {
-        if (this.d) {
-            int i = this.e;
-            if (i != 0) {
-                xtb.k0.setColor(xtb.w0(null, i, false));
-            }
-            canvas.drawLine(ol.M(this.f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, this.e != 0 ? xtb.k0 : xtb.j0);
+        kn6 kn6Var = this.I;
+        jcb jcbVar = kn6Var.O;
+        if (kn6Var.r == null) {
+            super.onDraw(canvas);
+            return;
         }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5 = i4 - i2;
-        int i6 = i3 - i;
-        ura uraVar = this.b;
-        int textHeight = (i5 - uraVar.getTextHeight()) / 2;
-        int M = pf6.a0 ? ol.M(24.0f) : 0;
-        uraVar.layout(M, textHeight, uraVar.getMeasuredWidth() + M, uraVar.getMeasuredHeight() + textHeight);
-        ura uraVar2 = this.a;
-        int textHeight2 = (i5 - uraVar2.getTextHeight()) / 2;
-        int M2 = !pf6.a0 ? ol.M(this.f) : ol.M(24.0f);
-        uraVar2.layout(M2, textHeight2, uraVar2.getMeasuredWidth() + M2, uraVar2.getMeasuredHeight() + textHeight2);
-        int M3 = ol.M(9.0f);
-        boolean z2 = pf6.a0;
-        ImageView imageView = this.c;
-        int M4 = !z2 ? ol.M(21.0f) : (i6 - imageView.getMeasuredWidth()) - ol.M(21.0f);
-        imageView.layout(M4, M3, imageView.getMeasuredWidth() + M4, imageView.getMeasuredHeight() + M3);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = ol.M(48.0f);
-        this.b.measure(op8.f(24.0f, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), TLObject.FLAG_30));
-        this.a.measure(op8.f(this.f + 24, size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), TLObject.FLAG_30));
-        this.c.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
-        setMeasuredDimension(size, getFullHeight() + (this.d ? 1 : 0));
-    }
-
-    public void setDividerColor(int i) {
-        this.e = i;
-    }
-
-    public void setTextColor(int i) {
-        this.a.setTextColor(i);
-    }
-
-    public void setTextLeft(int i) {
-        this.f = i;
-        requestLayout();
+        float M = ol.M(1.0f);
+        jcbVar.F.set(M, M, getMeasuredWidth() - r2, getMeasuredHeight() - r2);
+        jcbVar.a = false;
+        jcbVar.b = false;
+        jcbVar.v = true;
+        jcbVar.o = false;
+        jcbVar.J = this.H;
+        TL_stories.StoryItem storyItem = kn6Var.r;
+        jcbVar.d = storyItem;
+        mcb.h(storyItem.dialogId, canvas, this.a, jcbVar);
     }
 }

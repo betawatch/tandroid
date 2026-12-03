@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vo extends rp5 {
+public final class vo extends qp5 {
     public final String b;
     public final String c;
     public final short d;
@@ -20,9 +20,9 @@ public final class vo extends rp5 {
         this.e = bArr;
     }
 
-    @Override // rp5, yj7
-    public final void b(ix6 ix6Var) {
-        ix6Var.a(this.d, this.e);
+    @Override // qp5, xj7
+    public final void b(hx6 hx6Var) {
+        hx6Var.a(this.d, this.e);
     }
 
     public final boolean equals(Object obj) {
@@ -42,7 +42,7 @@ public final class vo extends rp5 {
         return Arrays.hashCode(this.e) + ((j + (str != null ? str.hashCode() : 0)) * 31);
     }
 
-    @Override // rp5
+    @Override // qp5
     public final String toString() {
         return this.a + ": mimeType=" + this.b + ", description=" + this.c;
     }

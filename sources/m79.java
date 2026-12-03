@@ -1,24 +1,50 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class m79 extends ImageReceiver {
-    public final /* synthetic */ o79 K1;
+public final class m79 extends Drawable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ n79 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m79(o79 o79Var) {
-        super(null);
-        this.K1 = o79Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public m79(n79 n79Var, int i, int i2) {
+        this.c = n79Var;
+        this.a = i;
+        this.b = i2;
     }
 
-    @Override // org.telegram.messenger.ImageReceiver
-    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
-        if (drawable != null) {
-            this.K1.c();
-        }
-        return super.h0(drawable, str, i, z, i2);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect rect = ol.Q;
+        int centerX = getBounds().centerX();
+        float f = this.a;
+        int M = centerX - (ol.M(f) / 2);
+        int centerY = getBounds().centerY();
+        float f2 = this.b;
+        rect.set(M, centerY - (ol.M(f2) / 2), (ol.M(f) / 2) + getBounds().centerX(), (ol.M(f2) / 2) + getBounds().centerY());
+        n79 n79Var = this.c;
+        n79Var.c.j0(rect);
+        n79Var.c.h(canvas, null);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.c.c.setAlpha(i / 255.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.c.c.p1 = colorFilter;
     }
 }

@@ -6,20 +6,20 @@ import android.view.View;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gr1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ boolean b;
     public int c;
     public final /* synthetic */ Object d;
-    public final /* synthetic */ as7 e;
+    public final /* synthetic */ zr7 e;
 
-    public gr1(uoa uoaVar, boolean z, int i, ona onaVar) {
-        this.e = uoaVar;
+    public gr1(toa toaVar, boolean z, int i, nna nnaVar) {
+        this.e = toaVar;
         this.b = z;
         this.c = i;
-        this.d = onaVar;
+        this.d = nnaVar;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
@@ -27,14 +27,14 @@ public final class gr1 extends AnimatorListenerAdapter {
         a aVar;
         View m;
         int i;
-        sc9 adapter;
+        rc9 adapter;
         byte b = this.a;
         Object obj = this.d;
         boolean z = this.b;
-        as7 as7Var = this.e;
+        zr7 zr7Var = this.e;
         switch (b) {
             case 0:
-                bw1 bw1Var = (bw1) as7Var;
+                bw1 bw1Var = (bw1) zr7Var;
                 bw1Var.g6 = true;
                 ((e) bw1Var).fragmentBeginToShow = true;
                 bw1Var.ua = null;
@@ -49,51 +49,51 @@ public final class gr1 extends AnimatorListenerAdapter {
                 break;
             default:
                 int i2 = this.c;
-                uoa uoaVar = (uoa) as7Var;
-                int[] iArr = uoaVar.p1;
-                ona[] onaVarArr = uoaVar.n0;
-                uoaVar.r1 = false;
+                toa toaVar = (toa) zr7Var;
+                int[] iArr = toaVar.p1;
+                nna[] nnaVarArr = toaVar.n0;
+                toaVar.r1 = false;
                 if (z) {
-                    int i3 = uoaVar.t1;
+                    int i3 = toaVar.t1;
                     iArr[i2] = i3;
                     if (i2 == 0) {
-                        mka.A(i3);
-                    } else if (uoaVar.W(((ona) obj).F) >= 5) {
-                        mka.E(uoaVar.t1);
+                        lka.A(i3);
+                    } else if (toaVar.W(((nna) obj).F) >= 5) {
+                        lka.E(toaVar.t1);
                     }
                 }
-                for (int i4 = 0; i4 < onaVarArr.length; i4++) {
-                    ona onaVar = onaVarArr[i4];
-                    if (onaVar != null && onaVar.h != null && (((i = onaVar.F) == 0 || uoa.j0(i)) && (adapter = onaVarArr[i4].h.getAdapter()) != null)) {
+                for (int i4 = 0; i4 < nnaVarArr.length; i4++) {
+                    nna nnaVar = nnaVarArr[i4];
+                    if (nnaVar != null && nnaVar.h != null && (((i = nnaVar.F) == 0 || toa.j0(i)) && (adapter = nnaVarArr[i4].h.getAdapter()) != null)) {
                         int b2 = adapter.b();
                         if (i4 == 0) {
-                            uoaVar.w1[0].g(false);
+                            toaVar.w1[0].g(false);
                         }
                         if (z) {
-                            onaVarArr[i4].x.x1(iArr[i2]);
-                            onaVarArr[i4].h.c0();
+                            nnaVarArr[i4].x.x1(iArr[i2]);
+                            nnaVarArr[i4].h.c0();
                             if (adapter.b() == b2) {
-                                ol.W3(onaVarArr[i4].h);
+                                ol.W3(nnaVarArr[i4].h);
                             } else {
                                 adapter.f();
                             }
                         }
-                        onaVarArr[i4].n.setVisibility(8);
+                        nnaVarArr[i4].n.setVisibility(8);
                     }
                 }
-                if (uoaVar.s >= 0) {
-                    for (int i5 = 0; i5 < onaVarArr.length; i5++) {
-                        ona onaVar2 = onaVarArr[i5];
-                        if (onaVar2.F == uoaVar.s1) {
-                            if (z && (m = onaVar2.r.m(uoaVar.s)) != null) {
-                                uoaVar.w = m.getTop();
+                if (toaVar.s >= 0) {
+                    for (int i5 = 0; i5 < nnaVarArr.length; i5++) {
+                        nna nnaVar2 = nnaVarArr[i5];
+                        if (nnaVar2.F == toaVar.s1) {
+                            if (z && (m = nnaVar2.r.m(toaVar.s)) != null) {
+                                toaVar.w = m.getTop();
                             }
-                            ona onaVar3 = onaVarArr[i5];
-                            onaVar3.x.g1(uoaVar.s, (-onaVar3.h.getPaddingTop()) + uoaVar.w);
+                            nna nnaVar3 = nnaVarArr[i5];
+                            nnaVar3.x.g1(toaVar.s, (-nnaVar3.h.getPaddingTop()) + toaVar.w);
                         }
                     }
                 } else {
-                    uoaVar.e1();
+                    toaVar.e1();
                 }
                 super.onAnimationEnd(animator);
                 break;
@@ -107,7 +107,7 @@ public final class gr1 extends AnimatorListenerAdapter {
             case 0:
                 super.onAnimationStart(animator);
                 i = ((e) ((bw1) this.e)).currentAccount;
-                this.c = es7.f(i).p(null, this.c, true);
+                this.c = ds7.f(i).p(null, this.c, true);
                 break;
             default:
                 super.onAnimationStart(animator);

@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class qq0 {
     public final long a;
     public final long b;
-    public final t87 c;
+    public final s87 c;
 
-    public qq0(long j, long j2, t87 t87Var) {
+    public qq0(long j, long j2, s87 s87Var) {
         this.a = j;
         this.b = j2;
-        this.c = t87Var;
+        this.c = s87Var;
     }
 }

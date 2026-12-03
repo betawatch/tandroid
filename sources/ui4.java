@@ -1,40 +1,23 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ui4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ aj4 b;
+public interface ui4 {
+    void I(vi4 vi4Var, boolean z);
 
-    public /* synthetic */ ui4(aj4 aj4Var, byte b) {
-        this.a = b;
-        this.b = aj4Var;
-    }
+    void a(float f);
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        aj4 aj4Var = this.b;
-        switch (b) {
-            case 0:
-                if (aj4Var.D0 == animator) {
-                    aj4Var.D0 = null;
-                    break;
-                }
-                break;
-            default:
-                aj4Var.W = aj4Var.e0;
-                aj4Var.d0 = aj4Var.h0;
-                aj4Var.a0 = aj4Var.f0;
-                aj4Var.b0 = aj4Var.g0;
-                aj4Var.e0 = -1;
-                aj4Var.f0 = -1;
-                aj4Var.g0 = -1;
-                aj4Var.h0 = -1;
-                break;
-        }
-    }
+    boolean b();
+
+    void e();
+
+    boolean k(xi4 xi4Var);
+
+    boolean o();
+
+    void p(int i);
+
+    void r(int i, int i2);
+
+    int u(int i);
 }

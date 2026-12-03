@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class kq2 extends yd3 {
     public final /* synthetic */ lq2 F;
@@ -28,7 +28,7 @@ public final class kq2 extends yd3 {
     }
 
     @Override // yd3
-    public final void P(pd9 pd9Var) {
+    public final void P(od9 od9Var) {
         lq2 lq2Var = this.F;
         nq2 nq2Var = lq2Var.f;
         int i = nq2.L1;
@@ -46,8 +46,8 @@ public final class kq2 extends yd3 {
         lq2Var.c.invalidate();
     }
 
-    @Override // sra
-    public final boolean t(pd9 pd9Var) {
+    @Override // rra
+    public final boolean t(od9 od9Var) {
         return true;
     }
 }

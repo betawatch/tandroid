@@ -1,36 +1,36 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class kv5 {
-    public static final Charset a;
-    public static final byte[] b;
+public final class kv5 extends qp5 {
+    public final String b;
+    public final String c;
+    public final String d;
 
-    static {
-        Charset.forName("US-ASCII");
-        a = Charset.forName("UTF-8");
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        try {
-            new km2(bArr, 0, 0, false).e(0);
-        } catch (wv5 e) {
-            throw new IllegalArgumentException(e);
-        }
+    public kv5(String str, String str2, String str3) {
+        super("----");
+        this.b = str;
+        this.c = str2;
+        this.d = str3;
     }
 
-    public static void a(Object obj, String str) {
-        if (obj != null) {
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        h7d.j(str);
+        if (obj == null || kv5.class != obj.getClass()) {
+            return false;
+        }
+        kv5 kv5Var = (kv5) obj;
+        return this.c.equals(kv5Var.c) && this.b.equals(kv5Var.b) && this.d.equals(kv5Var.d);
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    public final int hashCode() {
+        return this.d.hashCode() + wt2.j(wt2.j(527, 31, this.b), 31, this.c);
+    }
+
+    @Override // qp5
+    public final String toString() {
+        return this.a + ": domain=" + this.b + ", description=" + this.c;
     }
 }

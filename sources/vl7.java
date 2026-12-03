@@ -1,51 +1,40 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vl7 implements yj7 {
-    public final float a;
-    public final ul7 b;
-    public final ul7 c;
+public final class vl7 implements xj7 {
+    public final int a;
 
-    public vl7(float f, ul7 ul7Var, ul7 ul7Var2) {
-        this.a = f;
-        this.b = ul7Var;
-        this.c = ul7Var2;
+    public vl7(int i) {
+        this.a = i;
     }
 
-    @Override // yj7
-    public final dr4 a() {
+    @Override // xj7
+    public final cr4 a() {
         return null;
     }
 
-    @Override // yj7
+    @Override // xj7
     public final byte[] c() {
         return null;
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof vl7)) {
-            return false;
+        if (this == obj) {
+            return true;
         }
-        vl7 vl7Var = (vl7) obj;
-        return Float.compare(this.a, vl7Var.a) == 0 && Objects.equals(this.b, vl7Var.b) && Objects.equals(this.c, vl7Var.c);
+        return (obj instanceof vl7) && this.a == ((vl7) obj).a;
     }
 
     public final int hashCode() {
-        int floatToIntBits = Float.floatToIntBits(this.a) * 31;
-        ul7 ul7Var = this.b;
-        int hashCode = (floatToIntBits + (ul7Var != null ? ul7Var.hashCode() : 0)) * 31;
-        ul7 ul7Var2 = this.c;
-        return hashCode + (ul7Var2 != null ? ul7Var2.hashCode() : 0);
+        return this.a;
     }
 
     public final String toString() {
-        return "ReplayGain Xing/Info: peak=" + this.a + ", field 1=" + this.b + ", field 2=" + this.c;
+        return "Mp4AlternateGroup: " + this.a;
     }
 
-    @Override // yj7
-    public final void b(ix6 ix6Var) {
+    @Override // xj7
+    public final void b(hx6 hx6Var) {
     }
 }

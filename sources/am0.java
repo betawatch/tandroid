@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class am0 extends ViewOutlineProvider {
     public final /* synthetic */ byte a;
@@ -77,7 +77,7 @@ public final class am0 extends ViewOutlineProvider {
                 boolean z = chatAttachAlertPhotoLayout.p0;
                 if (z) {
                     RectF rectF2 = ol.P;
-                    rectF2.set(jg4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
+                    rectF2.set(ig4.A(1.0f, chatAttachAlertPhotoLayout.q0, 0.0f, chatAttachAlertPhotoLayout.G1), Math.max(chatAttachAlertPhotoLayout.D1, chatAttachAlertPhotoLayout.r0(view)), chatAttachAlertPhotoLayout.F1, Math.min(chatAttachAlertPhotoLayout.E1, chatAttachAlertPhotoLayout.q0(view)));
                     outline.setRect((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, Math.min(min, (int) rectF2.bottom));
                     break;
                 } else if (!z && !chatAttachAlertPhotoLayout.n0) {
@@ -100,7 +100,7 @@ public final class am0 extends ViewOutlineProvider {
                 }
                 break;
             case 6:
-                outline.setRoundRect(0, ((p97) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), ol.M(8.0f));
+                outline.setRoundRect(0, ((o97) obj).U + 1, view.getMeasuredWidth(), view.getMeasuredHeight(), ol.M(8.0f));
                 break;
             case 7:
                 int M3 = ol.M(12.0f);
@@ -108,32 +108,32 @@ public final class am0 extends ViewOutlineProvider {
                 outline.setRoundRect(M3, ol.M(12.0f) + aVar.getBottom(), view.getWidth() - ol.M(12.0f), ol.M(16.0f) + view.getMeasuredHeight(), ol.M(16.0f));
                 break;
             case 8:
-                xpc xpcVar = (xpc) obj;
-                float f2 = xpcVar.R;
+                wpc wpcVar = (wpc) obj;
+                float f2 = wpcVar.R;
                 if (f2 >= 0.0f) {
                     if (f2 < 1.0f) {
                         outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                         break;
                     } else {
-                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), xpcVar.R);
+                        outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), wpcVar.R);
                         break;
                     }
-                } else if (xpcVar.N) {
-                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), xpcVar.N ? ol.M(4.0f) : 0.0f);
+                } else if (wpcVar.N) {
+                    outline.setRoundRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight(), wpcVar.N ? ol.M(4.0f) : 0.0f);
                     break;
                 } else {
                     outline.setRect(0, 0, view.getMeasuredWidth(), view.getMeasuredHeight());
                     break;
                 }
             default:
-                ksc kscVar = (ksc) obj;
-                float f3 = kscVar.b;
-                float f4 = kscVar.P;
+                jsc jscVar = (jsc) obj;
+                float f3 = jscVar.b;
+                float f4 = jscVar.P;
                 if (f3 < 1.0f) {
-                    outline.setRect((int) f4, (int) kscVar.O, (int) (view.getMeasuredWidth() - kscVar.P), (int) (view.getMeasuredHeight() - kscVar.O));
+                    outline.setRect((int) f4, (int) jscVar.O, (int) (view.getMeasuredWidth() - jscVar.P), (int) (view.getMeasuredHeight() - jscVar.O));
                     break;
                 } else {
-                    outline.setRoundRect((int) f4, (int) kscVar.O, (int) (view.getMeasuredWidth() - kscVar.P), (int) (view.getMeasuredHeight() - kscVar.O), kscVar.b);
+                    outline.setRoundRect((int) f4, (int) jscVar.O, (int) (view.getMeasuredWidth() - jscVar.P), (int) (view.getMeasuredHeight() - jscVar.O), jscVar.b);
                     break;
                 }
         }

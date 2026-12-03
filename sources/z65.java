@@ -1,312 +1,240 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.Locale;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLMethod;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class z65 {
-    public static final long[] l = {4000, 10000, 30000, 60000, 120000};
-    public static final z65[] m = new z65[4];
-    public final int a;
-    public TL_wallet.walletStakingInfo b;
-    public long c;
-    public TL_wallet.walletStakingInfo e;
-    public final r65 g;
-    public final r65 h;
-    public int i;
-    public int j;
-    public boolean k;
-    public int d = -1;
-    public int f = -1;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class z65 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ pic b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
+    public final /* synthetic */ Object h;
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [r65] */
-    /* JADX WARN: Type inference failed for: r0v2, types: [r65] */
-    public z65(int i) {
-        final byte b = 0;
-        this.g = new Runnable(this) { // from class: r65
-            public final /* synthetic */ z65 b;
+    public /* synthetic */ z65(c75 c75Var, String str, l65 l65Var, long j, long j2, pic picVar) {
+        this.e = c75Var;
+        this.f = str;
+        this.h = l65Var;
+        this.c = j;
+        this.d = j2;
+        this.b = picVar;
+    }
 
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                z65 z65Var = this.b;
-                switch (b2) {
-                    case 0:
-                        if (z65Var.f >= 0) {
-                            z65Var.g(true);
-                            int i2 = z65Var.f + 1;
-                            z65Var.f = i2;
-                            if (i2 < 5) {
-                                ol.e3(z65Var.g, z65.l[i2]);
-                                break;
-                            } else {
-                                z65Var.m();
-                                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:58:0x0159 A[Catch: all -> 0x0190, TryCatch #0 {all -> 0x0190, blocks: (B:37:0x00f3, B:38:0x0109, B:52:0x0130, B:56:0x0152, B:58:0x0159, B:96:0x013b, B:99:0x013e, B:100:0x0147), top: B:18:0x00af }] */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x0163  */
+    /* JADX WARN: Removed duplicated region for block: B:65:0x0174 A[LOOP:1: B:63:0x016e->B:65:0x0174, LOOP_END] */
+    /* JADX WARN: Removed duplicated region for block: B:67:0x015e  */
+    /* JADX WARN: Removed duplicated region for block: B:72:0x0194  */
+    /* JADX WARN: Removed duplicated region for block: B:76:0x01a5 A[LOOP:2: B:74:0x019f->B:76:0x01a5, LOOP_END] */
+    /* JADX WARN: Type inference failed for: r10v0, types: [long] */
+    /* JADX WARN: Type inference failed for: r10v1 */
+    /* JADX WARN: Type inference failed for: r10v11, types: [java.util.LinkedHashMap, java.util.Map] */
+    /* JADX WARN: Type inference failed for: r10v2 */
+    /* JADX WARN: Type inference failed for: r10v4 */
+    /* JADX WARN: Type inference failed for: r10v5 */
+    /* JADX WARN: Type inference failed for: r10v6, types: [java.util.LinkedHashMap] */
+    /* JADX WARN: Type inference failed for: r10v7 */
+    /* JADX WARN: Type inference failed for: r2v1, types: [c75, java.lang.Object] */
+    /* JADX WARN: Type inference failed for: r5v1, types: [java.util.LinkedHashMap] */
+    /* JADX WARN: Type inference failed for: r5v3 */
+    /* JADX WARN: Type inference failed for: r5v4 */
+    /* JADX WARN: Type inference failed for: r5v5, types: [l65] */
+    /* JADX WARN: Type inference failed for: r5v6 */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        Throwable th;
+        LinkedHashMap linkedHashMap;
+        l65 l65Var;
+        Iterator it;
+        Iterator it2;
+        b75 s;
+        String str = null;
+        switch (this.a) {
+            case 0:
+                ?? r2 = (c75) this.e;
+                String str2 = (String) this.f;
+                l65 l65Var2 = (l65) this.h;
+                long j = this.c;
+                long j2 = this.d;
+                pic picVar = this.b;
+                ?? r10 = j2;
+                ArrayList arrayList = new ArrayList();
+                ?? linkedHashMap2 = new LinkedHashMap();
+                try {
+                    try {
+                        try {
+                            r2.f = null;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            th = th;
+                            l65Var = linkedHashMap2;
+                            linkedHashMap = r10;
+                            if (l65Var != null) {
+                                l65Var.close();
                             }
-                        }
-                        break;
-                    default:
-                        z65Var.i = 0;
-                        z65Var.g(true);
-                        c.D(z65Var.a).M();
-                        break;
-                }
-            }
-        };
-        final byte b2 = 1;
-        this.h = new Runnable(this) { // from class: r65
-            public final /* synthetic */ z65 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                z65 z65Var = this.b;
-                switch (b22) {
-                    case 0:
-                        if (z65Var.f >= 0) {
-                            z65Var.g(true);
-                            int i2 = z65Var.f + 1;
-                            z65Var.f = i2;
-                            if (i2 < 5) {
-                                ol.e3(z65Var.g, z65.l[i2]);
-                                break;
-                            } else {
-                                z65Var.m();
-                                break;
+                            it = linkedHashMap.values().iterator();
+                            while (it.hasNext()) {
+                                ((l65) it.next()).close();
                             }
+                            r2.e(arrayList);
+                            throw th;
                         }
-                        break;
-                    default:
-                        z65Var.i = 0;
-                        z65Var.g(true);
-                        c.D(z65Var.a).M();
-                        break;
-                }
-            }
-        };
-        this.a = i;
-        TL_wallet.walletStakingInfo walletstakinginfo = null;
-        try {
-            String string = i().getString("info", null);
-            if (!TextUtils.isEmpty(string)) {
-                SerializedData serializedData = new SerializedData(Utilities.v(string));
-                TL_wallet.walletStakingInfo TLdeserialize = TL_wallet.walletStakingInfo.TLdeserialize(serializedData, serializedData.readInt32(false), false);
-                serializedData.cleanup();
-                walletstakinginfo = TLdeserialize;
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-        this.b = walletstakinginfo;
-        this.j = i().getInt("no_pending_since", 0);
-    }
-
-    public static String a(int i) {
-        int max = Math.max(0, i);
-        int i2 = max / 3600;
-        int i3 = (max / 60) % 60;
-        int i4 = max % 60;
-        return i2 > 0 ? String.format(Locale.US, "%d:%02d:%02d", Integer.valueOf(i2), Integer.valueOf(i3), Integer.valueOf(i4)) : String.format(Locale.US, "%d:%02d", Integer.valueOf(i3), Integer.valueOf(i4));
-    }
-
-    public static z65 c(int i) {
-        z65 z65Var;
-        z65[] z65VarArr = m;
-        z65 z65Var2 = z65VarArr[i];
-        if (z65Var2 != null) {
-            return z65Var2;
-        }
-        synchronized (z65.class) {
-            z65Var = z65VarArr[i];
-            if (z65Var == null) {
-                z65Var = new z65(i);
-                z65VarArr[i] = z65Var;
-            }
-        }
-        return z65Var;
-    }
-
-    public final TL_wallet.walletStakingInfo b() {
-        if (e()) {
-            return this.b;
-        }
-        return null;
-    }
-
-    public final boolean d(TL_wallet.walletTransaction wallettransaction) {
-        TL_wallet.walletStakingInfo b;
-        if (wallettransaction != null) {
-            TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-            if ((walletTransactionPeer instanceof TL_wallet.walletTransactionPeerStaking) && (((TL_wallet.walletTransactionPeerStaking) walletTransactionPeer).action instanceof TL_wallet.walletStakingActionWithdrawPending) && (b = b()) != null && b.pending_ton > 0 && wallettransaction.date >= this.j) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final boolean e() {
-        return zg7.s1(this.a).l4.z0.f && c.D(this.a).P();
-    }
-
-    public final boolean f() {
-        return this.k || this.f >= 0 || c.D(this.a).J();
-    }
-
-    public final void g(boolean z) {
-        if (!e() || this.d >= 0) {
-            return;
-        }
-        if (z || this.b == null || SystemClock.elapsedRealtime() - this.c >= 60000) {
-            this.d = ConnectionsManager.getInstance(this.a).sendRequestTyped(new TL_wallet.getStakingInfo(), new pc((byte) 0), new zw4((Object) this, (byte) 6));
-        }
-    }
-
-    public final void h(TL_wallet.walletStakingInfo walletstakinginfo) {
-        r65 r65Var = this.g;
-        ol.r(r65Var);
-        this.e = walletstakinginfo;
-        this.f = 0;
-        ol.e3(r65Var, l[0]);
-        es7.f(this.a).k(es7.e4, new Object[0]);
-    }
-
-    public final SharedPreferences i() {
-        return cq1.k(new StringBuilder("wallet_staking_"), this.a, a.b, 0);
-    }
-
-    public final void j(final TLMethod tLMethod, final boolean z, final x65 x65Var, final v65 v65Var, final w65 w65Var, final y0d y0dVar) {
-        int i = this.a;
-        if (z) {
-            if (f()) {
-                y0dVar.a("WALLET_STAKING_BUSY");
-                return;
-            } else {
-                this.k = true;
-                es7.f(i).k(es7.e4, new Object[0]);
-            }
-        }
-        final u65 u65Var = new u65(this, y0dVar, (byte) 0);
-        ConnectionsManager.getInstance(i).sendRequestTyped(tLMethod, new pc((byte) 0), new jic() { // from class: s65
-            @Override // jic
-            public final void a(Object obj, Object obj2) {
-                String str;
-                TL_wallet.walletStakingPrepared walletstakingprepared = (TL_wallet.walletStakingPrepared) obj;
-                TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
-                z65 z65Var = z65.this;
-                x65 x65Var2 = x65Var;
-                v65 v65Var2 = v65Var;
-                w65 w65Var2 = w65Var;
-                u65 u65Var2 = u65Var;
-                if (tL_error != null) {
-                    str = tL_error.text;
-                } else {
-                    if (walletstakingprepared != null) {
-                        String a = x65Var2.a(walletstakingprepared);
-                        if (a != null) {
-                            ve4.d("wallet staking: prepared value " + walletstakingprepared.value + " refused");
-                            u65Var2.a(a);
-                            return;
+                    } catch (Exception e) {
+                        e = e;
+                        r10 = linkedHashMap2;
+                    }
+                    try {
+                    } catch (Exception e2) {
+                        e = e2;
+                        r2.m(e);
+                        str = !(e instanceof a75) ? e.getMessage() : "STORAGE_BROKEN";
+                        if (linkedHashMap2 != 0) {
+                            linkedHashMap2.close();
                         }
-                        c D = c.D(z65Var.a);
-                        if (D.I()) {
-                            u65Var2.a("WALLET_STAKING_TRANSFER_PENDING");
-                            return;
+                        it2 = r10.values().iterator();
+                        while (it2.hasNext()) {
+                            ((l65) it2.next()).close();
                         }
-                        if (walletstakingprepared.value + 5000000 > D.A()) {
-                            u65Var2.a("WALLET_STAKING_BALANCE_LOW");
-                            return;
-                        }
-                        k65 k65Var = new k65(walletstakingprepared.destination, walletstakingprepared.value, walletstakingprepared.body, null, 3);
-                        TL_wallet.WalletStakingAction run = v65Var2.run();
-                        long a2 = w65Var2.a(walletstakingprepared);
-                        k65Var.k = run;
-                        k65Var.l = a2;
-                        TL_wallet.walletStakingInfo walletstakinginfo = z65Var.b;
-                        D.s0(k65Var, u65Var2, new st(z65Var, walletstakinginfo, D, (byte) 20), new ji4(z65Var, walletstakinginfo, (byte) 17));
+                        r2.e(arrayList);
+                        ol.d3(new ee7((Object) r2, (Object) picVar, j, (Object) str, (byte) 9));
                         return;
                     }
-                    str = "NULL_RESPONSE";
-                }
-                if (!z || !"WALLET_STAKING_POOL_UNREACHABLE".equals(str)) {
-                    u65Var2.a(str);
+                    if (str2.isEmpty() || l65Var2 == null || l65Var2.d()) {
+                        throw new a75("INVALID_ARGUMENT");
+                    }
+                    Object obj = c75.g;
+                    synchronized (obj) {
+                        try {
+                            r2.c(j);
+                            s = r2.s();
+                        } catch (Throwable th3) {
+                            th = th3;
+                            while (true) {
+                                try {
+                                    throw th;
+                                } catch (Throwable th4) {
+                                    th = th4;
+                                }
+                            }
+                        }
+                    }
+                    if (!((LinkedHashMap) s.e).isEmpty()) {
+                        try {
+                            if (s.d != r10) {
+                                throw new a75("USER_MISMATCH");
+                            }
+                        } catch (Throwable th5) {
+                            th = th5;
+                            linkedHashMap = linkedHashMap2;
+                            l65Var = l65Var2;
+                            if (l65Var != null) {
+                            }
+                            it = linkedHashMap.values().iterator();
+                            while (it.hasNext()) {
+                            }
+                            r2.e(arrayList);
+                            throw th;
+                        }
+                    }
+                    s.d = r10;
+                    r2.t(s, str2, linkedHashMap2, arrayList, j);
+                    r10 = linkedHashMap2;
+                    try {
+                        ((LinkedHashMap) s.e).put(str2, r2.j(s, str2, l65Var2, arrayList, j));
+                        r10.put(str2, l65Var2);
+                        s.a = ConnectionsManager.getInstance(r2.b).getCurrentTime();
+                        synchronized (obj) {
+                            r2.c(j);
+                            r2.w(s, r10);
+                            r2.d(s);
+                        }
+                        l65Var2.close();
+                        Iterator it3 = r10.values().iterator();
+                        while (it3.hasNext()) {
+                            ((l65) it3.next()).close();
+                        }
+                    } catch (Exception e3) {
+                        e = e3;
+                        linkedHashMap2 = l65Var2;
+                        r2.m(e);
+                        str = !(e instanceof a75) ? e.getMessage() : "STORAGE_BROKEN";
+                        if (linkedHashMap2 != 0) {
+                        }
+                        it2 = r10.values().iterator();
+                        while (it2.hasNext()) {
+                        }
+                        r2.e(arrayList);
+                        ol.d3(new ee7((Object) r2, (Object) picVar, j, (Object) str, (byte) 9));
+                        return;
+                    } catch (Throwable th6) {
+                        th = th6;
+                        linkedHashMap2 = l65Var2;
+                        th = th;
+                        l65Var = linkedHashMap2;
+                        linkedHashMap = r10;
+                        if (l65Var != null) {
+                        }
+                        it = linkedHashMap.values().iterator();
+                        while (it.hasNext()) {
+                        }
+                        r2.e(arrayList);
+                        throw th;
+                    }
+                    r2.e(arrayList);
+                    ol.d3(new ee7((Object) r2, (Object) picVar, j, (Object) str, (byte) 9));
                     return;
+                } catch (Throwable th7) {
+                    th = th7;
+                    r10 = linkedHashMap2;
                 }
-                ol.e3(new cd7((Object) z65Var, (Object) tLMethod, (Object) x65Var2, (Object) v65Var2, (Object) w65Var2, (Object) y0dVar, (byte) 11), 1500L);
-            }
-        });
+            default:
+                p0b p0bVar = (p0b) this.e;
+                pic picVar2 = this.b;
+                TLRPC.TL_error tL_error = (TLRPC.TL_error) this.f;
+                TLObject tLObject = (TLObject) this.h;
+                long j3 = this.c;
+                long j4 = this.d;
+                picVar2.a(tL_error);
+                e S = LaunchActivity.S();
+                if (S != null) {
+                    if (!(tLObject instanceof TLRPC.Updates)) {
+                        b41.b0(S).g0(tL_error, false);
+                    } else if (j3 < 0 || j4 < 0) {
+                        t31 I = b41.b0(S).I(R.raw.forward, of6.M0(2131749835, null), ol.T2(of6.a0(null, null, 2131749836, p0bVar.n1(), uh3.s(j3))));
+                        I.u = true;
+                        I.j();
+                    } else {
+                        bw1 ga = bw1.ga(j3);
+                        ga.whenFullyVisible(new cya(p0bVar, ga, j3, (byte) 0));
+                        S.presentFragment(ga);
+                    }
+                }
+                b3b.v(p0bVar.a, false).M(j3);
+                b3b.v(p0bVar.a, false).M(j4);
+                return;
+        }
     }
 
-    public final int k() {
-        int i;
-        TL_wallet.walletStakingInfo b = b();
-        if (b == null || (i = b.round_closes_at) <= 0) {
-            return 0;
-        }
-        return Math.max(0, i - ConnectionsManager.getInstance(this.a).getCurrentTime());
-    }
-
-    public final void l(TL_wallet.walletStakingInfo walletstakinginfo) {
-        TL_wallet.walletStakingInfo walletstakinginfo2;
-        int i;
-        TL_wallet.walletStakingInfo walletstakinginfo3 = this.b;
-        long j = walletstakinginfo3 != null ? walletstakinginfo3.pending_ton : 0L;
-        this.b = walletstakinginfo;
-        this.c = SystemClock.elapsedRealtime();
-        int i2 = this.a;
-        if (walletstakinginfo == null) {
-            i().edit().remove("info").apply();
-        } else {
-            SerializedData serializedData = new SerializedData(walletstakinginfo.getObjectSize());
-            walletstakinginfo.serializeToStream(serializedData);
-            i().edit().putString("info", Utilities.f(serializedData.toByteArray())).apply();
-            serializedData.cleanup();
-            if (walletstakinginfo.pending_ton <= 0 && this.f < 0) {
-                this.j = Math.max(this.j, ConnectionsManager.getInstance(i2).getCurrentTime() - 150);
-                i().edit().putInt("no_pending_since", this.j).apply();
-            }
-        }
-        if (walletstakinginfo != null && j > 0 && walletstakinginfo.pending_ton < j) {
-            c.D(i2).M();
-        }
-        TL_wallet.walletStakingInfo walletstakinginfo4 = this.b;
-        r65 r65Var = this.h;
-        if (walletstakinginfo4 == null || walletstakinginfo4.pending_ton <= 0 || (i = walletstakinginfo4.round_closes_at) <= 0) {
-            ol.r(r65Var);
-            this.i = 0;
-        } else if (this.i != i) {
-            this.i = i;
-            ol.r(r65Var);
-            ol.e3(r65Var, (k() * 1000) + 30000);
-        }
-        if (this.f >= 0 && ((walletstakinginfo2 = this.e) == null || walletstakinginfo == null ? walletstakinginfo2 != walletstakinginfo : !(Math.abs(walletstakinginfo2.staked - walletstakinginfo.staked) < 10000000 && walletstakinginfo2.pending_ton == walletstakinginfo.pending_ton && Math.abs(walletstakinginfo2.available - walletstakinginfo.available) < 10000000))) {
-            m();
-        }
-        es7.f(i2).k(es7.e4, new Object[0]);
-    }
-
-    public final void m() {
-        ol.r(this.g);
-        this.f = -1;
-        this.e = null;
-        es7.f(this.a).k(es7.e4, new Object[0]);
+    public /* synthetic */ z65(p0b p0bVar, pic picVar, TLRPC.TL_error tL_error, TLObject tLObject, long j, long j2) {
+        this.e = p0bVar;
+        this.b = picVar;
+        this.f = tL_error;
+        this.h = tLObject;
+        this.c = j;
+        this.d = j2;
     }
 }

@@ -1,55 +1,77 @@
 // default package
 
-import android.app.Dialog;
-import android.content.res.Configuration;
+import android.content.IntentFilter;
+import android.os.Bundle;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class zy6 extends rh3 {
-    public boolean B0 = false;
-    public pp C0;
-    public a07 D0;
+public final class zy6 {
+    public final Bundle a;
+    public final ArrayList b;
+    public final ArrayList c;
+    public final HashSet d;
 
-    public zy6() {
-        this.r0 = true;
-        Dialog dialog = this.w0;
-        if (dialog != null) {
-            dialog.setCancelable(true);
+    public zy6(String str, String str2) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        Bundle bundle = new Bundle();
+        this.a = bundle;
+        if (str == null) {
+            g7d.j("id must not be null");
+            throw null;
+        }
+        bundle.putString("id", str);
+        if (str2 != null) {
+            bundle.putString("name", str2);
+        } else {
+            g7d.j("name must not be null");
+            throw null;
         }
     }
 
-    @Override // rh3, zr4
-    public final void I() {
-        super.I();
-        pp ppVar = this.C0;
-        if (ppVar == null || this.B0) {
+    public final void a(ArrayList arrayList) {
+        if (arrayList == null) {
+            nf6.i("filters must not be null");
             return;
         }
-        ((yy6) ppVar).i(false);
-    }
-
-    @Override // rh3
-    public final Dialog P() {
-        if (this.B0) {
-            tz6 tz6Var = new tz6(n());
-            this.C0 = tz6Var;
-            tz6Var.i(this.D0);
-        } else {
-            this.C0 = new yy6(n());
+        if (arrayList.isEmpty()) {
+            return;
         }
-        return this.C0;
-    }
-
-    @Override // zr4, android.content.ComponentCallbacks
-    public final void onConfigurationChanged(Configuration configuration) {
-        this.V = true;
-        pp ppVar = this.C0;
-        if (ppVar != null) {
-            if (this.B0) {
-                ((tz6) ppVar).j();
-            } else {
-                ((yy6) ppVar).s();
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            IntentFilter intentFilter = (IntentFilter) obj;
+            if (intentFilter != null) {
+                ArrayList arrayList2 = this.c;
+                if (!arrayList2.contains(intentFilter)) {
+                    arrayList2.add(intentFilter);
+                }
             }
         }
+    }
+
+    public final az6 b() {
+        ArrayList<? extends Parcelable> arrayList = new ArrayList<>(this.c);
+        Bundle bundle = this.a;
+        bundle.putParcelableArrayList("controlFilters", arrayList);
+        bundle.putStringArrayList("groupMemberIds", new ArrayList<>(this.b));
+        bundle.putStringArrayList("allowedPackages", new ArrayList<>(this.d));
+        return new az6(bundle);
+    }
+
+    public zy6(az6 az6Var) {
+        this.b = new ArrayList();
+        this.c = new ArrayList();
+        this.d = new HashSet();
+        this.a = new Bundle(az6Var.a);
+        this.b = az6Var.c();
+        this.c = az6Var.b();
+        this.d = az6Var.a();
     }
 }

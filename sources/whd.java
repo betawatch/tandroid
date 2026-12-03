@@ -1,166 +1,130 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
+import java.util.AbstractSet;
+import java.util.Iterator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class whd extends mad {
-    public final /* synthetic */ byte b;
+public final class whd extends AbstractSet {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ br2 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public whd(byte b) {
-        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
-        this.b = b;
+    public /* synthetic */ whd(br2 br2Var, byte b) {
+        this.a = b;
+        this.b = br2Var;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        byte b = this.a;
+        br2 br2Var = this.b;
         switch (b) {
-            case 1:
-                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
+            case 0:
+                br2Var.clear();
                 break;
             default:
+                br2Var.clear();
                 break;
         }
     }
 
-    public abstract void T(is isVar, String str, String str2, boolean z);
-
-    public abstract void U(Bundle bundle);
-
-    public abstract void V(int i);
-
-    public abstract void W(int i);
-
-    public abstract void X(int i);
-
-    public abstract void Y(lgd lgdVar);
-
-    public abstract void Z(int i);
-
-    public void a0(String str, byte[] bArr) {
-        lqd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = br2Var.m();
+                if (m != null) {
+                    return m.entrySet().contains(obj);
+                }
+                if (obj instanceof Map.Entry) {
+                    Map.Entry entry = (Map.Entry) obj;
+                    int s = br2Var.s(entry.getKey());
+                    if (s != -1) {
+                        Object[] objArr = br2Var.e;
+                        objArr.getClass();
+                        if (ycf.a(objArr[s], entry.getValue())) {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            default:
+                return br2Var.containsKey(obj);
+        }
     }
 
-    public abstract void c0(xgd xgdVar);
-
-    @Override // mad
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
             case 0:
-                if (i == 1) {
-                    Bundle bundle = (Bundle) trd.a(parcel, Bundle.CREATOR);
-                    trd.b(parcel);
-                    U(bundle);
+                Map m = br2Var.m();
+                return m != null ? m.entrySet().iterator() : new dhd(br2Var, (byte) 1);
+            default:
+                Map m2 = br2Var.m();
+                return m2 != null ? m2.keySet().iterator() : new dhd(br2Var, (byte) 0);
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+            case 0:
+                Map m = br2Var.m();
+                if (m == null) {
+                    if (obj instanceof Map.Entry) {
+                        Map.Entry entry = (Map.Entry) obj;
+                        if (!br2Var.p()) {
+                            int q = br2Var.q();
+                            Object key = entry.getKey();
+                            Object value = entry.getValue();
+                            Object obj2 = br2Var.b;
+                            obj2.getClass();
+                            int[] iArr = br2Var.c;
+                            iArr.getClass();
+                            Object[] objArr = br2Var.d;
+                            objArr.getClass();
+                            Object[] objArr2 = br2Var.e;
+                            objArr2.getClass();
+                            int a = xaf.a(key, value, q, obj2, iArr, objArr, objArr2);
+                            if (a != -1) {
+                                br2Var.o(a, q);
+                                br2Var.h--;
+                                br2Var.f += 32;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                Map m2 = br2Var.m();
+                if (m2 == null) {
+                    if (br2Var.v(obj) == br2.x) {
+                        break;
+                    }
+                } else {
                     break;
                 }
                 break;
-            default:
-                switch (i) {
-                    case 1:
-                        int readInt = parcel.readInt();
-                        trd.b(parcel);
-                        d0(readInt);
-                        break;
-                    case 2:
-                        is isVar = (is) trd.a(parcel, is.CREATOR);
-                        String readString = parcel.readString();
-                        String readString2 = parcel.readString();
-                        boolean z = parcel.readInt() != 0;
-                        trd.b(parcel);
-                        T(isVar, readString, readString2, z);
-                        break;
-                    case 3:
-                        int readInt2 = parcel.readInt();
-                        trd.b(parcel);
-                        V(readInt2);
-                        break;
-                    case 4:
-                        parcel.readString();
-                        parcel.readDouble();
-                        int i2 = trd.a;
-                        parcel.readInt();
-                        trd.b(parcel);
-                        g0();
-                        break;
-                    case 5:
-                        String readString3 = parcel.readString();
-                        String readString4 = parcel.readString();
-                        trd.b(parcel);
-                        i0(readString3, readString4);
-                        break;
-                    case 6:
-                        String readString5 = parcel.readString();
-                        byte[] createByteArray = parcel.createByteArray();
-                        trd.b(parcel);
-                        a0(readString5, createByteArray);
-                        break;
-                    case 7:
-                        int readInt3 = parcel.readInt();
-                        trd.b(parcel);
-                        X(readInt3);
-                        break;
-                    case 8:
-                        int readInt4 = parcel.readInt();
-                        trd.b(parcel);
-                        Z(readInt4);
-                        break;
-                    case 9:
-                        int readInt5 = parcel.readInt();
-                        trd.b(parcel);
-                        W(readInt5);
-                        break;
-                    case 10:
-                        parcel.readString();
-                        long readLong = parcel.readLong();
-                        int readInt6 = parcel.readInt();
-                        trd.b(parcel);
-                        f0(readInt6, readLong);
-                        break;
-                    case 11:
-                        parcel.readString();
-                        long readLong2 = parcel.readLong();
-                        trd.b(parcel);
-                        e0(readLong2);
-                        break;
-                    case 12:
-                        lgd lgdVar = (lgd) trd.a(parcel, lgd.CREATOR);
-                        trd.b(parcel);
-                        Y(lgdVar);
-                        break;
-                    case 13:
-                        xgd xgdVar = (xgd) trd.a(parcel, xgd.CREATOR);
-                        trd.b(parcel);
-                        c0(xgdVar);
-                        break;
-                    case 14:
-                        int readInt7 = parcel.readInt();
-                        trd.b(parcel);
-                        b0(readInt7);
-                        break;
-                    case 15:
-                        int readInt8 = parcel.readInt();
-                        trd.b(parcel);
-                        h0(readInt8);
-                        break;
-                }
-                break;
         }
-        return true;
+        return false;
     }
 
-    public abstract void d0(int i);
-
-    public abstract void e0(long j);
-
-    public abstract void f0(int i, long j);
-
-    public void g0() {
-        lqd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
-    }
-
-    public abstract void i0(String str, String str2);
-
-    public void b0(int i) {
-    }
-
-    public void h0(int i) {
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        byte b = this.a;
+        br2 br2Var = this.b;
+        switch (b) {
+        }
+        return br2Var.size();
     }
 }

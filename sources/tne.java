@@ -1,70 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Base64;
-import java.util.Arrays;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tne extends c4 {
-    public static final Parcelable.Creator<tne> CREATOR = new zse((byte) 4);
-    public final boolean a;
-    public final yle b;
+public final class tne implements IInterface {
+    public final IBinder a;
 
-    public tne(boolean z, yle yleVar) {
-        this.a = z;
-        this.b = yleVar;
+    public tne(IBinder iBinder) {
+        this.a = iBinder;
     }
 
-    public final JSONObject b() {
-        try {
-            JSONObject jSONObject = new JSONObject();
-            if (this.a) {
-                jSONObject.put("enabled", true);
-            }
-            yle yleVar = this.b;
-            byte[] p = yleVar == null ? null : yleVar.p();
-            if (p != null) {
-                JSONObject jSONObject2 = new JSONObject();
-                jSONObject2.put("first", Base64.encodeToString(Arrays.copyOf(p, 32), 11));
-                if (p.length == 64) {
-                    jSONObject2.put("second", Base64.encodeToString(Arrays.copyOfRange(p, 32, 64), 11));
-                }
-                jSONObject.put("results", jSONObject2);
-            }
-            return jSONObject;
-        } catch (JSONException e) {
-            rkc.f("Error encoding AuthenticationExtensionsPrfOutputs to JSON object", e);
-            return null;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof tne)) {
-            return false;
-        }
-        tne tneVar = (tne) obj;
-        return this.a == tneVar.a && q1f.a(this.b, tneVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b});
-    }
-
-    public final String toString() {
-        return jg4.y("AuthenticationExtensionsPrfOutputs{", b().toString(), "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a ? 1 : 0);
-        yle yleVar = this.b;
-        w4f.c(parcel, 2, yleVar == null ? null : yleVar.p());
-        w4f.s(parcel, r);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

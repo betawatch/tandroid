@@ -2,26 +2,26 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class m63 {
-    public static final b61 c = new b61(new n41(2), so7.b);
+    public static final b61 c = new b61(new n41(2), ro7.b);
     public static final m63 d;
     public static final String e;
     public static final String f;
-    public final te9 a;
+    public final se9 a;
     public final long b;
 
     static {
-        hs5 hs5Var = js5.b;
-        d = new m63(0L, te9.e);
-        String str = hic.a;
+        gs5 gs5Var = is5.b;
+        d = new m63(0L, se9.e);
+        String str = gic.a;
         e = "0";
         f = "1";
     }
 
     public m63(long j, List list) {
-        this.a = js5.w(c, list);
+        this.a = is5.w(c, list);
         this.b = j;
     }
 }

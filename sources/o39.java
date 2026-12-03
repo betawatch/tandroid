@@ -1,100 +1,72 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class o39 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q39 b;
+public final class o39 extends Drawable {
+    private Path a = new Path();
+    public final Paint b = new Paint(1);
+    public float c;
 
-    public /* synthetic */ o39(q39 q39Var, byte b) {
-        this.a = b;
-        this.b = q39Var;
+    public o39() {
+        a();
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        q39 q39Var = this.b;
-        switch (b) {
-            case 0:
-                q39Var.p = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mh3 mh3Var = q39Var.H;
-                if (mh3Var != null) {
-                    mh3Var.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                q39Var.o = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mh3 mh3Var2 = q39Var.H;
-                if (mh3Var2 != null) {
-                    mh3Var2.invalidate();
-                    break;
-                }
-                break;
-            case 2:
-                q39Var.x = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mh3 mh3Var3 = q39Var.H;
-                if (mh3Var3 != null) {
-                    mh3Var3.invalidate();
-                    break;
-                }
-                break;
-            case 3:
-                q39Var.getClass();
-                q39Var.e(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                mh3 mh3Var4 = q39Var.H;
-                if (mh3Var4 != null) {
-                    mh3Var4.invalidate();
-                    break;
-                }
-                break;
-            case 4:
-                q39Var.getClass();
-                q39Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q39Var.F = true;
-                mh3 mh3Var5 = q39Var.H;
-                if (mh3Var5 != null) {
-                    mh3Var5.invalidate();
-                    break;
-                }
-                break;
-            case 5:
-                q39Var.getClass();
-                q39Var.D = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                q39Var.F = false;
-                mh3 mh3Var6 = q39Var.H;
-                if (mh3Var6 != null) {
-                    mh3Var6.invalidate();
-                    break;
-                }
-                break;
-            case 6:
-                q39Var.v = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mh3 mh3Var7 = q39Var.H;
-                if (mh3Var7 != null) {
-                    mh3Var7.invalidate();
-                }
-                pm0 pm0Var = q39Var.I;
-                if (pm0Var != null) {
-                    pm0Var.invalidate();
-                    break;
-                }
-                break;
-            default:
-                q39Var.w = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                mh3 mh3Var8 = q39Var.H;
-                if (mh3Var8 != null) {
-                    mh3Var8.invalidate();
-                }
-                pm0 pm0Var2 = q39Var.I;
-                if (pm0Var2 != null) {
-                    pm0Var2.invalidate();
-                    break;
-                }
-                break;
+    public final void a() {
+        int M = ol.M(18.0f);
+        this.a.reset();
+        float f = M >> 1;
+        this.a.moveTo(f, ol.O(4.98f));
+        this.a.lineTo(ol.O(4.95f), ol.O(9.0f));
+        this.a.lineTo(M - ol.O(4.95f), ol.O(9.0f));
+        this.a.lineTo(f, ol.O(4.98f));
+        Paint.Style style = Paint.Style.FILL_AND_STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeJoin(Paint.Join.ROUND);
+        paint.setStrokeWidth(ol.O(1.0f));
+        this.c = ol.p;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        if (this.c != ol.p) {
+            a();
         }
+        canvas.save();
+        canvas.translate(getBounds().left, getBounds().top);
+        Path path = this.a;
+        Paint paint = this.b;
+        canvas.drawPath(path, paint);
+        canvas.drawRect(ol.O(7.56f), ol.O(8.0f), ol.M(18.0f) - ol.O(7.56f), ol.O(11.1f), paint);
+        canvas.restore();
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ol.M(18.0f);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

@@ -13,7 +13,7 @@ import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.DataAutoDownloadActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k83 implements View.OnClickListener {
     public final /* synthetic */ byte a = 1;
@@ -48,7 +48,7 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
         Object obj6 = this.c;
         switch (b) {
             case 0:
-                ((DataAutoDownloadActivity) obj6).o0((rqb) obj5, (rqb[]) obj4, this.b, (vp6[]) obj3, (uqb[]) obj2, (AnimatorSet[]) obj, view);
+                ((DataAutoDownloadActivity) obj6).o0((qqb) obj5, (qqb[]) obj4, this.b, (up6[]) obj3, (tqb[]) obj2, (AnimatorSet[]) obj, view);
                 break;
             case 1:
                 TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = (TLRPC.TL_messages_requestUrlAuth) obj5;
@@ -70,7 +70,7 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                             }
                             TLRPC.TL_messages_declineUrlAuth tL_messages_declineUrlAuth = new TLRPC.TL_messages_declineUrlAuth();
                             tL_messages_declineUrlAuth.url = tL_messages_requestUrlAuth.url;
-                            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_declineUrlAuth, new pc((byte) 0), new me7(zArr, ky0Var, (byte) 4));
+                            ConnectionsManager.getInstance(i).sendRequestTyped(tL_messages_declineUrlAuth, new pc((byte) 0), new le7(zArr, ky0Var, (byte) 4));
                             break;
                         }
                     } else {
@@ -84,7 +84,7 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                 a61 a61Var2 = (a61) obj6;
                 TL_stars.StarsSubscription starsSubscription = (TL_stars.StarsSubscription) obj5;
                 ky0[] ky0VarArr = (ky0[]) obj4;
-                stb stbVar = (stb) obj3;
+                rtb rtbVar = (rtb) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
                 Activity activity = (Activity) obj;
                 if (!a61Var2.R) {
@@ -92,28 +92,28 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
                     if (starsSubscription.chat_invite_hash == null) {
                         if (starsSubscription.invoice_slug != null) {
                             zArr2[0] = true;
-                            k11.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new j4b(a61Var2), null, false, true, false, false);
+                            k11.t(activity, Uri.parse("https://t.me/$" + starsSubscription.invoice_slug), true, false, false, new i4b(a61Var2), null, false, true, false, false);
                             break;
                         }
                     } else {
                         TLRPC.TL_messages_checkChatInvite tL_messages_checkChatInvite = new TLRPC.TL_messages_checkChatInvite();
                         tL_messages_checkChatInvite.hash = starsSubscription.chat_invite_hash;
                         int i2 = this.b;
-                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new cv0(a61Var2, ky0VarArr, stbVar, i2, tL_messages_checkChatInvite));
+                        ConnectionsManager.getInstance(i2).sendRequest(tL_messages_checkChatInvite, new cv0(a61Var2, ky0VarArr, rtbVar, i2, tL_messages_checkChatInvite));
                         break;
                     }
                 }
                 break;
             default:
                 boolean[] zArr3 = (boolean[]) obj6;
-                mp7[] mp7VarArr = (mp7[]) obj5;
-                stb stbVar2 = (stb) obj4;
-                lva lvaVar = (lva) obj3;
+                lp7[] lp7VarArr = (lp7[]) obj5;
+                rtb rtbVar2 = (rtb) obj4;
+                kva kvaVar = (kva) obj3;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj2;
                 String str = (String) obj;
                 if (!zArr3[0]) {
                     zArr3[0] = true;
-                    lv0 lv0Var = new lv0(zArr3, mp7VarArr, stbVar2, lvaVar, (byte) 17);
+                    lv0 lv0Var = new lv0(zArr3, lp7VarArr, rtbVar2, kvaVar, (byte) 17);
                     if (!wallettransaction.comment_encrypted_preparing) {
                         c D = c.D(i);
                         String str2 = wallettransaction.comment;
@@ -129,31 +129,31 @@ public final /* synthetic */ class k83 implements View.OnClickListener {
         }
     }
 
-    public /* synthetic */ k83(a61 a61Var, TL_stars.StarsSubscription starsSubscription, int i, ky0[] ky0VarArr, stb stbVar, boolean[] zArr, Activity activity) {
+    public /* synthetic */ k83(a61 a61Var, TL_stars.StarsSubscription starsSubscription, int i, ky0[] ky0VarArr, rtb rtbVar, boolean[] zArr, Activity activity) {
         this.c = a61Var;
         this.d = starsSubscription;
         this.b = i;
         this.e = ky0VarArr;
-        this.f = stbVar;
+        this.f = rtbVar;
         this.h = zArr;
         this.n = activity;
     }
 
-    public /* synthetic */ k83(DataAutoDownloadActivity dataAutoDownloadActivity, rqb rqbVar, rqb[] rqbVarArr, int i, vp6[] vp6VarArr, uqb[] uqbVarArr, AnimatorSet[] animatorSetArr) {
+    public /* synthetic */ k83(DataAutoDownloadActivity dataAutoDownloadActivity, qqb qqbVar, qqb[] qqbVarArr, int i, up6[] up6VarArr, tqb[] tqbVarArr, AnimatorSet[] animatorSetArr) {
         this.c = dataAutoDownloadActivity;
-        this.d = rqbVar;
-        this.e = rqbVarArr;
+        this.d = qqbVar;
+        this.e = qqbVarArr;
         this.b = i;
-        this.f = vp6VarArr;
-        this.h = uqbVarArr;
+        this.f = up6VarArr;
+        this.h = tqbVarArr;
         this.n = animatorSetArr;
     }
 
-    public /* synthetic */ k83(boolean[] zArr, mp7[] mp7VarArr, stb stbVar, lva lvaVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
+    public /* synthetic */ k83(boolean[] zArr, lp7[] lp7VarArr, rtb rtbVar, kva kvaVar, TL_wallet.walletTransaction wallettransaction, int i, String str) {
         this.c = zArr;
-        this.d = mp7VarArr;
-        this.e = stbVar;
-        this.f = lvaVar;
+        this.d = lp7VarArr;
+        this.e = rtbVar;
+        this.f = kvaVar;
         this.h = wallettransaction;
         this.b = i;
         this.n = str;

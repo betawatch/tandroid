@@ -10,16 +10,16 @@ import android.graphics.RectF;
 import android.graphics.RenderNode;
 import android.os.Build;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class em0 extends f0e {
+public final class em0 extends e0e {
     public final float a = ol.O(0.55f);
     public final Outline b = new Outline();
     public final Rect c = new Rect();
     public final RenderNode d;
     public final RenderNode e;
     public final Paint f;
-    public ua6 g;
+    public ta6 g;
     public boolean h;
     public boolean i;
     public final RectF j;
@@ -40,28 +40,28 @@ public final class em0 extends f0e {
         paint.setColor(0);
     }
 
-    @Override // f0e
+    @Override // e0e
     public final void a() {
         this.d.discardDisplayList();
         this.e.discardDisplayList();
         this.h = true;
     }
 
-    @Override // f0e
-    public final void b(Canvas canvas, w25 w25Var) {
+    @Override // e0e
+    public final void b(Canvas canvas, v25 v25Var) {
         gm0 gm0Var = this.k;
         fm0 fm0Var = gm0Var.S;
         if (!this.d.hasDisplayList() || this.h) {
             e();
         }
-        int p1 = xtb.p1(this.d.getAlpha() * gm0Var.X, gm0Var.x);
+        int p1 = wtb.p1(this.d.getAlpha() * gm0Var.X, gm0Var.x);
         int alpha = Color.alpha(p1);
         Paint paint = this.f;
         if (alpha != 0) {
             paint.setShadowLayer(gm0Var.V, 0.0f, gm0Var.W, p1);
             fm0Var.d(canvas, paint, gm0Var.U);
         }
-        int p12 = xtb.p1(this.d.getAlpha() * gm0Var.X, gm0Var.G);
+        int p12 = wtb.p1(this.d.getAlpha() * gm0Var.X, gm0Var.G);
         if (Color.alpha(p12) != 0) {
             paint.setShadowLayer(this.a, 0.0f, 0.0f, p12);
             fm0Var.d(canvas, paint, gm0Var.U);
@@ -143,16 +143,16 @@ public final class em0 extends f0e {
         float f14 = rect.right + f9;
         float f15 = rect.bottom + f12;
         if (this.g != null && Build.VERSION.SDK_INT >= 33) {
-            w25 w25Var = gm0Var3.r;
-            if (w25Var instanceof f25) {
-                f25 f25Var = (f25) w25Var;
-                if (f25Var.h()) {
-                    i = Math.max(f25Var.f(), 1);
+            v25 v25Var = gm0Var3.r;
+            if (v25Var instanceof e25) {
+                e25 e25Var = (e25) v25Var;
+                if (e25Var.h()) {
+                    i = Math.max(e25Var.f(), 1);
                     if (i <= 1) {
-                        f25 f25Var2 = (f25) gm0Var3.r;
+                        e25 e25Var2 = (e25) gm0Var3.r;
                         float f16 = i;
-                        float k = k25.k(f10, f25Var2.g(), i) - f16;
-                        f2 = k25.k(f13, f25Var2.a(), i) - f16;
+                        float k = j25.k(f10, e25Var2.g(), i) - f16;
+                        f2 = j25.k(f13, e25Var2.a(), i) - f16;
                         i2 = 1;
                         gm0Var = gm0Var3;
                         this.e.setPosition(0, 0, ((int) Math.ceil((f14 - k) / f16)) + 1, ((int) Math.ceil((f15 - f2) / f16)) + 1);
@@ -189,7 +189,7 @@ public final class em0 extends f0e {
                             f3 = f;
                             f4 = f2;
                             float max2 = Math.max(f20, Math.min(max + f20 + 1.0f, Math.min(fm0Var.v, fm0Var.w)));
-                            ua6 ua6Var = this.g;
+                            ta6 ta6Var = this.g;
                             RectF rectF2 = fm0Var.s;
                             int i5 = fm0Var.n;
                             if (i5 == 0) {
@@ -226,19 +226,19 @@ public final class em0 extends f0e {
                                 f7 = 0.0f;
                                 float f21 = i7 != i3 ? -1.0f : i7 == 3 ? 1.0f : 0.0f;
                                 float f22 = fm0Var.p;
-                                ua6Var.a(centerX, centerY, f7, f21, f22, Math.min(fm0Var.q, f22), fm0Var.r, max2);
+                                ta6Var.a(centerX, centerY, f7, f21, f22, Math.min(fm0Var.q, f22), fm0Var.r, max2);
                             }
                             i3 = 1;
                             if (i7 != i3) {
                             }
                             float f222 = fm0Var.p;
-                            ua6Var.a(centerX, centerY, f7, f21, f222, Math.min(fm0Var.q, f222), fm0Var.r, max2);
+                            ta6Var.a(centerX, centerY, f7, f21, f222, Math.min(fm0Var.q, f222), fm0Var.r, max2);
                         } else {
                             f3 = f;
                             f4 = f2;
                             this.g.a(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
                         }
-                        ua6 ua6Var2 = this.g;
+                        ta6 ta6Var2 = this.g;
                         float width = rectF.width();
                         float height = rectF.height();
                         float f23 = rectF.left - rect.left;
@@ -246,14 +246,14 @@ public final class em0 extends f0e {
                         float[] fArr = fm0Var.c;
                         gm0Var2 = gm0Var;
                         int i8 = i;
-                        ua6Var2.b(width, height, f23, f24, fArr[0], fArr[2], fArr[4], fArr[6], max, fm0Var.g, fm0Var.h, gm0Var2.y, f18, f19, i8);
+                        ta6Var2.b(width, height, f23, f24, fArr[0], fArr[2], fArr[4], fArr[6], max, fm0Var.g, fm0Var.h, gm0Var2.y, f18, f19, i8);
                         i = i8;
                     }
                     RecordingCanvas beginRecording = this.e.beginRecording();
                     if (i <= 1) {
                         RectF rectF4 = this.j;
                         rectF4.set(f10, f13, f14, f15);
-                        ((f25) gm0Var2.r).d(f3, f4, i, beginRecording, rectF4);
+                        ((e25) gm0Var2.r).d(f3, f4, i, beginRecording, rectF4);
                     } else {
                         beginRecording.save();
                         beginRecording.translate(-f10, -f13);
@@ -315,7 +315,7 @@ public final class em0 extends f0e {
             return;
         }
         if (z) {
-            this.g = new ua6(this.e);
+            this.g = new ta6(this.e);
         } else {
             this.g = null;
             this.e.setRenderEffect(null);

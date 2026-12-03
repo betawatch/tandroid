@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class j02 extends o79 {
+public class j02 extends n79 {
     public final tm E;
     public final g02 F;
     public h02 r;
@@ -79,30 +79,30 @@ public class j02 extends o79 {
                 }
                 if (i02Var3 != this.s) {
                     this.s = i02Var3;
-                    l79 l79Var = (l79) g02Var.get(i02Var3);
-                    l79Var.stop();
+                    k79 k79Var = (k79) g02Var.get(i02Var3);
+                    k79Var.stop();
                     if (i02Var3 == i02.e) {
-                        l79Var.K(30);
-                        l79Var.O(false, 0.0f);
+                        k79Var.L(30);
+                        k79Var.P(false, 0.0f);
                     } else if (i02Var3 == i02.d) {
-                        l79Var.K(60);
-                        l79Var.O(false, 0.5f);
+                        k79Var.L(60);
+                        k79Var.P(false, 0.5f);
                     } else {
-                        l79Var.O(false, 0.0f);
+                        k79Var.P(false, 0.0f);
                     }
-                    l79Var.F(0);
-                    l79Var.u0 = new ap1(this, (byte) 19);
-                    setAnimation(l79Var);
-                    ol.d3(new am1(l79Var, (byte) 8));
+                    k79Var.G(0);
+                    k79Var.u0 = new ap1(this, (byte) 19);
+                    setAnimation(k79Var);
+                    ol.d3(new am1(k79Var, (byte) 8));
                     ordinal = h02Var.ordinal();
                     if (ordinal != 0) {
-                        setContentDescription(pf6.M0(2131754729, null));
+                        setContentDescription(of6.M0(2131754729, null));
                         return;
                     } else {
                         if (ordinal != 1) {
                             return;
                         }
-                        setContentDescription(pf6.M0(2131754731, null));
+                        setContentDescription(of6.M0(2131754731, null));
                         return;
                     }
                 }
@@ -125,10 +125,10 @@ public class j02 extends o79 {
                 i3++;
             }
         }
-        l79 l79Var2 = (l79) g02Var.get(i02Var);
-        l79Var2.stop();
-        l79Var2.O(false, h02Var != h02.a ? 0.0f : 0.5f);
-        setAnimation(l79Var2);
+        k79 k79Var2 = (k79) g02Var.get(i02Var);
+        k79Var2.stop();
+        k79Var2.P(false, h02Var != h02.a ? 0.0f : 0.5f);
+        setAnimation(k79Var2);
         ordinal = h02Var.ordinal();
         if (ordinal != 0) {
         }
@@ -148,7 +148,7 @@ public class j02 extends o79 {
                 canvas2 = canvas;
                 canvas2.save();
             }
-            float A = jg4.A(1.0f, d, 0.6f, 0.4f);
+            float A = ig4.A(1.0f, d, 0.6f, 0.4f);
             canvas2.scale(A, A, width, height);
             super.onDraw(canvas);
             canvas2.restore();

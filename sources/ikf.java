@@ -1,6 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ikf {
+public final class ikf extends cqf {
+    private static final ikf zzb;
+    private int zzd;
+    private boolean zze;
+    private boolean zzf;
+    private int zzg;
+    private int zzi;
+    private int zzj;
+    private String zzh = "";
+    private String zzk = "";
+
+    static {
+        ikf ikfVar = new ikf();
+        zzb = ikfVar;
+        cqf.e(ikf.class, ikfVar);
+    }
+
+    @Override // cqf
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new zrf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0000\u0000\u0001ဇ\u0000\u0002ဇ\u0001\u0003င\u0002\u0004ဈ\u0003\u0005င\u0004\u0006င\u0005\u0007ဈ\u0006", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi", "zzj", "zzk"});
+        }
+        if (i2 == 3) {
+            return new ikf();
+        }
+        if (i2 == 4) {
+            return new dkf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
+    }
 }

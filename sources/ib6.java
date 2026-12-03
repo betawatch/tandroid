@@ -1,49 +1,77 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ib6 extends y1 {
-    public final hb6 a = new hb6();
-    public final int b;
-    public boolean c;
+public final class ib6 extends BaseAdapter {
+    public int a = -1;
+    public final /* synthetic */ jb6 b;
 
-    public ib6(int i) {
-        this.b = i;
+    public ib6(jb6 jb6Var) {
+        this.b = jb6Var;
+        a();
     }
 
-    @Override // y1
-    public final boolean b(el0 el0Var) {
-        if (!this.c) {
-            return true;
-        }
-        return true;
-    }
-
-    @Override // y1
-    public final el0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final boolean f() {
-        return true;
-    }
-
-    @Override // y1
-    public final hm2 h(nr3 nr3Var) {
-        if (nr3Var.h) {
-            if (((ym6) this.a.c) == null) {
-                return null;
+    public final void a() {
+        c67 c67Var = this.b.c;
+        g67 g67Var = c67Var.v;
+        if (g67Var != null) {
+            c67Var.i();
+            ArrayList arrayList = c67Var.j;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                if (((g67) arrayList.get(i)) == g67Var) {
+                    this.a = i;
+                    return;
+                }
             }
-            el0 e = nr3Var.h().e();
-            this.c = (e instanceof z28) || (e instanceof hb6);
-            return hm2.a(nr3Var.e);
         }
-        int i = nr3Var.g;
-        int i2 = this.b;
-        if (i >= i2) {
-            return new hm2(-1, nr3Var.c + i2, false);
+        this.a = -1;
+    }
+
+    @Override // android.widget.Adapter
+    /* renamed from: b, reason: merged with bridge method [inline-methods] */
+    public final g67 getItem(int i) {
+        c67 c67Var = this.b.c;
+        c67Var.i();
+        ArrayList arrayList = c67Var.j;
+        int i2 = this.a;
+        if (i2 >= 0 && i >= i2) {
+            i++;
         }
-        return null;
+        return (g67) arrayList.get(i);
+    }
+
+    @Override // android.widget.Adapter
+    public final int getCount() {
+        c67 c67Var = this.b.c;
+        c67Var.i();
+        int size = c67Var.j.size();
+        return this.a < 0 ? size : size - 1;
+    }
+
+    @Override // android.widget.Adapter
+    public final long getItemId(int i) {
+        return i;
+    }
+
+    @Override // android.widget.Adapter
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        if (view == null) {
+            view = this.b.b.inflate(R.layout.abc_list_menu_item_layout, viewGroup, false);
+        }
+        ((y67) view).a(getItem(i));
+        return view;
+    }
+
+    @Override // android.widget.BaseAdapter
+    public final void notifyDataSetChanged() {
+        a();
+        super.notifyDataSetChanged();
     }
 }

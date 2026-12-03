@@ -1,10 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.SystemClock;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qjb extends i5f {
-    public static final qjb b = new qjb();
-    public static final qjb c = new qjb();
-    public static final qjb d = new qjb();
-    public static final qjb e = new qjb();
+public final class qjb {
+    public final int a;
+    public Object b;
+    public int c;
+    public int d;
+    public long e;
+    public long f;
+    public boolean g;
+    public long h;
+    public final /* synthetic */ na0 i;
+
+    public qjb(na0 na0Var, int i) {
+        this.i = na0Var;
+        this.a = i;
+    }
+
+    public final void a() {
+        Object obj;
+        na0 na0Var = this.i;
+        smb smbVar = (smb) na0Var.f;
+        t84 t84Var = (t84) na0Var.a;
+        if (t84Var.h() != 2 || !t84Var.s() || t84Var.v0() != 0) {
+            if (this.g) {
+                smbVar.g(1);
+            }
+            this.g = false;
+            return;
+        }
+        wxb y0 = t84Var.y0();
+        Object l = y0.p() ? null : y0.l(t84Var.A());
+        int k0 = t84Var.k0();
+        int L = t84Var.L();
+        long b0 = t84Var.b0();
+        long max = Math.max(0L, t84Var.o() - Math.max(0L, b0 - t84Var.k()));
+        if (l != null && k0 == -1) {
+            b0 -= gic.i0(y0.g(l, (txb) na0Var.e).e);
+        }
+        ((qmb) na0Var.d).getClass();
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        boolean z = this.g;
+        int i = this.a;
+        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
+            obj = l;
+            if (b0 == this.e && max == this.f) {
+                if (elapsedRealtime - this.h >= i) {
+                    ((o84) na0Var.c).a.t1(new f84(2, new ujb(1, i), 1003));
+                    return;
+                }
+                return;
+            }
+        } else {
+            obj = l;
+        }
+        this.g = true;
+        this.h = elapsedRealtime;
+        this.b = obj;
+        this.c = k0;
+        this.d = L;
+        this.e = b0;
+        this.f = max;
+        smbVar.g(1);
+        smbVar.a.sendEmptyMessageDelayed(1, i);
+    }
 }

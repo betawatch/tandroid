@@ -1,38 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fmf extends dqf {
-    private static final fmf zzb;
-    private int zzd;
-    private int zze;
-    private long zzf;
-    private long zzg;
+public final class fmf {
+    public final ugf a;
+    public final vnf b;
 
-    static {
-        fmf fmfVar = new fmf();
-        zzb = fmfVar;
-        dqf.e(fmf.class, fmfVar);
-    }
-
-    @Override // dqf
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new asf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဂ\u0001\u0003ဂ\u0002", new Object[]{"zzd", "zze", lhe.x, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new fmf();
-        }
-        if (i2 == 4) {
-            return new ekf(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    public /* synthetic */ fmf(ipb ipbVar) {
+        this.a = (ugf) ipbVar.b;
+        this.b = (vnf) ipbVar.c;
     }
 }

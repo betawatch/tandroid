@@ -1,29 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class y5d extends d6 {
-    public final /* synthetic */ a6d a;
+import android.webkit.JavascriptInterface;
 
-    public y5d(a6d a6dVar) {
-        this.a = a6dVar;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class y5d {
+    public final /* synthetic */ z5d a;
+
+    public y5d(z5d z5dVar) {
+        this.a = z5dVar;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        a6d a6dVar = this.a;
-        t87 t87Var = a6dVar.n;
-        if (i == -1) {
-            a6dVar.finishFragment();
-            return;
-        }
-        if (i != 1) {
-            if (i == 2) {
-                a6d.a0(a6dVar.d, t87Var, a6dVar.getParentActivity(), a6dVar.r, a6dVar.e);
-            }
-        } else if (t87Var != null) {
-            t87Var.k.with_my_score = false;
-            a6dVar.showDialog(zja.B0(a6dVar.getParentActivity(), t87Var, null, false, a6dVar.h));
-        }
+    @JavascriptInterface
+    public void postEvent(String str, String str2) {
+        ol.d3(new pzc(this, str, (byte) 15));
     }
 }

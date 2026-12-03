@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class mb0 {
     public final String a;
@@ -13,22 +13,22 @@ public final class mb0 {
     /* JADX WARN: Multi-variable type inference failed */
     public mb0(String str, String str2, String str3, String str4, int i, aj2 aj2Var) {
         if (str == null) {
-            h7d.j("Null appIdentifier");
+            g7d.j("Null appIdentifier");
             throw null;
         }
         this.a = str;
         if (str2 == null) {
-            h7d.j("Null versionCode");
+            g7d.j("Null versionCode");
             throw null;
         }
         this.b = str2;
         if (str3 == null) {
-            h7d.j("Null versionName");
+            g7d.j("Null versionName");
             throw null;
         }
         this.c = str3;
         if (str4 == null) {
-            h7d.j("Null installUuid");
+            g7d.j("Null installUuid");
             throw null;
         }
         this.d = str4;

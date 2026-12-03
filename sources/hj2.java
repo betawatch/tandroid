@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hj2 implements k4a {
+public final class hj2 implements j4a {
     public final int a;
     public final int[] b;
     public final long[] c;
@@ -27,31 +27,31 @@ public final class hj2 implements k4a {
         }
     }
 
-    @Override // k4a
+    @Override // j4a
     public final boolean c() {
         return true;
     }
 
-    @Override // k4a
+    @Override // j4a
     public final boolean d() {
         return false;
     }
 
-    @Override // k4a
-    public final j4a e(long j) {
+    @Override // j4a
+    public final i4a e(long j) {
         long[] jArr = this.e;
-        int f = hic.f(jArr, j, true);
+        int f = gic.f(jArr, j, true);
         long j2 = jArr[f];
         long[] jArr2 = this.c;
-        m4a m4aVar = new m4a(j2, jArr2[f]);
+        l4a l4aVar = new l4a(j2, jArr2[f]);
         if (j2 >= j || f == this.a - 1) {
-            return new j4a(m4aVar, m4aVar);
+            return new i4a(l4aVar, l4aVar);
         }
         int i = f + 1;
-        return new j4a(m4aVar, new m4a(jArr[i], jArr2[i]));
+        return new i4a(l4aVar, new l4a(jArr[i], jArr2[i]));
     }
 
-    @Override // k4a
+    @Override // j4a
     public final long h() {
         return this.f;
     }

@@ -7,9 +7,9 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
+public final /* synthetic */ class gg3 implements sic, ac9, ij7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ lg3 b;
 
@@ -20,7 +20,7 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x0030  */
     /* JADX WARN: Removed duplicated region for block: B:153:0x018a  */
-    @Override // tic
+    @Override // sic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -34,19 +34,19 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
                 TLRPC.Chat chat = lg3Var.P1;
                 if (lg3Var.t2) {
                     if (tLObject instanceof TLRPC.User) {
-                        zg7.s1(lg3Var.a).i0(chat, (TLRPC.User) tLObject, null, 0);
+                        yg7.s1(lg3Var.a).i0(chat, (TLRPC.User) tLObject, null, 0);
                     } else if (tLObject instanceof TLRPC.Chat) {
-                        zg7.s1(lg3Var.a).i0(chat, null, (TLRPC.Chat) tLObject, 0);
+                        yg7.s1(lg3Var.a).i0(chat, null, (TLRPC.Chat) tLObject, 0);
                     }
                 }
                 if (lg3Var.u2) {
                     if (!(tLObject instanceof TLRPC.User)) {
                         if (tLObject instanceof TLRPC.Chat) {
-                            zg7.s1(lg3Var.a).h0(chat, null, (TLRPC.Chat) tLObject);
+                            yg7.s1(lg3Var.a).h0(chat, null, (TLRPC.Chat) tLObject);
                             break;
                         }
                     } else {
-                        zg7.s1(lg3Var.a).h0(chat, (TLRPC.User) tLObject, null);
+                        yg7.s1(lg3Var.a).h0(chat, (TLRPC.User) tLObject, null);
                         break;
                     }
                 }
@@ -55,11 +55,11 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
                 TLRPC.Chat chat2 = lg3Var.P1;
                 if (!(tLObject instanceof TLRPC.User)) {
                     if (tLObject instanceof TLRPC.Chat) {
-                        zg7.s1(lg3Var.a).i0(chat2, null, (TLRPC.Chat) tLObject, 0);
+                        yg7.s1(lg3Var.a).i0(chat2, null, (TLRPC.Chat) tLObject, 0);
                         break;
                     }
                 } else {
-                    zg7.s1(lg3Var.a).i0(chat2, (TLRPC.User) tLObject, null, 0);
+                    yg7.s1(lg3Var.a).i0(chat2, (TLRPC.User) tLObject, null, 0);
                     break;
                 }
                 break;
@@ -67,11 +67,11 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
                 TLRPC.Chat chat3 = lg3Var.P1;
                 if (!(tLObject instanceof TLRPC.User)) {
                     if (tLObject instanceof TLRPC.Chat) {
-                        zg7.s1(lg3Var.a).h0(chat3, null, (TLRPC.Chat) tLObject);
+                        yg7.s1(lg3Var.a).h0(chat3, null, (TLRPC.Chat) tLObject);
                         break;
                     }
                 } else {
-                    zg7.s1(lg3Var.a).h0(chat3, (TLRPC.User) tLObject, null);
+                    yg7.s1(lg3Var.a).h0(chat3, (TLRPC.User) tLObject, null);
                     break;
                 }
                 break;
@@ -116,20 +116,20 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
                             }
                             if (!(tLObject instanceof TLRPC.User)) {
                                 if (tLObject instanceof TLRPC.Chat) {
-                                    zg7.s1(lg3Var.a).Z4(j, null, (TLRPC.Chat) tLObject, tL_chatBannedRights, false, lg3Var.n1, null);
+                                    yg7.s1(lg3Var.a).Z4(j, null, (TLRPC.Chat) tLObject, tL_chatBannedRights, false, lg3Var.n1, null);
                                     break;
                                 }
                             } else {
-                                zg7.s1(lg3Var.a).Z4(j, (TLRPC.User) tLObject, null, tL_chatBannedRights, false, lg3Var.n1, null);
+                                yg7.s1(lg3Var.a).Z4(j, (TLRPC.User) tLObject, null, tL_chatBannedRights, false, lg3Var.n1, null);
                                 break;
                             }
                         } else if (!(tLObject instanceof TLRPC.User)) {
                             if (tLObject instanceof TLRPC.Chat) {
-                                zg7.s1(lg3Var.a).e0(j, null, (TLRPC.Chat) tLObject, false, false);
+                                yg7.s1(lg3Var.a).e0(j, null, (TLRPC.Chat) tLObject, false, false);
                                 break;
                             }
                         } else {
-                            zg7.s1(lg3Var.a).e0(j, (TLRPC.User) tLObject, null, false, false);
+                            yg7.s1(lg3Var.a).e0(j, (TLRPC.User) tLObject, null, false, false);
                             break;
                         }
                     }
@@ -141,16 +141,16 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
         }
     }
 
-    @Override // bc9
+    @Override // ac9
     public final boolean f0(View view) {
         return false;
     }
 
-    @Override // bc9
+    @Override // ac9
     public final void h(float f, float f2, int i, View view) {
         boolean z;
         lg3 lg3Var = this.b;
-        cec G = lg3Var.O1.G(i - 1);
+        bec G = lg3Var.O1.G(i - 1);
         if (G != null) {
             kg3 kg3Var = lg3Var.b2;
             kg3 kg3Var2 = lg3Var.a2;
@@ -161,7 +161,7 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
             if (i2 == 103) {
                 boolean z2 = !lg3Var.g2;
                 lg3Var.g2 = z2;
-                ((tqb) view).setChecked(z2);
+                ((sqb) view).setChecked(z2);
                 return;
             }
             int i3 = G.a;
@@ -192,11 +192,11 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
                 if (i3 == 39) {
                     if (G.u) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(lg3Var.getContext());
-                        String M0 = pf6.M0(2131743360, null);
+                        String M0 = of6.M0(2131743360, null);
                         pd pdVar = alertDialog$Builder.a;
                         pdVar.S = M0;
-                        pdVar.U = pf6.M0(2131743359, null);
-                        alertDialog$Builder.j(pf6.M0(2131747545, null), null);
+                        pdVar.U = of6.M0(2131743359, null);
+                        alertDialog$Builder.j(of6.M0(2131747545, null), null);
                         pdVar.show();
                         return;
                     }
@@ -273,11 +273,11 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
             if (i3 == 35) {
                 if (G.u) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(lg3Var.getContext());
-                    String M02 = pf6.M0(2131743360, null);
+                    String M02 = of6.M0(2131743360, null);
                     pd pdVar2 = alertDialog$Builder2.a;
                     pdVar2.S = M02;
-                    pdVar2.U = pf6.M0(2131743359, null);
-                    alertDialog$Builder2.j(pf6.M0(2131747545, null), null);
+                    pdVar2.U = of6.M0(2131743359, null);
+                    alertDialog$Builder2.j(of6.M0(2131747545, null), null);
                     pdVar2.show();
                     return;
                 }
@@ -320,9 +320,9 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
                                     if (i6 >= lg3Var.O1.E.size()) {
                                         break;
                                     }
-                                    cec G2 = lg3Var.O1.G(i6);
+                                    bec G2 = lg3Var.O1.G(i6);
                                     if (G2.a == 39 && G2.d == 0) {
-                                        pd9 L = lg3Var.j1.L(i6 + 1);
+                                        od9 L = lg3Var.j1.L(i6 + 1);
                                         if (L != null) {
                                             View view2 = L.a;
                                             float f3 = -lg3Var.w2;
@@ -360,7 +360,7 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
         }
     }
 
-    @Override // jj7
+    @Override // ij7
     public final void run(long j) {
         byte b = this.a;
         lg3 lg3Var = this.b;
@@ -382,7 +382,7 @@ public final /* synthetic */ class gg3 implements tic, bc9, jj7 {
         }
     }
 
-    @Override // bc9
+    @Override // ac9
     public final void J(View view, float f, float f2) {
     }
 }

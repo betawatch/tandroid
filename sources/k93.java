@@ -2,7 +2,7 @@
 
 import java.io.InputStream;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class k93 extends InputStream {
     public final g93 a;
@@ -27,7 +27,7 @@ public final class k93 extends InputStream {
 
     @Override // java.io.InputStream
     public final int read(byte[] bArr, int i, int i2) {
-        w2f.p(!this.e);
+        v2f.p(!this.e);
         boolean z = this.d;
         g93 g93Var = this.a;
         if (!z) {

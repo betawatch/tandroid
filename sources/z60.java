@@ -1,28 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class z60 implements xv7 {
+public final class z60 implements wv7 {
     public static final z60 a = new z60();
-    public static final ld4 b = ld4.c("execution");
-    public static final ld4 c = ld4.c("customAttributes");
-    public static final ld4 d = ld4.c("internalKeys");
-    public static final ld4 e = ld4.c("background");
-    public static final ld4 f = ld4.c("currentProcessDetails");
-    public static final ld4 g = ld4.c("appProcessDetails");
-    public static final ld4 h = ld4.c("uiOrientation");
+    public static final kd4 b = kd4.c("execution");
+    public static final kd4 c = kd4.c("customAttributes");
+    public static final kd4 d = kd4.c("internalKeys");
+    public static final kd4 e = kd4.c("background");
+    public static final kd4 f = kd4.c("currentProcessDetails");
+    public static final kd4 g = kd4.c("appProcessDetails");
+    public static final kd4 h = kd4.c("uiOrientation");
 
     @Override // o54
     public final void a(Object obj, Object obj2) {
         o13 o13Var = (o13) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ((s90) o13Var).a);
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, ((s90) o13Var).a);
         s90 s90Var = (s90) o13Var;
-        yv7Var.a(c, s90Var.b);
-        yv7Var.a(d, s90Var.c);
-        yv7Var.a(e, s90Var.d);
-        yv7Var.a(f, s90Var.e);
-        yv7Var.a(g, s90Var.f);
-        yv7Var.e(h, s90Var.g);
+        xv7Var.a(c, s90Var.b);
+        xv7Var.a(d, s90Var.c);
+        xv7Var.a(e, s90Var.d);
+        xv7Var.a(f, s90Var.e);
+        xv7Var.a(g, s90Var.f);
+        xv7Var.e(h, s90Var.g);
     }
 }

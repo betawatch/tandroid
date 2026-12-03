@@ -8,25 +8,25 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yw1 implements qic {
+public final /* synthetic */ class yw1 implements pic {
     public final /* synthetic */ byte a = 2;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ yw1(qa8 qa8Var, boolean z, fa9 fa9Var, View view) {
-        this.c = qa8Var;
+    public /* synthetic */ yw1(pa8 pa8Var, boolean z, ea9 ea9Var, View view) {
+        this.c = pa8Var;
         this.b = z;
-        this.d = fa9Var;
+        this.d = ea9Var;
         this.e = view;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
-        ba9 ba9Var;
+        aa9 aa9Var;
         TLRPC.Document e;
         b41 b41Var;
         int i;
@@ -42,102 +42,102 @@ public final /* synthetic */ class yw1 implements qic {
                 ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) obj4;
                 int i3 = ChatActivityEnterView.Y7;
                 ((pd) obj3).dismiss();
-                h15 h15Var = new h15(chatActivityEnterView.getContext(), chatActivityEnterView.R, ((TLRPC.User) obj2).id, lo0.d(lo0.c(1, (List) obj)), null);
-                h15Var.V0(z);
-                h15Var.show();
+                g15 g15Var = new g15(chatActivityEnterView.getContext(), chatActivityEnterView.R, ((TLRPC.User) obj2).id, lo0.d(lo0.c(1, (List) obj)), null);
+                g15Var.V0(z);
+                g15Var.show();
                 break;
             case 1:
-                qa8 qa8Var = (qa8) obj4;
-                fa9 fa9Var = (fa9) obj3;
+                pa8 pa8Var = (pa8) obj4;
+                ea9 ea9Var = (ea9) obj3;
                 View view = (View) obj2;
                 Long l = (Long) obj;
-                ob8 ob8Var = qa8Var.a;
-                if (!z || fa9Var.f == null) {
-                    ba9Var = new ba9(view.getContext(), null, ob8Var.Z1, null, view, ob8Var.getMeasuredWidth() / 2.0f, ob8Var.getMeasuredHeight() / 2.0f, fa9Var, ob8Var.w2, 2, true);
+                nb8 nb8Var = pa8Var.a;
+                if (!z || ea9Var.f == null) {
+                    aa9Var = new aa9(view.getContext(), null, nb8Var.Z1, null, view, nb8Var.getMeasuredWidth() / 2.0f, nb8Var.getMeasuredHeight() / 2.0f, ea9Var, nb8Var.w2, 2, true);
                 } else {
                     try {
-                        ob8Var.performHapticFeedback(0);
+                        nb8Var.performHapticFeedback(0);
                     } catch (Exception unused) {
                     }
-                    ba9Var = new ba9(view.getContext(), null, ob8Var.Z1, null, view, ob8Var.getMeasuredWidth() / 2.0f, ob8Var.getMeasuredHeight() / 2.0f, fa9Var, ob8Var.w2, 0, true);
+                    aa9Var = new aa9(view.getContext(), null, nb8Var.Z1, null, view, nb8Var.getMeasuredWidth() / 2.0f, nb8Var.getMeasuredHeight() / 2.0f, ea9Var, nb8Var.w2, 0, true);
                 }
-                ba9.B = ba9Var;
-                y99 y99Var = ba9Var.i;
-                y99Var.setTag(R.id.parent_tag, 1);
-                ob8Var.addView(y99Var);
-                nb8 nb8Var = ob8Var.I1;
-                ba9Var.s = true;
-                ba9Var.y = System.currentTimeMillis();
-                String str2 = fa9Var.f;
-                int i4 = ob8Var.w2;
+                aa9.B = aa9Var;
+                x99 x99Var = aa9Var.i;
+                x99Var.setTag(R.id.parent_tag, 1);
+                nb8Var.addView(x99Var);
+                mb8 mb8Var = nb8Var.I1;
+                aa9Var.s = true;
+                aa9Var.y = System.currentTimeMillis();
+                String str2 = ea9Var.f;
+                int i4 = nb8Var.w2;
                 if (str2 != null) {
-                    e = hw6.d0(i4).V(fa9Var.f);
-                    bda a = bda.a(ob8Var.v1, fa9Var.f);
-                    a.H = nb8Var.a;
+                    e = gw6.d0(i4).V(ea9Var.f);
+                    ada a = ada.a(nb8Var.v1, ea9Var.f);
+                    a.H = mb8Var.a;
                     a.Q = l.longValue();
-                    dda.B(ob8Var.w2).q0(a);
+                    cda.B(nb8Var.w2).q0(a);
                 } else {
-                    e = dm.e(i4, fa9Var.g);
-                    String V = t87.V(e, null, null);
+                    e = dm.e(i4, ea9Var.g);
+                    String V = s87.V(e, null, null);
                     if (V == null) {
-                        if (ob8Var.Z1.getReactionsWindow() != null) {
-                            ob8Var.Z1.getReactionsWindow().e();
+                        if (nb8Var.Z1.getReactionsWindow() != null) {
+                            nb8Var.Z1.getReactionsWindow().e();
                         }
-                        ob8Var.k0();
+                        nb8Var.k0();
                         break;
                     } else {
-                        bda a2 = bda.a(ob8Var.v1, V);
+                        ada a2 = ada.a(nb8Var.v1, V);
                         a2.w = new ArrayList();
                         TLRPC.TL_messageEntityCustomEmoji tL_messageEntityCustomEmoji = new TLRPC.TL_messageEntityCustomEmoji();
-                        tL_messageEntityCustomEmoji.document_id = fa9Var.g;
+                        tL_messageEntityCustomEmoji.document_id = ea9Var.g;
                         tL_messageEntityCustomEmoji.offset = 0;
                         tL_messageEntityCustomEmoji.length = V.length();
                         a2.w.add(tL_messageEntityCustomEmoji);
-                        a2.H = nb8Var.a;
+                        a2.H = mb8Var.a;
                         a2.Q = l.longValue();
-                        dda.B(ob8Var.w2).q0(a2);
+                        cda.B(nb8Var.w2).q0(a2);
                     }
                 }
                 if (l.longValue() <= 0) {
-                    t31 r = new b41(ob8Var.W0, ob8Var.v0).r(e, pf6.M0(2131746103, null), pf6.M0(2131743190, null), new v58(qa8Var, (byte) 6));
+                    t31 r = new b41(nb8Var.W0, nb8Var.v0).r(e, of6.M0(2131746103, null), of6.M0(2131743190, null), new u58(pa8Var, (byte) 6));
                     r.j = 5000;
                     r.j();
                 }
-                if (ob8Var.Z1.getReactionsWindow() != null) {
-                    ob8Var.Z1.getReactionsWindow().e();
+                if (nb8Var.Z1.getReactionsWindow() != null) {
+                    nb8Var.Z1.getReactionsWindow().e();
                 }
-                ob8Var.k0();
+                nb8Var.k0();
                 break;
             default:
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
                 w73 w73Var = (w73) obj2;
-                ob8 ob8Var2 = ((ib8) obj4).x;
-                ta8 ta8Var = ob8Var2.W0;
+                nb8 nb8Var2 = ((hb8) obj4).x;
+                sa8 sa8Var = nb8Var2.W0;
                 if (((Boolean) obj).booleanValue()) {
                     storyItem.pinned = z;
-                    boolean z2 = ob8Var2.w1;
+                    boolean z2 = nb8Var2.w1;
                     i = R.raw.chats_archived;
                     int i5 = R.raw.contact_check;
                     if (z2) {
-                        b41 b41Var2 = new b41(ta8Var, w73Var);
+                        b41 b41Var2 = new b41(sa8Var, w73Var);
                         if (z) {
-                            str = pf6.M0(2131744222, null);
+                            str = of6.M0(2131744222, null);
                         } else {
-                            String M0 = pf6.M0(2131744370, null);
+                            String M0 = of6.M0(2131744370, null);
                             i5 = R.raw.chats_archived;
                             str = M0;
                         }
                         b41Var2.Q(i5, 36, str).j();
                         break;
                     } else if (z) {
-                        new b41(ta8Var, w73Var).I(R.raw.contact_check, pf6.M0(2131744224, null), pf6.M0(2131744223, null)).j();
+                        new b41(sa8Var, w73Var).I(R.raw.contact_check, of6.M0(2131744224, null), of6.M0(2131744223, null)).j();
                         break;
                     } else {
-                        b41Var = new b41(ta8Var, w73Var);
+                        b41Var = new b41(sa8Var, w73Var);
                         i2 = 2131744094;
                     }
                 } else {
-                    b41Var = new b41(ta8Var, w73Var);
+                    b41Var = new b41(sa8Var, w73Var);
                     i = R.raw.error;
                     i2 = 2131743520;
                 }
@@ -146,8 +146,8 @@ public final /* synthetic */ class yw1 implements qic {
         }
     }
 
-    public /* synthetic */ yw1(ib8 ib8Var, TL_stories.StoryItem storyItem, boolean z, w73 w73Var) {
-        this.c = ib8Var;
+    public /* synthetic */ yw1(hb8 hb8Var, TL_stories.StoryItem storyItem, boolean z, w73 w73Var) {
+        this.c = hb8Var;
         this.d = storyItem;
         this.b = z;
         this.e = w73Var;

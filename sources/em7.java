@@ -1,145 +1,69 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class em7 implements dx3 {
-    public final d38 a;
-    public final fm7 b;
-    public final String c;
-    public final int d;
-    public final String e;
-    public v7c f;
-    public String g;
-    public byte h = 0;
-    public int i;
-    public boolean j;
-    public boolean k;
-    public long l;
-    public int m;
-    public long n;
+public final class em7 {
+    public int a;
+    public String b;
+    public int c;
+    public int d;
+    public byte e;
+    public int f;
+    public int g;
 
-    public em7(String str, int i, String str2) {
-        d38 d38Var = new d38(4);
-        this.a = d38Var;
-        d38Var.a[0] = -1;
-        this.b = new fm7();
-        this.n = -9223372036854775807L;
-        this.c = str;
-        this.d = i;
-        this.e = str2;
-    }
-
-    @Override // dx3
-    public final void b(d38 d38Var) {
-        this.f.getClass();
-        while (d38Var.a() > 0) {
-            byte b = this.h;
-            d38 d38Var2 = this.a;
-            if (b == 0) {
-                byte[] bArr = d38Var.a;
-                int i = d38Var.b;
-                int i2 = d38Var.c;
-                while (true) {
-                    if (i >= i2) {
-                        d38Var.N(i2);
-                        break;
-                    }
-                    byte b2 = bArr[i];
-                    boolean z = (b2 & 255) == 255;
-                    boolean z2 = this.k && (b2 & 224) == 224;
-                    this.k = z;
-                    if (z2) {
-                        d38Var.N(i + 1);
-                        this.k = false;
-                        d38Var2.a[1] = bArr[i];
-                        this.i = 2;
-                        this.h = (byte) 1;
-                        break;
-                    }
-                    i++;
+    public final boolean a(int i) {
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        if ((i & (-2097152)) != -2097152 || (i2 = (i >>> 19) & 3) == 1 || (i3 = (i >>> 17) & 3) == 0 || (i4 = (i >>> 12) & 15) == 0 || i4 == 15 || (i5 = (i >>> 10) & 3) == 3) {
+            return false;
+        }
+        this.a = i2;
+        this.b = hmd.a[3 - i3];
+        int i6 = hmd.b[i5];
+        this.d = i6;
+        if (i2 == 2) {
+            i6 /= 2;
+            this.d = i6;
+        } else if (i2 == 0) {
+            i6 /= 4;
+            this.d = i6;
+        }
+        int i7 = (i >>> 9) & 1;
+        int i8 = 1152;
+        if (i3 != 1) {
+            if (i3 != 2) {
+                if (i3 != 3) {
+                    yf8.d();
+                    return false;
                 }
-            } else if (b == 1) {
-                int min = Math.min(d38Var.a(), 4 - this.i);
-                d38Var.k(this.i, min, d38Var2.a);
-                int i3 = this.i + min;
-                this.i = i3;
-                if (i3 >= 4) {
-                    d38Var2.N(0);
-                    int m = d38Var2.m();
-                    fm7 fm7Var = this.b;
-                    if (fm7Var.a(m)) {
-                        this.m = fm7Var.c;
-                        if (!this.j) {
-                            this.l = (fm7Var.g * 1000000) / fm7Var.d;
-                            cr4 cr4Var = new cr4();
-                            cr4Var.a = this.g;
-                            cr4Var.r = jk7.n(this.e);
-                            cr4Var.s = jk7.n(fm7Var.b);
-                            cr4Var.t = TLObject.FLAG_12;
-                            cr4Var.M = fm7Var.e;
-                            cr4Var.O = fm7Var.d;
-                            cr4Var.d = this.c;
-                            cr4Var.f = this.d;
-                            this.f.g(new dr4(cr4Var));
-                            this.j = true;
-                        }
-                        d38Var2.N(0);
-                        this.f.e(4, d38Var2);
-                        this.h = (byte) 2;
-                    } else {
-                        this.i = 0;
-                        this.h = (byte) 1;
-                    }
-                }
+                i8 = 384;
+            }
+        } else if (i2 != 3) {
+            i8 = 576;
+        }
+        this.g = i8;
+        if (i3 == 3) {
+            int i9 = i2 == 3 ? hmd.c[i4 - 1] : hmd.d[i4 - 1];
+            this.f = i9;
+            this.c = my6.y(i9, 12, i6, i7) << 2;
+        } else {
+            int i10 = ds7.Z1;
+            if (i2 == 3) {
+                int i11 = i3 == 2 ? hmd.e[i4 - 1] : hmd.f[i4 - 1];
+                this.f = i11;
+                this.c = my6.y(i11, ds7.Z1, i6, i7);
             } else {
-                if (b != 2) {
-                    knb.c();
-                    return;
+                int i12 = hmd.g[i4 - 1];
+                this.f = i12;
+                if (i3 == 1) {
+                    i10 = 72;
                 }
-                int min2 = Math.min(d38Var.a(), this.m - this.i);
-                this.f.e(min2, d38Var);
-                int i4 = this.i + min2;
-                this.i = i4;
-                if (i4 >= this.m) {
-                    w2f.p(this.n != -9223372036854775807L);
-                    this.f.a(this.n, 1, this.m, 0, null);
-                    this.n += this.l;
-                    this.i = 0;
-                    this.h = (byte) 0;
-                }
+                this.c = my6.y(i10, i12, i6, i7);
             }
         }
-    }
-
-    @Override // dx3
-    public final void d() {
-        this.h = (byte) 0;
-        this.i = 0;
-        this.k = false;
-        this.n = -9223372036854775807L;
-    }
-
-    @Override // dx3
-    public final void g(int i, long j) {
-        this.n = j;
-    }
-
-    @Override // dx3
-    public final void h(ha4 ha4Var, jcc jccVar) {
-        jccVar.a();
-        jccVar.b();
-        this.g = jccVar.e;
-        jccVar.b();
-        this.f = ha4Var.e0(jccVar.d, 1);
-    }
-
-    @Override // dx3
-    public final void e() {
-    }
-
-    @Override // dx3
-    public final void f() {
+        this.e = ((i >> 6) & 3) == 3 ? (byte) 1 : (byte) 2;
+        return true;
     }
 }

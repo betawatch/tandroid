@@ -1,163 +1,82 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.io.BufferedInputStream;
-import java.io.IOException;
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
 public abstract class z1f {
-    public static String a(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        String b;
-        do {
-            b = b(bufferedInputStream, arrayList);
-            if (b == null) {
-                xt3.e("Unexpected EOF in header");
-                return null;
-            }
-        } while (b.startsWith("#"));
-        return b;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:44:0x0082, code lost:
-    
-        return r0.toString();
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static String b(BufferedInputStream bufferedInputStream, ArrayList arrayList) {
-        StringBuilder sb = new StringBuilder();
-        while (true) {
-            bufferedInputStream.mark(1);
-            int read = bufferedInputStream.read();
-            if (read == -1) {
-                if (sb.length() == 0) {
-                    return null;
+    public static boolean a(int i, CharSequence charSequence) {
+        if (i >= charSequence.length()) {
+            return false;
+        }
+        char charAt = charSequence.charAt(i);
+        switch (charAt) {
+            case '!':
+            case '\"':
+            case '#':
+            case '$':
+            case '%':
+            case '&':
+            case '\'':
+            case '(':
+            case ')':
+            case '*':
+            case '+':
+            case ',':
+            case '-':
+            case '.':
+            case '/':
+                return true;
+            default:
+                switch (charAt) {
+                    case ds7.u0 /* 58 */:
+                    case ds7.v0 /* 59 */:
+                    case ds7.w0 /* 60 */:
+                    case ds7.x0 /* 61 */:
+                    case ds7.y0 /* 62 */:
+                    case ds7.z0 /* 63 */:
+                    case '@':
+                        return true;
+                    default:
+                        switch (charAt) {
+                            case ds7.b1 /* 91 */:
+                            case ds7.c1 /* 92 */:
+                            case ds7.d1 /* 93 */:
+                            case ds7.e1 /* 94 */:
+                            case ds7.f1 /* 95 */:
+                            case '`':
+                                return true;
+                            default:
+                                switch (charAt) {
+                                    case ds7.G1 /* 123 */:
+                                    case ds7.H1 /* 124 */:
+                                    case ds7.I1 /* 125 */:
+                                    case ds7.J1 /* 126 */:
+                                        return true;
+                                    default:
+                                        return false;
+                                }
+                        }
                 }
-                return sb.toString();
-            }
-            if (Character.isWhitespace(read)) {
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else if (read == 35) {
-                StringBuilder sb2 = new StringBuilder();
-                while (true) {
-                    int read2 = bufferedInputStream.read();
-                    if (read2 == -1 || read2 == 10) {
-                        break;
-                    }
-                    if (read2 != 13) {
-                        sb2.append((char) read2);
-                    }
-                }
-                arrayList.add(sb2.toString());
-                if (sb.length() > 0) {
-                    return sb.toString();
-                }
-            } else {
-                sb.append((char) read);
-                while (true) {
-                    bufferedInputStream.mark(1);
-                    int read3 = bufferedInputStream.read();
-                    if (read3 == -1 || Character.isWhitespace(read3)) {
-                        break;
-                    }
-                    if (read3 == 35) {
-                        bufferedInputStream.reset();
-                        return sb.toString();
-                    }
-                    sb.append((char) read3);
-                }
-            }
         }
     }
 
-    public static int c(String str, String str2) {
-        try {
-            int parseInt = Integer.parseInt(str);
-            if (parseInt > 0) {
-                return parseInt;
+    public static int b(char c, String str, int i, int i2) {
+        while (i < i2) {
+            if (str.charAt(i) != c) {
+                return i;
             }
-            throw new IOException("Invalid " + str2 + ": " + parseInt);
-        } catch (NumberFormatException e) {
-            throw new IOException(jg4.q("Invalid ", str2, ": ", str), e);
-        }
-    }
-
-    public static Bitmap d(GZIPInputStream gZIPInputStream, ArrayList arrayList) {
-        BufferedInputStream bufferedInputStream = new BufferedInputStream(gZIPInputStream);
-        String b = b(bufferedInputStream, arrayList);
-        if (!"P5".equals(b)) {
-            xt3.e(z00.i("Not a binary PGM (P5), got: ", b));
-            return null;
-        }
-        int c = c(a(bufferedInputStream, arrayList), "width");
-        int c2 = c(a(bufferedInputStream, arrayList), "height");
-        int c3 = c(a(bufferedInputStream, arrayList), "maxval");
-        if (c3 != 255) {
-            xt3.e(dn9.k(c3, "Only 8-bit PGM supported (maxval=255), got: "));
-            return null;
-        }
-        Bitmap createBitmap = Bitmap.createBitmap(c, c2, Bitmap.Config.ALPHA_8);
-        int rowBytes = createBitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * c2];
-        ByteBuffer wrap = ByteBuffer.wrap(bArr);
-        byte[] bArr2 = new byte[c];
-        int i = 0;
-        for (int i2 = 0; i2 < c2; i2++) {
-            int i3 = 0;
-            while (i3 < c) {
-                int read = bufferedInputStream.read(bArr2, i3, c - i3);
-                if (read < 0) {
-                    xt3.e("Unexpected EOF");
-                    return null;
-                }
-                i3 += read;
-            }
-            System.arraycopy(bArr2, 0, bArr, i, c);
-            i += rowBytes;
-        }
-        createBitmap.copyPixelsFromBuffer(wrap);
-        return createBitmap;
-    }
-
-    public static void e(Bitmap bitmap, GZIPOutputStream gZIPOutputStream, List list) {
-        if (bitmap.getConfig() != Bitmap.Config.ALPHA_8) {
-            of6.i("Only Bitmap.Config.ALPHA_8 is supported");
-            return;
-        }
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        gZIPOutputStream.write("P5\n".getBytes(StandardCharsets.US_ASCII));
-        if (list != null && !list.isEmpty()) {
-            Iterator it = list.iterator();
-            while (it.hasNext()) {
-                String str = (String) it.next();
-                gZIPOutputStream.write(jg4.y("#", str == null ? "" : str.replace('\r', ' ').replace('\n', ' '), "\n").getBytes(StandardCharsets.US_ASCII));
-            }
-        }
-        Charset charset = StandardCharsets.US_ASCII;
-        gZIPOutputStream.write((width + " " + height + "\n").getBytes(charset));
-        gZIPOutputStream.write("255\n".getBytes(charset));
-        int rowBytes = bitmap.getRowBytes();
-        byte[] bArr = new byte[rowBytes * height];
-        bitmap.copyPixelsToBuffer(ByteBuffer.wrap(bArr));
-        int i = 0;
-        int i2 = 0;
-        while (i < height) {
-            gZIPOutputStream.write(bArr, i2, width);
             i++;
-            i2 += rowBytes;
         }
+        return i2;
+    }
+
+    public static int c(int i, int i2, CharSequence charSequence) {
+        while (i < i2) {
+            char charAt = charSequence.charAt(i);
+            if (charAt != '\t' && charAt != ' ') {
+                return i;
+            }
+            i++;
+        }
+        return i2;
     }
 }

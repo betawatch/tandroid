@@ -5,7 +5,7 @@ import java.io.File;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class qy2 implements Runnable {
     public final /* synthetic */ boolean a;
@@ -35,17 +35,17 @@ public final class qy2 implements Runnable {
         if (b == 5 || b == 3) {
             TLRPC.Document document2 = sy2Var.M;
             if (document2 != null) {
-                str2 = qe4.s(null, document2);
-                qe4.H(i);
-                file = qe4.J(sy2Var.M);
+                str2 = pe4.s(null, document2);
+                pe4.H(i);
+                file = pe4.J(sy2Var.M);
             } else {
                 if (sy2Var.K.content instanceof TLRPC.TL_webDocument) {
                     StringBuilder sb = new StringBuilder();
                     sb.append(Utilities.a(sy2Var.K.content.url));
                     sb.append(".");
-                    sb.append(cr5.x(sy2Var.K.content.url, sy2Var.Q == 5 ? "mp3" : "ogg"));
+                    sb.append(br5.x(sy2Var.K.content.url, sy2Var.Q == 5 ? "mp3" : "ogg"));
                     str2 = sb.toString();
-                    file = new File(qe4.A(4), str2);
+                    file = new File(pe4.A(4), str2);
                 }
                 str = null;
                 file2 = null;
@@ -58,25 +58,25 @@ public final class qy2 implements Runnable {
                 if (botInlineResult != null) {
                     TLRPC.Document document3 = botInlineResult.document;
                     if (document3 instanceof TLRPC.TL_document) {
-                        s = qe4.s(null, document3);
-                        qe4.H(i);
-                        J = qe4.J(sy2Var.K.document);
+                        s = pe4.s(null, document3);
+                        pe4.H(i);
+                        J = pe4.J(sy2Var.K.document);
                     } else {
                         TLRPC.Photo photo = botInlineResult.photo;
                         if (photo instanceof TLRPC.TL_photo) {
-                            TLRPC.PhotoSize x = qe4.x(photo.sizes, ol.Z0(false), true, null, false);
+                            TLRPC.PhotoSize x = pe4.x(photo.sizes, ol.Z0(false), true, null, false);
                             sy2Var.P = x;
-                            s = qe4.s(null, x);
-                            qe4.H(i);
-                            J = qe4.J(sy2Var.P);
+                            s = pe4.s(null, x);
+                            pe4.H(i);
+                            J = pe4.J(sy2Var.P);
                         } else if (botInlineResult.content instanceof TLRPC.TL_webDocument) {
                             StringBuilder sb2 = new StringBuilder();
                             sb2.append(Utilities.a(sy2Var.K.content.url));
                             sb2.append(".");
                             TLRPC.WebDocument webDocument = sy2Var.K.content;
-                            sb2.append(cr5.x(webDocument.url, qe4.I(webDocument.mime_type)));
+                            sb2.append(br5.x(webDocument.url, pe4.I(webDocument.mime_type)));
                             s = sb2.toString();
-                            J = new File(qe4.A(4), s);
+                            J = new File(pe4.A(4), s);
                             if (sy2Var.Q == 2) {
                                 TLRPC.WebDocument webDocument2 = sy2Var.K.thumb;
                                 if ((webDocument2 instanceof TLRPC.TL_webDocument) && "video/mp4".equals(webDocument2.mime_type)) {
@@ -89,16 +89,16 @@ public final class qy2 implements Runnable {
                                 sb3.append(Utilities.a(sy2Var.K.thumb.url));
                                 sb3.append(".");
                                 TLRPC.WebDocument webDocument3 = sy2Var.K.thumb;
-                                sb3.append(cr5.x(webDocument3.url, qe4.I(webDocument3.mime_type)));
+                                sb3.append(br5.x(webDocument3.url, pe4.I(webDocument3.mime_type)));
                                 s = sb3.toString();
-                                J = new File(qe4.A(4), s);
+                                J = new File(pe4.A(4), s);
                             }
                             J = null;
                             s = null;
                         }
                     }
                     document = sy2Var.M;
-                    if (document == null && sy2Var.Q == 2 && t87.J0(document) != null) {
+                    if (document == null && sy2Var.Q == 2 && s87.J0(document) != null) {
                         file2 = J;
                         str = str2;
                     } else {
@@ -108,9 +108,9 @@ public final class qy2 implements Runnable {
                 } else {
                     TLRPC.Document document4 = sy2Var.M;
                     if (document4 != null) {
-                        s = qe4.s(null, document4);
-                        qe4.H(i);
-                        J = qe4.J(sy2Var.M);
+                        s = pe4.s(null, document4);
+                        pe4.H(i);
+                        J = pe4.J(sy2Var.M);
                         document = sy2Var.M;
                         if (document == null) {
                         }

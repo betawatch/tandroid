@@ -1,580 +1,732 @@
 // default package
 
-import android.graphics.Color;
-import android.util.SparseIntArray;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
+import android.util.LongSparseArray;
+import android.util.SparseArray;
+import java.io.File;
+import java.util.ArrayList;
+import org.json.JSONObject;
 import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class vtb {
-    public int a;
-    public wtb b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public long j;
-    public long k;
-    public long l;
-    public long m;
-    public float p;
-    public boolean q;
-    public TLRPC.TL_theme r;
-    public TLRPC.TL_wallPaper s;
-    public int t;
-    public String u;
-    public String v;
-    public TLRPC.InputFile w;
-    public TLRPC.InputFile x;
-    public rtb y;
-    public boolean z;
-    public int n = 45;
-    public String o = "";
-    public final float[] A = new float[3];
+public final class vtb implements zr7 {
+    public int E;
+    public int F;
+    public TLRPC.TL_theme G;
+    public boolean H;
+    public String I;
+    public String J;
+    public TLRPC.InputFile K;
+    public TLRPC.InputFile L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public int R;
+    public int S;
+    public boolean T;
+    public boolean U;
+    public boolean V;
+    public byte W;
+    public int X;
+    public int Y;
+    public int Z;
+    public String a;
+    public int a0;
+    public String b;
+    public SparseArray b0;
+    public String c;
+    public ArrayList c0;
+    public String d;
+    public LongSparseArray d0;
+    public String e;
+    public final LongSparseArray e0;
+    public boolean f;
+    public int f0;
+    public int g0;
+    public boolean h;
+    public String h0;
+    public String i0;
+    public qtb j0;
+    public int k0;
+    public boolean n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public static int a(SparseIntArray sparseIntArray, int... iArr) {
-        int i = 0;
-        int i2 = 0;
-        int i3 = 0;
-        int i4 = 0;
-        for (int i5 = 0; i5 < iArr.length; i5++) {
-            if (sparseIntArray.indexOfKey(iArr[i5]) >= 0) {
-                try {
-                    int i6 = sparseIntArray.get(iArr[i5]);
-                    i2 += Color.red(i6);
-                    i3 += Color.green(i6);
-                    i4 += Color.blue(i6);
-                    i++;
-                } catch (Exception unused) {
-                }
-            }
-        }
-        if (i == 0) {
-            return 0;
-        }
-        return Color.argb(es7.d4, i2 / i, i3 / i, i4 / i);
+    public vtb(vtb vtbVar) {
+        this.y = 45;
+        this.H = true;
+        this.V = true;
+        this.a0 = -1;
+        this.e0 = new LongSparseArray();
+        this.f0 = 0;
+        this.g0 = 100;
+        this.k0 = -1;
+        this.a = vtbVar.a;
+        this.b = vtbVar.b;
+        this.c = vtbVar.c;
+        this.d = vtbVar.d;
+        this.e = vtbVar.e;
+        this.f = vtbVar.f;
+        this.h = vtbVar.h;
+        this.n = vtbVar.n;
+        this.r = vtbVar.r;
+        this.s = vtbVar.s;
+        this.w = vtbVar.w;
+        this.x = vtbVar.x;
+        this.y = vtbVar.y;
+        this.E = vtbVar.E;
+        this.F = vtbVar.F;
+        this.G = vtbVar.G;
+        this.H = vtbVar.H;
+        this.I = vtbVar.I;
+        this.J = vtbVar.J;
+        this.K = vtbVar.K;
+        this.L = vtbVar.L;
+        this.M = vtbVar.M;
+        this.N = vtbVar.N;
+        this.O = vtbVar.O;
+        this.P = vtbVar.P;
+        this.Q = vtbVar.Q;
+        this.R = vtbVar.R;
+        this.S = vtbVar.S;
+        this.T = vtbVar.T;
+        this.U = vtbVar.U;
+        this.V = vtbVar.V;
+        this.W = vtbVar.W;
+        this.X = vtbVar.X;
+        this.Y = vtbVar.Y;
+        this.Z = vtbVar.Z;
+        this.a0 = vtbVar.a0;
+        this.b0 = vtbVar.b0;
+        this.c0 = vtbVar.c0;
+        this.d0 = vtbVar.d0;
+        this.g0 = vtbVar.g0;
+        this.h0 = vtbVar.h0;
+        this.i0 = vtbVar.i0;
+        this.j0 = vtbVar.j0;
     }
 
-    public static int c(SparseIntArray sparseIntArray, int i) {
-        int i2;
-        int indexOfKey = sparseIntArray.indexOfKey(i);
-        if (indexOfKey < 0 && (i2 = xtb.im.get(i, -1)) >= 0) {
-            indexOfKey = sparseIntArray.indexOfKey(i2);
-        }
-        return indexOfKey >= 0 ? sparseIntArray.valueAt(indexOfKey) : xtb.hm[i];
-    }
-
-    public static void g(SparseIntArray sparseIntArray) {
-        for (int i = xtb.qb; i < xtb.xb; i++) {
-            sparseIntArray.delete(i);
-            sparseIntArray.put(i, xtb.hm[i]);
-        }
-        for (int i2 = xtb.yb; i2 < xtb.Kc; i2++) {
-            sparseIntArray.delete(i2);
-            sparseIntArray.put(i2, xtb.hm[i2]);
-        }
-        for (int i3 = xtb.Lc; i3 < xtb.Tc; i3++) {
-            sparseIntArray.delete(i3);
-            sparseIntArray.put(i3, xtb.hm[i3]);
-        }
-    }
-
-    public final int b(int i, int i2) {
-        float[] fArr = this.A;
-        Color.colorToHSV(i2, fArr);
-        float f = fArr[0];
-        Color.colorToHSV(i, fArr);
-        float f2 = fArr[1];
-        if (f2 <= 0.0f) {
-            fArr[0] = f;
-        }
-        fArr[1] = utb.f(f2, 0.6f, 1.0f, 0.0f);
-        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
-        return Color.HSVToColor(30, fArr);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:103:0x052c, code lost:
-    
-        if (r14 < 85.0f) goto L210;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:106:0x0544  */
-    /* JADX WARN: Removed duplicated region for block: B:108:0x0547  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(SparseIntArray sparseIntArray, SparseIntArray sparseIntArray2) {
-        int valueAt;
+    public static boolean a(utb utbVar, TLRPC.ThemeSettings themeSettings) {
+        boolean z;
+        boolean z2;
+        long j;
+        long j2;
+        long j3;
         int i;
-        float f;
         int i2;
-        boolean M1;
-        int i3;
-        char c;
-        int valueAt2;
-        int valueAt3;
-        TLRPC.TL_theme tL_theme;
-        int i4;
-        int i5;
-        int i6;
-        int i7;
-        int i8;
-        int i9;
-        int i10;
-        float[] N0 = xtb.N0(1);
-        float[] N02 = xtb.N0(2);
-        Color.colorToHSV(this.b.Y, N0);
-        Color.colorToHSV(this.c, N02);
-        boolean o = this.b.o();
-        if (this.c != this.b.Y || this.d != 0) {
-            int i11 = 0;
-            while (true) {
-                int[] iArr = xtb.hm;
-                if (i11 >= iArr.length) {
-                    break;
-                }
-                if (!xtb.jm.contains(Integer.valueOf(i11))) {
-                    int indexOfKey = sparseIntArray.indexOfKey(i11);
-                    if (indexOfKey < 0) {
-                        int i12 = xtb.im.get(i11, -1);
-                        if (i12 < 0 || sparseIntArray.indexOfKey(i12) < 0) {
-                            valueAt = iArr[i11];
-                        }
-                    } else {
-                        valueAt = sparseIntArray.valueAt(indexOfKey);
-                    }
-                    int D = xtb.D(N0, N02, valueAt, o, valueAt);
-                    if (D != valueAt) {
-                        sparseIntArray2.put(i11, D);
-                    }
-                }
-                i11++;
-            }
+        String str;
+        float f;
+        TLRPC.WallPaperSettings wallPaperSettings;
+        int intValue = themeSettings.message_colors.size() > 0 ? themeSettings.message_colors.get(0).intValue() | (-16777216) : 0;
+        int intValue2 = themeSettings.message_colors.size() > 1 ? themeSettings.message_colors.get(1).intValue() | (-16777216) : 0;
+        if (intValue == intValue2) {
+            intValue2 = 0;
         }
-        int i13 = this.e;
-        if ((i13 == 0 && this.c == 0) || this.f == 0) {
-            i = 1;
-            c = 2;
-            f = 0.705f;
+        int intValue3 = themeSettings.message_colors.size() > 2 ? themeSettings.message_colors.get(2).intValue() | (-16777216) : 0;
+        int intValue4 = themeSettings.message_colors.size() > 3 ? themeSettings.message_colors.get(3).intValue() | (-16777216) : 0;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null) {
+            z = false;
+            z2 = true;
+            j = 0;
+            j2 = 0;
+            j3 = 0;
+            i = 0;
             i2 = 0;
-            i3 = 0;
         } else {
-            if (i13 == 0) {
-                i13 = this.c;
-            }
-            int i14 = xtb.rb;
-            int i15 = sparseIntArray.get(i14);
-            if (i15 == 0) {
-                i15 = xtb.hm[i14];
-            }
-            int F0 = ol.F0(i13, xtb.D(N0, N02, i15, o, i15));
-            i = 1;
-            int F02 = ol.F0(i13, this.f);
-            char c2 = 2;
-            int i16 = this.g;
-            f = 0.705f;
-            int i17 = this.e;
-            i2 = 0;
-            int i18 = this.f;
-            if (i16 != 0) {
-                int x0 = ol.x0(ol.x0(i17, i18), this.g);
-                int i19 = this.h;
-                if (i19 != 0) {
-                    x0 = ol.x0(x0, i19);
-                }
-                M1 = ol.B(x0) > 0.705f;
-            } else {
-                M1 = xtb.M1(i17, i18);
-            }
-            i3 = (!M1 || F0 > 35000 || F02 > 35000) ? 0 : 1;
-            float[] N03 = xtb.N0(3);
-            float[] N04 = xtb.N0(4);
-            Color.colorToHSV(i15, N03);
-            Color.colorToHSV(i13, N04);
-            float min = Math.min((N03[1] * 1.5f) / N0[1], 1.0f);
-            N03[0] = (N04[0] - N03[0]) + N0[0];
-            N03[1] = (N04[1] * N0[1]) / N03[1];
-            float f2 = ((((N04[2] / N03[2]) + min) - 1.0f) * N0[2]) / min;
-            N03[2] = f2;
-            c = c2;
-            if (f2 >= 0.3f) {
-                i13 = Color.HSVToColor(es7.d4, N03);
-                c = c2;
+            i = wtb.Y0(wallPaperSettings.background_color);
+            j = themeSettings.wallpaper.settings.second_background_color == 0 ? 4294967296L : wtb.Y0(r11);
+            j2 = themeSettings.wallpaper.settings.third_background_color == 0 ? 4294967296L : wtb.Y0(r11);
+            j3 = themeSettings.wallpaper.settings.fourth_background_color != 0 ? wtb.Y0(r11) : 4294967296L;
+            i2 = ol.r1(themeSettings.wallpaper.settings.rotation, false);
+            z = false;
+            TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
+            z2 = true;
+            if (!(wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) && wallPaper2.pattern) {
+                str = wallPaper2.slug;
+                f = wallPaper2.settings.intensity / 100.0f;
+                return (themeSettings.accent_color != utbVar.c && themeSettings.outbox_accent_color == utbVar.d && intValue == utbVar.e && intValue2 == utbVar.f && intValue3 == utbVar.g && intValue4 == utbVar.h && themeSettings.message_colors_animated == utbVar.i && ((long) i) == utbVar.j && j == utbVar.k && j2 == utbVar.l && j3 == utbVar.m && i2 == utbVar.n && TextUtils.equals(str, utbVar.o) && ((double) Math.abs(f - utbVar.p)) < 0.001d) ? z2 : z;
             }
         }
-        int i20 = (i13 == 0 || (((i9 = this.b.Y) == 0 || i13 == i9) && ((i10 = this.c) == 0 || i10 == i13))) ? i2 : i;
-        if (i20 != 0 || this.d != 0) {
-            int i21 = this.d;
-            if (i21 != 0) {
-                Color.colorToHSV(i21, N02);
-            } else {
-                Color.colorToHSV(i13, N02);
+        str = null;
+        f = 0.0f;
+        if (themeSettings.accent_color != utbVar.c) {
+        }
+    }
+
+    public static vtb e(JSONObject jSONObject) {
+        if (jSONObject == null) {
+            return null;
+        }
+        try {
+            vtb vtbVar = new vtb();
+            vtbVar.a = jSONObject.getString("name");
+            vtbVar.b = jSONObject.getString("path");
+            if (jSONObject.has("account")) {
+                vtbVar.F = jSONObject.getInt("account");
             }
-            for (int i22 = xtb.yb; i22 < xtb.Kc; i22++) {
-                int indexOfKey2 = sparseIntArray.indexOfKey(i22);
-                if (indexOfKey2 < 0) {
-                    int i23 = xtb.im.get(i22, -1);
-                    if (i23 < 0 || sparseIntArray.get(i23, -1) < 0) {
-                        valueAt3 = xtb.hm[i22];
-                    }
+            if (jSONObject.has("info")) {
+                try {
+                    SerializedData serializedData = new SerializedData(Utilities.v(jSONObject.getString("info")));
+                    vtbVar.G = TLRPC.Theme.TLdeserialize(serializedData, serializedData.readInt32(true), true);
+                } catch (Throwable th) {
+                    ue4.g(th, true);
+                }
+            }
+            if (jSONObject.has("loaded")) {
+                vtbVar.H = jSONObject.getBoolean("loaded");
+            }
+            return vtbVar;
+        } catch (Exception e) {
+            ue4.g(e, true);
+            return null;
+        }
+    }
+
+    public static vtb f(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return null;
+        }
+        String[] split = str.split("\\|");
+        if (split.length != 2) {
+            return null;
+        }
+        vtb vtbVar = new vtb();
+        vtbVar.a = split[0];
+        vtbVar.b = split[1];
+        return vtbVar;
+    }
+
+    public static void g(utb utbVar, TLRPC.ThemeSettings themeSettings) {
+        TLRPC.WallPaperSettings wallPaperSettings;
+        utbVar.c = themeSettings.accent_color;
+        utbVar.d = themeSettings.outbox_accent_color;
+        utbVar.e = themeSettings.message_colors.size() > 0 ? themeSettings.message_colors.get(0).intValue() | (-16777216) : 0;
+        int intValue = themeSettings.message_colors.size() > 1 ? themeSettings.message_colors.get(1).intValue() | (-16777216) : 0;
+        utbVar.f = intValue;
+        if (utbVar.e == intValue) {
+            utbVar.f = 0;
+        }
+        utbVar.g = themeSettings.message_colors.size() > 2 ? themeSettings.message_colors.get(2).intValue() | (-16777216) : 0;
+        utbVar.h = themeSettings.message_colors.size() > 3 ? themeSettings.message_colors.get(3).intValue() | (-16777216) : 0;
+        utbVar.i = themeSettings.message_colors_animated;
+        TLRPC.WallPaper wallPaper = themeSettings.wallpaper;
+        if (wallPaper == null || (wallPaperSettings = wallPaper.settings) == null) {
+            return;
+        }
+        if (wallPaperSettings.background_color == 0) {
+            utbVar.j = 4294967296L;
+        } else {
+            utbVar.j = wtb.Y0(r0);
+        }
+        TLRPC.WallPaperSettings wallPaperSettings2 = themeSettings.wallpaper.settings;
+        if ((wallPaperSettings2.flags & 16) == 0 || wallPaperSettings2.second_background_color != 0) {
+            utbVar.k = wtb.Y0(wallPaperSettings2.second_background_color);
+        } else {
+            utbVar.k = 4294967296L;
+        }
+        TLRPC.WallPaperSettings wallPaperSettings3 = themeSettings.wallpaper.settings;
+        if ((wallPaperSettings3.flags & 32) == 0 || wallPaperSettings3.third_background_color != 0) {
+            utbVar.l = wtb.Y0(wallPaperSettings3.third_background_color);
+        } else {
+            utbVar.l = 4294967296L;
+        }
+        TLRPC.WallPaperSettings wallPaperSettings4 = themeSettings.wallpaper.settings;
+        if ((wallPaperSettings4.flags & 64) == 0 || wallPaperSettings4.fourth_background_color != 0) {
+            utbVar.m = wtb.Y0(wallPaperSettings4.fourth_background_color);
+        } else {
+            utbVar.m = 4294967296L;
+        }
+        utbVar.n = ol.r1(themeSettings.wallpaper.settings.rotation, false);
+        TLRPC.WallPaper wallPaper2 = themeSettings.wallpaper;
+        if ((wallPaper2 instanceof TLRPC.TL_wallPaperNoFile) || !wallPaper2.pattern) {
+            return;
+        }
+        utbVar.o = wallPaper2.slug;
+        TLRPC.WallPaperSettings wallPaperSettings5 = wallPaper2.settings;
+        utbVar.p = wallPaperSettings5.intensity / 100.0f;
+        utbVar.q = wallPaperSettings5.motion;
+    }
+
+    public final boolean b(File file, String str) {
+        int V0;
+        try {
+            Bitmap e1 = ol.e1(ol.M(640.0f), ol.M(360.0f), file.getAbsolutePath(), null, 0);
+            if (e1 != null && this.r != 0) {
+                Bitmap createBitmap = Bitmap.createBitmap(e1.getWidth(), e1.getHeight(), e1.getConfig());
+                Canvas canvas = new Canvas(createBitmap);
+                int i = this.w;
+                if (i != 0) {
+                    V0 = ml7.f(this.r, this.s, i, this.x);
                 } else {
-                    valueAt3 = sparseIntArray.valueAt(indexOfKey2);
-                }
-                int D2 = xtb.D(N0, N02, valueAt3, o, valueAt3);
-                if (D2 != valueAt3) {
-                    sparseIntArray2.put(i22, D2);
-                }
-            }
-            int[] iArr2 = xtb.yl;
-            int length = iArr2.length;
-            for (int i24 = i2; i24 < length; i24++) {
-                int i25 = iArr2[i24];
-                int indexOfKey3 = sparseIntArray.indexOfKey(i25);
-                int valueAt4 = indexOfKey3 < 0 ? xtb.hm[i25] : sparseIntArray.valueAt(indexOfKey3);
-                int D3 = xtb.D(N0, N02, valueAt4, o, valueAt4);
-                if (D3 != valueAt4) {
-                    sparseIntArray2.put(i25, D3);
-                }
-            }
-            if (i20 != 0) {
-                Color.colorToHSV(i13, N02);
-                for (int i26 = xtb.qb; i26 < xtb.xb; i26++) {
-                    int indexOfKey4 = sparseIntArray.indexOfKey(i26);
-                    if (indexOfKey4 < 0) {
-                        int i27 = xtb.im.get(i26, -1);
-                        if (i27 < 0 || sparseIntArray.get(i27, -1) < 0) {
-                            valueAt2 = xtb.hm[i26];
-                        }
+                    int i2 = this.s;
+                    int i3 = this.r;
+                    if (i2 != 0) {
+                        V0 = ol.x0(i3, i2);
+                        GradientDrawable gradientDrawable = new GradientDrawable(ve0.c(this.y), new int[]{this.r, this.s});
+                        gradientDrawable.setBounds(0, 0, createBitmap.getWidth(), createBitmap.getHeight());
+                        gradientDrawable.draw(canvas);
                     } else {
-                        valueAt2 = sparseIntArray.valueAt(indexOfKey4);
-                    }
-                    int D4 = xtb.D(N0, N02, valueAt2, o, valueAt2);
-                    if (D4 != valueAt2) {
-                        sparseIntArray2.put(i26, D4);
+                        V0 = ol.V0(i3, false);
+                        canvas.drawColor(this.r);
                     }
                 }
+                Paint paint = new Paint(2);
+                paint.setColorFilter(new PorterDuffColorFilter(V0, PorterDuff.Mode.SRC_IN));
+                paint.setAlpha((int) ((this.E / 100.0f) * 255.0f));
+                canvas.drawBitmap(e1, 0.0f, 0.0f, paint);
+                canvas.setBitmap(null);
+                e1 = createBitmap;
             }
-        }
-        if (i3 == 0 && (i4 = this.f) != 0) {
-            int i28 = this.g;
-            int i29 = this.e;
-            if (i28 != 0) {
-                int x02 = ol.x0(ol.x0(i29, i4), this.g);
-                int i30 = this.h;
-                if (i30 != 0) {
-                    x02 = ol.x0(x02, i30);
-                }
-                i5 = ol.B(x02) > f ? i : i2;
-            } else {
-                i5 = xtb.M1(i29, i4);
+            if (this.h) {
+                e1 = Utilities.e(e1);
             }
-            if (i5 != 0) {
-                i8 = -14606047;
-                i6 = -11184811;
-                i7 = 1291845632;
-            } else {
-                i6 = -1118482;
-                i7 = 1308622847;
-                i8 = -1;
-            }
-            if (this.d == 0) {
-                sparseIntArray2.put(xtb.hc, i7);
-                sparseIntArray2.put(xtb.ic, i7);
-                sparseIntArray2.put(xtb.nc, i7);
-                sparseIntArray2.put(xtb.oc, i7);
-                sparseIntArray2.put(xtb.pc, i7);
-                sparseIntArray2.put(xtb.qc, i8);
-                sparseIntArray2.put(xtb.rc, i7);
-                sparseIntArray2.put(xtb.sc, i7);
-                sparseIntArray2.put(xtb.tc, i8);
-                sparseIntArray2.put(xtb.Yc, i8);
-                sparseIntArray2.put(xtb.Pb, i8);
-                sparseIntArray2.put(xtb.Qb, i8);
-                sparseIntArray2.put(xtb.Rb, i8);
-                sparseIntArray2.put(xtb.Sb, i8);
-                sparseIntArray2.put(xtb.Tb, i8);
-                sparseIntArray2.put(xtb.Xb, i8);
-                sparseIntArray2.put(xtb.Yb, i8);
-                sparseIntArray2.put(xtb.Mb, i8);
-                sparseIntArray2.put(xtb.Nb, i8);
-                sparseIntArray2.put(xtb.Ob, i8);
-                sparseIntArray2.put(xtb.Ib, i8);
-                sparseIntArray2.put(xtb.Jb, i8);
-                sparseIntArray2.put(xtb.kc, i8);
-                sparseIntArray2.put(xtb.wc, i8);
-                sparseIntArray2.put(xtb.Zb, i8);
-                sparseIntArray2.put(xtb.cc, i8);
-                sparseIntArray2.put(xtb.dc, i8);
-                sparseIntArray2.put(xtb.Ab, i8);
-                sparseIntArray2.put(xtb.Bb, i8);
-                sparseIntArray2.put(xtb.Cb, i8);
-                sparseIntArray2.put(xtb.Db, i8);
-                sparseIntArray2.put(xtb.Eb, i8);
-                sparseIntArray2.put(xtb.Fb, i8);
-                sparseIntArray2.put(xtb.Kb, i8);
-                sparseIntArray2.put(xtb.Lb, i8);
-                sparseIntArray2.put(xtb.jc, i8);
-                sparseIntArray2.put(xtb.ec, i8);
-                sparseIntArray2.put(xtb.lc, i6);
-                sparseIntArray2.put(xtb.mc, i6);
-                sparseIntArray2.put(xtb.ac, i6);
-                sparseIntArray2.put(xtb.bc, i6);
-                sparseIntArray2.put(xtb.xc, i6);
-                sparseIntArray2.put(xtb.yc, i6);
-                sparseIntArray2.put(xtb.Bc, i6);
-                sparseIntArray2.put(xtb.Cc, i6);
-                sparseIntArray2.put(xtb.Ec, i8);
-                sparseIntArray2.put(xtb.Fc, i8);
-                sparseIntArray2.put(xtb.uc, this.e);
-                sparseIntArray2.put(xtb.vc, this.e);
-                sparseIntArray2.put(xtb.Gb, this.e);
-                sparseIntArray2.put(xtb.Hb, this.e);
-            }
-            sparseIntArray2.put(xtb.Ub, i8);
-            sparseIntArray2.put(xtb.Vb, i8);
-            sparseIntArray2.put(xtb.Wb, i8);
-            sparseIntArray2.put(xtb.Wc, i8);
+            return r1d.c(e1, this.w != 0 ? Bitmap.CompressFormat.PNG : Bitmap.CompressFormat.JPEG, new File(str));
+        } catch (Throwable th) {
+            ue4.g(th, true);
+            return false;
         }
-        if (i3 != 0) {
-            int i31 = xtb.Ec;
-            if (ol.F0(-1, sparseIntArray2.indexOfKey(i31) >= 0 ? sparseIntArray2.get(i31) : i2) < 5000) {
-                i3 = i2;
-            }
-        }
-        int i32 = this.e;
-        if (i32 != 0 && this.f != 0) {
-            sparseIntArray2.put(xtb.rb, i32);
-            sparseIntArray2.put(xtb.ub, this.f);
-            int i33 = this.g;
-            if (i33 != 0) {
-                sparseIntArray2.put(xtb.vb, i33);
-                int i34 = this.h;
-                if (i34 != 0) {
-                    sparseIntArray2.put(xtb.wb, i34);
-                }
-            }
-            sparseIntArray2.put(xtb.Rc, this.i ? 1 : 0);
-        }
-        long j = this.j;
-        int i35 = (int) j;
-        if (i35 != 0) {
-            sparseIntArray2.put(xtb.Ee, i35);
-        } else if (j != 0) {
-            sparseIntArray2.delete(xtb.Ee);
-        }
-        long j2 = this.k;
-        int i36 = (int) j2;
-        if (i36 != 0) {
-            sparseIntArray2.put(xtb.Fe, i36);
-        } else if (j2 != 0) {
-            sparseIntArray2.delete(xtb.Fe);
-        }
-        long j3 = this.l;
-        int i37 = (int) j3;
-        if (i37 != 0) {
-            sparseIntArray2.put(xtb.Ge, i37);
-        } else if (j3 != 0) {
-            sparseIntArray2.delete(xtb.Ge);
-        }
-        long j4 = this.m;
-        int i38 = (int) j4;
-        if (i38 != 0) {
-            sparseIntArray2.put(xtb.He, i38);
-        } else if (j4 != 0) {
-            sparseIntArray2.delete(xtb.He);
-        }
-        int i39 = this.n;
-        if (i39 != 45) {
-            sparseIntArray2.put(xtb.Ie, i39);
-        }
-        int i40 = xtb.rb;
-        int i41 = sparseIntArray2.get(i40);
-        if (i41 == 0) {
-            i41 = xtb.x0(sparseIntArray2, i40, null);
-        }
-        int i42 = xtb.ra;
-        int i43 = sparseIntArray2.get(i42);
-        if (i43 == 0) {
-            i43 = xtb.x0(sparseIntArray2, i42, null);
-        }
-        if (this.c != this.b.Y || this.e != 0 || ((tL_theme = this.r) != null && tL_theme.emoticon != null)) {
-            int c3 = c(sparseIntArray2, xtb.Rb);
-            sparseIntArray2.put(xtb.La, (-16777216) | i41);
-            sparseIntArray2.put(xtb.Ma, c(sparseIntArray2, xtb.jc));
-            sparseIntArray2.put(xtb.Na, c(sparseIntArray2, xtb.Cb));
-            sparseIntArray2.put(xtb.Pa, c3);
-            sparseIntArray2.put(xtb.Qa, c(sparseIntArray2, xtb.Tb));
-            sparseIntArray2.put(xtb.Oa, xtb.p1(0.1f, c3));
-            sparseIntArray2.put(xtb.bb, c(sparseIntArray2, xtb.wc));
-            sparseIntArray2.put(xtb.cb, c(sparseIntArray2, xtb.Ec));
-            sparseIntArray2.put(xtb.db, c(sparseIntArray2, xtb.Gb));
-            sparseIntArray2.put(xtb.eb, c(sparseIntArray2, xtb.xc));
-            sparseIntArray2.put(xtb.fb, c(sparseIntArray2, xtb.zc));
-            sparseIntArray2.put(xtb.gb, c(sparseIntArray2, xtb.ll));
-            sparseIntArray2.put(xtb.Ya, c(sparseIntArray2, xtb.Jc));
-        }
-        TLRPC.TL_theme tL_theme2 = this.r;
-        if (tL_theme2 != null && tL_theme2.emoticon != null && !o) {
-            sparseIntArray2.delete(xtb.yd);
-            int a = a(sparseIntArray2, xtb.Fe, xtb.Ge, xtb.He);
-            if (a == 0) {
-                a = a(sparseIntArray2, xtb.Ee);
-            }
-            if (a == 0) {
-                a = this.c;
-            }
-            int b = b(i41, a);
-            sparseIntArray2.put(xtb.Pc, b);
-            sparseIntArray2.put(xtb.Sc, b);
-            sparseIntArray2.put(xtb.sb, xtb.v(i41, b));
-            int b2 = b(i43, this.c);
-            sparseIntArray2.put(xtb.sa, b2);
-            sparseIntArray2.put(xtb.Uc, xtb.v(i43, b2));
-        }
-        float[] fArr = this.A;
-        if (!o) {
-            sparseIntArray2.put(xtb.lg, h(i43, this.c));
-            sparseIntArray2.put(xtb.Mc, h(i41, this.c));
-            int i44 = xtb.Nc;
-            Color.colorToHSV(this.c, fArr);
-            float f3 = fArr[i2];
-            Color.colorToHSV(i41, fArr);
-            float f4 = fArr[i];
-            if (f4 > 0.0f) {
-                float f5 = fArr[i2];
-                if (f5 > 45.0f) {
-                }
-                fArr[i] = utb.f(f4, 0.6f, 1.0f, 0.0f);
-                float f6 = fArr[c];
-                fArr[c] = Math.max(0.0f, Math.min(1.0f, f6 - (f6 <= 0.7f ? 0.25f : 0.125f)));
-                sparseIntArray2.put(i44, xtb.v(i41, Color.HSVToColor(es7.d4, fArr)));
-            }
-            fArr[i2] = f3;
-            fArr[i] = utb.f(f4, 0.6f, 1.0f, 0.0f);
-            float f62 = fArr[c];
-            fArr[c] = Math.max(0.0f, Math.min(1.0f, f62 - (f62 <= 0.7f ? 0.25f : 0.125f)));
-            sparseIntArray2.put(i44, xtb.v(i41, Color.HSVToColor(es7.d4, fArr)));
-        }
-        Color.colorToHSV(xtb.x0(sparseIntArray2, xtb.n6, null), fArr);
-        float f7 = fArr[i2];
-        sparseIntArray2.put(xtb.Oc, f(i41, f7, o));
-        sparseIntArray2.put(xtb.ng, f(i43, f7, o));
-        int i45 = xtb.Xc;
-        int i46 = sparseIntArray2.get(i45);
-        if (i46 == 0) {
-            i46 = xtb.x0(sparseIntArray2, i45, null);
-        }
-        int i47 = xtb.Yc;
-        int i48 = sparseIntArray2.get(i47);
-        if (i48 == 0) {
-            i48 = xtb.x0(sparseIntArray2, i47, null);
-        }
-        sparseIntArray2.put(xtb.Ce, e(i46, i43, o));
-        sparseIntArray2.put(xtb.Dc, e(i48, i41, o));
-        int i49 = xtb.G8;
-        int i50 = sparseIntArray2.get(i49);
-        if (i50 == 0) {
-            i50 = xtb.x0(sparseIntArray2, i49, null);
-        }
-        int i51 = i2;
-        sparseIntArray2.put(xtb.H8, Color.argb(Color.alpha(i50), Math.max(i51, Color.red(i50) - 10), Math.max(i51, Color.green(i50) - 10), Math.max(i51, Color.blue(i50) - 10)));
-        int i52 = 64;
-        if (o) {
-            int i53 = xtb.ub;
-            if (sparseIntArray2.get(i53) != 0) {
-                Color.colorToHSV(a(sparseIntArray2, i53, xtb.vb, xtb.wb), fArr);
-                fArr[i] = Utilities.i(fArr[i] + 0.1f, 1.0f, 0.0f);
-                fArr[c] = Utilities.i(fArr[c] - 0.8f, 1.0f, 0.0f);
-                sparseIntArray2.put(xtb.hl, Color.HSVToColor(64, fArr));
-                xtb.f(sparseIntArray, sparseIntArray2, o);
-                xtb.e(sparseIntArray, sparseIntArray2, o);
-                return i3 ^ 1;
-            }
-        }
-        int i54 = xtb.hl;
-        Color.colorToHSV(i41, fArr);
-        if (o) {
-            fArr[i] = Utilities.i(fArr[i] - 0.08f, 1.0f, 0.0f);
-            fArr[c] = 0.03f;
-        } else {
-            float f8 = fArr[i];
-            if (f8 > 0.0f) {
-                float f9 = fArr[c];
-                if (f9 < 1.0f && f9 > 0.0f) {
-                    fArr[i] = utb.f(f8, 0.28f, 1.0f, 0.0f);
-                    fArr[c] = utb.f(fArr[c], -0.1f, 1.0f, 0.0f);
-                    i52 = 32;
-                }
-            }
-            fArr[c] = utb.f(fArr[c], -0.2f, 1.0f, 0.0f);
-            i52 = 32;
-        }
-        sparseIntArray2.put(i54, Color.HSVToColor(i52, fArr));
-        xtb.f(sparseIntArray, sparseIntArray2, o);
-        xtb.e(sparseIntArray, sparseIntArray2, o);
-        return i3 ^ 1;
     }
 
-    public final int e(int i, int i2, boolean z) {
-        int f = lo2.f(0.25f, i, i2);
-        float[] fArr = this.A;
-        Color.colorToHSV(f, fArr);
-        fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
-        fArr[2] = utb.f(fArr[2], z ? 0.1f : 0.0f, 1.0f, 0.0f);
-        return Color.HSVToColor(51, fArr);
-    }
-
-    public final int f(int i, float f, boolean z) {
+    public final utb c(long j, TLRPC.ThemeSettings themeSettings, TLRPC.TL_theme tL_theme, int i, boolean z) {
         if (z) {
-            return 520093695;
-        }
-        float[] fArr = this.A;
-        Color.colorToHSV(i, fArr);
-        if (fArr[1] > 0.0f) {
-            float f2 = fArr[2];
-            if (f2 < 1.0f && f2 > 0.0f) {
-                fArr[0] = zze.a(fArr[0] + 0.22f, 0.0f, 1.0f);
-                fArr[1] = zze.a(fArr[1] - 0.35f, 0.0f, 1.0f);
-                fArr[2] = zze.a(fArr[2] - 0.65f, 0.0f, 1.0f);
-                return Color.HSVToColor(90, fArr);
+            LongSparseArray longSparseArray = this.e0;
+            utb utbVar = (utb) longSparseArray.get(j);
+            if (utbVar != null) {
+                return utbVar;
             }
+            int i2 = this.f0 + 1;
+            this.f0 = i2;
+            utb utbVar2 = new utb();
+            g(utbVar2, themeSettings);
+            utbVar2.b = this;
+            utbVar2.a = i2;
+            utbVar2.r = tL_theme;
+            utbVar2.t = i;
+            longSparseArray.put(i2, utbVar2);
+            return utbVar2;
         }
-        fArr[0] = f;
-        fArr[1] = 0.2f;
-        fArr[2] = zze.a(fArr[2] - 0.65f, 0.0f, 1.0f);
-        return Color.HSVToColor(90, fArr);
+        utb utbVar3 = (utb) this.d0.get(j);
+        if (utbVar3 != null) {
+            return utbVar3;
+        }
+        int i3 = this.g0 + 1;
+        this.g0 = i3;
+        utb utbVar4 = new utb();
+        g(utbVar4, themeSettings);
+        utbVar4.b = this;
+        utbVar4.a = i3;
+        utbVar4.r = tL_theme;
+        utbVar4.t = i;
+        this.b0.put(i3, utbVar4);
+        this.c0.add(0, utbVar4);
+        wtb.H1(this);
+        this.d0.put(j, utbVar4);
+        return utbVar4;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:6:0x001f, code lost:
-    
-        if (r3 < 85.0f) goto L8;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:13:0x0030  */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x002d  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int h(int i, int i2) {
-        float[] fArr = this.A;
-        Color.colorToHSV(i2, fArr);
-        float f = fArr[0];
-        Color.colorToHSV(i, fArr);
-        float f2 = fArr[1];
-        if (f2 > 0.0f) {
-            float f3 = fArr[0];
-            if (f3 > 45.0f) {
-            }
-            fArr[1] = utb.f(f2, fArr[2] <= 0.85f ? 0.25f : 0.45f, 1.0f, 0.0f);
-            fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.15f));
-            return Color.HSVToColor(80, fArr);
+    public final utb d(TLRPC.TL_theme tL_theme, int i, int i2) {
+        if (tL_theme == null) {
+            return null;
         }
-        fArr[0] = f;
-        fArr[1] = utb.f(f2, fArr[2] <= 0.85f ? 0.25f : 0.45f, 1.0f, 0.0f);
-        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.15f));
-        return Color.HSVToColor(80, fArr);
+        return c(tL_theme.id, i2 < tL_theme.settings.size() ? tL_theme.settings.get(i2) : null, tL_theme, i, false);
+    }
+
+    @Override // zr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        int i3 = ds7.Y1;
+        if (i == i3 || i == ds7.Z1) {
+            String str = (String) objArr[0];
+            TLRPC.TL_theme tL_theme = this.G;
+            if (tL_theme == null || tL_theme.document == null) {
+                return;
+            }
+            if (str.equals(this.h0)) {
+                this.h0 = null;
+                Utilities.e.c(new heb((Object) this, objArr[1], (byte) 10));
+                return;
+            }
+            if (str.equals(pe4.s(null, this.G.document))) {
+                s();
+                if (i == i3) {
+                    File file = new File(this.b);
+                    TLRPC.TL_theme tL_theme2 = this.G;
+                    vtb k0 = wtb.k0(file, tL_theme2.title, tL_theme2);
+                    if (k0 == null || k0.c == null || new File(k0.c).exists()) {
+                        r();
+                        return;
+                    }
+                    this.r = k0.r;
+                    this.s = k0.s;
+                    this.w = k0.w;
+                    this.x = k0.x;
+                    this.y = k0.y;
+                    this.h = k0.h;
+                    this.E = k0.E;
+                    this.i0 = k0.c;
+                    TL_account.getWallPaper getwallpaper = new TL_account.getWallPaper();
+                    TLRPC.TL_inputWallPaperSlug tL_inputWallPaperSlug = new TLRPC.TL_inputWallPaperSlug();
+                    tL_inputWallPaperSlug.slug = k0.e;
+                    getwallpaper.wallpaper = tL_inputWallPaperSlug;
+                    ConnectionsManager.getInstance(k0.F).sendRequest(getwallpaper, new yxa(this, k0, (byte) 13));
+                }
+            }
+        }
+    }
+
+    public final String h(utb utbVar, boolean z) {
+        String l;
+        if (utbVar == null) {
+            utbVar = i(false);
+        }
+        if (utbVar == null) {
+            String str = this.a;
+            return (z ? ig4.o(str, "_wp_o") : ig4.o(str, "_wp")) + Utilities.b.nextInt() + ".jpg";
+        }
+        String str2 = this.a;
+        if (z) {
+            StringBuilder sb = new StringBuilder();
+            sb.append(str2);
+            sb.append("_");
+            l = cn9.l(sb, utbVar.a, "_wp_o");
+        } else {
+            StringBuilder sb2 = new StringBuilder();
+            sb2.append(str2);
+            sb2.append("_");
+            l = cn9.l(sb2, utbVar.a, "_wp");
+        }
+        return l + Utilities.b.nextInt() + ".jpg";
+    }
+
+    public final utb i(boolean z) {
+        utb utbVar;
+        if (this.c0 == null || (utbVar = (utb) this.b0.get(this.Z)) == null) {
+            return null;
+        }
+        if (!z) {
+            return utbVar;
+        }
+        int i = this.g0 + 1;
+        this.g0 = i;
+        utb utbVar2 = new utb();
+        utbVar2.c = utbVar.c;
+        utbVar2.d = utbVar.d;
+        utbVar2.e = utbVar.e;
+        utbVar2.f = utbVar.f;
+        utbVar2.g = utbVar.g;
+        utbVar2.h = utbVar.h;
+        utbVar2.i = utbVar.i;
+        utbVar2.j = utbVar.j;
+        utbVar2.k = utbVar.k;
+        utbVar2.l = utbVar.l;
+        utbVar2.m = utbVar.m;
+        utbVar2.n = utbVar.n;
+        utbVar2.o = utbVar.o;
+        utbVar2.p = utbVar.p;
+        utbVar2.q = utbVar.q;
+        utbVar2.b = this;
+        qtb qtbVar = this.j0;
+        if (qtbVar != null) {
+            qtb qtbVar2 = new qtb();
+            qtbVar2.a = "";
+            qtbVar2.b = "";
+            qtbVar2.c = "";
+            qtbVar2.c = qtbVar.c;
+            qtbVar2.d = qtbVar.d;
+            qtbVar2.e = qtbVar.e;
+            qtbVar2.f = qtbVar.f;
+            qtbVar2.g = qtbVar.g;
+            qtbVar2.h = qtbVar.h;
+            qtbVar2.i = qtbVar.i;
+            qtbVar2.j = qtbVar.j;
+            qtbVar2.k = qtbVar.k;
+            qtbVar2.p = this;
+            qtbVar2.q = utbVar2;
+            if (TextUtils.isEmpty(qtbVar.a)) {
+                qtbVar2.a = "";
+            } else {
+                try {
+                    File e = r1d.e(qtbVar.a);
+                    String h = qtbVar2.p.h(qtbVar2.q, false);
+                    qtbVar2.a = h;
+                    r1d.a(e, r1d.e(h));
+                } catch (Exception e2) {
+                    qtbVar2.a = "";
+                    ue4.g(e2, true);
+                }
+            }
+            if (TextUtils.isEmpty(qtbVar.b)) {
+                qtbVar2.b = "";
+            } else if (qtbVar.b.equals(qtbVar.a)) {
+                qtbVar2.b = qtbVar2.a;
+            } else {
+                try {
+                    File e3 = r1d.e(qtbVar.b);
+                    String h2 = qtbVar2.p.h(qtbVar2.q, true);
+                    qtbVar2.b = h2;
+                    r1d.a(e3, r1d.e(h2));
+                } catch (Exception e4) {
+                    qtbVar2.b = "";
+                    ue4.g(e4, true);
+                }
+            }
+            utbVar2.y = qtbVar2;
+        }
+        this.a0 = this.Z;
+        utbVar2.a = i;
+        this.Z = i;
+        this.j0 = utbVar2.y;
+        this.b0.put(i, utbVar2);
+        this.c0.add(0, utbVar2);
+        wtb.H1(this);
+        return utbVar2;
+    }
+
+    public final int j(int i) {
+        utb utbVar = (utb) this.b0.get(i);
+        if (utbVar != null) {
+            return utbVar.c;
+        }
+        return 0;
+    }
+
+    public final String k() {
+        if (this.G == null) {
+            return this.a;
+        }
+        return "remote" + this.G.id;
+    }
+
+    public final String l() {
+        if ("Blue".equals(this.a)) {
+            return of6.M0(2131743825, null);
+        }
+        if ("Dark Blue".equals(this.a)) {
+            return of6.M0(2131743822, null);
+        }
+        if ("Arctic Blue".equals(this.a)) {
+            return of6.M0(2131743826, null);
+        }
+        if ("Day".equals(this.a)) {
+            return of6.M0(2131743821, null);
+        }
+        if ("Night".equals(this.a)) {
+            return of6.M0(2131743814, null);
+        }
+        TLRPC.TL_theme tL_theme = this.G;
+        return tL_theme != null ? tL_theme.title : this.a;
+    }
+
+    public final int m() {
+        if (this.T && this.Z == wtb.n) {
+            return -3155485;
+        }
+        return this.M;
+    }
+
+    public final int n() {
+        if (this.T && this.Z == wtb.n) {
+            return -983328;
+        }
+        return this.S;
+    }
+
+    public final boolean o() {
+        int i = this.k0;
+        if (i != -1) {
+            return i == 1;
+        }
+        if ("Dark Blue".equals(this.a) || "Night".equals(this.a)) {
+            this.k0 = 1;
+        } else if ("Blue".equals(this.a) || "Arctic Blue".equals(this.a) || "Day".equals(this.a)) {
+            this.k0 = 0;
+        }
+        if (this.k0 == -1) {
+            wtb.G(wtb.R0(new File(this.b), null, new String[1]), this);
+        }
+        return this.k0 == 1;
+    }
+
+    public final void p(SharedPreferences sharedPreferences, utb utbVar, String str) {
+        try {
+            String string = sharedPreferences.getString(str, null);
+            if (TextUtils.isEmpty(string)) {
+                return;
+            }
+            JSONObject jSONObject = new JSONObject(string);
+            qtb qtbVar = new qtb();
+            qtbVar.a = jSONObject.getString("wall");
+            qtbVar.b = jSONObject.getString("owall");
+            qtbVar.d = jSONObject.getInt("pColor");
+            qtbVar.e = jSONObject.getInt("pGrColor");
+            qtbVar.f = jSONObject.optInt("pGrColor2");
+            qtbVar.g = jSONObject.optInt("pGrColor3");
+            qtbVar.h = jSONObject.getInt("pGrAngle");
+            qtbVar.c = jSONObject.getString("wallSlug");
+            qtbVar.i = jSONObject.getBoolean("wBlur");
+            qtbVar.j = jSONObject.getBoolean("wMotion");
+            qtbVar.k = (float) jSONObject.getDouble("pIntensity");
+            qtbVar.p = this;
+            qtbVar.q = utbVar;
+            if (utbVar != null) {
+                utbVar.y = qtbVar;
+            } else {
+                this.j0 = qtbVar;
+            }
+            if (jSONObject.has("wallId") && jSONObject.getLong("wallId") == 1000001) {
+                qtbVar.c = "d";
+            }
+        } catch (Throwable th) {
+            ue4.g(th, true);
+        }
+    }
+
+    public final void q(SharedPreferences sharedPreferences) {
+        ArrayList arrayList = this.c0;
+        if (arrayList == null || arrayList.isEmpty()) {
+            p(sharedPreferences, null, z00.k(new StringBuilder(), this.a, "_owp"));
+            return;
+        }
+        int size = this.c0.size();
+        for (int i = 0; i < size; i++) {
+            utb utbVar = (utb) this.c0.get(i);
+            StringBuilder sb = new StringBuilder();
+            sb.append(this.a);
+            sb.append("_");
+            p(sharedPreferences, utbVar, cn9.l(sb, utbVar.a, "_owp"));
+        }
+    }
+
+    public final void r() {
+        this.H = true;
+        this.U = false;
+        wtb.w1(true, false);
+        if (this == wtb.I && wtb.M == null) {
+            wtb.I1(this, this == wtb.J, -1, null);
+        }
+    }
+
+    public final void s() {
+        ds7.f(this.F).n(this, ds7.Y1);
+        ds7.f(this.F).n(this, ds7.Z1);
+    }
+
+    public final void t(int[] iArr, int[] iArr2, int[] iArr3, int[] iArr4, int[] iArr5, int[] iArr6, int[] iArr7, int[] iArr8, String[] strArr, int[] iArr9, int[] iArr10) {
+        this.X = iArr.length;
+        this.c0 = new ArrayList();
+        this.b0 = new SparseArray();
+        this.d0 = new LongSparseArray();
+        for (int i = 0; i < iArr.length; i++) {
+            utb utbVar = new utb();
+            utbVar.a = iArr8[i];
+            if (wtb.j1(utbVar)) {
+                utbVar.z = true;
+            }
+            utbVar.c = iArr[i];
+            utbVar.b = this;
+            utbVar.e = iArr2[i];
+            utbVar.f = iArr3[i];
+            long j = iArr4[i];
+            utbVar.j = j;
+            boolean z = this.T;
+            if (z && utbVar.a == wtb.n) {
+                utbVar.j = 4294967296L;
+            } else {
+                utbVar.j = j;
+            }
+            if (z && utbVar.a == wtb.n) {
+                utbVar.k = 4294967296L;
+            } else {
+                utbVar.k = iArr5[i];
+            }
+            if (iArr6 != null) {
+                if (z && utbVar.a == wtb.n) {
+                    utbVar.l = 4294967296L;
+                } else {
+                    utbVar.l = iArr6[i];
+                }
+            }
+            if (iArr7 != null) {
+                if (z && utbVar.a == wtb.n) {
+                    utbVar.m = 4294967296L;
+                } else {
+                    utbVar.m = iArr7[i];
+                }
+            }
+            utbVar.p = iArr10[i] / 100.0f;
+            utbVar.n = iArr9[i];
+            utbVar.o = strArr[i];
+            if ((wtb.j1(utbVar) && this.a.equals("Dark Blue")) || this.a.equals("Night")) {
+                utbVar.e = -14316059;
+                utbVar.f = -12422433;
+                utbVar.g = -8304937;
+                utbVar.h = -6340950;
+                if (this.a.equals("Night")) {
+                    utbVar.p = -0.57f;
+                    utbVar.j = -9666650L;
+                    utbVar.k = -13749173L;
+                    utbVar.l = -8883033L;
+                    utbVar.m = -13421992L;
+                }
+            }
+            this.b0.put(utbVar.a, utbVar);
+            this.c0.add(utbVar);
+        }
+        this.Y = ((utb) this.b0.get(0)).c;
+    }
+
+    public final void u(int i) {
+        this.Z = i;
+        utb i2 = i(false);
+        if (i2 != null) {
+            this.j0 = i2.y;
+        }
+    }
+
+    public final void v(qtb qtbVar) {
+        if (this.j0 != qtbVar) {
+            utb i = i(false);
+            qtb qtbVar2 = this.j0;
+            if (qtbVar2 != null) {
+                qtbVar2.a();
+            }
+            if (qtbVar != null) {
+                qtbVar.q = i;
+                qtbVar.p = this;
+                qtbVar.c();
+            }
+            this.j0 = qtbVar;
+            if (i != null) {
+                i.y = qtbVar;
+            }
+        }
+    }
+
+    public vtb() {
+        this.y = 45;
+        this.H = true;
+        this.V = true;
+        this.a0 = -1;
+        this.e0 = new LongSparseArray();
+        this.f0 = 0;
+        this.g0 = 100;
+        this.k0 = -1;
     }
 }

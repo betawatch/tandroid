@@ -8,14 +8,14 @@ import android.graphics.drawable.Drawable;
 import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fy3 extends gt3 {
     public int N;
     public int O;
     public ArrayList P;
     public final ArrayList Q = new ArrayList();
-    public final boolean R = gc6.e(8200);
+    public final boolean R = fc6.e(8200);
     public final /* synthetic */ hy3 S;
 
     public fy3(hy3 hy3Var) {
@@ -126,9 +126,9 @@ public final class fy3 extends gt3 {
                 this.S.invalidate();
                 return;
             }
-            fr5 fr5Var = ((gy3) arrayList.get(i)).n[this.L];
-            if (fr5Var != null) {
-                fr5Var.c();
+            er5 er5Var = ((gy3) arrayList.get(i)).n[this.L];
+            if (er5Var != null) {
+                er5Var.c();
             }
             i++;
         }
@@ -151,7 +151,7 @@ public final class fy3 extends gt3 {
         for (int i2 = 0; i2 < this.P.size(); i2++) {
             gy3 gy3Var = (gy3) this.P.get(i2);
             gy3Var.getClass();
-            fr5[] fr5VarArr = gy3Var.n;
+            er5[] er5VarArr = gy3Var.n;
             dm dmVar = gy3Var.d;
             ImageReceiver imageReceiver = dmVar != null ? dmVar.k : gy3Var.f;
             if (imageReceiver != null) {
@@ -161,19 +161,19 @@ public final class fy3 extends gt3 {
                     dmVar2.setColorFilter(this.S.p3);
                 }
                 int i3 = this.L;
-                fr5 Q = imageReceiver.Q(fr5VarArr[i3], i3);
-                fr5VarArr[i3] = Q;
+                er5 Q = imageReceiver.Q(er5VarArr[i3], i3);
+                er5VarArr[i3] = Q;
                 Q.c = j;
                 gy3Var.r = imageReceiver;
                 if (imageReceiver.y() != null) {
-                    gy3Var.r.y().Q(j);
+                    gy3Var.r.y().R(j);
                 }
                 if (gy3Var.r.m() != null) {
                     gy3Var.r.m().D(j);
                 }
                 Rect rect = ol.Q;
                 rect.set(gy3Var.getPaddingLeft(), gy3Var.getPaddingTop(), gy3Var.getWidth() - gy3Var.getPaddingRight(), gy3Var.getHeight() - gy3Var.getPaddingBottom());
-                l79 y = imageReceiver.y();
+                k79 y = imageReceiver.y();
                 if (y == null || (i = y.c) == 0) {
                     sm m = imageReceiver.m();
                     if (m == null || m.getIntrinsicHeight() == 0) {
@@ -196,7 +196,7 @@ public final class fy3 extends gt3 {
                                 rect.bottom = (int) (rect.centerY() + width2);
                             }
                             rect.offset((gy3Var.getLeft() + ((int) gy3Var.getTranslationX())) - this.O, 0);
-                            fr5VarArr[i3].d(rect);
+                            er5VarArr[i3].d(rect);
                             arrayList.add(gy3Var);
                         }
                     } else {
@@ -212,7 +212,7 @@ public final class fy3 extends gt3 {
                 if (intrinsicWidth >= 1.0f) {
                 }
                 rect.offset((gy3Var.getLeft() + ((int) gy3Var.getTranslationX())) - this.O, 0);
-                fr5VarArr[i3].d(rect);
+                er5VarArr[i3].d(rect);
                 arrayList.add(gy3Var);
             }
         }

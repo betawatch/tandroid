@@ -1,21 +1,40 @@
 // default package
 
+import android.os.Build;
 import android.view.View;
 import android.view.WindowInsets;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class anc {
-    public static WindowInsets a(View view, WindowInsets windowInsets) {
-        int i = mnc.a;
-        return view.dispatchApplyWindowInsets(windowInsets);
+public final class anc implements View.OnApplyWindowInsetsListener {
+    public d9d a = null;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ kw7 c;
+
+    public anc(View view, kw7 kw7Var) {
+        this.b = view;
+        this.c = kw7Var;
     }
 
-    public static WindowInsets b(View view, WindowInsets windowInsets) {
-        return view.onApplyWindowInsets(windowInsets);
-    }
-
-    public static void c(View view) {
-        view.requestApplyInsets();
+    @Override // android.view.View.OnApplyWindowInsetsListener
+    public WindowInsets onApplyWindowInsets(View view, WindowInsets windowInsets) {
+        d9d h = d9d.h(view, windowInsets);
+        int i = Build.VERSION.SDK_INT;
+        kw7 kw7Var = this.c;
+        if (i < 30) {
+            bnc.a(windowInsets, this.b);
+            if (h.equals(this.a)) {
+                return kw7Var.p0(view, h).g();
+            }
+        }
+        this.a = h;
+        d9d p0 = kw7Var.p0(view, h);
+        if (i >= 30) {
+            return p0.g();
+        }
+        WeakHashMap weakHashMap = jnc.a;
+        zmc.c(view);
+        return p0.g();
     }
 }

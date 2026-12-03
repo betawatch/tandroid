@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class q04 extends View {
     public static final long g0 = System.currentTimeMillis();
@@ -28,7 +28,7 @@ public final class q04 extends View {
     public final RectF G;
     public float H;
     public float I;
-    public final cs9 J;
+    public final bs9 J;
     private final Path K;
     public float L;
     public final RectF M;
@@ -39,12 +39,12 @@ public final class q04 extends View {
     public LinearGradient R;
     public final Paint S;
     public final Paint.FontMetrics T;
-    public h49 U;
+    public g49 U;
     public float V;
     public float W;
-    public final yt8 a;
+    public final xt8 a;
     public float a0;
-    public a59 b;
+    public z49 b;
     public long b0;
     public final Paint c;
     public long c0;
@@ -62,7 +62,7 @@ public final class q04 extends View {
     public float x;
     public float y;
 
-    public q04(Activity activity, yt8 yt8Var) {
+    public q04(Activity activity, xt8 xt8Var) {
         super(activity);
         this.c = new Paint(1);
         Paint paint = new Paint(1);
@@ -78,7 +78,7 @@ public final class q04 extends View {
         this.G = new RectF();
         this.H = Float.NaN;
         this.I = -1.0f;
-        this.J = new cs9();
+        this.J = new bs9();
         this.K = new Path();
         this.L = Float.NaN;
         this.M = new RectF();
@@ -92,7 +92,7 @@ public final class q04 extends View {
         this.a0 = 0.45f;
         this.e0 = new int[2];
         this.f0 = new RectF();
-        this.a = yt8Var;
+        this.a = xt8Var;
         textPaint.setTypeface(ol.o());
         textPaint.setTextSize(ol.M(10.0f));
         textPaint.setTextAlign(Paint.Align.CENTER);
@@ -140,9 +140,9 @@ public final class q04 extends View {
         while (i < viewGroup.getChildCount()) {
             View childAt = viewGroup.getChildAt(i);
             if (childAt.getVisibility() == 0) {
-                if (childAt instanceof g49) {
-                    g49 g49Var = (g49) childAt;
-                    String key = g49Var.getKey();
+                if (childAt instanceof f49) {
+                    f49 f49Var = (f49) childAt;
+                    String key = f49Var.getKey();
                     if (key != null) {
                         int indexOf = arrayList2.indexOf(key);
                         HashMap hashMap = q04Var.n;
@@ -190,11 +190,11 @@ public final class q04 extends View {
                             hashMap.remove(key);
                         }
                         float f16 = f2 - (0.1f * b);
-                        if (Math.abs(g49Var.n - f16) > 5.0E-4f) {
-                            g49Var.n = f16;
-                            g49Var.invalidate();
-                            if (g49Var.getParent() instanceof View) {
-                                ((View) g49Var.getParent()).invalidate();
+                        if (Math.abs(f49Var.n - f16) > 5.0E-4f) {
+                            f49Var.n = f16;
+                            f49Var.invalidate();
+                            if (f49Var.getParent() instanceof View) {
+                                ((View) f49Var.getParent()).invalidate();
                             }
                         }
                         if (childAt.getAlpha() != f2) {
@@ -272,36 +272,36 @@ public final class q04 extends View {
                                 } else {
                                     f7 = f5;
                                 }
-                                yt8 yt8Var = q04Var.a;
-                                q59 q59Var = ((c59) yt8Var.b).d;
+                                xt8 xt8Var = q04Var.a;
+                                p59 p59Var = ((b59) xt8Var.b).d;
                                 int[] iArr3 = q04Var.Q;
-                                q59Var.getLocationOnScreen(iArr3);
+                                p59Var.getLocationOnScreen(iArr3);
                                 float f24 = 1.0f / f7;
                                 canvas2.scale(f24, f24);
                                 canvas2.translate(-M, -M2);
                                 float f25 = iArr2[0] - iArr3[0];
                                 float f26 = iArr2[1] - iArr3[1];
-                                q59 q59Var2 = ((c59) yt8Var.b).d;
-                                if (!q59Var2.j0(canvas2) && q59Var2.a3 != null) {
+                                p59 p59Var2 = ((b59) xt8Var.b).d;
+                                if (!p59Var2.j0(canvas2) && p59Var2.a3 != null) {
                                     canvas2.save();
                                     canvas2.translate(-f25, -f26);
-                                    Bitmap bitmap = q59Var2.a3;
+                                    Bitmap bitmap = p59Var2.a3;
                                     if (bitmap != null) {
-                                        q59Var2.y(canvas2, bitmap);
+                                        p59Var2.y(canvas2, bitmap);
                                     }
                                     canvas2.restore();
-                                } else if (uy.q() && q59Var2.j0(canvas2)) {
+                                } else if (uy.q() && p59Var2.j0(canvas2)) {
                                     canvas2.save();
                                     canvas2.translate(-f25, -f26);
-                                    Object obj = q59Var2.J1;
+                                    Object obj = p59Var2.J1;
                                     canvas2.save();
                                     canvas2.scale(9.0f, 9.0f);
                                     uy.j(canvas2, obj);
                                     canvas2.restore();
                                     canvas2.restore();
                                 } else {
-                                    o59 o59Var = q59Var2.n;
-                                    canvas2.drawColor(lo2.o(o59Var != null ? lo2.f(0.5f, o59Var.b, o59Var.c) : -12947803, es7.A3));
+                                    n59 n59Var = p59Var2.n;
+                                    canvas2.drawColor(lo2.o(n59Var != null ? lo2.f(0.5f, n59Var.b, n59Var.c) : -12947803, ds7.A3));
                                 }
                                 canvas2.translate(M, M2);
                                 canvas2.scale(f7, f7);
@@ -466,24 +466,24 @@ public final class q04 extends View {
         float f13;
         float f14;
         RectF rectF3;
-        a59 a59Var;
+        z49 z49Var;
         p04 p04Var;
         RectF rectF4;
         boolean z5;
         RectF rectF5;
         float f15;
         float f16;
-        yt8 yt8Var = this.a;
-        c59 c59Var = (c59) yt8Var.b;
-        c59 c59Var2 = (c59) yt8Var.b;
-        ArrayList arrayList5 = c59Var.d.J;
+        xt8 xt8Var = this.a;
+        b59 b59Var = (b59) xt8Var.b;
+        b59 b59Var2 = (b59) xt8Var.b;
+        ArrayList arrayList5 = b59Var.d.J;
         long currentTimeMillis = System.currentTimeMillis();
         long j = g0;
         long j2 = currentTimeMillis - j;
-        a59 a59Var2 = this.b;
+        z49 z49Var2 = this.b;
         int[] iArr = this.h;
         RectF rectF6 = this.G;
-        if (a59Var2 != null) {
+        if (z49Var2 != null) {
             getLocationOnScreen(iArr);
             canvas.save();
             if (Float.isNaN(this.L)) {
@@ -526,10 +526,10 @@ public final class q04 extends View {
             q04Var.W = (q04Var.d0 || j2 - q04Var.b0 < 900) ? 1.0f : f3;
         }
         q04Var.c0 = j2;
-        h49 h49Var = q04Var.U;
+        g49 g49Var = q04Var.U;
         float f17 = 0.5f;
         Paint paint = q04Var.c;
-        if (h49Var == null || Float.isNaN(q04Var.V) || Float.isNaN(q04Var.H) || !q04Var.U.H) {
+        if (g49Var == null || Float.isNaN(q04Var.V) || Float.isNaN(q04Var.H) || !q04Var.U.H) {
             z2 = z;
             rectF = rectF6;
             z3 = true;
@@ -549,7 +549,7 @@ public final class q04 extends View {
                     f15 = !z5 ? 1.0f : f3;
                     f16 = q04Var.W;
                     if (f16 >= f15) {
-                        q04Var.W = ny6.z(min, 120.0f, f16, f15);
+                        q04Var.W = my6.z(min, 120.0f, f16, f15);
                     } else if (f16 > f15) {
                         q04Var.W = cq1.x(min, 250.0f, f16, f15);
                     }
@@ -563,16 +563,16 @@ public final class q04 extends View {
                         int computeVerticalScrollExtent = q04Var.U.computeVerticalScrollExtent();
                         int computeVerticalScrollOffset = q04Var.U.computeVerticalScrollOffset();
                         if (computeVerticalScrollRange > computeVerticalScrollExtent && computeVerticalScrollExtent > 0) {
-                            h49 h49Var2 = q04Var.U;
+                            g49 g49Var2 = q04Var.U;
                             int[] iArr2 = q04Var.e0;
-                            h49Var2.getLocationOnScreen(iArr2);
+                            g49Var2.getLocationOnScreen(iArr2);
                             q04Var.getLocationOnScreen(iArr);
                             float paddingTop = q04Var.U.getPaddingTop() + (iArr2[z3 ? 1 : 0] - iArr[z3 ? 1 : 0]);
                             float M = ((q04Var.y <= 0.5f || rectF5.isEmpty()) ? q04Var.H - ol.M(10.0f) : Math.min(q04Var.H - ol.M(10.0f), rectF5.top - ol.M(6.0f))) - paddingTop;
                             if (M > ol.M(30.0f)) {
                                 z2 = z;
                                 float max = Math.max(ol.M(28.0f), (computeVerticalScrollExtent * M) / computeVerticalScrollRange);
-                                float A = jg4.A(M, max, ny6.w(computeVerticalScrollOffset, computeVerticalScrollRange - computeVerticalScrollExtent, 1.0f, f3), paddingTop);
+                                float A = ig4.A(M, max, my6.w(computeVerticalScrollOffset, computeVerticalScrollRange - computeVerticalScrollExtent, 1.0f, f3), paddingTop);
                                 float width = q04Var.getWidth() - ol.M(3.0f);
                                 RectF rectF8 = q04Var.f0;
                                 rectF8.set(width - ol.M(3.0f), A, width, max + A);
@@ -672,7 +672,7 @@ public final class q04 extends View {
             float f20 = q04Var.x;
             f4 = 0.0f;
             if (f20 != 0.0f) {
-                f5 = jg4.A(M2, f20, 0.25f, f20);
+                f5 = ig4.A(M2, f20, 0.25f, f20);
                 q04Var.x = f5;
                 f6 = i6 <= 0 ? 1.0f : f4;
                 long currentTimeMillis2 = System.currentTimeMillis() - j;
@@ -680,7 +680,7 @@ public final class q04 extends View {
                 q04Var.F = currentTimeMillis2;
                 f7 = q04Var.y;
                 if (f7 >= f6) {
-                    f7 = ny6.z(min3, 260.0f, f7, f6);
+                    f7 = my6.z(min3, 260.0f, f7, f6);
                     q04Var.y = f7;
                 } else if (f7 > f6) {
                     f7 = cq1.x(min3, 260.0f, f7, f6);
@@ -702,7 +702,7 @@ public final class q04 extends View {
                     pow = 1.0f - (((float) Math.pow((f8 * (-2.0f)) + f, 2.0d)) / f);
                 }
                 if (pow < 0.4f) {
-                    f12 = jg4.A(q04Var.x, M3, (pow - 0.4f) / 0.6f, M3);
+                    f12 = ig4.A(q04Var.x, M3, (pow - 0.4f) / 0.6f, M3);
                     B = 1.0f;
                     f11 = 1.0f;
                 } else {
@@ -720,9 +720,9 @@ public final class q04 extends View {
                 float f25 = f6;
                 rectF.set(width2 - f23, height - f24, f23 + width2, height + f24);
                 float height2 = rectF.height() / f;
-                o59 o59Var = c59Var2.d.n;
-                paint.setColor(o59Var == null ? o59Var.h : 872415231);
-                paint.setAlpha((int) (Color.alpha(c59Var2.d.n == null ? r3.h : 872415231) * f11));
+                n59 n59Var = b59Var2.d.n;
+                paint.setColor(n59Var == null ? n59Var.h : 872415231);
+                paint.setAlpha((int) (Color.alpha(b59Var2.d.n == null ? r3.h : 872415231) * f11));
                 canvas.drawRoundRect(rectF, height2, height2, paint);
                 paint.setColor(872415231);
                 paint.setAlpha((int) (51.0f * f11));
@@ -736,7 +736,7 @@ public final class q04 extends View {
                 i = 0;
                 while (i < arrayList3.size()) {
                     p04 p04Var3 = (p04) arrayList3.get(i);
-                    float v = dn9.v(i8, f17, ol.M(f22), (width2 - (q04Var.x / f)) + ol.M(8.0f));
+                    float v = cn9.v(i8, f17, ol.M(f22), (width2 - (q04Var.x / f)) + ol.M(8.0f));
                     if (!p04Var3.d) {
                         i8++;
                     }
@@ -746,16 +746,16 @@ public final class q04 extends View {
                     boolean z7 = p04Var3.d;
                     if (!z7) {
                         float f26 = p04Var3.b;
-                        p04Var3.b = jg4.A(v, f26, 0.3f, f26);
+                        p04Var3.b = ig4.A(v, f26, 0.3f, f26);
                     }
                     float f27 = p04Var3.c;
                     int i9 = i8;
-                    float A2 = jg4.A(z7 ? f4 : 1.0f, f27, 0.28f, f27);
+                    float A2 = ig4.A(z7 ? f4 : 1.0f, f27, 0.28f, f27);
                     p04Var3.c = A2;
                     if (Math.abs(A2 - (z7 ? f4 : 1.0f)) > 0.004f || Math.abs(v - p04Var3.b) > 0.5f) {
                         z6 = true;
                     }
-                    Drawable U = c59Var2.d.U(p04Var3.a);
+                    Drawable U = b59Var2.d.U(p04Var3.a);
                     if (U != null) {
                         float M4 = ol.M(26.0f);
                         boolean z8 = p04Var3.d;
@@ -771,11 +771,11 @@ public final class q04 extends View {
                         }
                         float f30 = M4 * f28 * min4;
                         if (f30 >= 1.0f) {
-                            U.setAlpha(es7.d4);
-                            float A3 = jg4.A(p04Var3.b, width2, min4, width2);
+                            U.setAlpha(ds7.d4);
+                            float A3 = ig4.A(p04Var3.b, width2, min4, width2);
                             float f31 = f30 / f;
                             U.setBounds((int) (A3 - f31), (int) (rectF10.centerY() - f31), (int) (A3 + f31), (int) (rectF10.centerY() + f31));
-                            m49.b(canvas, U);
+                            l49.b(canvas, U);
                         }
                     }
                     i++;
@@ -799,9 +799,9 @@ public final class q04 extends View {
                 if (f13 == f14 || !rectF2.equals(rectF3)) {
                     q04Var.I = q04Var.y;
                     rectF3.set(rectF2);
-                    a59Var = q04Var.b;
-                    if (a59Var != null) {
-                        a59Var.invalidate();
+                    z49Var = q04Var.b;
+                    if (z49Var != null) {
+                        z49Var.invalidate();
                     }
                 }
                 if (z6 && arrayList3.isEmpty() && arrayList4.isEmpty()) {
@@ -839,9 +839,9 @@ public final class q04 extends View {
         float f252 = f6;
         rectF.set(width22 - f232, height3 - f242, f232 + width22, height3 + f242);
         float height22 = rectF.height() / f;
-        o59 o59Var2 = c59Var2.d.n;
-        paint.setColor(o59Var2 == null ? o59Var2.h : 872415231);
-        paint.setAlpha((int) (Color.alpha(c59Var2.d.n == null ? r3.h : 872415231) * f11));
+        n59 n59Var2 = b59Var2.d.n;
+        paint.setColor(n59Var2 == null ? n59Var2.h : 872415231);
+        paint.setAlpha((int) (Color.alpha(b59Var2.d.n == null ? r3.h : 872415231) * f11));
         canvas.drawRoundRect(rectF, height22, height22, paint);
         paint.setColor(872415231);
         paint.setAlpha((int) (51.0f * f11));
@@ -869,8 +869,8 @@ public final class q04 extends View {
         }
         q04Var.I = q04Var.y;
         rectF3.set(rectF2);
-        a59Var = q04Var.b;
-        if (a59Var != null) {
+        z49Var = q04Var.b;
+        if (z49Var != null) {
         }
         if (z6) {
         }
@@ -892,12 +892,12 @@ public final class q04 extends View {
                         p04 p04Var = (p04) arrayList.get(i);
                         if (!p04Var.d) {
                             if (Math.abs(motionEvent.getX() - p04Var.b) < ol.M(34.0f) / 2.0f) {
-                                q59 q59Var = ((c59) this.a.b).d;
-                                ArrayList arrayList2 = q59Var.J;
+                                p59 p59Var = ((b59) this.a.b).d;
+                                ArrayList arrayList2 = p59Var.J;
                                 if (i2 >= 0 && i2 < arrayList2.size()) {
                                     arrayList2.remove(i2);
-                                    q59Var.c();
-                                    q59Var.i0();
+                                    p59Var.c();
+                                    p59Var.i0();
                                 }
                                 invalidate();
                                 return true;

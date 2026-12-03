@@ -16,7 +16,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.utils.recorder.audio.b;
 import org.telegram.utils.recorder.audio.d;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class e40 {
     public static final gl2 H = new gl2((byte) 14);
@@ -32,7 +32,7 @@ public final class e40 {
     public final short c;
     public final b40 d;
     public final boolean e;
-    public final n17 f;
+    public final m17 f;
     public final aj2 g;
     public final n30 h;
     public d n;
@@ -72,7 +72,7 @@ public final class e40 {
         b40 b40Var = (b40) z30Var.d;
         this.d = b40Var;
         this.e = z30Var.a;
-        this.f = (n17) z30Var.e;
+        this.f = (m17) z30Var.e;
         this.g = (aj2) z30Var.f;
         n30 n30Var = new n30((a40) z30Var.g);
         this.h = n30Var;
@@ -105,9 +105,9 @@ public final class e40 {
                             if (k < j || k >= e40Var.s) {
                                 e40Var.A.k1(j);
                             }
-                            n17 n17Var = e40Var.f;
+                            m17 m17Var = e40Var.f;
                             e40Var.j();
-                            n17Var.getClass();
+                            m17Var.getClass();
                             e40Var.i.postDelayed(e40Var.E, 32L);
                             break;
                         }
@@ -144,9 +144,9 @@ public final class e40 {
                             if (k < j || k >= e40Var.s) {
                                 e40Var.A.k1(j);
                             }
-                            n17 n17Var = e40Var.f;
+                            m17 m17Var = e40Var.f;
                             e40Var.j();
-                            n17Var.getClass();
+                            m17Var.getClass();
                             e40Var.i.postDelayed(e40Var.E, 32L);
                             break;
                         }
@@ -161,7 +161,7 @@ public final class e40 {
         if (Looper.myLooper() == Looper.getMainLooper()) {
             return;
         }
-        knb.g("AudioRecordingSession must be used on the main thread");
+        jnb.g("AudioRecordingSession must be used on the main thread");
     }
 
     public static long r(long j) {
@@ -227,10 +227,10 @@ public final class e40 {
         c40 c40Var = new c40(j, f);
         synchronized (this.l) {
             this.z = c40Var;
-            this.k.execute(new aw6((Object) this, (Object) c40Var, (Object) f, (byte) 12));
+            this.k.execute(new zv6((Object) this, (Object) c40Var, (Object) f, (byte) 12));
         }
         n30 n30Var = this.h;
-        StringBuilder o = op8.o(j, "output generation started: id=", ", file=");
+        StringBuilder o = np8.o(j, "output generation started: id=", ", file=");
         o.append(f.getName());
         n30Var.b(o.toString());
         return c40Var;
@@ -264,10 +264,10 @@ public final class e40 {
         if (c40Var != null) {
             this.k.execute(new s30(this, c40Var, exc));
         }
-        MediaController mediaController = ((rr6) this.f.b).a;
+        MediaController mediaController = ((qr6) this.f.b).a;
         ConcurrentHashMap concurrentHashMap = MediaController.W1;
-        ve4.e("AudioRecorderV2 failed", exc);
-        es7.f(mediaController.i1).k(es7.m2, Integer.valueOf(mediaController.h1));
+        ue4.e("AudioRecorderV2 failed", exc);
+        ds7.f(mediaController.i1).k(ds7.m2, Integer.valueOf(mediaController.h1));
         mediaController.t(false);
         d dVar = this.n;
         if (dVar != null) {
@@ -358,8 +358,8 @@ public final class e40 {
             return;
         }
         this.h.b("recording rejected as too short: durationMs=" + j);
-        MediaController mediaController = ((rr6) this.f.b).a;
-        es7.f(mediaController.i1).k(es7.s2, Integer.valueOf(mediaController.h1), Boolean.FALSE, Integer.valueOf((int) j));
+        MediaController mediaController = ((qr6) this.f.b).a;
+        ds7.f(mediaController.i1).k(ds7.s2, Integer.valueOf(mediaController.h1), Boolean.FALSE, Integer.valueOf((int) j));
         mediaController.t(false);
         k(2);
         s(10);
@@ -395,7 +395,7 @@ public final class e40 {
             return;
         }
         this.y = true;
-        StringBuilder p = op8.p("session summary: terminal=", str, ", durationMs=");
+        StringBuilder p = np8.p("session summary: terminal=", str, ", durationMs=");
         p.append(r(this.p + this.q));
         p.append(", generations=");
         p.append(this.t - 1);
@@ -404,10 +404,10 @@ public final class e40 {
 
     public final void m() {
         d40 e = e();
-        n17 n17Var = this.f;
-        MediaController mediaController = ((rr6) n17Var.b).a;
+        m17 m17Var = this.f;
+        MediaController mediaController = ((qr6) m17Var.b).a;
         int i = e.a;
-        r30 r30Var = (r30) n17Var.c;
+        r30 r30Var = (r30) m17Var.c;
         e40 e40Var = r30Var.b;
         int i2 = r30Var.f;
         r30Var.f = i;
@@ -417,11 +417,11 @@ public final class e40 {
                     System.currentTimeMillis();
                     ConcurrentHashMap concurrentHashMap = MediaController.W1;
                     if (!mediaController.J1) {
-                        es7.f(mediaController.i1).k(es7.l2, Integer.valueOf(mediaController.h1), Boolean.TRUE);
+                        ds7.f(mediaController.i1).k(ds7.l2, Integer.valueOf(mediaController.h1), Boolean.TRUE);
                     }
                 } else if (i2 == 6) {
                     mediaController.a0(true);
-                    es7.f(mediaController.i1).k(es7.p2, new Object[0]);
+                    ds7.f(mediaController.i1).k(ds7.p2, new Object[0]);
                 }
             }
             if (r30Var.g && (i == 3 || i == 5)) {

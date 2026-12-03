@@ -26,7 +26,7 @@ import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class rp0 {
     public static final WeakHashMap k = new WeakHashMap();
@@ -39,7 +39,7 @@ public final class rp0 {
     public boolean f;
     public String g;
     public String h;
-    public sfd i;
+    public rfd i;
     public gg2 j;
 
     public rp0(Context context, int i, long j) {
@@ -72,7 +72,7 @@ public final class rp0 {
         return rp0Var2;
     }
 
-    public static void c(Activity activity, int i, qic qicVar) {
+    public static void c(Activity activity, int i, pic picVar) {
         int i2 = 0;
         SharedPreferences sharedPreferences = activity.getSharedPreferences("2botbiometry_" + i, 0);
         ArrayList arrayList = new ArrayList();
@@ -83,7 +83,7 @@ public final class rp0 {
                 try {
                     arrayList.add(Long.valueOf(Long.parseLong(key.substring(0, key.length() - 10))));
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         }
@@ -99,9 +99,9 @@ public final class rp0 {
             }
         }
         if (arrayList.isEmpty()) {
-            qicVar.a(new ArrayList());
+            picVar.a(new ArrayList());
         } else {
-            pj7.a0(i).a.c(new et6(i, arrayList, hashMap, qicVar));
+            oj7.a0(i).a.c(new dt6(i, arrayList, hashMap, picVar));
         }
     }
 
@@ -118,7 +118,7 @@ public final class rp0 {
         if (keyStore2.containsAlias(sb.toString())) {
             return (SecretKey) l.getKey("9bot_" + j, null);
         }
-        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(ny6.n(j, "9bot_"), 3);
+        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(my6.n(j, "9bot_"), 3);
         builder.setBlockModes("CBC");
         builder.setEncryptionPaddings("PKCS7Padding");
         builder.setUserAuthenticationRequired(true);
@@ -147,7 +147,7 @@ public final class rp0 {
         Context context = this.a;
         try {
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         if (new dk0(new ck0(context, (byte) 0)).a(15) == 0) {
             str = "unknown";
@@ -169,7 +169,7 @@ public final class rp0 {
                 byte[] bArr = new byte[32];
                 new SecureRandom().nextBytes(bArr);
                 SharedPreferences.Editor edit = sharedPreferences.edit();
-                String n = ny6.n(j, "device_id");
+                String n = my6.n(j, "device_id");
                 string = Utilities.f(bArr);
                 edit.putString(n, string).apply();
             }
@@ -221,23 +221,23 @@ public final class rp0 {
             }
             return new fk0(cipher);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return null;
         }
     }
 
-    public final void h(String str, boolean z, String str2, lic licVar) {
+    public final void h(String str, boolean z, String str2, kic kicVar) {
         int i;
         this.j = null;
         try {
             if (this.i == null) {
-                this.i = new sfd(LaunchActivity.H1, ds.g(this.a), new pp0(this, (byte) 0));
+                this.i = new rfd(LaunchActivity.H1, ds.g(this.a), new pp0(this, (byte) 0));
             }
             fk0 g = g(z);
-            TLRPC.User X1 = zg7.s1(this.b).X1(Long.valueOf(this.c));
+            TLRPC.User X1 = yg7.s1(this.b).X1(Long.valueOf(this.c));
             gk0 gk0Var = new gk0();
-            gk0Var.a = mhc.r(X1);
-            gk0Var.c = pf6.M0(2131753741, null);
+            gk0Var.a = lhc.r(X1);
+            gk0Var.c = of6.M0(2131753741, null);
             gk0Var.d = (byte) 15;
             if (!TextUtils.isEmpty(str)) {
                 gk0Var.b = str;
@@ -254,32 +254,32 @@ public final class rp0 {
                             this.h = Utilities.f(cipher.getIV());
                         }
                         i();
-                        licVar.a(Boolean.TRUE, null, null);
+                        kicVar.a(Boolean.TRUE, null, null);
                         return;
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         g = g(z);
                     }
                 }
             }
-            this.j = new gg2((Object) licVar, (Object) ((g == null || Build.VERSION.SDK_INT >= 30) ? null : g), (byte) 3);
+            this.j = new gg2((Object) kicVar, (Object) ((g == null || Build.VERSION.SDK_INT >= 30) ? null : g), (byte) 3);
             if (g == null || (i = Build.VERSION.SDK_INT) >= 30) {
                 this.i.F0(a, null);
                 return;
             }
-            sfd sfdVar = this.i;
-            sfdVar.getClass();
-            int a2 = ezd.a(a, g);
-            if ((a2 & es7.d4) == 255) {
-                of6.i("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
-            } else if (i >= 30 || !ezd.b(a2)) {
-                sfdVar.F0(a, g);
+            rfd rfdVar = this.i;
+            rfdVar.getClass();
+            int a2 = dzd.a(a, g);
+            if ((a2 & ds7.d4) == 255) {
+                nf6.i("Crypto-based authentication is not supported for Class 2 (Weak) biometrics.");
+            } else if (i >= 30 || !dzd.b(a2)) {
+                rfdVar.F0(a, g);
             } else {
-                of6.i("Crypto-based authentication is not supported for device credential prior to API 30.");
+                nf6.i("Crypto-based authentication is not supported for device credential prior to API 30.");
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
-            licVar.a(Boolean.FALSE, null, null);
+            ue4.g(e2, true);
+            kicVar.a(Boolean.FALSE, null, null);
         }
     }
 
@@ -315,8 +315,8 @@ public final class rp0 {
     }
 
     public final void j(String str, final String str2, final st stVar) {
-        h(str, false, str2, new lic() { // from class: op0
-            @Override // lic
+        h(str, false, str2, new kic() { // from class: op0
+            @Override // kic
             public final void a(Object obj, Object obj2, Object obj3) {
                 String str3 = str2;
                 Boolean bool = (Boolean) obj;
@@ -342,7 +342,7 @@ public final class rp0 {
                         }
                         rp0Var.i();
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         bool = Boolean.FALSE;
                     }
                 }

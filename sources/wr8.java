@@ -1,30 +1,40 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.util.SparseArray;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class wr8 {
-    public static final wr8 a;
-    public static final wr8 b;
-    public static final wr8 c;
-    public static final /* synthetic */ wr8[] d;
+public abstract class wr8 {
+    public static final SparseArray a = new SparseArray();
+    public static final HashMap b;
 
     static {
-        wr8 wr8Var = new wr8("DEFAULT", 0);
-        a = wr8Var;
-        wr8 wr8Var2 = new wr8("VERY_LOW", 1);
-        b = wr8Var2;
-        wr8 wr8Var3 = new wr8("HIGHEST", 2);
-        c = wr8Var3;
-        d = new wr8[]{wr8Var, wr8Var2, wr8Var3};
+        HashMap hashMap = new HashMap();
+        b = hashMap;
+        hashMap.put(vr8.a, 0);
+        hashMap.put(vr8.b, 1);
+        hashMap.put(vr8.c, 2);
+        for (vr8 vr8Var : hashMap.keySet()) {
+            a.append(((Integer) b.get(vr8Var)).intValue(), vr8Var);
+        }
     }
 
-    public static wr8 valueOf(String str) {
-        return (wr8) Enum.valueOf(wr8.class, str);
+    public static int a(vr8 vr8Var) {
+        Integer num = (Integer) b.get(vr8Var);
+        if (num != null) {
+            return num.intValue();
+        }
+        dl4.h(vr8Var, "PriorityMapping is missing known Priority value ");
+        return 0;
     }
 
-    public static wr8[] values() {
-        return (wr8[]) d.clone();
+    public static vr8 b(int i) {
+        vr8 vr8Var = (vr8) a.get(i);
+        if (vr8Var != null) {
+            return vr8Var;
+        }
+        nf6.i(cn9.k(i, "Unknown Priority for value "));
+        return null;
     }
 }

@@ -6,19 +6,19 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ap2 extends View {
     public final Paint a;
     public final Paint b;
     public final Paint c;
     public final RectF d;
-    public final /* synthetic */ stb e;
+    public final /* synthetic */ rtb e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ap2(Context context, stb stbVar) {
+    public ap2(Context context, rtb rtbVar) {
         super(context);
-        this.e = stbVar;
+        this.e = rtbVar;
         Paint paint = new Paint(1);
         this.a = paint;
         Paint paint2 = new Paint(1);
@@ -27,19 +27,19 @@ public final class ap2 extends View {
         this.c = paint3;
         this.d = new RectF();
         paint2.setColor(-1);
-        paint.setColor(xtb.v0(xtb.d6, stbVar));
-        paint3.setColor(xtb.v0(xtb.nk, stbVar));
+        paint.setColor(wtb.v0(wtb.d6, rtbVar));
+        paint3.setColor(wtb.v0(wtb.nk, rtbVar));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
-        int i = xtb.d6;
-        stb stbVar = this.e;
-        int v0 = xtb.v0(i, stbVar);
+        int i = wtb.d6;
+        rtb rtbVar = this.e;
+        int v0 = wtb.v0(i, rtbVar);
         Paint paint = this.a;
         paint.setColor(v0);
-        int v02 = xtb.v0(xtb.nk, stbVar);
+        int v02 = wtb.v0(wtb.nk, rtbVar);
         Paint paint2 = this.c;
         paint2.setColor(v02);
         float width = getWidth();

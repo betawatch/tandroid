@@ -13,7 +13,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class so2 extends FrameLayout {
     public final ImageView a;
@@ -32,7 +32,7 @@ public final class so2 extends FrameLayout {
         Paint paint2 = new Paint(1);
         this.d = paint2;
         this.h = 1.0f;
-        e5f.a(this);
+        d5f.a(this);
         tn tnVar = new tn(false, true, true);
         this.b = tnVar;
         tnVar.u(-9866632);
@@ -43,23 +43,23 @@ public final class so2 extends FrameLayout {
         paint.setColor(-14670806);
         paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
         FrameLayout frameLayout = new FrameLayout(context);
-        pjb pjbVar = new pjb();
-        pjbVar.a = zl0Var;
-        pjbVar.a();
-        pjbVar.g.setColor(-14670806);
-        pjbVar.invalidateSelf();
-        pjbVar.f = ol.M(1.0f);
-        frameLayout.setBackground(pjbVar);
-        addView(frameLayout, tye.e(40, 40, 17));
-        ImageView k = jg4.k(context, R.drawable.menu_comments);
+        ojb ojbVar = new ojb();
+        ojbVar.a = zl0Var;
+        ojbVar.a();
+        ojbVar.g.setColor(-14670806);
+        ojbVar.invalidateSelf();
+        ojbVar.f = ol.M(1.0f);
+        frameLayout.setBackground(ojbVar);
+        addView(frameLayout, sye.e(40, 40, 17));
+        ImageView k = ig4.k(context, R.drawable.menu_comments);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         k.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(k, tye.e(20, 20, 17));
+        frameLayout.addView(k, sye.e(20, 20, 17));
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setImageResource(R.drawable.menu_comments_arrow);
         imageView.setColorFilter(new PorterDuffColorFilter(-2960428, mode));
-        frameLayout.addView(imageView, tye.e(20, 20, 17));
+        frameLayout.addView(imageView, sye.e(20, 20, 17));
         imageView.setPivotX(ol.M(10.27f));
         imageView.setPivotY(ol.M(9.58f));
     }
@@ -71,7 +71,7 @@ public final class so2 extends FrameLayout {
         this.e = z;
         ImageView imageView = this.a;
         if (z2) {
-            op8.t(imageView.animate().rotation(z ? 0.0f : 180.0f), j63.h, 420L);
+            np8.t(imageView.animate().rotation(z ? 0.0f : 180.0f), j63.h, 420L);
         } else {
             imageView.setRotation(z ? 0.0f : 180.0f);
         }
@@ -79,7 +79,7 @@ public final class so2 extends FrameLayout {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ds7.d4, 31);
         super.dispatchDraw(canvas);
         float f = this.h;
         tn tnVar = this.b;
@@ -100,7 +100,7 @@ public final class so2 extends FrameLayout {
     }
 
     public void setCount(int i) {
-        this.b.t(i <= 0 ? "" : pf6.E(i, ','), true, true);
+        this.b.t(i <= 0 ? "" : of6.E(i, ','), true, true);
         if (this.f != i) {
             ValueAnimator valueAnimator = this.n;
             if (valueAnimator != null) {

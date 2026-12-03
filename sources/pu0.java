@@ -5,7 +5,7 @@ import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.PasscodeActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pu0 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -25,13 +25,13 @@ public final /* synthetic */ class pu0 implements View.OnFocusChangeListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((iz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((hz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             case 1:
-                ((iz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((hz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             case 2:
-                ((iz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
+                ((hz7) obj).c(z, !TextUtils.isEmpty(editTextBoldCursor.getText()));
                 break;
             default:
                 PasscodeActivity passcodeActivity = (PasscodeActivity) obj;

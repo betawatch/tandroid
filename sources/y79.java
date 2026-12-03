@@ -1,30 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y79 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ gp0 b;
-    public final /* synthetic */ o79 c;
-
-    public /* synthetic */ y79(gp0 gp0Var, o79 o79Var, byte b) {
-        this.a = b;
-        this.b = gp0Var;
-        this.c = o79Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        o79 o79Var = this.c;
-        gp0 gp0Var = this.b;
-        switch (b) {
-            case 0:
-                ol.d3(new y79(gp0Var, o79Var, (byte) 1));
-                break;
-            default:
-                gp0Var.removeView(o79Var);
-                break;
-        }
-    }
+public interface y79 {
 }

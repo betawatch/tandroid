@@ -15,7 +15,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ScrollSlidingTextTabStrip;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class xh3 extends FrameLayout {
     public int a;
@@ -99,19 +99,19 @@ public final class xh3 extends FrameLayout {
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        ro5 ro5Var;
-        ro5 ro5Var2;
+        qo5 qo5Var;
+        qo5 qo5Var2;
         a aVar;
         a aVar2;
         super.dispatchDraw(canvas);
         zh3 zh3Var = this.n;
-        ro5Var = ((e) zh3Var).parentLayout;
-        if (ro5Var != null) {
-            ro5Var2 = ((e) zh3Var).parentLayout;
+        qo5Var = ((e) zh3Var).parentLayout;
+        if (qo5Var != null) {
+            qo5Var2 = ((e) zh3Var).parentLayout;
             aVar = ((e) zh3Var).actionBar;
             int measuredHeight = aVar.getMeasuredHeight();
             aVar2 = ((e) zh3Var).actionBar;
-            ((ActionBarLayout) ro5Var2).o(canvas, measuredHeight + ((int) aVar2.getTranslationY()));
+            ((ActionBarLayout) qo5Var2).o(canvas, measuredHeight + ((int) aVar2.getTranslationY()));
         }
     }
 
@@ -121,7 +121,7 @@ public final class xh3 extends FrameLayout {
         a aVar2;
         zh3 zh3Var = this.n;
         Paint paint = zh3Var.d;
-        paint.setColor(xtb.w0(null, xtb.d6, false));
+        paint.setColor(wtb.w0(null, wtb.d6, false));
         aVar = ((e) zh3Var).actionBar;
         float measuredHeight = aVar.getMeasuredHeight();
         aVar2 = ((e) zh3Var).actionBar;
@@ -149,13 +149,13 @@ public final class xh3 extends FrameLayout {
         for (int i3 = 0; i3 < yh3VarArr.length; i3++) {
             yh3 yh3Var = yh3VarArr[i3];
             if (yh3Var != null) {
-                mc9 mc9Var = yh3Var.d;
-                if (mc9Var != null) {
-                    mc9Var.setPadding(0, measuredHeight, 0, 0);
+                lc9 lc9Var = yh3Var.d;
+                if (lc9Var != null) {
+                    lc9Var.setPadding(0, measuredHeight, 0, 0);
                 }
-                s1a s1aVar = yh3VarArr[i3].e;
-                if (s1aVar != null) {
-                    s1aVar.setPadding(0, measuredHeight, 0, 0);
+                r1a r1aVar = yh3VarArr[i3].e;
+                if (r1aVar != null) {
+                    r1aVar.setPadding(0, measuredHeight, 0, 0);
                 }
             }
         }
@@ -174,15 +174,15 @@ public final class xh3 extends FrameLayout {
 
     @Override // android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        ro5 ro5Var;
+        qo5 qo5Var;
         float f;
         float f2;
         a aVar;
         float measuredWidth;
         zh3 zh3Var = this.n;
         yh3[] yh3VarArr = zh3Var.f;
-        ro5Var = ((e) zh3Var).parentLayout;
-        if (((ActionBarLayout) ro5Var).h() || a()) {
+        qo5Var = ((e) zh3Var).parentLayout;
+        if (((ActionBarLayout) qo5Var).h() || a()) {
             return false;
         }
         if (motionEvent != null) {
@@ -265,7 +265,7 @@ public final class xh3 extends FrameLayout {
                 int measuredWidth2 = getMeasuredWidth();
                 float f3 = measuredWidth2 / 2;
                 float J = (ol.J(Math.min(1.0f, (measuredWidth * 1.0f) / measuredWidth2)) * f3) + f3;
-                zh3Var.h.setDuration(Math.max(es7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
+                zh3Var.h.setDuration(Math.max(ds7.f2, Math.min(Math.abs(f) > 0.0f ? Math.round(Math.abs(J / r6) * 1000.0f) << 2 : (int) (((measuredWidth / getMeasuredWidth()) + 1.0f) * 100.0f), 600)));
                 zh3Var.h.addListener(new ei2(this, (byte) 7));
                 zh3Var.h.start();
                 zh3Var.n = true;

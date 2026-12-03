@@ -1,46 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lxb {
-    public static final kxb Companion = new kxb();
-    public final long a;
-    public final long b;
-    public final long c;
+public final class lxb extends c4 {
+    public static final Parcelable.Creator<lxb> CREATOR = new yse(23);
+    public long a;
+    public long b;
 
-    public /* synthetic */ lxb(int i, long j, long j2, long j3) {
-        if (1 != (i & 1)) {
-            p2f.a(i, 1, jxb.a.d());
-            throw null;
-        }
-        this.a = j;
-        this.b = (i & 2) == 0 ? j * 1000 : j2;
-        if ((i & 4) == 0) {
-            this.c = j / 1000;
-        } else {
-            this.c = j3;
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return (obj instanceof lxb) && this.a == ((lxb) obj).a;
-    }
-
-    public final int hashCode() {
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
         long j = this.a;
-        return (int) (j ^ (j >>> 32));
-    }
-
-    public final String toString() {
-        return "Time(ms=" + this.a + ')';
-    }
-
-    public lxb(long j) {
-        this.a = j;
-        this.b = j * 1000;
-        this.c = j / 1000;
+        v4f.q(parcel, 2, 8);
+        parcel.writeLong(j);
+        long j2 = this.b;
+        v4f.q(parcel, 3, 8);
+        parcel.writeLong(j2);
+        v4f.s(parcel, r);
     }
 }

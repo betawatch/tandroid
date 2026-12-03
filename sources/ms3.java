@@ -15,13 +15,13 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ms3 extends og0 implements as7 {
+public final class ms3 extends og0 implements zr7 {
     public static volatile ms3[] U = new ms3[4];
     public int E;
     public boolean F;
-    public final am6 G;
+    public final zl6 G;
     public final ArrayList H;
     public final ArrayList I;
     public final SparseArray J;
@@ -74,12 +74,12 @@ public final class ms3 extends og0 implements as7 {
         this.x = new HashMap();
         this.y = new ArrayList();
         this.E = 0;
-        this.G = new am6();
+        this.G = new zl6();
         this.H = new ArrayList();
         this.I = new ArrayList();
         this.J = new SparseArray();
         this.T = new p1(this, (byte) 27);
-        SharedPreferences sharedPreferences = zg7.s1(this.currentAccount).Y3;
+        SharedPreferences sharedPreferences = yg7.s1(this.currentAccount).Y3;
         ls3 ls3Var = new ls3(sharedPreferences.getString("preset0", "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0"), "1_1_1_1_1048576_512000_512000_524288_0_0_1_1_50_0");
         this.K = ls3Var;
         ls3Var.e = false;
@@ -223,7 +223,7 @@ public final class ms3 extends og0 implements as7 {
         return i == 8 ? 2 : 0;
     }
 
-    public final void a(String str, t87 t87Var, ks3 ks3Var) {
+    public final void a(String str, s87 s87Var, ks3 ks3Var) {
         if (this.w) {
             this.x.put(str, ks3Var);
             return;
@@ -236,14 +236,14 @@ public final class ms3 extends og0 implements as7 {
             hashMap.put(str, arrayList);
         }
         arrayList.add(new WeakReference(ks3Var));
-        if (t87Var != null) {
+        if (s87Var != null) {
             HashMap hashMap2 = this.r;
             ArrayList arrayList2 = (ArrayList) hashMap2.get(str);
             if (arrayList2 == null) {
                 arrayList2 = new ArrayList();
                 hashMap2.put(str, arrayList2);
             }
-            arrayList2.add(t87Var);
+            arrayList2.add(s87Var);
         }
         this.s.put(ks3Var.getObserverTag(), str);
     }
@@ -277,14 +277,14 @@ public final class ms3 extends og0 implements as7 {
         if (message == null || (message.media instanceof TLRPC.TL_messageMediaStory)) {
             return f() ? 2 : 0;
         }
-        boolean K4 = t87.K4(message);
-        if (K4 || t87.t3(message) || t87.i4(message) || (t87.n1(message) instanceof TLRPC.TL_messageMediaGame)) {
+        boolean K4 = s87.K4(message);
+        if (K4 || s87.t3(message) || s87.i4(message) || (s87.n1(message) instanceof TLRPC.TL_messageMediaGame)) {
             i = 4;
-        } else if (t87.Q4(message)) {
+        } else if (s87.Q4(message)) {
             i = 2;
         } else {
-            if (!t87.R3(message) && !t87.v4(message) && !t87.L2(message)) {
-                if (t87.G0(message) != null) {
+            if (!s87.R3(message) && !s87.v4(message) && !s87.L2(message)) {
+                if (s87.G0(message) != null) {
                     i = 8;
                 }
             }
@@ -314,7 +314,7 @@ public final class ms3 extends og0 implements as7 {
                         int i2 = n.a[c];
                         long[] jArr = n.b;
                         long max = i == 2 ? Math.max(524288L, jArr[x(i)]) : jArr[x(i)];
-                        long p1 = t87.p1(t87.n1(message));
+                        long p1 = s87.p1(s87.n1(message));
                         if (K4 || !n.c || p1 <= max || max <= 2097152) {
                             if ((i != 1 || (p1 != 0 && p1 <= max)) && (i == 2 || (i2 & i) != 0)) {
                                 return 1;
@@ -330,7 +330,7 @@ public final class ms3 extends og0 implements as7 {
                         long[] jArr2 = n.b;
                         if (i == 2) {
                         }
-                        long p12 = t87.p1(t87.n1(message));
+                        long p12 = s87.p1(s87.n1(message));
                         if (K4) {
                         }
                         if (i != 1) {
@@ -344,7 +344,7 @@ public final class ms3 extends og0 implements as7 {
                     long[] jArr22 = n.b;
                     if (i == 2) {
                     }
-                    long p122 = t87.p1(t87.n1(message));
+                    long p122 = s87.p1(s87.n1(message));
                     if (K4) {
                     }
                     if (i != 1) {
@@ -390,26 +390,26 @@ public final class ms3 extends og0 implements as7 {
         return false;
     }
 
-    public final boolean d(t87 t87Var) {
+    public final boolean d(s87 s87Var) {
         TL_stories.StoryItem storyItem;
         TLRPC.MessageMedia messageMedia;
-        if (t87Var.D == 23) {
-            boolean z = mka.a;
-            return (!gc6.e(1024) || (storyItem = ((TLRPC.TL_messageMediaStory) t87.m1(t87Var)).storyItem) == null || (messageMedia = storyItem.media) == null || messageMedia.document == null || !storyItem.isPublic) ? false : true;
+        if (s87Var.D == 23) {
+            boolean z = lka.a;
+            return (!fc6.e(1024) || (storyItem = ((TLRPC.TL_messageMediaStory) s87.m1(s87Var)).storyItem) == null || (messageMedia = storyItem.media) == null || messageMedia.document == null || !storyItem.isPublic) ? false : true;
         }
-        if (t87Var.a1 != null) {
+        if (s87Var.a1 != null) {
             return true;
         }
-        return !t87Var.x3() && e(t87Var) == 1;
+        return !s87Var.x3() && e(s87Var) == 1;
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        am6 am6Var = this.G;
-        int i3 = es7.Z1;
+        zl6 zl6Var = this.G;
+        int i3 = ds7.Z1;
         SparseArray sparseArray = this.s;
         HashMap hashMap = this.n;
-        if (i == i3 || i == es7.S1) {
+        if (i == i3 || i == ds7.S1) {
             String str = (String) objArr[0];
             Integer num = (Integer) objArr[1];
             this.w = true;
@@ -434,7 +434,7 @@ public final class ms3 extends og0 implements as7 {
             h(num.intValue(), str);
             return;
         }
-        if (i == es7.Y1 || i == es7.R1) {
+        if (i == ds7.Y1 || i == ds7.R1) {
             this.w = true;
             String str2 = (String) objArr[0];
             HashMap hashMap2 = this.r;
@@ -442,7 +442,7 @@ public final class ms3 extends og0 implements as7 {
             if (arrayList2 != null) {
                 int size2 = arrayList2.size();
                 for (int i5 = 0; i5 < size2; i5++) {
-                    ((t87) arrayList2.get(i5)).z0 = true;
+                    ((s87) arrayList2.get(i5)).z0 = true;
                 }
                 hashMap2.remove(str2);
             }
@@ -463,7 +463,7 @@ public final class ms3 extends og0 implements as7 {
             h(0, str2);
             return;
         }
-        if (i == es7.X1) {
+        if (i == ds7.X1) {
             this.w = true;
             ArrayList arrayList4 = (ArrayList) hashMap.get((String) objArr[0]);
             if (arrayList4 != null) {
@@ -481,7 +481,7 @@ public final class ms3 extends og0 implements as7 {
             u();
             return;
         }
-        if (i == es7.W1) {
+        if (i == ds7.W1) {
             this.w = true;
             String str3 = (String) objArr[0];
             ArrayList arrayList5 = (ArrayList) hashMap.get(str3);
@@ -507,44 +507,44 @@ public final class ms3 extends og0 implements as7 {
                 ArrayList arrayList6 = (ArrayList) getSendMessagesHelper().a.get(str3);
                 if (arrayList6 != null) {
                     for (int i9 = 0; i9 < arrayList6.size(); i9++) {
-                        pca pcaVar = (pca) arrayList6.get(i9);
-                        if (pcaVar.n == null) {
-                            long j = pcaVar.a;
-                            Long l5 = (Long) am6Var.f(j);
-                            if (pcaVar.e != 4) {
-                                pcaVar.m.F0();
+                        oca ocaVar = (oca) arrayList6.get(i9);
+                        if (ocaVar.n == null) {
+                            long j = ocaVar.a;
+                            Long l5 = (Long) zl6Var.f(j);
+                            if (ocaVar.e != 4) {
+                                ocaVar.m.F0();
                                 if (l5 == null || l5.longValue() + 4000 < System.currentTimeMillis()) {
-                                    if (pcaVar.m.g4()) {
+                                    if (ocaVar.m.g4()) {
                                         getMessagesController().O4(8, 0, j, 0L, null);
-                                    } else if (t87.K4(pcaVar.m.k)) {
+                                    } else if (s87.K4(ocaVar.m.k)) {
                                         getMessagesController().O4(5, 0, j, 0L, null);
-                                    } else if (t87.Q4(pcaVar.m.k)) {
+                                    } else if (s87.Q4(ocaVar.m.k)) {
                                         getMessagesController().O4(9, 0, j, 0L, null);
-                                    } else if (pcaVar.m.F0() != null) {
+                                    } else if (ocaVar.m.F0() != null) {
                                         getMessagesController().O4(3, 0, j, 0L, null);
-                                    } else if (pcaVar.g != null) {
+                                    } else if (ocaVar.g != null) {
                                         getMessagesController().O4(4, 0, j, 0L, null);
                                     }
-                                    am6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                                    zl6Var.k(j, Long.valueOf(System.currentTimeMillis()));
                                 }
                             } else if (l5 == null || l5.longValue() + 4000 < System.currentTimeMillis()) {
-                                t87 t87Var = (t87) pcaVar.E.get(str3 + "_i");
-                                if (t87Var != null) {
-                                    if (t87.K4(t87Var.k)) {
+                                s87 s87Var = (s87) ocaVar.E.get(str3 + "_i");
+                                if (s87Var != null) {
+                                    if (s87.K4(s87Var.k)) {
                                         getMessagesController().O4(5, 0, j, 0L, null);
-                                    } else if (t87Var.F0() != null) {
+                                    } else if (s87Var.F0() != null) {
                                         getMessagesController().O4(3, 0, j, 0L, null);
                                     }
-                                    am6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                                    zl6Var.k(j, Long.valueOf(System.currentTimeMillis()));
                                 }
                                 getMessagesController().O4(4, 0, j, 0L, null);
-                                am6Var.k(j, Long.valueOf(System.currentTimeMillis()));
+                                zl6Var.k(j, Long.valueOf(System.currentTimeMillis()));
                             }
                         }
                     }
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
     }
@@ -572,24 +572,24 @@ public final class ms3 extends og0 implements as7 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int e(t87 t87Var) {
+    public final int e(s87 s87Var) {
         TLRPC.Message message;
         int i;
         char c;
         int e;
         ls3 n;
-        llc llcVar;
+        klc klcVar;
         long p1;
-        if (t87Var != null && (message = t87Var.k) != null) {
+        if (s87Var != null && (message = s87Var.k) != null) {
             if (!(message.media instanceof TLRPC.TL_messageMediaStory)) {
-                boolean K4 = t87.K4(message);
-                if (K4 || t87.t3(message) || t87.i4(message) || (t87.n1(message) instanceof TLRPC.TL_messageMediaGame)) {
+                boolean K4 = s87.K4(message);
+                if (K4 || s87.t3(message) || s87.i4(message) || (s87.n1(message) instanceof TLRPC.TL_messageMediaGame)) {
                     i = 4;
-                } else if (t87.Q4(message)) {
+                } else if (s87.Q4(message)) {
                     i = 2;
-                } else if (t87.R3(message) || t87.v4(message) || t87.L2(message)) {
+                } else if (s87.R3(message) || s87.v4(message) || s87.L2(message)) {
                     i = 1;
-                } else if (t87.G0(message) != null) {
+                } else if (s87.G0(message) != null) {
                     i = 8;
                 }
                 TLRPC.Peer peer = message.peer_id;
@@ -616,12 +616,12 @@ public final class ms3 extends og0 implements as7 {
                                 int i2 = n.a[c];
                                 long[] jArr = n.b;
                                 long max = i == 2 ? Math.max(524288L, jArr[x(i)]) : jArr[x(i)];
-                                llcVar = t87Var.g3;
-                                if (llcVar != null) {
-                                    p1 = llcVar.g.size;
+                                klcVar = s87Var.g3;
+                                if (klcVar != null) {
+                                    p1 = klcVar.g.size;
                                 } else {
-                                    llc llcVar2 = t87Var.h3;
-                                    p1 = llcVar2 != null ? llcVar2.g.size : t87.p1(t87.n1(message));
+                                    klc klcVar2 = s87Var.h3;
+                                    p1 = klcVar2 != null ? klcVar2.g.size : s87.p1(s87.n1(message));
                                 }
                                 if (K4 || !n.c || p1 <= max || max <= 2097152) {
                                     if ((i != 1 || (p1 != 0 && p1 <= max)) && (i == 2 || (i2 & i) != 0)) {
@@ -637,8 +637,8 @@ public final class ms3 extends og0 implements as7 {
                                 long[] jArr2 = n.b;
                                 if (i == 2) {
                                 }
-                                llcVar = t87Var.g3;
-                                if (llcVar != null) {
+                                klcVar = s87Var.g3;
+                                if (klcVar != null) {
                                 }
                                 if (K4) {
                                 }
@@ -652,8 +652,8 @@ public final class ms3 extends og0 implements as7 {
                             long[] jArr22 = n.b;
                             if (i == 2) {
                             }
-                            llcVar = t87Var.g3;
-                            if (llcVar != null) {
+                            klcVar = s87Var.g3;
+                            if (klcVar != null) {
                             }
                             if (K4) {
                             }
@@ -716,7 +716,7 @@ public final class ms3 extends og0 implements as7 {
                     ns3 ns3Var = (ns3) arrayList.get(i3);
                     TLObject tLObject = ns3Var.a;
                     if (tLObject instanceof TLRPC.Photo) {
-                        getFileLoader().f(qe4.x(((TLRPC.Photo) tLObject).sizes, ol.Z0(false), false, null, false));
+                        getFileLoader().f(pe4.x(((TLRPC.Photo) tLObject).sizes, ol.Z0(false), false, null, false));
                     } else if (tLObject instanceof TLRPC.Document) {
                         getFileLoader().g((TLRPC.Document) ns3Var.a);
                     }
@@ -800,9 +800,9 @@ public final class ms3 extends og0 implements as7 {
             hashMap.remove(str);
             this.h.remove(new Pair(Long.valueOf(ns3Var.c), Integer.valueOf(ns3Var.b)));
             if (i == 0 || i == 2) {
-                pj7 messagesStorage = getMessagesStorage();
+                oj7 messagesStorage = getMessagesStorage();
                 long j = ns3Var.c;
-                messagesStorage.a.c(new mh7(messagesStorage, ns3Var.b, j, (byte) 6));
+                messagesStorage.a.c(new lh7(messagesStorage, ns3Var.b, j, (byte) 6));
             }
             int i2 = ns3Var.b;
             if (i2 == 1) {
@@ -844,13 +844,13 @@ public final class ms3 extends og0 implements as7 {
 
     public final void i(int i, long j) {
         SparseArray sparseArray = this.J;
-        t87 t87Var = (t87) sparseArray.get(i);
-        if (t87Var == null || t87.B0(t87Var.k) != j) {
+        s87 s87Var = (s87) sparseArray.get(i);
+        if (s87Var == null || s87.B0(s87Var.k) != j) {
             return;
         }
         sparseArray.remove(i);
         if (sparseArray.size() == 0) {
-            getNotificationCenter().k(es7.e5, new Object[0]);
+            getNotificationCenter().k(ds7.e5, new Object[0]);
         }
     }
 
@@ -866,25 +866,25 @@ public final class ms3 extends og0 implements as7 {
                         if (i3 >= arrayList3.size()) {
                             break;
                         }
-                        if (((t87) arrayList.get(i)).e1() == ((t87) arrayList3.get(i3)).e1() && t87.B0(((t87) arrayList3.get(i3)).k) == t87.B0(((t87) arrayList.get(i)).k)) {
+                        if (((s87) arrayList.get(i)).e1() == ((s87) arrayList3.get(i3)).e1() && s87.B0(((s87) arrayList3.get(i3)).k) == s87.B0(((s87) arrayList.get(i)).k)) {
                             arrayList3.remove(i3);
                             break;
                         }
                         i3++;
                     }
                 } else {
-                    if (((t87) arrayList.get(i)).e1() == ((t87) arrayList2.get(i2)).e1() && t87.B0(((t87) arrayList2.get(i2)).k) == t87.B0(((t87) arrayList.get(i)).k)) {
+                    if (((s87) arrayList.get(i)).e1() == ((s87) arrayList2.get(i2)).e1() && s87.B0(((s87) arrayList2.get(i2)).k) == s87.B0(((s87) arrayList.get(i)).k)) {
                         arrayList2.remove(i2);
                         break;
                     }
                     i2++;
                 }
             }
-            ((t87) arrayList.get(i)).P = false;
-            qe4.H(this.currentAccount).Z(((t87) arrayList.get(i)).F0(), arrayList.get(i), 0, 0);
-            qe4.H(this.currentAccount).g(((t87) arrayList.get(i)).F0());
+            ((s87) arrayList.get(i)).P = false;
+            pe4.H(this.currentAccount).Z(((s87) arrayList.get(i)).F0(), arrayList.get(i), 0, 0);
+            pe4.H(this.currentAccount).g(((s87) arrayList.get(i)).F0());
         }
-        getNotificationCenter().k(es7.e5, new Object[0]);
+        getNotificationCenter().k(ds7.e5, new Object[0]);
         getMessagesStorage().a.c(new lg2(this, arrayList, (byte) 3));
     }
 
@@ -1005,23 +1005,23 @@ public final class ms3 extends og0 implements as7 {
         int m = m();
         byte b = 1;
         if ((m & 1) != 0 && (i & 1) != 0 && this.b.isEmpty()) {
-            pj7 messagesStorage = getMessagesStorage();
-            messagesStorage.a.c(new yi7(messagesStorage, b, b));
+            oj7 messagesStorage = getMessagesStorage();
+            messagesStorage.a.c(new xi7(messagesStorage, b, b));
         }
         if ((m & 2) != 0 && (i & 2) != 0 && this.c.isEmpty()) {
-            pj7 messagesStorage2 = getMessagesStorage();
-            messagesStorage2.a.c(new yi7(messagesStorage2, 2, b));
+            oj7 messagesStorage2 = getMessagesStorage();
+            messagesStorage2.a.c(new xi7(messagesStorage2, 2, b));
         }
         if ((m & 4) != 0 && (i & 4) != 0 && this.e.isEmpty()) {
-            pj7 messagesStorage3 = getMessagesStorage();
-            messagesStorage3.a.c(new yi7(messagesStorage3, 4, b));
+            oj7 messagesStorage3 = getMessagesStorage();
+            messagesStorage3.a.c(new xi7(messagesStorage3, 4, b));
         }
         int i2 = 8;
         if ((m & 8) == 0 || (i & 8) == 0 || !this.d.isEmpty()) {
             return;
         }
-        pj7 messagesStorage4 = getMessagesStorage();
-        messagesStorage4.a.c(new yi7(messagesStorage4, i2, b));
+        oj7 messagesStorage4 = getMessagesStorage();
+        messagesStorage4.a.c(new xi7(messagesStorage4, i2, b));
     }
 
     public final void u() {
@@ -1129,8 +1129,8 @@ public final class ms3 extends og0 implements as7 {
     public final void y() {
         ArrayList arrayList = this.H;
         for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (getFileLoader().U(((t87) arrayList.get(size)).S0())) {
-                getFileLoader().Z(((t87) arrayList.get(size)).F0(), arrayList.get(size), 2, 0);
+            if (getFileLoader().U(((s87) arrayList.get(size)).S0())) {
+                getFileLoader().Z(((s87) arrayList.get(size)).F0(), arrayList.get(size), 2, 0);
             }
         }
     }

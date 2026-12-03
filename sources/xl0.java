@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class xl0 extends Drawable {
     public final wl0 b;
@@ -18,7 +18,7 @@ public final class xl0 extends Drawable {
     public int g;
     public int h;
     public final Paint a = new Paint(2);
-    public int i = es7.d4;
+    public int i = ds7.d4;
 
     public xl0(wl0 wl0Var) {
         this.b = wl0Var;
@@ -54,7 +54,7 @@ public final class xl0 extends Drawable {
         this.d.translate(f2, f2);
         float f3 = 1.0f / f;
         this.d.scale(f3, f3);
-        this.b.m(this.d, es7.d4);
+        this.b.m(this.d, ds7.d4);
         Utilities.stackBlurBitmap(this.c, (int) f2);
         this.d.restore();
     }
@@ -66,7 +66,7 @@ public final class xl0 extends Drawable {
         if (i == 255) {
             canvas.save();
             canvas.translate(this.g, this.h);
-            wl0Var.m(canvas, es7.d4);
+            wl0Var.m(canvas, ds7.d4);
             canvas.restore();
             return;
         }
@@ -75,8 +75,8 @@ public final class xl0 extends Drawable {
             double d2 = d / ((1.0d - d) * 6.0d);
             double d3 = 1.0d + d2;
             double sqrt = ((-d3) + Math.sqrt((d3 * d3) - (((-d2) * 4.0d) * (-d)))) / ((-2.0d) * d2);
-            int b = zze.b((int) (d2 * sqrt * 255.0d), 0, es7.d4);
-            int b2 = zze.b((int) (sqrt * 255.0d), 0, es7.d4);
+            int b = yze.b((int) (d2 * sqrt * 255.0d), 0, ds7.d4);
+            int b2 = yze.b((int) (sqrt * 255.0d), 0, ds7.d4);
             if (b2 > 0 && this.c != null) {
                 Paint paint = this.a;
                 paint.setAlpha(b2);

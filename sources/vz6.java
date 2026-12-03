@@ -1,19 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class vz6 {
-    public final bz6 a;
-    public final int b;
-    public final boolean c;
-    public final boolean d;
-    public final boolean e;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executor;
 
-    public vz6(bz6 bz6Var, int i, boolean z, boolean z2, boolean z3) {
-        this.a = bz6Var;
-        this.b = i;
-        this.c = z;
-        this.d = z2;
-        this.e = z3;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class vz6 extends wz6 {
+    public final Object a = new Object();
+    public Executor b;
+    public zo3 c;
+    public az6 d;
+    public ArrayList e;
+
+    public String j() {
+        return null;
     }
+
+    public String k() {
+        return null;
+    }
+
+    public final void l(az6 az6Var, ArrayList arrayList) {
+        if (az6Var == null) {
+            g7d.j("groupRoute must not be null");
+            return;
+        }
+        synchronized (this.a) {
+            Executor executor = this.b;
+            if (executor != null) {
+                executor.execute(new tz6(this, this.c, az6Var, arrayList, (byte) 1));
+            } else {
+                this.d = az6Var;
+                this.e = new ArrayList(arrayList);
+            }
+        }
+    }
+
+    public abstract void m(String str);
+
+    public abstract void n(String str);
+
+    public abstract void o(List list);
 }

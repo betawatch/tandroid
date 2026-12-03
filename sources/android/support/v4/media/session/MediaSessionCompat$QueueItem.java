@@ -5,21 +5,21 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.support.v4.media.MediaDescriptionCompat;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class MediaSessionCompat$QueueItem implements Parcelable {
-    public static final Parcelable.Creator<MediaSessionCompat$QueueItem> CREATOR = new j17((byte) 1);
+    public static final Parcelable.Creator<MediaSessionCompat$QueueItem> CREATOR = new i17((byte) 1);
     public final MediaDescriptionCompat a;
     public final long b;
     public MediaSession.QueueItem c;
 
     public MediaSessionCompat$QueueItem(MediaSession.QueueItem queueItem, MediaDescriptionCompat mediaDescriptionCompat, long j) {
         if (mediaDescriptionCompat == null) {
-            of6.i("Description cannot be null");
+            nf6.i("Description cannot be null");
             throw null;
         }
         if (j == -1) {
-            of6.i("Id cannot be QueueItem.UNKNOWN_ID");
+            nf6.i("Id cannot be QueueItem.UNKNOWN_ID");
             throw null;
         }
         this.a = mediaDescriptionCompat;
@@ -36,7 +36,7 @@ public final class MediaSessionCompat$QueueItem implements Parcelable {
         StringBuilder sb = new StringBuilder("MediaSession.QueueItem {Description=");
         sb.append(this.a);
         sb.append(", Id=");
-        return ny6.p(sb, this.b, " }");
+        return my6.p(sb, this.b, " }");
     }
 
     @Override // android.os.Parcelable

@@ -1,28 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ny5 extends vfc {
-    public final Object b;
-    public boolean c;
+public abstract class ny5 {
+    public static final Integer a;
 
-    public ny5(Object obj) {
-        super((byte) 0);
-        this.b = obj;
-    }
-
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return !this.c;
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        if (this.c) {
-            v95.m();
-            return null;
+    static {
+        Integer num;
+        Object obj;
+        Integer num2 = null;
+        try {
+            obj = Class.forName("android.os.Build$VERSION").getField("SDK_INT").get(null);
+        } catch (Throwable unused) {
         }
-        this.c = true;
-        return this.b;
+        if (obj instanceof Integer) {
+            num = (Integer) obj;
+            if (num != null && num.intValue() > 0) {
+                num2 = num;
+            }
+            a = num2;
+        }
+        num = null;
+        if (num != null) {
+            num2 = num;
+        }
+        a = num2;
     }
 }

@@ -2,12 +2,12 @@
 
 import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class md3 implements vo8 {
+public final /* synthetic */ class md3 implements uo8 {
     public final /* synthetic */ byte a;
 
-    @Override // vo8
+    @Override // uo8
     public final boolean apply(Object obj) {
         switch (this.a) {
             case 0:
@@ -21,8 +21,8 @@ public final /* synthetic */ class md3 implements vo8 {
                 }
                 break;
             default:
-                lv5 lv5Var = (lv5) obj;
-                if (lv5Var.b.equals("com.apple.iTunes") && lv5Var.c.equals("iTunSMPB")) {
+                kv5 kv5Var = (kv5) obj;
+                if (kv5Var.b.equals("com.apple.iTunes") && kv5Var.c.equals("iTunSMPB")) {
                     break;
                 }
                 break;

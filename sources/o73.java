@@ -9,13 +9,13 @@ import android.os.Looper;
 import android.os.Parcel;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class o73 extends Binder implements IInterface {
     public final /* synthetic */ byte a = 1;
     public final Object b;
 
-    public o73(raf rafVar) {
+    public o73(qaf qafVar) {
         attachInterface(this, "android.support.customtabs.ICustomTabsCallback");
         this.b = new Handler(Looper.getMainLooper());
     }
@@ -70,7 +70,7 @@ public final class o73 extends Binder implements IInterface {
                 } else if (super.onTransact(i, parcel, parcel2, i2)) {
                 }
                 if (i == 1) {
-                    ((qkf) this.b).a((Status) zrd.a(parcel, Status.CREATOR));
+                    ((pkf) this.b).a((Status) yrd.a(parcel, Status.CREATOR));
                     break;
                 } else if (i == 2) {
                     break;
@@ -82,8 +82,8 @@ public final class o73 extends Binder implements IInterface {
         return true;
     }
 
-    public o73(qkf qkfVar) {
+    public o73(pkf pkfVar) {
         attachInterface(this, "com.google.android.gms.appdatasearch.internal.ILightweightAppDataSearchCallbacks");
-        this.b = qkfVar;
+        this.b = pkfVar;
     }
 }

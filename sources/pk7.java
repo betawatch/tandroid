@@ -1,60 +1,22 @@
 // default package
 
-import android.content.Context;
-import com.google.mlkit.common.internal.MlKitComponentDiscoveryService;
-import java.util.ArrayList;
-import java.util.concurrent.Executor;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class pk7 {
-    public static final Object b = new Object();
-    public static pk7 c;
-    public ns2 a;
+public final class pk7 extends Exception {
+    public final byte a;
 
-    public static pk7 c() {
-        pk7 pk7Var;
-        synchronized (b) {
-            v2f.j("MlKitContext has not been initialized", c != null);
-            pk7Var = c;
-            v2f.h(pk7Var);
-        }
-        return pk7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pk7(String str, Throwable th) {
+        super(str, th);
+        u2f.g(str, "Provided message must not be empty.");
+        this.a = (byte) 13;
     }
 
-    public static pk7 d(Context context, Executor executor) {
-        pk7 pk7Var;
-        synchronized (b) {
-            boolean z = false;
-            v2f.j("MlKitContext is already initialized", c == null);
-            pk7 pk7Var2 = new pk7();
-            c = pk7Var2;
-            Context applicationContext = context.getApplicationContext();
-            if (applicationContext != null) {
-                context = applicationContext;
-            }
-            ArrayList C = new n17(context, new ls9((Object) MlKitComponentDiscoveryService.class, (byte) 22), z, (byte) 16).C();
-            ArrayList arrayList = new ArrayList();
-            ArrayList arrayList2 = new ArrayList();
-            k32 k32Var = ks2.q;
-            arrayList.addAll(C);
-            arrayList2.add(vr2.c(context, Context.class, new Class[0]));
-            arrayList2.add(vr2.c(pk7Var2, pk7.class, new Class[0]));
-            ns2 ns2Var = new ns2(executor, arrayList, arrayList2, k32Var);
-            pk7Var2.a = ns2Var;
-            ns2Var.l(true);
-            pk7Var = c;
-        }
-        return pk7Var;
-    }
-
-    public final Object a(Class cls) {
-        v2f.j("MlKitContext has been deleted", c == this);
-        v2f.h(this.a);
-        return this.a.b(cls);
-    }
-
-    public final Context b() {
-        return (Context) a(Context.class);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public pk7(String str, int i) {
+        super(str);
+        u2f.g(str, "Provided message must not be empty.");
+        this.a = i;
     }
 }

@@ -3,7 +3,7 @@
 import java.util.function.IntSupplier;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class qr implements IntSupplier {
     public final /* synthetic */ byte a;
@@ -20,9 +20,9 @@ public final /* synthetic */ class qr implements IntSupplier {
         Object obj = this.b;
         switch (b) {
             case 0:
-                return ((sr) obj).u3.f() << 1;
+                return ((sr) obj).v3.f() << 1;
             case 1:
-                return ((sr) obj).w3.f() << 1;
+                return ((sr) obj).x3.f() << 1;
             case 2:
                 return ConnectionsManager.getInstance(((sr) obj).b).isTestBackend() ? 5 : 20;
             case 3:
@@ -32,7 +32,7 @@ public final /* synthetic */ class qr implements IntSupplier {
             case 5:
                 return ConnectionsManager.getInstance(((sr) obj).b).isTestBackend() ? 10 : 30;
             default:
-                return lo2.f(((ow9) obj).U, -1290001879, 1375731712);
+                return lo2.f(((nw9) obj).U, -1290001879, 1375731712);
         }
     }
 }

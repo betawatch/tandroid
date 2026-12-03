@@ -1,15 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class umf {
-    public final vgf a;
-    public final Long b;
-    public final wnf c;
+    public static final umf c;
+    public static final umf d;
+    public final boolean a;
+    public final RuntimeException b;
 
-    public /* synthetic */ umf(nyd nydVar) {
-        this.a = (vgf) nydVar.b;
-        this.b = (Long) nydVar.c;
-        this.c = (wnf) nydVar.d;
+    static {
+        if (cnf.d) {
+            d = null;
+            c = null;
+        } else {
+            d = new umf(false, null);
+            c = new umf(true, null);
+        }
+    }
+
+    public umf(boolean z, RuntimeException runtimeException) {
+        this.a = z;
+        this.b = runtimeException;
     }
 }

@@ -1,13 +1,36 @@
 // default package
 
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class k87 {
+    public byte a;
+    public byte b;
+    public byte c;
+    public byte d;
+    public int e;
+    public float f;
+    public float g;
+    public boolean h;
+    public int i;
+    public int j;
+    public boolean k;
+    public int l;
+    public float[] m;
+    public float n;
+    public float o;
+    public float p;
+    public float q;
+    public float r;
+    public float s;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class k87 extends CharacterStyle {
-    @Override // android.text.style.CharacterStyle
-    public final void updateDrawState(TextPaint textPaint) {
-        textPaint.setColor(xtb.o2.linkColor);
+    public final void a(float f, int i, int i2, int i3, int i4, int i5, int i6) {
+        this.a = (byte) i;
+        this.b = (byte) i2;
+        this.c = (byte) i3;
+        this.d = (byte) i4;
+        this.e = i5;
+        this.i = i5;
+        this.f = f;
+        this.l = (byte) i6;
     }
 }

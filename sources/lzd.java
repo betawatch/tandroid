@@ -1,21 +1,19 @@
 // default package
 
-import android.util.Base64;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class lzd {
-    public static byte[] a(String str) {
-        if (str == null) {
-            return null;
-        }
-        return Base64.decode(str, 11);
+public final class lzd implements wv7 {
+    public static final lzd a = new lzd();
+
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
-    public static String b(byte[] bArr) {
-        if (bArr == null) {
-            return null;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return Base64.encodeToString(bArr, 11);
+        throw null;
     }
 }

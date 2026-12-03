@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.regex.Pattern;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class EncryptedFileDataSource extends pg0 {
     private int bytesRemaining;
@@ -16,7 +16,7 @@ public final class EncryptedFileDataSource extends pg0 {
     private boolean opened;
     private Uri uri;
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     public static class EncryptedFileDataSourceException extends IOException {
         public EncryptedFileDataSourceException(Throwable th) {
             super(th);
@@ -24,10 +24,10 @@ public final class EncryptedFileDataSource extends pg0 {
     }
 
     @Deprecated
-    public EncryptedFileDataSource(t8c t8cVar) {
+    public EncryptedFileDataSource(s8c s8cVar) {
         this();
-        if (t8cVar != null) {
-            addTransferListener(t8cVar);
+        if (s8cVar != null) {
+            addTransferListener(s8cVar);
         }
     }
 
@@ -61,8 +61,8 @@ public final class EncryptedFileDataSource extends pg0 {
         this.uri = m93Var.a;
         File file = new File(m93Var.a.getPath());
         String name = file.getName();
-        Pattern pattern = qe4.J;
-        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), jg4.o(name, ".key")));
+        Pattern pattern = pe4.J;
+        EncryptedFileInputStream encryptedFileInputStream = new EncryptedFileInputStream(file, new File(a.b.getCacheDir(), ig4.o(name, ".key")));
         this.fileInputStream = encryptedFileInputStream;
         encryptedFileInputStream.skip(m93Var.e);
         int length = (int) file.length();

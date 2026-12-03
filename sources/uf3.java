@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class uf3 {
     public static final int[] a = {16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15};
@@ -8,8 +8,8 @@ public abstract class uf3 {
     public static final int[] c = {48000, 44100, 32000};
     public static final int[] d = {24000, 22050, od1.AUDIO_CONTENT_SAMPLING_RATE};
     public static final int[] e = {2, 1, 2, 3, 3, 4, 4, 5};
-    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, es7.w1, 128, es7.p2, es7.V2, es7.A3, 256, es7.q5, 384, 448, 512, 576, 640};
-    public static final int[] g = {69, 87, es7.o1, 121, es7.U1, es7.D2, es7.l3, es7.R3, es7.A4, es7.S5, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
+    public static final int[] f = {32, 40, 48, 56, 64, 80, 96, ds7.w1, 128, ds7.p2, ds7.V2, ds7.A3, 256, ds7.q5, 384, 448, 512, 576, 640};
+    public static final int[] g = {69, 87, ds7.o1, 121, ds7.U1, ds7.D2, ds7.l3, ds7.R3, ds7.A4, ds7.S5, 417, 487, 557, 696, 835, 975, 1114, 1253, 1393};
 
     public static int a(int i, int i2) {
         int i3 = i2 / 2;
@@ -123,15 +123,15 @@ public abstract class uf3 {
                 i3 = i;
                 return ldVar.p0(iArr, i2) + i3;
             case 14:
-                i3 = es7.M1;
+                i3 = ds7.M1;
                 i2 = 6;
                 return ldVar.p0(iArr, i2) + i3;
             case 15:
-                i3 = es7.W2;
+                i3 = ds7.W2;
                 i2 = 6;
                 return ldVar.p0(iArr, i2) + i3;
             case 16:
-                i3 = es7.f4;
+                i3 = ds7.f4;
                 i2 = 7;
                 return ldVar.p0(iArr, i2) + i3;
             case 17:
@@ -192,7 +192,7 @@ public abstract class uf3 {
     }
 
     public static void d(ld ldVar, int[] iArr, uq[] uqVarArr) {
-        int p0 = ldVar.p0(iArr, 5) + es7.f4;
+        int p0 = ldVar.p0(iArr, 5) + ds7.f4;
         int p02 = ldVar.p0(iArr, 5) + 1;
         int p03 = ldVar.p0(iArr, 4) + 4;
         int[] iArr2 = new int[19];
@@ -214,93 +214,93 @@ public abstract class uf3 {
         int i2;
         int i3 = 1;
         switch (i) {
-            case es7.f4 /* 257 */:
-            case es7.g4 /* 258 */:
-            case es7.h4 /* 259 */:
-            case es7.i4 /* 260 */:
-            case es7.j4 /* 261 */:
-            case es7.k4 /* 262 */:
-            case es7.l4 /* 263 */:
-            case es7.m4 /* 264 */:
+            case ds7.f4 /* 257 */:
+            case ds7.g4 /* 258 */:
+            case ds7.h4 /* 259 */:
+            case ds7.i4 /* 260 */:
+            case ds7.j4 /* 261 */:
+            case ds7.k4 /* 262 */:
+            case ds7.l4 /* 263 */:
+            case ds7.m4 /* 264 */:
                 return i - 254;
-            case es7.n4 /* 265 */:
+            case ds7.n4 /* 265 */:
                 i2 = 11;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.o4 /* 266 */:
+            case ds7.o4 /* 266 */:
                 i2 = 13;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.p4 /* 267 */:
+            case ds7.p4 /* 267 */:
                 i2 = 15;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.q4 /* 268 */:
+            case ds7.q4 /* 268 */:
                 i2 = 17;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.r4 /* 269 */:
+            case ds7.r4 /* 269 */:
                 i2 = 19;
                 i3 = 2;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.s4 /* 270 */:
+            case ds7.s4 /* 270 */:
                 i2 = 23;
                 i3 = 2;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.t4 /* 271 */:
+            case ds7.t4 /* 271 */:
                 i2 = 27;
                 i3 = 2;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.u4 /* 272 */:
+            case ds7.u4 /* 272 */:
                 i2 = 31;
                 i3 = 2;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.v4 /* 273 */:
+            case ds7.v4 /* 273 */:
                 i2 = 35;
                 i3 = 3;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.w4 /* 274 */:
+            case ds7.w4 /* 274 */:
                 i2 = 43;
                 i3 = 3;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.x4 /* 275 */:
+            case ds7.x4 /* 275 */:
                 i2 = 51;
                 i3 = 3;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.y4 /* 276 */:
+            case ds7.y4 /* 276 */:
                 i2 = 59;
                 i3 = 3;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.z4 /* 277 */:
+            case ds7.z4 /* 277 */:
                 i2 = 67;
                 i3 = 4;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.A4 /* 278 */:
+            case ds7.A4 /* 278 */:
                 i2 = 83;
                 i3 = 4;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.B4 /* 279 */:
+            case ds7.B4 /* 279 */:
                 i2 = 99;
                 i3 = 4;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.C4 /* 280 */:
-                i2 = es7.z1;
+            case ds7.C4 /* 280 */:
+                i2 = ds7.z1;
                 i3 = 4;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.D4 /* 281 */:
-                i2 = es7.O1;
+            case ds7.D4 /* 281 */:
+                i2 = ds7.O1;
                 i3 = 5;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.E4 /* 282 */:
-                i2 = es7.s2;
+            case ds7.E4 /* 282 */:
+                i2 = ds7.s2;
                 i3 = 5;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.F4 /* 283 */:
-                i2 = es7.Y2;
+            case ds7.F4 /* 283 */:
+                i2 = ds7.Y2;
                 i3 = 5;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.G4 /* 284 */:
-                i2 = es7.D3;
+            case ds7.G4 /* 284 */:
+                i2 = ds7.D3;
                 i3 = 5;
                 return ldVar.p0(iArr, i3) + i2;
-            case es7.H4 /* 285 */:
-                return es7.g4;
+            case ds7.H4 /* 285 */:
+                return ds7.g4;
             default:
                 throw new s40(String.format("[%s] Bad literal/length code '%d' at the bit index '%d'.", uf3.class.getSimpleName(), Integer.valueOf(i), Integer.valueOf(iArr[0])));
         }

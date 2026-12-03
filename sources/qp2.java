@@ -14,22 +14,22 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qp2 extends FrameLayout implements ptb {
-    public final stb a;
+public final class qp2 extends FrameLayout implements otb {
+    public final rtb a;
     public final af0 b;
     public final TextView c;
     public final TextView d;
     public final ImageView e;
 
-    public qp2(Context context, stb stbVar) {
+    public qp2(Context context, rtb rtbVar) {
         super(context);
-        this.a = stbVar;
+        this.a = rtbVar;
         af0 af0Var = new af0(context);
         this.b = af0Var;
         af0Var.setRoundRadius(ol.M(9.0f));
-        addView(af0Var, tye.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        addView(af0Var, sye.d(32, 32.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
         linearLayout.setGravity(16);
@@ -40,19 +40,19 @@ public final class qp2 extends FrameLayout implements ptb {
         textView.setSingleLine(true);
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
         textView.setEllipsize(truncateAt);
-        linearLayout.addView(textView, tye.o(-1, -2));
+        linearLayout.addView(textView, sye.o(-1, -2));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 13.0f);
         textView2.setSingleLine(true);
         textView2.setEllipsize(truncateAt);
-        linearLayout.addView(textView2, tye.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
-        addView(linearLayout, tye.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
+        linearLayout.addView(textView2, sye.k(0.0f, 2.0f, 0.0f, 0.0f, -1, -2));
+        addView(linearLayout, sye.d(-1, -2.0f, 19, 67.0f, 0.0f, 48.0f, 1.0f));
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(R.drawable.msg_inputarrow);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, tye.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
+        addView(imageView, sye.d(24, 24.0f, 21, 0.0f, 0.0f, 11.0f, 0.0f));
         updateColors();
     }
 
@@ -60,21 +60,21 @@ public final class qp2 extends FrameLayout implements ptb {
         if (chat == null) {
             return;
         }
-        TLRPC.ChatFull N0 = zg7.s1(i).N0(chat.id);
+        TLRPC.ChatFull N0 = yg7.s1(i).N0(chat.id);
         setTitle(uh3.t(chat));
-        setSubtitle(pf6.G(N0 != null ? N0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
+        setSubtitle(of6.G(N0 != null ? N0.linked_peers.size() : 0, "CommunityWithChats", new Object[0]));
         this.b.g(chat, new oc0(chat));
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.z6));
-        hashSet.add(Integer.valueOf(xtb.G6));
+        hashSet.add(Integer.valueOf(wtb.z6));
+        hashSet.add(Integer.valueOf(wtb.G6));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        Drawable drawable = xtb.R0;
+        Drawable drawable = wtb.R0;
         af0 af0Var = this.b;
         ct3.a(canvas, drawable, (af0Var.getWidth() / 2.0f) + af0Var.getLeft(), (af0Var.getHeight() / 2.0f) + af0Var.getTop(), af0Var.getHeight());
         super.dispatchDraw(canvas);
@@ -93,12 +93,12 @@ public final class qp2 extends FrameLayout implements ptb {
         this.c.setText(charSequence);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
-        int i = xtb.z6;
-        stb stbVar = this.a;
-        this.e.setColorFilter(xtb.v0(i, stbVar));
-        this.c.setTextColor(xtb.v0(xtb.G6, stbVar));
-        this.d.setTextColor(xtb.v0(i, stbVar));
+        int i = wtb.z6;
+        rtb rtbVar = this.a;
+        this.e.setColorFilter(wtb.v0(i, rtbVar));
+        this.c.setTextColor(wtb.v0(wtb.G6, rtbVar));
+        this.d.setTextColor(wtb.v0(i, rtbVar));
     }
 }

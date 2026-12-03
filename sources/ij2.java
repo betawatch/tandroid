@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class ij2 extends h2 {
-    public static final /* synthetic */ gj4 e;
+    public static final /* synthetic */ fj4 e;
 
     static {
-        va4 va4Var = new va4(ij2.class, "ChunkOffsetBox.java");
-        e = va4Var.e(va4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
+        ua4 ua4Var = new ua4(ij2.class, "ChunkOffsetBox.java");
+        e = ua4Var.e(ua4Var.d("toString", "com.coremedia.iso.boxes.ChunkOffsetBox", "", "", "java.lang.String"));
     }
 
     public final String toString() {
-        d5d b = va4.b(e, this, this);
-        kh9.a().getClass();
-        kh9.b(b);
+        c5d b = ua4.b(e, this, this);
+        jh9.a().getClass();
+        jh9.b(b);
         StringBuilder sb = new StringBuilder(getClass().getSimpleName());
         sb.append("[entryCount=");
-        f6b f6bVar = (f6b) this;
-        cq1.r(va4.b(f6b.h, f6bVar, f6bVar));
-        return dn9.l(sb, f6bVar.f.length, "]");
+        e6b e6bVar = (e6b) this;
+        cq1.r(ua4.b(e6b.h, e6bVar, e6bVar));
+        return cn9.l(sb, e6bVar.f.length, "]");
     }
 }

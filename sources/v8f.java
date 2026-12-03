@@ -1,49 +1,24 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.util.Log;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class v8f {
-    public static boolean a(Context context, int i) {
-        if (b(i, context, "com.google.android.gms")) {
-            try {
-                PackageInfo packageInfo = context.getPackageManager().getPackageInfo("com.google.android.gms", 64);
-                q45 a = q45.a(context);
-                if (packageInfo != null) {
-                    if (!q45.b(packageInfo, false)) {
-                        if (q45.b(packageInfo, true)) {
-                            if (!m45.b(a.a)) {
-                                Log.w("GoogleSignatureVerifier", "Test-keys aren't accepted on this build.");
-                                return false;
-                            }
-                        }
-                    }
-                    return true;
-                }
-            } catch (PackageManager.NameNotFoundException unused) {
-                if (Log.isLoggable("UidVerifier", 3)) {
-                    Log.d("UidVerifier", "Package manager can't find google play services package, defaulting to false");
-                }
-            }
-        }
-        return false;
-    }
-
-    public static boolean b(int i, Context context, String str) {
+    public static final Object a(sz9 sz9Var, sz9 sz9Var2, zu4 zu4Var) {
+        Object or2Var;
+        Object C;
         try {
-            AppOpsManager appOpsManager = (AppOpsManager) aad.a(context).a.getSystemService("appops");
-            if (appOpsManager == null) {
-                throw new NullPointerException("context.getSystemService(Context.APP_OPS_SERVICE) is null");
-            }
-            appOpsManager.checkPackage(i, str);
-            return true;
-        } catch (SecurityException unused) {
-            return false;
+            qdc.a(2, zu4Var);
+            or2Var = zu4Var.invoke(sz9Var2, sz9Var);
+        } catch (Throwable th) {
+            or2Var = new or2(th, false);
         }
+        sz2 sz2Var = sz2.a;
+        if (or2Var == sz2Var || (C = sz9Var.C(or2Var)) == vld.b) {
+            return sz2Var;
+        }
+        if (C instanceof or2) {
+            throw ((or2) C).a;
+        }
+        return vld.a(C);
     }
 }

@@ -8,7 +8,7 @@ import android.net.Uri;
 import android.view.TextureView;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class an2 {
     public int a;
@@ -19,7 +19,7 @@ public final class an2 {
     public boolean f;
     public qm2 h;
     public boolean m;
-    public wdb n;
+    public vdb n;
     public ValueAnimator o;
     public final /* synthetic */ bn2 p;
     public volatile long g = -1;
@@ -34,7 +34,7 @@ public final class an2 {
         this.c = new ImageReceiver(bn2Var);
     }
 
-    public final void a(wdb wdbVar) {
+    public final void a(vdb vdbVar) {
         float f;
         zm2 zm2Var = this.d;
         if (zm2Var != null) {
@@ -49,28 +49,28 @@ public final class an2 {
         }
         byte b = 0;
         this.f = false;
-        this.n = wdbVar;
+        this.n = vdbVar;
         StringBuilder sb = new StringBuilder();
         Point point = ol.q;
         sb.append((int) Math.ceil(point.x / ol.p));
         sb.append("_");
         sb.append((int) Math.ceil(point.y / ol.p));
-        String k = z00.k(sb, (wdbVar == null || !wdbVar.K) ? "" : "_g", "_exif");
-        wdb wdbVar2 = this.n;
+        String k = z00.k(sb, (vdbVar == null || !vdbVar.K) ? "" : "_g", "_exif");
+        vdb vdbVar2 = this.n;
         bn2 bn2Var = this.p;
         ImageReceiver imageReceiver = this.c;
-        if (wdbVar2 == null) {
+        if (vdbVar2 == null) {
             imageReceiver.f();
-        } else if (wdbVar2.K) {
-            Bitmap bitmap = wdbVar2.M0;
+        } else if (vdbVar2.K) {
+            Bitmap bitmap = vdbVar2.M0;
             if (bitmap != null) {
                 imageReceiver.f0(bitmap);
             } else {
-                Bitmap bitmap2 = wdbVar2.b1;
+                Bitmap bitmap2 = vdbVar2.b1;
                 if (bitmap2 != null) {
                     imageReceiver.f0(bitmap2);
                 } else {
-                    String str = wdbVar2.N;
+                    String str = vdbVar2.N;
                     if (str != null) {
                         imageReceiver.e0(str, k, null, null, 0L);
                     } else {
@@ -88,9 +88,9 @@ public final class an2 {
             this.d.preparePlayer(Uri.fromFile(this.n.L), false, 1.0f);
             zm2 zm2Var3 = this.d;
             if (!bn2Var.w0) {
-                wdb wdbVar3 = this.n;
-                if (!wdbVar3.Y && bn2Var.o0) {
-                    f = wdbVar3.P;
+                vdb vdbVar3 = this.n;
+                if (!vdbVar3.Y && bn2Var.o0) {
+                    f = vdbVar3.P;
                     zm2Var3.setVolume(f);
                     if (bn2Var.o0 || bn2Var.r0) {
                         this.d.play();
@@ -105,7 +105,7 @@ public final class an2 {
             }
             this.d.play();
         } else {
-            imageReceiver.e0(wdbVar2.L.getAbsolutePath(), k, null, null, 0L);
+            imageReceiver.e0(vdbVar2.L.getAbsolutePath(), k, null, null, 0L);
         }
         bn2Var.invalidate();
     }

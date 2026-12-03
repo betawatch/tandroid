@@ -1,31 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.view.View;
+import org.telegram.ui.LaunchActivity;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class eb5 implements eoc {
-    public final /* synthetic */ ed5 a;
+public final class eb5 extends View {
+    public final /* synthetic */ dd5 a;
 
-    public eb5(ed5 ed5Var) {
-        this.a = ed5Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eb5(dd5 dd5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.a = dd5Var;
     }
 
-    @Override // eoc
-    public final void a(int i) {
-        ed5 ed5Var = this.a;
-        ed5Var.h1.E0.k(i);
-        ab5 ab5Var = ed5Var.p4;
-        ab5Var.K = ab5Var.M;
-        ab5Var.L = ab5Var.N;
-        ab5Var.O = 0.0f;
-        ab5Var.P = 1;
-        ab5Var.invalidate();
-    }
-
-    @Override // eoc
-    public final void c(int i) {
-    }
-
-    @Override // eoc
-    public final void b(float f, int i, int i2) {
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        if (getAlpha() != f) {
+            super.setAlpha(f);
+            this.a.D0();
+        }
     }
 }

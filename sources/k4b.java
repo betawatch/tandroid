@@ -1,36 +1,97 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.style.ReplacementSpan;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.TextView;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class k4b extends ReplacementSpan {
-    public final Paint a;
-    public final nqb b;
-    public final /* synthetic */ int c;
+public final class k4b implements TextWatcher {
+    public boolean a;
+    public int b = 2;
+    public final /* synthetic */ EditTextBoldCursor c;
+    public final /* synthetic */ hz7 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ a61 h;
+    public final /* synthetic */ TextView n;
 
-    public k4b(int i, String str) {
-        this.c = i;
-        Paint paint = new Paint(1);
-        this.a = paint;
-        paint.setColor(xtb.p1(0.1f, i));
-        this.b = new nqb(str, 13.0f, ol.o());
+    public k4b(EditTextBoldCursor editTextBoldCursor, hz7 hz7Var, long j, boolean z, a61 a61Var, TextView textView) {
+        this.c = editTextBoldCursor;
+        this.d = hz7Var;
+        this.e = j;
+        this.f = z;
+        this.h = a61Var;
+        this.n = textView;
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        RectF rectF = ol.P;
-        rectF.set(f, (r12 - ol.M(20.0f)) / 2.0f, ol.M(12.0f) + f + this.b.c, (ol.M(20.0f) + r12) / 2.0f);
-        canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), this.a);
-        int i6 = this.c;
-        this.b.c(f + ol.M(6.0f), (i3 + i5) / 2.0f, 1.0f, i6, canvas);
+    /* JADX WARN: Removed duplicated region for block: B:15:0x0086  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x00ac  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x00be  */
+    @Override // android.text.TextWatcher
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void afterTextChanged(Editable editable) {
+        long j;
+        if (this.a) {
+            return;
+        }
+        try {
+            j = TextUtils.isEmpty(editable) ? 0L : Long.parseLong(editable.toString());
+            try {
+                if (j > yg7.s1(xgc.t0).l4.B2.f()) {
+                    this.a = true;
+                    EditTextBoldCursor editTextBoldCursor = this.c;
+                    j = yg7.s1(xgc.t0).l4.B2.f();
+                    editTextBoldCursor.setText(Long.toString(j));
+                    EditTextBoldCursor editTextBoldCursor2 = this.c;
+                    editTextBoldCursor2.setSelection(editTextBoldCursor2.getText().length());
+                    hz7 hz7Var = this.d;
+                    int i = -this.b;
+                    this.b = i;
+                    ol.B3(i, hz7Var, null);
+                }
+            } catch (Exception unused) {
+                this.a = true;
+                EditTextBoldCursor editTextBoldCursor3 = this.c;
+                long j2 = this.e;
+                editTextBoldCursor3.setText(j2 <= 0 ? "" : Long.toString(j2));
+                EditTextBoldCursor editTextBoldCursor4 = this.c;
+                editTextBoldCursor4.setSelection(editTextBoldCursor4.getText().length());
+                this.a = false;
+                if (!this.f) {
+                }
+                this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+                TextView textView = this.n;
+                if (j != 0) {
+                }
+            }
+        } catch (Exception unused2) {
+            j = 0;
+        }
+        this.a = false;
+        if (!this.f) {
+            this.h.setEnabled(j > 0);
+        }
+        this.d.c(this.c.isFocused(), !TextUtils.isEmpty(this.c.getText()));
+        TextView textView2 = this.n;
+        if (j != 0) {
+            textView2.animate().alpha(0.0f).start();
+            this.n.setText("");
+            return;
+        }
+        textView2.animate().alpha(1.0f).start();
+        this.n.setText("≈" + aj0.h().e((long) ((j / 1000.0d) * yg7.s1(xgc.t0).l4.C3.i), "USD"));
     }
 
-    @Override // android.text.style.ReplacementSpan
-    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
-        return (int) (ol.M(12.0f) + this.b.c);
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

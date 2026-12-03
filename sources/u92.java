@@ -16,15 +16,15 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class u92 extends Drawable {
     public final boolean a;
     public View b;
-    public int c = es7.d4;
+    public int c = ds7.d4;
     public final float d;
     public final ul e;
-    public final nl7 f;
+    public final ml7 f;
     public final TLRPC.WallPaper g;
     public boolean h;
     public boolean i;
@@ -45,12 +45,12 @@ public final class u92 extends Drawable {
             this.d = wallPaperSettings2.intensity / 100.0f;
         }
         if ((z3 || wallPaper.document == null) && (wallPaperSettings = wallPaper.settings) != null && wallPaperSettings.background_color != 0) {
-            nl7 nl7Var = new nl7();
-            this.f = nl7Var;
+            ml7 ml7Var = new ml7();
+            this.f = ml7Var;
             TLRPC.WallPaperSettings wallPaperSettings3 = wallPaper.settings;
-            nl7Var.p(true, wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
+            ml7Var.p(true, wallPaperSettings3.background_color, wallPaperSettings3.second_background_color, wallPaperSettings3.third_background_color, wallPaperSettings3.fourth_background_color);
             if (wallPaper.document != null) {
-                h14.o(ygc.t0, wallPaper.id, new ty1((Object) this, (Object) wallPaper, (byte) 7), wallPaper);
+                h14.o(xgc.t0, wallPaper.id, new ty1((Object) this, (Object) wallPaper, (byte) 7), wallPaper);
                 return;
             }
             return;
@@ -64,7 +64,7 @@ public final class u92 extends Drawable {
             StringBuilder sb = new StringBuilder();
             sb.append((int) (min / ol.p));
             sb.append("_");
-            l = dn9.l(sb, (int) (max / ol.p), "_wallpaper");
+            l = cn9.l(sb, (int) (max / ol.p), "_wallpaper");
         }
         StringBuilder sb2 = new StringBuilder(l + wallPaper.id);
         sb2.append(e(wallPaper.settings));
@@ -72,12 +72,12 @@ public final class u92 extends Drawable {
         Drawable b = b(wallPaper);
         String str = wallPaper.uploadingImage;
         if (str != null) {
-            ulVar.d0(dr5.g(str), sb3, b, null, wallPaper, 1);
+            ulVar.d0(cr5.g(str), sb3, b, null, wallPaper, 1);
             return;
         }
         TLRPC.Document document = wallPaper.document;
         if (document != null) {
-            ulVar.d0(dr5.b(document), sb3, b, null, wallPaper, 1);
+            ulVar.d0(cr5.b(document), sb3, b, null, wallPaper, 1);
         } else {
             ulVar.g0(b);
         }
@@ -107,7 +107,7 @@ public final class u92 extends Drawable {
             a = null;
             while (r2 < wallPaper.document.thumbs.size()) {
                 if (wallPaper.document.thumbs.get(r2) instanceof TLRPC.TL_photoStrippedSize) {
-                    a = new BitmapDrawable(cr5.B("b", wallPaper.document.thumbs.get(r2).bytes));
+                    a = new BitmapDrawable(br5.B("b", wallPaper.document.thumbs.get(r2).bytes));
                 }
                 r2++;
             }
@@ -116,21 +116,21 @@ public final class u92 extends Drawable {
             if (wallPaperSettings == null || wallPaperSettings.intensity < 0) {
                 a = a(new ColorDrawable(-16777216));
             } else if (wallPaperSettings.second_background_color == 0) {
-                a = a(new ColorDrawable(lo2.o(wallPaper.settings.background_color, es7.d4)));
+                a = a(new ColorDrawable(lo2.o(wallPaper.settings.background_color, ds7.d4)));
             } else {
                 int i = wallPaperSettings.third_background_color;
                 int i2 = wallPaperSettings.background_color;
                 if (i == 0) {
-                    a = a(new GradientDrawable(ve0.c(wallPaper.settings.rotation), new int[]{lo2.o(i2, es7.d4), lo2.o(wallPaper.settings.second_background_color, es7.d4)}));
+                    a = a(new GradientDrawable(ve0.c(wallPaper.settings.rotation), new int[]{lo2.o(i2, ds7.d4), lo2.o(wallPaper.settings.second_background_color, ds7.d4)}));
                 } else {
-                    int o = lo2.o(i2, es7.d4);
-                    int o2 = lo2.o(wallPaper.settings.second_background_color, es7.d4);
-                    int o3 = lo2.o(wallPaper.settings.third_background_color, es7.d4);
+                    int o = lo2.o(i2, ds7.d4);
+                    int o2 = lo2.o(wallPaper.settings.second_background_color, ds7.d4);
+                    int o3 = lo2.o(wallPaper.settings.third_background_color, ds7.d4);
                     int i3 = wallPaper.settings.fourth_background_color;
-                    int o4 = i3 != 0 ? lo2.o(i3, es7.d4) : 0;
-                    nl7 nl7Var = new nl7();
-                    nl7Var.p(true, o, o2, o3, o4);
-                    a = new BitmapDrawable(nl7Var.h);
+                    int o4 = i3 != 0 ? lo2.o(i3, ds7.d4) : 0;
+                    ml7 ml7Var = new ml7();
+                    ml7Var.p(true, o, o2, o3, o4);
+                    a = new BitmapDrawable(ml7Var.h);
                 }
             }
         }
@@ -159,9 +159,9 @@ public final class u92 extends Drawable {
 
     public final Drawable c(boolean z) {
         Drawable drawable;
-        nl7 nl7Var = this.f;
-        if (nl7Var != null) {
-            return nl7Var;
+        ml7 ml7Var = this.f;
+        if (ml7Var != null) {
+            return ml7Var;
         }
         ul ulVar = this.e;
         if (z && (drawable = ulVar.n0) != null) {
@@ -173,11 +173,11 @@ public final class u92 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        nl7 nl7Var = this.f;
-        if (nl7Var != null) {
-            nl7Var.setBounds(getBounds());
-            nl7Var.t = this.c;
-            nl7Var.draw(canvas);
+        ml7 ml7Var = this.f;
+        if (ml7Var != null) {
+            ml7Var.setBounds(getBounds());
+            ml7Var.t = this.c;
+            ml7Var.draw(canvas);
             return;
         }
         ul ulVar = this.e;
@@ -214,9 +214,9 @@ public final class u92 extends Drawable {
             this.i = false;
             ulVar.K();
         }
-        nl7 nl7Var = this.f;
-        if (nl7Var != null) {
-            nl7Var.l();
+        ml7 ml7Var = this.f;
+        if (ml7Var != null) {
+            ml7Var.l();
         }
     }
 
@@ -232,9 +232,9 @@ public final class u92 extends Drawable {
             this.i = false;
             ulVar.K();
         }
-        nl7 nl7Var = this.f;
-        if (nl7Var != null) {
-            nl7Var.m();
+        ml7 ml7Var = this.f;
+        if (ml7Var != null) {
+            ml7Var.m();
         }
     }
 

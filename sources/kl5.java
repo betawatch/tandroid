@@ -1,35 +1,37 @@
 // default package
 
-import j$.util.Objects;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class kl5 {
-    public final dr4 a;
-    public final String b;
-    public final String c;
+    public final jl5 a;
+    public final HashMap b;
+    public final ArrayList c;
+    public String d;
 
-    public kl5(dr4 dr4Var, String str, String str2) {
-        cr4 a = dr4Var.a();
-        a.a = null;
-        a.l = null;
-        this.a = new dr4(a);
-        this.b = str;
-        this.c = str2;
+    public kl5(jl5 jl5Var, String str, Uri uri, int i) {
+        this.a = jl5Var;
+        HashMap hashMap = new HashMap();
+        this.b = hashMap;
+        hashMap.put(str, uri);
+        this.d = str;
+        ArrayList arrayList = new ArrayList();
+        this.c = arrayList;
+        if (i != -1) {
+            arrayList.add(Integer.valueOf(i));
+        }
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof kl5)) {
-            return false;
-        }
-        kl5 kl5Var = (kl5) obj;
-        return this.a.equals(kl5Var.a) && Objects.equals(this.b, kl5Var.b) && Objects.equals(this.c, kl5Var.c);
+    public final us5 a() {
+        return us5.q(this.b.keySet());
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c);
+    public final Uri b() {
+        Uri uri = (Uri) this.b.get(this.d);
+        uri.getClass();
+        return uri;
     }
 }

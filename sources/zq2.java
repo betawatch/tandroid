@@ -3,7 +3,7 @@
 import java.util.AbstractMap;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class zq2 implements Iterator {
     public final /* synthetic */ byte a = 0;
@@ -54,7 +54,7 @@ public abstract class zq2 implements Iterator {
                     ig.b();
                     break;
                 } else if (!hasNext()) {
-                    v95.m();
+                    u95.m();
                     break;
                 } else {
                     int i = this.c;
@@ -70,7 +70,7 @@ public abstract class zq2 implements Iterator {
                     ig.b();
                     break;
                 } else if (!hasNext()) {
-                    v95.m();
+                    u95.m();
                     break;
                 } else {
                     int i3 = this.c;
@@ -86,7 +86,7 @@ public abstract class zq2 implements Iterator {
                     ig.b();
                     break;
                 } else if (!hasNext()) {
-                    v95.m();
+                    u95.m();
                     break;
                 } else {
                     int i5 = this.c;
@@ -111,7 +111,7 @@ public abstract class zq2 implements Iterator {
                     ig.b();
                     break;
                 } else {
-                    w2f.o("no calls to next() since the last call to remove()", this.d >= 0);
+                    v2f.o("no calls to next() since the last call to remove()", this.d >= 0);
                     this.b += 32;
                     int i = this.d;
                     Object obj = br2.w;
@@ -130,7 +130,7 @@ public abstract class zq2 implements Iterator {
                 } else {
                     int i4 = this.d;
                     if (!(i4 >= 0)) {
-                        knb.g("no calls to next() since the last call to remove()");
+                        jnb.g("no calls to next() since the last call to remove()");
                         break;
                     } else {
                         this.b = i3 + 32;
@@ -152,7 +152,7 @@ public abstract class zq2 implements Iterator {
                 } else {
                     int i7 = this.d;
                     if (!(i7 >= 0)) {
-                        knb.g("no calls to next() since the last call to remove()");
+                        jnb.g("no calls to next() since the last call to remove()");
                         break;
                     } else {
                         this.b = i6 + 32;

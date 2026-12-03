@@ -1,38 +1,128 @@
 // default package
 
+import android.app.Activity;
+import android.app.Fragment;
+import android.content.Intent;
+import android.content.IntentSender;
+import android.os.Bundle;
 import android.os.Parcel;
-import android.os.Parcelable;
+import android.util.Log;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qyd extends c4 {
-    public static final Parcelable.Creator<qyd> CREATOR = new a1e((byte) 15);
-    public final long a;
-    public final ii5[] b;
-    public final int c;
-    public final boolean d;
+public final class qyd extends Fragment {
+    public static final /* synthetic */ int d = 0;
+    public int a;
+    public nsd b;
+    public boolean c;
 
-    public qyd(long j, ii5[] ii5VarArr, int i, boolean z) {
-        this.a = j;
-        this.b = ii5VarArr;
-        this.d = z;
-        if (z) {
-            this.c = i;
+    public final void a(Task task) {
+        if (this.c) {
+            return;
+        }
+        int i = 1;
+        this.c = true;
+        Activity activity = getActivity();
+        activity.getFragmentManager().beginTransaction().remove(this).commit();
+        int i2 = this.a;
+        if (task == null) {
+            k80.b(activity, i2, 0, new Intent());
+            return;
+        }
+        int i3 = k80.b;
+        if (activity.isFinishing()) {
+            if (Log.isLoggable("AutoResolveHelper", 3)) {
+                Log.d("AutoResolveHelper", "Ignoring task result for, Activity is finishing.");
+                return;
+            }
+            return;
+        }
+        Exception exception = task.getException();
+        if (exception instanceof bj9) {
+            try {
+                ((bj9) exception).getStatus().c(activity, i2);
+                return;
+            } catch (IntentSender.SendIntentException e) {
+                if (Log.isLoggable("AutoResolveHelper", 6)) {
+                    Log.e("AutoResolveHelper", "Error starting pending intent!", e);
+                    return;
+                }
+                return;
+            }
+        }
+        Intent intent = new Intent();
+        if (task.isSuccessful()) {
+            t68 t68Var = (t68) task.getResult();
+            t68Var.getClass();
+            Parcel obtain = Parcel.obtain();
+            t68Var.writeToParcel(obtain, 0);
+            byte[] marshall = obtain.marshall();
+            obtain.recycle();
+            intent.putExtra("com.google.android.gms.wallet.PaymentData", marshall);
+            i = -1;
+        } else if (exception instanceof no) {
+            no noVar = (no) exception;
+            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(noVar.getStatusCode(), noVar.getMessage(), null, null));
         } else {
-            this.c = -1;
+            if (Log.isLoggable("AutoResolveHelper", 6)) {
+                Log.e("AutoResolveHelper", "Unexpected non API exception!", exception);
+            }
+            intent.putExtra("com.google.android.gms.common.api.AutoResolveHelper.status", new Status(8, "Unexpected non API exception when trying to deliver the task result to an activity!", null, null));
+        }
+        k80.b(activity, i2, i, intent);
+    }
+
+    @Override // android.app.Fragment
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        this.a = getArguments().getInt("requestCode");
+        if (k80.a != getArguments().getLong("initializationElapsedRealtime")) {
+            this.b = null;
+        } else {
+            this.b = (nsd) nsd.e.get(getArguments().getInt("resolveCallId"));
+        }
+        boolean z = false;
+        if (bundle != null && bundle.getBoolean("delivered")) {
+            z = true;
+        }
+        this.c = z;
+    }
+
+    @Override // android.app.Fragment
+    public final void onPause() {
+        super.onPause();
+        nsd nsdVar = this.b;
+        if (nsdVar == null || nsdVar.b != this) {
+            return;
+        }
+        nsdVar.b = null;
+    }
+
+    @Override // android.app.Fragment
+    public final void onResume() {
+        super.onResume();
+        nsd nsdVar = this.b;
+        if (nsdVar != null) {
+            nsdVar.b = this;
+            nsdVar.a();
+        } else {
+            if (Log.isLoggable("AutoResolveHelper", 5)) {
+                Log.w("AutoResolveHelper", "Sending canceled result for garbage collected task!");
+            }
+            a(null);
         }
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        w4f.o(parcel, 3, this.b, i);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        w4f.s(parcel, r);
+    @Override // android.app.Fragment
+    public final void onSaveInstanceState(Bundle bundle) {
+        super.onSaveInstanceState(bundle);
+        bundle.putBoolean("delivered", this.c);
+        nsd nsdVar = this.b;
+        if (nsdVar == null || nsdVar.b != this) {
+            return;
+        }
+        nsdVar.b = null;
     }
 }

@@ -1,66 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class gc8 {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public String e;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class gc8 implements zo7, oj {
+    public final /* synthetic */ qc8 a;
 
-    public final String a(String str, String str2, String str3) {
-        StringBuilder sb = new StringBuilder(20);
-        boolean z = false;
-        int i = 0;
-        boolean z2 = false;
-        boolean z3 = false;
-        for (int i2 = 0; i2 < this.e.length(); i2++) {
-            char charAt = this.e.charAt(i2);
-            if (charAt != '#') {
-                if (charAt != '(') {
-                    if (charAt == 'c') {
-                        if (str2 != null) {
-                            sb.append(str2);
-                        }
-                        z = true;
-                    } else if (charAt == 'n') {
-                        if (str3 != null) {
-                            sb.append(str3);
-                        }
-                        z2 = true;
-                    }
-                } else if (i < str.length()) {
-                    z3 = true;
-                }
-                if (charAt == ' ' && i2 > 0) {
-                    int i3 = i2 - 1;
-                    if (this.e.charAt(i3) == 'n') {
-                        if (str3 == null) {
-                        }
-                    }
-                    if (this.e.charAt(i3) == 'c' && str2 == null) {
-                    }
-                }
-                if (i < str.length() || (z3 && charAt == ')')) {
-                    sb.append(this.e.substring(i2, i2 + 1));
-                    if (charAt == ')') {
-                        z3 = false;
-                    }
-                }
-            } else if (i < str.length()) {
-                int i4 = i + 1;
-                sb.append(str.substring(i, i4));
-                i = i4;
-            } else if (z3) {
-                sb.append(" ");
-            }
-        }
-        if (str2 != null && !z) {
-            sb.insert(0, str2.concat(" "));
-        } else if (str3 != null && !z2) {
-            sb.insert(0, str3);
-        }
-        return sb.toString();
+    public /* synthetic */ gc8(qc8 qc8Var) {
+        this.a = qc8Var;
+    }
+
+    @Override // oj
+    public final void y(int i, int i2, boolean z) {
+        qc8 qc8Var = this.a;
+        qc8Var.A1.b(qc8Var.D1, z, i, 0L);
+        qc8Var.dismiss();
     }
 }

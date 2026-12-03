@@ -19,7 +19,7 @@ import org.webrtc.EglThread;
 import org.webrtc.GlUtil;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public class EglRenderer implements VideoSink {
     private static final UUID EMPTY_UUID = new UUID(0, 0);
@@ -58,17 +58,17 @@ public class EglRenderer implements VideoSink {
     private final Object threadLock;
     private boolean usePresentationTimeStamp;
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     public interface ErrorCallback {
         void onGlOutOfMemory();
     }
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     public interface FrameListener {
         void onFrame(Bitmap bitmap);
     }
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     private static class FrameListenerAndParams {
         public final boolean applyFpsReduction;
         public final RendererCommon.GlDrawer drawer;
@@ -83,7 +83,7 @@ public class EglRenderer implements VideoSink {
         }
     }
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     public interface RenderListener {
         void onRender(long j);
     }
@@ -125,7 +125,7 @@ public class EglRenderer implements VideoSink {
     }
 
     private String averageTimeAsString(long j, int i) {
-        return i <= 0 ? "NA" : ny6.p(new StringBuilder(), (j / i) / 1000, " us");
+        return i <= 0 ? "NA" : my6.p(new StringBuilder(), (j / i) / 1000, " us");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -654,7 +654,7 @@ public class EglRenderer implements VideoSink {
         createEglSurfaceInternal(surfaceTexture);
     }
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     private class EglSurfaceCreation implements Runnable {
         private Object surface;
 

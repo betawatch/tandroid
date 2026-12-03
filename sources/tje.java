@@ -1,9 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public interface tje {
-    dme zzb(Class cls);
+import java.util.Comparator;
 
-    boolean zzc(Class cls);
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class tje implements Comparator {
+    public static final tje a;
+    public static final /* synthetic */ tje[] b;
+
+    static {
+        tje tjeVar = new tje("INSTANCE", 0);
+        a = tjeVar;
+        b = new tje[]{tjeVar};
+    }
+
+    public static tje[] values() {
+        return (tje[]) b.clone();
+    }
+
+    @Override // java.util.Comparator
+    public final /* bridge */ /* synthetic */ int compare(Object obj, Object obj2) {
+        byte[] bArr = (byte[]) obj;
+        byte[] bArr2 = (byte[]) obj2;
+        int min = Math.min(bArr.length, bArr2.length);
+        for (int i = 0; i < min; i++) {
+            int i2 = (bArr[i] & 255) - (bArr2[i] & 255);
+            if (i2 != 0) {
+                return i2;
+            }
+        }
+        return bArr.length - bArr2.length;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "UnsignedBytes.lexicographicalComparator() (pure Java version)";
+    }
 }

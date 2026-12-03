@@ -20,15 +20,15 @@ import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class yz1 extends zv3 {
     public zb1 f2;
     public final /* synthetic */ ChatActivityEnterView g2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yz1(ChatActivityEnterView chatActivityEnterView, Context context, stb stbVar) {
-        super(context, stbVar);
+    public yz1(ChatActivityEnterView chatActivityEnterView, Context context, rtb rtbVar) {
+        super(context, rtbVar);
         this.g2 = chatActivityEnterView;
     }
 
@@ -60,24 +60,24 @@ public abstract class yz1 extends zv3 {
             return;
         }
         byte b = 0;
-        ls6 ls6Var = (ls6) arrayList.get(0);
+        ks6 ks6Var = (ks6) arrayList.get(0);
         if (chatActivityEnterView.o3) {
             ol.u1(this);
             ol.e3(new wz1(this, arrayList, file, b), 100L);
         } else {
             PhotoViewer.r0().T1(null, bw1Var, chatActivityEnterView.K4);
-            PhotoViewer.r0().o1(arrayList, 0, 2, false, new xz1(this, ls6Var, file), chatActivityEnterView.E3);
+            PhotoViewer.r0().o1(arrayList, 0, 2, false, new xz1(this, ks6Var, file), chatActivityEnterView.E3);
         }
     }
 
-    public final void M(co4 co4Var, boolean z, int i, int i2) {
-        t87 threadMessage;
-        t87 threadMessage2;
+    public final void M(bo4 bo4Var, boolean z, int i, int i2) {
+        s87 threadMessage;
+        s87 threadMessage2;
         ChatActivityEnterView chatActivityEnterView = this.g2;
         bw1 bw1Var = chatActivityEnterView.E3;
-        ta7 ta7Var = chatActivityEnterView.M0;
-        if (ta7Var != null) {
-            ta7Var.f(true);
+        sa7 sa7Var = chatActivityEnterView.M0;
+        if (sa7Var != null) {
+            sa7Var.f(true);
             chatActivityEnterView.M0 = null;
         }
         qv1 qv1Var = chatActivityEnterView.K3;
@@ -85,21 +85,21 @@ public abstract class yz1 extends zv3 {
             bw1Var.uc();
             return;
         }
-        cu5 cu5Var = (cu5) co4Var.b;
-        boolean hasMimeType = cu5Var.getDescription().hasMimeType("image/gif");
+        bu5 bu5Var = (bu5) bo4Var.b;
+        boolean hasMimeType = bu5Var.getDescription().hasMimeType("image/gif");
         k5 k5Var = chatActivityEnterView.S;
         if (hasMimeType) {
-            Uri f = cu5Var.f();
+            Uri f = bu5Var.f();
             long j = chatActivityEnterView.F3;
-            t87 t87Var = chatActivityEnterView.I3;
+            s87 s87Var = chatActivityEnterView.I3;
             threadMessage2 = chatActivityEnterView.getThreadMessage();
-            dda.S(k5Var, null, null, f, null, "image/gif", j, t87Var, threadMessage2, null, chatActivityEnterView.K3, z, co4Var, bw1Var != null ? bw1Var.X6() : null);
+            cda.S(k5Var, null, null, f, null, "image/gif", j, s87Var, threadMessage2, null, chatActivityEnterView.K3, z, bo4Var, bw1Var != null ? bw1Var.X6() : null);
         } else {
-            Uri f2 = cu5Var.f();
+            Uri f2 = bu5Var.f();
             long j2 = chatActivityEnterView.F3;
-            t87 t87Var2 = chatActivityEnterView.I3;
+            s87 s87Var2 = chatActivityEnterView.I3;
             threadMessage = chatActivityEnterView.getThreadMessage();
-            dda.X(k5Var, f2, j2, t87Var2, threadMessage, co4Var, null, z, 0, bw1Var != null ? bw1Var.X6() : null);
+            cda.X(k5Var, f2, j2, s87Var2, threadMessage, bo4Var, null, z, 0, bw1Var != null ? bw1Var.X6() : null);
         }
         zz1 zz1Var = chatActivityEnterView.O3;
         if (zz1Var != null) {
@@ -201,7 +201,7 @@ public abstract class yz1 extends zv3 {
     }
 
     @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final stb getResourcesProvider() {
+    public final rtb getResourcesProvider() {
         return this.g2.K4;
     }
 
@@ -230,9 +230,9 @@ public abstract class yz1 extends zv3 {
             } else {
                 ww3.b(editorInfo, new String[]{"image/gif", "image/*", "image/jpg", "image/png", "image/webp"});
             }
-            return pwe.a(onCreateInputConnection, editorInfo, new re1((Object) this, (byte) 14));
+            return owe.a(onCreateInputConnection, editorInfo, new re1((Object) this, (byte) 14));
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ue4.g(th, true);
             return onCreateInputConnection;
         }
     }
@@ -263,7 +263,7 @@ public abstract class yz1 extends zv3 {
 
     @Override // dw3, android.widget.TextView
     public final void onSelectionChanged(int i, int i2) {
-        cy5 cy5Var;
+        by5 by5Var;
         vy1 vy1Var;
         super.onSelectionChanged(i, i2);
         ChatActivityEnterView chatActivityEnterView = this.g2;
@@ -278,10 +278,10 @@ public abstract class yz1 extends zv3 {
                 vx1Var.x = z;
                 vx1Var.invalidate();
             }
-            if (z || (cy5Var = chatActivityEnterView.y7) == null) {
+            if (z || (by5Var = chatActivityEnterView.y7) == null) {
                 return;
             }
-            cy5Var.v();
+            by5Var.v();
             chatActivityEnterView.y7 = null;
         }
     }
@@ -388,7 +388,7 @@ public abstract class yz1 extends zv3 {
             try {
                 return super.onTouchEvent(motionEvent);
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         return false;
@@ -412,9 +412,9 @@ public abstract class yz1 extends zv3 {
     @Override // dw3
     public void setOffsetY(float f) {
         super.setOffsetY(f);
-        psa psaVar = this.g2.b2;
-        if (psaVar.getForeground() != null) {
-            psaVar.invalidateDrawable(psaVar.getForeground());
+        osa osaVar = this.g2.b2;
+        if (osaVar.getForeground() != null) {
+            osaVar.invalidateDrawable(osaVar.getForeground());
         }
     }
 }

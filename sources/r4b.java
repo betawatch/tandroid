@@ -1,192 +1,78 @@
 // default package
 
 import android.content.Context;
+import android.text.SpannableString;
 import android.text.TextUtils;
-import android.widget.FrameLayout;
+import android.view.View;
 import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class r4b extends lz0 implements as7 {
-    public final hi2 O1;
-    public final FrameLayout P1;
-    public final TLRPC.User Q1;
-    public final Runnable R1;
-    public lfc S1;
-    public boolean T1;
+public final class r4b extends aec {
+    public static final /* synthetic */ int b = 0;
 
-    public r4b(Context context, stb stbVar, TLRPC.User user, Runnable runnable) {
-        super(context, null, false, false, stbVar);
-        this.Q1 = user;
-        this.R1 = runnable;
-        this.q1 = 0.2f;
-        es7.f(this.a).b(this, es7.x3);
-        es7.f(this.a).b(this, es7.z3);
-        F();
-        mc9 mc9Var = this.j1;
-        int i = this.s0;
-        final byte b = 0;
-        mc9Var.setPadding(i, 0, i, 0);
-        this.j1.setOnItemClickListener(new d99(this, (byte) 12));
-        yd3 yd3Var = new yd3();
-        yd3Var.m = false;
-        yd3Var.C = false;
-        yd3Var.o(j63.h);
-        yd3Var.n(350L);
-        this.j1.setItemAnimator(yd3Var);
-        p0(xtb.i5);
-        hi2 hi2Var = new hi2(context, stbVar, (byte) 6);
-        this.O1 = hi2Var;
-        ((TextView) hi2Var.c).setText(pf6.M0(2131749370, null));
-        na6 na6Var = (na6) hi2Var.d;
-        final byte b2 = 1;
-        na6Var.setText(TextUtils.concat(ol.T2(pf6.a0(null, null, 2131749372, mhc.l(user))), " ", ol.E2(ol.Q2(pf6.M0(2131749371, null).replace(' ', (char) 160), new Runnable(this) { // from class: q4b
-            public final /* synthetic */ r4b b;
+    static {
+        aec.h(new r4b());
+    }
 
-            {
-                this.b = this;
-            }
+    public static bec i(int i, int i2, TL_stars.TL_starsTopupOption tL_starsTopupOption) {
+        bec L = bec.L(r4b.class);
+        L.d = i;
+        L.A = i2;
+        long j = tL_starsTopupOption.stars;
+        L.C = j;
+        L.m = of6.H(' ', "StarsCount", (int) j);
+        L.n = tL_starsTopupOption.loadingStorePrice ? null : aj0.h().e(tL_starsTopupOption.amount, tL_starsTopupOption.currency);
+        L.H = tL_starsTopupOption;
+        return L;
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                e eVar;
-                byte b3 = b;
-                r4b r4bVar = this.b;
-                switch (b3) {
-                    case 0:
-                        owa owaVar = new owa(r4bVar.getContext());
-                        if (!ol.P1() && !ol.t1(r4bVar.f1) && (eVar = r4bVar.f1) != null) {
-                            owaVar.U(eVar);
-                        }
-                        owaVar.show();
-                        break;
-                    default:
-                        k11.u(r4bVar.getContext(), pf6.M0(2131744609, null));
-                        break;
-                }
-            }
-        }), true)));
-        na6Var.setMaxWidth(fk5.a(na6Var.getText(), na6Var.getPaint()) + 1);
-        this.k1.setTitle(E0());
-        oc0 oc0Var = new oc0((stb) null);
-        oc0Var.q(user);
-        ((af0) hi2Var.b).g(user, oc0Var);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.P1 = frameLayout;
-        na6 na6Var2 = new na6(context, stbVar);
-        frameLayout.setPadding(0, ol.M(11.0f), 0, ol.M(11.0f));
-        na6Var2.setTextSize(1, 12.0f);
-        vub.X(na6Var2, xtb.B6, stbVar);
-        vub.G(na6Var2, xtb.Xc, stbVar);
-        na6Var2.setText(ol.O2(pf6.M0(2131744610, null), -1, 0, new Runnable(this) { // from class: q4b
-            public final /* synthetic */ r4b b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // java.lang.Runnable
-            public final void run() {
-                e eVar;
-                byte b3 = b2;
-                r4b r4bVar = this.b;
-                switch (b3) {
-                    case 0:
-                        owa owaVar = new owa(r4bVar.getContext());
-                        if (!ol.P1() && !ol.t1(r4bVar.f1) && (eVar = r4bVar.f1) != null) {
-                            owaVar.U(eVar);
-                        }
-                        owaVar.show();
-                        break;
-                    default:
-                        k11.u(r4bVar.getContext(), pf6.M0(2131744609, null));
-                        break;
-                }
-            }
-        }, null));
-        na6Var2.setGravity(17);
-        na6Var2.setMaxWidth(fk5.a(na6Var2.getText(), na6Var2.getPaint()));
-        frameLayout.addView(na6Var2, tye.e(-2, -1, 17));
-        vub.h(xtb.h5, stbVar, frameLayout);
-        this.b.addView(new mm4(getContext()), tye.c(-1.0f, -1));
-        lfc lfcVar = this.S1;
-        if (lfcVar != null) {
-            lfcVar.O(false);
+    @Override // aec
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        s4b s4bVar = (s4b) view;
+        int i = becVar.A;
+        CharSequence charSequence = becVar.m;
+        CharSequence charSequence2 = becVar.n;
+        un unVar = s4bVar.e;
+        TextView textView = s4bVar.d;
+        boolean equals = TextUtils.equals(textView.getText(), charSequence);
+        s4bVar.n = i;
+        if (!equals) {
+            s4bVar.r.e(true, i);
         }
-    }
-
-    @Override // lz0
-    public final lc9 B0(mc9 mc9Var) {
-        lfc lfcVar = new lfc(this.j1, getContext(), this.a, 0, true, new rn8(this, (byte) 26), this.H0);
-        this.S1 = lfcVar;
-        return lfcVar;
-    }
-
-    @Override // ky0
-    public final void E() {
-        super.E();
-        es7.f(this.a).n(this, es7.x3);
-        es7.f(this.a).n(this, es7.z3);
-    }
-
-    @Override // lz0
-    public final CharSequence E0() {
-        hi2 hi2Var = this.O1;
-        if (hi2Var == null) {
-            return null;
-        }
-        return ((TextView) hi2Var.c).getText();
-    }
-
-    public final void T0(cec cecVar, long j, Boolean bool, String str) {
-        Runnable runnable;
-        if (getContext() != null) {
-            if ((bool.booleanValue() || str != null) && (runnable = this.R1) != null) {
-                runnable.run();
+        textView.setText(charSequence);
+        if (charSequence2 == null) {
+            if (s4bVar.f == null) {
+                SpannableString spannableString = new SpannableString("x");
+                s4bVar.f = spannableString;
+                spannableString.setSpan(new xe6(ol.M(55.0f), unVar), 0, s4bVar.f.length(), 33);
             }
-            super.dismiss();
-            e S = LaunchActivity.S();
-            v56 v56Var = LaunchActivity.H1.w0;
-            if (S != null) {
-                if (!bool.booleanValue()) {
-                    if (str != null) {
-                        b41.b0(S).Q(R.raw.error, 36, pf6.a0(null, null, 2131743519, str)).j();
-                    }
-                } else {
-                    t31 L = b41.b0(S).L(R.raw.stars_send, pf6.M0(2131744743, null), ol.T2(pf6.G((int) cecVar.C, "StarsGiftSentPopupInfo", mhc.l(this.Q1))), pf6.M0(2131743190, null), new q37((byte) 5, j));
-                    L.j = 5000;
-                    L.k(true);
-                    if (v56Var != null) {
-                        v56Var.c(true);
-                    }
-                    c3b.v(this.a, false).Q(true);
-                }
-            }
+            charSequence2 = s4bVar.f;
         }
+        unVar.setText(charSequence2);
+        float f = of6.a0 ? -1.0f : 1.0f;
+        if (equals) {
+            textView.animate().translationX(f * (i - 1) * ol.M(2.66f)).setDuration(320L).setInterpolator(j63.h).start();
+        } else {
+            textView.setTranslationX(f * (i - 1) * ol.M(2.66f));
+        }
+        s4bVar.h = z;
+        s4bVar.invalidate();
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        lfc lfcVar;
-        if ((i == es7.x3 || i == es7.z3) && (lfcVar = this.S1) != null) {
-            lfcVar.O(true);
-        }
+    @Override // aec
+    public final boolean c(bec becVar, bec becVar2) {
+        return becVar.A == becVar2.A && becVar.d == becVar2.d && TextUtils.equals(becVar.n, becVar2.n);
     }
 
-    @Override // ky0, android.app.Dialog
-    public final void show() {
-        ns1 ns1Var;
-        e Q = LaunchActivity.Q();
-        if (Q instanceof bw1) {
-            bw1 bw1Var = (bw1) Q;
-            if (bw1Var.X7() && (ns1Var = bw1Var.a0) != null) {
-                ns1Var.V();
-            }
-        }
-        super.show();
+    @Override // aec
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new s4b(context, rtbVar);
+    }
+
+    @Override // aec
+    public final boolean e(bec becVar, bec becVar2) {
+        return becVar.d == becVar2.d;
     }
 }

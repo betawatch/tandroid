@@ -4,19 +4,19 @@ import java.io.Serializable;
 import java.util.Iterator;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class v83 extends xy2 {
     public Serializable a;
     public Iterator b;
     public /* synthetic */ Object c;
-    public final /* synthetic */ kqf d;
+    public final /* synthetic */ jqf d;
     public int e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v83(kqf kqfVar, xy2 xy2Var) {
+    public v83(jqf jqfVar, xy2 xy2Var) {
         super(xy2Var);
-        this.d = kqfVar;
+        this.d = jqfVar;
     }
 
     @Override // ng0

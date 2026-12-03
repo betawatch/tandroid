@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Wallet.WalletEngine2;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cj3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -47,27 +47,27 @@ public final /* synthetic */ class cj3 implements Runnable {
                 break;
             case 1:
                 Context context = (Context) obj6;
-                stb stbVar = (stb) obj5;
-                yg9 yg9Var = new yg9(context, stbVar, this.b, (byte[]) obj4);
-                yg9Var.D0((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj7);
-                yg9Var.q1 = new sg9((Runnable) obj3, (b41) obj2, context, stbVar, (Runnable) obj);
-                yg9Var.show();
+                rtb rtbVar = (rtb) obj5;
+                xg9 xg9Var = new xg9(context, rtbVar, this.b, (byte[]) obj4);
+                xg9Var.D0((TLRPC.TL_channels_sponsoredMessageReportResultChooseOption) obj7);
+                xg9Var.q1 = new rg9((Runnable) obj3, (b41) obj2, context, rtbVar, (Runnable) obj);
+                xg9Var.show();
                 break;
             case 2:
-                q0b q0bVar = (q0b) obj7;
+                p0b p0bVar = (p0b) obj7;
                 TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) obj3;
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 CharSequence charSequence = (CharSequence) obj;
-                q0bVar.getClass();
+                p0bVar.getClass();
                 ((j11) obj4).c(false);
                 ((pd) obj6).dismiss();
                 if (!(((TLObject) obj5) instanceof TLRPC.TL_payments_paymentResult)) {
                     if (tL_error != null) {
                         if (!"BALANCE_TOO_LOW".equalsIgnoreCase(tL_error.text)) {
-                            q0bVar.j().g0(tL_error, false);
+                            p0bVar.j().g0(tL_error, false);
                             break;
                         } else {
-                            new v4b(q0bVar.getContext(), q0bVar.H0, this.b, 16, null, new kca((Object) q0bVar, (Object) charSequence, (byte) 25), 0L).show();
+                            new u4b(p0bVar.getContext(), p0bVar.H0, this.b, 16, null, new jca((Object) p0bVar, (Object) charSequence, (byte) 25), 0L).show();
                             break;
                         }
                     }
@@ -80,33 +80,33 @@ public final /* synthetic */ class cj3 implements Runnable {
                         }
                         i++;
                     }
-                    TL_stars.SavedStarGift savedStarGift = q0bVar.w2;
-                    q0bVar.j2(tL_starGiftUnique, savedStarGift != null ? savedStarGift.refunded : false, null, null);
-                    ol.d3(new kca((Object) q0bVar, (Object) tL_starGiftUnique, (byte) 24));
+                    TL_stars.SavedStarGift savedStarGift = p0bVar.w2;
+                    p0bVar.j2(tL_starGiftUnique, savedStarGift != null ? savedStarGift.refunded : false, null, null);
+                    ol.d3(new jca((Object) p0bVar, (Object) tL_starGiftUnique, (byte) 24));
                     break;
                 }
                 break;
             case 3:
-                zac zacVar = (zac) obj7;
-                t87 t87Var = (t87) obj6;
+                yac yacVar = (yac) obj7;
+                s87 s87Var = (s87) obj6;
                 t21 t21Var = (t21) obj2;
-                zacVar.getClass();
-                TLRPC.Message message = t87Var.k;
+                yacVar.getClass();
+                TLRPC.Message message = s87Var.k;
                 message.translatedToLanguage = (String) obj5;
-                message.translatedText = p9c.G0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
-                zacVar.getMessagesStorage().Z1(t21Var.a, t87Var.k);
-                zacVar.M.remove(t21Var);
-                ol.e3((pf8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
+                message.translatedText = o9c.G0((TLRPC.TL_textWithEntities) obj4, (TLRPC.TL_textWithEntities) obj3);
+                yacVar.getMessagesStorage().Z1(t21Var.a, s87Var.k);
+                yacVar.M.remove(t21Var);
+                ol.e3((of8) obj, Math.max(0L, 400 - (System.currentTimeMillis() - this.b)));
                 break;
             default:
-                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (lic) obj);
+                ((WalletEngine2) obj7).lambda$prepareSend$53((byte[]) obj6, (String) obj5, this.b, (byte[]) obj4, (byte[]) obj3, (String) obj2, (kic) obj);
                 break;
         }
     }
 
-    public /* synthetic */ cj3(q0b q0bVar, j11 j11Var, pd pdVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
+    public /* synthetic */ cj3(p0b p0bVar, j11 j11Var, pd pdVar, TLObject tLObject, TL_stars.TL_starGiftUnique tL_starGiftUnique, TLRPC.TL_error tL_error, long j, CharSequence charSequence) {
         this.a = (byte) 2;
-        this.c = q0bVar;
+        this.c = p0bVar;
         this.f = j11Var;
         this.d = pdVar;
         this.e = tLObject;
@@ -116,15 +116,15 @@ public final /* synthetic */ class cj3 implements Runnable {
         this.r = charSequence;
     }
 
-    public /* synthetic */ cj3(zac zacVar, t87 t87Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, t21 t21Var, pf8 pf8Var, long j) {
+    public /* synthetic */ cj3(yac yacVar, s87 s87Var, String str, TLRPC.TL_textWithEntities tL_textWithEntities, TLRPC.TL_textWithEntities tL_textWithEntities2, t21 t21Var, of8 of8Var, long j) {
         this.a = (byte) 3;
-        this.c = zacVar;
-        this.d = t87Var;
+        this.c = yacVar;
+        this.d = s87Var;
         this.e = str;
         this.f = tL_textWithEntities;
         this.h = tL_textWithEntities2;
         this.n = t21Var;
-        this.r = pf8Var;
+        this.r = of8Var;
         this.b = j;
     }
 

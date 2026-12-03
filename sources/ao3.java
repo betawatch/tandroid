@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ao3 {
     public static final zn3 c = new zn3(null, 0, null, true);
@@ -16,7 +16,7 @@ public final class ao3 {
     public ao3(int i) {
         this.a = i;
         try {
-            zg7.s1(i).Q1().b();
+            yg7.s1(i).Q1().b();
         } catch (Exception unused) {
         }
     }
@@ -56,7 +56,7 @@ public final class ao3 {
 
     public final ArrayList c() {
         ArrayList arrayList = new ArrayList();
-        ArrayList arrayList2 = zg7.s1(this.a).Q1().b;
+        ArrayList arrayList2 = yg7.s1(this.a).Q1().b;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {

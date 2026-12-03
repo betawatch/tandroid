@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class kj2 implements ky9 {
+public final class kj2 implements jy9 {
     public final lj2 a;
-    public final iy9 b;
+    public final hy9 b;
     public final int c;
     public boolean d;
     public final /* synthetic */ lj2 e;
 
-    public kj2(lj2 lj2Var, lj2 lj2Var2, iy9 iy9Var, int i) {
+    public kj2(lj2 lj2Var, lj2 lj2Var2, hy9 hy9Var, int i) {
         this.e = lj2Var;
         this.a = lj2Var2;
-        this.b = iy9Var;
+        this.b = hy9Var;
         this.c = i;
     }
 
-    @Override // ky9
+    @Override // jy9
     public final int a() {
         return 0;
     }
@@ -33,48 +33,48 @@ public final class kj2 implements ky9 {
         this.d = true;
     }
 
-    @Override // ky9
+    @Override // jy9
     public final boolean i() {
         lj2 lj2Var = this.e;
         return !lj2Var.y() && this.b.A(lj2Var.S);
     }
 
-    @Override // ky9
+    @Override // jy9
     public final int m(long j) {
         lj2 lj2Var = this.e;
         if (lj2Var.y()) {
             return 0;
         }
         boolean z = lj2Var.S;
-        iy9 iy9Var = this.b;
-        int x = iy9Var.x(j, z);
+        hy9 hy9Var = this.b;
+        int x = hy9Var.x(j, z);
         nh0 nh0Var = lj2Var.M;
         if (nh0Var != null) {
-            x = Math.min(x, nh0Var.d(this.c + 1) - iy9Var.v());
+            x = Math.min(x, nh0Var.d(this.c + 1) - hy9Var.v());
         }
-        iy9Var.L(x);
+        hy9Var.L(x);
         if (x > 0) {
             b();
         }
         return x;
     }
 
-    @Override // ky9
-    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+    @Override // jy9
+    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
         lj2 lj2Var = this.e;
         if (lj2Var.y()) {
             return -3;
         }
         nh0 nh0Var = lj2Var.M;
-        iy9 iy9Var = this.b;
-        if (nh0Var != null && nh0Var.d(this.c + 1) <= iy9Var.v()) {
+        hy9 hy9Var = this.b;
+        if (nh0Var != null && nh0Var.d(this.c + 1) <= hy9Var.v()) {
             return -3;
         }
         b();
-        return iy9Var.F(em4Var, rb3Var, i, lj2Var.S);
+        return hy9Var.F(dm4Var, rb3Var, i, lj2Var.S);
     }
 
-    @Override // ky9
+    @Override // jy9
     public final void g() {
     }
 }

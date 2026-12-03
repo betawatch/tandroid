@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class wa5 extends yd3 {
-    public final /* synthetic */ ed5 F;
+import androidx.recyclerview.widget.RecyclerView;
 
-    public wa5(ed5 ed5Var) {
-        this.F = ed5Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class wa5 extends ed9 {
+    public final /* synthetic */ dd5 a;
+
+    public wa5(dd5 dd5Var) {
+        this.a = dd5Var;
     }
 
-    @Override // yd3
-    public final void P(pd9 pd9Var) {
-        ed5 ed5Var = this.F;
-        ed5Var.F1.invalidate();
-        ed5Var.P3.invalidate();
-        ed5Var.b.invalidate();
-        ed5Var.A1();
+    @Override // ed9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        dd5 dd5Var = this.a;
+        dd5Var.b.invalidate();
+        dd5Var.P3.invalidate();
     }
 }

@@ -13,7 +13,7 @@ import android.view.View;
 import android.view.ViewConfiguration;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class zb1 {
     public static final int[] p = {R.attr.state_enabled, R.attr.state_pressed};
@@ -50,7 +50,7 @@ public final class zb1 {
         Paint paint3 = new Paint(1);
         paint3.setFilterBitmap(true);
         paint3.setColor(-1);
-        eg0 eg0Var = new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{xtb.w0(null, xtb.i6, false) & 436207615}), null, new yb1(this, paint3));
+        eg0 eg0Var = new eg0(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{wtb.w0(null, wtb.i6, false) & 436207615}), null, new yb1(this, paint3));
         this.e = eg0Var;
         eg0Var.setCallback(view);
     }

@@ -2,81 +2,28 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class vq8 extends mc9 {
-    public final Paint f3;
-    private Path g3;
-    public final /* synthetic */ yq8 h3;
+public final class vq8 extends kr8 {
+    public final /* synthetic */ wq8 O;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vq8(yq8 yq8Var, Context context) {
-        super(context, null);
-        this.h3 = yq8Var;
-        Paint paint = new Paint(1);
-        this.f3 = paint;
-        paint.setColor(xtb.w0(null, xtb.h5, false));
-        this.g3 = new Path();
+    public vq8(wq8 wq8Var, Context context) {
+        super(context);
+        this.O = wq8Var;
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // kr8, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        this.g3.rewind();
-        RectF rectF = ol.P;
-        rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-        this.g3.addRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), Path.Direction.CW);
-        int w0 = xtb.w0(null, xtb.h5, false);
-        Paint paint = this.f3;
-        paint.setColor(w0);
-        canvas.drawPath(this.g3, paint);
-        canvas.save();
-        canvas.clipPath(this.g3);
+        xq8 xq8Var = this.O.d;
+        if (this.r.getVisibility() == 0) {
+            RectF rectF = ol.P;
+            rectF.set(r1.getLeft(), r1.getTop(), r1.getRight(), r1.getBottom());
+            xq8Var.n.o0.d(0, 0.0f, 0, getMeasuredWidth(), -this.n.h, xq8Var.n.P);
+            canvas.drawRoundRect(rectF, ol.M(6.0f), ol.M(6.0f), xq8Var.n.o0.f);
+        }
         super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // mc9, android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
-        }
-        return super.dispatchTouchEvent(motionEvent);
-    }
-
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (this.h3.n.r0 >= 1.0f) {
-            return false;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
-    }
-
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        PremiumPreviewFragment premiumPreviewFragment = this.h3.n;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            ArrayList arrayList = premiumPreviewFragment.d;
-            if (i5 >= arrayList.size()) {
-                premiumPreviewFragment.P = i6;
-                return;
-            }
-            premiumPreviewFragment.N.a((ar8) arrayList.get(i5), false);
-            premiumPreviewFragment.N.measure(View.MeasureSpec.makeMeasureSpec(i, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            ((ar8) arrayList.get(i5)).h = i6;
-            i6 += premiumPreviewFragment.N.getMeasuredHeight();
-            i5++;
-        }
     }
 }

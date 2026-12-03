@@ -19,20 +19,20 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class sc3 implements kt3 {
     public final List a;
     public final e84 b;
     public final aj2 c;
-    public final ls9 d;
+    public final ks9 d;
     public final boolean e;
     public final boolean f;
     public final HashMap g;
     public final bz2 h;
-    public final rdf i;
-    public final ol8 j;
-    public final qk4 k;
+    public final qdf i;
+    public final nl8 j;
+    public final pk4 k;
     public final UUID l;
     public final Looper m;
     public final d1 n;
@@ -41,18 +41,18 @@ public final class sc3 implements kt3 {
     public int q;
     public HandlerThread r;
     public qc3 s;
-    public gu4 t;
+    public fu4 t;
     public jt3 u;
     public byte[] v;
     public byte[] w;
     public c84 x;
-    public gj4 y;
+    public fj4 y;
     public d84 z;
 
-    public sc3(UUID uuid, e84 e84Var, aj2 aj2Var, ls9 ls9Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, qk4 qk4Var, Looper looper, rdf rdfVar, ol8 ol8Var) {
+    public sc3(UUID uuid, e84 e84Var, aj2 aj2Var, ks9 ks9Var, List list, boolean z, boolean z2, byte[] bArr, HashMap hashMap, pk4 pk4Var, Looper looper, qdf qdfVar, nl8 nl8Var) {
         this.l = uuid;
         this.c = aj2Var;
-        this.d = ls9Var;
+        this.d = ks9Var;
         this.b = e84Var;
         this.e = z;
         this.f = z2;
@@ -64,10 +64,10 @@ public final class sc3 implements kt3 {
             this.a = DesugarCollections.unmodifiableList(list);
         }
         this.g = hashMap;
-        this.k = qk4Var;
+        this.k = pk4Var;
         this.h = new bz2();
-        this.i = rdfVar;
-        this.j = ol8Var;
+        this.i = qdfVar;
+        this.j = nl8Var;
         this.p = (byte) 2;
         this.m = looper;
         this.n = new d1(this, looper, (byte) 2);
@@ -91,7 +91,7 @@ public final class sc3 implements kt3 {
         p();
         int i = this.q;
         if (i <= 0) {
-            bmd.c("DefaultDrmSession", "release() called on a session that's already fully released.");
+            amd.c("DefaultDrmSession", "release() called on a session that's already fully released.");
             return;
         }
         int i2 = i - 1;
@@ -99,7 +99,7 @@ public final class sc3 implements kt3 {
         if (i2 == 0) {
             this.p = (byte) 0;
             d1 d1Var = this.n;
-            String str = hic.a;
+            String str = gic.a;
             d1Var.removeCallbacksAndMessages(null);
             this.s.b();
             this.s = null;
@@ -124,9 +124,9 @@ public final class sc3 implements kt3 {
                 nt3Var.e();
             }
         }
-        ls9 ls9Var = this.d;
+        ks9 ks9Var = this.d;
         int i3 = this.q;
-        vc3 vc3Var = (vc3) ls9Var.b;
+        vc3 vc3Var = (vc3) ks9Var.b;
         if (i3 == 1 && vc3Var.F > 0 && vc3Var.w != -9223372036854775807L) {
             vc3Var.E.add(this);
             Handler handler = vc3Var.K;
@@ -151,10 +151,10 @@ public final class sc3 implements kt3 {
                     d84 d = sc3Var.b.d();
                     sc3Var.z = d;
                     qc3 qc3Var = sc3Var.s;
-                    String str2 = hic.a;
+                    String str2 = gic.a;
                     d.getClass();
                     qc3Var.getClass();
-                    qc3Var.obtainMessage(1, new rc3(je6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), d)).sendToTarget();
+                    qc3Var.obtainMessage(1, new rc3(ie6.h.getAndIncrement(), true, SystemClock.elapsedRealtime(), d)).sendToTarget();
                 }
             }
             if (vc3Var.w != -9223372036854775807L) {
@@ -171,7 +171,7 @@ public final class sc3 implements kt3 {
     public final void d(nt3 nt3Var) {
         p();
         if (this.q < 0) {
-            bmd.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
+            amd.c("DefaultDrmSession", "Session reference count less than zero: " + this.q);
             this.q = 0;
         }
         if (nt3Var != null) {
@@ -192,7 +192,7 @@ public final class sc3 implements kt3 {
         int i = this.q + 1;
         this.q = i;
         if (i == 1) {
-            w2f.p(this.p == 2);
+            v2f.p(this.p == 2);
             HandlerThread handlerThread = new HandlerThread("ExoPlayer:DrmRequestHandler");
             this.r = handlerThread;
             handlerThread.start();
@@ -236,7 +236,7 @@ public final class sc3 implements kt3 {
     }
 
     @Override // kt3
-    public final gu4 h() {
+    public final fu4 h() {
         p();
         return this.t;
     }
@@ -268,7 +268,7 @@ public final class sc3 implements kt3 {
             return;
         }
         byte[] bArr = this.v;
-        String str3 = hic.a;
+        String str3 = gic.a;
         boolean z2 = true;
         if (this.w == null) {
             o(1, z, bArr);
@@ -318,12 +318,12 @@ public final class sc3 implements kt3 {
             min = Long.MAX_VALUE;
         }
         if (min <= 60) {
-            bmd.b("DefaultDrmSession", "Offline license has expired or will expire soon. Remaining seconds: " + min);
+            amd.b("DefaultDrmSession", "Offline license has expired or will expire soon. Remaining seconds: " + min);
             o(2, z, bArr);
             return;
         }
         if (min <= 0) {
-            l(2, new q16());
+            l(2, new p16());
             return;
         }
         this.p = (byte) 4;
@@ -346,23 +346,23 @@ public final class sc3 implements kt3 {
         int i2;
         Set set;
         if (th instanceof MediaDrm.MediaDrmStateException) {
-            i2 = hic.A(hic.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
+            i2 = gic.A(gic.B(((MediaDrm.MediaDrmStateException) th).getDiagnosticInfo()));
         } else {
             if (!(th instanceof MediaDrmResetException)) {
-                if (!(th instanceof NotProvisionedException) && !iqe.b(th)) {
+                if (!(th instanceof NotProvisionedException) && !hqe.b(th)) {
                     if (th instanceof DeniedByServerException) {
                         i2 = 6007;
-                    } else if (th instanceof ggc) {
+                    } else if (th instanceof fgc) {
                         i2 = 6001;
                     } else if (th instanceof tc3) {
                         i2 = 6003;
-                    } else if (th instanceof q16) {
+                    } else if (th instanceof p16) {
                         i2 = 6008;
                     } else if (i != 1) {
                         if (i == 2) {
                             i2 = 6004;
                         } else if (i != 3) {
-                            zf8.d();
+                            yf8.d();
                             return;
                         }
                     }
@@ -372,7 +372,7 @@ public final class sc3 implements kt3 {
             i2 = 6006;
         }
         this.u = new jt3(i2, th);
-        bmd.d("DefaultDrmSession", "DRM session error", th);
+        amd.d("DefaultDrmSession", "DRM session error", th);
         if (th instanceof Exception) {
             bz2 bz2Var = this.h;
             synchronized (bz2Var.a) {
@@ -385,7 +385,7 @@ public final class sc3 implements kt3 {
         } else if (!(th instanceof Error)) {
             xt3.f("Unexpected Throwable subclass", th);
             return;
-        } else if (!iqe.c(th) && !iqe.b(th)) {
+        } else if (!hqe.c(th) && !hqe.b(th)) {
             throw ((Error) th);
         }
         if (this.p != 4) {
@@ -394,7 +394,7 @@ public final class sc3 implements kt3 {
     }
 
     public final void m(Throwable th, boolean z) {
-        if ((th instanceof NotProvisionedException) || iqe.b(th)) {
+        if ((th instanceof NotProvisionedException) || hqe.b(th)) {
             this.c.N(this);
         } else {
             l(z ? 1 : 2, th);
@@ -432,7 +432,7 @@ public final class sc3 implements kt3 {
             return false;
         } catch (Exception e) {
             e = e;
-            if (iqe.b(e)) {
+            if (hqe.b(e)) {
                 l(1, e);
                 return false;
             }
@@ -440,7 +440,7 @@ public final class sc3 implements kt3 {
             return false;
         } catch (NoSuchMethodError e2) {
             e = e2;
-            if (iqe.b(e)) {
+            if (hqe.b(e)) {
             }
         }
     }
@@ -448,19 +448,19 @@ public final class sc3 implements kt3 {
     public final void o(int i, boolean z, byte[] bArr) {
         try {
             synchronized (this.o) {
-                this.y = new gj4((byte) 10);
+                this.y = new fj4((byte) 10);
                 List list = this.a;
                 if (list != null) {
-                    js5.q(list);
+                    is5.q(list);
                 }
             }
             c84 t = this.b.t(bArr, this.a, i, this.g);
             this.x = t;
             qc3 qc3Var = this.s;
-            String str = hic.a;
+            String str = gic.a;
             t.getClass();
             qc3Var.getClass();
-            qc3Var.obtainMessage(2, new rc3(je6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), t)).sendToTarget();
+            qc3Var.obtainMessage(2, new rc3(ie6.h.getAndIncrement(), z, SystemClock.elapsedRealtime(), t)).sendToTarget();
         } catch (Exception | NoSuchMethodError e) {
             m(e, true);
         }
@@ -470,7 +470,7 @@ public final class sc3 implements kt3 {
         Thread currentThread = Thread.currentThread();
         Looper looper = this.m;
         if (currentThread != looper.getThread()) {
-            bmd.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
+            amd.g("DefaultDrmSession", "DefaultDrmSession accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + looper.getThread().getName(), new IllegalStateException());
         }
     }
 }

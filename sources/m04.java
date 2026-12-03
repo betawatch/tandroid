@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class m04 implements as7 {
+public abstract class m04 implements zr7 {
     public final ArrayList a;
     public ArrayList b;
     public ArrayList[] c;
@@ -60,13 +60,13 @@ public abstract class m04 implements as7 {
         }
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.StickerSet stickerSet;
-        if (i == es7.B0) {
+        if (i == ds7.B0) {
             for (int i3 = 0; i3 < this.b.size(); i3++) {
                 if (this.b.get(i3) == null) {
-                    hw6 d0 = hw6.d0(this.d);
+                    gw6 d0 = gw6.d0(this.d);
                     ArrayList arrayList = this.a;
                     TLRPC.TL_messages_stickerSet n0 = d0.n0((TLRPC.InputStickerSet) arrayList.get(i3), true);
                     if (this.b.size() == 1 && n0 != null && (stickerSet = n0.set) != null && !stickerSet.emojis) {
@@ -76,7 +76,7 @@ public abstract class m04 implements as7 {
                         e eVar = o04Var.i1;
                         TLRPC.InputStickerSet inputStickerSet = (TLRPC.InputStickerSet) arrayList.get(i3);
                         e eVar2 = o04Var.i1;
-                        new nab(context, eVar, inputStickerSet, null, eVar2 instanceof bw1 ? ((bw1) eVar2).a0 : null, o04Var.H0).show();
+                        new mab(context, eVar, inputStickerSet, null, eVar2 instanceof bw1 ? ((bw1) eVar2).a0 : null, o04Var.H0).show();
                         return;
                     }
                     this.b.set(i3, n0);

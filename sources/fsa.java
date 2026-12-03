@@ -1,15 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
 public final class fsa {
-    public static final fsa b;
-    public final nz3 a = new nz3((byte) 4);
+    public float a;
+    public float b;
+    public boolean c;
 
-    static {
-        fsa fsaVar = new fsa();
-        synchronized (fsa.class) {
-            b = fsaVar;
-        }
+    public fsa(float f, float f2) {
+        this.a = f;
+        this.b = f2;
     }
 }

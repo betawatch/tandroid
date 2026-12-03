@@ -9,7 +9,7 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gi2 extends un {
     public final /* synthetic */ byte s;
@@ -28,7 +28,7 @@ public final class gi2 extends un {
             case 4:
                 int measuredWidth = (int) ((getMeasuredWidth() - getDrawable().c()) - ol.M(20.0f));
                 Drawable drawable = (Drawable) this.w;
-                drawable.setBounds(measuredWidth, op8.D(17.0f, getMeasuredHeight(), 2), ol.M(17.0f) + measuredWidth, (ol.M(17.0f) + getMeasuredHeight()) / 2);
+                drawable.setBounds(measuredWidth, np8.D(17.0f, getMeasuredHeight(), 2), ol.M(17.0f) + measuredWidth, (ol.M(17.0f) + getMeasuredHeight()) / 2);
                 drawable.draw(canvas);
                 super.dispatchDraw(canvas);
                 break;
@@ -43,10 +43,10 @@ public final class gi2 extends un {
         switch (this.s) {
             case 3:
                 super.invalidate();
-                zn8 zn8Var = (zn8) this.w;
-                bo8 bo8Var = zn8Var.d;
-                if (zn8Var == bo8Var.h1.getPinnedHeader()) {
-                    bo8Var.h1.invalidate();
+                yn8 yn8Var = (yn8) this.w;
+                ao8 ao8Var = yn8Var.d;
+                if (yn8Var == ao8Var.h1.getPinnedHeader()) {
+                    ao8Var.h1.invalidate();
                     break;
                 }
                 break;
@@ -66,7 +66,7 @@ public final class gi2 extends un {
                 break;
             case 1:
                 ShapeDrawable shapeDrawable = (ShapeDrawable) this.w;
-                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = xtb.p1(0.15f, xtb.w0(null, xtb.L6, false)))) {
+                if (shapeDrawable != null && shapeDrawable.getPaint().getColor() != (p1 = wtb.p1(0.15f, wtb.w0(null, wtb.L6, false)))) {
                     shapeDrawable.getPaint().setColor(p1);
                 }
                 shapeDrawable.setBounds(0, 0, (int) (getDrawable().c() + getPaddingLeft() + getPaddingRight()), getMeasuredHeight());
@@ -78,7 +78,7 @@ public final class gi2 extends un {
                 canvas.translate(ol.M(15.0f), 0.0f);
                 super.onDraw(canvas);
                 canvas.translate(((getMeasuredWidth() - d()) / 2.0f) - ol.M(30.0f), ol.M(11.0f));
-                ((kgc) this.w).b.draw(canvas);
+                ((jgc) this.w).b.draw(canvas);
                 canvas.restore();
                 break;
             default:
@@ -91,9 +91,9 @@ public final class gi2 extends un {
     public final void onMeasure(int i, int i2) {
         switch (this.s) {
             case 2:
-                mc6 mc6Var = (mc6) this.w;
-                TextView textView = mc6Var.f;
-                TextView textView2 = mc6Var.d;
+                lc6 lc6Var = (lc6) this.w;
+                TextView textView = lc6Var.f;
+                TextView textView2 = lc6Var.d;
                 int size = View.MeasureSpec.getSize(i);
                 if (size <= 0) {
                     size = ol.q.x - ol.M(20.0f);
@@ -110,9 +110,9 @@ public final class gi2 extends un {
     public final boolean post(Runnable runnable) {
         switch (this.s) {
             case 3:
-                bo8 bo8Var = ((zn8) this.w).d;
-                cn cnVar = bo8.H1;
-                return bo8Var.b.post(runnable);
+                ao8 ao8Var = ((yn8) this.w).d;
+                cn cnVar = ao8.H1;
+                return ao8Var.b.post(runnable);
             default:
                 return super.post(runnable);
         }
@@ -122,9 +122,9 @@ public final class gi2 extends un {
     public final boolean postDelayed(Runnable runnable, long j) {
         switch (this.s) {
             case 3:
-                bo8 bo8Var = ((zn8) this.w).d;
-                cn cnVar = bo8.H1;
-                return bo8Var.b.postDelayed(runnable, j);
+                ao8 ao8Var = ((yn8) this.w).d;
+                cn cnVar = ao8.H1;
+                return ao8Var.b.postDelayed(runnable, j);
             default:
                 return super.postDelayed(runnable, j);
         }
@@ -137,21 +137,21 @@ public final class gi2 extends un {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gi2(kgc kgcVar, Context context) {
+    public gi2(jgc jgcVar, Context context) {
         super(context, true, true, true);
         this.s = (byte) 5;
-        this.w = kgcVar;
+        this.w = jgcVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gi2(mc6 mc6Var, Context context) {
+    public gi2(lc6 lc6Var, Context context) {
         super(context, false, true, true);
         this.s = (byte) 2;
-        this.w = mc6Var;
+        this.w = lc6Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gi2(u4b u4bVar, Context context, Drawable drawable) {
+    public gi2(t4b t4bVar, Context context, Drawable drawable) {
         super(context, false, false, false);
         this.s = (byte) 4;
         this.w = drawable;

@@ -1,39 +1,38 @@
 // default package
 
-import android.content.Context;
+import android.view.KeyEvent;
 import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class i8a extends FrameLayout {
-    public final stb a;
-    public final TextView b;
+public final class i8a implements View.OnKeyListener {
+    public boolean a;
+    public final /* synthetic */ HashSet b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ l8a d;
 
-    public i8a(Context context, stb stbVar) {
-        super(context);
-        this.a = stbVar;
-        vub.h(xtb.e7, stbVar, this);
-        TextView textView = new TextView(getContext());
-        this.b = textView;
-        wt2.t(textView, 1, 14.0f);
-        vub.X(textView, xtb.f7, stbVar);
-        textView.setGravity((pf6.a0 ? 5 : 3) | 16);
-        addView(textView, tye.d(-1, -1.0f, (pf6.a0 ? 5 : 3) | 48, 16.0f, 0.0f, 16.0f, 0.0f));
+    public i8a(l8a l8aVar, HashSet hashSet, Runnable runnable) {
+        this.d = l8aVar;
+        this.b = hashSet;
+        this.c = runnable;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), TLObject.FLAG_30));
-    }
-
-    public void setLetter(CharSequence charSequence) {
-        this.b.setText(charSequence);
-    }
-
-    public void setTextColor(int i) {
-        vub.X(this.b, i, this.a);
+    @Override // android.view.View.OnKeyListener
+    public final boolean onKey(View view, int i, KeyEvent keyEvent) {
+        l8a l8aVar = this.d;
+        ArrayList arrayList = l8aVar.e;
+        if (i == 67) {
+            if (keyEvent.getAction() == 0) {
+                this.a = l8aVar.b.length() == 0;
+                return false;
+            }
+            if (keyEvent.getAction() == 1 && this.a && !arrayList.isEmpty()) {
+                l8aVar.a((tg5) z00.g(1, arrayList), this.b, this.c);
+                return true;
+            }
+        }
+        return false;
     }
 }

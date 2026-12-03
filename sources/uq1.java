@@ -1,24 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class uq1 extends m8 {
-    public final /* synthetic */ r99 o;
+    public final /* synthetic */ q99 o;
     public final /* synthetic */ bw1 p;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uq1(bw1 bw1Var, ig1 ig1Var, r99 r99Var) {
+    public uq1(bw1 bw1Var, ig1 ig1Var, q99 q99Var) {
         super(ig1Var, -2, -2);
         this.p = bw1Var;
-        this.o = r99Var;
+        this.o = q99Var;
     }
 
     @Override // m8
     public final void d(boolean z) {
         super.d(z);
-        r99 r99Var = this.o;
-        if (r99Var != null) {
-            r99Var.a(z);
+        q99 q99Var = this.o;
+        if (q99Var != null) {
+            q99Var.a(z);
         }
     }
 

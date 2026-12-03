@@ -1,11 +1,11 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.os.SystemClock;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class lu5 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class lu5 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ r b;
 
@@ -14,23 +14,40 @@ public final /* synthetic */ class lu5 implements ValueAnimator.AnimatorUpdateLi
         this.b = rVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        ru9 ru9Var;
         byte b = this.a;
         r rVar = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue() * rVar.getMeasuredHeight() * 0.5f;
-                rVar.z0 = floatValue;
-                rVar.w.setTranslationY(floatValue + rVar.y0);
+                ru9 ru9Var2 = rVar.S;
+                if (ru9Var2 != null && ru9Var2.a == 3) {
+                    long elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos();
+                    long j = rVar.I0;
+                    if (j == 0 || elapsedRealtimeNanos - j >= 70000000) {
+                        rVar.B();
+                        break;
+                    }
+                }
+                break;
+            case 1:
+                int i = r.N0;
+                rVar.k();
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                rVar.B0 = floatValue2;
-                tu9 tu9Var = rVar.Q;
-                if (tu9Var != null) {
-                    tu9Var.y(floatValue2);
-                    break;
+                int i2 = r.N0;
+                su9 su9Var = rVar.Q;
+                if (su9Var != null && (ru9Var = rVar.S) != null) {
+                    if (ru9Var.a != 3) {
+                        if (ru9Var.e) {
+                            su9Var.p();
+                            break;
+                        }
+                    } else {
+                        rVar.r();
+                        break;
+                    }
                 }
                 break;
         }

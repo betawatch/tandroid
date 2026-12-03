@@ -1,28 +1,13 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class j5c extends ka {
-    public final TLRPC.TL_forumTopic c;
+public final class j5c {
+    public final byte a;
+    public byte b;
 
-    public j5c(int i, TLRPC.TL_forumTopic tL_forumTopic) {
-        super(i, true);
-        this.c = tL_forumTopic;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && j5c.class == obj.getClass()) {
-            j5c j5cVar = (j5c) obj;
-            int i = this.a;
-            if (i == j5cVar.a && i == 0 && this.c.id == j5cVar.c.id) {
-                return true;
-            }
-        }
-        return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public j5c(int i) {
+        this.a = i;
     }
 }

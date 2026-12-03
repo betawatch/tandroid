@@ -11,7 +11,7 @@ import android.text.TextPaint;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class f02 extends View {
     public StaticLayout E;
@@ -82,7 +82,7 @@ public final class f02 extends View {
             this.G.setTypeface(ol.o());
             this.G.setFontFeatureSettings("tnum");
             TextPaint textPaint3 = this.G;
-            int i = xtb.G6;
+            int i = wtb.G6;
             int i2 = ChatActivityEnterView.Y7;
             textPaint3.setColor(chatActivityEnterView.J0(i));
         }
@@ -101,7 +101,7 @@ public final class f02 extends View {
         }
         if (this.a && currentTimeMillis > this.f + 5000) {
             this.f = currentTimeMillis;
-            zg7 s1 = zg7.s1(chatActivityEnterView.R);
+            yg7 s1 = yg7.s1(chatActivityEnterView.R);
             long j5 = chatActivityEnterView.F3;
             threadMessageId = chatActivityEnterView.getThreadMessageId();
             s1.O4(chatActivityEnterView.d1 ? 7 : 1, 0, j5, threadMessageId, null);
@@ -220,7 +220,7 @@ public final class f02 extends View {
             this.x.clearSpans();
             StaticLayout staticLayout = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
             canvas.save();
-            dn9.n(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            cn9.n(staticLayout.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
             staticLayout.draw(canvas);
             canvas.restore();
             this.I = staticLayout.getLineWidth(0) + 0.0f;
@@ -237,14 +237,14 @@ public final class f02 extends View {
             if (this.E != null) {
                 canvas.save();
                 this.G.setAlpha((int) (this.F * 255.0f));
-                canvas.translate(0.0f, jg4.A(1.0f, this.F, f3, measuredHeight - (this.E.getHeight() / 2.0f)));
+                canvas.translate(0.0f, ig4.A(1.0f, this.F, f3, measuredHeight - (this.E.getHeight() / 2.0f)));
                 this.E.draw(canvas);
                 canvas.restore();
             }
             canvas.save();
-            this.G.setAlpha(es7.d4);
+            this.G.setAlpha(ds7.d4);
             StaticLayout staticLayout3 = new StaticLayout(this.x, this.G, getMeasuredWidth(), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            dn9.n(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
+            cn9.n(staticLayout3.getHeight(), 2.0f, measuredHeight, 0.0f, canvas);
             staticLayout3.draw(canvas);
             canvas.restore();
             this.I = staticLayout3.getLineWidth(0) + 0.0f;

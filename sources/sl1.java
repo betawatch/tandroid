@@ -8,7 +8,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class sl1 {
     public final long[] a;
@@ -47,7 +47,7 @@ public final class sl1 {
         int i5;
         int i6;
         ?? obj = new Object();
-        obj.g = es7.d4;
+        obj.g = ds7.d4;
         if (z) {
             long j6 = j - j2;
             if (j6 == 0) {
@@ -221,7 +221,7 @@ public final class sl1 {
                 return ol.p0((int) j, 0);
             }
             if (i != 1) {
-                return f5b.b1(false, "XTR ".concat(pf6.E(j, ' ')), 0.65f, null);
+                return e5b.b1(false, "XTR ".concat(of6.E(j, ' ')), 0.65f, null);
             }
             return "≈" + aj0.h().e(j, "USD");
         }

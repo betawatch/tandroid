@@ -3,17 +3,17 @@
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cv2 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jic b;
+    public final /* synthetic */ iic b;
     public final /* synthetic */ TLObject c;
     public final /* synthetic */ TLRPC.TL_error d;
 
-    public /* synthetic */ cv2(jic jicVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ cv2(iic iicVar, TLObject tLObject, TLRPC.TL_error tL_error, byte b) {
         this.a = b;
-        this.b = jicVar;
+        this.b = iicVar;
         this.c = tLObject;
         this.d = tL_error;
     }
@@ -23,13 +23,13 @@ public final /* synthetic */ class cv2 implements Runnable {
         byte b = this.a;
         TLRPC.TL_error tL_error = this.d;
         TLObject tLObject = this.c;
-        jic jicVar = this.b;
+        iic iicVar = this.b;
         switch (b) {
             case 0:
-                jicVar.a(tLObject, tL_error);
+                iicVar.a(tLObject, tL_error);
                 break;
             default:
-                jicVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
+                iicVar.a(tLObject instanceof TLRPC.TL_payments_starsRevenueStats ? ((TLRPC.TL_payments_starsRevenueStats) tLObject).status : null, tL_error);
                 break;
         }
     }

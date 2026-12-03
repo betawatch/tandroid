@@ -15,7 +15,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.utils.twidget.z;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yg1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -33,19 +33,19 @@ public final /* synthetic */ class yg1 implements Runnable {
         Context context = this.b;
         switch (b) {
             case 0:
-                k11.u(context, pf6.M0(2131752473, null));
+                k11.u(context, of6.M0(2131752473, null));
                 break;
             case 1:
-                xtb.J(context, false);
+                wtb.J(context, false);
                 break;
             case 2:
-                new rh5(context).show();
+                new qh5(context).show();
                 break;
             case 3:
-                me5.k(context);
+                le5.k(context);
                 break;
             case 4:
-                k11.u(context, pf6.M0(2131744609, null));
+                k11.u(context, of6.M0(2131744609, null));
                 break;
             case 5:
                 Activity X = ol.X(context);
@@ -58,13 +58,13 @@ public final /* synthetic */ class yg1 implements Runnable {
                 }
                 break;
             case 6:
-                (Build.VERSION.SDK_INT >= 28 ? yz8.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new yg1(context, (byte) 7), new Random().nextInt(1000) + 5000);
+                (Build.VERSION.SDK_INT >= 28 ? xz8.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new yg1(context, (byte) 7), new Random().nextInt(1000) + 5000);
                 break;
             case 7:
                 new ThreadPoolExecutor(0, 1, 0L, TimeUnit.MILLISECONDS, new LinkedBlockingQueue()).execute(new yg1(context, (byte) 8));
                 break;
             case 8:
-                und.b(context, new pc(b2), und.a, false);
+                tnd.b(context, new pc(b2), tnd.a, false);
                 break;
             case 9:
                 k11.u(context, "https://promote.telegram.org/guidelines");
@@ -85,54 +85,54 @@ public final /* synthetic */ class yg1 implements Runnable {
                 k11.u(context, "https://promote.telegram.org/guidelines");
                 break;
             case 15:
-                new rh5(context).show();
+                new qh5(context).show();
                 break;
             case 16:
-                k11.u(context, pf6.M0(2131744609, null));
+                k11.u(context, of6.M0(2131744609, null));
                 break;
             case 17:
-                k11.u(context, pf6.M0(2131744609, null));
+                k11.u(context, of6.M0(2131744609, null));
                 break;
             case 18:
-                k11.u(context, pf6.M0(2131747448, null));
+                k11.u(context, of6.M0(2131747448, null));
                 break;
             case 19:
-                k11.u(context, pf6.M0(2131744662, null));
+                k11.u(context, of6.M0(2131744662, null));
                 break;
             case 20:
-                k11.u(context, pf6.M0(2131744609, null));
+                k11.u(context, of6.M0(2131744609, null));
                 break;
             case 21:
-                k11.u(context, pf6.M0(2131744687, null));
+                k11.u(context, of6.M0(2131744687, null));
                 break;
             case 22:
                 Activity X2 = ol.X(context);
                 if (X2 instanceof LaunchActivity) {
-                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, j86.g1(10)));
+                    ((LaunchActivity) X2).t0(new PremiumPreviewFragment(0, i86.g1(10)));
                     break;
                 }
                 break;
             case 23:
                 Activity X3 = ol.X(context);
                 if (X3 instanceof LaunchActivity) {
-                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, j86.g1(9)));
+                    ((LaunchActivity) X3).t0(new PremiumPreviewFragment(0, i86.g1(9)));
                     break;
                 }
                 break;
             case 24:
-                new rh5(context).show();
+                new qh5(context).show();
                 break;
             case 25:
-                k11.w(context, pf6.M0(2131743835, null), false);
+                k11.w(context, of6.M0(2131743835, null), false);
                 break;
             case 26:
-                k11.w(context, pf6.M0(2131743835, null), false);
+                k11.w(context, of6.M0(2131743835, null), false);
                 break;
             case 27:
-                new bxc(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new rc((byte) 10));
+                new axc(context.getApplicationContext(), R.drawable.wallet_card_qr, 46, new rc((byte) 10));
                 break;
             case 28:
-                k11.u(context, pf6.M0(2131742487, null));
+                k11.u(context, of6.M0(2131742487, null));
                 break;
             default:
                 z.d(context);

@@ -4,7 +4,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class tm {
     public View a;
@@ -39,7 +39,7 @@ public final class tm {
 
     public final float b() {
         if (this.i) {
-            return zze.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            return yze.a(((SystemClock.elapsedRealtime() - this.j) - this.f) / this.g, 0.0f, 1.0f);
         }
         return 0.0f;
     }
@@ -47,7 +47,7 @@ public final class tm {
     public final float c() {
         if (this.i) {
             long elapsedRealtime = SystemClock.elapsedRealtime();
-            float a = zze.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
+            float a = yze.a(((elapsedRealtime - this.j) - this.f) / this.g, 0.0f, 1.0f);
             if (elapsedRealtime - this.j >= this.f) {
                 Interpolator interpolator = this.h;
                 float f = this.k;

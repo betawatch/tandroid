@@ -1,53 +1,21 @@
 // default package
 
 import android.content.Context;
-import android.graphics.SurfaceTexture;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class cyc extends aw4 {
-    public final /* synthetic */ fyc j0;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class cyc extends wn3 {
+    public final /* synthetic */ eyc M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cyc(fyc fycVar, Context context) {
-        super(context, 1, 4);
-        this.j0 = fycVar;
+    public cyc(eyc eycVar, Context context) {
+        super(context);
+        this.M = eycVar;
     }
 
-    @Override // aw4
-    public final void h() {
-        fyc fycVar = this.j0;
-        if (fycVar.e == this) {
-            fycVar.h();
-        }
-    }
-
-    @Override // aw4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        super.onSurfaceTextureAvailable(surfaceTexture, round, round);
-    }
-
-    @Override // aw4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        int round = Math.round(Math.min(i, i2) * 3.5f);
-        surfaceTexture.setDefaultBufferSize(round, round);
-        this.E = round;
-        this.y = round;
-    }
-
-    @Override // aw4, android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        int round = Math.round(Math.min(getWidth(), getHeight()) * 3.5f);
-        if (round > 0) {
-            surfaceTexture.setDefaultBufferSize(round, round);
-        }
-    }
-
-    @Override // aw4, android.view.View
+    @Override // wn3, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return !this.j0.y && super.onTouchEvent(motionEvent);
+        return !this.M.y && super.onTouchEvent(motionEvent);
     }
 }

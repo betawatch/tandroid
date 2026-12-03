@@ -3,45 +3,45 @@
 import android.widget.FrameLayout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a20 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ f30 b;
-    public final /* synthetic */ cy5 c;
+    public final /* synthetic */ by5 c;
 
-    public /* synthetic */ a20(f30 f30Var, cy5 cy5Var, byte b) {
+    public /* synthetic */ a20(f30 f30Var, by5 by5Var, byte b) {
         this.a = b;
         this.b = f30Var;
-        this.c = cy5Var;
+        this.c = by5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        cy5 cy5Var = this.c;
+        by5 by5Var = this.c;
         f30 f30Var = this.b;
         switch (b) {
             case 0:
-                cy5Var.v();
+                by5Var.v();
                 f30Var.E0(1);
                 break;
             case 1:
-                cy5Var.v();
+                by5Var.v();
                 f30Var.E0(2);
                 break;
             case 2:
-                cy5Var.v();
+                by5Var.v();
                 f30Var.E0(4);
                 break;
             case 3:
-                cy5Var.v();
+                by5Var.v();
                 f30Var.E0(7);
                 break;
             default:
                 f30Var.J0(true);
                 wt2.v(null, 2131753897, new b41((FrameLayout) f30Var.b, f30Var.H0), R.raw.saved_messages, 36);
-                cy5Var.v();
+                by5Var.v();
                 break;
         }
     }

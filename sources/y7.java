@@ -11,7 +11,7 @@ import org.telegram.ui.Components.RadialProgressView;
 import org.telegram.ui.Components.p;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class y7 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -130,13 +130,13 @@ public final class y7 extends AnimatorListenerAdapter {
                 ad0 ad0Var = (ad0) obj;
                 if (!this.b) {
                     ad0Var.setVisibility(4);
-                    qk4 qk4Var = ((qc0) ad0Var).H;
-                    if (qk4Var.a) {
-                        qk4Var.a = false;
-                        if (((qc0) qk4Var.d).getParent() != null) {
-                            ((WindowManager) qk4Var.c).removeView((qc0) qk4Var.d);
+                    pk4 pk4Var = ((qc0) ad0Var).H;
+                    if (pk4Var.a) {
+                        pk4Var.a = false;
+                        if (((qc0) pk4Var.d).getParent() != null) {
+                            ((WindowManager) pk4Var.c).removeView((qc0) pk4Var.d);
                         }
-                        qc0 qc0Var = (qc0) qk4Var.d;
+                        qc0 qc0Var = (qc0) pk4Var.d;
                         qc0Var.F = true;
                         xc0 xc0Var = qc0Var.E;
                         if (xc0Var != null) {
@@ -146,10 +146,10 @@ public final class y7 extends AnimatorListenerAdapter {
                             }
                             qc0Var.E = null;
                         }
-                        qk4Var.d = null;
-                        ((ViewGroup) qk4Var.b).requestDisallowInterceptTouchEvent(false);
-                        qk4Var.b = null;
-                        qk4Var.c = null;
+                        pk4Var.d = null;
+                        ((ViewGroup) pk4Var.b).requestDisallowInterceptTouchEvent(false);
+                        pk4Var.b = null;
+                        pk4Var.c = null;
                         break;
                     }
                 }
@@ -176,7 +176,7 @@ public final class y7 extends AnimatorListenerAdapter {
                 break;
             case 7:
                 ds0 ds0Var = (ds0) obj;
-                ofc ofcVar = ds0Var.h;
+                nfc nfcVar = ds0Var.h;
                 vr0 vr0Var = ds0Var.f;
                 yr0 yr0Var = ds0Var.w;
                 ds0Var.b = false;
@@ -185,11 +185,11 @@ public final class y7 extends AnimatorListenerAdapter {
                     int i = ds0Var.e;
                     ds0Var.d = i;
                     ds0Var.a0.E = i;
-                    mka.E(i);
+                    lka.E(i);
                 }
                 int b2 = yr0Var.b();
                 if (z4) {
-                    ofcVar.x1(ds0Var.d);
+                    nfcVar.x1(ds0Var.d);
                     vr0Var.c0();
                     if (yr0Var.b() == b2) {
                         ol.W3(vr0Var);
@@ -203,7 +203,7 @@ public final class y7 extends AnimatorListenerAdapter {
                     if (z4 && (m = ds0Var.s.m(i2)) != null) {
                         ds0Var.U = m.getTop();
                     }
-                    ofcVar.g1(ds0Var.T, (-vr0Var.getPaddingTop()) + ds0Var.U);
+                    nfcVar.g1(ds0Var.T, (-vr0Var.getPaddingTop()) + ds0Var.U);
                 }
                 super.onAnimationEnd(animator);
                 break;
@@ -390,7 +390,7 @@ public final class y7 extends AnimatorListenerAdapter {
                 break;
             case 27:
                 d73 d73Var = (d73) obj;
-                r99 r99Var = d73Var.n;
+                q99 q99Var = d73Var.n;
                 d73Var.k();
                 d73Var.l();
                 boolean z8 = this.b;
@@ -401,14 +401,14 @@ public final class y7 extends AnimatorListenerAdapter {
                     d73Var.k = true;
                     d73Var.a.invalidate();
                 }
-                r99Var.setCustomEmojiEnterProgress(Utilities.i(d73Var.j, 1.0f, 0.0f));
+                q99Var.setCustomEmojiEnterProgress(Utilities.i(d73Var.j, 1.0f, 0.0f));
                 if (!z8) {
-                    r99Var.setImportantForAccessibility(0);
-                    r99Var.setSkipDraw(false);
+                    q99Var.setImportantForAccessibility(0);
+                    q99Var.setSkipDraw(false);
                     d73Var.f();
                     Runtime.getRuntime().gc();
                     byte b4 = d73Var.z;
-                    r99Var.setCustomEmojiReactionsBackground((b4 == 4 || b4 == 5) ? false : true);
+                    q99Var.setCustomEmojiReactionsBackground((b4 == 4 || b4 == 5) ? false : true);
                 }
                 d73Var.D = false;
                 break;
@@ -425,7 +425,7 @@ public final class y7 extends AnimatorListenerAdapter {
                         x04Var.setBackground(null);
                         break;
                     } else if (x04Var.getBackground() == null) {
-                        x04Var.setBackground(xtb.Y(a14Var.k(), 8, 8));
+                        x04Var.setBackground(wtb.Y(a14Var.k(), 8, 8));
                         break;
                     }
                 }

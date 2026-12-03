@@ -11,7 +11,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eg implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -22,14 +22,14 @@ public final /* synthetic */ class eg implements View.OnClickListener {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ eg(Calendar calendar, fv7 fv7Var, tn0 tn0Var, un0 un0Var, po0 po0Var, sfd sfdVar) {
+    public /* synthetic */ eg(Calendar calendar, ev7 ev7Var, tn0 tn0Var, un0 un0Var, po0 po0Var, rfd rfdVar) {
         this.a = (byte) 3;
         this.c = calendar;
-        this.b = fv7Var;
+        this.b = ev7Var;
         this.e = tn0Var;
         this.f = un0Var;
         this.h = po0Var;
-        this.d = sfdVar;
+        this.d = rfdVar;
     }
 
     @Override // android.view.View.OnClickListener
@@ -43,15 +43,15 @@ public final /* synthetic */ class eg implements View.OnClickListener {
         KeyEvent.Callback callback = this.b;
         switch (b) {
             case 0:
-                fv7 fv7Var = (fv7) callback;
+                ev7 ev7Var = (ev7) callback;
                 mi miVar = (mi) obj5;
                 oi oiVar = (oi) obj4;
                 Calendar calendar = (Calendar) obj3;
                 oj ojVar = (oj) obj2;
-                sfd sfdVar = (sfd) obj;
-                boolean g = qj.g(null, null, 0L, 0L, 0, fv7Var, miVar, oiVar);
+                rfd rfdVar = (rfd) obj;
+                boolean g = qj.g(null, null, 0L, 0L, 0, ev7Var, miVar, oiVar);
                 calendar.setTimeInMillis(System.currentTimeMillis());
-                calendar.add(6, fv7Var.getValue());
+                calendar.add(6, ev7Var.getValue());
                 calendar.set(11, miVar.getValue());
                 calendar.set(12, oiVar.getValue());
                 if (g) {
@@ -59,18 +59,18 @@ public final /* synthetic */ class eg implements View.OnClickListener {
                     calendar.set(14, 0);
                 }
                 ojVar.y((int) (calendar.getTimeInMillis() / 1000), 0, true);
-                ((ky0) sfdVar.a).w0.run();
+                ((ky0) rfdVar.a).w0.run();
                 break;
             case 1:
-                fv7 fv7Var2 = (fv7) callback;
+                ev7 ev7Var2 = (ev7) callback;
                 vi viVar = (vi) obj5;
                 wi wiVar = (wi) obj4;
                 Calendar calendar2 = (Calendar) obj3;
-                k2a k2aVar = (k2a) obj2;
-                sfd sfdVar2 = (sfd) obj;
-                boolean g2 = qj.g(null, null, 0L, 0L, 0, fv7Var2, viVar, wiVar);
+                j2a j2aVar = (j2a) obj2;
+                rfd rfdVar2 = (rfd) obj;
+                boolean g2 = qj.g(null, null, 0L, 0L, 0, ev7Var2, viVar, wiVar);
                 calendar2.setTimeInMillis(System.currentTimeMillis());
-                calendar2.add(6, fv7Var2.getValue());
+                calendar2.add(6, ev7Var2.getValue());
                 calendar2.set(11, viVar.getValue());
                 calendar2.set(12, wiVar.getValue());
                 if (g2) {
@@ -78,36 +78,36 @@ public final /* synthetic */ class eg implements View.OnClickListener {
                     calendar2.set(14, 0);
                 }
                 int timeInMillis = (int) (calendar2.getTimeInMillis() / 1000);
-                n5a n5aVar = (n5a) k2aVar.b;
-                ((boolean[]) k2aVar.c)[0] = true;
-                n5aVar.c(Integer.valueOf(timeInMillis));
-                ((ky0) sfdVar2.a).w0.run();
+                m5a m5aVar = (m5a) j2aVar.b;
+                ((boolean[]) j2aVar.c)[0] = true;
+                m5aVar.c(Integer.valueOf(timeInMillis));
+                ((ky0) rfdVar2.a).w0.run();
                 break;
             case 2:
-                fv7 fv7Var3 = (fv7) callback;
-                fv7 fv7Var4 = (fv7) obj5;
-                fv7 fv7Var5 = (fv7) obj4;
+                ev7 ev7Var3 = (ev7) callback;
+                ev7 ev7Var4 = (ev7) obj5;
+                ev7 ev7Var5 = (ev7) obj4;
                 Calendar calendar3 = (Calendar) obj3;
-                qj.b(fv7Var3, fv7Var4, fv7Var5);
-                calendar3.set(1, fv7Var5.getValue());
-                calendar3.set(2, fv7Var4.getValue());
-                calendar3.set(5, fv7Var3.getValue());
+                qj.b(ev7Var3, ev7Var4, ev7Var5);
+                calendar3.set(1, ev7Var5.getValue());
+                calendar3.set(2, ev7Var4.getValue());
+                calendar3.set(5, ev7Var3.getValue());
                 calendar3.set(12, 0);
                 calendar3.set(11, 0);
                 calendar3.set(13, 0);
-                ((ij7) obj2).a((int) (calendar3.getTimeInMillis() / 1000));
-                ((ky0) ((sfd) obj).a).w0.run();
+                ((hj7) obj2).a((int) (calendar3.getTimeInMillis() / 1000));
+                ((ky0) ((rfd) obj).a).w0.run();
                 break;
             case 3:
                 Calendar calendar4 = (Calendar) obj3;
-                calendar4.setTimeInMillis((((fv7) callback).getValue() * 86400000) + System.currentTimeMillis());
+                calendar4.setTimeInMillis((((ev7) callback).getValue() * 86400000) + System.currentTimeMillis());
                 calendar4.set(11, ((tn0) obj5).getValue());
                 calendar4.set(12, ((un0) obj4).getValue() * 5);
                 ((po0) obj2).y((int) (calendar4.getTimeInMillis() / 1000), 0, true);
-                ((ky0) ((sfd) obj).a).w0.run();
+                ((ky0) ((rfd) obj).a).w0.run();
                 break;
             case 4:
-                nab nabVar = (nab) callback;
+                mab mabVar = (mab) callback;
                 int[] iArr = (int[]) obj5;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) obj4;
                 TextView textView = (TextView) obj3;
@@ -118,7 +118,7 @@ public final /* synthetic */ class eg implements View.OnClickListener {
                     if (i != 0) {
                         if (i == 2) {
                             iArr[0] = 3;
-                            if (!nabVar.g2) {
+                            if (!mabVar.g2) {
                                 ol.A3(editTextBoldCursor);
                                 try {
                                     editTextBoldCursor.performHapticFeedback(3, 2);
@@ -126,28 +126,28 @@ public final /* synthetic */ class eg implements View.OnClickListener {
                                 }
                             }
                             ol.u1(editTextBoldCursor);
-                            dda B = dda.B(nabVar.a);
-                            String str = nabVar.h2;
-                            String str2 = nabVar.e2;
-                            String str3 = nabVar.Q1;
-                            ArrayList arrayList = nabVar.O1;
-                            y9b y9bVar = new y9b(nabVar);
+                            cda B = cda.B(mabVar.a);
+                            String str = mabVar.h2;
+                            String str2 = mabVar.e2;
+                            String str3 = mabVar.Q1;
+                            ArrayList arrayList = mabVar.O1;
+                            x9b x9bVar = new x9b(mabVar);
                             if (B.G.get(str2) != null) {
-                                y9bVar.a(null);
+                                x9bVar.a(null);
                             } else {
-                                new Thread(new d7a((Object) B, (Object) str, (Object) str2, (Object) str3, (Object) arrayList, (Object) y9bVar, (byte) 1)).start();
+                                new Thread(new c7a((Object) B, (Object) str, (Object) str2, (Object) str3, (Object) arrayList, (Object) x9bVar, (byte) 1)).start();
                             }
                             alertDialog$Builder.a.M0.run();
-                            nabVar.dismiss();
+                            mabVar.dismiss();
                             break;
                         }
                     } else {
                         iArr[0] = 1;
                         TLRPC.TL_stickers_suggestShortName tL_stickers_suggestShortName = new TLRPC.TL_stickers_suggestShortName();
                         String obj6 = editTextBoldCursor.getText().toString();
-                        nabVar.h2 = obj6;
+                        mabVar.h2 = obj6;
                         tL_stickers_suggestShortName.title = obj6;
-                        ConnectionsManager.getInstance(nabVar.a).sendRequest(tL_stickers_suggestShortName, new fo0((Object) nabVar, (Object) editTextBoldCursor, (Object) textView, (Object) textView2, (Object) iArr, (byte) 19));
+                        ConnectionsManager.getInstance(mabVar.a).sendRequest(tL_stickers_suggestShortName, new fo0((Object) mabVar, (Object) editTextBoldCursor, (Object) textView, (Object) textView2, (Object) iArr, (byte) 19));
                         break;
                     }
                 }
@@ -158,16 +158,16 @@ public final /* synthetic */ class eg implements View.OnClickListener {
                 int[] iArr2 = (int[]) obj3;
                 oc0 oc0Var = (oc0) obj2;
                 af0 af0Var = (af0) obj;
-                cy5 I = cy5.I(ky0Var.c, ky0Var.H0, (FrameLayout) obj5);
+                by5 I = by5.I(ky0Var.c, ky0Var.H0, (FrameLayout) obj5);
                 int size = arrayList2.size();
                 int i2 = 0;
                 while (i2 < size) {
                     Object obj7 = arrayList2.get(i2);
                     i2++;
                     int intValue = ((Integer) obj7).intValue();
-                    TLRPC.User f = ygc.h(intValue).f();
+                    TLRPC.User f = xgc.h(intValue).f();
                     if (f != null) {
-                        I.d(intValue, iArr2[0] == intValue, new ypb(iArr2, intValue, oc0Var, f, af0Var, (byte) 2));
+                        I.d(intValue, iArr2[0] == intValue, new xpb(iArr2, intValue, oc0Var, f, af0Var, (byte) 2));
                     }
                 }
                 I.t = false;

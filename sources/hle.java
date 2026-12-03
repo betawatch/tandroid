@@ -1,47 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hle extends yle {
-    public final int d;
-    public final int e;
-
-    public hle(byte[] bArr, int i, int i2) {
-        super(bArr);
-        yle.n(i, i + i2, bArr.length);
-        this.d = i;
-        this.e = i2;
-    }
-
-    @Override // yle
-    public final byte h(int i) {
-        int i2 = this.e;
-        if (((i2 - (i + 1)) | i) >= 0) {
-            return this.b[this.d + i];
+public abstract class hle {
+    public static final uy2 a(jz2 jz2Var) {
+        if (jz2Var.get(jj5.c) == null) {
+            jz2Var = jz2Var.plus(new cz5());
         }
-        if (i < 0) {
-            throw new ArrayIndexOutOfBoundsException(dn9.k(i, "Index < 0: "));
-        }
-        throw new ArrayIndexOutOfBoundsException(z00.h(i, i2, "Index > length: ", ", "));
+        return new uy2(jz2Var);
     }
 
-    @Override // yle
-    public final byte i(int i) {
-        return this.b[this.d + i];
-    }
-
-    @Override // yle
-    public final int j() {
-        return this.d;
-    }
-
-    @Override // yle
-    public final int k() {
-        return this.e;
-    }
-
-    @Override // yle
-    public final void l(int i, byte[] bArr) {
-        System.arraycopy(this.b, this.d, bArr, 0, i);
+    public static final Object b(zu4 zu4Var, wy2 wy2Var) {
+        sz9 sz9Var = new sz9(wy2Var, wy2Var.getContext());
+        return v8f.a(sz9Var, sz9Var, zu4Var);
     }
 }

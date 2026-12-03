@@ -1,29 +1,39 @@
 // default package
 
-import android.content.Context;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class xef implements gff {
-    public final ArrayList a;
+public final class xef extends cqf {
+    private static final xef zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private int zzh;
 
-    public xef(Context context, qef qefVar) {
-        ArrayList arrayList = new ArrayList();
-        this.a = arrayList;
-        qefVar.getClass();
-        arrayList.add(new zff(context, qefVar));
+    static {
+        xef xefVar = new xef();
+        zzb = xefVar;
+        cqf.e(xef.class, xefVar);
     }
 
-    @Override // gff
-    public final void a(dy dyVar) {
-        ArrayList arrayList = this.a;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((gff) obj).a(dyVar);
+    @Override // cqf
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new zrf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001ဋ\u0000\u0002ဋ\u0001\u0003᠌\u0002\u0004င\u0003", new Object[]{"zzd", "zze", "zzf", "zzg", gl2.s, "zzh"});
+        }
+        if (i2 == 3) {
+            return new xef();
+        }
+        if (i2 == 4) {
+            return new cke(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

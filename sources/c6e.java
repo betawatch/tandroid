@@ -1,19 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class c6e implements xv7 {
-    public static final c6e a = new c6e();
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.wearable.ConnectionConfiguration;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class c6e extends c4 {
+    public static final Parcelable.Creator<c6e> CREATOR = new z0e((byte) 22);
+    public final int a;
+    public final ConnectionConfiguration[] b;
+
+    public c6e(int i, ConnectionConfiguration[] connectionConfigurationArr) {
+        this.a = i;
+        this.b = connectionConfigurationArr;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.o(parcel, 3, this.b, i);
+        v4f.s(parcel, r);
     }
 }

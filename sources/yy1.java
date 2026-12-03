@@ -8,7 +8,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class yy1 implements TextWatcher {
     public final /* synthetic */ byte a;
@@ -37,11 +37,11 @@ public final class yy1 implements TextWatcher {
                 }
                 break;
             case 1:
-                kj6 kj6Var = (kj6) view;
-                ImageView imageView = kj6Var.f;
+                jj6 jj6Var = (jj6) view;
+                ImageView imageView = jj6Var.f;
                 if (this.b) {
                     if (imageView.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
-                        if (kj6Var.E) {
+                        if (jj6Var.E) {
                             imageView.callOnClick();
                         }
                         ol.U3(imageView, true, 0.1f, true, true);
@@ -53,13 +53,13 @@ public final class yy1 implements TextWatcher {
                 }
                 break;
             case 2:
-                zy8 zy8Var = (zy8) view;
+                yy8 yy8Var = (yy8) view;
                 if (!this.b && editable.length() > 12) {
                     this.b = true;
                     editable.delete(12, editable.length());
-                    ol.A3(zy8Var);
+                    ol.A3(yy8Var);
                     try {
-                        zy8Var.performHapticFeedback(3, 2);
+                        yy8Var.performHapticFeedback(3, 2);
                     } catch (Exception unused) {
                     }
                     this.b = false;
@@ -67,21 +67,21 @@ public final class yy1 implements TextWatcher {
                 }
                 break;
             default:
-                qrb qrbVar = (qrb) view;
-                orb orbVar = qrbVar.s0;
-                if (this.b && qrbVar.y0 > 0 && qrbVar.z0 > 0 && !qrbVar.B0 && orbVar.getLayout() != null) {
-                    int height = orbVar.getLayout().getHeight();
+                prb prbVar = (prb) view;
+                nrb nrbVar = prbVar.s0;
+                if (this.b && prbVar.y0 > 0 && prbVar.z0 > 0 && !prbVar.B0 && nrbVar.getLayout() != null) {
+                    int height = nrbVar.getLayout().getHeight();
                     float f = ol.q.y / 3.0f;
                     float f2 = height;
-                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * qrbVar.getBaseFontSize()), qrbVar.z0, qrbVar.y0)) != qrbVar.getBaseFontSize()) {
-                        qrbVar.setBaseFontSize(j);
-                        Runnable runnable = qrbVar.A0;
+                    if (f2 > f && (j = Utilities.j((int) ((f / f2) * prbVar.getBaseFontSize()), prbVar.z0, prbVar.y0)) != prbVar.getBaseFontSize()) {
+                        prbVar.setBaseFontSize(j);
+                        Runnable runnable = prbVar.A0;
                         if (runnable != null) {
                             runnable.run();
                         }
                     }
                 }
-                qrbVar.t();
+                prbVar.t();
                 break;
         }
     }
@@ -106,9 +106,9 @@ public final class yy1 implements TextWatcher {
         byte b = this.a;
     }
 
-    public yy1(kj6 kj6Var, boolean z) {
+    public yy1(jj6 jj6Var, boolean z) {
         this.a = (byte) 1;
-        this.c = kj6Var;
+        this.c = jj6Var;
         this.b = z;
     }
 

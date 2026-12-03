@@ -4,14 +4,14 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class c82 implements s34 {
-    public final /* synthetic */ qic a;
+    public final /* synthetic */ pic a;
     public final /* synthetic */ d51 b;
 
-    public c82(qic qicVar, d51 d51Var) {
-        this.a = qicVar;
+    public c82(pic picVar, d51 d51Var) {
+        this.a = picVar;
         this.b = d51Var;
     }
 
@@ -62,13 +62,13 @@ public final class c82 implements s34 {
 
     @Override // s34
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
-        this.a.a(new pm8(null, document));
+        this.a.a(new om8(null, document));
         this.b.W(true);
     }
 
     @Override // s34
-    public final void x(View view, TLRPC.Document document, String str, Object obj, p87 p87Var, boolean z, int i) {
-        this.a.a(new pm8(obj, document));
+    public final void x(View view, TLRPC.Document document, String str, Object obj, o87 o87Var, boolean z, int i) {
+        this.a.a(new om8(obj, document));
         this.b.W(true);
     }
 
@@ -78,7 +78,7 @@ public final class c82 implements s34 {
     }
 
     @Override // s34
-    public final void g(bcc bccVar) {
+    public final void g(acc accVar) {
     }
 
     @Override // s34

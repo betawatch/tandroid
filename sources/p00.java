@@ -4,22 +4,22 @@ import android.os.Build;
 import j$.util.Objects;
 import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class p00 {
     public static final p00 d;
     public final int a;
     public final int b;
-    public final vs5 c;
+    public final us5 c;
 
     static {
         p00 p00Var;
         if (Build.VERSION.SDK_INT >= 33) {
-            us5 us5Var = new us5(4);
+            ts5 ts5Var = new ts5(4);
             for (int i = 1; i <= 10; i++) {
-                us5Var.c(Integer.valueOf(hic.t(i)));
+                ts5Var.c(Integer.valueOf(gic.t(i)));
             }
-            p00Var = new p00(2, us5Var.g());
+            p00Var = new p00(2, ts5Var.g());
         } else {
             p00Var = new p00(2, 10);
         }
@@ -28,9 +28,9 @@ public final class p00 {
 
     public p00(int i, Set set) {
         this.a = i;
-        vs5 q = vs5.q(set);
+        us5 q = us5.q(set);
         this.c = q;
-        vfc it = q.iterator();
+        ufc it = q.iterator();
         int i2 = 0;
         while (it.hasNext()) {
             i2 = Math.max(i2, Integer.bitCount(((Integer) it.next()).intValue()));
@@ -51,8 +51,8 @@ public final class p00 {
 
     public final int hashCode() {
         int i = ((this.a * 31) + this.b) * 31;
-        vs5 vs5Var = this.c;
-        return i + (vs5Var == null ? 0 : vs5Var.hashCode());
+        us5 us5Var = this.c;
+        return i + (us5Var == null ? 0 : us5Var.hashCode());
     }
 
     public final String toString() {

@@ -1,25 +1,62 @@
 // default package
 
-import org.telegram.messenger.voip.NativeInstance;
+import j$.util.Objects;
+import java.util.concurrent.CopyOnWriteArrayList;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gv9 implements d11, NativeInstance.BroadcastStateCallback {
-    public final /* synthetic */ nv9 a;
-    public final /* synthetic */ NativeInstance b;
+public final /* synthetic */ class gv9 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ mv9 b;
 
-    public /* synthetic */ gv9(nv9 nv9Var, NativeInstance nativeInstance) {
-        this.a = nv9Var;
-        this.b = nativeInstance;
+    public /* synthetic */ gv9(mv9 mv9Var, byte b) {
+        this.a = b;
+        this.b = mv9Var;
     }
 
-    @Override // org.telegram.messenger.voip.NativeInstance.BroadcastStateCallback
-    public final void onBroadcastStateChanged(boolean z, boolean z2) {
-        ol.d3(new bb1((Object) this.a, (Object) this.b, z2, z, (byte) 5));
-    }
-
-    @Override // d11
-    public final void onRejoinRequested() {
-        ol.d3(new ap9(this.a, this.b, (byte) 11));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        mv9 mv9Var = this.b;
+        switch (b) {
+            case 0:
+                ax9 ax9Var = mv9Var.V;
+                if (ax9Var != null && mv9Var.X) {
+                    mv9Var.X = false;
+                    v01 v01Var = ax9Var.e;
+                    Objects.requireNonNull(v01Var);
+                    ax9Var.b.post(new e01(v01Var, (byte) 7));
+                    break;
+                } else if (!mv9Var.w && mv9Var.P != null && ax9Var == null) {
+                    mv9Var.V = new ax9(mv9Var.e, mv9Var.f, mv9Var.k(), new lv9(mv9Var));
+                    bx9 bx9Var = new bx9();
+                    mv9Var.W = bx9Var;
+                    jv9 jv9Var = mv9Var.Q;
+                    if (jv9Var != null) {
+                        CopyOnWriteArrayList copyOnWriteArrayList = bx9Var.a;
+                        if (!copyOnWriteArrayList.contains(jv9Var)) {
+                            copyOnWriteArrayList.add(jv9Var);
+                        }
+                    }
+                    mv9Var.V.l(mv9Var.W, null);
+                    ax9 ax9Var2 = mv9Var.V;
+                    float f = mv9Var.H;
+                    ax9Var2.getClass();
+                    ax9Var2.b.post(new ut(ax9Var2, f, (byte) 5));
+                    mv9Var.V.k(a.o());
+                    ax9 ax9Var3 = mv9Var.V;
+                    ax9Var3.getClass();
+                    ax9Var3.b.post(new qv9(ax9Var3, (byte) 3));
+                    break;
+                }
+                break;
+            case 1:
+                mv9Var.C(true);
+                break;
+            default:
+                mv9Var.C(true);
+                break;
+        }
     }
 }

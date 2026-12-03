@@ -1,41 +1,39 @@
 // default package
 
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ki6 implements Runnable {
+public final /* synthetic */ class ki6 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ sl6 b;
+    public final /* synthetic */ rl6 b;
 
-    public /* synthetic */ ki6(sl6 sl6Var, byte b) {
+    public /* synthetic */ ki6(rl6 rl6Var, byte b) {
         this.a = b;
-        this.b = sl6Var;
+        this.b = rl6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        sl6 sl6Var = this.b;
+        rl6 rl6Var = this.b;
         switch (b) {
             case 0:
-                sl6Var.d0 = false;
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl6Var.c.setAlpha(floatValue);
+                rl6Var.c.setTranslationY((1.0f - floatValue) * ol.M(230.0f));
                 break;
             case 1:
-                sl6Var.y0 = false;
-                sl6Var.N1(true, true);
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                rl6Var.c.setAlpha(floatValue2);
+                rl6Var.c.setTranslationY((1.0f - floatValue2) * ol.M(230.0f));
                 break;
             default:
-                if (sl6Var.getParentActivity() != null && !sl6Var.getParentActivity().isFinishing() && sl6Var.getParentActivity() != null) {
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(sl6Var.getParentActivity());
-                    String M0 = pf6.M0(2131745785, null);
-                    pd pdVar = alertDialog$Builder.a;
-                    pdVar.S = M0;
-                    pdVar.U = pf6.M0(2131745664, null);
-                    alertDialog$Builder.j(pf6.M0(2131747545, null), new mi6(sl6Var, (byte) 1));
-                    alertDialog$Builder.o();
-                    break;
-                }
+                float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                float f = (0.9f * floatValue3) + 0.1f;
+                rl6Var.W.setScaleX(f);
+                rl6Var.W.setScaleY(f);
+                rl6Var.W.setAlpha(floatValue3);
                 break;
         }
     }

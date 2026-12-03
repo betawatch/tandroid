@@ -1,41 +1,36 @@
 // default package
 
-import java.util.Collection;
-import java.util.Map;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ps5 extends ds5 {
-    public final ks5 b;
+public final class ps5 extends ufc {
+    public int b;
+    public Object c;
+    public final /* synthetic */ ufc d;
 
-    public ps5(ks5 ks5Var) {
-        this.b = ks5Var;
+    public ps5(ufc ufcVar) {
+        super((byte) 0);
+        this.d = ufcVar;
     }
 
-    @Override // ds5, java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            Collection collection = (Collection) this.b.a().get(key);
-            if (collection != null && collection.contains(value)) {
-                return true;
-            }
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b > 0 || this.d.hasNext();
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        int i = this.b;
+        if (i <= 0) {
+            sv7 sv7Var = (sv7) this.d.next();
+            this.c = sv7Var.a;
+            i = sv7Var.a();
+            this.b = i;
         }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
-    /* renamed from: n */
-    public final vfc iterator() {
-        ks5 ks5Var = this.b;
-        ks5Var.getClass();
-        return new os5(ks5Var);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final int size() {
-        return this.b.f;
+        this.b = i - 1;
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return obj;
     }
 }

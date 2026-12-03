@@ -1,36 +1,36 @@
 // default package
 
-import android.content.DialogInterface;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i46 implements DialogInterface.OnDismissListener {
+public final /* synthetic */ class i46 implements pic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ LaunchActivity b;
+    public final /* synthetic */ baa b;
 
-    public /* synthetic */ i46(LaunchActivity launchActivity, byte b) {
+    public /* synthetic */ i46(baa baaVar, byte b) {
         this.a = b;
-        this.b = launchActivity;
+        this.b = baaVar;
     }
 
-    @Override // android.content.DialogInterface.OnDismissListener
-    public final void onDismiss(DialogInterface dialogInterface) {
+    @Override // pic
+    public final void a(Object obj) {
         byte b = this.a;
-        byte b2 = 0;
-        LaunchActivity launchActivity = this.b;
+        baa baaVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                String str = LaunchActivity.C1;
-                launchActivity.w1 = false;
-                break;
-            case 1:
                 String str2 = LaunchActivity.C1;
-                ol.e3(new p36(launchActivity, (byte) 10), 30000L);
+                if (baaVar != null && "paid".equals(str)) {
+                    baaVar.run();
+                    break;
+                }
                 break;
             default:
-                String str3 = LaunchActivity.C1;
-                ol.e3(new p36(launchActivity, b2), 30000L);
+                if (baaVar != null && "paid".equals(str)) {
+                    baaVar.run();
+                    break;
+                }
                 break;
         }
     }

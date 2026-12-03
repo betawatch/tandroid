@@ -1,45 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ylc extends ux {
-    private final Path h;
-    public final /* synthetic */ amc n;
+public final class ylc extends po2 {
+    public final /* synthetic */ zlc E;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ylc(amc amcVar, Context context) {
-        super(context);
-        this.n = amcVar;
-        this.h = new Path();
+    public ylc(zlc zlcVar, Drawable drawable, Drawable drawable2) {
+        super(drawable, drawable2);
+        this.E = zlcVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.h);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // ux, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        RectF rectF;
-        super.onMeasure(i, i2);
-        this.h.reset();
-        amc amcVar = this.n;
-        if (amcVar.d) {
-            rectF = ol.P;
-            rectF.set(0.0f, -amcVar.N, getMeasuredWidth(), getMeasuredHeight());
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i, int i2, int i3, int i4) {
+        zlc zlcVar = this.E;
+        boolean z = zlcVar.d;
+        float f = zlcVar.N;
+        if (z) {
+            super.setBounds(i, (int) (i2 - f), i3, i4);
         } else {
-            rectF = ol.P;
-            rectF.set(0.0f, 0.0f, getMeasuredWidth(), (int) (getMeasuredHeight() + amcVar.N));
+            super.setBounds(i, i2, i3, (int) (i4 + f));
         }
-        float M = amcVar.N - ol.M(3.0f);
-        this.h.addRoundRect(rectF, M, M, Path.Direction.CW);
     }
 }

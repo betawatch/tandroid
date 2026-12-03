@@ -1,49 +1,40 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
+import com.google.android.gms.auth.api.signin.internal.SignInConfiguration;
+import com.google.android.gms.auth.api.signin.internal.SignInHubActivity;
+import java.util.Iterator;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qfd extends ofd {
-    public static final qfd w = new qfd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient boolean s;
+public abstract class qfd {
+    public static final ji0 a = new ji0("GoogleSignInCommon", new String[0]);
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public qfd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.r = objArr;
-        this.s = i;
+    public static Intent a(Context context, GoogleSignInOptions googleSignInOptions) {
+        a.a("getSignInIntent()", new Object[0]);
+        SignInConfiguration signInConfiguration = new SignInConfiguration(context.getPackageName(), googleSignInOptions);
+        Intent intent = new Intent("com.google.android.gms.auth.GOOGLE_SIGN_IN");
+        intent.setPackage(context.getPackageName());
+        intent.setClass(context, SignInHubActivity.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("config", signInConfiguration);
+        intent.putExtra("config", bundle);
+        return intent;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        naf.a(i, this.s ? 1 : 0);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // ofd, tad
-    public final int l(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        boolean z = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
-        return z ? 1 : 0;
-    }
-
-    @Override // tad
-    public final int m() {
-        return this.s ? 1 : 0;
-    }
-
-    @Override // tad
-    public final Object[] o() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s ? 1 : 0;
+    public static void b(Context context) {
+        rfd.c1(context).d1();
+        Set set = v35.a;
+        synchronized (set) {
+        }
+        Iterator it = set.iterator();
+        while (it.hasNext()) {
+            ((v35) it.next()).b();
+        }
+        w35.a();
     }
 }

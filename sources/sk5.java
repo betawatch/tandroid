@@ -1,47 +1,34 @@
 // default package
 
-import j$.util.Objects;
+import android.net.Uri;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class sk5 {
     public final String a;
-    public final byte b;
-    public final double c;
-    public final String d;
+    public Uri c;
+    public Uri d;
+    public boolean j;
+    public Boolean o;
+    public String p;
+    public String q;
+    public String t;
+    public final HashMap b = new HashMap();
+    public long e = -9223372036854775807L;
+    public long f = -9223372036854775807L;
+    public long g = -9223372036854775807L;
+    public long h = -9223372036854775807L;
+    public ArrayList i = new ArrayList();
+    public long k = -9223372036854775807L;
+    public long l = -9223372036854775807L;
+    public ArrayList m = new ArrayList();
+    public ArrayList n = new ArrayList();
+    public long r = -9223372036854775807L;
+    public long s = -9223372036854775807L;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public sk5(int i, String str, String str2) {
-        boolean z = true;
-        if (i == 1 && !str2.startsWith("0x") && !str2.startsWith("0X")) {
-            z = false;
-        }
-        w2f.p(z);
+    public sk5(String str) {
         this.a = str;
-        this.b = i;
-        this.d = str2;
-        this.c = 0.0d;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof sk5)) {
-            return false;
-        }
-        sk5 sk5Var = (sk5) obj;
-        return this.b == sk5Var.b && Double.compare(this.c, sk5Var.c) == 0 && this.a.equals(sk5Var.a) && Objects.equals(this.d, sk5Var.d);
-    }
-
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.b), Double.valueOf(this.c), this.d);
-    }
-
-    public sk5(String str, double d) {
-        this.a = str;
-        this.b = (byte) 2;
-        this.c = d;
-        this.d = null;
     }
 }

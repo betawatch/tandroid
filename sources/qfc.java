@@ -1,226 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.e;
+import java.nio.ByteBuffer;
+import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public class qfc extends mc9 {
-    public v86 f3;
-    public final lfc g3;
-    public iy5 h3;
-    public boolean i3;
-    public boolean j3;
-    public boolean k3;
-    public pd9 l3;
-    public boolean m3;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class qfc extends qg0 {
+    public ByteBuffer d;
 
-    public qfc(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar, int i3, int i4) {
-        super(context, stbVar);
-        byte b = 1;
-        this.m3 = true;
-        byte b2 = 0;
-        if (i3 == -1) {
-            eh2 eh2Var = new eh2(this, i4);
-            this.f3 = eh2Var;
-            setLayoutManager(eh2Var);
-        } else {
-            ofc ofcVar = new ofc(this, i3, b2);
-            ofcVar.O = new oma(this, ofcVar, b);
-            this.f3 = ofcVar;
-            setLayoutManager(ofcVar);
-        }
-        lfc lfcVar = new lfc(this, context, i, i2, z, jicVar, stbVar);
-        this.g3 = lfcVar;
-        setAdapter(lfcVar);
-        if (oicVar != null) {
-            setOnItemClickListener(new k2a(this, oicVar, (byte) 18));
-        }
-        if (picVar != null) {
-            setOnItemLongClickListener(new k2a(this, picVar, (byte) 19));
-        }
-        pfc pfcVar = new pfc(this);
-        pfcVar.m = false;
-        pfcVar.C = false;
-        pfcVar.o(j63.h);
-        pfcVar.n(350L);
-        setItemAnimator(pfcVar);
+    static {
+        Logger.getLogger(qfc.class.getName());
     }
 
-    public final void G1(boolean z) {
-        if (this.k3 == z) {
-            return;
-        }
-        this.k3 = z;
-        this.g3.O = z;
-        ol.e0(this, new bn9(this, (byte) 23));
+    @Override // qg0
+    public final void b(ByteBuffer byteBuffer) {
+        this.d = (ByteBuffer) byteBuffer.slice().limit(this.b);
     }
 
-    public final int H1(int i) {
-        int i2 = 0;
-        while (true) {
-            lfc lfcVar = this.g3;
-            if (i2 >= lfcVar.E.size()) {
-                return -1;
-            }
-            cec G = lfcVar.G(i2);
-            if (G != null && G.d == i) {
-                return i2;
-            }
-            i2++;
-        }
-    }
-
-    public final View I1(int i) {
-        int i2 = 0;
-        while (true) {
-            lfc lfcVar = this.g3;
-            if (i2 >= lfcVar.E.size()) {
-                i2 = -1;
-                break;
-            }
-            cec G = lfcVar.G(i2);
-            if (G != null && G.d == i) {
-                break;
-            }
-            i2++;
-        }
-        return Y0(i2);
-    }
-
-    public final View J1(Object obj) {
-        int i = 0;
-        while (true) {
-            lfc lfcVar = this.g3;
-            if (i >= lfcVar.E.size()) {
-                i = -1;
-                break;
-            }
-            cec G = lfcVar.G(i);
-            if (G != null && G.H == obj) {
-                break;
-            }
-            i++;
-        }
-        return Y0(i);
-    }
-
-    public boolean K1() {
-        return false;
-    }
-
-    public final void L1(jic jicVar, boolean z) {
-        this.j3 = z;
-        iy5 iy5Var = new iy5(new p20(this, (byte) 8));
-        this.h3 = iy5Var;
-        iy5Var.h(this);
-        this.g3.N = jicVar;
-    }
-
-    @Override // mc9, android.view.ViewGroup, android.view.View
-    public void dispatchDraw(Canvas canvas) {
-        if (!g1()) {
-            lfc lfcVar = this.g3;
-            ArrayList arrayList = lfcVar.H;
-            for (int i = 0; i < arrayList.size(); i++) {
-                ifc ifcVar = (ifc) arrayList.get(i);
-                int i2 = ifcVar.b;
-                if (i2 >= 0) {
-                    int i3 = ifcVar.a;
-                    int v0 = xtb.v0(lfcVar.n ? xtb.h5 : xtb.d6, lfcVar.x);
-                    if (i2 >= i3 && i3 >= 0 && i2 >= 0) {
-                        int i4 = ConnectionsManager.DEFAULT_DATACENTER_ID;
-                        int i5 = TLObject.FLAG_31;
-                        for (int i6 = 0; i6 < getChildCount(); i6++) {
-                            View childAt = getChildAt(i6);
-                            if (childAt != null) {
-                                int S = RecyclerView.S(childAt);
-                                int top = childAt.getTop();
-                                if (S >= i3 && S <= i2) {
-                                    i4 = Math.min(top, i4);
-                                    i5 = Math.max((int) ((childAt.getAlpha() * childAt.getHeight()) + top), i5);
-                                }
-                            }
-                        }
-                        if (i4 < i5) {
-                            Paint paint = this.t2;
-                            if (paint == null) {
-                                paint = new Paint(1);
-                                this.t2 = paint;
-                            }
-                            paint.setColor(v0);
-                            canvas.drawRect(0.0f, i4, getWidth(), i5, this.t2);
-                        }
-                    }
-                }
-            }
-        }
-        super.dispatchDraw(canvas);
-    }
-
-    public int getSpanCount() {
-        v86 v86Var = this.f3;
-        if (v86Var instanceof r94) {
-            return ((r94) v86Var).J;
-        }
-        return -1;
-    }
-
-    public void setReorderLongPressEnabled(boolean z) {
-        this.m3 = z;
-    }
-
-    public void setSpanCount(int i) {
-        v86 v86Var = this.f3;
-        if (v86Var instanceof r94) {
-            ((r94) v86Var).x1(i);
-            return;
-        }
-        if (v86Var == null || i == -1) {
-            return;
-        }
-        getContext();
-        ofc ofcVar = new ofc(this, i, (byte) 1);
-        ofcVar.O = new oma(this, ofcVar, (byte) 2);
-        this.f3 = ofcVar;
-        setLayoutManager(ofcVar);
-    }
-
-    @Override // mc9
-    public final void z1(int i, float f, boolean z) {
-        A1(new y22(this, (byte) 11), new sb((byte) 13), i, f, z);
-    }
-
-    public void M1() {
-    }
-
-    public void N1() {
-    }
-
-    public void O1(pd9 pd9Var) {
-    }
-
-    public void P1(pd9 pd9Var) {
-    }
-
-    public void Q1(pd9 pd9Var) {
-    }
-
-    public void R1() {
-    }
-
-    public qfc(Context context, int i, int i2, boolean z, jic jicVar, oic oicVar, pic picVar, stb stbVar) {
-        this(context, i, i2, z, jicVar, oicVar, picVar, stbVar, -1, 1);
-    }
-
-    public qfc(e eVar, jic jicVar, oic oicVar, pic picVar) {
-        this(eVar.getContext(), eVar.getCurrentAccount(), eVar.getClassGuid(), false, jicVar, oicVar, picVar, eVar.getResourceProvider());
+    public final String toString() {
+        return "UnknownDescriptor{tag=" + this.a + ", sizeOfInstance=" + this.b + ", data=" + this.d + '}';
     }
 }

@@ -3,35 +3,35 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class e32 extends bec {
+public final class e32 extends aec {
     static {
-        bec.h(new e32());
+        aec.h(new e32());
     }
 
-    public static cec i(CharSequence charSequence, String str) {
-        cec L = cec.L(e32.class);
+    public static bec i(CharSequence charSequence, String str) {
+        bec L = bec.L(e32.class);
         L.m = str;
         L.n = charSequence;
         return L;
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
+    @Override // aec
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
         f32 f32Var = (f32) view;
-        CharSequence charSequence = cecVar.m;
-        CharSequence charSequence2 = cecVar.n;
+        CharSequence charSequence = becVar.m;
+        CharSequence charSequence2 = becVar.n;
         f32Var.b.setText(charSequence);
         f32Var.c.setText(charSequence2);
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new f32(context, stbVar);
+    @Override // aec
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new f32(context, rtbVar);
     }
 
-    @Override // bec
+    @Override // aec
     public final boolean f() {
         return false;
     }

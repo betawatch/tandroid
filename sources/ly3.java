@@ -4,9 +4,9 @@ import android.content.Context;
 import android.text.TextUtils;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ly3 extends my3 implements as7 {
+public final class ly3 extends my3 implements zr7 {
     public final ru b;
     public final jy3 c;
     public final vy3 d;
@@ -40,13 +40,13 @@ public final class ly3 extends my3 implements as7 {
         ruVar.setOnTouchListener(new f8(this, uVar, b));
         ruVar.setOnItemClickListener(uVar);
         ruVar.setOnScrollListener(new gq2(this, (byte) 7));
-        addView(ruVar, tye.d(-1, -1.0f, es7.D1, 0.0f, 58.0f, 0.0f, 40.0f));
+        addView(ruVar, sye.d(-1, -1.0f, ds7.D1, 0.0f, 58.0f, 0.0f, 40.0f));
         int i = cz3.y1;
         vy3 vy3Var = new vy3(context, cz3Var.H0);
         this.d = vy3Var;
         vy3Var.x = new ba2(this, b2);
         vy3Var.a(2, false);
-        addView(vy3Var, tye.e(-1, -2, 48));
+        addView(vy3Var, sye.e(-1, -2, 48));
     }
 
     @Override // my3
@@ -80,9 +80,9 @@ public final class ly3 extends my3 implements as7 {
         this.d.setTranslationY(ol.M(10.0f) + Math.max(0.0f, b()));
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.X0) {
+        if (i == ds7.X0) {
             this.c.H(true);
         }
     }
@@ -91,14 +91,14 @@ public final class ly3 extends my3 implements as7 {
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         int i = cz3.y1;
-        es7.f(this.r.a).b(this, es7.X0);
+        ds7.f(this.r.a).b(this, ds7.X0);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         int i = cz3.y1;
-        es7.f(this.r.a).n(this, es7.X0);
+        ds7.f(this.r.a).n(this, ds7.X0);
     }
 
     @Override // android.widget.FrameLayout, android.view.View

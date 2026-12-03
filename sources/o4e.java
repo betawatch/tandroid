@@ -1,13 +1,28 @@
 // default package
 
-import java.util.logging.Logger;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class o4e {
-    public static final /* synthetic */ int a = 0;
-
-    static {
-        Logger.getLogger(o4e.class.getName());
+public final class o4e extends mad implements ghe {
+    public final lyd Z(yv7 yv7Var, xxe xxeVar) {
+        lyd lydVar;
+        Parcel R = R();
+        int i = esd.a;
+        R.writeStrongBinder(yv7Var);
+        R.writeInt(1);
+        xxeVar.writeToParcel(R, 0);
+        Parcel T = T(R, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            lydVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.label.internal.client.INativeImageLabeler");
+            lydVar = queryLocalInterface instanceof lyd ? (lyd) queryLocalInterface : new lyd(readStrongBinder, "com.google.android.gms.vision.label.internal.client.INativeImageLabeler", (byte) 7);
+        }
+        T.recycle();
+        return lydVar;
     }
 }

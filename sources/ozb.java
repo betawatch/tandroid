@@ -1,10 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ozb extends pzb {
-    @Override // pzb, fy5
-    public final String toString() {
-        return z00.k(new StringBuilder("<![CDATA["), this.e, "]]>");
+public class ozb extends ey5 {
+    public String e;
+
+    @Override // ey5
+    public final ey5 s() {
+        this.e = null;
+        return this;
+    }
+
+    @Override // ey5
+    public String toString() {
+        return this.e;
     }
 }

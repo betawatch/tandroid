@@ -1,49 +1,23 @@
 // default package
 
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuItem;
+import android.content.Context;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class q38 implements ActionMode.Callback {
-    public final /* synthetic */ byte a;
+public final class q38 extends FrameLayout {
+    public final n79 a;
 
-    @Override // android.view.ActionMode.Callback
-    public final boolean onActionItemClicked(ActionMode actionMode, MenuItem menuItem) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onCreateActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final void onDestroyActionMode(ActionMode actionMode) {
-        byte b = this.a;
-    }
-
-    @Override // android.view.ActionMode.Callback
-    public final boolean onPrepareActionMode(ActionMode actionMode, Menu menu) {
-        byte b = this.a;
-        return false;
-    }
-
-    private final void a(ActionMode actionMode) {
-    }
-
-    private final void b(ActionMode actionMode) {
-    }
-
-    private final void c(ActionMode actionMode) {
-    }
-
-    private final void d(ActionMode actionMode) {
-    }
-
-    private final void e(ActionMode actionMode) {
+    public q38(Context context) {
+        super(context);
+        n79 n79Var = new n79(context);
+        this.a = n79Var;
+        n79Var.setOnClickListener(new nv7(this, (byte) 5));
+        int M = ol.M(120.0f);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(M, M);
+        layoutParams.gravity = 1;
+        addView(n79Var, layoutParams);
+        setPadding(0, ol.M(32.0f), 0, 0);
+        setLayoutParams(new ad9(-1, -2));
     }
 }

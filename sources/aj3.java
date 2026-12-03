@@ -6,7 +6,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.SessionsActivity;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aj3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -113,18 +113,18 @@ public final /* synthetic */ class aj3 implements Runnable {
                 rl3Var.getMessagesController().u4(0L, "SETUP_LOGIN_EMAIL");
                 break;
             case 16:
-                fk5 fk5Var = rl3Var.r0;
-                if (fk5Var != null) {
-                    fk5Var.f(true);
+                ek5 ek5Var = rl3Var.r0;
+                if (ek5Var != null) {
+                    ek5Var.f(true);
                 }
                 rl3Var.presentFragment(new PremiumPreviewFragment(0, "stories"));
                 break;
             case 17:
                 rl3Var.f0[0].a.requestLayout();
                 jk3 jk3Var = rl3Var.H3;
-                r5c r5cVar = (jk3Var == null || !(jk3Var.getFragment() instanceof r5c)) ? null : (r5c) rl3Var.H3.getFragment();
-                if (r5cVar != null) {
-                    r5cVar.C0();
+                q5c q5cVar = (jk3Var == null || !(jk3Var.getFragment() instanceof q5c)) ? null : (q5c) rl3Var.H3.getFragment();
+                if (q5cVar != null) {
+                    q5cVar.C0();
                 }
                 rl3Var.c3(false);
                 rl3Var.o5();

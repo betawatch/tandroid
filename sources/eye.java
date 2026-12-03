@@ -1,66 +1,27 @@
 // default package
 
-import android.os.IInterface;
+import android.os.Bundle;
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import java.io.UnsupportedEncodingException;
-import java.util.Arrays;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class eye extends mad implements IInterface {
-    public final int b;
+public final class eye extends c4 {
+    public static final Parcelable.Creator<eye> CREATOR = new yse((byte) 17);
+    public Bundle a;
+    public ab4[] b;
+    public int c;
+    public tu2 d;
 
-    public eye(byte[] bArr) {
-        super("com.google.android.gms.common.internal.ICertData", (byte) 6);
-        v2f.b(bArr.length == 25);
-        this.b = Arrays.hashCode(bArr);
-    }
-
-    public static byte[] U(String str) {
-        try {
-            return str.getBytes("ISO-8859-1");
-        } catch (UnsupportedEncodingException e) {
-            b37.c(e);
-            return null;
-        }
-    }
-
-    public abstract byte[] T();
-
-    @Override // mad
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            zv7 zv7Var = new zv7(T());
-            parcel2.writeNoException();
-            wrd.b(parcel2, zv7Var);
-            return true;
-        }
-        if (i != 2) {
-            return false;
-        }
-        parcel2.writeNoException();
-        parcel2.writeInt(this.b);
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof eye) {
-            try {
-                eye eyeVar = (eye) obj;
-                if (eyeVar.b == this.b) {
-                    return Arrays.equals(T(), (byte[]) zv7.U(new zv7(eyeVar.T())));
-                }
-            } catch (RemoteException e) {
-                Log.e("GoogleCertificates", "Failed to get Google certificates from remote", e);
-                return false;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.b;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.b(parcel, 1, this.a);
+        v4f.o(parcel, 2, this.b, i);
+        int i2 = this.c;
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(i2);
+        v4f.k(parcel, 4, this.d, i);
+        v4f.s(parcel, r);
     }
 }

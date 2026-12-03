@@ -10,7 +10,7 @@ import java.util.concurrent.Executors;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class DictationLid {
     public static volatile long c;
@@ -29,7 +29,7 @@ public abstract class DictationLid {
         File file = new File(applicationContext.getFilesDir(), "tinylid.bin");
         byte b2 = 0;
         byte b3 = 1;
-        boolean z3 = System.currentTimeMillis() - zg7.e1().getLong("tinylid_checked", 0L) > 3600000;
+        boolean z3 = System.currentTimeMillis() - yg7.e1().getLong("tinylid_checked", 0L) > 3600000;
         if (z2 && file.exists() && !e) {
             File file2 = new File(applicationContext.getApplicationContext().getFilesDir(), "tinylid.bin");
             if (file2.exists()) {
@@ -59,7 +59,7 @@ public abstract class DictationLid {
     }
 
     public static void b() {
-        zg7.e1().edit().remove("tinylid_lang").apply();
+        yg7.e1().edit().remove("tinylid_lang").apply();
     }
 
     public static /* synthetic */ void c() {
@@ -124,7 +124,7 @@ public abstract class DictationLid {
                 }
                 long nativeLoad = nativeLoad(bArr);
                 if (nativeLoad == 0) {
-                    ve4.d("Dictation: tinylid: model rejected (" + file.length() + " bytes)");
+                    ue4.d("Dictation: tinylid: model rejected (" + file.length() + " bytes)");
                 } else {
                     long j2 = c;
                     d = nativeLanguages(nativeLoad);
@@ -132,7 +132,7 @@ public abstract class DictationLid {
                     if (j2 != 0) {
                         nativeFree(j2);
                     }
-                    ve4.b("Dictation: tinylid: loaded " + d.length + " classes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+                    ue4.b("Dictation: tinylid: loaded " + d.length + " classes in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
                 }
                 fileInputStream.close();
             } finally {
@@ -168,14 +168,14 @@ public abstract class DictationLid {
         if (c == 0) {
             return;
         }
-        a.execute(new et6((Object) bArr, i2, (Object) lp3Var, (Object) str, (byte) 22));
+        a.execute(new dt6((Object) bArr, i2, (Object) lp3Var, (Object) str, (byte) 22));
     }
 
     public static void j(String str) {
-        if (str == null || str.equals(zg7.e1().getString("tinylid_lang", null))) {
+        if (str == null || str.equals(yg7.e1().getString("tinylid_lang", null))) {
             return;
         }
-        zg7.e1().edit().putString("tinylid_lang", str).apply();
+        yg7.e1().edit().putString("tinylid_lang", str).apply();
     }
 
     public static byte[] k(byte[] bArr) {

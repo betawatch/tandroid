@@ -8,7 +8,7 @@ import com.google.android.gms.vision.clearcut.DynamiteClearcutLogger;
 import com.google.android.gms.vision.clearcut.VisionClearcutLogger;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vq implements Runnable {
     public final /* synthetic */ byte a;
@@ -16,9 +16,9 @@ public final class vq implements Runnable {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public vq(hw6 hw6Var, ArrayList arrayList, int i) {
+    public vq(gw6 gw6Var, ArrayList arrayList, int i) {
         this.a = (byte) 3;
-        this.d = hw6Var;
+        this.d = gw6Var;
         this.c = arrayList;
         this.b = i;
     }
@@ -61,32 +61,32 @@ public final class vq implements Runnable {
                     ((dg2) arrayList.get(i)).a.m(this.b);
                     i++;
                 }
-                ol.d3(new mr6((Object) this, (Object) arrayList, (byte) 10));
+                ol.d3(new lr6((Object) this, (Object) arrayList, (byte) 10));
                 return;
             case 4:
                 ArrayList arrayList2 = (ArrayList) this.c;
                 while (i < arrayList2.size()) {
-                    if (!((String) this.d).equals(((t87) arrayList2.get(i)).S0())) {
+                    if (!((String) this.d).equals(((s87) arrayList2.get(i)).S0())) {
                         arrayList2.remove(i);
                         i--;
                     }
                     i++;
                 }
                 if (arrayList2.size() > 0) {
-                    qe4.H(this.b).m(arrayList2);
+                    pe4.H(this.b).m(arrayList2);
                     return;
                 }
                 return;
             case 5:
                 visionClearcutLogger = ((DynamiteClearcutLogger) this.d).zzc;
-                visionClearcutLogger.zza(this.b, (gde) this.c);
+                visionClearcutLogger.zza(this.b, (fde) this.c);
                 return;
             default:
-                bod bodVar = (bod) this.c;
-                a07 a07Var = (a07) this.d;
+                aod aodVar = (aod) this.c;
+                zz6 zz6Var = (zz6) this.d;
                 int i3 = this.b;
-                synchronized (bodVar.d) {
-                    bodVar.U(a07Var, i3);
+                synchronized (aodVar.d) {
+                    aodVar.U(zz6Var, i3);
                 }
                 return;
         }

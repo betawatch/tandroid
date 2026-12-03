@@ -1,77 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.os.Looper;
-import android.os.Parcel;
-import android.util.Log;
-import j$.util.DesugarCollections;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class aid extends mad {
-    public static final ji6 d = new ji6("AppVisibilityProxy", null);
-    public static final boolean e = true;
-    public final Set b;
-    public byte c;
+public final class aid extends kid {
+    public final transient kid r;
 
-    public aid() {
-        super("com.google.android.gms.cast.framework.IAppVisibilityListener", (byte) 4);
-        this.b = DesugarCollections.synchronizedSet(new HashSet());
-        this.c = e ? (byte) 1 : (byte) 0;
+    public aid(kid kidVar) {
+        super((byte) 3);
+        this.r = kidVar;
     }
 
-    @Override // mad
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            zv7 zv7Var = new zv7(this);
-            parcel2.writeNoException();
-            trd.d(parcel2, zv7Var);
-            return true;
+    @Override // kid, java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final boolean contains(Object obj) {
+        return this.r.contains(obj);
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        kid kidVar = this.r;
+        qff.a(i, kidVar.size());
+        return kidVar.get((kidVar.size() - 1) - i);
+    }
+
+    @Override // kid, java.util.List
+    public final int indexOf(Object obj) {
+        int lastIndexOf = this.r.lastIndexOf(obj);
+        if (lastIndexOf >= 0) {
+            return (r1.size() - 1) - lastIndexOf;
         }
-        Set set = this.b;
-        ji6 ji6Var = d;
-        byte b = 0;
-        if (i == 2) {
-            Log.i(ji6Var.a, ji6Var.d("onAppEnteredForeground", new Object[0]));
-            this.c = (byte) 1;
-            Iterator it = set.iterator();
-            while (it.hasNext()) {
-                ((amd) it.next()).a.m();
-            }
-            parcel2.writeNoException();
-            return true;
+        return -1;
+    }
+
+    @Override // kid, java.util.List
+    public final int lastIndexOf(Object obj) {
+        int indexOf = this.r.indexOf(obj);
+        if (indexOf >= 0) {
+            return (r1.size() - 1) - indexOf;
         }
-        if (i != 3) {
-            if (i != 4) {
-                return false;
-            }
-            parcel2.writeNoException();
-            parcel2.writeInt(12451000);
-            return true;
-        }
-        Log.i(ji6Var.a, ji6Var.d("onAppEnteredBackground", new Object[0]));
-        this.c = (byte) 2;
-        Iterator it2 = set.iterator();
-        while (it2.hasNext()) {
-            dmd dmdVar = ((amd) it2.next()).a;
-            dmd.f.b("Stopping RouteDiscovery.", new Object[0]);
-            dmdVar.c.clear();
-            if (Looper.myLooper() == Looper.getMainLooper()) {
-                jpb jpbVar = dmdVar.e;
-                i07 i07Var = (i07) jpbVar.c;
-                if (i07Var == null) {
-                    i07Var = i07.d((Context) jpbVar.b);
-                    jpbVar.c = i07Var;
-                }
-                i07Var.h(dmdVar);
-            } else {
-                new le9(Looper.getMainLooper(), (byte) 3).post(new hld(dmdVar, b));
-            }
-        }
-        parcel2.writeNoException();
-        return true;
+        return -1;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.r.size();
+    }
+
+    @Override // kid
+    public final kid y() {
+        return this.r;
+    }
+
+    @Override // kid, java.util.List
+    /* renamed from: z, reason: merged with bridge method [inline-methods] */
+    public final kid subList(int i, int i2) {
+        kid kidVar = this.r;
+        qff.b(i, i2, kidVar.size());
+        return kidVar.subList(kidVar.size() - i2, kidVar.size() - i).y();
     }
 }

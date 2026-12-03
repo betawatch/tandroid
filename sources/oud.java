@@ -1,45 +1,51 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.charset.Charset;
+import java.util.Iterator;
+import java.util.Map;
 
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class oud {
-    public static final Charset a = Charset.forName("UTF-8");
-    public static final byte[] b;
+public final class oud extends vtd {
+    public final /* synthetic */ wud s;
 
-    static {
-        Charset.forName("ISO-8859-1");
-        byte[] bArr = new byte[0];
-        b = bArr;
-        ByteBuffer.wrap(bArr);
-        int length = bArr.length;
-        try {
-            if (length < 0) {
-                throw new fwd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
-            }
-            if ((0 - 0) + length > Integer.MAX_VALUE) {
-                throw fwd.a();
-            }
-        } catch (fwd e) {
-            throw new IllegalArgumentException(e);
-        }
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public oud(wud wudVar) {
+        super((byte) 4);
+        this.s = wudVar;
     }
 
-    public static fud a(Object obj, Object obj2) {
-        fud fudVar = (fud) ((skd) obj);
-        dud dudVar = (dud) fudVar.a(5);
-        dudVar.a(fudVar);
-        skd skdVar = (skd) obj2;
-        if (dudVar.a.getClass().isInstance(skdVar)) {
-            dudVar.a((fud) skdVar);
-            return dudVar.c();
-        }
-        of6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
-        return null;
+    @Override // vtd
+    public final gtd B() {
+        return new iud(this);
     }
 
-    public static int b(long j) {
-        return (int) (j ^ (j >>> 32));
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (!(obj instanceof Map.Entry)) {
+            return false;
+        }
+        Map.Entry entry = (Map.Entry) obj;
+        Object obj2 = this.s.get(entry.getKey());
+        return obj2 != null && obj2.equals(entry.getValue());
+    }
+
+    @Override // vtd, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return pcf.a(this.s.entrySet());
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return A().listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.s.d.size();
+    }
+
+    @Override // sad
+    public final ufc u() {
+        return A().listIterator(0);
     }
 }

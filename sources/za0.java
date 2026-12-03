@@ -2,9 +2,9 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class za0 extends ci6 {
+public final class za0 extends bi6 {
     public final long a;
     public final Integer b;
     public final x80 c;
@@ -31,11 +31,11 @@ public final class za0 extends ci6 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ci6)) {
+        if (!(obj instanceof bi6)) {
             return false;
         }
-        ci6 ci6Var = (ci6) obj;
-        za0 za0Var = (za0) ci6Var;
+        bi6 bi6Var = (bi6) obj;
+        za0 za0Var = (za0) bi6Var;
         if (this.a != za0Var.a) {
             return false;
         }
@@ -60,7 +60,7 @@ public final class za0 extends ci6 {
         if (this.d != za0Var.d) {
             return false;
         }
-        if (!Arrays.equals(this.e, (ci6Var instanceof za0 ? (za0) ci6Var : za0Var).e)) {
+        if (!Arrays.equals(this.e, (bi6Var instanceof za0 ? (za0) bi6Var : za0Var).e)) {
             return false;
         }
         String str = za0Var.f;

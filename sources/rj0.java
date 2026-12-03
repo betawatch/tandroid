@@ -2,9 +2,9 @@
 
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class rj0 implements aw7 {
+public final class rj0 implements zv7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ zj0 b;
 
@@ -13,7 +13,7 @@ public final class rj0 implements aw7 {
         this.b = zj0Var;
     }
 
-    @Override // aw7
+    @Override // zv7
     public final void E0(Object obj) {
         byte b = this.a;
         String str = null;
@@ -24,12 +24,12 @@ public final class rj0 implements aw7 {
                 if (ek0Var != null) {
                     zj0Var.W(ek0Var);
                     kk0 kk0Var = zj0Var.m0;
-                    sn7 sn7Var = kk0Var.p;
-                    if (sn7Var == null) {
-                        sn7Var = new sn7();
-                        kk0Var.p = sn7Var;
+                    rn7 rn7Var = kk0Var.p;
+                    if (rn7Var == null) {
+                        rn7Var = new rn7();
+                        kk0Var.p = rn7Var;
                     }
-                    kk0.f(sn7Var, null);
+                    kk0.f(rn7Var, null);
                     break;
                 }
                 break;

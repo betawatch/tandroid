@@ -1,123 +1,207 @@
 // default package
 
-import android.os.Bundle;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.ServiceConnection;
+import android.os.Build;
+import android.os.IBinder;
+import android.os.Messenger;
+import android.os.RemoteException;
+import android.util.Log;
+import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class oe9 extends xz6 implements ke9 {
-    public final String a;
-    public final String b;
-    public boolean c;
-    public int d = -1;
-    public int e;
-    public je9 f;
-    public int g;
-    public final /* synthetic */ pe9 h;
+public final class oe9 extends xz6 implements ServiceConnection {
+    public static final /* synthetic */ int H = 0;
+    public ie9 E;
+    public boolean F;
+    public h48 G;
+    public final ComponentName r;
+    public final ke9 s;
+    public final ArrayList w;
+    public boolean x;
+    public boolean y;
 
-    public oe9(pe9 pe9Var, String str, String str2) {
-        this.h = pe9Var;
-        this.a = str;
-        this.b = str2;
+    static {
+        Log.isLoggable("MediaRouteProviderProxy", 3);
     }
 
-    @Override // ke9
-    public final int a() {
-        return this.g;
+    public oe9(Context context, ComponentName componentName) {
+        super(context, new fj4((Object) componentName, (byte) 17));
+        this.w = new ArrayList();
+        this.r = componentName;
+        this.s = new ke9();
     }
 
-    @Override // ke9
-    public final void b(je9 je9Var) {
-        this.f = je9Var;
-        int i = je9Var.e;
-        je9Var.e = i + 1;
-        Bundle bundle = new Bundle();
-        bundle.putString("routeId", this.a);
-        bundle.putString("routeGroupId", this.b);
-        int i2 = je9Var.d;
-        je9Var.d = i2 + 1;
-        je9Var.b(3, i2, i, null, bundle);
-        this.g = i;
-        if (this.c) {
-            je9Var.a(i);
-            int i3 = this.d;
-            if (i3 >= 0) {
-                je9Var.c(this.g, i3);
-                this.d = -1;
-            }
-            int i4 = this.e;
-            if (i4 != 0) {
-                je9Var.d(this.g, i4);
-                this.e = 0;
+    @Override // xz6
+    public final vz6 c(String str) {
+        if (str == null) {
+            nf6.i("initialMemberRouteId cannot be null.");
+            return null;
+        }
+        xq4 xq4Var = (xq4) this.n;
+        if (xq4Var != null) {
+            List list = xq4Var.b;
+            int size = list.size();
+            for (int i = 0; i < size; i++) {
+                if (((az6) list.get(i)).d().equals(str)) {
+                    me9 me9Var = new me9(this, str);
+                    this.w.add(me9Var);
+                    if (this.F) {
+                        me9Var.b(this.E);
+                    }
+                    r();
+                    return me9Var;
+                }
             }
         }
+        return null;
     }
 
-    @Override // ke9
-    public final void c() {
-        je9 je9Var = this.f;
-        if (je9Var != null) {
-            int i = this.g;
-            int i2 = je9Var.d;
-            je9Var.d = i2 + 1;
-            je9Var.b(4, i2, i, null, null);
-            this.f = null;
-            this.g = 0;
+    @Override // xz6
+    public final wz6 d(String str) {
+        if (str != null) {
+            return o(str, null);
+        }
+        nf6.i("routeId cannot be null");
+        return null;
+    }
+
+    @Override // xz6
+    public final wz6 e(String str, String str2) {
+        if (str == null) {
+            nf6.i("routeId cannot be null");
+            return null;
+        }
+        if (str2 != null) {
+            return o(str, str2);
+        }
+        nf6.i("routeGroupId cannot be null");
+        return null;
+    }
+
+    @Override // xz6
+    public final void f(cz6 cz6Var) {
+        if (this.F) {
+            ie9 ie9Var = this.E;
+            int i = ie9Var.d;
+            ie9Var.d = i + 1;
+            ie9Var.b(10, i, 0, cz6Var != null ? cz6Var.a : null, null);
+        }
+        r();
+    }
+
+    public final void n() {
+        if (this.y) {
+            return;
+        }
+        Intent intent = new Intent("android.media.MediaRouteProviderService");
+        intent.setComponent(this.r);
+        try {
+            this.y = this.a.bindService(intent, this, Build.VERSION.SDK_INT >= 29 ? 4097 : 1);
+        } catch (SecurityException unused) {
         }
     }
 
-    @Override // xz6
-    public final void d() {
-        pe9 pe9Var = this.h;
-        pe9Var.w.remove(this);
-        c();
-        pe9Var.r();
+    public final ne9 o(String str, String str2) {
+        xq4 xq4Var = (xq4) this.n;
+        if (xq4Var == null) {
+            return null;
+        }
+        List list = xq4Var.b;
+        int size = list.size();
+        for (int i = 0; i < size; i++) {
+            if (((az6) list.get(i)).d().equals(str)) {
+                ne9 ne9Var = new ne9(this, str, str2);
+                this.w.add(ne9Var);
+                if (this.F) {
+                    ne9Var.b(this.E);
+                }
+                r();
+                return ne9Var;
+            }
+        }
+        return null;
     }
 
-    @Override // xz6
-    public final void e() {
-        this.c = true;
-        je9 je9Var = this.f;
-        if (je9Var != null) {
-            je9Var.a(this.g);
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        if (this.y) {
+            p();
+            Messenger messenger = iBinder != null ? new Messenger(iBinder) : null;
+            if (messenger != null) {
+                try {
+                    if (messenger.getBinder() != null) {
+                        ie9 ie9Var = new ie9(this, messenger);
+                        int i = ie9Var.d;
+                        ie9Var.d = i + 1;
+                        ie9Var.h = i;
+                        if (ie9Var.b(1, i, 4, null, null)) {
+                            try {
+                                ie9Var.a.getBinder().linkToDeath(ie9Var, 0);
+                                this.E = ie9Var;
+                                return;
+                            } catch (RemoteException unused) {
+                                ie9Var.binderDied();
+                                return;
+                            }
+                        }
+                        return;
+                    }
+                } catch (NullPointerException unused2) {
+                }
+            }
+            Log.e("MediaRouteProviderProxy", this + ": Service returned invalid messenger binder");
         }
     }
 
-    @Override // xz6
-    public final void f(int i) {
-        je9 je9Var = this.f;
-        if (je9Var != null) {
-            je9Var.c(this.g, i);
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
+        p();
+    }
+
+    public final void p() {
+        if (this.E != null) {
+            g(null);
+            this.F = false;
+            ArrayList arrayList = this.w;
+            int size = arrayList.size();
+            for (int i = 0; i < size; i++) {
+                ((je9) arrayList.get(i)).c();
+            }
+            ie9 ie9Var = this.E;
+            ie9Var.b(2, 0, 0, null, null);
+            ie9Var.b.b.clear();
+            ie9Var.a.getBinder().unlinkToDeath(ie9Var, 0);
+            ie9Var.r.s.post(new he9(ie9Var, (byte) 0));
+            this.E = null;
+        }
+    }
+
+    public final void q() {
+        if (this.y) {
+            this.y = false;
+            p();
+            try {
+                this.a.unbindService(this);
+            } catch (IllegalArgumentException e) {
+                Log.e("MediaRouteProviderProxy", this + ": unbindService failed", e);
+            }
+        }
+    }
+
+    public final void r() {
+        if (!this.x || (((cz6) this.h) == null && this.w.isEmpty())) {
+            q();
         } else {
-            this.d = i;
-            this.e = 0;
+            n();
         }
     }
 
-    @Override // xz6
-    public final void g() {
-        h(0);
-    }
-
-    @Override // xz6
-    public final void h(int i) {
-        this.c = false;
-        je9 je9Var = this.f;
-        if (je9Var != null) {
-            int i2 = this.g;
-            Bundle j = ny6.j(i, "unselectReason");
-            int i3 = je9Var.d;
-            je9Var.d = i3 + 1;
-            je9Var.b(6, i3, i2, null, j);
-        }
-    }
-
-    @Override // xz6
-    public final void i(int i) {
-        je9 je9Var = this.f;
-        if (je9Var != null) {
-            je9Var.d(this.g, i);
-        } else {
-            this.e += i;
-        }
+    public final String toString() {
+        return "Service connection " + this.r.flattenToShortString();
     }
 }

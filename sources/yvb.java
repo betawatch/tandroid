@@ -1,31 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.ui.Components.EditTextBoldCursor;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class yvb implements fwb {
-    public boolean a;
-    public final /* synthetic */ bw1 b;
-
-    public yvb(bw1 bw1Var, boolean z) {
-        this.b = bw1Var;
-        this.a = z;
+public final class yvb extends n7 {
+    @Override // n7
+    public final void h() {
     }
 
-    @Override // fwb
-    public final void E(boolean z) {
-        boolean z2 = !this.a;
-        this.a = z2;
-        zv1 zv1Var = this.b.Da;
-        zv1Var.q(zv1Var.f, zv1Var.g, z, Boolean.valueOf(z2), false);
+    @Override // n7
+    public final void i() {
     }
 
-    @Override // fwb
-    public final boolean b() {
-        return this.a;
-    }
-
-    @Override // fwb
-    public final boolean p() {
-        return true;
+    @Override // n7
+    public final void l(EditTextBoldCursor editTextBoldCursor) {
     }
 }

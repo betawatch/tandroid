@@ -1,21 +1,23 @@
 // default package
 
+import android.net.Uri;
 import j$.util.Objects;
-import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class b8b {
-    public final String a;
-    public final ns5 b;
-    public final ns5 c;
-    public final ns5 d;
+    public final int a;
+    public final long b;
+    public final Uri c;
+    public final is5 d;
+    public final is5 e;
 
-    public b8b(String str, HashMap hashMap, HashMap hashMap2, HashMap hashMap3) {
-        this.a = str;
-        this.b = ns5.b(hashMap);
-        this.c = ns5.b(hashMap2);
-        this.d = ns5.b(hashMap3);
+    public b8b(int i, long j, Uri uri, se9 se9Var, se9 se9Var2) {
+        this.a = i;
+        this.b = j;
+        this.c = uri;
+        this.d = is5.q(se9Var);
+        this.e = is5.q(se9Var2);
     }
 
     public final boolean equals(Object obj) {
@@ -26,10 +28,10 @@ public final class b8b {
             return false;
         }
         b8b b8bVar = (b8b) obj;
-        return Objects.equals(this.a, b8bVar.a) && this.b.equals(b8bVar.b) && this.c.equals(b8bVar.c) && this.d.equals(b8bVar.d);
+        return this.a == b8bVar.a && this.b == b8bVar.b && Objects.equals(this.c, b8bVar.c) && Objects.equals(this.d, b8bVar.d) && Objects.equals(this.e, b8bVar.e);
     }
 
     public final int hashCode() {
-        return Objects.hash(this.a, this.b, this.c, this.d);
+        return Objects.hash(Integer.valueOf(this.a), Long.valueOf(this.b), this.c, this.d, this.e);
     }
 }

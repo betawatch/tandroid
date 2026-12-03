@@ -3,11 +3,11 @@ package androidx.car.app.hardware;
 import androidx.car.app.g;
 import androidx.car.app.h;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class ProjectedCarHardwareManager {
-    private final p19 mVehicleInfo;
-    private final q19 mVehicleSensors;
+    private final o19 mVehicleInfo;
+    private final p19 mVehicleSensors;
 
     public ProjectedCarHardwareManager(g gVar, h hVar) {
         throw null;

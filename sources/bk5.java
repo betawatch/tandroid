@@ -1,51 +1,35 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class bk5 extends View implements in4 {
-    public final tn a;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class bk5 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fk5 b;
 
-    public bk5(Activity activity) {
-        super(activity);
-        tn tnVar = new tn(true, true, true);
-        this.a = tnVar;
-        tnVar.n(0.35f, 300L, j63.h);
-        tnVar.u(-1);
-        tnVar.w(ol.M(14.0f));
-        tnVar.s(ol.M(1.4f), ol.M(0.4f), 1275068416);
-        tnVar.b = 1;
-        tnVar.setCallback(this);
-        tnVar.N = ol.q.x;
+    public /* synthetic */ bk5(fk5 fk5Var, byte b) {
+        this.a = b;
+        this.b = fk5Var;
     }
 
-    @Override // android.view.View
-    public final void draw(Canvas canvas) {
-        super.draw(canvas);
-        int width = getWidth();
-        int height = getHeight();
-        tn tnVar = this.a;
-        tnVar.setBounds(0, 0, width, height);
-        tnVar.draw(canvas);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        this.a.N = getMeasuredWidth();
-    }
-
-    @Override // in4
-    public void setInvert(float f) {
-        this.a.u(lo2.f(f, -1, -16777216));
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        fk5 fk5Var = this.b;
+        switch (b) {
+            case 0:
+                fk5Var.d = null;
+                qc5 qc5Var = new qc5(this, (byte) 10);
+                fk5Var.e = qc5Var;
+                ol.e3(qc5Var, fk5Var.w);
+                break;
+            default:
+                fk5Var.setVisibility(4);
+                fk5Var.c = null;
+                fk5Var.d = null;
+                break;
+        }
     }
 }

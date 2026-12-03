@@ -1,16 +1,71 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Typeface;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class nd6 {
     public int a;
-    public boolean b;
-    public long c;
-    public int d;
-    public boolean e;
-    public TLRPC.TL_textWithEntities f;
-    public long g;
-    public int h;
+    public long b;
+    public int c;
+    public long d;
+    public int e;
+    public ArrayList f;
+
+    public final float a() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = currentTime;
+        int i2 = 0;
+        int i3 = 0;
+        while (i3 < size) {
+            Object obj = arrayList.get(i3);
+            i3++;
+            md6 md6Var = (md6) obj;
+            if (md6Var.g > 0) {
+                i = Math.min(i, md6Var.d);
+                i2 = Math.max(i2, xj5.b(this.a, (int) md6Var.g, 0) + md6Var.d);
+            }
+        }
+        Typeface typeface = ol.a;
+        return (currentTime - i2) / (i - i2);
+    }
+
+    public final int b() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            md6 md6Var = (md6) obj;
+            long j = md6Var.g;
+            if (j > 0 && currentTime - md6Var.d <= xj5.b(this.a, (int) j, 0)) {
+                i += (int) md6Var.g;
+            }
+        }
+        this.d = Math.max(this.d, i);
+        return i;
+    }
+
+    public final void c() {
+        int currentTime = ConnectionsManager.getInstance(this.a).getCurrentTime();
+        ArrayList arrayList = this.f;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            md6 md6Var = (md6) obj;
+            if (md6Var.g > 0) {
+                currentTime = Math.min(currentTime, md6Var.d);
+            }
+        }
+        this.c = currentTime;
+    }
 }

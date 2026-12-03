@@ -6,7 +6,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ey2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final /* synthetic */ class ey2 implements View.OnClickListener {
                     } else if (intValue == 4) {
                         oy2Var.l.o(oy2Var.W);
                     } else if (intValue == 5) {
-                        hw6.d0(oy2Var.r).d(2, oy2Var.b0, oy2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
+                        gw6.d0(oy2Var.r).d(2, oy2Var.b0, oy2Var.W, (int) (System.currentTimeMillis() / 1000), this.b);
                     }
                     oy2Var.d();
                     break;
@@ -72,19 +72,19 @@ public final /* synthetic */ class ey2 implements View.OnClickListener {
                 runnable2.run();
                 break;
             default:
-                yc9 yc9Var = (yc9) obj2;
+                xc9 xc9Var = (xc9) obj2;
                 Runnable runnable4 = (Runnable) obj;
                 if (z) {
-                    ((uoa) yc9Var.b).J.p();
+                    ((toa) xc9Var.b).J.p();
                 }
                 runnable4.run();
                 break;
         }
     }
 
-    public /* synthetic */ ey2(yc9 yc9Var, boolean z, Runnable runnable) {
+    public /* synthetic */ ey2(xc9 xc9Var, boolean z, Runnable runnable) {
         this.a = (byte) 3;
-        this.c = yc9Var;
+        this.c = xc9Var;
         this.b = z;
         this.d = runnable;
     }

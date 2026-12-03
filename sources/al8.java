@@ -1,9 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class al8 {
-    static {
-        j6f.a(new i50((byte) 6));
+    public final zk8 a = new zk8();
+
+    public final void a() {
+        try {
+            ((al8) Class.forName("androidx.media3.effect.SingleInputVideoGraph$Factory").getConstructor(zk8.class).newInstance(this.a)).a();
+        } catch (Exception e) {
+            bqa.k(e);
+        }
     }
 }

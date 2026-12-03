@@ -1,19 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class n4f implements xv7 {
-    public static final n4f a = new n4f();
+import android.graphics.Rect;
+import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextPaint;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)));
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public abstract class n4f {
+    public static StaticLayout a;
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static kk9 a(int i, int i2, int i3, int i4) {
+        Rect rect = new Rect(i, i2, i3, i4);
+        StaticLayout staticLayout = a;
+        if (staticLayout == null) {
+            StaticLayout staticLayout2 = new StaticLayout(" ", new TextPaint(), 1, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+            a = staticLayout2;
+            staticLayout = staticLayout2;
         }
-        throw null;
+        return new kk9(staticLayout, rect);
     }
 }

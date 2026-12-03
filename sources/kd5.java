@@ -1,134 +1,62 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.widget.FrameLayout;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class kd5 extends lc9 {
-    public le2 c;
-    public final int d;
-    public ArrayList h;
-    public za5 n;
-    public final ed5 r;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public boolean s = false;
+public abstract class kd5 extends FrameLayout {
+    public int a;
+    public mf5 b;
+    public ee5 c;
+    public me2 d;
+    public boolean e;
+    public final boolean f;
 
-    public kd5(le2 le2Var, int i, ed5 ed5Var) {
-        this.c = le2Var;
-        this.d = i;
-        this.r = ed5Var;
+    public kd5(Context context, boolean z) {
+        super(context);
+        this.f = z;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return false;
+    public float getItemHeight() {
+        return this.b != null ? r0.F() : getMeasuredHeight();
     }
 
-    public final void E(ArrayList arrayList, za5 za5Var) {
-        this.h = arrayList;
-        this.n = za5Var;
+    public me2 getParticipant() {
+        return this.d;
     }
 
-    public final void F(va5 va5Var, boolean z) {
-        this.s = z;
-        for (int i = 0; i < va5Var.getChildCount(); i++) {
-            View childAt = va5Var.getChildAt(i);
-            if (childAt instanceof jd5) {
-                jd5 jd5Var = (jd5) childAt;
-                if (jd5Var.getVideoParticipant() != null) {
-                    jd5Var.b(z);
-                }
-            }
-        }
+    public ee5 getRenderer() {
+        return this.c;
     }
 
-    public final void G(mc9 mc9Var, boolean z) {
-        if (this.c == null) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        ArrayList arrayList2 = this.f;
-        if (!z) {
-            arrayList2.clear();
-            le2 le2Var = this.c;
-            if (!le2Var.b.rtmp_stream) {
-                arrayList2.addAll(le2Var.g);
-            }
-            arrayList.clear();
-            le2 le2Var2 = this.c;
-            if (!le2Var2.b.rtmp_stream) {
-                arrayList.addAll(le2Var2.f);
-            }
-            f();
-            return;
-        }
-        ArrayList arrayList3 = new ArrayList(arrayList2);
-        ArrayList arrayList4 = new ArrayList(arrayList);
-        arrayList2.clear();
-        le2 le2Var3 = this.c;
-        if (!le2Var3.b.rtmp_stream) {
-            arrayList2.addAll(le2Var3.g);
-        }
-        arrayList.clear();
-        le2 le2Var4 = this.c;
-        if (!le2Var4.b.rtmp_stream) {
-            arrayList.addAll(le2Var4.f);
-        }
-        b38.a(new hd5(this, arrayList4, arrayList3), true).c(this);
-        ol.W3(mc9Var);
+    @Override // android.view.ViewGroup, android.view.View
+    public void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e = true;
     }
 
-    @Override // sc9
-    public final int b() {
-        return this.f.size() + this.e.size();
+    @Override // android.view.ViewGroup, android.view.View
+    public void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e = false;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        TLRPC.GroupCallParticipant groupCallParticipant;
-        me2 me2Var;
-        jd5 jd5Var = (jd5) pd9Var.a;
-        me2 me2Var2 = jd5Var.f;
-        ArrayList arrayList = this.e;
-        if (i < arrayList.size()) {
-            me2Var = (me2) arrayList.get(i);
-            groupCallParticipant = ((me2) arrayList.get(i)).a;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.f) {
+            ((View) getParent()).getMeasuredWidth();
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(this.b.F(), TLObject.FLAG_30));
         } else {
-            int size = i - arrayList.size();
-            ArrayList arrayList2 = this.f;
-            if (size >= arrayList2.size()) {
-                return;
-            }
-            groupCallParticipant = (TLRPC.GroupCallParticipant) arrayList2.get(i - arrayList.size());
-            me2Var = null;
-        }
-        jd5Var.e(me2Var, groupCallParticipant);
-        if (me2Var2 != null && !me2Var2.equals(me2Var) && jd5Var.L && jd5Var.getRenderer() != null) {
-            jd5Var.b(false);
-            if (me2Var != null) {
-                jd5Var.b(true);
-                return;
-            }
-            return;
-        }
-        if (jd5Var.L) {
-            if (jd5Var.getRenderer() == null && me2Var != null && this.s) {
-                jd5Var.b(true);
-            } else {
-                if (jd5Var.getRenderer() == null || me2Var != null) {
-                    return;
-                }
-                jd5Var.b(false);
-            }
+            float f = dd5.q5 ? 3.0f : 2.0f;
+            float M = (ol.q.x - (ol.M(14.0f) << 1)) + (dd5.q5 ? -ol.M(90.0f) : 0);
+            super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) ((dd5.r5 ? M / 2.0f : M / f) + ol.M(4.0f)), TLObject.FLAG_30));
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        return new wb9(new jd5(this, viewGroup.getContext()));
+    public void setRenderer(ee5 ee5Var) {
+        this.c = ee5Var;
     }
 }

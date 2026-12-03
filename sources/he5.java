@@ -1,31 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class he5 extends AnimatorListenerAdapter {
+public final class he5 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ me5 b;
+    public final /* synthetic */ le5 b;
 
-    public /* synthetic */ he5(me5 me5Var, byte b) {
+    public /* synthetic */ he5(le5 le5Var, byte b) {
         this.a = b;
-        this.b = me5Var;
+        this.b = le5Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        me5 me5Var = this.b;
+        le5 le5Var = this.b;
         switch (b) {
             case 0:
-                me5Var.b.setVisibility(8);
-                me5Var.F = false;
-                me5Var.G = 0.0f;
+                le5Var.s.x = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                le5Var.i();
+                je5 je5Var = le5Var.a;
+                if (je5Var.getParent() != null) {
+                    le5Var.n.updateViewLayout(je5Var, le5Var.s);
+                    break;
+                }
                 break;
             default:
-                me5Var.e.setVisibility(8);
+                le5Var.s.y = (int) ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                je5 je5Var2 = le5Var.a;
+                if (je5Var2.getParent() != null) {
+                    le5Var.n.updateViewLayout(je5Var2, le5Var.s);
+                    break;
+                }
                 break;
         }
     }

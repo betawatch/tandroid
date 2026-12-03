@@ -1,91 +1,143 @@
 // default package
 
-import android.graphics.Typeface;
-import android.provider.Settings;
-import org.telegram.messenger.voip.VoIPService;
+import android.view.KeyEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import org.telegram.messenger.voip.NativeInstance;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class r95 implements Runnable {
+public final /* synthetic */ class r95 implements bc9, kw7, NativeInstance.AudioLevelsCallback, k8, m7 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ed5 b;
+    public final /* synthetic */ dd5 b;
 
-    public /* synthetic */ r95(ed5 ed5Var, byte b) {
+    public /* synthetic */ r95(dd5 dd5Var, byte b) {
         this.a = b;
-        this.b = ed5Var;
+        this.b = dd5Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // bc9
+    public final boolean c(int i, View view) {
         byte b = this.a;
-        ed5 ed5Var = this.b;
+        dd5 dd5Var = this.b;
         switch (b) {
             case 0:
-                if (!ed5Var.d1()) {
-                    LaunchActivity launchActivity = ed5Var.X1;
-                    Typeface typeface = ol.a;
-                    if (Settings.canDrawOverlays(launchActivity)) {
-                        me5.g0 = false;
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                ed5Var.J0();
-                break;
-            case 2:
-                if (ed5Var.P2 != null && ed5Var.G3 && VoIPService.getSharedInstance() != null) {
+                if (dd5Var.v1(view)) {
                     try {
-                        ed5Var.r1.performHapticFeedback(3, 2);
+                        dd5Var.F1.performHapticFeedback(0);
                     } catch (Exception unused) {
                     }
-                    ed5Var.C1(1, true);
-                    ol.e3(ed5Var.l4, 80L);
-                    ed5Var.G3 = false;
-                    ed5Var.H3 = true;
-                    break;
                 }
-                break;
-            case 3:
-                int i = ed5Var.I3;
-                if (i == 1 || i == 2 || i == 6 || i == 5) {
-                    ed5Var.G1(true, false);
-                    break;
-                }
-            case 4:
-                ed5Var.J0();
-                ed5Var.G0();
-                ed5Var.F0();
-                ed5Var.u1.setTranslationY((-ed5Var.s3.d()) + ed5Var.b.getPaddingBottom());
-                ed5Var.v1.invalidate();
-                ed5Var.K0();
-                ed5Var.b.invalidate();
-                break;
-            case 5:
-                ed5Var.dismiss();
-                break;
-            case 6:
-                ed5Var.D1();
-                ol.e3(ed5Var.t3, 1000L);
-                break;
-            case 7:
-                ec5 ec5Var = ed5Var.g2;
-                if (ec5Var != null) {
-                    ec5Var.show();
-                    break;
-                }
-                break;
-            case 8:
-                ed5Var.i5 = null;
-                ed5Var.y1(true);
-                break;
-            case 9:
-                ed5Var.k1();
-                break;
+                return false;
             default:
-                zg7.s1(ed5Var.j1.a).j0(null);
-                break;
+                if (view instanceof kd5) {
+                    return dd5Var.v1(view);
+                }
+                if (!(view instanceof tf5)) {
+                    return false;
+                }
+                dd5Var.z1();
+                n79 n79Var = ((tf5) view).f;
+                if (!n79Var.isEnabled()) {
+                    return false;
+                }
+                n79Var.callOnClick();
+                return true;
+        }
+    }
+
+    @Override // k8
+    public final void j(KeyEvent keyEvent) {
+        dd5 dd5Var;
+        gc5 gc5Var;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (gc5Var = (dd5Var = this.b).Q4) != null && gc5Var.isShowing()) {
+            dd5Var.Q4.dismiss();
+        }
+    }
+
+    @Override // m7
+    public final void k(int i) {
+        this.b.D1.getActionBarMenuOnItemClick().b(i);
+    }
+
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
+        a9d a9dVar = d9dVar.a;
+        eu5 f = a9dVar.f(647);
+        eu5 f2 = a9dVar.f(8);
+        dd5 dd5Var = this.b;
+        ib5 ib5Var = dd5Var.w1;
+        int max = Math.max(f2.d, (ib5Var.N || ib5Var.e) ? ib5Var.getKeyboardHeight() : 0);
+        ViewGroup.LayoutParams layoutParams = dd5Var.Q3.getLayoutParams();
+        if (layoutParams instanceof ViewGroup.MarginLayoutParams) {
+            ((ViewGroup.MarginLayoutParams) layoutParams).bottomMargin = -f.d;
+        }
+        if (ib5Var.getEmojiView() != null) {
+            ib5Var.getEmojiView().setBottomInset(f.d);
+        }
+        ViewGroup viewGroup = dd5Var.b;
+        int i = dd5Var.s0;
+        viewGroup.setPadding(f.a + i, f.b, i + f.c, f.d);
+        dd5Var.b.requestLayout();
+        if (max == 0 && !ib5Var.N && !ib5Var.e && !ib5Var.O) {
+            ib5Var.k();
+        }
+        if (max > 0) {
+            q99 q99Var = dd5Var.z1;
+            if (q99Var == null) {
+                e Q = LaunchActivity.Q();
+                q99Var = null;
+                if (Q != null) {
+                    q99 q99Var2 = new q99(1, dd5Var.a, dd5Var.H0, dd5Var.getContext(), Q);
+                    dd5Var.z1 = q99Var2;
+                    q99Var2.setDelegate(new ic5(dd5Var));
+                    dd5Var.b.addView(dd5Var.z1, sye.e(-2, 52, 81));
+                    dd5Var.z1.m(null, null, false);
+                    dd5Var.v1.bringToFront();
+                    dd5Var.u1.bringToFront();
+                    q99Var = dd5Var.z1;
+                }
+            }
+            dd5Var.z1 = q99Var;
+        }
+        ib5Var.M(f2.d, false);
+        dd5Var.s3.j(d9dVar);
+        return d9d.b;
+    }
+
+    @Override // org.telegram.messenger.voip.NativeInstance.AudioLevelsCallback
+    public final void run(int[] iArr, float[] fArr, boolean[] zArr) {
+        od9 L;
+        dd5 dd5Var = this.b;
+        ua5 ua5Var = dd5Var.a4;
+        ya5 ya5Var = dd5Var.P3;
+        for (int i = 0; i < iArr.length; i++) {
+            TLRPC.GroupCallParticipant groupCallParticipant = (TLRPC.GroupCallParticipant) dd5Var.P2.p.get(iArr[i]);
+            if (groupCallParticipant != null) {
+                if (ya5Var.b) {
+                    for (int i2 = 0; i2 < ua5Var.getChildCount(); i2++) {
+                        id5 id5Var = (id5) ua5Var.getChildAt(i2);
+                        if (s87.B1(id5Var.getParticipant().peer) == s87.B1(groupCallParticipant.peer)) {
+                            id5Var.setAmplitude(fArr[i] * 15.0f);
+                        }
+                    }
+                } else {
+                    int indexOf = (dd5Var.h2 ? dd5Var.t2 : dd5Var.P2.g).indexOf(groupCallParticipant);
+                    if (indexOf >= 0 && (L = dd5Var.F1.L(indexOf + dd5Var.E1.d)) != null) {
+                        View view = L.a;
+                        if (view instanceof tf5) {
+                            ((tf5) view).setAmplitude(fArr[i] * 15.0f);
+                            if (view == dd5Var.I4 && !dd5Var.Z3) {
+                                dd5Var.b.invalidate();
+                            }
+                        }
+                    }
+                }
+                ya5Var.i(groupCallParticipant, fArr[i] * 15.0f);
+            }
         }
     }
 }

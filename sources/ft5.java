@@ -1,78 +1,62 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ft5 implements k4a {
-    public final ld a;
-    public final ld b;
-    public long c;
+public final class ft5 implements o4a {
+    public final long a;
+    public final long b;
+    public final int c;
+    public final et5 d;
 
-    public ft5(long j, long[] jArr, long[] jArr2) {
-        ld ldVar;
-        ld ldVar2;
-        w2f.f(jArr.length == jArr2.length);
-        int length = jArr2.length;
-        if (length <= 0 || jArr2[0] <= 0) {
-            ldVar = new ld(length, (byte) 9);
-            this.a = ldVar;
-            ldVar2 = new ld(length, (byte) 9);
-            this.b = ldVar2;
-        } else {
-            int i = length + 1;
-            ldVar = new ld(i, (byte) 9);
-            this.a = ldVar;
-            ldVar2 = new ld(i, (byte) 9);
-            this.b = ldVar2;
-            ldVar.Y(0L);
-            ldVar2.Y(0L);
-        }
-        ldVar.Z(jArr);
-        ldVar2.Z(jArr2);
-        this.c = j;
+    public ft5(long j, long j2, long j3) {
+        this.d = new et5(j, new long[]{j2}, new long[]{0});
+        this.a = j2;
+        this.b = j3;
+        this.c = y0f.a(j3 - j2, j);
     }
 
-    @Override // k4a
+    @Override // o4a
+    public final long a() {
+        return this.b;
+    }
+
+    @Override // o4a
+    public final long b() {
+        return this.a;
+    }
+
+    @Override // j4a
     public final boolean c() {
-        return this.b.b > 0;
+        return this.d.c();
     }
 
-    @Override // k4a
+    @Override // j4a
     public final boolean d() {
         return false;
     }
 
-    @Override // k4a
-    public final j4a e(long j) {
-        ld ldVar = this.b;
-        if (ldVar.b == 0) {
-            m4a m4aVar = m4a.c;
-            return new j4a(m4aVar, m4aVar);
-        }
-        int c = hic.c(ldVar, j);
-        long i0 = ldVar.i0(c);
-        ld ldVar2 = this.a;
-        m4a m4aVar2 = new m4a(i0, ldVar2.i0(c));
-        if (i0 == j || c == ldVar.b - 1) {
-            return new j4a(m4aVar2, m4aVar2);
-        }
-        int i = c + 1;
-        return new j4a(m4aVar2, new m4a(ldVar.i0(i), ldVar2.i0(i)));
+    @Override // j4a
+    public final i4a e(long j) {
+        return this.d.e(j);
     }
 
-    @Override // k4a
-    public final long h() {
+    @Override // o4a
+    public final long f(long j) {
+        et5 et5Var = this.d;
+        ld ldVar = et5Var.b;
+        if (ldVar.b == 0) {
+            return -9223372036854775807L;
+        }
+        return ldVar.i0(gic.c(et5Var.a, j));
+    }
+
+    @Override // o4a
+    public final int g() {
         return this.c;
     }
 
-    public final void i(long j, long j2) {
-        ld ldVar = this.b;
-        int i = ldVar.b;
-        ld ldVar2 = this.a;
-        if (i == 0 && j > 0) {
-            ldVar2.Y(0L);
-            ldVar.Y(0L);
-        }
-        ldVar2.Y(j2);
-        ldVar.Y(j);
+    @Override // j4a
+    public final long h() {
+        return this.d.c;
     }
 }

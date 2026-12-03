@@ -1,32 +1,35 @@
 // default package
 
-import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gjc implements ric {
+public final /* synthetic */ class gjc implements pic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ InputSerializedData b;
+    public final /* synthetic */ OutputSerializedData b;
 
-    public /* synthetic */ gjc(InputSerializedData inputSerializedData, byte b) {
+    public /* synthetic */ gjc(OutputSerializedData outputSerializedData, byte b) {
         this.a = b;
-        this.b = inputSerializedData;
+        this.b = outputSerializedData;
     }
 
-    @Override // ric
-    public final Object a(Object obj) {
+    @Override // pic
+    public final void a(Object obj) {
         byte b = this.a;
-        InputSerializedData inputSerializedData = this.b;
-        boolean booleanValue = ((Boolean) obj).booleanValue();
+        OutputSerializedData outputSerializedData = this.b;
         switch (b) {
             case 0:
-                return Long.valueOf(inputSerializedData.readInt64(booleanValue));
+                outputSerializedData.writeInt64(((Long) obj).longValue());
+                break;
             case 1:
-                return Integer.valueOf(inputSerializedData.readInt32(booleanValue));
+                outputSerializedData.writeInt32(((Integer) obj).intValue());
+                break;
             case 2:
-                return inputSerializedData.readString(booleanValue);
+                outputSerializedData.writeByteArray((byte[]) obj);
+                break;
             default:
-                return inputSerializedData.readByteArray(booleanValue);
+                outputSerializedData.writeString((String) obj);
+                break;
         }
     }
 }

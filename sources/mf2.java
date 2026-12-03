@@ -9,7 +9,7 @@ import java.util.Collections;
 import java.util.List;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class mf2 extends FrameLayout {
     public final int[] E;
@@ -17,7 +17,7 @@ public final class mf2 extends FrameLayout {
     public lf2 b;
     public List c;
     public boolean d;
-    public t87 e;
+    public s87 e;
     public final byte f;
     public final byte h;
     public float n;
@@ -53,29 +53,29 @@ public final class mf2 extends FrameLayout {
         duration.start();
     }
 
-    public final t87 b() {
-        o87 T6;
+    public final s87 b() {
+        n87 T6;
         TLRPC.TL_messageReactions tL_messageReactions;
         ArrayList<TLRPC.ReactionCount> arrayList;
         if (!this.d || this.c.isEmpty()) {
             return null;
         }
         int i = 0;
-        t87 t87Var = (t87) this.c.get(0);
-        if (t87Var.c1() != 0 && (T6 = this.a.T6(t87Var.c1())) != null) {
+        s87 s87Var = (s87) this.c.get(0);
+        if (s87Var.c1() != 0 && (T6 = this.a.T6(s87Var.c1())) != null) {
             ArrayList arrayList2 = T6.d;
             int size = arrayList2.size();
             while (i < size) {
                 Object obj = arrayList2.get(i);
                 i++;
-                t87 t87Var2 = (t87) obj;
-                TLRPC.Message message = t87Var2.k;
+                s87 s87Var2 = (s87) obj;
+                TLRPC.Message message = s87Var2.k;
                 if (message != null && (tL_messageReactions = message.reactions) != null && (arrayList = tL_messageReactions.results) != null && !arrayList.isEmpty()) {
-                    return t87Var2;
+                    return s87Var2;
                 }
             }
         }
-        return t87Var;
+        return s87Var;
     }
 
     public final void c(boolean z) {
@@ -111,7 +111,7 @@ public final class mf2 extends FrameLayout {
             View childAt = wr1Var.getChildAt(i);
             if (childAt instanceof ld2) {
                 ld2 ld2Var = (ld2) childAt;
-                t87 messageObject = ld2Var.getMessageObject();
+                s87 messageObject = ld2Var.getMessageObject();
                 if (messageObject.e1() == this.e.e1()) {
                     boolean O3 = messageObject.O3();
                     lf2 lf2Var = this.b;
@@ -119,21 +119,21 @@ public final class mf2 extends FrameLayout {
                         lf2Var.setMirrorX(O3);
                         lf2 lf2Var2 = this.b;
                         int M = ol.M(4.0f);
-                        boolean z4 = pf6.a0;
+                        boolean z4 = of6.a0;
                         byte b3 = this.h;
                         int i2 = M + ((z4 || O3) ? (byte) 0 : b3);
                         float f6 = this.f;
                         int M2 = ol.M(f6);
                         int M3 = ol.M(4.0f);
-                        if (!pf6.a0 && !O3) {
+                        if (!of6.a0 && !O3) {
                             b3 = 0;
                         }
                         lf2Var2.setPadding(i2, M2, M3 + b3, ol.M(f6));
                     }
                     int height2 = getHeight() != 0 ? getHeight() : wr1Var.getHeight();
                     if (ld2Var.getCurrentMessagesGroup() != null) {
-                        n87 n87Var = ld2Var.getCurrentMessagesGroup().m;
-                        height = n87Var.d - n87Var.b;
+                        m87 m87Var = ld2Var.getCurrentMessagesGroup().m;
+                        height = m87Var.d - m87Var.b;
                     } else {
                         height = ld2Var.getHeight();
                     }
@@ -180,7 +180,7 @@ public final class mf2 extends FrameLayout {
                                 }
                             }
                         }
-                        this.b.setTranslationY(zze.a(interpolation, M4, M5));
+                        this.b.setTranslationY(yze.a(interpolation, M4, M5));
                         this.b.setTranslationX(ld2Var.U1(true));
                         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.b.getLayoutParams();
                         int d = z00.d(32.0f, ld2Var.getBackgroundDrawableLeft(), 0);
@@ -242,7 +242,7 @@ public final class mf2 extends FrameLayout {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void setSelectedMessages(List<t87> list) {
+    public void setSelectedMessages(List<s87> list) {
         TLRPC.ChatFull chatFull;
         TLRPC.Message message;
         this.c = list;
@@ -252,12 +252,12 @@ public final class mf2 extends FrameLayout {
         if (i != 1 && i != 5 && i != 6 && !bw1Var.b8() && !bw1Var.y() && (((chatFull = bw1Var.s8) == null || !(chatFull.available_reactions instanceof TLRPC.TL_chatReactionsNone)) && !list.isEmpty())) {
             long j = 0;
             boolean z2 = false;
-            for (t87 t87Var : list) {
-                if ((t87Var != null && (message = t87Var.k) != null && message.rich_message != null) || (t87Var != null && !t87Var.m5() && ((t87.R3(t87Var.k) && t87.n1(t87Var.k).webpage == null) || (t87Var.F0() != null && (t87.J4(t87Var.F0()) || t87.s3(t87Var.F0(), false)))))) {
+            for (s87 s87Var : list) {
+                if ((s87Var != null && (message = s87Var.k) != null && message.rich_message != null) || (s87Var != null && !s87Var.m5() && ((s87.R3(s87Var.k) && s87.n1(s87Var.k).webpage == null) || (s87Var.F0() != null && (s87.J4(s87Var.F0()) || s87.s3(s87Var.F0(), false)))))) {
                     if (!z2) {
-                        j = t87Var.c1();
+                        j = s87Var.c1();
                         z2 = true;
-                    } else if (j == t87Var.c1() && j != 0) {
+                    } else if (j == s87Var.c1() && j != 0) {
                     }
                 }
             }

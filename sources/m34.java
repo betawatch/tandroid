@@ -3,11 +3,11 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class m34 extends qfc {
-    public m34(Context context, int i, jic jicVar, oic oicVar, stb stbVar) {
-        super(context, i, -1, false, jicVar, oicVar, null, stbVar, -1, 0);
+public final class m34 extends pfc {
+    public m34(Context context, int i, iic iicVar, nic nicVar, rtb rtbVar) {
+        super(context, i, -1, false, iicVar, nicVar, null, rtbVar, -1, 0);
         this.z2 = true;
         setOverScrollMode(2);
     }
@@ -20,7 +20,7 @@ public final class m34 extends qfc {
             float width2 = view.getWidth() + x;
             int i = x < M ? (int) (x - M) : width2 > width ? (int) (width2 - width) : 0;
             if (i != 0) {
-                ol.K(this, new fj7((Object) this, (Object) view, i, (byte) 28));
+                ol.K(this, new ej7((Object) this, (Object) view, i, (byte) 28));
             }
         }
     }

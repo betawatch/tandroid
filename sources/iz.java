@@ -11,20 +11,20 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iz implements jic {
+public final /* synthetic */ class iz implements iic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ iz(zg7 zg7Var, long j, mq0 mq0Var) {
+    public /* synthetic */ iz(yg7 yg7Var, long j, mq0 mq0Var) {
         this.a = (byte) 4;
-        this.c = zg7Var;
+        this.c = yg7Var;
         this.b = j;
     }
 
-    @Override // jic
+    @Override // iic
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         long j = this.b;
@@ -41,25 +41,25 @@ public final /* synthetic */ class iz implements jic {
                     boolean z = j > 0;
                     p31 p31Var = new p31(szVar.getContext(), szVar.H0);
                     p31Var.a.setImageResource(R.drawable.filled_gift_sell_24);
-                    String M0 = pf6.M0(z ? 2131750260 : 2131750259, null);
+                    String M0 = of6.M0(z ? 2131750260 : 2131750259, null);
                     TextView textView = p31Var.b;
                     textView.setText(M0);
                     textView.setSingleLine(true);
                     textView.setTextSize(1, 15.0f);
                     textView.setMaxLines(1);
                     textView.setTypeface(ol.o());
-                    String a0 = pf6.a0(null, null, 2131750295, Integer.valueOf(szVar.c2.d.gifts_per_round));
+                    String a0 = of6.a0(null, null, 2131750295, Integer.valueOf(szVar.c2.d.gifts_per_round));
                     TextView textView2 = p31Var.c;
                     textView2.setText(a0);
                     textView2.setSingleLine(false);
                     textView2.setMaxLines(5);
                     szVar.X0();
                     t31.f(frameLayout, p31Var, 2750).j();
-                    c3b.v(szVar.a, false).n(null, false, true);
+                    b3b.v(szVar.a, false).n(null, false, true);
                 }
                 if (str != null) {
                     szVar.X0();
-                    new b41(frameLayout, szVar.H0).Q(R.raw.error, 36, pf6.a0(null, null, 2131743519, str)).j();
+                    new b41(frameLayout, szVar.H0).Q(R.raw.error, 36, of6.a0(null, null, 2131743519, str)).j();
                     break;
                 }
                 break;
@@ -77,20 +77,20 @@ public final /* synthetic */ class iz implements jic {
                     break;
                 }
             case 2:
-                xy4 xy4Var = (xy4) obj3;
+                wy4 wy4Var = (wy4) obj3;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
-                LongSparseArray longSparseArray = xy4Var.e;
+                LongSparseArray longSparseArray = wy4Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    xy4Var.getMessagesController().i4(tL_StarGiftAuctionState.users, false);
-                    xy4Var.getMessagesController().b4(tL_StarGiftAuctionState.chats, false);
+                    wy4Var.getMessagesController().i4(tL_StarGiftAuctionState.users, false);
+                    wy4Var.getMessagesController().b4(tL_StarGiftAuctionState.chats, false);
                     Boolean bool2 = Boolean.FALSE;
                     long j2 = this.b;
                     if (!((Boolean) longSparseArray.get(j2, bool2)).booleanValue()) {
                         longSparseArray.put(j2, Boolean.TRUE);
-                        xy4Var.j(j2, new oac((Object) xy4Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
+                        wy4Var.j(j2, new nac((Object) wy4Var, j2, (TLObject) tL_StarGiftAuctionState, (byte) 3));
                         break;
                     } else {
-                        xy4Var.f(j2, tL_StarGiftAuctionState);
+                        wy4Var.f(j2, tL_StarGiftAuctionState);
                         break;
                     }
                 }
@@ -105,9 +105,9 @@ public final /* synthetic */ class iz implements jic {
                 }
                 break;
             default:
-                zg7 zg7Var = (zg7) obj3;
+                yg7 yg7Var = (yg7) obj3;
                 if (((TLRPC.Bool) obj) != null) {
-                    zg7Var.d3(0, j, true);
+                    yg7Var.d3(0, j, true);
                     break;
                 }
                 break;

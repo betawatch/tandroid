@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nvd implements xv7 {
-    public static final nvd a = new nvd();
+public final class nvd {
+    public static final nvd a;
+    public static final /* synthetic */ nvd[] b;
 
     static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)));
+        nvd nvdVar = new nvd("DEFAULT", 0);
+        a = nvdVar;
+        b = new nvd[]{nvdVar, new nvd("SIGNED", 1), new nvd("FIXED", 2)};
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static nvd[] values() {
+        return (nvd[]) b.clone();
     }
 }

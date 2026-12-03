@@ -11,18 +11,18 @@ import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class mz extends t5b {
+public final class mz extends s5b {
     public final /* synthetic */ sz n0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mz(sz szVar, Context context, stb stbVar) {
-        super(context, stbVar);
+    public mz(sz szVar, Context context, rtb rtbVar) {
+        super(context, rtbVar);
         this.n0 = szVar;
     }
 
-    @Override // t5b
+    @Override // s5b
     public final boolean d(float f) {
         byte b = 0;
         if (getProgress() <= 0.99d && f <= getMeasuredWidth() * 0.9f) {
@@ -37,20 +37,20 @@ public final class mz extends t5b {
         }
         View[] viewArr = new View[1];
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, szVar.H0, context);
-        String M0 = pf6.M0(2131750296, null);
+        String M0 = of6.M0(2131750296, null);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = M0;
-        pdVar.U = pf6.a0(null, null, 2131750295, Integer.valueOf(szVar.c2.d.gifts_per_round));
+        pdVar.U = of6.a0(null, null, 2131750295, Integer.valueOf(szVar.c2.d.gifts_per_round));
         oz ozVar = new oz(context, szVar.H0, z00.e(context, R.drawable.star_small_inner));
         ozVar.setTextSize(1, 18.0f);
-        vub.X(ozVar, xtb.j5, szVar.H0);
-        vub.l(ozVar, 34, xtb.Oi, szVar.H0);
-        ozVar.setHintText(pf6.M0(2131750294, null));
+        uub.X(ozVar, wtb.j5, szVar.H0);
+        uub.l(ozVar, 34, wtb.Oi, szVar.H0);
+        ozVar.setHintText(of6.M0(2131750294, null));
         ozVar.setFocusable(true);
         byte b2 = 2;
         ozVar.setInputType(2);
         ozVar.setFilters(new InputFilter[]{new InputFilter.LengthFilter(9)});
-        vub.F(ozVar, xtb.k6, xtb.l6, xtb.p7, szVar.H0);
+        uub.F(ozVar, wtb.k6, wtb.l6, wtb.p7, szVar.H0);
         ozVar.setImeOptions(268435462);
         ozVar.setBackgroundDrawable(null);
         ozVar.l1 = ol.M(24.0f);
@@ -58,12 +58,12 @@ public final class mz extends t5b {
         ozVar.addTextChangedListener(new pz(szVar, viewArr, b));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(ozVar, tye.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        linearLayout.addView(ozVar, sye.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder.b();
         alertDialog$Builder.n(linearLayout);
         pdVar.a = ol.M(300.0f);
-        alertDialog$Builder.j(pf6.M0(2131750298, null), new o(szVar, ozVar, (byte) 15));
-        alertDialog$Builder.g(pf6.M0(2131752562, null), new ig((byte) 29));
+        alertDialog$Builder.j(of6.M0(2131750298, null), new o(szVar, ozVar, (byte) 15));
+        alertDialog$Builder.g(of6.M0(2131752562, null), new ig((byte) 29));
         pd[] pdVarArr = {pdVar};
         if (Q != null) {
             ol.V2(X, Q.getClassGuid());
@@ -79,7 +79,7 @@ public final class mz extends t5b {
         return true;
     }
 
-    @Override // t5b, android.view.View
+    @Override // s5b, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() == 0 && motionEvent.getY() > getMeasuredHeight() - ol.M(48.0f)) {
             return false;
@@ -88,12 +88,12 @@ public final class mz extends t5b {
         return true;
     }
 
-    @Override // t5b
+    @Override // s5b
     public final void e(int i) {
         this.n0.V0(i);
     }
 
-    @Override // t5b
+    @Override // s5b
     public final void setValue(int i) {
         super.setValue(i);
         this.n0.V0(i);

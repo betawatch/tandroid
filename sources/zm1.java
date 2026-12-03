@@ -6,7 +6,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zm1 implements Predicate {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final /* synthetic */ class zm1 implements Predicate {
                 return ((bw1) obj2).n8((TLRPC.MessageEntity) obj);
             case 1:
                 TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj2;
-                TLRPC.Peer peer = ((t87) obj).k.from_id;
+                TLRPC.Peer peer = ((s87) obj).k.from_id;
                 if (inputPeer == null) {
                     if (peer != null) {
                         return false;
@@ -66,23 +66,23 @@ public final /* synthetic */ class zm1 implements Predicate {
                 return true;
             case 2:
                 TLObject tLObject = (TLObject) obj2;
-                t87 t87Var = (t87) obj;
+                s87 s87Var = (s87) obj;
                 if (tLObject instanceof TLRPC.User) {
-                    if (t87Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
+                    if (s87Var.k.from_id.user_id != ((TLRPC.User) tLObject).id) {
                         return false;
                     }
-                } else if (!(tLObject instanceof TLRPC.Chat) || t87Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
+                } else if (!(tLObject instanceof TLRPC.Chat) || s87Var.k.from_id.user_id != ((TLRPC.Chat) tLObject).id) {
                     return false;
                 }
                 return true;
             default:
-                h15 h15Var = (h15) obj2;
+                g15 g15Var = (g15) obj2;
                 TL_stars.StarGift starGift = (TL_stars.StarGift) obj;
                 if (starGift instanceof TL_stars.TL_starGiftUnique) {
-                    z = h15Var.R1.disallow_unique_stargifts;
+                    z = g15Var.R1.disallow_unique_stargifts;
                 } else {
                     boolean z2 = starGift.limited;
-                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = h15Var.R1;
+                    TLRPC.DisallowedGiftsSettings disallowedGiftsSettings = g15Var.R1;
                     if (z2) {
                         return !disallowedGiftsSettings.disallow_limited_stargifts || (starGift.can_upgrade && !disallowedGiftsSettings.disallow_unique_stargifts);
                     }

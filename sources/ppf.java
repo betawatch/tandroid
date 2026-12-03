@@ -1,270 +1,58 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ppf {
-    public static final Logger e = Logger.getLogger(ppf.class.getName());
-    public static final boolean f = osf.e;
-    public hxd a;
-    public final byte[] b;
-    public final int c;
-    public int d;
+public final class ppf implements hyd {
+    public final WeakReference a;
+    public final bof b = new bof(this);
 
-    public ppf(int i, byte[] bArr) {
-        int length = bArr.length;
-        if (((length - i) | i) < 0) {
-            throw new IllegalArgumentException(String.format("Array range is invalid. Buffer.length=%d, offset=%d, length=%d", Integer.valueOf(length), 0, Integer.valueOf(i)));
-        }
-        this.b = bArr;
-        this.d = 0;
-        this.c = i;
+    public ppf(pif pifVar) {
+        this.a = new WeakReference(pifVar);
     }
 
-    public static int m(int i) {
-        if (i >= 0) {
-            return o(i);
-        }
-        return 10;
+    @Override // hyd
+    public final void c(Runnable runnable, Executor executor) {
+        this.b.c(runnable, executor);
     }
 
-    public static int n(String str) {
-        int length;
-        try {
-            length = qsf.c(str);
-        } catch (psf unused) {
-            length = str.getBytes(mqf.a).length;
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        pif pifVar = (pif) this.a.get();
+        boolean cancel = this.b.cancel(z);
+        if (!cancel || pifVar == null) {
+            return cancel;
         }
-        return o(length) + length;
+        pifVar.a = null;
+        pifVar.b = null;
+        pifVar.c.i(null);
+        return true;
     }
 
-    public static int o(int i) {
-        if ((i & (-128)) == 0) {
-            return 1;
-        }
-        if ((i & (-16384)) == 0) {
-            return 2;
-        }
-        if (((-2097152) & i) == 0) {
-            return 3;
-        }
-        return (i & (-268435456)) == 0 ? 4 : 5;
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.b.get();
     }
 
-    public static int p(long j) {
-        int i;
-        if (((-128) & j) == 0) {
-            return 1;
-        }
-        if (j < 0) {
-            return 10;
-        }
-        if (((-34359738368L) & j) != 0) {
-            j >>>= 28;
-            i = 6;
-        } else {
-            i = 2;
-        }
-        if (((-2097152) & j) != 0) {
-            j >>>= 14;
-            i += 2;
-        }
-        return (j & (-16384)) != 0 ? i + 1 : i;
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.b.a instanceof p4e;
     }
 
-    public final void a(byte b) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            this.d = i + 1;
-            bArr[i] = b;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.b.isDone();
     }
 
-    public final void b(int i, byte[] bArr) {
-        try {
-            System.arraycopy(bArr, 0, this.b, this.d, i);
-            this.d += i;
-        } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), Integer.valueOf(i)), e2);
-        }
+    public final String toString() {
+        return this.b.toString();
     }
 
-    public final void c(int i, fpf fpfVar) {
-        j((i << 3) | 2);
-        j(fpfVar.j());
-        b(fpfVar.j(), fpfVar.b);
-    }
-
-    public final void d(int i, int i2) {
-        j((i << 3) | 5);
-        e(i2);
-    }
-
-    public final void e(int i) {
-        try {
-            byte[] bArr = this.b;
-            int i2 = this.d;
-            int i3 = i2 + 1;
-            this.d = i3;
-            bArr[i2] = (byte) (i & es7.d4);
-            int i4 = i2 + 2;
-            this.d = i4;
-            bArr[i3] = (byte) ((i >> 8) & es7.d4);
-            int i5 = i2 + 3;
-            this.d = i5;
-            bArr[i4] = (byte) ((i >> 16) & es7.d4);
-            this.d = i2 + 4;
-            bArr[i5] = (byte) ((i >> 24) & es7.d4);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void f(int i, long j) {
-        j((i << 3) | 1);
-        g(j);
-    }
-
-    public final void g(long j) {
-        try {
-            byte[] bArr = this.b;
-            int i = this.d;
-            int i2 = i + 1;
-            this.d = i2;
-            bArr[i] = (byte) (((int) j) & es7.d4);
-            int i3 = i + 2;
-            this.d = i3;
-            bArr[i2] = (byte) (((int) (j >> 8)) & es7.d4);
-            int i4 = i + 3;
-            this.d = i4;
-            bArr[i3] = (byte) (((int) (j >> 16)) & es7.d4);
-            int i5 = i + 4;
-            this.d = i5;
-            bArr[i4] = (byte) (((int) (j >> 24)) & es7.d4);
-            int i6 = i + 5;
-            this.d = i6;
-            bArr[i5] = (byte) (((int) (j >> 32)) & es7.d4);
-            int i7 = i + 6;
-            this.d = i7;
-            bArr[i6] = (byte) (((int) (j >> 40)) & es7.d4);
-            int i8 = i + 7;
-            this.d = i8;
-            bArr[i7] = (byte) (((int) (j >> 48)) & es7.d4);
-            this.d = i + 8;
-            bArr[i8] = (byte) (((int) (j >> 56)) & es7.d4);
-        } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-        }
-    }
-
-    public final void h(int i, String str) {
-        j((i << 3) | 2);
-        int i2 = this.d;
-        try {
-            int o = o(str.length() * 3);
-            int o2 = o(str.length());
-            int i3 = this.c;
-            byte[] bArr = this.b;
-            if (o2 != o) {
-                j(qsf.c(str));
-                int i4 = this.d;
-                this.d = qsf.b(str, bArr, i4, i3 - i4);
-            } else {
-                int i5 = i2 + o2;
-                this.d = i5;
-                int b = qsf.b(str, bArr, i5, i3 - i5);
-                this.d = i2;
-                j((b - i2) - o2);
-                this.d = b;
-            }
-        } catch (IndexOutOfBoundsException e2) {
-            throw new nm2(e2);
-        } catch (psf e3) {
-            this.d = i2;
-            e.logp(Level.WARNING, "com.google.protobuf.CodedOutputStream", "inefficientWriteStringNoTag", "Converting ill-formed UTF-16. Your Protocol Buffer will not round trip correctly!", (Throwable) e3);
-            byte[] bytes = str.getBytes(mqf.a);
-            try {
-                int length = bytes.length;
-                j(length);
-                b(length, bytes);
-            } catch (IndexOutOfBoundsException e4) {
-                throw new nm2(e4);
-            }
-        }
-    }
-
-    public final void i(int i, int i2) {
-        j((i << 3) | i2);
-    }
-
-    public final void j(int i) {
-        while (true) {
-            int i2 = i & (-128);
-            try {
-                byte[] bArr = this.b;
-                int i3 = this.d;
-                if (i2 == 0) {
-                    this.d = i3 + 1;
-                    bArr[i3] = (byte) i;
-                    return;
-                } else {
-                    this.d = i3 + 1;
-                    bArr[i3] = (byte) ((i & es7.K1) | 128);
-                    i >>>= 7;
-                }
-            } catch (IndexOutOfBoundsException e2) {
-                throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(this.c), 1), e2);
-            }
-        }
-    }
-
-    public final void k(int i, long j) {
-        j(i << 3);
-        l(j);
-    }
-
-    public final void l(long j) {
-        boolean z = f;
-        byte[] bArr = this.b;
-        int i = this.c;
-        if (!z || i - this.d < 10) {
-            while (true) {
-                long j2 = j & (-128);
-                try {
-                    int i2 = this.d;
-                    if (j2 == 0) {
-                        this.d = i2 + 1;
-                        bArr[i2] = (byte) j;
-                        return;
-                    } else {
-                        this.d = i2 + 1;
-                        bArr[i2] = (byte) ((((int) j) & es7.K1) | 128);
-                        j >>>= 7;
-                    }
-                } catch (IndexOutOfBoundsException e2) {
-                    throw new nm2(String.format("Pos: %d, limit: %d, len: %d", Integer.valueOf(this.d), Integer.valueOf(i), 1), e2);
-                }
-            }
-        } else {
-            while (true) {
-                long j3 = j & (-128);
-                int i3 = (int) j;
-                int i4 = this.d;
-                if (j3 == 0) {
-                    this.d = i4 + 1;
-                    osf.c.u(bArr, osf.f + i4, (byte) i3);
-                    return;
-                } else {
-                    this.d = i4 + 1;
-                    osf.c.u(bArr, osf.f + i4, (byte) ((i3 & es7.K1) | 128));
-                    j >>>= 7;
-                }
-            }
-        }
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.b.get(j, timeUnit);
     }
 }

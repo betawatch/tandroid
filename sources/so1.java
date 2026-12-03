@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class so1 implements View.OnLongClickListener {
     public final /* synthetic */ byte a;
@@ -15,8 +15,8 @@ public final /* synthetic */ class so1 implements View.OnLongClickListener {
 
     @Override // android.view.View.OnLongClickListener
     public final boolean onLongClick(View view) {
-        t87 t87Var;
-        t87 t87Var2;
+        s87 s87Var;
+        s87 s87Var2;
         byte b = this.a;
         bw1 bw1Var = this.b;
         switch (b) {
@@ -25,21 +25,21 @@ public final /* synthetic */ class so1 implements View.OnLongClickListener {
             case 1:
                 bw1 bw1Var2 = this.b;
                 byte b2 = bw1Var2.hc;
-                if (b2 == 1 && (t87Var2 = bw1Var2.H5) != null) {
-                    bw1Var2.k(t87Var2.e1(), 0, true, 0, true, 0);
+                if (b2 == 1 && (s87Var2 = bw1Var2.H5) != null) {
+                    bw1Var2.k(s87Var2.e1(), 0, true, 0, true, 0);
                     return true;
                 }
-                if (bw1Var2.x5 == null || b2 != 2 || (t87Var = bw1Var2.F5) == null) {
+                if (bw1Var2.x5 == null || b2 != 2 || (s87Var = bw1Var2.F5) == null) {
                     return false;
                 }
-                bw1Var2.k(t87Var.e1(), 0, true, 0, true, 0);
+                bw1Var2.k(s87Var.e1(), 0, true, 0, true, 0);
                 return true;
             default:
-                t87 t87Var3 = bw1Var.v5;
-                if (t87Var3 == null) {
+                s87 s87Var3 = bw1Var.v5;
+                if (s87Var3 == null) {
                     return false;
                 }
-                if (!ol.g(t87Var3.T0)) {
+                if (!ol.g(s87Var3.T0)) {
                     return true;
                 }
                 new b41(m21.a(bw1Var.getParentActivity()), bw1Var.Da).k(false).j();

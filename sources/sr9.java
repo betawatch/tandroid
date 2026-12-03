@@ -1,31 +1,25 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class sr9 extends bec {
-    public static final /* synthetic */ int b = 0;
+public final class sr9 {
+    public final TL_iv.PageBlock a;
+    public final int b;
+    public final int c;
+    public final boolean d;
+    public final boolean e;
 
-    static {
-        bec.h(new sr9());
+    public sr9(TL_iv.PageBlock pageBlock, int i, int i2, boolean z, boolean z2) {
+        this.a = pageBlock;
+        this.b = i;
+        this.c = i2;
+        this.d = z;
+        this.e = z2;
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((ur9) view).d((jl0) cecVar.H, (rr9) cecVar.I, cecVar.s);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        ur9 ur9Var = new ur9(context, stbVar);
-        ur9Var.setBackground(new em9(xtb.v0(xtb.d6, stbVar)));
-        return ur9Var;
-    }
-
-    @Override // bec
-    public final boolean f() {
-        return false;
+    public sr9(TL_iv.PageBlock pageBlock, int i, int i2) {
+        this(pageBlock, i, i2, false, false);
     }
 }

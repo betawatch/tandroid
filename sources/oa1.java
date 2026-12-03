@@ -10,12 +10,12 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class oa1 extends ViewGroup {
     public final na1 E;
     public final FrameLayout a;
-    public final ksc b;
+    public final jsc b;
     public final int c;
     public final int d;
     public boolean e;
@@ -41,19 +41,19 @@ public final class oa1 extends ViewGroup {
         frameLayout.setOutlineProvider(new am0(this, (byte) 2));
         frameLayout.setClipToOutline(true);
         frameLayout.setElevation(ol.M(2.0f));
-        ksc kscVar = new ksc(launchActivity, false, true, false, false);
-        this.b = kscVar;
+        jsc jscVar = new jsc(launchActivity, false, true, false, false);
+        this.b = jscVar;
         RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
-        jsc jscVar = kscVar.d;
-        jscVar.setScalingType(scalingType);
-        jscVar.setEnableHardwareScaler(true);
-        jscVar.setMirror(true);
-        kscVar.b0 = (byte) 0;
-        View view = kscVar.h;
+        isc iscVar = jscVar.d;
+        iscVar.setScalingType(scalingType);
+        iscVar.setEnableHardwareScaler(true);
+        iscVar.setMirror(true);
+        jscVar.b0 = (byte) 0;
+        View view = jscVar.h;
         if (view != null) {
             view.setVisibility(8);
         }
-        frameLayout.addView(kscVar);
+        frameLayout.addView(jscVar);
         frameLayout.setAlpha(0.0f);
         frameLayout.setScaleX(0.6f);
         frameLayout.setScaleY(0.6f);

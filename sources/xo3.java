@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xo3 implements View.OnClickListener {
     public final /* synthetic */ byte a = 1;
@@ -20,14 +20,14 @@ public final /* synthetic */ class xo3 implements View.OnClickListener {
     public final /* synthetic */ Object h;
     public final /* synthetic */ Object n;
 
-    public /* synthetic */ xo3(a61 a61Var, boolean z, int i, o71 o71Var, Runnable runnable, Context context, stb stbVar) {
+    public /* synthetic */ xo3(a61 a61Var, boolean z, int i, o71 o71Var, Runnable runnable, Context context, rtb rtbVar) {
         this.d = a61Var;
         this.b = z;
         this.c = i;
         this.e = o71Var;
         this.f = runnable;
         this.h = context;
-        this.n = stbVar;
+        this.n = rtbVar;
     }
 
     @Override // android.view.View.OnClickListener
@@ -45,7 +45,7 @@ public final /* synthetic */ class xo3 implements View.OnClickListener {
                 cp3 cp3Var = (cp3) obj5;
                 String str = (String) obj3;
                 String[] strArr = (String[]) obj2;
-                iz4 iz4Var = (iz4) obj;
+                hz4 hz4Var = (hz4) obj;
                 cp3Var.getClass();
                 ArrayList arrayList = new ArrayList();
                 ArrayList arrayList2 = new ArrayList();
@@ -59,14 +59,14 @@ public final /* synthetic */ class xo3 implements View.OnClickListener {
                     i++;
                     z = false;
                 }
-                iz4Var.h(arrayList, arrayList2);
+                hz4Var.h(arrayList, arrayList2);
                 break;
             default:
                 a61 a61Var = (a61) obj5;
                 o71 o71Var = (o71) obj4;
                 Runnable runnable = (Runnable) obj3;
                 Context context = (Context) obj2;
-                stb stbVar = (stb) obj;
+                rtb rtbVar = (rtb) obj;
                 a61Var.setLoading(true);
                 int i2 = this.c;
                 if (!z2) {
@@ -78,25 +78,25 @@ public final /* synthetic */ class xo3 implements View.OnClickListener {
                         setglobalprivacysettings.settings = globalPrivacySettings;
                     }
                     globalPrivacySettings.hide_read_marks = false;
-                    ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new fo0(context, stbVar, a61Var, o71Var, runnable, (byte) 9));
+                    ConnectionsManager.getInstance(i2).sendRequest(setglobalprivacysettings, new fo0(context, rtbVar, a61Var, o71Var, runnable, (byte) 9));
                     break;
                 } else {
                     TL_account.setPrivacy setprivacy = new TL_account.setPrivacy();
                     setprivacy.key = new TLRPC.TL_inputPrivacyKeyStatusTimestamp();
                     setprivacy.rules.add(new TLRPC.TL_inputPrivacyValueAllowAll());
-                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new fa5(a61Var, o71Var, runnable, (byte) 13));
+                    ConnectionsManager.getInstance(i2).sendRequest(setprivacy, new ea5(a61Var, o71Var, runnable, (byte) 13));
                     break;
                 }
         }
     }
 
-    public /* synthetic */ xo3(cp3 cp3Var, lo3 lo3Var, String str, String[] strArr, int i, boolean z, iz4 iz4Var) {
+    public /* synthetic */ xo3(cp3 cp3Var, lo3 lo3Var, String str, String[] strArr, int i, boolean z, hz4 hz4Var) {
         this.d = cp3Var;
         this.e = lo3Var;
         this.f = str;
         this.h = strArr;
         this.c = i;
         this.b = z;
-        this.n = iz4Var;
+        this.n = hz4Var;
     }
 }

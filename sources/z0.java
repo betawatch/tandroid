@@ -12,11 +12,11 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class z0 extends FrameLayout implements ptb {
+public final class z0 extends FrameLayout implements otb {
     public final int a;
-    public final stb b;
+    public final rtb b;
     public int c;
     public boolean d;
     public TL_aicompose.AiComposeTone e;
@@ -25,27 +25,27 @@ public final class z0 extends FrameLayout implements ptb {
     public final TextView n;
     public float r;
 
-    public z0(int i, stb stbVar, Context context) {
+    public z0(int i, rtb rtbVar, Context context) {
         super(context);
         this.d = true;
         this.a = i;
-        this.b = stbVar;
+        this.b = rtbVar;
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setClipToPadding(false);
         linearLayout.setOrientation(1);
-        addView(linearLayout, tye.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
+        addView(linearLayout, sye.d(-2, -2.0f, 17, 0.0f, 2.0f, 0.0f, 2.0f));
         af0 af0Var = new af0(context);
         this.h = af0Var;
-        es7.i(af0Var);
-        linearLayout.addView(af0Var, tye.t(24, 24, 49, 0, 4, 0, 0));
+        ds7.i(af0Var);
+        linearLayout.addView(af0Var, sye.t(24, 24, 49, 0, 4, 0, 0));
         TextView textView = new TextView(context);
         this.n = textView;
         textView.setTypeface(ol.o());
         textView.setTextSize(1, 12.0f);
         textView.setGravity(17);
         textView.setSingleLine();
-        linearLayout.addView(textView, tye.t(-2, -2, 49, 0, 2, 0, 0));
-        e5f.b(this, 0.05f, 1.5f);
+        linearLayout.addView(textView, sye.t(-2, -2, 49, 0, 2, 0, 0));
+        d5f.b(this, 0.05f, 1.5f);
         b(true, 0.0f);
     }
 
@@ -61,7 +61,7 @@ public final class z0 extends FrameLayout implements ptb {
         if (ConnectionsManager.getInstance(i2).isTestBackend()) {
             i = 0;
             while (i < 4) {
-                if (ygc.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
+                if (xgc.h(i).o() && !ConnectionsManager.getInstance(i).isTestBackend()) {
                     break;
                 } else {
                     i++;
@@ -77,26 +77,26 @@ public final class z0 extends FrameLayout implements ptb {
             }
             TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
             tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
-            hw6.d0(i).m0(tL_inputStickerSetShortName, null, false, false, new y0(this, str, b));
+            gw6.d0(i).m0(tL_inputStickerSetShortName, null, false, false, new y0(this, str, b));
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.G6));
-        hashSet.add(Integer.valueOf(xtb.Fi));
-        hashSet.add(Integer.valueOf(xtb.i6));
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.Fi));
+        hashSet.add(Integer.valueOf(wtb.i6));
     }
 
     public final void b(boolean z, float f) {
         if (z || Math.abs(f - this.r) >= 0.01f) {
             this.r = f;
-            int i = xtb.G6;
-            stb stbVar = this.b;
-            int v0 = xtb.v0(i, stbVar);
-            int i2 = xtb.Fi;
-            int f2 = lo2.f(f, v0, xtb.v0(i2, stbVar));
-            int f3 = lo2.f(f, xtb.v0(i, stbVar), xtb.v0(i2, stbVar));
+            int i = wtb.G6;
+            rtb rtbVar = this.b;
+            int v0 = wtb.v0(i, rtbVar);
+            int i2 = wtb.Fi;
+            int f2 = lo2.f(f, v0, wtb.v0(i2, rtbVar));
+            int f3 = lo2.f(f, wtb.v0(i, rtbVar), wtb.v0(i2, rtbVar));
             PorterDuffColorFilter porterDuffColorFilter = !this.f ? new PorterDuffColorFilter(f2, PorterDuff.Mode.SRC_IN) : null;
             af0 af0Var = this.h;
             af0Var.setColorFilter(porterDuffColorFilter);
@@ -106,13 +106,13 @@ public final class z0 extends FrameLayout implements ptb {
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         b(true, this.r);
         boolean z = this.d;
-        stb stbVar = this.b;
-        int p1 = z ? xtb.p1(0.1f, xtb.v0(xtb.Fi, stbVar)) : xtb.v0(xtb.i6, stbVar);
+        rtb rtbVar = this.b;
+        int p1 = z ? wtb.p1(0.1f, wtb.v0(wtb.Fi, rtbVar)) : wtb.v0(wtb.i6, rtbVar);
         int i = this.c;
-        setBackground(xtb.Y(p1, i, i));
+        setBackground(wtb.Y(p1, i, i));
     }
 }

@@ -1,59 +1,66 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum d1c extends q2c {
+public enum d1c extends p2c {
     public d1c() {
-        super("AfterAttributeName", 35);
+        super("BeforeAttributeValue", 36);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, jl1 jl1Var) {
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
         char d = jl1Var.d();
-        c1c c1cVar = q2c.Y;
+        h1c h1cVar = p2c.d0;
         if (d == 0) {
-            a0cVar.m(this);
-            a0cVar.i.u((char) 65533);
-            a0cVar.c = c1cVar;
+            zzbVar.m(this);
+            zzbVar.i.v((char) 65533);
+            zzbVar.c = h1cVar;
             return;
         }
         if (d != ' ') {
-            if (d != '\"' && d != '\'') {
-                if (d == '/') {
-                    a0cVar.c = q2c.f0;
-                    return;
-                }
-                l0c l0cVar = q2c.a;
+            if (d == '\"') {
+                zzbVar.c = p2c.b0;
+                return;
+            }
+            if (d != '`') {
+                k0c k0cVar = p2c.a;
                 if (d == 65535) {
-                    a0cVar.l(this);
-                    a0cVar.c = l0cVar;
+                    zzbVar.l(this);
+                    zzbVar.k();
+                    zzbVar.c = k0cVar;
                     return;
                 }
                 if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
                     return;
                 }
+                if (d == '&') {
+                    jl1Var.q();
+                    zzbVar.c = h1cVar;
+                    return;
+                }
+                if (d == '\'') {
+                    zzbVar.c = p2c.c0;
+                    return;
+                }
                 switch (d) {
-                    case es7.w0 /* 60 */:
+                    case ds7.w0 /* 60 */:
+                    case ds7.x0 /* 61 */:
                         break;
-                    case es7.x0 /* 61 */:
-                        a0cVar.c = q2c.a0;
-                        break;
-                    case es7.y0 /* 62 */:
-                        a0cVar.k();
-                        a0cVar.c = l0cVar;
+                    case ds7.y0 /* 62 */:
+                        zzbVar.m(this);
+                        zzbVar.k();
+                        zzbVar.c = k0cVar;
                         break;
                     default:
-                        a0cVar.i.A();
                         jl1Var.q();
-                        a0cVar.c = c1cVar;
+                        zzbVar.c = h1cVar;
                         break;
                 }
                 return;
             }
-            a0cVar.m(this);
-            a0cVar.i.A();
-            a0cVar.i.u(d);
-            a0cVar.c = c1cVar;
+            zzbVar.m(this);
+            zzbVar.i.v(d);
+            zzbVar.c = h1cVar;
         }
     }
 }

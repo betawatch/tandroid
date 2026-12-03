@@ -1,121 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jk4 extends FrameLayout implements ptb {
-    public final stb a;
-    public final af0 b;
-    public final TextView c;
-    public po2 d;
-    public kk4 e;
+public final class jk4 {
+    public final int a;
+    public final int b;
+    public final String c;
+    public final byte d;
+    public final TLRPC.MessagesFilter e;
+    public TLObject f;
+    public hk4 g;
+    public boolean h;
 
-    public jk4(Context context, stb stbVar) {
-        super(context);
-        this.a = stbVar;
-        af0 af0Var = new af0(context);
-        this.b = af0Var;
-        addView(af0Var, tye.c(30.0f, 30));
-        TextView textView = new TextView(context);
-        this.c = textView;
-        textView.setTextSize(1, 14.0f);
-        addView(textView, tye.d(-2, -2.0f, 16, 36.0f, 0.0f, 14.0f, 0.0f));
-        updateColors();
+    /* JADX WARN: Multi-variable type inference failed */
+    public jk4(int i, int i2, String str) {
+        this.h = true;
+        this.a = i;
+        this.c = str;
+        this.e = null;
+        this.d = i2;
     }
 
-    public void setData(kk4 kk4Var) {
-        this.e = kk4Var;
-        af0 af0Var = this.b;
-        af0Var.getImageReceiver().f();
-        byte b = kk4Var.d;
-        String str = kk4Var.c;
-        TextView textView = this.c;
-        stb stbVar = this.a;
-        if (b == 7) {
-            po2 M = xtb.M(ol.M(32.0f), R.drawable.chats_archive);
-            this.d = M;
-            int M2 = ol.M(16.0f);
-            int M3 = ol.M(16.0f);
-            M.e = M2;
-            M.f = M3;
-            xtb.z1(this.d, xtb.v0(xtb.Fi, stbVar), false);
-            xtb.z1(this.d, xtb.v0(xtb.Ji, stbVar), true);
-            af0Var.setImageDrawable(this.d);
-            textView.setText(str);
-            return;
-        }
-        po2 M4 = xtb.M(ol.M(32.0f), kk4Var.a);
-        this.d = M4;
-        int i = xtb.Fi;
-        xtb.z1(M4, xtb.v0(i, stbVar), false);
-        po2 po2Var = this.d;
-        int i2 = xtb.Ji;
-        xtb.z1(po2Var, xtb.v0(i2, stbVar), true);
-        if (kk4Var.d == 4) {
-            TLObject tLObject = kk4Var.f;
-            if (tLObject instanceof TLRPC.User) {
-                TLRPC.User user = (TLRPC.User) tLObject;
-                if (ygc.h(ygc.t0).f().id == user.id) {
-                    po2 M5 = xtb.M(ol.M(32.0f), R.drawable.chats_saved);
-                    int M6 = ol.M(16.0f);
-                    int M7 = ol.M(16.0f);
-                    M5.e = M6;
-                    M5.f = M7;
-                    xtb.z1(M5, xtb.v0(i, stbVar), false);
-                    xtb.z1(M5, xtb.v0(i2, stbVar), true);
-                    af0Var.setImageDrawable(M5);
-                } else {
-                    af0Var.getImageReceiver().q0(ol.M(16.0f));
-                    af0Var.getImageReceiver().U(user, this.d, null);
-                }
-            } else if (tLObject instanceof TLRPC.Chat) {
-                TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                af0Var.getImageReceiver().q0(ol.M(ne2.Y(chat) ? 10.0f : 16.0f));
-                af0Var.getImageReceiver().U(chat, this.d, null);
-            }
-        } else {
-            af0Var.setImageDrawable(this.d);
-        }
-        textView.setText(str);
+    public final boolean a() {
+        byte b = this.d;
+        return b == 0 || b == 1 || b == 2 || b == 3 || b == 5;
     }
 
-    @Override // ptb
-    public final void updateColors() {
-        kk4 kk4Var;
-        boolean z = getBackground() instanceof ShapeDrawable;
-        stb stbVar = this.a;
-        if (z) {
-            xtb.A1(xtb.v0(xtb.Ti, stbVar), getBackground());
-            invalidate();
-        } else {
-            setBackground(xtb.b0(ol.M(28.0f), xtb.v0(xtb.Ti, stbVar)));
+    public final boolean b(jk4 jk4Var) {
+        if (this.d != jk4Var.d) {
+            return a() && jk4Var.a();
         }
-        TextView textView = this.c;
-        if (textView != null) {
-            textView.setTextColor(xtb.v0(xtb.G6, stbVar));
-        }
-        po2 po2Var = this.d;
-        if (po2Var == null || (kk4Var = this.e) == null) {
-            return;
-        }
-        if (kk4Var.d == 7) {
-            xtb.z1(po2Var, xtb.v0(xtb.Fi, stbVar), false);
-            xtb.z1(this.d, xtb.v0(xtb.Ji, stbVar), true);
-        } else {
-            xtb.z1(po2Var, xtb.v0(xtb.Fi, stbVar), false);
-            xtb.z1(this.d, xtb.v0(xtb.Ji, stbVar), true);
-        }
+        return true;
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public jk4(int i, int i2, TLRPC.MessagesFilter messagesFilter, int i3) {
+        this.h = true;
+        this.a = i;
+        this.b = i2;
+        this.e = messagesFilter;
+        this.d = i3;
     }
 }

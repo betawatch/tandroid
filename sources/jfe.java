@@ -1,15 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class jfe {
-    public final Object a;
-    public final Object b;
-    public final Object c;
+import java.io.Serializable;
 
-    public jfe(Object obj, Object obj2, Object obj3) {
-        this.a = obj;
-        this.b = obj2;
-        this.c = obj3;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class jfe extends ofe implements Serializable {
+    public final byte[] b;
+
+    public jfe(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
     }
 }

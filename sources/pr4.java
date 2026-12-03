@@ -1,31 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class pr4 implements k4a {
-    public final k4a a;
+public abstract class pr4 extends wxb {
+    public final wxb e;
 
-    public pr4(k4a k4aVar) {
-        this.a = k4aVar;
+    public pr4(wxb wxbVar) {
+        this.e = wxbVar;
     }
 
-    @Override // k4a
-    public final boolean c() {
-        return this.a.c();
+    @Override // wxb
+    public final int a(boolean z) {
+        return this.e.a(z);
     }
 
-    @Override // k4a
-    public final boolean d() {
-        return this.a.d();
+    @Override // wxb
+    public int b(Object obj) {
+        return this.e.b(obj);
     }
 
-    @Override // k4a
-    public j4a e(long j) {
-        return this.a.e(j);
+    @Override // wxb
+    public final int c(boolean z) {
+        return this.e.c(z);
     }
 
-    @Override // k4a
-    public long h() {
-        return this.a.h();
+    @Override // wxb
+    public int e(int i, int i2, boolean z) {
+        return this.e.e(i, i2, z);
+    }
+
+    @Override // wxb
+    public txb f(int i, txb txbVar, boolean z) {
+        return this.e.f(i, txbVar, z);
+    }
+
+    @Override // wxb
+    public final int h() {
+        return this.e.h();
+    }
+
+    @Override // wxb
+    public int k(int i, int i2, boolean z) {
+        return this.e.k(i, i2, z);
+    }
+
+    @Override // wxb
+    public Object l(int i) {
+        return this.e.l(i);
+    }
+
+    @Override // wxb
+    public vxb m(int i, vxb vxbVar, long j) {
+        return this.e.m(i, vxbVar, j);
+    }
+
+    @Override // wxb
+    public final int o() {
+        return this.e.o();
     }
 }

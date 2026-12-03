@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class a01 extends FrameLayout {
     public final byte a;
@@ -22,16 +22,16 @@ public abstract class a01 extends FrameLayout {
         super(context);
         ImageView imageView = new ImageView(context);
         this.b = imageView;
-        addView(imageView, tye.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
+        addView(imageView, sye.d(24, 24.0f, 51, 17.0f, 12.0f, 0.0f, 0.0f));
         zz0 zz0Var = new zz0(context, true, null, (byte) 0);
         this.d = zz0Var;
         zz0Var.setReportChanges(true);
-        zz0Var.setDelegate(new if9(this, (byte) 12));
+        zz0Var.setDelegate(new hf9(this, (byte) 12));
         zz0Var.setImportantForAccessibility(2);
-        addView(zz0Var, tye.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
+        addView(zz0Var, sye.d(-1, 38.0f, 51, 54.0f, 5.0f, 54.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
-        addView(imageView2, tye.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
+        addView(imageView2, sye.d(24, 24.0f, 53, 0.0f, 12.0f, 17.0f, 0.0f));
         imageView.setImageResource(R.drawable.msg_brightness_low);
         imageView2.setImageResource(R.drawable.msg_brightness_high);
         this.a = (byte) 48;
@@ -40,10 +40,10 @@ public abstract class a01 extends FrameLayout {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        int i = xtb.m6;
+        int i = wtb.m6;
         PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-        vub.s(this.b, i, null, mode);
-        vub.s(this.c, i, null, mode);
+        uub.s(this.b, i, null, mode);
+        uub.s(this.c, i, null, mode);
     }
 
     @Override // android.view.View

@@ -8,7 +8,7 @@ import android.os.Bundle;
 import android.os.ResultReceiver;
 import android.util.Log;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class HiddenActivity extends Activity {
     public ResultReceiver a;
@@ -26,7 +26,7 @@ public class HiddenActivity extends Activity {
         ResultReceiver resultReceiver = this.a;
         if (resultReceiver != null) {
             j43 j43Var = o43.a;
-            Bundle j = jg4.j(i, "FAILURE_RESPONSE", "ACTIVITY_REQUEST_CODE", false);
+            Bundle j = ig4.j(i, "FAILURE_RESPONSE", "ACTIVITY_REQUEST_CODE", false);
             j.putParcelable("RESULT_DATA", intent);
             resultReceiver.send(i2, j);
         }

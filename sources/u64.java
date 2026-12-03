@@ -7,7 +7,7 @@ import android.app.DialogFragment;
 import android.content.DialogInterface;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class u64 extends DialogFragment {
     public AlertDialog a;
@@ -34,7 +34,7 @@ public class u64 extends DialogFragment {
             return alertDialog2;
         }
         Activity activity = getActivity();
-        v2f.h(activity);
+        u2f.h(activity);
         AlertDialog create = new AlertDialog.Builder(activity).create();
         this.c = create;
         return create;

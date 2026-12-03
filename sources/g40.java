@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class g40 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,14 +21,14 @@ public final /* synthetic */ class g40 implements Runnable {
         switch (b) {
             case 0:
                 l40 l40Var = (l40) aj2Var.c;
-                String str = hic.a;
+                String str = gic.a;
                 dc3 dc3Var = ((o84) l40Var).a.s;
                 bk U = dc3Var.U();
                 dc3Var.V(U, 1029, new zb3(U, exc, (byte) 5));
                 break;
             default:
                 l40 l40Var2 = (l40) aj2Var.c;
-                String str2 = hic.a;
+                String str2 = gic.a;
                 dc3 dc3Var2 = ((o84) l40Var2).a.s;
                 bk U2 = dc3Var2.U();
                 dc3Var2.V(U2, 1014, new zb3(U2, exc, (byte) 27));

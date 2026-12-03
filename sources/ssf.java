@@ -1,37 +1,88 @@
 // default package
 
-import java.util.Iterator;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import android.os.RemoteException;
+import com.google.android.gms.cast.CastDevice;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ssf extends bof {
-    public final transient itf h;
-    public final transient btf n;
+public final class ssf extends m35 {
+    public static final ii6 I = new ii6("CastClientImplCxless", null);
+    public final CastDevice F;
+    public final Bundle G;
+    public final String H;
 
-    public ssf(itf itfVar, btf btfVar) {
-        super((byte) 2);
-        this.h = itfVar;
-        this.n = btfVar;
+    public ssf(Context context, Looper looper, yf4 yf4Var, CastDevice castDevice, Bundle bundle, String str, t35 t35Var, u35 u35Var) {
+        super(10, yf4Var, t35Var, u35Var, context, looper);
+        this.F = castDevice;
+        this.G = bundle;
+        this.H = str;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.h.get(obj) != null;
+    @Override // fh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
+        return queryLocalInterface instanceof hid ? (hid) queryLocalInterface : new hid(iBinder);
     }
 
-    @Override // jkd
-    public final int h(Object[] objArr) {
-        return this.n.h(objArr);
+    @Override // fh0
+    public final void c() {
+        try {
+            try {
+                ((hid) k()).Z();
+            } finally {
+                super.c();
+            }
+        } catch (RemoteException | IllegalStateException e) {
+            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return this.n.listIterator(0);
+    @Override // fh0
+    public final ab4[] f() {
+        return vpd.e;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        this.h.getClass();
-        return 1;
+    @Override // fh0
+    public final Bundle h() {
+        Bundle bundle = new Bundle();
+        I.b("getRemoteService()", new Object[0]);
+        CastDevice castDevice = this.F;
+        castDevice.getClass();
+        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
+        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
+        bundle.putString("connectionless_client_record_id", this.H);
+        Bundle bundle2 = this.G;
+        if (bundle2 != null) {
+            bundle.putAll(bundle2);
+        }
+        return bundle;
+    }
+
+    @Override // fh0
+    public final int i() {
+        return 19390000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.cast.internal.ICastDeviceController";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
+    }
+
+    @Override // fh0
+    public final boolean x() {
+        return true;
     }
 }

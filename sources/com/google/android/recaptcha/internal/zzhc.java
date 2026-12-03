@@ -9,14 +9,14 @@ import java.net.URLConnection;
 import java.util.List;
 import javax.net.ssl.HttpsURLConnection;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zzhc implements zzha {
-    private final e66 zza;
+    private final d66 zza;
 
     public zzhc() {
         int i = zzby.zza;
-        this.zza = wye.b(zzhb.zza);
+        this.zza = vye.b(zzhb.zza);
     }
 
     private static final void zzb(byte[] bArr) {
@@ -107,7 +107,7 @@ public final class zzhc implements zzha {
                 case 29:
                     str = "POST_EXECUTE";
                     break;
-                case es7.S /* 30 */:
+                case ds7.S /* 30 */:
                     str = "SIGNAL_MANAGER_INITIALIZATION";
                     break;
                 case 31:

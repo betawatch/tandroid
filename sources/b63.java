@@ -11,7 +11,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class b63 extends Drawable {
     public final Drawable a;
@@ -77,7 +77,7 @@ public final class b63 extends Drawable {
                     this.g = 1.0f;
                 }
                 int i2 = this.f;
-                w0 = i2 >= 0 ? -1 : xtb.w0(null, i2, false);
+                w0 = i2 >= 0 ? -1 : wtb.w0(null, i2, false);
                 i = this.e;
                 Drawable drawable = this.a;
                 Paint paint = this.c;
@@ -93,7 +93,7 @@ public final class b63 extends Drawable {
                 Rect bounds = drawable.getBounds();
                 RectF rectF = this.b;
                 rectF.set(bounds);
-                canvas.saveLayerAlpha(rectF, es7.d4, 31);
+                canvas.saveLayerAlpha(rectF, ds7.d4, 31);
                 drawable.draw(canvas);
                 float O = ol.O(4.5f) + rectF.left + this.i + this.j;
                 float O2 = ((ol.O(4.5f) + rectF.top) - ol.M(1.0f)) + this.j;
@@ -102,11 +102,11 @@ public final class b63 extends Drawable {
                 boolean z2 = this.h;
                 float f2 = this.g;
                 if (z2) {
-                    M = jg4.A(M, O, f2, O);
-                    M2 = jg4.A(M2, O2, f2, O2);
+                    M = ig4.A(M, O, f2, O);
+                    M2 = ig4.A(M2, O2, f2, O2);
                 } else {
-                    O = jg4.A(1.0f, f2, M - O, O);
-                    O2 = jg4.A(1.0f, f2, M2 - O2, O2);
+                    O = ig4.A(1.0f, f2, M - O, O);
+                    O2 = ig4.A(1.0f, f2, M2 - O2, O2);
                 }
                 float f3 = M2;
                 float f4 = O2;

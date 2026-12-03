@@ -1,45 +1,37 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import android.graphics.Point;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class vvb extends AnimatorListenerAdapter {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ nwb e;
+public final class vvb extends jzd {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zr7 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vvb(nwb nwbVar, boolean z, int i, int i2, boolean z2) {
-        this.e = nwbVar;
-        this.a = z;
-        this.b = i;
-        this.c = i2;
-        this.d = z2;
+    public /* synthetic */ vvb(zr7 zr7Var, byte b) {
+        this.a = b;
+        this.b = zr7Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        nwb nwbVar = this.e;
-        nwbVar.t1 = null;
-        FrameLayout[] frameLayoutArr = nwbVar.N0;
-        int i = this.c;
-        boolean z = this.b;
-        if (!this.a) {
-            frameLayoutArr[i].setVisibility(4);
-        } else if (frameLayoutArr[z ? 1 : 0].getVisibility() == 0) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(1.0f);
-            frameLayoutArr[z ? 1 : 0].setVisibility(4);
+    @Override // jzd
+    public final void a() {
+        switch (this.a) {
+            case 1:
+                ((pqc) this.b).w.invalidate();
+                break;
         }
-        byte b = nwbVar.b;
-        if (b == 1 || b == 2) {
-            nwbVar.L0[this.d ? (char) 0 : (char) 2].setVisibility(4);
-        } else if (i == 1) {
-            frameLayoutArr[z ? 1 : 0].setAlpha(0.0f);
+    }
+
+    @Override // jzd
+    public final void b(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                Point point = ol.q;
+                if ((point.x <= point.y) == (i <= i2)) {
+                    ((mwb) this.b).z0.invalidate();
+                    break;
+                }
+                break;
         }
     }
 }

@@ -12,7 +12,7 @@ import org.telegram.messenger.voip.NativeInstance;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class bb1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -31,8 +31,8 @@ public final /* synthetic */ class bb1 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        gg4 gg4Var;
-        gg4 gg4Var2;
+        fg4 fg4Var;
+        fg4 fg4Var2;
         NativeInstance nativeInstance;
         switch (this.a) {
             case 0:
@@ -53,94 +53,94 @@ public final /* synthetic */ class bb1 implements Runnable {
                 sy2Var.f(z2, true);
                 break;
             case 2:
-                ne4 ne4Var = (ne4) this.d;
+                me4 me4Var = (me4) this.d;
                 boolean z3 = this.b;
                 String str2 = (String) this.e;
                 boolean z4 = this.c;
-                qe4 qe4Var = ne4Var.d;
+                pe4 pe4Var = me4Var.d;
                 if (z3) {
-                    qe4Var.n.remove(str2);
+                    pe4Var.n.remove(str2);
                 } else {
-                    qe4Var.h.remove(str2);
+                    pe4Var.h.remove(str2);
                 }
-                mq5 mq5Var = ne4Var.d.F;
-                if (mq5Var != null) {
-                    Utilities.d.c(new qt1((Object) mq5Var, mq5Var.a, (Object) str2, z3, (byte) 6));
+                lq5 lq5Var = me4Var.d.F;
+                if (lq5Var != null) {
+                    Utilities.d.c(new qt1((Object) lq5Var, lq5Var.a, (Object) str2, z3, (byte) 6));
                 }
-                qe4 qe4Var2 = ne4Var.d;
+                pe4 pe4Var2 = me4Var.d;
                 if (!z4) {
-                    int i = qe4Var2.r - 1;
-                    qe4Var2.r = i;
-                    if (i < 1 && (gg4Var = (gg4) qe4Var2.e.poll()) != null) {
-                        ne4Var.d.r++;
-                        gg4Var.c();
+                    int i = pe4Var2.r - 1;
+                    pe4Var2.r = i;
+                    if (i < 1 && (fg4Var = (fg4) pe4Var2.e.poll()) != null) {
+                        me4Var.d.r++;
+                        fg4Var.c();
                         break;
                     }
                 } else {
-                    int i2 = qe4Var2.s - 1;
-                    qe4Var2.s = i2;
-                    if (i2 < 1 && (gg4Var2 = (gg4) qe4Var2.f.poll()) != null) {
-                        ne4Var.d.s++;
-                        gg4Var2.c();
+                    int i2 = pe4Var2.s - 1;
+                    pe4Var2.s = i2;
+                    if (i2 < 1 && (fg4Var2 = (fg4) pe4Var2.f.poll()) != null) {
+                        me4Var.d.s++;
+                        fg4Var2.c();
                         break;
                     }
                 }
                 break;
             case 3:
                 c cVar = (c) this.d;
-                qic qicVar = (qic) this.e;
+                pic picVar = (pic) this.e;
                 boolean z5 = this.b;
                 boolean z6 = this.c;
                 TL_wallet.TL_walletState tL_walletState = (TL_wallet.TL_walletState) cVar.e;
-                d75 d75Var = cVar.c;
-                if (d75Var == null || !TextUtils.equals(d75Var.c, tL_walletState.address) || !cVar.c.f(tL_walletState.public_key)) {
-                    cVar.F(z5, z6, false, new p((Object) cVar, (Object) qicVar, (Object) tL_walletState, (byte) 14));
+                c75 c75Var = cVar.c;
+                if (c75Var == null || !TextUtils.equals(c75Var.c, tL_walletState.address) || !cVar.c.f(tL_walletState.public_key)) {
+                    cVar.F(z5, z6, false, new p((Object) cVar, (Object) picVar, (Object) tL_walletState, (byte) 14));
                     break;
                 } else {
-                    qicVar.a(null);
+                    picVar.a(null);
                     break;
                 }
                 break;
             case 4:
-                gr7 gr7Var = (gr7) this.d;
+                fr7 fr7Var = (fr7) this.d;
                 boolean z7 = this.b;
                 String str3 = (String) this.e;
                 boolean z8 = this.c;
-                xq7 xq7Var = gr7Var.a;
+                wq7 wq7Var = fr7Var.a;
                 ol.g(z7 ? str3.substring(7) : str3);
                 if (!str3.startsWith("@")) {
                     if (!z8) {
-                        b41.b0(xq7Var).k(false).j();
+                        b41.b0(wq7Var).k(false).j();
                         break;
                     } else {
-                        b41.b0(xq7Var).i(pf6.M0(2131749108, null)).j();
+                        b41.b0(wq7Var).i(of6.M0(2131749108, null)).j();
                         break;
                     }
                 } else {
-                    b41.b0(xq7Var).i(pf6.M0(2131743306, null)).j();
+                    b41.b0(wq7Var).i(of6.M0(2131743306, null)).j();
                     break;
                 }
             case 5:
-                nv9 nv9Var = (nv9) this.d;
+                mv9 mv9Var = (mv9) this.d;
                 NativeInstance nativeInstance2 = (NativeInstance) this.e;
                 boolean z9 = this.b;
                 boolean z10 = this.c;
-                boolean z11 = nv9Var.w;
-                if (!z11 && (nativeInstance = nv9Var.P) == nativeInstance2 && !z9 && !nv9Var.h) {
+                boolean z11 = mv9Var.w;
+                if (!z11 && (nativeInstance = mv9Var.P) == nativeInstance2 && !z9 && !mv9Var.h) {
                     if (!z10) {
-                        e11 e11Var = nv9Var.Y;
+                        e11 e11Var = mv9Var.Y;
                         if (e11Var != null) {
                             e11Var.k();
-                            nv9Var.Y = null;
+                            mv9Var.Y = null;
                         }
-                        nv9Var.Z = false;
+                        mv9Var.Z = false;
                         break;
-                    } else if (!z11 && nativeInstance != null && nv9Var.Y == null) {
-                        e11 e11Var2 = new e11(nv9Var.e, nv9Var.f, nv9Var.k(), nv9Var.P, new gv9(nv9Var, nativeInstance));
-                        nv9Var.Y = e11Var2;
-                        e11Var2.b.post(new xgc((byte) 6, e11Var2, a.o()));
-                        nv9Var.N();
-                        e11 e11Var3 = nv9Var.Y;
+                    } else if (!z11 && nativeInstance != null && mv9Var.Y == null) {
+                        e11 e11Var2 = new e11(mv9Var.e, mv9Var.f, mv9Var.k(), mv9Var.P, new fv9(mv9Var, nativeInstance));
+                        mv9Var.Y = e11Var2;
+                        e11Var2.b.post(new wgc((byte) 6, e11Var2, a.o()));
+                        mv9Var.N();
+                        e11 e11Var3 = mv9Var.Y;
                         Handler handler = e11Var3.b;
                         v01 v01Var = e11Var3.d;
                         Objects.requireNonNull(v01Var);
@@ -150,12 +150,12 @@ public final /* synthetic */ class bb1 implements Runnable {
                 }
                 break;
             default:
-                uuc uucVar = (uuc) this.d;
+                tuc tucVar = (tuc) this.d;
                 AtomicBoolean atomicBoolean = (AtomicBoolean) this.e;
                 boolean z12 = this.b;
                 boolean z13 = this.c;
                 atomicBoolean.set(false);
-                ((jpb) uucVar.c).e(z12, z13);
+                ((ipb) tucVar.c).e(z12, z13);
                 break;
         }
     }

@@ -14,7 +14,7 @@ import java.util.zip.Inflater;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vz3 {
     public final MappedByteBuffer a;
@@ -89,7 +89,7 @@ public final class vz3 {
                             int o4 = o(f + 2);
                             if (i8 < i5) {
                                 if (o4 != i6 && g(o4, i5, i4) < 0) {
-                                    xt3.e(dn9.k(i8, "Invalid mask reference at record "));
+                                    xt3.e(cn9.k(i8, "Invalid mask reference at record "));
                                     throw th2;
                                 }
                                 i = map.getInt(f + 4);
@@ -101,7 +101,7 @@ public final class vz3 {
                                 p = p(f + 16);
                                 int p2 = p(f + 17);
                                 int i9 = f + 18;
-                                int p3 = p(i9) & es7.K1;
+                                int p3 = p(i9) & ds7.K1;
                                 if (i >= i7) {
                                     mappedByteBuffer = map;
                                     i2 = i7;
@@ -118,15 +118,15 @@ public final class vz3 {
                                                 map = mappedByteBuffer;
                                             }
                                         }
-                                        xt3.e(dn9.k(i8, "Invalid full image record "));
+                                        xt3.e(cn9.k(i8, "Invalid full image record "));
                                         throw th;
                                     }
                                 }
-                                xt3.e(dn9.k(i8, "Invalid EPK3 record "));
+                                xt3.e(cn9.k(i8, "Invalid EPK3 record "));
                                 throw th;
                             }
                             if (o4 != i6) {
-                                xt3.e(dn9.k(i8, "Invalid mask reference at record "));
+                                xt3.e(cn9.k(i8, "Invalid mask reference at record "));
                                 throw th2;
                             }
                             i = map.getInt(f + 4);
@@ -138,18 +138,18 @@ public final class vz3 {
                             p = p(f + 16);
                             int p22 = p(f + 17);
                             int i92 = f + 18;
-                            int p32 = p(i92) & es7.K1;
+                            int p32 = p(i92) & ds7.K1;
                             if (i >= i7 && o != 0) {
                                 mappedByteBuffer = map;
                                 i2 = i7;
                                 if (i + o <= mappedByteBuffer.capacity() && p <= 4 && p22 <= 6) {
                                     if (p != 2 || p == 3) {
-                                        if (o3 == 0 && p(i92) == 0 && p22 == 0 && (p(f + 19) & es7.K1) == 0) {
+                                        if (o3 == 0 && p(i92) == 0 && p22 == 0 && (p(f + 19) & ds7.K1) == 0) {
                                             i3 = 65535;
                                             if (o2 == 65535 && o52 == 65535) {
                                             }
                                         }
-                                        xt3.e(dn9.k(i8, "Invalid full image record "));
+                                        xt3.e(cn9.k(i8, "Invalid full image record "));
                                         throw th;
                                     }
                                     if (o3 >= 1 && o3 <= 256 && p32 != 2 && p32 <= 4 && (p32 != 0 || o3 == 256)) {
@@ -194,7 +194,7 @@ public final class vz3 {
                                             }
                                         }
                                     }
-                                    xt3.e(dn9.k(i8, "Invalid palette at record "));
+                                    xt3.e(cn9.k(i8, "Invalid palette at record "));
                                     throw th;
                                     i8++;
                                     i6 = i3;
@@ -203,7 +203,7 @@ public final class vz3 {
                                     map = mappedByteBuffer;
                                 }
                             }
-                            xt3.e(dn9.k(i8, "Invalid EPK3 record "));
+                            xt3.e(cn9.k(i8, "Invalid EPK3 record "));
                             throw th;
                         }
                         Arrays.fill(this.m, -1);
@@ -391,7 +391,7 @@ public final class vz3 {
                 c(i, bArr);
                 int o2 = o(f + 14);
                 int i5 = f + 18;
-                int p2 = p(i5) & es7.K1;
+                int p2 = p(i5) & ds7.K1;
                 int i6 = o2 * p2;
                 boolean z = (p(i5) & 128) != 0;
                 if (z) {
@@ -412,7 +412,7 @@ public final class vz3 {
                         if (i9 > 1) {
                             p4 |= (z ? bArr2[i10 + 1] & 255 : p((i10 + i3) + 1)) << (8 - i9);
                         }
-                        int i11 = p4 & es7.K1;
+                        int i11 = p4 & ds7.K1;
                         bArr3[i7] = (byte) ((i11 << 1) | (i11 >>> 6));
                         i7++;
                         i4 = 3;
@@ -553,7 +553,7 @@ public final class vz3 {
                 return Bitmap.createBitmap(iArr2, 64, 64, Bitmap.Config.ARGB_8888);
             }
             int i6 = iArr2[i4];
-            iArr2[i4] = (i6 & 16777215) | (((((i6 >>> 24) * (this.i[i4] & es7.d4)) + es7.K1) / es7.d4) << 24);
+            iArr2[i4] = (i6 & 16777215) | (((((i6 >>> 24) * (this.i[i4] & ds7.d4)) + ds7.K1) / ds7.d4) << 24);
             i4++;
         }
     }
@@ -587,7 +587,7 @@ public final class vz3 {
         int i2;
         int i3 = i + 18;
         if ((p(i3) & 128) == 0) {
-            int o = o(i + 14) * (p(i3) & es7.K1);
+            int o = o(i + 14) * (p(i3) & ds7.K1);
             return (p(i + 19) & 1) != 0 ? ((o * 7) + 7) / 8 : o;
         }
         int i4 = i + 8;

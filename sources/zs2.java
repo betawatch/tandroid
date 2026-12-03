@@ -2,32 +2,32 @@
 
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zs2 implements vda {
-    public final te9 a;
+public final class zs2 implements uda {
+    public final se9 a;
     public long b;
 
     public zs2(List list, List list2) {
-        gs5 p = js5.p();
-        w2f.f(list.size() == list2.size());
+        fs5 p = is5.p();
+        v2f.f(list.size() == list2.size());
         for (int i = 0; i < list.size(); i++) {
-            p.c(new ys2((vda) list.get(i), (List) list2.get(i)));
+            p.c(new ys2((uda) list.get(i), (List) list2.get(i)));
         }
         this.a = p.f();
         this.b = -9223372036854775807L;
     }
 
-    @Override // vda
+    @Override // uda
     public final long e() {
         int i = 0;
         long j = Long.MAX_VALUE;
         while (true) {
-            te9 te9Var = this.a;
-            if (i >= te9Var.d) {
+            se9 se9Var = this.a;
+            if (i >= se9Var.d) {
                 break;
             }
-            long e = ((ys2) te9Var.get(i)).a.e();
+            long e = ((ys2) se9Var.get(i)).a.e();
             if (e != Long.MIN_VALUE) {
                 j = Math.min(j, e);
             }
@@ -39,23 +39,23 @@ public final class zs2 implements vda {
         return j;
     }
 
-    @Override // vda
+    @Override // uda
     public final boolean f() {
         int i = 0;
         while (true) {
-            te9 te9Var = this.a;
-            if (i >= te9Var.d) {
+            se9 se9Var = this.a;
+            if (i >= se9Var.d) {
                 return false;
             }
-            if (((ys2) te9Var.get(i)).a.f()) {
+            if (((ys2) se9Var.get(i)).a.f()) {
                 return true;
             }
             i++;
         }
     }
 
-    @Override // vda
-    public final boolean r(xe6 xe6Var) {
+    @Override // uda
+    public final boolean r(we6 we6Var) {
         boolean z;
         boolean z2 = false;
         do {
@@ -66,14 +66,14 @@ public final class zs2 implements vda {
             int i = 0;
             z = false;
             while (true) {
-                te9 te9Var = this.a;
-                if (i >= te9Var.d) {
+                se9 se9Var = this.a;
+                if (i >= se9Var.d) {
                     break;
                 }
-                long e2 = ((ys2) te9Var.get(i)).a.e();
-                boolean z3 = e2 != Long.MIN_VALUE && e2 <= xe6Var.a;
+                long e2 = ((ys2) se9Var.get(i)).a.e();
+                boolean z3 = e2 != Long.MIN_VALUE && e2 <= we6Var.a;
                 if (e2 == e || z3) {
-                    z |= ((ys2) te9Var.get(i)).a.r(xe6Var);
+                    z |= ((ys2) se9Var.get(i)).a.r(we6Var);
                 }
                 i++;
             }
@@ -82,20 +82,20 @@ public final class zs2 implements vda {
         return z2;
     }
 
-    @Override // vda
+    @Override // uda
     public final long s() {
         int i = 0;
         long j = Long.MAX_VALUE;
         long j2 = Long.MAX_VALUE;
         while (true) {
-            te9 te9Var = this.a;
-            if (i >= te9Var.d) {
+            se9 se9Var = this.a;
+            if (i >= se9Var.d) {
                 break;
             }
-            ys2 ys2Var = (ys2) te9Var.get(i);
+            ys2 ys2Var = (ys2) se9Var.get(i);
             long s = ys2Var.a.s();
-            js5 js5Var = ys2Var.b;
-            if ((js5Var.contains(1) || js5Var.contains(2) || js5Var.contains(4)) && s != Long.MIN_VALUE) {
+            is5 is5Var = ys2Var.b;
+            if ((is5Var.contains(1) || is5Var.contains(2) || is5Var.contains(4)) && s != Long.MIN_VALUE) {
                 j = Math.min(j, s);
             }
             if (s != Long.MIN_VALUE) {
@@ -114,15 +114,15 @@ public final class zs2 implements vda {
         return j3 != -9223372036854775807L ? j3 : j2;
     }
 
-    @Override // vda
+    @Override // uda
     public final void u(long j) {
         int i = 0;
         while (true) {
-            te9 te9Var = this.a;
-            if (i >= te9Var.d) {
+            se9 se9Var = this.a;
+            if (i >= se9Var.d) {
                 return;
             }
-            ((ys2) te9Var.get(i)).u(j);
+            ((ys2) se9Var.get(i)).u(j);
             i++;
         }
     }

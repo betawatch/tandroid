@@ -1,432 +1,789 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
 import android.graphics.Path;
+import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.text.Layout;
+import android.text.SpannableStringBuilder;
 import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
-import java.util.ArrayList;
-import java.util.Stack;
-import java.util.concurrent.atomic.AtomicReference;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import android.view.View;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class zcb {
-    public oa6 a;
-    public om b;
-    public final ka6 c;
-    public km d;
-    public StaticLayout e;
-    public km f;
-    public StaticLayout g;
-    public xcb[] h;
-    public final ArrayList i;
-    public final Stack j;
-    public final kl0 k;
-    public int l;
-    public int m;
-    public CharSequence n;
-    public wcb o;
-    public wcb p;
-    public boolean q;
-    public final tm r;
-    public final ve6 s;
-    private Path t;
-    public final AtomicReference u;
-    public final /* synthetic */ adb v;
+public final class zcb extends View implements gsb {
+    private Path E;
+    public final boolean F;
+    public int G;
+    public int H;
+    public float I;
+    public boolean J;
+    public ValueAnimator K;
+    public final /* synthetic */ adb L;
+    public final PorterDuffColorFilter a;
+    public boolean b;
+    public final TextPaint c;
+    public final TextPaint d;
+    public final Paint e;
+    public final Paint f;
+    public float h;
+    public float n;
+    public final ycb[] r;
+    public int s;
+    public StaticLayout w;
+    public float x;
+    public boolean y;
 
-    public zcb(adb adbVar) {
-        this.v = adbVar;
-        this.c = new ka6(adbVar);
-        ArrayList arrayList = new ArrayList();
-        this.i = arrayList;
-        this.j = new Stack();
-        this.n = "";
-        this.r = new tm(adbVar.L, 0L, 400L, j63.h);
-        this.t = new Path();
-        this.u = new AtomicReference();
-        this.k = new kl0(adbVar, arrayList, new xoa(this, (byte) 19));
-        ve6 ve6Var = new ve6();
-        this.s = ve6Var;
-        ve6Var.l(this.t);
-        ve6Var.j(4.0f);
-        ve6Var.g(xtb.p1(0.3f, -1), xtb.p1(0.1f, -1), xtb.p1(0.2f, -1), xtb.p1(0.7f, -1));
-        ve6Var.setCallback(adbVar);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zcb(adb adbVar, Context context) {
+        super(context);
+        this.L = adbVar;
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        TextPaint textPaint2 = new TextPaint(1);
+        this.d = textPaint2;
+        Paint paint = new Paint();
+        this.e = paint;
+        Paint paint2 = new Paint(1);
+        this.f = paint2;
+        this.r = new ycb[]{new ycb(this), null};
+        this.s = 0;
+        this.E = new Path();
+        this.F = true;
+        this.J = false;
+        textPaint.setColor(-1);
+        textPaint.linkColor = -1;
+        textPaint.setTextSize(ol.M(15.0f));
+        textPaint2.setColor(-1);
+        textPaint2.setTypeface(ol.o());
+        textPaint2.setTextSize(ol.M(16.0f));
+        paint.setColor(-16777216);
+        PorterDuff.Mode mode = PorterDuff.Mode.DST_OUT;
+        paint.setXfermode(new PorterDuffXfermode(mode));
+        paint2.setShader(new LinearGradient(0.0f, 0.0f, ol.M(16.0f), 0.0f, new int[]{0, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
+        paint2.setXfermode(new PorterDuffXfermode(mode));
+        this.a = new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN);
     }
 
-    public final int a(int i) {
-        int i2;
-        wcb wcbVar = this.o;
-        int i3 = 0;
-        if (wcbVar != null) {
-            i2 = ol.M(8.0f) + wcbVar.b();
+    public static StaticLayout a(int i, TextPaint textPaint, CharSequence charSequence) {
+        Layout.Alignment alignment;
+        if (Build.VERSION.SDK_INT < 24) {
+            return new StaticLayout(charSequence, textPaint, i, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        }
+        StaticLayout.Builder hyphenationFrequency = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), textPaint, i).setBreakStrategy(0).setHyphenationFrequency(0);
+        if (of6.a0) {
+            alignment = f6b.a();
         } else {
-            i2 = 0;
+            Layout.Alignment[] alignmentArr = f6b.a;
+            alignment = alignmentArr.length >= 5 ? alignmentArr[3] : Layout.Alignment.ALIGN_NORMAL;
         }
-        wcb wcbVar2 = this.p;
-        if (wcbVar2 != null) {
-            i3 = ol.M(8.0f) + wcbVar2.b();
-        }
-        int i4 = i2 + i3;
-        StaticLayout staticLayout = this.e;
-        adb adbVar = this.v;
-        if (staticLayout == null) {
-            return i - ((adbVar.H << 1) + this.l);
-        }
-        int lineCount = staticLayout.getLineCount();
-        if (!adbVar.b) {
-            return i - ((adbVar.H << 1) + this.l);
-        }
-        return (i - ((Math.min(3, lineCount) + 1) * adbVar.c.getFontMetricsInt(null))) - i4;
+        return hyphenationFrequency.setAlignment(alignment).build();
     }
 
-    public final void b(Canvas canvas, float f) {
-        Canvas canvas2;
-        adb adbVar = this.v;
-        bdb bdbVar = adbVar.L;
-        float d = this.r.d(this.q);
-        if (f > 0.0f) {
-            float S1 = ol.S1(f, 0.7f * f, d);
-            if (S1 >= 1.0f) {
-                c(canvas, d);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-                canvas2.saveLayerAlpha(0.0f, 0.0f, bdbVar.getWidth(), bdbVar.getHeight(), (int) (S1 * 255.0f), 31);
-                c(canvas2, d);
-                canvas2.restore();
-            }
-            if (d > 0.0f || this.q) {
-                ve6 ve6Var = this.s;
-                ve6Var.setAlpha((int) (d * 255.0f * S1));
-                ve6Var.draw(canvas2);
-                adbVar.invalidate();
+    public final void b(CharSequence charSequence, vcb vcbVar, vcb vcbVar2, boolean z, boolean z2) {
+        if (charSequence == null) {
+            charSequence = "";
+        }
+        ycb[] ycbVarArr = this.r;
+        CharSequence charSequence2 = ycbVarArr[0].n;
+        Pattern pattern = gw6.U1;
+        if ((charSequence2 == null || !TextUtils.equals(charSequence2, charSequence)) ? false : gw6.M(gw6.d0(xgc.t0).Y(new CharSequence[]{new SpannableStringBuilder(charSequence2)}, true, true), gw6.d0(xgc.t0).Y(new CharSequence[]{new SpannableStringBuilder(charSequence)}, true, true))) {
+            ycb ycbVar = ycbVarArr[0];
+            if (ycbVar.o == vcbVar && ycbVar.p == vcbVar2) {
+                ycbVar.q = z;
+                invalidate();
+                return;
             }
         }
-    }
-
-    public final void c(Canvas canvas, float f) {
-        int i;
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        int i2;
-        adb adbVar = this.v;
-        PorterDuffColorFilter porterDuffColorFilter = adbVar.a;
-        bdb bdbVar = adbVar.L;
-        if (this.o != null) {
-            canvas.save();
-            canvas.translate(adbVar.G, adbVar.H);
-            wcb wcbVar = this.o;
-            int width = adbVar.getWidth();
-            int i3 = adbVar.G;
-            wcbVar.a(canvas, (width - i3) - i3);
-            int M = ol.M(8.0f) + this.o.b();
-            canvas.restore();
-            i = M;
-        } else {
-            i = 0;
+        this.y = false;
+        ValueAnimator valueAnimator = this.K;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
         }
-        canvas.save();
-        canvas.translate(adbVar.G, adbVar.H + i);
-        if (this.c.g(canvas)) {
-            adbVar.invalidate();
-        }
-        canvas.restore();
-        float f2 = 0.0f;
-        boolean z = f > 0.0f;
-        this.t.rewind();
-        ArrayList arrayList3 = this.i;
-        if (arrayList3.isEmpty() && this.g != null) {
-            if (bdbVar.W.w()) {
-                canvas.save();
-                canvas.translate(adbVar.G, adbVar.H + i);
-                bdbVar.W.V(canvas);
-                canvas.restore();
-            }
-            if (this.g != null) {
-                canvas.save();
-                canvas.translate(adbVar.G, adbVar.H + i);
-                d(this.g, canvas, arrayList3);
-                km update = om.update(0, adbVar, this.f, this.g);
-                this.f = update;
-                om.drawAnimatedEmojis(canvas, this.g, update, 0.0f, arrayList3, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-                arrayList = arrayList3;
-                canvas.restore();
-                if (z) {
-                    f(this.g, adbVar.G, adbVar.H + i);
-                }
-            } else {
-                arrayList = arrayList3;
-            }
-            if (this.h != null) {
-                int i4 = 0;
-                while (true) {
-                    xcb[] xcbVarArr = this.h;
-                    if (i4 >= xcbVarArr.length) {
-                        break;
-                    }
-                    xcb xcbVar = xcbVarArr[i4];
-                    if (xcbVar != null) {
-                        canvas.save();
-                        float f3 = xcbVar.c;
-                        float f4 = xcbVar.e;
-                        float f5 = adbVar.x;
-                        if (f3 != f4) {
-                            arrayList2 = arrayList;
-                            i2 = i4;
-                            float S1 = ol.S1(f3, f4, f5);
-                            float S12 = ol.S1(xcbVar.d, xcbVar.f, j63.g.getInterpolation(adbVar.x));
-                            canvas.translate(adbVar.G + S1, adbVar.H + i + S12);
-                            if (z) {
-                                f(xcbVar.b, adbVar.G + S1, adbVar.H + i + S12);
-                            }
-                            xcbVar.b.draw(canvas);
-                            km update2 = om.update(0, adbVar, xcbVar.a, xcbVar.b);
-                            xcbVar.a = update2;
-                            om.drawAnimatedEmojis(canvas, xcbVar.b, update2, 0.0f, arrayList2, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-                        } else if (f5 != f2) {
-                            canvas.translate(adbVar.G + f4, adbVar.H + i + xcbVar.f);
-                            canvas.saveLayerAlpha(0.0f, 0.0f, xcbVar.b.getWidth(), xcbVar.b.getHeight(), (int) (adbVar.x * 255.0f), 31);
-                            d(xcbVar.b, canvas, arrayList);
-                            if (z) {
-                                f(xcbVar.b, adbVar.G + xcbVar.e, adbVar.H + i + xcbVar.f);
-                            }
-                            xcbVar.b.draw(canvas);
-                            km update3 = om.update(0, adbVar, xcbVar.a, xcbVar.b);
-                            xcbVar.a = update3;
-                            arrayList2 = arrayList;
-                            i2 = i4;
-                            om.drawAnimatedEmojis(canvas, xcbVar.b, update3, 0.0f, arrayList2, 0.0f, 0.0f, 0.0f, adbVar.x, porterDuffColorFilter);
-                            canvas.restore();
-                        }
-                        canvas.restore();
-                        i4 = i2 + 1;
-                        arrayList = arrayList2;
-                        f2 = 0.0f;
-                    }
-                    arrayList2 = arrayList;
-                    i2 = i4;
-                    i4 = i2 + 1;
-                    arrayList = arrayList2;
-                    f2 = 0.0f;
-                }
-            }
-        } else if (this.e != null) {
-            canvas.save();
-            canvas.translate(adbVar.G, adbVar.H + i);
-            if (bdbVar.W.w()) {
-                bdbVar.W.V(canvas);
-            }
-            d(this.e, canvas, arrayList3);
-            km update4 = om.update(0, adbVar, this.d, this.e);
-            this.d = update4;
-            om.drawAnimatedEmojis(canvas, this.e, update4, 0.0f, arrayList3, 0.0f, 0.0f, 0.0f, 1.0f, porterDuffColorFilter);
-            canvas.restore();
-            if (z) {
-                f(this.e, adbVar.G, adbVar.H + i);
-            }
-        }
-        if (this.p != null) {
-            canvas.save();
-            canvas.translate(adbVar.G, (ol.V1(adbVar.x, this.m, this.l) + adbVar.H) - this.p.b());
-            wcb wcbVar2 = this.p;
-            int width2 = adbVar.getWidth();
-            int i5 = adbVar.G;
-            wcbVar2.a(canvas, (width2 - i5) - i5);
-            canvas.restore();
-        }
-    }
-
-    public final void d(StaticLayout staticLayout, Canvas canvas, ArrayList arrayList) {
-        if (arrayList.isEmpty()) {
-            staticLayout.draw(canvas);
-        } else {
-            fva.h(this.v, false, -1, 0, this.u, 0, staticLayout, arrayList, canvas, false);
-        }
-    }
-
-    public final void e(int i) {
-        int i2;
-        int i3;
-        adb adbVar = this.v;
-        bdb bdbVar = adbVar.L;
-        TextPaint textPaint = adbVar.d;
-        zcb[] zcbVarArr = adbVar.r;
-        TextPaint textPaint2 = adbVar.c;
-        boolean isEmpty = TextUtils.isEmpty(this.n);
-        Stack stack = this.j;
-        ArrayList arrayList = this.i;
-        if (isEmpty) {
-            this.e = null;
-            this.l = 0;
-            wcb wcbVar = this.o;
-            if (wcbVar != null) {
-                i3 = ol.M(4.0f) + wcbVar.b();
-                this.l = i3;
-            } else {
-                i3 = 0;
-            }
-            wcb wcbVar2 = this.p;
-            if (wcbVar2 != null) {
-                i3 = dn9.w(4.0f, wcbVar2.b(), i3);
-                this.l = i3;
-            }
-            this.m = i3;
-            if (this == zcbVarArr[0]) {
-                adbVar.w = null;
-            }
-            this.g = null;
-            stack.addAll(arrayList);
-            arrayList.clear();
+        this.J = false;
+        if (!z2) {
+            ycbVarArr[0].g(charSequence, vcbVar, vcbVar2);
+            ycbVarArr[0].q = z;
+            invalidate();
+            this.I = 0.0f;
             return;
         }
-        StaticLayout a = adb.a(i, textPaint2, this.n);
-        this.e = a;
-        this.l = a.getHeight();
-        wcb wcbVar3 = this.o;
-        int M = wcbVar3 != null ? ol.M(8.0f) + wcbVar3.b() : 0;
-        wcb wcbVar4 = this.p;
-        if (wcbVar4 != null) {
-            this.l = dn9.w(8.0f, wcbVar4.b(), this.l);
+        if (ycbVarArr[1] == null) {
+            ycbVarArr[1] = new ycb(this);
         }
-        this.l += M;
-        float measureText = textPaint2.measureText(" ");
-        boolean z = this.e.getLineCount() > 3;
-        adbVar.b = z;
-        if (z) {
-            i2 = 3;
-            if (this.e.getLineCount() == 4) {
-                if (TextUtils.getTrimmedLength(this.n.subSequence(this.e.getLineStart(2), this.e.getLineEnd(2))) == 0) {
-                    adbVar.b = false;
-                }
-            }
-        } else {
-            i2 = 3;
+        ycb ycbVar2 = ycbVarArr[1];
+        ycb ycbVar3 = ycbVarArr[0];
+        ycbVar2.g(ycbVar3.n, ycbVar3.o, ycbVar3.p);
+        ycb ycbVar4 = ycbVarArr[1];
+        ycb ycbVar5 = ycbVarArr[0];
+        ycbVar4.q = ycbVar5.q;
+        ycbVar4.r.e(true, ycbVar5.r.c);
+        ycbVarArr[0].g(charSequence, vcbVar, vcbVar2);
+        ycb ycbVar6 = ycbVarArr[0];
+        ycbVar6.q = z;
+        ycbVar6.r.e(true, 0.0f);
+        this.I = 1.0f;
+        ValueAnimator valueAnimator2 = this.K;
+        if (valueAnimator2 != null) {
+            valueAnimator2.cancel();
         }
-        if (adbVar.b) {
-            float topPadding = this.e.getTopPadding() + this.e.getLineTop(2);
-            if (this == zcbVarArr[0]) {
-                String M0 = pf6.M0(2131745054, null);
-                adbVar.w = adb.a(i, textPaint, M0);
-                adbVar.h = ((adbVar.H + M) + topPadding) - ol.O(0.3f);
-                adbVar.n = (adbVar.G + i) - textPaint.measureText(M0);
-            }
-            int topPadding2 = this.e.getTopPadding() + this.e.getLineBottom(2);
-            wcb wcbVar5 = this.o;
-            int M2 = topPadding2 + (wcbVar5 != null ? ol.M(8.0f) + wcbVar5.b() : 0);
-            wcb wcbVar6 = this.p;
-            this.m = M2 + (wcbVar6 != null ? ol.M(8.0f) + wcbVar6.b() : 0);
-            this.g = adb.a(i, textPaint2, this.n.subSequence(0, this.e.getLineEnd(2)));
-            stack.addAll(arrayList);
-            arrayList.clear();
-            fva.c(bdbVar, this.e, stack, arrayList);
-            float lineRight = this.e.getLineRight(2) + measureText;
-            if (this.h != null) {
-                int i4 = 0;
-                while (true) {
-                    xcb[] xcbVarArr = this.h;
-                    if (i4 >= xcbVarArr.length) {
-                        break;
+        this.J = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.I, 0.0f);
+        this.K = ofFloat;
+        ofFloat.addUpdateListener(new cja(this, (byte) 19));
+        this.K.addListener(new qb9((Object) this, (byte) 28));
+        this.K.setDuration(180L);
+        this.K.setInterpolator(j63.g);
+        this.K.start();
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:27:0x015c  */
+    /* JADX WARN: Removed duplicated region for block: B:33:0x01ce A[ORIG_RETURN, RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x017f  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x0197  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x01f2  */
+    /* JADX WARN: Removed duplicated region for block: B:64:0x01f9  */
+    /* JADX WARN: Type inference failed for: r13v0 */
+    /* JADX WARN: Type inference failed for: r13v1 */
+    /* JADX WARN: Type inference failed for: r13v14 */
+    /* JADX WARN: Type inference failed for: r13v15, types: [boolean] */
+    /* JADX WARN: Type inference failed for: r13v16 */
+    /* JADX WARN: Type inference failed for: r13v22 */
+    /* JADX WARN: Type inference failed for: r13v23 */
+    /* JADX WARN: Type inference failed for: r13v24 */
+    /* JADX WARN: Type inference failed for: r13v25 */
+    /* JADX WARN: Type inference failed for: r13v28 */
+    /* JADX WARN: Type inference failed for: r8v14, types: [vcb] */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        boolean z;
+        ycb[] ycbVarArr;
+        ycb ycbVar;
+        ?? r13;
+        boolean z2;
+        int i;
+        boolean z3;
+        boolean z4;
+        Layout staticTextLayout;
+        ycb ycbVar2;
+        ycb ycbVar3;
+        boolean contains;
+        ?? r132;
+        vcb vcbVar;
+        boolean z5;
+        adb adbVar = this.L;
+        hsb hsbVar = adbVar.W;
+        if (motionEvent.getAction() == 0) {
+            adbVar.g0 = motionEvent.getX();
+            adbVar.h0 = motionEvent.getY();
+        }
+        adbVar.i0 = motionEvent.getX();
+        adbVar.j0 = motionEvent.getY();
+        if (this.w != null) {
+            RectF rectF = ol.P;
+            float f = this.n;
+            rectF.set(f, this.h, r4.getWidth() + f, this.h + this.w.getHeight());
+            if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                z = false;
+                ycbVarArr = this.r;
+                ycbVar = ycbVarArr[0];
+                if (ycbVar != null || (vcbVar = ycbVar.o) == null) {
+                    r13 = 0;
+                    z2 = false;
+                    i = 0;
+                } else {
+                    i = ol.M(8.0f) + vcbVar.b();
+                    RectF rectF2 = ol.P;
+                    int i2 = this.G;
+                    int i3 = this.H;
+                    vcb vcbVar2 = ycbVarArr[0].o;
+                    rectF2.set(i2, i3, i2 + vcbVar2.x, vcbVar2.b() + i3);
+                    z2 = rectF2.contains(motionEvent.getX(), motionEvent.getY());
+                    if (z2) {
+                        z = false;
                     }
-                    xcb xcbVar = xcbVarArr[i4];
-                    if (xcbVar != null) {
-                        om.release(bdbVar, xcbVar.a);
-                    }
-                    i4++;
-                }
-            }
-            this.h = new xcb[this.e.getLineCount() - 3];
-            if (arrayList.isEmpty()) {
-                for (int i5 = i2; i5 < this.e.getLineCount(); i5++) {
-                    int lineStart = this.e.getLineStart(i5);
-                    int lineEnd = this.e.getLineEnd(i5);
-                    CharSequence subSequence = this.n.subSequence(Math.min(lineStart, lineEnd), Math.max(lineStart, lineEnd));
-                    if (TextUtils.isEmpty(subSequence)) {
-                        this.h[i5 - 3] = null;
-                    } else {
-                        StaticLayout a2 = adb.a(i, textPaint2, subSequence);
-                        xcb xcbVar2 = new xcb();
-                        this.h[i5 - 3] = xcbVar2;
-                        xcbVar2.b = a2;
-                        xcbVar2.e = this.e.getLineLeft(i5);
-                        xcbVar2.f = this.e.getTopPadding() + this.e.getLineTop(i5);
-                        if (lineRight < adbVar.n - ol.M(16.0f)) {
-                            xcbVar2.d = topPadding;
-                            xcbVar2.c = lineRight;
-                            lineRight = Math.abs(a2.getLineRight(0) - a2.getLineLeft(0)) + measureText + lineRight;
-                        } else {
-                            xcbVar2.d = xcbVar2.f;
-                            xcbVar2.c = xcbVar2.e;
+                    if (motionEvent.getAction() == 0 && z2) {
+                        ycbVarArr[0].o.e(motionEvent.getX(), motionEvent.getY(), true);
+                        r13 = 0;
+                    } else if (motionEvent.getAction() == 2) {
+                        vcb vcbVar3 = ycbVarArr[0].o;
+                        if (vcbVar3.i.i && !z2) {
+                            r13 = 0;
+                            vcbVar3.e(motionEvent.getX(), motionEvent.getY(), false);
                         }
+                        r13 = 0;
+                    } else {
+                        if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                            if (motionEvent.getAction() == 1 && z2) {
+                                z5 = false;
+                                z5 = false;
+                                vcb vcbVar4 = ycbVarArr[0].o;
+                                if (vcbVar4.i.i) {
+                                    adbVar.I(vcbVar4);
+                                }
+                            } else {
+                                z5 = false;
+                            }
+                            ycbVarArr[z5 ? 1 : 0].o.e(motionEvent.getX(), motionEvent.getY(), z5);
+                            r13 = z5;
+                        }
+                        r13 = 0;
                     }
                 }
+                if (!z2 && (ycbVar3 = ycbVarArr[r13]) != null && ycbVar3.p != null) {
+                    RectF rectF3 = ol.P;
+                    float f2 = this.G;
+                    float V1 = (ol.V1(this.x, ycbVar3.m, ycbVar3.l) + this.H) - ycbVarArr[0].p.b();
+                    int i4 = this.G;
+                    ycb ycbVar4 = ycbVarArr[0];
+                    rectF3.set(f2, V1, i4 + ycbVar4.p.x, ol.V1(this.x, ycbVar4.m, ycbVar4.l) + this.H);
+                    contains = rectF3.contains(motionEvent.getX(), motionEvent.getY());
+                    if (contains) {
+                        z = false;
+                    }
+                    if (motionEvent.getAction() != 0 && contains) {
+                        ycbVarArr[0].p.e(motionEvent.getX(), motionEvent.getY(), true);
+                    } else if (motionEvent.getAction() != 2) {
+                        vcb vcbVar5 = ycbVarArr[0].p;
+                        if (vcbVar5.i.i && !contains) {
+                            vcbVar5.e(motionEvent.getX(), motionEvent.getY(), false);
+                        }
+                    } else if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                        if (motionEvent.getAction() == 1 && contains) {
+                            r132 = 0;
+                            r132 = 0;
+                            vcb vcbVar6 = ycbVarArr[0].p;
+                            if (vcbVar6.i.i) {
+                                adbVar.I(vcbVar6);
+                            }
+                        } else {
+                            r132 = 0;
+                        }
+                        ycbVarArr[r132].p.e(motionEvent.getX(), motionEvent.getY(), r132);
+                    }
+                    if (contains) {
+                        return true;
+                    }
+                }
+                if (z && (adbVar.v0 || (ycbVar2 = ycbVarArr[0]) == null || ycbVar2.g == null)) {
+                    float f3 = this.G;
+                    float f4 = this.H + i;
+                    Rect rect = hsbVar.B;
+                    zcb zcbVar = hsbVar.p0;
+                    staticTextLayout = zcbVar.getStaticTextLayout();
+                    if (staticTextLayout != null) {
+                        rect.setEmpty();
+                        hsbVar.X = null;
+                    } else {
+                        hsbVar.X = zcbVar;
+                        int i5 = (int) f3;
+                        hsbVar.c = i5;
+                        int i6 = (int) f4;
+                        hsbVar.d = i6;
+                        sk2 sk2Var = hsbVar.a0;
+                        sk2Var.d = staticTextLayout;
+                        sk2Var.c = f3;
+                        sk2Var.b = f4;
+                        sk2Var.a = 0;
+                        rect.set(i5, i6, (int) (f3 + staticTextLayout.getWidth()), (int) (f4 + staticTextLayout.getHeight()));
+                    }
+                    hsbVar.L(motionEvent);
+                }
+                if (hsbVar.w() && z && this.F) {
+                    z4 = false;
+                    if (((GestureDetector) ((nz3) ycbVarArr[0].k.d).b).onTouchEvent(motionEvent)) {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                        hsbVar.e(false);
+                        return true;
+                    }
+                    z3 = true;
+                } else {
+                    z3 = true;
+                    z4 = false;
+                }
+                return (super.dispatchTouchEvent(motionEvent) || z2) ? z3 : z4;
             }
-        } else {
-            if (this == zcbVarArr[0]) {
-                adbVar.w = null;
-            }
-            this.g = null;
-            this.m = this.l;
-            stack.addAll(arrayList);
-            arrayList.clear();
-            fva.c(adbVar, this.e, stack, arrayList);
         }
-        int i6 = adbVar.G;
-        int i7 = adbVar.H;
-        kl0 kl0Var = this.k;
-        kl0Var.b = i6;
-        kl0Var.c = i7;
+        z = true;
+        ycbVarArr = this.r;
+        ycbVar = ycbVarArr[0];
+        if (ycbVar != null) {
+        }
+        r13 = 0;
+        z2 = false;
+        i = 0;
+        if (!z2) {
+            RectF rectF32 = ol.P;
+            float f22 = this.G;
+            float V12 = (ol.V1(this.x, ycbVar3.m, ycbVar3.l) + this.H) - ycbVarArr[0].p.b();
+            int i42 = this.G;
+            ycb ycbVar42 = ycbVarArr[0];
+            rectF32.set(f22, V12, i42 + ycbVar42.p.x, ol.V1(this.x, ycbVar42.m, ycbVar42.l) + this.H);
+            contains = rectF32.contains(motionEvent.getX(), motionEvent.getY());
+            if (contains) {
+            }
+            if (motionEvent.getAction() != 0) {
+            }
+            if (motionEvent.getAction() != 2) {
+            }
+            if (contains) {
+            }
+        }
+        if (z) {
+            float f32 = this.G;
+            float f42 = this.H + i;
+            Rect rect2 = hsbVar.B;
+            zcb zcbVar2 = hsbVar.p0;
+            staticTextLayout = zcbVar2.getStaticTextLayout();
+            if (staticTextLayout != null) {
+            }
+            hsbVar.L(motionEvent);
+        }
+        if (hsbVar.w()) {
+        }
+        z3 = true;
+        z4 = false;
+        if (super.dispatchTouchEvent(motionEvent)) {
+            return z3;
+        }
     }
 
-    public final void f(Layout layout, float f, float f2) {
-        float f3 = 0.0f;
+    public float getAnimatedHeight() {
+        int i = this.H << 1;
+        ycb[] ycbVarArr = this.r;
+        int i2 = ycbVarArr[0].l;
+        return ol.V1(this.I, i2, ycbVarArr[1] != null ? r1.l : 0) + i;
+    }
+
+    public Paint getPaint() {
+        return this.c;
+    }
+
+    @Override // gsb
+    public Layout getStaticTextLayout() {
+        return this.r[0].e;
+    }
+
+    @Override // gsb
+    public CharSequence getText() {
+        return this.r[0].n;
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
         int i = 0;
-        while (i < layout.getLineCount()) {
-            float lineLeft = layout.getLineLeft(i);
-            adb adbVar = this.v;
-            float f4 = lineLeft - (adbVar.G / 3.0f);
-            float lineRight = (adbVar.G / 3.0f) + layout.getLineRight(i);
-            if (i == 0) {
-                f3 = layout.getLineTop(i) - (adbVar.H / 3.0f);
+        ycb ycbVar = this.r[0];
+        zcb zcbVar = ycbVar.v;
+        om.release(zcbVar, ycbVar.d);
+        om.release(zcbVar, ycbVar.f);
+        if (ycbVar.h == null) {
+            return;
+        }
+        while (true) {
+            wcb[] wcbVarArr = ycbVar.h;
+            if (i >= wcbVarArr.length) {
+                return;
             }
-            float lineBottom = layout.getLineBottom(i);
-            float f5 = i >= layout.getLineCount() + (-1) ? (adbVar.H / 3.0f) + lineBottom : lineBottom;
-            this.t.addRect(f + f4, f2 + f3, f + lineRight, f2 + f5, Path.Direction.CW);
+            wcb wcbVar = wcbVarArr[i];
+            if (wcbVar != null) {
+                om.release(zcbVar, wcbVar.a);
+            }
             i++;
-            f3 = f5;
         }
     }
 
-    public final void g(CharSequence charSequence, wcb wcbVar, wcb wcbVar2) {
-        this.n = charSequence;
-        this.o = wcbVar;
-        this.p = wcbVar2;
-        byte b = 0;
-        adb adbVar = this.v;
-        if (wcbVar != null) {
-            ycb ycbVar = new ycb(this, b);
-            wcbVar.r = adbVar;
-            wcbVar.s = ycbVar;
-            new kg9(adbVar);
-            wcbVar.j.setCallback(adbVar);
-            wcbVar.h.a = adbVar;
-            wcbVar.i.a = adbVar;
-            wcbVar.c();
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        if (this.w != null) {
+            canvas.saveLayerAlpha(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight(), ds7.d4, 31);
+            canvas2 = canvas;
+        } else {
+            canvas2 = canvas;
+            canvas2.save();
         }
-        wcb wcbVar3 = this.p;
-        if (wcbVar3 != null) {
-            ycb ycbVar2 = new ycb(this, (byte) 1);
-            wcbVar3.r = adbVar;
-            wcbVar3.s = ycbVar2;
-            new kg9(adbVar);
-            wcbVar3.j.setCallback(adbVar);
-            wcbVar3.h.a = adbVar;
-            wcbVar3.i.a = adbVar;
-            wcbVar3.c();
+        ycb[] ycbVarArr = this.r;
+        ycbVarArr[0].b(canvas2, 1.0f - this.I);
+        ycb ycbVar = ycbVarArr[1];
+        if (ycbVar != null) {
+            ycbVar.b(canvas2, this.I);
         }
-        adbVar.s = 0;
-        adbVar.requestLayout();
+        if (this.w != null) {
+            float scrollY = this.h + this.L.getScrollY();
+            int i = (int) ((1.0f - Utilities.i(this.x / 0.5f, 1.0f, 0.0f)) * 255.0f);
+            Paint paint = this.f;
+            paint.setAlpha(i);
+            Paint paint2 = this.e;
+            paint2.setAlpha(i);
+            this.d.setAlpha(i);
+            canvas2.save();
+            canvas2.translate(this.n - ol.M(32.0f), scrollY);
+            canvas2.drawRect(0.0f, 0.0f, ol.M(32.0f), this.w.getHeight() + this.H, paint);
+            canvas2.restore();
+            canvas2.drawRect(this.n - ol.M(16.0f), scrollY, getMeasuredWidth(), this.w.getHeight() + scrollY + this.H, paint2);
+            canvas2.save();
+            canvas2.translate(this.n, scrollY);
+            this.w.draw(canvas2);
+            canvas2.restore();
+        }
+        canvas2.restore();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int i3 = (i2 + i) << 16;
+        this.G = ol.M(16.0f);
+        this.H = ol.M(8.0f);
+        int i4 = this.s;
+        ycb[] ycbVarArr = this.r;
+        if (i4 != i3) {
+            this.s = i3;
+            int max = Math.max(0, View.MeasureSpec.getSize(i) - (this.G << 1));
+            ycbVarArr[0].e(max);
+            ycb ycbVar = ycbVarArr[1];
+            if (ycbVar != null) {
+                ycbVar.e(max);
+            }
+        }
+        int i5 = this.H << 1;
+        int i6 = ycbVarArr[0].l;
+        ycb ycbVar2 = ycbVarArr[1];
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.V1(this.I, i6, ycbVar2 != null ? ycbVar2.l : 0) + i5, TLObject.FLAG_30));
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0044, code lost:
+    
+        if (r9.contains(r20.getX(), r20.getY()) == false) goto L12;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x004e, code lost:
+    
+        if (r1.a != null) goto L18;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0052, code lost:
+    
+        if (r1.b == null) goto L20;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x005f, code lost:
+    
+        if (r20.getAction() != 3) goto L24;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:17:0x0061, code lost:
+    
+        r3 = r4.r;
+        r3[0].c.e(true);
+        r3[0].a = null;
+        r4.invalidate();
+        r1.b = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:18:0x0073, code lost:
+    
+        r4 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x01b9, code lost:
+    
+        if (r4 != false) goto L80;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x01bf, code lost:
+    
+        if (super.onTouchEvent(r20) == false) goto L81;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x01c1, code lost:
+    
+        return true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0076, code lost:
+    
+        r4 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0058, code lost:
+    
+        if (r20.getAction() == 1) goto L25;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x0079, code lost:
+    
+        r5 = r1.o;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x007d, code lost:
+    
+        if (r5 != null) goto L28;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x007f, code lost:
+    
+        r10 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x008a, code lost:
+    
+        r5 = r1.p;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x008c, code lost:
+    
+        if (r5 != null) goto L32;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x008e, code lost:
+    
+        r9 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:33:0x0099, code lost:
+    
+        r5 = (int) (r20.getX() - r4.G);
+        r9 = (int) ((r20.getY() - r4.H) - (r10 + r9));
+        r10 = r1.e.getLineForVertical(r9);
+        r5 = r5;
+        r11 = r1.e.getOffsetForHorizontal(r10, r5);
+        r12 = r1.e.getLineLeft(r10);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x00c3, code lost:
+    
+        if (r12 > r5) goto L64;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x00ce, code lost:
+    
+        if ((r1.e.getLineWidth(r10) + r12) < r5) goto L64;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:37:0x00d0, code lost:
+    
+        if (r9 < 0) goto L64;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x00d8, code lost:
+    
+        if (r9 > r1.e.getHeight()) goto L64;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:40:0x00da, code lost:
+    
+        r5 = new android.text.SpannableString(r1.n);
+        r9 = (android.text.style.CharacterStyle[]) r5.getSpans(r11, r11, android.text.style.ClickableSpan.class);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x00e9, code lost:
+    
+        if (r9 == null) goto L44;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00ec, code lost:
+    
+        if (r9.length != 0) goto L45;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x00f6, code lost:
+    
+        if (r9 == null) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:46:0x00f9, code lost:
+    
+        if (r9.length == 0) goto L52;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:47:0x00fb, code lost:
+    
+        r10 = r9[0];
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:0x0101, code lost:
+    
+        if (r20.getAction() != 0) goto L51;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:49:0x0103, code lost:
+    
+        r3.e(true);
+        r1.b = null;
+        r13 = new na6(r9[0], null, r20.getX(), r20.getY(), 0);
+        r1.a = r13;
+        r13.d(wtb.p1(0.2f, -1));
+        r3.a(r1.a, null);
+        r9 = r5.getSpanStart(r1.a.i);
+        r12 = r5.getSpanEnd(r1.a.i);
+        r13 = r1.a.b();
+        r13.d(r1.e, r9, r4.getPaddingTop());
+        r1.e.getSelectionPath(r9, r12, r13);
+        r9 = r1.a;
+        r6.W.e(false);
+        r4.postDelayed(new o2b((java.lang.Object) r1, (java.lang.Object) r9, (byte) 26), android.view.ViewConfiguration.getLongPressTimeout());
+        r4 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x016f, code lost:
+    
+        if (r1.a != null) goto L63;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:52:0x0171, code lost:
+    
+        if (r4 != false) goto L63;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:53:0x0173, code lost:
+    
+        r5 = (om[]) r5.getSpans(r11, r11, om.class);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:54:0x017b, code lost:
+    
+        if (r5 == null) goto L63;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:56:0x017e, code lost:
+    
+        if (r5.length == 0) goto L63;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:57:0x0180, code lost:
+    
+        r9 = r5[0];
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:58:0x0186, code lost:
+    
+        if (r20.getAction() != 0) goto L65;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x0188, code lost:
+    
+        r1.a = null;
+        r1.b = r5[0];
+        r4 = true;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x0199, code lost:
+    
+        if (r20.getAction() != 1) goto L77;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x019b, code lost:
+    
+        r3.e(true);
+        r3 = r1.a;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x01a0, code lost:
+    
+        if (r3 == null) goto L72;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:64:0x01a2, code lost:
+    
+        r3 = r3.i;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x01a4, code lost:
+    
+        if (r3 != r10) goto L72;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:66:0x01a6, code lost:
+    
+        r6.G(r3, r6);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:67:0x01b3, code lost:
+    
+        r1.a = null;
+        r1.b = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:68:0x01aa, code lost:
+    
+        r3 = r1.b;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:69:0x01ac, code lost:
+    
+        if (r3 == null) goto L76;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:70:0x01ae, code lost:
+    
+        if (r3 != r9) goto L76;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x01b0, code lost:
+    
+        r6.F(r3);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:72:0x0190, code lost:
+    
+        r9 = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:73:0x0169, code lost:
+    
+        r4 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:74:0x016b, code lost:
+    
+        r4 = false;
+        r10 = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:75:0x00ee, code lost:
+    
+        r9 = (android.text.style.CharacterStyle[]) r5.getSpans(r11, r11, eec.class);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x0192, code lost:
+    
+        r4 = false;
+        r9 = null;
+        r10 = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:77:0x0090, code lost:
+    
+        r9 = ol.M(8.0f) + r5.b();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:78:0x0081, code lost:
+    
+        r10 = ol.M(8.0f) + r5.b();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:80:0x004a, code lost:
+    
+        if (r20.getAction() != 0) goto L14;
+     */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        ycb[] ycbVarArr;
+        if (!this.L.s0 && (ycbVarArr = this.r) != null) {
+            ycb ycbVar = ycbVarArr[0];
+            if (ycbVar.e != null) {
+                ja6 ja6Var = ycbVar.c;
+                zcb zcbVar = ycbVar.v;
+                StaticLayout staticLayout = zcbVar.w;
+                adb adbVar = zcbVar.L;
+                if (staticLayout != null) {
+                    RectF rectF = ol.P;
+                    float f = zcbVar.n;
+                    rectF.set(f, zcbVar.h, staticLayout.getWidth() + f, zcbVar.h + zcbVar.w.getHeight());
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        boolean z2 = z != isPressed();
+        super.setPressed(z);
+        if (z2) {
+            invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public void setTranslationY(float f) {
+        if (getTranslationY() != f) {
+            super.setTranslationY(f);
+            this.L.invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        ycb ycbVar;
+        vcb vcbVar;
+        vcb vcbVar2;
+        vcb vcbVar3;
+        vcb vcbVar4;
+        ycb[] ycbVarArr = this.r;
+        ycb ycbVar2 = ycbVarArr[0];
+        if ((ycbVar2 == null || (ycbVar2.s != drawable && (((vcbVar3 = ycbVar2.o) == null || vcbVar3.j != drawable) && ((vcbVar4 = ycbVar2.p) == null || vcbVar4.j != drawable)))) && ((ycbVar = ycbVarArr[1]) == null || (ycbVar.s != drawable && (((vcbVar = ycbVar.o) == null || vcbVar.j != drawable) && ((vcbVar2 = ycbVar.p) == null || vcbVar2.j != drawable))))) {
+            return super.verifyDrawable(drawable);
+        }
+        return true;
     }
 }

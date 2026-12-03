@@ -1,18 +1,74 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class a0f implements xv7 {
-    public static final a0f a = new a0f();
+public final class a0f extends kde {
+    private static final a0f zzb;
+    private int zzd;
+    private int zze = 0;
+    private Object zzf;
+    private swe zzg;
+    private exe zzh;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+        a0f a0fVar = new a0f();
+        zzb = a0fVar;
+        kde.k(a0f.class, a0fVar);
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static /* synthetic */ void n(a0f a0fVar, mse mseVar) {
+        a0fVar.zzf = mseVar;
+        a0fVar.zze = 2;
+    }
+
+    public static /* synthetic */ void o(a0f a0fVar, mte mteVar) {
+        a0fVar.zzf = mteVar;
+        a0fVar.zze = 3;
+    }
+
+    public static /* synthetic */ void p(a0f a0fVar, cve cveVar) {
+        cveVar.getClass();
+        a0fVar.zzf = cveVar;
+        a0fVar.zze = 7;
+    }
+
+    public static /* synthetic */ void q(a0f a0fVar, swe sweVar) {
+        sweVar.getClass();
+        a0fVar.zzg = sweVar;
+        a0fVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void r(a0f a0fVar, g1f g1fVar) {
+        a0fVar.zzf = g1fVar;
+        a0fVar.zze = 8;
+    }
+
+    public static /* synthetic */ void s(a0f a0fVar, v1f v1fVar) {
+        a0fVar.zzf = v1fVar;
+        a0fVar.zze = 4;
+    }
+
+    public static sze t() {
+        return (sze) zzb.f();
+    }
+
+    @Override // kde
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new cme(zzb, "\u0004\b\u0001\u0001\u0001\b\b\u0000\u0000\u0000\u0001ဉ\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005<\u0000\u0006ဉ\u0001\u0007<\u0000\b<\u0000", new Object[]{"zzf", "zze", "zzd", "zzg", mse.class, mte.class, v1f.class, cwe.class, "zzh", cve.class, g1f.class});
+        }
+        if (i2 == 3) {
+            return new a0f();
+        }
+        if (i2 == 4) {
+            return new sze(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

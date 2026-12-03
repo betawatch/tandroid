@@ -2,9 +2,9 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class oy extends o9d {
+public final class oy extends n9d {
     public final /* synthetic */ byte J;
     public final /* synthetic */ Object K;
 
@@ -15,21 +15,21 @@ public final class oy extends o9d {
         this.K = obj;
     }
 
-    @Override // o9d
-    public final e9d b(e9d e9dVar) {
+    @Override // n9d
+    public final d9d b(d9d d9dVar) {
         byte b = this.J;
         Object obj = this.K;
         switch (b) {
             case 0:
-                if (e9dVar == null || ((wy) obj).i(e9dVar)) {
-                    return e9dVar;
+                if (d9dVar == null || ((wy) obj).i(d9dVar)) {
+                    return d9dVar;
                 }
                 int i = Build.VERSION.SDK_INT;
-                u8d t8dVar = i >= 34 ? new t8d(e9dVar) : i >= 30 ? new s8d(e9dVar) : i >= 29 ? new r8d(e9dVar) : new q8d(e9dVar);
-                t8dVar.c(8, fu5.e);
-                return t8dVar.b();
+                t8d s8dVar = i >= 34 ? new s8d(d9dVar) : i >= 30 ? new r8d(d9dVar) : i >= 29 ? new q8d(d9dVar) : new p8d(d9dVar);
+                s8dVar.c(8, eu5.e);
+                return s8dVar.b();
             default:
-                return ((bw1) obj).Q6(e9dVar);
+                return ((bw1) obj).Q6(d9dVar);
         }
     }
 }

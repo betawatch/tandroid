@@ -5,9 +5,9 @@ import android.net.Uri;
 import android.view.View;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class vp1 implements gj8, lw7, md {
+public final /* synthetic */ class vp1 implements fj8, kw7, md {
     public final /* synthetic */ byte a;
     public final /* synthetic */ bw1 b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class vp1 implements gj8, lw7, md {
         this.b = bw1Var;
     }
 
-    @Override // gj8
+    @Override // fj8
     public final void a(float[] fArr) {
         bw1 bw1Var = this.b;
         fArr[1] = bw1Var.A0.getBottom() - bw1Var.ab;
@@ -35,7 +35,7 @@ public final /* synthetic */ class vp1 implements gj8, lw7, md {
                     bw1Var.getParentActivity().startActivity(intent);
                     break;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 3:
@@ -49,16 +49,16 @@ public final /* synthetic */ class vp1 implements gj8, lw7, md {
                 bw1Var.finishFragment();
                 break;
             default:
-                bw1Var.presentFragment(new pdc(6, null));
+                bw1Var.presentFragment(new odc(6, null));
                 break;
         }
     }
 
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
         bw1 bw1Var = this.b;
-        e9d Q6 = bw1Var.Q6(e9dVar);
-        fu5 I0 = ol.I0(Q6, false);
+        d9d Q6 = bw1Var.Q6(d9dVar);
+        eu5 I0 = ol.I0(Q6, false);
         int i = I0.a;
         int i2 = I0.c;
         if (bw1Var.Gb != i || bw1Var.Hb != i2) {
@@ -81,8 +81,8 @@ public final /* synthetic */ class vp1 implements gj8, lw7, md {
         }
         is1 is1Var = bw1Var.F1;
         if (is1Var != null) {
-            knc.b(is1Var, Q6);
+            jnc.b(is1Var, Q6);
         }
-        return e9d.b;
+        return d9d.b;
     }
 }

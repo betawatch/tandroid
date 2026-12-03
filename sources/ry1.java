@@ -3,7 +3,7 @@
 import android.util.Property;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ry1 extends Property {
     public final /* synthetic */ byte a;
@@ -22,11 +22,11 @@ public final class ry1 extends Property {
             case 1:
                 return Float.valueOf(((ld2) obj).Ad);
             case 2:
-                return Float.valueOf(((ni8) obj).a);
+                return Float.valueOf(((mi8) obj).a);
             case 3:
-                return Float.valueOf(((r99) obj).w);
+                return Float.valueOf(((q99) obj).w);
             default:
-                return Float.valueOf(((rwb) obj).h);
+                return Float.valueOf(((qwb) obj).h);
         }
     }
 
@@ -40,15 +40,15 @@ public final class ry1 extends Property {
                 ((ld2) obj).setAnimationOffsetX(((Float) obj2).floatValue());
                 break;
             case 2:
-                ((ni8) obj).b(((Float) obj2).floatValue());
+                ((mi8) obj).b(((Float) obj2).floatValue());
                 break;
             case 3:
-                ((r99) obj).setTransitionProgress(((Float) obj2).floatValue());
+                ((q99) obj).setTransitionProgress(((Float) obj2).floatValue());
                 break;
             default:
-                rwb rwbVar = (rwb) obj;
-                rwbVar.h = ((Float) obj2).floatValue();
-                rwbVar.invalidate();
+                qwb qwbVar = (qwb) obj;
+                qwbVar.h = ((Float) obj2).floatValue();
+                qwbVar.invalidate();
                 break;
         }
     }

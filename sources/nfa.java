@@ -1,47 +1,71 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.content.Context;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.util.Log;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class nfa {
-    public final String a;
-    public final String b;
-    public final int c;
-    public final long d;
-    public final s83 e;
-    public final String f;
-    public final String g;
+    public static final ii6 c = new ii6("SessionManager", null);
+    public final yld a;
+    public final Context b;
 
-    public nfa(String str, String str2, int i, long j, s83 s83Var, String str3, String str4) {
-        str.getClass();
-        str2.getClass();
-        str4.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
-        this.e = s83Var;
-        this.f = str3;
-        this.g = str4;
+    public nfa(yld yldVar, Context context) {
+        this.a = yldVar;
+        this.b = context;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(ofa ofaVar) {
+        u2f.e("Must be called from the main thread.");
+        try {
+            yld yldVar = this.a;
+            tod todVar = new tod(ofaVar);
+            Parcel R = yldVar.R();
+            srd.d(R, todVar);
+            yldVar.V(R, 2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "addSessionManagerListener", yld.class.getSimpleName());
         }
-        if (!(obj instanceof nfa)) {
-            return false;
+    }
+
+    public final void b(boolean z) {
+        ii6 ii6Var = c;
+        u2f.e("Must be called from the main thread.");
+        try {
+            Log.i(ii6Var.a, ii6Var.d("End session for %s", this.b.getPackageName()));
+            yld yldVar = this.a;
+            Parcel R = yldVar.R();
+            int i = srd.a;
+            R.writeInt(1);
+            R.writeInt(z ? 1 : 0);
+            yldVar.V(R, 6);
+        } catch (RemoteException e) {
+            ii6Var.a(e, "Unable to call %s on %s.", "endCurrentSession", yld.class.getSimpleName());
         }
-        nfa nfaVar = (nfa) obj;
-        return pv5.a(this.a, nfaVar.a) && pv5.a(this.b, nfaVar.b) && this.c == nfaVar.c && this.d == nfaVar.d && this.e.equals(nfaVar.e) && this.f.equals(nfaVar.f) && pv5.a(this.g, nfaVar.g);
     }
 
-    public final int hashCode() {
-        int j = (wt2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j2 = this.d;
-        return this.g.hashCode() + wt2.j((this.e.hashCode() + ((j + ((int) (j2 ^ (j2 >>> 32)))) * 31)) * 31, 31, this.f);
+    public final me1 c() {
+        u2f.e("Must be called from the main thread.");
+        hea d = d();
+        if (d == null || !(d instanceof me1)) {
+            return null;
+        }
+        return (me1) d;
     }
 
-    public final String toString() {
-        return "SessionInfo(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", eventTimestampUs=" + this.d + ", dataCollectionStatus=" + this.e + ", firebaseInstallationId=" + this.f + ", firebaseAuthenticationToken=" + this.g + ')';
+    public final hea d() {
+        u2f.e("Must be called from the main thread.");
+        try {
+            yld yldVar = this.a;
+            Parcel T = yldVar.T(yldVar.R(), 1);
+            uo5 T2 = yv7.T(T.readStrongBinder());
+            T.recycle();
+            return (hea) yv7.U(T2);
+        } catch (RemoteException e) {
+            c.a(e, "Unable to call %s on %s.", "getWrappedCurrentSession", yld.class.getSimpleName());
+            return null;
+        }
     }
 }

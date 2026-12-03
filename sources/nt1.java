@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class nt1 extends FrameLayout {
     public float a;
@@ -28,8 +28,8 @@ public final class nt1 extends FrameLayout {
             canvas.save();
             canvas.clipRect(0, 0, getMeasuredWidth(), ol.M(48.0f));
         }
-        ura[] uraVarArr = bw1Var.S2;
-        if (view != uraVarArr[0] && view != uraVarArr[1]) {
+        tra[] traVarArr = bw1Var.S2;
+        if (view != traVarArr[0] && view != traVarArr[1]) {
             boolean drawChild = super.drawChild(canvas, view, j);
             if (view == bw1Var.O2) {
                 canvas.restore();

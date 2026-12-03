@@ -7,7 +7,7 @@ import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class qo3 {
     public final so3 a;
@@ -46,7 +46,7 @@ public final class qo3 {
         int length = iArr.length;
         int i = 0;
         while (i < length) {
-            i = jg4.g(iArr[i], i, 1, this.f);
+            i = ig4.g(iArr[i], i, 1, this.f);
         }
         this.g = po3Var.b;
         this.h = po3Var;
@@ -89,7 +89,7 @@ public final class qo3 {
                         }
                     } else if (optString.equals("language")) {
                         String optString2 = jSONObject.optString("lang");
-                        ve4.b("Dictation: tinyasr: language → " + optString2);
+                        ue4.b("Dictation: tinyasr: language → " + optString2);
                         if (!TextUtils.isEmpty(optString2)) {
                             this.p = DictationAsr.n(optString2);
                         }
@@ -97,7 +97,7 @@ public final class qo3 {
                 } catch (Exception e) {
                     e = e;
                     z2 = z;
-                    ve4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
+                    ue4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
                     z = z2;
                     if (z) {
                     }

@@ -1,75 +1,76 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class g2e {
-    public static void a(long j, d38 d38Var, v7c[] v7cVarArr) {
-        int i;
-        while (true) {
-            if (d38Var.a() <= 1) {
-                return;
-            }
-            int i2 = 0;
-            while (true) {
-                if (d38Var.a() == 0) {
-                    i = -1;
-                    break;
-                }
-                int A = d38Var.A();
-                i2 += A;
-                if (A != 255) {
-                    i = i2;
-                    break;
-                }
-            }
-            int i3 = 0;
-            while (true) {
-                if (d38Var.a() == 0) {
-                    i3 = -1;
-                    break;
-                }
-                int A2 = d38Var.A();
-                i3 += A2;
-                if (A2 != 255) {
-                    break;
-                }
-            }
-            int i4 = d38Var.b + i3;
-            if (i3 == -1 || i3 > d38Var.a()) {
-                bmd.f("CeaUtil", "Skipping remainder of malformed SEI NAL unit.");
-                i4 = d38Var.c;
-            } else if (i == 4 && i3 >= 8) {
-                int A3 = d38Var.A();
-                int H = d38Var.H();
-                int m = H == 49 ? d38Var.m() : 0;
-                int A4 = d38Var.A();
-                if (H == 47) {
-                    d38Var.O(1);
-                }
-                boolean z = A3 == 181 && (H == 49 || H == 47) && A4 == 3;
-                if (H == 49) {
-                    z &= m == 1195456820;
-                }
-                if (z) {
-                    b(j, d38Var, v7cVarArr);
-                }
-            }
-            d38Var.N(i4);
-        }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class g2e {
+    public static final g2e b = new g2e(0);
+    public static final g2e c = new g2e(1);
+    public static final g2e d = new g2e(2);
+    public static final g2e e = new g2e(3);
+    public static final g2e f = new g2e(4);
+    public static final g2e g = new g2e(5);
+    public static final g2e h = new g2e(6);
+    public static final g2e i = new g2e(7);
+    public final /* synthetic */ byte a;
+
+    public /* synthetic */ g2e(byte b2) {
+        this.a = b2;
     }
 
-    public static void b(long j, d38 d38Var, v7c[] v7cVarArr) {
-        int A = d38Var.A();
-        if ((A & 64) != 0) {
-            d38Var.O(1);
-            int i = (A & 31) * 3;
-            int i2 = d38Var.b;
-            for (v7c v7cVar : v7cVarArr) {
-                d38Var.N(i2);
-                v7cVar.e(i, d38Var);
-                w2f.p(j != -9223372036854775807L);
-                v7cVar.a(j, 1, i, 0, null);
-            }
+    public final boolean a(int i2) {
+        switch (this.a) {
+            case 0:
+                switch (i2) {
+                }
+            case 1:
+                switch (i2) {
+                    case 0:
+                    case 1:
+                    case 2:
+                    case 3:
+                    case 4:
+                    case 5:
+                    case 6:
+                    case 7:
+                    case 8:
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                    case 13:
+                    case 14:
+                    case 15:
+                        break;
+                    default:
+                        switch (i2) {
+                        }
+                }
+                break;
+            case 2:
+                if (ttb.d(i2) != 0) {
+                    break;
+                }
+                break;
+            case 3:
+                if ((i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? null : kve.e : kve.d : kve.c : kve.b) != null) {
+                    break;
+                }
+                break;
+            case 4:
+                if (i2 == 0 || i2 == 1 || i2 == 2 || i2 == 3) {
+                    break;
+                }
+            case 5:
+                switch (i2) {
+                }
+            case 6:
+                switch (i2) {
+                }
+            default:
+                if (i2 == 0 || i2 == 1) {
+                    break;
+                }
         }
+        return true;
     }
 }

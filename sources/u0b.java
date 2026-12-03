@@ -1,108 +1,275 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableString;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class u0b extends FrameLayout {
-    public final RadioButton a;
-    public final Drawable b;
-    public final Drawable c;
-    public final un d;
-    public final un e;
-    public final TextView f;
-    public final SpannableString h;
-    public final SpannableString n;
-    public TL_stars.TL_starsGiveawayOption r;
-    public int s;
-    public final tm w;
+public final class u0b {
+    public long a;
+    public final int b;
+    public float d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
+    public int l;
+    public int m;
+    public float n;
+    public long o;
+    public float p;
+    public float q;
+    public float r;
+    public final /* synthetic */ v0b t;
+    public float c = 1.0f;
+    public boolean s = true;
 
-    public u0b(Context context, stb stbVar) {
-        super(context);
-        this.w = new tm(this, 0L, 500L, j63.h);
-        Drawable e = z00.e(context, R.drawable.star_small_outline);
-        this.b = e;
-        vub.x(this, e, xtb.h5, stbVar, PorterDuff.Mode.SRC_IN);
-        this.c = z00.e(context, R.drawable.star_small_inner);
-        setWillNotDraw(false);
-        un unVar = new un(context, false, false, false);
-        this.d = unVar;
-        vub.U(unVar, xtb.G6, stbVar);
-        unVar.setTypeface(ol.o());
-        unVar.setTextSize(ol.M(16.0f));
-        addView(unVar, tye.d(-1, 20.0f, 51, 64.0f, 8.0f, 80.0f, 0.0f));
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        spannableString.setSpan(new ye6(ol.M(90.0f), unVar), 0, 1, 33);
-        un unVar2 = new un(context, false, true, true);
-        this.e = unVar2;
-        int i = xtb.z6;
-        vub.U(unVar2, i, stbVar);
-        unVar2.setTextSize(ol.M(13.0f));
-        addView(unVar2, tye.d(-1, 14.0f, 51, 64.0f, 31.0f, 80.0f, 0.0f));
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        spannableString2.setSpan(new ye6(ol.M(70.0f), unVar2), 0, 1, 33);
-        TextView textView = new TextView(context);
-        this.f = textView;
-        vub.X(textView, i, stbVar);
-        textView.setTextSize(1, 16.0f);
-        textView.setGravity(5);
-        addView(textView, tye.d(-2, -2.0f, 21, 0.0f, 0.0f, 19.0f, 0.0f));
-        RadioButton radioButton = new RadioButton(context);
-        this.a = radioButton;
-        radioButton.setSize(ol.M(20.0f));
-        vub.O(radioButton, xtb.j7, xtb.E5, stbVar);
-        addView(radioButton, tye.d(20, 20.0f, 19, 22.0f, 0.0f, 0.0f, 0.0f));
+    public u0b(v0b v0bVar) {
+        this.t = v0bVar;
+        int i = v0bVar.S;
+        v0bVar.S = i + 1;
+        this.b = i;
     }
 
-    public TL_stars.TL_starsGiveawayOption getOption() {
-        return this.r;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float e = this.w.e(false, this.s);
-        float M = ol.M(24.0f);
-        float M2 = ol.M(24.0f);
-        float M3 = ol.M(2.5f);
-        float M4 = ol.M(64.0f);
-        float M5 = ol.M(8.0f);
-        for (int ceil = ((int) Math.ceil(e)) - 1; ceil >= 0; ceil--) {
-            float i = Utilities.i(e - ceil, 1.0f, 0.0f);
-            float f = (((ceil - 1) - (1.0f - i)) * M3 * 1.0f) + M4;
-            int i2 = (int) f;
-            int i3 = (int) M5;
-            int i4 = (int) (f + M);
-            int i5 = (int) (M5 + M2);
-            Drawable drawable = this.b;
-            drawable.setBounds(i2, i3, i4, i5);
-            int i6 = (int) (i * 255.0f);
-            drawable.setAlpha(i6);
-            drawable.draw(canvas);
-            Drawable drawable2 = this.c;
-            drawable2.setBounds(i2, i3, i4, i5);
-            drawable2.setAlpha(i6);
-            drawable2.draw(canvas);
+    public final void a(Canvas canvas, long j, float f) {
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        v0b v0bVar = this.t;
+        boolean z = v0bVar.G;
+        RectF rectF = v0bVar.c;
+        float f6 = v0bVar.A;
+        if (z) {
+            int[] iArr = v0bVar.E;
+            int i = this.l;
+            int i2 = iArr[i];
+            float[] fArr = v0bVar.D[i];
+            int i3 = i2 << 1;
+            this.h = fArr[i3];
+            this.i = fArr[i3 + 1];
+            iArr[i] = i2 + 1;
+        } else {
+            this.h = this.d;
+            this.i = this.e;
         }
-        this.d.setTranslationX((M3 * e) + ol.M(22.0f));
+        if (rectF.isEmpty() || !rectF.contains(this.h, this.i)) {
+            canvas.save();
+            canvas.translate(this.h, this.i);
+            float f7 = this.n;
+            if (f7 != 0.0f) {
+                f3 = 1000.0f;
+                f2 = 2.0f;
+                canvas.rotate(f7, v0bVar.d[this.l].getWidth() / 2.0f, v0bVar.d[this.l].getHeight() / 2.0f);
+            } else {
+                f2 = 2.0f;
+                f3 = 1000.0f;
+            }
+            long j2 = this.a - j;
+            float i4 = j2 < 200 ? Utilities.i(1.0f - (j2 / 150.0f), 1.0f, 0.0f) : 0.0f;
+            float f8 = this.q;
+            if (f8 < 1.0f || qv4.a != 1.0f) {
+                float interpolation = ol.H.getInterpolation(f8) * qv4.a;
+                canvas.scale(interpolation, interpolation, 0.0f, 0.0f);
+            }
+            if (v0bVar.f[this.l]) {
+                float min = (Math.min(v0bVar.o, 3.5f) * (f6 / f3)) + this.r;
+                this.r = min;
+                canvas.scale((float) Math.cos(min * 3.141592653589793d), 1.0f, 0.0f, 0.0f);
+            }
+            qic qicVar = v0bVar.l;
+            Paint paint = qicVar != null ? (Paint) qicVar.a(Integer.valueOf(this.b)) : v0bVar.i;
+            if (v0bVar.M) {
+                f4 = f6;
+                long j3 = this.o;
+                float i5 = 1.0f - Utilities.i((j - j3) / Math.max(1L, this.a - j3), 1.0f, 0.0f);
+                f5 = ttb.z((float) Math.sin((j * 0.011f) + this.p), 0.28f, 0.72f, ttb.B(i5, f2, 3.0f, i5 * i5));
+                i4 = 0.0f;
+            } else {
+                f4 = f6;
+                f5 = 1.0f;
+            }
+            float f9 = 1.0f - i4;
+            paint.setAlpha((int) ttb.C(this.m, f9, f, f5));
+            Bitmap bitmap = v0bVar.d[this.l];
+            if (v0bVar.m) {
+                float f10 = this.c * f9 * f * this.q * (v0bVar.M ? 0.75f + (f5 * 0.25f) : 1.0f);
+                canvas.scale(f10, f10);
+            }
+            canvas.drawBitmap(bitmap, -(bitmap.getWidth() >> 1), -(bitmap.getHeight() >> 1), paint);
+            canvas.restore();
+        } else {
+            f4 = f6;
+            f3 = 1000.0f;
+        }
+        if (v0bVar.g) {
+            return;
+        }
+        float M = (f4 / 660.0f) * ol.M(4.0f);
+        boolean z2 = v0bVar.f[this.l];
+        float f11 = v0bVar.o;
+        float min2 = z2 ? Math.min(f11, 3.5f) * 4.0f * M : M * f11;
+        if (v0bVar.M) {
+            long j4 = this.o;
+            float i6 = 1.0f - Utilities.i((j - j4) / Math.max(1L, this.a - j4), 1.0f, 0.0f);
+            min2 *= (2.2f * i6 * i6) + 0.15f;
+            this.e = cn9.x(f4, f3, ol.M(5.0f), this.e);
+        }
+        this.d = (this.j * min2) + this.d;
+        this.e = (this.k * min2) + this.e;
+        float f12 = this.q;
+        if (f12 != 1.0f) {
+            float f13 = (f4 / 200.0f) + f12;
+            this.q = f13;
+            if (f13 > 1.0f) {
+                this.q = 1.0f;
+            }
+        }
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(56.0f), TLObject.FLAG_30));
+    public final void b(long j) {
+        gad gadVar;
+        int abs;
+        float f;
+        float f2;
+        float f3;
+        gad gadVar2;
+        int i;
+        float f4;
+        float f5;
+        float f6;
+        v0b v0bVar = this.t;
+        int i2 = v0bVar.N;
+        ArrayList arrayList = v0bVar.n;
+        RectF rectF = v0bVar.a;
+        if (i2 == 28) {
+            gadVar = Utilities.c;
+            if (gadVar.nextFloat() < 0.13f) {
+                this.l = 0;
+                abs = 0;
+            } else {
+                abs = (int) Math.floor((r7 * (v0bVar.d.length - 2)) + 1.0f);
+                this.l = abs;
+            }
+        } else {
+            gadVar = Utilities.c;
+            abs = Math.abs(((int) gadVar.nextLong()) % v0bVar.d.length);
+            this.l = abs;
+        }
+        this.a = gadVar.nextInt(v0bVar.y * (v0bVar.f[abs] ? (short) 3 : (short) 1)) + v0bVar.x + j;
+        this.o = j;
+        this.p = gadVar.nextFloat() * 6.28f;
+        float f7 = 0.0f;
+        this.n = 0.0f;
+        float f8 = 0.6f;
+        if (v0bVar.m) {
+            this.c = (gadVar.nextFloat() * 0.6f) + 0.4f;
+        }
+        if (v0bVar.B) {
+            float abs2 = Math.abs(((int) gadVar.nextLong()) % rectF.width()) + rectF.left;
+            float abs3 = Math.abs(((int) gadVar.nextLong()) % rectF.height()) + rectF.top;
+            float f9 = 0.0f;
+            int i3 = 0;
+            while (i3 < 10) {
+                float f10 = rectF.left;
+                gad gadVar3 = Utilities.c;
+                float f11 = f7;
+                int i4 = i3;
+                float abs4 = Math.abs(((int) gadVar3.nextLong()) % rectF.width()) + f10;
+                float abs5 = Math.abs(((int) gadVar3.nextLong()) % rectF.height()) + rectF.top;
+                float f12 = 2.1474836E9f;
+                int i5 = 0;
+                while (i5 < arrayList.size()) {
+                    if (v0bVar.h) {
+                        f5 = ((u0b) arrayList.get(i5)).f - abs4;
+                        f4 = f8;
+                        f6 = ((u0b) arrayList.get(i5)).g;
+                    } else {
+                        f4 = f8;
+                        f5 = ((u0b) arrayList.get(i5)).d - abs4;
+                        f6 = ((u0b) arrayList.get(i5)).e;
+                    }
+                    float f13 = f6 - abs5;
+                    float f14 = (f13 * f13) + (f5 * f5);
+                    if (f14 < f12) {
+                        f12 = f14;
+                    }
+                    i5++;
+                    f8 = f4;
+                }
+                float f15 = f8;
+                if (f12 > f9) {
+                    abs2 = abs4;
+                    f9 = f12;
+                    abs3 = abs5;
+                }
+                i3 = i4 + 1;
+                f7 = f11;
+                f8 = f15;
+            }
+            f = f7;
+            f2 = f8;
+            this.d = abs2;
+            this.e = abs3;
+        } else {
+            f = 0.0f;
+            f2 = 0.6f;
+            if (v0bVar.I) {
+                float width = rectF.width();
+                float f16 = v0bVar.j;
+                float A = ig4.A(width, f16, Math.abs(((int) gadVar.nextLong()) % 1000) / 1000.0f, f16);
+                float abs6 = Math.abs(((int) gadVar.nextLong()) % 360);
+                if (!v0bVar.f[this.l] || this.s) {
+                    f3 = 0.0f;
+                } else {
+                    A = Math.min(A, ol.M(10.0f));
+                    f3 = ol.M(30.0f) + 0.0f;
+                }
+                double d = A;
+                double d2 = abs6;
+                this.d = rectF.centerX() + 0.0f + ((float) (Math.sin(Math.toRadians(d2)) * d));
+                this.e = rectF.centerY() + f3 + v0bVar.k + ((float) (Math.cos(Math.toRadians(d2)) * d));
+            } else {
+                this.d = Math.abs(((int) gadVar.nextLong()) % rectF.width()) + rectF.left;
+                this.e = Math.abs(((int) gadVar.nextLong()) % rectF.height()) + rectF.top;
+            }
+        }
+        if (v0bVar.f[this.l]) {
+            this.r = Math.abs(Utilities.c.nextFloat() * 2.0f);
+        }
+        double radians = v0bVar.f[this.l] ? Math.toRadians(280.0f - (Utilities.c.nextFloat() * 200.0f)) : v0bVar.h ? Utilities.c.nextDouble() * 3.141592653589793d * 2.0d : Math.atan2(this.e - (rectF.centerY() + v0bVar.k), this.d - (rectF.centerX() + f));
+        this.j = (float) Math.cos(radians);
+        this.k = (float) Math.sin(radians);
+        if (v0bVar.e[this.l]) {
+            gadVar2 = Utilities.c;
+            this.m = (int) (((gadVar2.nextInt(50) + 50) / 100.0f) * 120.0f);
+        } else {
+            gadVar2 = Utilities.c;
+            this.m = (int) (((gadVar2.nextInt(50) + 50) / 100.0f) * 255.0f);
+        }
+        int i6 = v0bVar.N;
+        if ((i6 == 6 && ((i = this.l) == 1 || i == 2)) || i6 == 9 || i6 == 3 || i6 == 7 || i6 == 24 || i6 == 11 || i6 == 22 || i6 == 4) {
+            this.n = (int) (((((int) gadVar2.nextLong()) % 100) / 100.0f) * 45.0f);
+        }
+        if (v0bVar.N != 101) {
+            this.q = f;
+        }
+        if (v0bVar.h) {
+            float min = (Math.min(rectF.width(), rectF.height()) * ((gadVar2.nextFloat() * 1.2f) + f2)) / 2.0f;
+            float cos = (((float) Math.cos(radians)) * min) + rectF.centerX() + 0.0f;
+            this.d = cos;
+            this.f = cos;
+            float sin = (((float) Math.sin(radians)) * min) + rectF.centerY() + v0bVar.k;
+            this.e = sin;
+            this.g = sin;
+        }
+        this.s = false;
     }
 }

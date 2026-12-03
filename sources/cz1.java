@@ -6,9 +6,9 @@ import android.widget.FrameLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cz1 implements hz4 {
+public final /* synthetic */ class cz1 implements gz4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ c b;
     public final /* synthetic */ FrameLayout c;
@@ -19,7 +19,7 @@ public final /* synthetic */ class cz1 implements hz4 {
         this.c = frameLayout;
     }
 
-    @Override // hz4
+    @Override // gz4
     public final void a(Canvas canvas) {
         wr1 wr1Var;
         byte b = this.a;
@@ -30,11 +30,11 @@ public final /* synthetic */ class cz1 implements hz4 {
             case 0:
                 frameLayout.getLocationInWindow(new int[2]);
                 ChatActivityEnterView chatActivityEnterView = cVar.a;
-                psa psaVar = chatActivityEnterView.b2;
-                psaVar.getLocationInWindow(new int[2]);
+                osa osaVar = chatActivityEnterView.b2;
+                osaVar.getLocationInWindow(new int[2]);
                 canvas.save();
                 canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
-                Drawable backgroundImage = psaVar.getBackgroundImage();
+                Drawable backgroundImage = osaVar.getBackgroundImage();
                 if (backgroundImage != null) {
                     backgroundImage.draw(canvas);
                 }
@@ -49,11 +49,11 @@ public final /* synthetic */ class cz1 implements hz4 {
             default:
                 frameLayout.getLocationInWindow(new int[2]);
                 ChatActivityEnterView chatActivityEnterView2 = cVar.a;
-                psa psaVar2 = chatActivityEnterView2.b2;
-                psaVar2.getLocationInWindow(new int[2]);
+                osa osaVar2 = chatActivityEnterView2.b2;
+                osaVar2.getLocationInWindow(new int[2]);
                 canvas.save();
                 canvas.translate(r4[0] - r0[0], r4[1] - r0[1]);
-                Drawable backgroundImage2 = psaVar2.getBackgroundImage();
+                Drawable backgroundImage2 = osaVar2.getBackgroundImage();
                 if (backgroundImage2 != null) {
                     backgroundImage2.draw(canvas);
                 }

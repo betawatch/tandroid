@@ -21,9 +21,9 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.Components.RadialProgress2;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ov extends FrameLayout implements ks3, yrb {
+public final class ov extends FrameLayout implements ks3, xrb {
     public int E;
     public boolean F;
     public int G;
@@ -38,10 +38,10 @@ public final class ov extends FrameLayout implements ks3, yrb {
     public TLObject P;
     public TL_iv.PageBlock Q;
     public boolean R;
-    public l87 S;
+    public k87 S;
     public Drawable T;
     public boolean U;
-    public final sm5 a;
+    public final rm5 a;
     public final px b;
     public nw c;
     public nw d;
@@ -56,20 +56,20 @@ public final class ov extends FrameLayout implements ks3, yrb {
     public int y;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ov(Context context, sm5 sm5Var, px pxVar, int i) {
+    public ov(Context context, rm5 rm5Var, px pxVar, int i) {
         super(context);
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
         setWillNotDraw(false);
         this.e = new ImageReceiver(this);
-        qu quVar = new qu(context, sm5Var, pxVar, 1);
+        qu quVar = new qu(context, rm5Var, pxVar, 1);
         this.h = quVar;
         RadialProgress2 radialProgress2 = new RadialProgress2(this, null);
         this.f = radialProgress2;
         radialProgress2.d = -1;
         radialProgress2.setColors(1711276032, 2130706432, -1, -2500135);
-        this.N = ms3.q(((o) sm5Var).Y).k();
-        addView(quVar, tye.c(-2.0f, -1));
+        this.N = ms3.q(((o) rm5Var).Y).k();
+        addView(quVar, sye.c(-2.0f, -1));
         this.n = i;
     }
 
@@ -106,7 +106,7 @@ public final class ov extends FrameLayout implements ks3, yrb {
         if (pageblockphoto2 != null) {
             TLRPC.Photo d = ox.d(pageblockphoto2.photo_id, this.P);
             if (d != null) {
-                this.I = qe4.x(d.sizes, ol.Z0(false), false, null, false);
+                this.I = pe4.x(d.sizes, ol.Z0(false), false, null, false);
             } else {
                 this.I = null;
             }
@@ -119,11 +119,11 @@ public final class ov extends FrameLayout implements ks3, yrb {
 
     public final void b(boolean z) {
         int i = ((o) this.a).Y;
-        String s = qe4.s(null, this.I);
-        qe4.H(i);
-        File L = qe4.L(this.I, null, true, true);
-        qe4.H(i);
-        File L2 = qe4.L(this.I, null, false, true);
+        String s = pe4.s(null, this.I);
+        pe4.H(i);
+        File L = pe4.L(this.I, null, true, true);
+        pe4.H(i);
+        File L2 = pe4.L(this.I, null, false, true);
         boolean z2 = L.exists() || (L2 != null && L2.exists());
         boolean isEmpty = TextUtils.isEmpty(s);
         RadialProgress2 radialProgress2 = this.f;
@@ -138,9 +138,9 @@ public final class ov extends FrameLayout implements ks3, yrb {
         } else {
             ms3.q(i).a(s, null, this);
             float f = 0.0f;
-            if (this.U || qe4.H(i).U(s)) {
+            if (this.U || pe4.H(i).U(s)) {
                 this.G = 1;
-                Float s2 = cr5.z().s(s);
+                Float s2 = br5.z().s(s);
                 if (s2 != null) {
                     f = s2.floatValue();
                 }
@@ -182,7 +182,7 @@ public final class ov extends FrameLayout implements ks3, yrb {
         }
     }
 
-    @Override // yrb
+    @Override // xrb
     public final void k(ArrayList arrayList) {
         nw nwVar = this.c;
         if (nwVar != null) {
@@ -241,19 +241,19 @@ public final class ov extends FrameLayout implements ks3, yrb {
         if (imageReceiver.R0) {
             this.f.draw(canvas2);
         }
-        if (!TextUtils.isEmpty(this.O.url) && !(this.M instanceof i4d)) {
+        if (!TextUtils.isEmpty(this.O.url) && !(this.M instanceof h4d)) {
             int measuredWidth = getMeasuredWidth() - ol.M(35.0f);
             int M = (int) (imageReceiver.M0 + ol.M(11.0f));
             this.T.setBounds(measuredWidth, M, ol.M(24.0f) + measuredWidth, ol.M(24.0f) + M);
             this.T.draw(canvas2);
         }
         nw nwVar = this.c;
-        sm5 sm5Var = this.a;
+        rm5 rm5Var = this.a;
         int i = 0;
         if (nwVar != null) {
             canvas2.save();
             canvas2.translate(this.s, this.w);
-            o.s(sm5Var, canvas2, this, 0);
+            o.s(rm5Var, canvas2, this, 0);
             this.c.d(canvas2, this);
             canvas2.restore();
             i = 1;
@@ -261,18 +261,18 @@ public final class ov extends FrameLayout implements ks3, yrb {
         if (this.d != null) {
             canvas2.save();
             canvas2.translate(this.s, this.w + this.x);
-            o.s(sm5Var, canvas2, this, i);
+            o.s(rm5Var, canvas2, this, i);
             this.d.d(canvas2, this);
             canvas2.restore();
         }
-        o.r(canvas2, sm5Var, this.O, getMeasuredHeight());
+        o.r(canvas2, rm5Var, this.O, getMeasuredHeight());
     }
 
     @Override // android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(pf6.M0(2131753933, null));
+        StringBuilder sb = new StringBuilder(of6.M0(2131753933, null));
         if (this.c != null) {
             sb.append(", ");
             sb.append(this.c.d.getText());
@@ -334,25 +334,25 @@ public final class ov extends FrameLayout implements ks3, yrb {
                     } else {
                         i5 = ol.M(18.0f) + ol.M(i13 * 14);
                         this.s = i5;
-                        i6 = op8.B(18.0f, i5, i3);
+                        i6 = np8.B(18.0f, i5, i3);
                         M = i6;
                     }
                     TLRPC.Photo photo = this.M;
                     px pxVar2 = this.b;
-                    if (photo == null || (this.I == null && !(photo instanceof i4d))) {
+                    if (photo == null || (this.I == null && !(photo instanceof h4d))) {
                         i7 = i4;
                     } else {
-                        TLRPC.PhotoSize x = qe4.x(photo.sizes, 40, true, null, false);
+                        TLRPC.PhotoSize x = pe4.x(photo.sizes, 40, true, null, false);
                         this.K = x;
                         TLRPC.PhotoSize photoSize = this.I;
                         if (photoSize == x) {
                             this.K = null;
                         }
                         TLRPC.Photo photo2 = this.M;
-                        if (photo2 instanceof i4d) {
-                            i4d i4dVar = (i4d) photo2;
-                            i8 = i4dVar.d;
-                            i9 = i4dVar.e;
+                        if (photo2 instanceof h4d) {
+                            h4d h4dVar = (h4d) photo2;
+                            i8 = h4dVar.d;
+                            i9 = h4dVar.e;
                         } else {
                             int i15 = photoSize.w;
                             int i16 = photoSize.h;
@@ -397,26 +397,26 @@ public final class ov extends FrameLayout implements ks3, yrb {
                                     this.J = null;
                                 } else {
                                     Locale locale = Locale.US;
-                                    this.J = jg4.m(i12, i4, "_");
+                                    this.J = ig4.m(i12, i4, "_");
                                 }
                                 this.L = "80_80_b";
                                 o oVar = (o) this.a;
                                 this.U = (ms3.q(oVar.Y).m() & 1) == 0;
                                 if (!this.R) {
                                     TLRPC.Photo photo3 = this.M;
-                                    if (photo3 instanceof i4d) {
+                                    if (photo3 instanceof h4d) {
                                         this.U = true;
                                         imageReceiver.O = null;
-                                        j4d.g((i4d) photo3, imageReceiver, new c1(this, (byte) 23));
+                                        i4d.g((h4d) photo3, imageReceiver, new c1(this, (byte) 23));
                                     } else {
-                                        qe4.H(oVar.Y);
-                                        File L = qe4.L(this.I, null, true, true);
+                                        pe4.H(oVar.Y);
+                                        File L = pe4.L(this.I, null, true, true);
                                         if (this.U || L.exists()) {
                                             imageReceiver.O = null;
-                                            imageReceiver.Z(dr5.i(this.I, this.M), this.J, dr5.i(this.K, this.M), this.L, null, this.I.size, null, pxVar2 != null ? pxVar2.F : null, 1);
+                                            imageReceiver.Z(cr5.i(this.I, this.M), this.J, cr5.i(this.K, this.M), this.L, null, this.I.size, null, pxVar2 != null ? pxVar2.F : null, 1);
                                         } else {
-                                            imageReceiver.O = dr5.i(this.I, this.M);
-                                            imageReceiver.Z(null, this.J, dr5.i(this.K, this.M), this.L, null, this.I.size, null, pxVar2 != null ? pxVar2.F : null, 1);
+                                            imageReceiver.O = cr5.i(this.I, this.M);
+                                            imageReceiver.Z(null, this.J, cr5.i(this.K, this.M), this.L, null, this.I.size, null, pxVar2 != null ? pxVar2.F : null, 1);
                                         }
                                     }
                                 }
@@ -459,12 +459,12 @@ public final class ov extends FrameLayout implements ks3, yrb {
                         if (m != null) {
                             int height = this.c.d.getHeight() + ol.M(4.0f);
                             this.x = height;
-                            i7 = dn9.w(4.0f, height, i7);
+                            i7 = cn9.w(4.0f, height, i7);
                         }
                         int i18 = i7;
                         TL_iv.pageBlockPhoto pageblockphoto3 = this.O;
                         pxVar = pxVar2;
-                        nw n = o.n(this.a, this, null, pageblockphoto3.caption.credit, M, this.w + this.x, pageblockphoto3, (pxVar2 == null || !pxVar2.H) ? Layout.Alignment.ALIGN_NORMAL : g6b.a(), 0, this.b);
+                        nw n = o.n(this.a, this, null, pageblockphoto3.caption.credit, M, this.w + this.x, pageblockphoto3, (pxVar2 == null || !pxVar2.H) ? Layout.Alignment.ALIGN_NORMAL : f6b.a(), 0, this.b);
                         this.d = n;
                         i7 = n != null ? this.d.d.getHeight() + ol.M(4.0f) + i18 : i18;
                     } else {
@@ -561,7 +561,7 @@ public final class ov extends FrameLayout implements ks3, yrb {
                         RadialProgress2 radialProgress2 = this.f;
                         if (i == 0) {
                             radialProgress2.o(true, 0.0f);
-                            imageReceiver.Z(dr5.i(this.I, this.M), this.J, dr5.i(this.K, this.M), this.L, null, this.I.size, null, this.P, 1);
+                            imageReceiver.Z(cr5.i(this.I, this.M), this.J, cr5.i(this.K, this.M), this.L, null, this.I.size, null, this.P, 1);
                             this.G = 1;
                             radialProgress2.setIcon(getIconForCurrentState(), true, true);
                             invalidate();

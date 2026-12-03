@@ -1,41 +1,39 @@
 // default package
 
-import java.io.Serializable;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jlb implements ilb, Serializable {
-    public final transient Object a = new Object();
-    public final ilb b;
-    public volatile transient boolean c;
-    public transient Object d;
+public final class jlb implements hlb {
+    public static final i50 d = new i50(7);
+    public final Object a = new Object();
+    public volatile hlb b;
+    public Object c;
 
-    public jlb(ilb ilbVar) {
-        this.b = ilbVar;
+    public jlb(hlb hlbVar) {
+        this.b = hlbVar;
     }
 
-    @Override // ilb
+    @Override // hlb
     public final Object get() {
-        if (!this.c) {
+        hlb hlbVar = this.b;
+        i50 i50Var = d;
+        if (hlbVar != i50Var) {
             synchronized (this.a) {
-                if (!this.c) {
+                if (this.b != i50Var) {
                     Object obj = this.b.get();
-                    this.d = obj;
-                    this.c = true;
+                    this.c = obj;
+                    this.b = i50Var;
                     return obj;
                 }
             }
         }
-        return this.d;
+        return this.c;
     }
 
     public final String toString() {
-        Object obj;
+        Object obj = this.b;
         StringBuilder sb = new StringBuilder("Suppliers.memoize(");
-        if (this.c) {
-            obj = "<supplier that returned " + this.d + ">";
-        } else {
-            obj = this.b;
+        if (obj == d) {
+            obj = "<supplier that returned " + this.c + ">";
         }
         sb.append(obj);
         sb.append(")");

@@ -1,31 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j28 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m28 b;
+    public final /* synthetic */ l28 b;
+    public final /* synthetic */ dy c;
 
-    public /* synthetic */ j28(m28 m28Var, byte b) {
+    public /* synthetic */ j28(l28 l28Var, dy dyVar, byte b) {
         this.a = b;
-        this.b = m28Var;
+        this.b = l28Var;
+        this.c = dyVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        m28 m28Var = this.b;
+        dy dyVar = this.c;
+        l28 l28Var = this.b;
         switch (b) {
             case 0:
-                m28Var.c = null;
-                yt8 yt8Var = m28Var.a;
-                if (yt8Var != null) {
-                    yt8Var.Z();
-                    break;
-                }
+                l28Var.p(dyVar, true);
                 break;
             default:
-                m28Var.b();
+                l28Var.f.f(new j28(l28Var, dyVar, (byte) 0));
                 break;
         }
     }

@@ -1,51 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class atd extends htd {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ htd w;
+public final class atd implements wv7 {
+    public static final atd a = new atd();
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public atd(htd htdVar, int i, int i2) {
-        super((byte) 4);
-        this.w = htdVar;
-        this.r = i;
-        this.s = i2;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        ybf.a(i, this.s);
-        return this.w.get(i + this.r);
-    }
-
-    @Override // tad
-    public final int q() {
-        return this.w.s() + this.r + this.s;
-    }
-
-    @Override // tad
-    public final int s() {
-        return this.w.s() + this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // tad
-    public final Object[] v() {
-        return this.w.v();
-    }
-
-    @Override // htd, java.util.List
-    /* renamed from: z */
-    public final htd subList(int i, int i2) {
-        ybf.b(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

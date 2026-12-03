@@ -6,14 +6,14 @@ import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class es1 extends em1 {
     public final /* synthetic */ bw1 z2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public es1(bw1 bw1Var, stb stbVar, Context context) {
-        super(stbVar, context, false);
+    public es1(bw1 bw1Var, rtb rtbVar, Context context) {
+        super(rtbVar, context, false);
         this.z2 = bw1Var;
     }
 

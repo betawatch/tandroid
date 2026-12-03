@@ -1,32 +1,17 @@
 // default package
 
-import android.graphics.PointF;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
 public final class ns6 {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float g;
-    public int h;
-    public int i;
-    public float j;
-    public float k;
-    public float l;
-    public float m;
-    public int n;
-    public float o;
-    public jx4 p = new jx4();
-    public float q;
-    public PointF r;
-    public float s;
-    public float t;
+    public final s87 a;
+    public final float b;
+    public final int c;
+    public final int d;
 
-    public final boolean a() {
-        return Math.abs(this.a) < 0.1f && Math.abs(this.b) < 0.1f && Math.abs(this.c) < 0.1f && Math.abs(this.d) < 0.1f && Math.abs(this.e) < 0.1f && Math.abs(this.f) < 0.1f && Math.abs(this.g) < 0.1f && this.h == 0 && this.i == 0 && Math.abs(this.j) < 0.1f && Math.abs(this.k) < 0.1f && Math.abs(this.l) < 0.1f && Math.abs(this.m) < 0.1f && this.n == 0 && Math.abs(this.o) < 0.1f;
+    public ns6(s87 s87Var) {
+        this.a = s87Var;
+        this.b = s87Var.b0;
+        this.c = s87Var.d0;
+        this.d = s87Var.i0;
     }
 }

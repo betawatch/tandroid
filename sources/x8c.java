@@ -1,17 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class x8c {
-    public float a;
-    public float b;
-    public float c;
-    public float d;
-    public float e;
-    public float f;
-    public float[] g;
-    public float[] h;
-    public float[] i;
-    public float[] j;
-    public float[] k;
+public final /* synthetic */ class x8c implements a36, z26 {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ iic c;
+
+    public /* synthetic */ x8c(iic iicVar, String str, String str2) {
+        this.a = str;
+        this.b = str2;
+        this.c = iicVar;
+    }
+
+    @Override // a36
+    public final void a(String str) {
+        o9c.y0(this.a, str, this.b, this.c);
+    }
+
+    @Override // z26
+    public final void l(Exception exc) {
+        o9c.y0(this.a, "en", this.b, this.c);
+    }
 }

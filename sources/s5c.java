@@ -1,24 +1,27 @@
 // default package
 
-import java.util.Iterator;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s5c implements md {
-    public final /* synthetic */ u5c a;
+public final class s5c implements h09 {
+    public final /* synthetic */ TLRPC.TL_forumTopic a;
+    public final /* synthetic */ t5c b;
 
-    public /* synthetic */ s5c(u5c u5cVar) {
-        this.a = u5cVar;
+    public s5c(t5c t5cVar, TLRPC.TL_forumTopic tL_forumTopic) {
+        this.b = t5cVar;
+        this.a = tL_forumTopic;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        x5c x5cVar = this.a.a;
-        Iterator it = x5cVar.e.iterator();
-        while (it.hasNext()) {
-            x5cVar.Z(((Integer) it.next()).intValue());
-        }
-        x5cVar.e.clear();
-        x5cVar.a0();
+    @Override // h09
+    public final void f() {
+        w5c w5cVar = this.b.a;
+        TLRPC.TL_forumTopic tL_forumTopic = this.a;
+        w5cVar.Z(tL_forumTopic.id);
+        ol.e3(new heb(this, tL_forumTopic, (byte) 23), 300L);
+    }
+
+    @Override // h09
+    public final void e(su7 su7Var) {
     }
 }

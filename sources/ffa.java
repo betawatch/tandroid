@@ -1,23 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Bundle;
+import j$.util.Objects;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ffa {
-    public static final efa Companion = new efa();
-    public final String a;
+    public static final String d;
+    public static final String e;
+    public static final String f;
+    public final int a;
     public final String b;
-    public final int c;
-    public final long d;
+    public final Bundle c;
 
-    public /* synthetic */ ffa(int i, String str, String str2, int i2, long j) {
-        if (15 != (i & 15)) {
-            p2f.a(i, 15, dfa.a.d());
-            throw null;
+    static {
+        String str = gic.a;
+        d = "0";
+        e = "1";
+        f = "2";
+    }
+
+    public ffa(String str, int i, Bundle bundle) {
+        boolean z = true;
+        if (i >= 0 && i != 1) {
+            z = false;
         }
-        this.a = str;
-        this.b = str2;
-        this.c = i2;
-        this.d = j;
+        v2f.f(z);
+        this.a = i;
+        this.b = str;
+        this.c = bundle;
+    }
+
+    public final Bundle a() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(d, this.a);
+        bundle.putString(e, this.b);
+        Bundle bundle2 = this.c;
+        if (!bundle2.isEmpty()) {
+            bundle.putBundle(f, bundle2);
+        }
+        return bundle;
     }
 
     public final boolean equals(Object obj) {
@@ -28,24 +50,14 @@ public final class ffa {
             return false;
         }
         ffa ffaVar = (ffa) obj;
-        return pv5.a(this.a, ffaVar.a) && pv5.a(this.b, ffaVar.b) && this.c == ffaVar.c && this.d == ffaVar.d;
+        return this.a == ffaVar.a && Objects.equals(this.b, ffaVar.b);
     }
 
     public final int hashCode() {
-        int j = (wt2.j(this.a.hashCode() * 31, 31, this.b) + this.c) * 31;
-        long j2 = this.d;
-        return j + ((int) (j2 ^ (j2 >>> 32)));
+        return Objects.hash(Integer.valueOf(this.a), this.b);
     }
 
-    public final String toString() {
-        return "SessionDetails(sessionId=" + this.a + ", firstSessionId=" + this.b + ", sessionIndex=" + this.c + ", sessionStartTimestampUs=" + this.d + ')';
-    }
-
-    public ffa(String str, String str2, int i, long j) {
-        str2.getClass();
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = j;
+    public ffa(int i) {
+        this("no error message provided", i, Bundle.EMPTY);
     }
 }

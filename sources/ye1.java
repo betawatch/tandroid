@@ -9,7 +9,7 @@ import android.text.style.StyleSpan;
 import android.text.style.UnderlineSpan;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ye1 {
     public static final boolean[] A;
@@ -72,13 +72,13 @@ public final class ye1 {
     */
     public static int c(int i, int i2, int i3, int i4) {
         int i5;
-        w2f.j(i, 4);
-        w2f.j(i2, 4);
-        w2f.j(i3, 4);
-        w2f.j(i4, 4);
+        v2f.j(i, 4);
+        v2f.j(i2, 4);
+        v2f.j(i3, 4);
+        v2f.j(i4, 4);
         if (i4 != 0 && i4 != 1) {
             if (i4 == 2) {
-                i5 = es7.K1;
+                i5 = ds7.K1;
             } else if (i4 == 3) {
                 i5 = 0;
             }

@@ -1,119 +1,77 @@
 // default package
 
-import android.os.Build;
 import android.view.View;
-import android.view.WindowInsets;
-import j$.util.Objects;
-import java.util.WeakHashMap;
+import android.view.Window;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class e9d {
-    public static final e9d b;
-    public final b9d a;
+public class e9d extends y9f {
+    public final Window a;
+    public final xt8 b;
 
-    static {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            b = a9d.s;
-        } else if (i >= 30) {
-            b = z8d.r;
-        } else {
-            b = b9d.b;
+    public e9d(Window window, xt8 xt8Var) {
+        this.a = window;
+        this.b = xt8Var;
+    }
+
+    @Override // y9f
+    public final void a() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i == 1) {
+                    f(4);
+                } else if (i == 2) {
+                    f(2);
+                } else if (i == 8) {
+                    ((xc9) this.b.b).o();
+                }
+            }
         }
     }
 
-    public e9d(WindowInsets windowInsets) {
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 34) {
-            this.a = new a9d(this, windowInsets);
+    @Override // y9f
+    public final void c(boolean z) {
+        if (!z) {
+            g(TLObject.FLAG_13);
             return;
         }
-        if (i >= 30) {
-            this.a = new z8d(this, windowInsets);
-            return;
+        Window window = this.a;
+        window.clearFlags(67108864);
+        window.addFlags(TLObject.FLAG_31);
+        f(TLObject.FLAG_13);
+    }
+
+    @Override // y9f
+    public final void d() {
+        this.a.getDecorView().setTag(356039078, 2);
+        g(2048);
+        f(TLObject.FLAG_12);
+    }
+
+    @Override // y9f
+    public final void e() {
+        for (int i = 1; i <= 512; i <<= 1) {
+            if ((519 & i) != 0) {
+                if (i == 1) {
+                    g(4);
+                    this.a.clearFlags(1024);
+                } else if (i == 2) {
+                    g(2);
+                } else if (i == 8) {
+                    ((xc9) this.b.b).q();
+                }
+            }
         }
-        if (i >= 29) {
-            this.a = new y8d(this, windowInsets);
-        } else if (i >= 28) {
-            this.a = new x8d(this, windowInsets);
-        } else {
-            this.a = new w8d(this, windowInsets);
-        }
     }
 
-    public static fu5 e(fu5 fu5Var, int i, int i2, int i3, int i4) {
-        int max = Math.max(0, fu5Var.a - i);
-        int max2 = Math.max(0, fu5Var.b - i2);
-        int max3 = Math.max(0, fu5Var.c - i3);
-        int max4 = Math.max(0, fu5Var.d - i4);
-        return (max == i && max2 == i2 && max3 == i3 && max4 == i4) ? fu5Var : fu5.b(max, max2, max3, max4);
+    public final void f(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | i);
     }
 
-    public static e9d h(View view, WindowInsets windowInsets) {
-        windowInsets.getClass();
-        e9d e9dVar = new e9d(windowInsets);
-        if (view != null && view.isAttachedToWindow()) {
-            WeakHashMap weakHashMap = knc.a;
-            e9d a = dnc.a(view);
-            b9d b9dVar = e9dVar.a;
-            b9dVar.r(a);
-            b9dVar.d(view.getRootView());
-            b9dVar.t(view.getWindowSystemUiVisibility());
-        }
-        return e9dVar;
-    }
-
-    public final int a() {
-        return this.a.k().d;
-    }
-
-    public final int b() {
-        return this.a.k().a;
-    }
-
-    public final int c() {
-        return this.a.k().c;
-    }
-
-    public final int d() {
-        return this.a.k().b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof e9d) {
-            return Objects.equals(this.a, ((e9d) obj).a);
-        }
-        return false;
-    }
-
-    public final e9d f(int i, int i2, int i3, int i4) {
-        int i5 = Build.VERSION.SDK_INT;
-        u8d t8dVar = i5 >= 34 ? new t8d(this) : i5 >= 30 ? new s8d(this) : i5 >= 29 ? new r8d(this) : new q8d(this);
-        t8dVar.g(fu5.b(i, i2, i3, i4));
-        return t8dVar.b();
-    }
-
-    public final WindowInsets g() {
-        b9d b9dVar = this.a;
-        if (b9dVar instanceof v8d) {
-            return ((v8d) b9dVar).c;
-        }
-        return null;
-    }
-
-    public final int hashCode() {
-        b9d b9dVar = this.a;
-        if (b9dVar == null) {
-            return 0;
-        }
-        return b9dVar.hashCode();
-    }
-
-    public e9d() {
-        this.a = new b9d(this);
+    public final void g(int i) {
+        View decorView = this.a.getDecorView();
+        decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & (~i));
     }
 }

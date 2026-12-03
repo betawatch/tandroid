@@ -1,14 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class en5 {
-    public int a;
-    public int b;
-    public byte c;
-    public boolean d;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-    public final String toString() {
-        return String.format("%s[version=%s, totalTagSize=%d]", en5.class.getSimpleName(), Integer.valueOf(this.a), Integer.valueOf(this.b));
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class en5 implements gn5, IInterface {
+    public final IBinder a;
+
+    public en5(IBinder iBinder) {
+        this.a = iBinder;
+    }
+
+    public final void a(Parcel parcel, int i) {
+        Parcel obtain = Parcel.obtain();
+        try {
+            this.a.transact(i, parcel, obtain, 0);
+            obtain.readException();
+        } finally {
+            parcel.recycle();
+            obtain.recycle();
+        }
+    }
+
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this.a;
     }
 }

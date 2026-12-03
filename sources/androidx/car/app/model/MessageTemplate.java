@@ -4,9 +4,9 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class MessageTemplate implements iqb {
+public final class MessageTemplate implements hqb {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mDebugMessage;
@@ -81,7 +81,7 @@ public final class MessageTemplate implements iqb {
         return "MessageTemplate";
     }
 
-    public MessageTemplate(fb7 fb7Var) {
+    public MessageTemplate(eb7 eb7Var) {
         throw null;
     }
 }

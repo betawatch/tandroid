@@ -5,11 +5,11 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class x83 extends ulb implements av4 {
+public final class x83 extends tlb implements zu4 {
     public Iterator a;
-    public dpa b;
+    public cpa b;
     public Object c;
     public byte d;
     public /* synthetic */ Object e;
@@ -30,9 +30,9 @@ public final class x83 extends ulb implements av4 {
         return x83Var;
     }
 
-    @Override // av4
+    @Override // zu4
     public final Object invoke(Object obj, Object obj2) {
-        return ((x83) create(obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((x83) create(obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:13:0x0066  */
@@ -46,32 +46,32 @@ public final class x83 extends ulb implements av4 {
     public final Object invokeSuspend(Object obj) {
         Iterator it;
         List list;
-        dpa dpaVar;
+        cpa cpaVar;
         Iterator it2;
         Object obj2;
         byte b = this.d;
         sz2 sz2Var = sz2.a;
         if (b == 0) {
-            k4f.b(obj);
+            j4f.b(obj);
             obj = this.e;
             it = this.f.iterator();
             list = this.h;
         } else if (b == 1) {
             obj2 = this.c;
-            dpa dpaVar2 = this.b;
+            cpa cpaVar2 = this.b;
             it2 = this.a;
             List list2 = (List) this.e;
-            k4f.b(obj);
-            dpaVar = dpaVar2;
+            j4f.b(obj);
+            cpaVar = cpaVar2;
             list = list2;
             if (!((Boolean) obj).booleanValue()) {
-                list.add(new w83(dpaVar, null, (byte) 0));
+                list.add(new w83(cpaVar, null, (byte) 0));
                 this.e = list;
                 this.a = it2;
                 this.b = null;
                 this.c = null;
                 this.d = (byte) 2;
-                obj = dpaVar.b.a(new hpa((SharedPreferences) dpaVar.e.getValue(), dpaVar.f), obj2, this);
+                obj = cpaVar.b.a(new gpa((SharedPreferences) cpaVar.e.getValue(), cpaVar.f), obj2, this);
                 if (obj != sz2Var) {
                     it = it2;
                 }
@@ -81,26 +81,26 @@ public final class x83 extends ulb implements av4 {
             it = it2;
         } else {
             if (b != 2) {
-                knb.g("call to 'resume' before 'invoke' with coroutine");
+                jnb.g("call to 'resume' before 'invoke' with coroutine");
                 return null;
             }
             it = this.a;
             list = (List) this.e;
-            k4f.b(obj);
+            j4f.b(obj);
         }
         if (!it.hasNext()) {
-            dpa dpaVar3 = (dpa) it.next();
+            cpa cpaVar3 = (cpa) it.next();
             this.e = list;
             this.a = it;
-            this.b = dpaVar3;
+            this.b = cpaVar3;
             this.c = obj;
             this.d = (byte) 1;
-            Object a = dpaVar3.a(obj, this);
+            Object a = cpaVar3.a(obj, this);
             if (a != sz2Var) {
                 Iterator it3 = it;
                 obj2 = obj;
                 obj = a;
-                dpaVar = dpaVar3;
+                cpaVar = cpaVar3;
                 it2 = it3;
                 if (!((Boolean) obj).booleanValue()) {
                 }

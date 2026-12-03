@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class gt3 implements as7 {
+public abstract class gt3 implements zr7 {
     public static ld M;
     public final vq3 E;
     public boolean F;
@@ -120,13 +120,13 @@ public abstract class gt3 implements as7 {
 
     public abstract void d(Canvas canvas, float f);
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         int i3;
-        if (i == es7.j1) {
+        if (i == ds7.j1) {
             Integer num = (Integer) objArr[0];
             if (this.h < num.intValue()) {
-                if (num.intValue() != 512 || mka.o() < 2) {
+                if (num.intValue() != 512 || lka.o() < 2) {
                     int intValue = this.n | num.intValue();
                     this.n = intValue;
                     if (intValue == 0 || this.r) {
@@ -139,7 +139,7 @@ public abstract class gt3 implements as7 {
             }
             return;
         }
-        if (i == es7.k1) {
+        if (i == ds7.k1) {
             Integer num2 = (Integer) objArr[0];
             if (this.h >= num2.intValue() || (i3 = this.n) == 0) {
                 return;
@@ -158,13 +158,13 @@ public abstract class gt3 implements as7 {
         }
         this.a = true;
         this.F = false;
-        int i = es7.e().p & (~this.h);
+        int i = ds7.e().p & (~this.h);
         this.n = i;
         if (i == 0 && this.r) {
             this.r = false;
         }
-        es7.e().b(this, es7.j1);
-        es7.e().b(this, es7.k1);
+        ds7.e().b(this, ds7.j1);
+        ds7.e().b(this, ds7.k1);
     }
 
     public final void f() {
@@ -173,8 +173,8 @@ public abstract class gt3 implements as7 {
                 j();
             }
             this.a = false;
-            es7.e().n(this, es7.j1);
-            es7.e().n(this, es7.k1);
+            ds7.e().n(this, ds7.j1);
+            ds7.e().n(this, ds7.k1);
         }
     }
 
@@ -213,7 +213,7 @@ public abstract class gt3 implements as7 {
     public final void l(int i) {
         this.h = (byte) 7;
         if (this.a) {
-            this.n = es7.e().p & (~this.h);
+            this.n = ds7.e().p & (~this.h);
         }
     }
 

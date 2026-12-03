@@ -4,9 +4,9 @@ import android.os.Bundle;
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yd0 implements oic, md {
+public final /* synthetic */ class yd0 implements nic, md {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ae0 b;
 
@@ -15,16 +15,16 @@ public final /* synthetic */ class yd0 implements oic, md {
         this.b = ae0Var;
     }
 
-    @Override // oic
+    @Override // nic
     public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        cec cecVar = (cec) obj;
+        bec becVar = (bec) obj;
         final View view = (View) obj2;
         final ae0 ae0Var = this.b;
-        if (ae0Var.c.h(cecVar)) {
+        if (ae0Var.c.h(becVar)) {
             return;
         }
-        int i = cecVar.d;
-        if (i == 2 || cecVar.a == 17) {
+        int i = becVar.d;
+        if (i == 2 || becVar.a == 17) {
             Bundle bundle = new Bundle();
             bundle.putLong("user_id", ae0Var.getUserConfig().e());
             bundle.putInt("chatMode", 5);
@@ -74,7 +74,7 @@ public final /* synthetic */ class yd0 implements oic, md {
             ae0Var.Z(true);
         } else {
             if (i == 8) {
-                qj.x(ae0Var.getParentActivity(), pf6.M0(2131752796, null), pf6.M0(2131752798, null), ae0Var.F, new oj() { // from class: zd0
+                qj.x(ae0Var.getParentActivity(), of6.M0(2131752796, null), of6.M0(2131752798, null), ae0Var.F, new oj() { // from class: zd0
                     @Override // oj
                     public final void y(int i2, int i3, boolean z) {
                         byte b3 = b2;
@@ -83,12 +83,12 @@ public final /* synthetic */ class yd0 implements oic, md {
                         switch (b3) {
                             case 0:
                                 ae0Var2.F = i2;
-                                ((qqb) view2).w(pf6.Q(i2), true);
+                                ((pqb) view2).w(of6.Q(i2), true);
                                 ae0Var2.Z(true);
                                 break;
                             default:
                                 ae0Var2.G = i2;
-                                ((qqb) view2).w(pf6.Q(i2), true);
+                                ((pqb) view2).w(of6.Q(i2), true);
                                 ae0Var2.Z(true);
                                 break;
                         }
@@ -97,7 +97,7 @@ public final /* synthetic */ class yd0 implements oic, md {
                 return;
             }
             if (i == 9) {
-                qj.x(ae0Var.getParentActivity(), pf6.M0(2131752799, null), pf6.M0(2131752798, null), ae0Var.G, new oj() { // from class: zd0
+                qj.x(ae0Var.getParentActivity(), of6.M0(2131752799, null), of6.M0(2131752798, null), ae0Var.G, new oj() { // from class: zd0
                     @Override // oj
                     public final void y(int i2, int i3, boolean z) {
                         byte b3 = b;
@@ -106,12 +106,12 @@ public final /* synthetic */ class yd0 implements oic, md {
                         switch (b3) {
                             case 0:
                                 ae0Var2.F = i2;
-                                ((qqb) view2).w(pf6.Q(i2), true);
+                                ((pqb) view2).w(of6.Q(i2), true);
                                 ae0Var2.Z(true);
                                 break;
                             default:
                                 ae0Var2.G = i2;
-                                ((qqb) view2).w(pf6.Q(i2), true);
+                                ((pqb) view2).w(of6.Q(i2), true);
                                 ae0Var2.Z(true);
                                 break;
                         }
@@ -120,7 +120,7 @@ public final /* synthetic */ class yd0 implements oic, md {
             } else if (i == 10) {
                 boolean z = !ae0Var.w;
                 ae0Var.w = z;
-                ((uqb) view).setChecked(z);
+                ((tqb) view).setChecked(z);
                 ae0Var.Z(true);
             }
         }

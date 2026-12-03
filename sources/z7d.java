@@ -1,184 +1,273 @@
 // default package
 
-import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.text.Layout;
+import android.text.TextPaint;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.util.ArrayList;
+import org.json.JSONArray;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class z7d extends Layout {
-    public final y7d a;
+public final class z7d {
+    public static final TextPaint b = new TextPaint();
+    public final ArrayList a;
 
-    public z7d(y7d y7dVar) {
-        super(y7dVar.a, a8d.b, Math.max(1, y7dVar.d), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f);
-        this.a = y7dVar;
+    public z7d(ArrayList arrayList) {
+        this.a = arrayList;
     }
 
-    @Override // android.text.Layout
-    public final int getBottomPadding() {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final int getEllipsisCount(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final int getEllipsisStart(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final boolean getLineContainsTab(int i) {
-        return false;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineCount() {
-        return this.a.g.length;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineDescent(int i) {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final Layout.Directions getLineDirections(int i) {
-        return null;
-    }
-
-    @Override // android.text.Layout
-    public final int getLineForOffset(int i) {
-        int i2 = 0;
-        while (true) {
-            y7d y7dVar = this.a;
-            if (i2 >= y7dVar.g.length) {
-                return r2.length - 1;
-            }
-            int i3 = i2 + 1;
-            if (i < y7dVar.e[i3]) {
-                return i2;
-            }
-            i2 = i3;
+    /* JADX WARN: Removed duplicated region for block: B:60:0x0219  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x0221  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x022e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static z7d a(String str, dzb dzbVar, float f) {
+        x7d x7dVar;
+        w7d w7dVar;
+        int i;
+        ArrayList arrayList;
+        float f2;
+        float f3;
+        float f4;
+        float f5;
+        float f6;
+        float f7;
+        float f8;
+        Paint paint;
+        int i2;
+        float f9;
+        JSONArray jSONArray = new JSONArray(str);
+        if (jSONArray.length() == 0) {
+            return null;
         }
-    }
-
-    @Override // android.text.Layout
-    public final float getLineLeft(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][0];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineMax(int i) {
-        return getLineRight(i);
-    }
-
-    @Override // android.text.Layout
-    public final float getLineRight(int i) {
-        return this.a.g[Math.max(0, Math.min(i, r1.length - 1))][r1.length - 1];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineStart(int i) {
-        y7d y7dVar = this.a;
-        return y7dVar.e[Math.max(0, Math.min(i, y7dVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final int getLineTop(int i) {
-        y7d y7dVar = this.a;
-        return y7dVar.f[Math.max(0, Math.min(i, y7dVar.g.length))];
-    }
-
-    @Override // android.text.Layout
-    public final float getLineWidth(int i) {
-        return getLineRight(i) - getLineLeft(i);
-    }
-
-    @Override // android.text.Layout
-    public final int getOffsetForHorizontal(int i, float f) {
-        y7d y7dVar = this.a;
-        int max = Math.max(0, Math.min(i, y7dVar.g.length - 1));
-        float[] fArr = y7dVar.g[max];
-        int[] iArr = y7dVar.e;
-        int i2 = iArr[max + 1] - iArr[max];
+        ArrayList arrayList2 = new ArrayList();
         int i3 = 0;
-        for (int i4 = 0; i4 <= i2 && i4 < fArr.length; i4++) {
-            if (i4 < i2) {
-                int i5 = i4 + 1;
-                if (f >= (fArr[i4] + fArr[i5]) / 2.0f) {
-                    i3 = i5;
+        int i4 = 0;
+        while (i4 < jSONArray.length()) {
+            int optInt = jSONArray.getJSONArray(i4).optInt(i3);
+            int i5 = i4;
+            while (i5 < jSONArray.length() && jSONArray.getJSONArray(i5).optInt(i3) == optInt) {
+                i5++;
+            }
+            ArrayList arrayList3 = new ArrayList();
+            float[] fArr = new float[64];
+            float f10 = Float.MAX_VALUE;
+            float f11 = -3.4028235E38f;
+            float f12 = -3.4028235E38f;
+            w7d w7dVar2 = null;
+            float f13 = Float.MAX_VALUE;
+            while (i4 < i5) {
+                JSONArray jSONArray2 = jSONArray.getJSONArray(i4);
+                float optDouble = ((float) jSONArray2.optDouble(1)) * f;
+                JSONArray jSONArray3 = jSONArray;
+                ArrayList arrayList4 = arrayList2;
+                float optDouble2 = ((float) jSONArray2.optDouble(2)) * f;
+                int i6 = i4;
+                float optDouble3 = ((float) jSONArray2.optDouble(3)) * f;
+                float optDouble4 = ((float) jSONArray2.optDouble(4)) * f;
+                ArrayList arrayList5 = arrayList3;
+                float optDouble5 = ((float) jSONArray2.optDouble(7)) * f;
+                float optDouble6 = ((float) jSONArray2.optDouble(8)) * f;
+                String optString = jSONArray2.optString(9);
+                if (!optString.isEmpty()) {
+                    JSONArray optJSONArray = jSONArray2.optJSONArray(10);
+                    if (optJSONArray == null || optJSONArray.length() != 6 || Math.abs(optJSONArray.optDouble(1)) >= 1.0E-4d || Math.abs(optJSONArray.optDouble(2)) >= 1.0E-4d || optJSONArray.optDouble(0) <= 0.0d || optJSONArray.optDouble(3) <= 0.0d) {
+                        f2 = optDouble;
+                        f3 = optDouble4;
+                        f4 = optDouble3;
+                        f5 = optDouble5;
+                        f6 = 1.0f;
+                        f7 = optDouble2;
+                    } else {
+                        f6 = (float) optJSONArray.optDouble(0);
+                        float optDouble7 = (float) optJSONArray.optDouble(3);
+                        f2 = (((float) optJSONArray.optDouble(4)) * f) + (f6 * optDouble);
+                        f7 = (((float) optJSONArray.optDouble(5)) * f) + (optDouble7 * optDouble2);
+                        f4 = optDouble3 * f6;
+                        f3 = optDouble4 * optDouble7;
+                        f5 = optDouble5 * f6;
+                        optDouble6 *= f6;
+                    }
+                    if (f4 > 0.0f || f3 > 0.0f) {
+                        float f14 = (f3 / 2.0f) + f7;
+                        if (w7dVar2 != null) {
+                            StringBuilder sb = w7dVar2.d;
+                            f8 = f3;
+                            if (f14 >= w7dVar2.a && f14 <= w7dVar2.b) {
+                                if (f2 - w7dVar2.c > 1.0f && ((sb.length() <= 0 || !Character.isWhitespace(sb.charAt(sb.length() - 1))) && !Character.isWhitespace(optString.charAt(0)))) {
+                                    sb.append(' ');
+                                    w7dVar2.e.add(Float.valueOf(w7dVar2.c));
+                                }
+                                w7dVar = w7dVar2;
+                                arrayList = arrayList5;
+                                w7dVar.a = Math.min(w7dVar.a, f7);
+                                float f15 = f4;
+                                float f16 = f7 + f8;
+                                w7dVar.b = Math.max(w7dVar.b, f16);
+                                float f17 = optDouble6;
+                                paint = (Paint) ((ConcurrentHashMap) dzbVar.b).get(Integer.valueOf(jSONArray2.optInt(6)));
+                                i = i5;
+                                if (fArr.length < optString.length()) {
+                                    fArr = new float[optString.length()];
+                                }
+                                if (paint != null) {
+                                    paint.getTextWidths(optString, fArr);
+                                }
+                                float f18 = f2;
+                                i2 = 0;
+                                while (i2 < optString.length()) {
+                                    float[] fArr2 = fArr;
+                                    w7dVar.d.append(optString.charAt(i2));
+                                    w7dVar.e.add(Float.valueOf(f18));
+                                    if (paint == null) {
+                                        f9 = (((i2 + 1) * f15) / optString.length()) + f2;
+                                    } else {
+                                        f9 = (fArr2[i2] * f6) + (Character.isLowSurrogate(optString.charAt(i2)) ? 0.0f : f5) + f18;
+                                        if (optString.charAt(i2) == ' ' || optString.charAt(i2) == 160) {
+                                            f9 += f17;
+                                        }
+                                    }
+                                    f18 = f9;
+                                    i2++;
+                                    fArr = fArr2;
+                                }
+                                w7dVar.c = Math.max(f18, f2 + f15);
+                                float min = Math.min(f10, f2);
+                                float min2 = Math.min(f13, f7);
+                                float max = Math.max(f11, w7dVar.c);
+                                f13 = min2;
+                                f10 = min;
+                                f12 = Math.max(f12, f16);
+                                f11 = max;
+                                i4 = i6 + 1;
+                                arrayList3 = arrayList;
+                                jSONArray = jSONArray3;
+                                i5 = i;
+                                w7dVar2 = w7dVar;
+                                arrayList2 = arrayList4;
+                            }
+                        } else {
+                            f8 = f3;
+                        }
+                        if (w7dVar2 != null) {
+                            StringBuilder sb2 = w7dVar2.d;
+                            if (sb2.length() > 0 && (sb2.length() <= 0 || !Character.isWhitespace(sb2.charAt(sb2.length() - 1)))) {
+                                sb2.append(' ');
+                                w7dVar2.e.add(Float.valueOf(w7dVar2.c));
+                            }
+                        }
+                        w7dVar = new w7d();
+                        arrayList = arrayList5;
+                        arrayList.add(w7dVar);
+                        w7dVar.a = Math.min(w7dVar.a, f7);
+                        float f152 = f4;
+                        float f162 = f7 + f8;
+                        w7dVar.b = Math.max(w7dVar.b, f162);
+                        float f172 = optDouble6;
+                        paint = (Paint) ((ConcurrentHashMap) dzbVar.b).get(Integer.valueOf(jSONArray2.optInt(6)));
+                        i = i5;
+                        if (fArr.length < optString.length()) {
+                        }
+                        if (paint != null) {
+                        }
+                        float f182 = f2;
+                        i2 = 0;
+                        while (i2 < optString.length()) {
+                        }
+                        w7dVar.c = Math.max(f182, f2 + f152);
+                        float min3 = Math.min(f10, f2);
+                        float min22 = Math.min(f13, f7);
+                        float max2 = Math.max(f11, w7dVar.c);
+                        f13 = min22;
+                        f10 = min3;
+                        f12 = Math.max(f12, f162);
+                        f11 = max2;
+                        i4 = i6 + 1;
+                        arrayList3 = arrayList;
+                        jSONArray = jSONArray3;
+                        i5 = i;
+                        w7dVar2 = w7dVar;
+                        arrayList2 = arrayList4;
+                    } else if (w7dVar2 != null) {
+                        w7dVar2.d.append('\n');
+                        w7dVar2.e.add(Float.valueOf(w7dVar2.c));
+                        w7dVar = null;
+                        arrayList = arrayList5;
+                        i = i5;
+                        i4 = i6 + 1;
+                        arrayList3 = arrayList;
+                        jSONArray = jSONArray3;
+                        i5 = i;
+                        w7dVar2 = w7dVar;
+                        arrayList2 = arrayList4;
+                    }
                 }
+                w7dVar = w7dVar2;
+                arrayList = arrayList5;
+                i = i5;
+                i4 = i6 + 1;
+                arrayList3 = arrayList;
+                jSONArray = jSONArray3;
+                i5 = i;
+                w7dVar2 = w7dVar;
+                arrayList2 = arrayList4;
             }
-        }
-        if (i3 == i2 && i2 > 0 && max < r1.length - 1 && Character.isWhitespace(y7dVar.a.charAt((iArr[max] + i2) - 1))) {
-            i3--;
-        }
-        return iArr[max] + i3;
-    }
-
-    @Override // android.text.Layout
-    public final int getParagraphDirection(int i) {
-        return 1;
-    }
-
-    @Override // android.text.Layout
-    public final float getPrimaryHorizontal(int i) {
-        int lineForOffset = getLineForOffset(i);
-        y7d y7dVar = this.a;
-        return y7dVar.g[lineForOffset][Math.max(0, Math.min(i - y7dVar.e[lineForOffset], r1.length - 1))];
-    }
-
-    @Override // android.text.Layout
-    public final float getSecondaryHorizontal(int i) {
-        return getPrimaryHorizontal(i);
-    }
-
-    @Override // android.text.Layout
-    public final void getSelectionPath(int i, int i2, Path path) {
-        Path path2;
-        path.reset();
-        if (i != i2) {
-            if (i2 < i) {
-                i2 = i;
-                i = i2;
-            }
-            int lineForOffset = getLineForOffset(i);
-            int lineForOffset2 = getLineForOffset(i2);
-            int i3 = lineForOffset;
-            while (i3 <= lineForOffset2) {
-                float primaryHorizontal = i3 == lineForOffset ? getPrimaryHorizontal(i) : getLineLeft(i3);
-                float primaryHorizontal2 = i3 == lineForOffset2 ? getPrimaryHorizontal(i2) : getLineRight(i3);
-                if (primaryHorizontal2 > primaryHorizontal) {
-                    path2 = path;
-                    path2.addRect(primaryHorizontal, getLineTop(i3), primaryHorizontal2, getLineTop(i3 + 1), Path.Direction.CW);
-                } else {
-                    path2 = path;
+            JSONArray jSONArray4 = jSONArray;
+            ArrayList arrayList6 = arrayList2;
+            ArrayList arrayList7 = arrayList3;
+            int i7 = i5;
+            if (arrayList7.isEmpty()) {
+                x7dVar = null;
+            } else {
+                StringBuilder sb3 = new StringBuilder();
+                int[] iArr = new int[arrayList7.size() + 1];
+                int[] iArr2 = new int[arrayList7.size() + 1];
+                float[][] fArr3 = new float[arrayList7.size()][];
+                int floor = (int) Math.floor(f10);
+                int floor2 = (int) Math.floor(f13);
+                int i8 = 0;
+                while (i8 < arrayList7.size()) {
+                    w7d w7dVar3 = (w7d) arrayList7.get(i8);
+                    iArr[i8] = sb3.length();
+                    StringBuilder sb4 = w7dVar3.d;
+                    ArrayList arrayList8 = w7dVar3.e;
+                    sb3.append((CharSequence) sb4);
+                    iArr2[i8] = Math.round(w7dVar3.a) - floor2;
+                    float[] fArr4 = new float[arrayList8.size() + 1];
+                    int i9 = 0;
+                    while (i9 < arrayList8.size()) {
+                        fArr4[i9] = ((Float) arrayList8.get(i9)).floatValue() - floor;
+                        i9++;
+                        sb3 = sb3;
+                    }
+                    fArr4[arrayList8.size()] = w7dVar3.c - floor;
+                    fArr3[i8] = fArr4;
+                    i8++;
+                    sb3 = sb3;
                 }
-                i3++;
-                path = path2;
+                StringBuilder sb5 = sb3;
+                iArr[arrayList7.size()] = sb5.length();
+                iArr2[arrayList7.size()] = Math.round(f12) - floor2;
+                for (int i10 = 1; i10 < arrayList7.size(); i10++) {
+                    iArr2[i10] = Math.max(iArr2[i10 - 1], iArr2[i10]);
+                }
+                String sb6 = sb5.toString();
+                int ceil = ((int) Math.ceil(f11)) - floor;
+                int i11 = iArr2[arrayList7.size()];
+                x7dVar = new x7d(sb6, floor, floor2, ceil, iArr, iArr2, fArr3);
             }
+            arrayList2 = arrayList6;
+            if (x7dVar != null) {
+                arrayList2.add(x7dVar);
+            }
+            jSONArray = jSONArray4;
+            i4 = i7;
+            i3 = 0;
         }
-    }
-
-    @Override // android.text.Layout
-    public final int getTopPadding() {
-        return 0;
-    }
-
-    @Override // android.text.Layout
-    public final boolean isRtlCharAt(int i) {
-        return false;
-    }
-
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas, Path path, Paint paint, int i) {
-    }
-
-    @Override // android.text.Layout
-    public final void draw(Canvas canvas) {
+        if (arrayList2.isEmpty()) {
+            return null;
+        }
+        return new z7d(arrayList2);
     }
 }

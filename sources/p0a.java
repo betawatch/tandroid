@@ -1,29 +1,24 @@
 // default package
 
-import j$.util.Objects;
+import android.app.Activity;
+import android.content.Intent;
+import android.os.Build;
+import android.os.Bundle;
+import org.telegram.messenger.GoogleVoiceClientService;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class p0a {
-    public static final p0a b;
-    public final vs5 a;
-
-    static {
-        v59 v59Var = new v59((byte) 7);
-        v59Var.b = vs5.p(2, 1, 5);
-        b = new p0a(v59Var);
-    }
-
-    public p0a(v59 v59Var) {
-        this.a = (vs5) v59Var.b;
-    }
-
-    public final boolean equals(Object obj) {
-        return (obj instanceof p0a) && this.a.equals(((p0a) obj).a);
-    }
-
-    public final int hashCode() {
-        Boolean bool = Boolean.TRUE;
-        return Objects.hash(this.a, null, null, bool, bool, bool, bool, bool);
+public abstract class p0a extends Activity {
+    @Override // android.app.Activity
+    public final void onCreate(Bundle bundle) {
+        super.onCreate(bundle);
+        Intent intent = new Intent(this, (Class<?>) GoogleVoiceClientService.class);
+        intent.putExtra("SearchActionVerificationClientExtraIntent", getIntent());
+        if (Build.VERSION.SDK_INT >= 26) {
+            startForegroundService(intent);
+        } else {
+            startService(intent);
+        }
+        finish();
     }
 }

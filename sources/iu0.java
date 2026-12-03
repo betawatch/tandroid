@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class iu0 {
     public static volatile iu0[] m = new iu0[4];
@@ -99,14 +99,14 @@ public final class iu0 {
         return gu0Var2;
     }
 
-    public final void f(Context context, long j, long j2, qic qicVar) {
+    public final void f(Context context, long j, long j2, pic picVar) {
         fu0 fu0Var = (fu0) this.g.get(Long.valueOf(j));
         byte b = 0;
         if (fu0Var != null) {
             ArrayList arrayList = fu0Var.e;
             for (int i = 0; i < arrayList.size(); i++) {
                 if (!((TL_payments.connectedBotStarRef) arrayList.get(i)).revoked && ((TL_payments.connectedBotStarRef) arrayList.get(i)).bot_id == j2) {
-                    qicVar.a((TL_payments.connectedBotStarRef) arrayList.get(i));
+                    picVar.a((TL_payments.connectedBotStarRef) arrayList.get(i));
                     return;
                 }
             }
@@ -114,9 +114,9 @@ public final class iu0 {
         pd pdVar = new pd(3, null, context);
         TL_payments.getConnectedStarRefBot getconnectedstarrefbot = new TL_payments.getConnectedStarRefBot();
         int i2 = this.a;
-        getconnectedstarrefbot.peer = zg7.s1(i2).j1(j);
-        getconnectedstarrefbot.bot = zg7.s1(i2).o1(j2);
-        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(getconnectedstarrefbot, new du0((Object) this, (Object) pdVar, j2, (Object) qicVar, (byte) 0));
+        getconnectedstarrefbot.peer = yg7.s1(i2).j1(j);
+        getconnectedstarrefbot.bot = yg7.s1(i2).o1(j2);
+        int sendRequest = ConnectionsManager.getInstance(i2).sendRequest(getconnectedstarrefbot, new du0((Object) this, (Object) pdVar, j2, (Object) picVar, (byte) 0));
         pdVar.j0 = true;
         pdVar.setOnCancelListener(new eu0(this, sendRequest, b));
         pdVar.q(200L);
@@ -129,9 +129,9 @@ public final class iu0 {
             return tL_payments_starsRevenueStats;
         }
         TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
-        tL_payments_getStarsRevenueStats.dark = xtb.I.o();
+        tL_payments_getStarsRevenueStats.dark = wtb.I.o();
         int i = this.a;
-        tL_payments_getStarsRevenueStats.peer = zg7.s1(i).j1(j);
+        tL_payments_getStarsRevenueStats.peer = yg7.s1(i).j1(j);
         ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new zt0(this, j, (byte) 0));
         return tL_payments_starsRevenueStats;
     }
@@ -155,10 +155,10 @@ public final class iu0 {
         TLRPC.TL_payments_getStarsRevenueStats tL_payments_getStarsRevenueStats = new TLRPC.TL_payments_getStarsRevenueStats();
         byte b = 1;
         tL_payments_getStarsRevenueStats.ton = true;
-        tL_payments_getStarsRevenueStats.dark = xtb.I.o();
+        tL_payments_getStarsRevenueStats.dark = wtb.I.o();
         int i = this.a;
-        tL_payments_getStarsRevenueStats.peer = zg7.s1(i).j1(j);
-        TLRPC.ChatFull N0 = zg7.s1(i).N0(-j);
+        tL_payments_getStarsRevenueStats.peer = yg7.s1(i).j1(j);
+        TLRPC.ChatFull N0 = yg7.s1(i).N0(-j);
         ConnectionsManager.getInstance(i).sendRequest(tL_payments_getStarsRevenueStats, new zt0(this, j, b), null, null, 0, N0 != null ? N0.stats_dc : ConnectionsManager.DEFAULT_DATACENTER_ID, 1, true);
         return tL_payments_starsRevenueStats;
     }
@@ -219,7 +219,7 @@ public final class iu0 {
         zArr[i] = true;
         TL_stars.TL_payments_getStarsTransactions tL_payments_getStarsTransactions = new TL_stars.TL_payments_getStarsTransactions();
         int i2 = this.a;
-        tL_payments_getStarsTransactions.peer = zg7.s1(i2).j1(j);
+        tL_payments_getStarsTransactions.peer = yg7.s1(i2).j1(j);
         tL_payments_getStarsTransactions.inbound = i == 1;
         tL_payments_getStarsTransactions.outbound = i == 2;
         String str = k.c[i];
@@ -236,7 +236,7 @@ public final class iu0 {
             TLRPC.TL_payments_starsRevenueStats h = h(n2, true);
             if (h != null) {
                 h.status = tL_updateStarsRevenueStatus.status;
-                es7.f(this.a).k(es7.D3, Long.valueOf(n2));
+                ds7.f(this.a).k(ds7.D3, Long.valueOf(n2));
             }
             l(n2);
             return;

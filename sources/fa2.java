@@ -8,21 +8,21 @@ import java.util.LinkedHashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class fa2 extends y6a {
+public final class fa2 extends x6a {
     public boolean f2;
     public final /* synthetic */ ha2 g2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fa2(ha2 ha2Var, ha2 ha2Var2, Activity activity, stb stbVar, int i) {
-        super(ha2Var2, activity, false, null, 6, false, stbVar, 16, i);
+    public fa2(ha2 ha2Var, ha2 ha2Var2, Activity activity, rtb rtbVar, int i) {
+        super(ha2Var2, activity, false, null, 6, false, rtbVar, 16, i);
         this.g2 = ha2Var;
         this.f2 = true;
         setDrawBackground(false);
     }
 
-    @Override // y6a
+    @Override // x6a
     public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
         ha2 ha2Var = this.g2;
         int i = ha2Var.O;
@@ -38,16 +38,16 @@ public final class fa2 extends y6a {
             return;
         }
         if (linkedHashMap.size() - (linkedHashMap.containsKey(-1L) ? 1 : 0) >= i) {
-            b41.b0(ha2Var).t(pf6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
+            b41.b0(ha2Var).t(of6.G(i, "ReactionMaxCountError", new Object[0]), null).j();
             return;
         }
         try {
             int editTextSelectionEnd = ha2Var.h.getEditTextSelectionEnd();
             SpannableString spannableString = new SpannableString("b");
-            om e = ia9.e(document, l, ha2Var.h.getFontMetricsInt());
+            om e = ha9.e(document, l, ha2Var.h.getFontMetricsInt());
             e.cacheType = dm.f();
             e.setAdded();
-            arrayList.add(zze.b(editTextSelectionEnd, 0, arrayList.size()), l);
+            arrayList.add(yze.b(editTextSelectionEnd, 0, arrayList.size()), l);
             linkedHashMap.put(l, e);
             spannableString.setSpan(e, 0, spannableString.length(), 33);
             ha2Var.h.getText().insert(editTextSelectionEnd, spannableString);
@@ -56,11 +56,11 @@ public final class fa2 extends y6a {
             ha2Var.e0(true);
             ha2Var.c0(e);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
-    @Override // y6a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // x6a, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         if (this.f2) {

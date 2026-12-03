@@ -1,26 +1,77 @@
 // default package
 
-import android.util.LruCache;
-import java.util.ArrayList;
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lmf extends LruCache {
-    public final /* synthetic */ yx6 a;
+public final class lmf {
+    public final int a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
+    public final byte c;
+    public final Bundle d;
+    public final /* synthetic */ byte e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lmf(yx6 yx6Var) {
-        super(20);
-        this.a = yx6Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public lmf(int i, int i2, Bundle bundle, byte b) {
+        this.e = b;
+        this.a = i;
+        this.c = i2;
+        this.d = bundle;
     }
 
-    @Override // android.util.LruCache
-    public final /* bridge */ /* synthetic */ void entryRemoved(boolean z, Object obj, Object obj2, Object obj3) {
-        ArrayList arrayList = this.a.g;
-        Integer num = (Integer) obj;
-        if (z) {
-            v2f.h(arrayList);
-            arrayList.add(num);
+    public final boolean a() {
+        switch (this.e) {
+            case 0:
+                return true;
+            default:
+                return false;
         }
+    }
+
+    public final void b(Bundle bundle) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String lmfVar = toString();
+            String valueOf = String.valueOf(bundle);
+            StringBuilder sb = new StringBuilder(lmfVar.length() + 16 + valueOf.length());
+            sb.append("Finishing ");
+            sb.append(lmfVar);
+            sb.append(" with ");
+            sb.append(valueOf);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        this.b.setResult(bundle);
+    }
+
+    public final void c(s40 s40Var) {
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            String lmfVar = toString();
+            String obj = s40Var.toString();
+            StringBuilder sb = new StringBuilder(lmfVar.length() + 14 + obj.length());
+            sb.append("Failing ");
+            sb.append(lmfVar);
+            sb.append(" with ");
+            sb.append(obj);
+            Log.d("MessengerIpcClient", sb.toString());
+        }
+        this.b.setException(s40Var);
+    }
+
+    public final String toString() {
+        byte b = this.c;
+        int length = String.valueOf((int) b).length();
+        int i = this.a;
+        int length2 = String.valueOf(i).length();
+        boolean a = a();
+        StringBuilder sb = new StringBuilder(length + 19 + length2 + 8 + String.valueOf(a).length() + 1);
+        sb.append("Request { what=");
+        sb.append((int) b);
+        sb.append(" id=");
+        sb.append(i);
+        sb.append(" oneWay=");
+        sb.append(a);
+        sb.append("}");
+        return sb.toString();
     }
 }

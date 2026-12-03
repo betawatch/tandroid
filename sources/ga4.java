@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public interface ga4 extends y83 {
-    void b(int i, int i2, byte[] bArr);
+public interface ga4 {
+    public static final qdf v = new qdf((byte) 19);
 
-    boolean c(byte[] bArr, int i, int i2, boolean z);
+    void B();
 
-    boolean d(byte[] bArr, int i, int i2, boolean z);
+    u7c e0(int i, int i2);
 
-    long e();
-
-    void g(int i);
-
-    long getLength();
-
-    long getPosition();
-
-    void h();
-
-    void n(int i);
-
-    void readFully(byte[] bArr, int i, int i2);
+    void m0(j4a j4aVar);
 }

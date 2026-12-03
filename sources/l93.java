@@ -3,7 +3,7 @@
 import android.net.Uri;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class l93 {
     public Uri a;
@@ -16,7 +16,7 @@ public final class l93 {
     public byte h;
 
     public final m93 a() {
-        w2f.l(this.a, "The uri must be set.");
+        v2f.l(this.a, "The uri must be set.");
         return new m93(this.a, this.b, this.c, this.d, this.e, this.f, this.g, this.h);
     }
 }

@@ -7,31 +7,31 @@ import java.util.Iterator;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zx implements Runnable {
     public static Handler f;
-    public final /* synthetic */ ffd e;
+    public final /* synthetic */ efd e;
     public volatile int b = 1;
     public final AtomicBoolean c = new AtomicBoolean();
     public final AtomicBoolean d = new AtomicBoolean();
-    public final zk7 a = new zk7(this, new yk7(this, 0));
+    public final yk7 a = new yk7(this, new xk7(this, 0));
 
-    public zx(ffd ffdVar) {
-        this.e = ffdVar;
+    public zx(efd efdVar) {
+        this.e = efdVar;
     }
 
     public final void a() {
-        ffd ffdVar = this.e;
-        Iterator it = ffdVar.j.iterator();
+        efd efdVar = this.e;
+        Iterator it = efdVar.j.iterator();
         int i = 0;
         while (it.hasNext()) {
-            if (((w35) it.next()).a(ffdVar)) {
+            if (((v35) it.next()).a(efdVar)) {
                 i++;
             }
         }
         try {
-            ffdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
+            efdVar.i.tryAcquire(i, 5L, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             Log.i("GACSignInLoader", "Unexpected InterruptedException", e);
             Thread.currentThread().interrupt();
@@ -47,7 +47,7 @@ public final class zx implements Runnable {
                 f = handler;
             }
         }
-        handler.post(new dxd((Object) this, obj, false, (byte) 7));
+        handler.post(new cxd((Object) this, obj, false, (byte) 7));
     }
 
     @Override // java.lang.Runnable

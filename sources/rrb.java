@@ -1,6 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.content.Context;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class rrb extends nrb {
+public final class rrb extends FrameLayout {
+    public final TextView a;
+    public final TextView b;
+
+    public rrb(Context context) {
+        super(context);
+        setWillNotDraw(false);
+        TextView textView = new TextView(context);
+        this.a = textView;
+        np8.w(textView, 1, 16.0f, 1, 1);
+        textView.setSingleLine(true);
+        TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
+        textView.setEllipsize(truncateAt);
+        textView.setGravity((of6.a0 ? 5 : 3) | 16);
+        addView(textView, sye.d(-2, -1.0f, (of6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        TextView textView2 = new TextView(context);
+        this.b = textView2;
+        textView2.setTextSize(1, 16.0f);
+        textView2.setTypeface(ol.o());
+        textView2.setLines(1);
+        textView2.setMaxLines(1);
+        textView2.setSingleLine(true);
+        textView2.setEllipsize(truncateAt);
+        textView2.setGravity((of6.a0 ? 3 : 5) | 16);
+        addView(textView2, sye.d(-2, -1.0f, (of6.a0 ? 3 : 5) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+    }
+
+    public final void a(String str, String str2, boolean z) {
+        TextView textView = this.a;
+        textView.setText(str);
+        TextView textView2 = this.b;
+        if (str2 != null) {
+            textView2.setText(str2);
+            textView2.setVisibility(0);
+        } else {
+            textView2.setVisibility(4);
+        }
+        if (z) {
+            int i = wtb.G6;
+            setTag(Integer.valueOf(i));
+            uub.X(textView, i, null);
+            uub.X(textView2, i, null);
+            textView.setTypeface(ol.o());
+            textView2.setTypeface(ol.o());
+        } else {
+            int i2 = wtb.z6;
+            setTag(Integer.valueOf(i2));
+            uub.X(textView, i2, null);
+            uub.X(textView2, i2, null);
+            Typeface typeface = Typeface.DEFAULT;
+            textView.setTypeface(typeface);
+            textView2.setTypeface(typeface);
+        }
+        requestLayout();
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(40.0f));
+        int measuredWidth = ((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight()) - ol.M(34.0f);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(measuredWidth / 2, TLObject.FLAG_31);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
+        TextView textView = this.b;
+        textView.measure(makeMeasureSpec, makeMeasureSpec2);
+        this.a.measure(View.MeasureSpec.makeMeasureSpec((measuredWidth - textView.getMeasuredWidth()) - ol.M(8.0f), TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30));
+    }
+
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
+    }
+
+    public void setTextValueColor(int i) {
+        this.b.setTextColor(i);
+    }
 }

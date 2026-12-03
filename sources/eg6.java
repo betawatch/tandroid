@@ -1,65 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.messenger.a;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class eg6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vg6 b;
+    public final /* synthetic */ ug6 b;
+    public final /* synthetic */ rn5 c;
 
-    public /* synthetic */ eg6(vg6 vg6Var, byte b) {
+    public /* synthetic */ eg6(ug6 ug6Var, rn5 rn5Var, byte b) {
         this.a = b;
-        this.b = vg6Var;
+        this.b = ug6Var;
+        this.c = rn5Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        byte b2 = 1;
-        vg6 vg6Var = this.b;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                vg6Var.u0();
-                break;
-            case 1:
-                nn5 nn5Var = vg6Var.G;
-                if (nn5Var != null) {
-                    vg6Var.F.h(nn5Var);
-                    vg6Var.G = null;
-                    break;
-                }
-                break;
-            case 2:
-                vg6Var.x0();
-                break;
-            case 3:
-                vg6Var.getLocationController().o(0, vg6Var.m0, true);
-                vg6Var.y = false;
-                break;
-            case 4:
-                h45 h45Var = vg6Var.F;
-                if (h45Var != null) {
-                    h45Var.n(ol.M(70.0f), 0, ol.M(70.0f), vg6Var.o0());
-                }
-                if (!vg6Var.O.getRadiusSet()) {
-                    double d = vg6Var.M;
-                    em4 em4Var = vg6Var.L;
-                    if (d > 0.0d) {
-                        em4Var.C(d);
-                    } else if (em4Var != null) {
-                        em4Var.A();
-                        vg6Var.L = null;
+                ug6 ug6Var = this.b;
+                rn5 rn5Var = this.c;
+                if (ug6Var.H != null && ug6Var.getParentActivity() != null) {
+                    try {
+                        ((rn2) rn5Var).w();
+                        ((qaf) a.j()).initializeMaps(a.b);
+                        ((rn2) ug6Var.H).p(new sw(ug6Var, (byte) 9));
+                        ug6Var.x0 = true;
+                        if (ug6Var.y0) {
+                            ((rn2) ug6Var.H).A();
+                            break;
+                        }
+                    } catch (Exception e) {
+                        ue4.g(e, true);
+                        return;
                     }
                 }
-                vg6Var.O = null;
-                break;
-            case 5:
-                vg6Var.D0();
-                break;
-            case 6:
-                vg6Var.D0();
                 break;
             default:
-                ol.d3(new eg6(vg6Var, b2));
+                ug6 ug6Var2 = this.b;
+                rn5 rn5Var2 = this.c;
+                try {
+                    ((rn2) rn5Var2).w();
+                } catch (Exception unused) {
+                }
+                ol.d3(new eg6(ug6Var2, rn5Var2, (byte) 0));
                 break;
         }
     }

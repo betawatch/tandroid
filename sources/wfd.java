@@ -1,107 +1,42 @@
 // default package
 
-import android.app.Activity;
-import android.app.Fragment;
-import android.content.Intent;
 import android.os.Bundle;
-import java.io.FileDescriptor;
-import java.io.PrintWriter;
-import java.util.Iterator;
-import java.util.Map;
-import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class wfd extends Fragment implements d76 {
-    public static final WeakHashMap b = new WeakHashMap();
-    public final vj8 a = new vj8();
+public abstract class wfd {
+    public Boolean a;
+    public boolean b;
+    public final /* synthetic */ fh0 c;
+    public final int d;
+    public final Bundle e;
+    public final /* synthetic */ fh0 f;
 
-    @Override // d76
-    public final void a(String str, z66 z66Var) {
-        this.a.a(str, z66Var);
+    public wfd(fh0 fh0Var, int i, Bundle bundle) {
+        this.f = fh0Var;
+        Boolean bool = Boolean.TRUE;
+        this.c = fh0Var;
+        this.a = bool;
+        this.b = false;
+        this.d = i;
+        this.e = bundle;
     }
 
-    @Override // d76
-    public final z66 b(Class cls, String str) {
-        return (z66) cls.cast(((Map) this.a.b).get(str));
-    }
+    public abstract boolean a();
 
-    @Override // android.app.Fragment
-    public final void dump(String str, FileDescriptor fileDescriptor, PrintWriter printWriter, String[] strArr) {
-        super.dump(str, fileDescriptor, printWriter, strArr);
-        Iterator it = ((Map) this.a.b).values().iterator();
-        while (it.hasNext()) {
-            ((z66) it.next()).dump(str, fileDescriptor, printWriter, strArr);
+    public abstract void b(ru2 ru2Var);
+
+    public final void c() {
+        d();
+        fh0 fh0Var = this.c;
+        synchronized (fh0Var.q) {
+            fh0Var.q.remove(this);
         }
     }
 
-    @Override // d76
-    public final Activity e() {
-        return getActivity();
-    }
-
-    @Override // android.app.Fragment
-    public final void onActivityResult(int i, int i2, Intent intent) {
-        super.onActivityResult(i, i2, intent);
-        Iterator it = ((Map) this.a.b).values().iterator();
-        while (it.hasNext()) {
-            ((z66) it.next()).onActivityResult(i, i2, intent);
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onCreate(Bundle bundle) {
-        super.onCreate(bundle);
-        this.a.b(bundle);
-    }
-
-    @Override // android.app.Fragment
-    public final void onDestroy() {
-        super.onDestroy();
-        vj8 vj8Var = this.a;
-        vj8Var.a = (byte) 5;
-        Iterator it = ((Map) vj8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((z66) it.next()).onDestroy();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onResume() {
-        super.onResume();
-        vj8 vj8Var = this.a;
-        vj8Var.a = (byte) 3;
-        Iterator it = ((Map) vj8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((z66) it.next()).onResume();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onSaveInstanceState(Bundle bundle) {
-        super.onSaveInstanceState(bundle);
-        this.a.c(bundle);
-    }
-
-    @Override // android.app.Fragment
-    public final void onStart() {
-        super.onStart();
-        vj8 vj8Var = this.a;
-        vj8Var.a = (byte) 2;
-        Iterator it = ((Map) vj8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((z66) it.next()).onStart();
-        }
-    }
-
-    @Override // android.app.Fragment
-    public final void onStop() {
-        super.onStop();
-        vj8 vj8Var = this.a;
-        vj8Var.a = (byte) 4;
-        Iterator it = ((Map) vj8Var.b).values().iterator();
-        while (it.hasNext()) {
-            ((z66) it.next()).onStop();
+    public final void d() {
+        synchronized (this) {
+            this.a = null;
         }
     }
 }

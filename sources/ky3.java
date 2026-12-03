@@ -3,29 +3,29 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ky3 extends r94 {
-    public final gsa X;
+    public final fsa X;
     public final /* synthetic */ ly3 Y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ky3(ly3 ly3Var) {
         super(100, true);
         this.Y = ly3Var;
-        this.X = new gsa();
+        this.X = new fsa();
         this.O = new as1(this, (byte) 3);
     }
 
     @Override // r94
-    public final gsa B1(int i) {
+    public final fsa B1(int i) {
         TLRPC.Document document;
         ArrayList<TLRPC.DocumentAttribute> arrayList;
         TLRPC.PhotoSize x;
         int i2;
         int i3;
-        gsa gsaVar = this.X;
-        gsaVar.c = false;
+        fsa fsaVar = this.X;
+        fsaVar.c = false;
         Object E = this.Y.c.E(i);
         if (E instanceof TLRPC.BotInlineResult) {
             TLRPC.BotInlineResult botInlineResult = (TLRPC.BotInlineResult) E;
@@ -43,33 +43,33 @@ public final class ky3 extends r94 {
             }
         } else {
             if (!(E instanceof TLRPC.Document)) {
-                gsaVar.c = true;
-                return gsaVar;
+                fsaVar.c = true;
+                return fsaVar;
             }
             document = (TLRPC.Document) E;
             arrayList = document.attributes;
         }
-        gsaVar.b = 100.0f;
-        gsaVar.a = 100.0f;
-        gsaVar.c = false;
-        if (document != null && (x = qe4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
-            gsaVar.a = i2;
-            gsaVar.b = i3;
+        fsaVar.b = 100.0f;
+        fsaVar.a = 100.0f;
+        fsaVar.c = false;
+        if (document != null && (x = pe4.x(document.thumbs, 90, false, null, false)) != null && (i2 = x.w) != 0 && (i3 = x.h) != 0) {
+            fsaVar.a = i2;
+            fsaVar.b = i3;
         }
         if (arrayList != null) {
             for (int i4 = 0; i4 < arrayList.size(); i4++) {
                 TLRPC.DocumentAttribute documentAttribute = arrayList.get(i4);
                 if ((documentAttribute instanceof TLRPC.TL_documentAttributeImageSize) || (documentAttribute instanceof TLRPC.TL_documentAttributeVideo)) {
-                    gsaVar.a = documentAttribute.w;
-                    gsaVar.b = documentAttribute.h;
+                    fsaVar.a = documentAttribute.w;
+                    fsaVar.b = documentAttribute.h;
                     break;
                 }
             }
         }
-        return gsaVar;
+        return fsaVar;
     }
 
-    @Override // ad9
+    @Override // zc9
     public final int z() {
         return A();
     }

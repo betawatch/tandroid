@@ -7,34 +7,34 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class bc extends FrameLayout {
     public final ImageView a;
     public final TextView b;
     public final TextView c;
 
-    public bc(stb stbVar, Context context, boolean z) {
+    public bc(rtb rtbVar, Context context, boolean z) {
         super(context);
         ImageView imageView = new ImageView(context);
         this.a = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int i = xtb.G6;
-        vub.s(imageView, i, stbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView, tye.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
+        int i = wtb.G6;
+        uub.s(imageView, i, rtbVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView, sye.d(24, 24.0f, 51, 20.0f, 11.46f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        addView(linearLayout, tye.d(-1, -2.0f, 23, 64.0f, z ? 2.0f : 9.8f, 24.0f, z ? 4.0f : 9.8f));
+        addView(linearLayout, sye.d(-1, -2.0f, 23, 64.0f, z ? 2.0f : 9.8f, 24.0f, z ? 4.0f : 9.8f));
         TextView textView = new TextView(context);
         this.b = textView;
-        vub.X(textView, i, stbVar);
+        uub.X(textView, i, rtbVar);
         textView.setTypeface(ol.o());
         textView.setTextSize(1, 14.0f);
-        TextView m = op8.m(linearLayout, textView, tye.t(-1, -2, 55, 0, 0, 0, 1), context);
+        TextView m = np8.m(linearLayout, textView, sye.t(-1, -2, 55, 0, 0, 0, 1), context);
         this.c = m;
-        vub.X(m, xtb.z6, stbVar);
+        uub.X(m, wtb.z6, rtbVar);
         m.setTextSize(1, 14.0f);
-        linearLayout.addView(m, tye.t(-1, -2, 55, 0, 0, 0, 0));
+        linearLayout.addView(m, sye.t(-1, -2, 55, 0, 0, 0, 0));
     }
 
     public final void a(int i, CharSequence charSequence, CharSequence charSequence2) {

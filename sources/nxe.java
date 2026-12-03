@@ -1,15 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nxe {
-    public final x7f a;
-    public final cxe b;
-    public final fwe c;
-
-    public /* synthetic */ nxe(nyd nydVar) {
-        this.a = (x7f) nydVar.b;
-        this.b = (cxe) nydVar.c;
-        this.c = (fwe) nydVar.d;
+public abstract class nxe {
+    public static onc a(Class cls) {
+        try {
+            Object newInstance = cls.getDeclaredConstructor(null).newInstance(null);
+            newInstance.getClass();
+            return (onc) newInstance;
+        } catch (IllegalAccessException e) {
+            cx9.f("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            cx9.f("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            cx9.f("Cannot create an instance of ", cls, e3);
+            return null;
+        }
     }
 }

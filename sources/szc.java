@@ -1,151 +1,219 @@
 // default package
 
+import android.animation.ValueAnimator;
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.ShapeDrawable;
-import android.text.TextUtils;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class szc extends FrameLayout {
-    public final stb a;
-    public final FrameLayout b;
-    public final oc0 c;
-    public final af0 d;
-    public ShapeDrawable e;
-    public final TextView f;
-    public final rzc h;
-    public final ImageView n;
-    public TLRPC.User r;
-    public String s;
+    public boolean E;
+    public boolean F;
+    public final View a;
+    public final EditTextBoldCursor b;
+    public final View c;
+    public final rtb d;
+    public final jvc e;
+    public final jvc f;
+    public final Paint h;
+    public final TextPaint n;
+    public final RectF r;
+    public ValueAnimator s;
+    public float w;
+    public float x;
+    public gm0 y;
 
-    public szc(stb stbVar, Context context, Runnable runnable, Runnable runnable2) {
+    public szc(Context context, View view, rtb rtbVar, jvc jvcVar, jvc jvcVar2, jvc jvcVar3) {
         super(context);
-        this.c = new oc0((stb) null);
-        this.a = stbVar;
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        frameLayout.setDuplicateParentStateEnabled(true);
-        frameLayout.setPivotX(0.0f);
-        frameLayout.setPivotY(0.0f);
-        addView(frameLayout, tye.c(-1.0f, -1));
-        int i = xtb.a7;
-        int v0 = xtb.v0(i, stbVar);
-        int v02 = xtb.v0(i, stbVar);
-        int i2 = xtb.i6;
-        eg0 Z = xtb.Z(v0, xtb.v(v02, xtb.v0(i2, stbVar)), ol.M(32.0f), ol.M(32.0f));
-        rub M = vub.M(i);
-        rub p = vub.p(i, i2);
-        frameLayout.setBackground(Z);
-        vub.j(frameLayout, Z, M, p, stbVar);
-        e5f.b(this, 0.02f, 1.2f);
-        af0 af0Var = new af0(context);
-        this.d = af0Var;
-        af0Var.setRoundRadius(ol.M(18.0f));
-        frameLayout.addView(af0Var, tye.d(34, 34.0f, 19, 15.0f, 0.0f, 0.0f, 0.0f));
-        TextView textView = new TextView(context);
-        this.f = textView;
-        textView.setTextSize(1, 14.0f);
-        vub.X(textView, xtb.G6, stbVar);
-        textView.setSingleLine();
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setTypeface(ol.o());
-        frameLayout.addView(textView, tye.d(-1, -2.0f, 51, 60.0f, 7.0f, 52.0f, 0.0f));
-        rzc rzcVar = new rzc(this, context);
-        this.h = rzcVar;
-        frameLayout.addView(rzcVar, tye.d(-1, -2.0f, 51, 60.0f, 26.0f, 52.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.n = imageView;
-        imageView.setImageResource(R.drawable.msg2_help);
-        vub.s(imageView, xtb.D6, stbVar, PorterDuff.Mode.SRC_IN);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setScaleX(0.9f);
-        imageView.setScaleY(0.9f);
-        frameLayout.addView(imageView, tye.d(24, 24.0f, 21, 0.0f, 0.0f, 14.0f, 0.0f));
-        setOnClickListener(new jg((Object) this, (Object) stbVar, (Object) runnable, (Object) runnable2, (byte) 20));
+        this.h = new Paint(1);
+        this.n = new TextPaint(1);
+        this.r = new RectF();
+        this.x = 1.0f;
+        this.a = view;
+        this.d = rtbVar;
+        this.e = jvcVar;
+        this.f = jvcVar3;
+        setWillNotDraw(false);
+        addView(view, sye.e(-2, 40, 51));
+        EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
+        this.b = editTextBoldCursor;
+        editTextBoldCursor.setSingleLine(true);
+        editTextBoldCursor.setTextSize(15.0f);
+        int i = wtb.G6;
+        uub.X(editTextBoldCursor, i, rtbVar);
+        uub.D(editTextBoldCursor, wtb.H6, rtbVar);
+        uub.l(editTextBoldCursor, 30, i, rtbVar);
+        editTextBoldCursor.setHint(of6.M0(2131742643, null));
+        editTextBoldCursor.setBackground(null);
+        editTextBoldCursor.setPadding(0, 0, 0, 0);
+        editTextBoldCursor.setGravity(16);
+        editTextBoldCursor.setImeOptions(3);
+        editTextBoldCursor.setVisibility(4);
+        editTextBoldCursor.setEnabled(false);
+        editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 29));
+        editTextBoldCursor.addTextChangedListener(new ol6(jvcVar2, (byte) 25));
+        addView(editTextBoldCursor, sye.d(-1, 40.0f, 48, 40.0f, 0.0f, 44.0f, 0.0f));
+        View view2 = new View(context);
+        this.c = view2;
+        view2.setContentDescription(of6.M0(2131745551, null));
+        int i2 = wtb.i6;
+        Drawable f0 = wtb.f0(wtb.v0(i2, rtbVar), 1, -1);
+        qub M = uub.M(i2);
+        view2.setBackground(f0);
+        uub.j(view2, f0, null, M, rtbVar);
+        view2.setOnClickListener(new fya(this, (byte) 27));
+        addView(view2, sye.e(40, 40, 53));
     }
 
-    public final void a(String str, TLRPC.User user) {
-        TLRPC.User user2 = this.r;
-        boolean z = (user2 == null ? 0L : user2.id) != (user != null ? user.id : 0L);
-        this.r = user;
-        this.s = str;
-        setClickable(!TextUtils.isEmpty(str));
-        TLRPC.User user3 = this.r;
-        TextView textView = this.f;
-        ImageView imageView = this.n;
-        rzc rzcVar = this.h;
-        af0 af0Var = this.d;
-        if (user3 != null) {
-            setClickable(true);
-            setVisibility(0);
-            TLRPC.User user4 = this.r;
-            oc0 oc0Var = this.c;
-            oc0Var.q(user4);
-            af0Var.g(this.r, oc0Var);
-            textView.setText(mhc.r(this.r));
-            if (TextUtils.isEmpty(str)) {
-                rzcVar.c(null, z);
-                imageView.setVisibility(8);
-                return;
-            } else {
-                rzcVar.c(str, z);
-                imageView.setVisibility(0);
-                return;
-            }
+    public static float c(float f, float f2, float f3) {
+        float max = Math.max(0.0f, Math.min(1.0f, (f3 - f) / (f2 - f)));
+        return ttb.B(max, 2.0f, 3.0f, max * max);
+    }
+
+    public final void a() {
+        if (this.E) {
+            this.F = true;
+            EditTextBoldCursor editTextBoldCursor = this.b;
+            ol.u1(editTextBoldCursor);
+            editTextBoldCursor.clearFocus();
         }
-        if (TextUtils.isEmpty(str)) {
-            setClickable(false);
-            setVisibility(8);
-            rzcVar.c(null, true);
+    }
+
+    public final void b(boolean z) {
+        if (this.E == z) {
             return;
         }
-        setClickable(false);
-        setVisibility(0);
-        if (this.e == null) {
-            ShapeDrawable K = xtb.K(ol.M(34.0f), -1);
-            this.e = K;
-            vub.x(af0Var, K, xtb.Fi, this.a, PorterDuff.Mode.SRC_IN);
+        this.E = z;
+        this.F = false;
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            this.s = null;
+            valueAnimator.cancel();
         }
-        af0Var.setImageDrawable(new po2(this.e, getContext().getResources().getDrawable(R.drawable.menu_gram_24).mutate()));
-        textView.setText(pf6.M0(2131742735, null));
-        rzcVar.c(str, z);
-        imageView.setVisibility(8);
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        editTextBoldCursor.setEnabled(z);
+        editTextBoldCursor.setVisibility(0);
+        this.c.setContentDescription(of6.M0(z ? 2131751998 : 2131745551, null));
+        if (!z) {
+            ol.u1(editTextBoldCursor);
+            editTextBoldCursor.clearFocus();
+            editTextBoldCursor.setText("");
+        }
+        this.e.a(Boolean.valueOf(z));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.w, z ? 1.0f : 0.0f);
+        this.s = ofFloat;
+        ofFloat.setDuration(z ? 380L : 300L);
+        this.s.setInterpolator(j63.h);
+        this.a.setVisibility(0);
+        this.s.addUpdateListener(new s2c(this, (byte) 20));
+        this.s.addListener(new dyc(this, (byte) 1));
+        this.s.start();
     }
 
-    public float getContentBottom() {
-        FrameLayout frameLayout = this.b;
-        return (frameLayout.getScaleY() * (frameLayout.getHeight() - frameLayout.getPivotY())) + frameLayout.getPivotY() + frameLayout.getY();
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        ValueAnimator valueAnimator = this.s;
+        if (valueAnimator != null) {
+            this.s = null;
+            valueAnimator.cancel();
+        }
+        float f = this.E ? 1.0f : 0.0f;
+        this.w = f;
+        this.f.a(Float.valueOf(f));
+        float f2 = this.E ? 0.0f : 1.0f;
+        View view = this.a;
+        view.setAlpha(f2);
+        view.setScaleX(this.E ? 0.94f : 1.0f);
+        view.setVisibility(this.E ? 4 : 0);
+        float f3 = this.E ? 1.0f : 0.0f;
+        EditTextBoldCursor editTextBoldCursor = this.b;
+        editTextBoldCursor.setAlpha(f3);
+        editTextBoldCursor.setTranslationX(0.0f);
+        editTextBoldCursor.setVisibility(this.E ? 0 : 4);
+        super.onDetachedFromWindow();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        float measuredHeight = getMeasuredHeight();
-        FrameLayout frameLayout = this.b;
-        int round = Math.round((measuredHeight - (frameLayout.getScaleY() * frameLayout.getMeasuredHeight())) / 2.0f);
-        frameLayout.layout(0, round, frameLayout.getMeasuredWidth(), frameLayout.getMeasuredHeight() + round);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float max = Math.max(this.x, this.w);
+        if (max > 0.0f) {
+            if (max < 1.0f) {
+                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), Math.round(max * 255.0f));
+                float f = (max * 0.2f) + 0.8f;
+                float M = ol.M(40.0f) / 2.0f;
+                canvas.scale(f, f, getWidth() - M, M);
+            }
+            float M2 = ol.M(40.0f);
+            float f2 = M2 / 2.0f;
+            float width = getWidth() - f2;
+            float width2 = (1.0f - this.w) * (getWidth() - M2);
+            float width3 = getWidth();
+            RectF rectF = this.r;
+            rectF.set(width2, 0.0f, width3, M2);
+            gm0 gm0Var = this.y;
+            rtb rtbVar = this.d;
+            Paint paint = this.h;
+            if (gm0Var != null) {
+                gm0Var.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
+                this.y.draw(canvas);
+            } else {
+                paint.setStyle(Paint.Style.FILL);
+                paint.setColor(wtb.v0(wtb.d6, rtbVar));
+                canvas.drawRoundRect(rectF, f2, f2, paint);
+            }
+            paint.setColor(wtb.v0(wtb.G6, rtbVar));
+            paint.setStyle(Paint.Style.STROKE);
+            paint.setStrokeWidth(ol.M(1.9f));
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            float c = c(0.08f, 0.85f, this.w);
+            float f3 = 1.0f - c;
+            float M3 = ol.M(6.0f) * f3;
+            if (M3 > 0.3f) {
+                canvas.drawCircle(width - (ol.M(1.5f) * f3), f2 - (ol.M(1.5f) * f3), M3, paint);
+            }
+            float M4 = (ol.M(2.6f) * f3) - (ol.M(5.0f) * c);
+            float M5 = (ol.M(5.0f) * c) + (ol.M(6.5f) * f3);
+            canvas.drawLine(width + M4, M4 + f2, width + M5, M5 + f2, paint);
+            float M6 = ol.M(5.0f) * c;
+            if (M6 > 0.3f) {
+                canvas.drawLine(width + M6, f2 - M6, width - M6, f2 + M6, paint);
+            }
+            paint.setAlpha(Math.round(c(0.3f, 0.9f, this.w) * 255.0f));
+            float d = ((1.0f - this.w) * z00.d(80.0f, getWidth(), 0)) + ol.M(22.0f);
+            canvas.drawCircle(d - ol.M(1.0f), f2 - ol.M(1.0f), ol.M(5.0f), paint);
+            canvas.drawLine(ol.M(3.0f) + d, ol.M(3.0f) + f2, d + ol.M(7.0f), f2 + ol.M(7.0f), paint);
+            paint.setAlpha(ds7.d4);
+            if (max < 1.0f) {
+                canvas.restore();
+            }
+        }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
+        float M = ol.M(14.0f);
+        TextPaint textPaint = this.n;
+        textPaint.setTextSize(M);
+        textPaint.setTypeface(ol.o());
+        int M2 = ol.M(62.0f) + ((int) Math.ceil(textPaint.measureText(of6.M0(2131742540, null)))) + ((int) Math.ceil(textPaint.measureText(of6.M0(2131742807, null))));
+        int size = View.MeasureSpec.getSize(i);
+        int min = Math.min(M2, Math.max(0, size - ol.M(48.0f)));
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.a.getLayoutParams();
+        layoutParams.width = min;
+        layoutParams.leftMargin = Math.max(0, Math.min((size - min) / 2, (size - ol.M(48.0f)) - min));
         super.onMeasure(i, i2);
-        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) this.h.getLayoutParams();
-        int ceil = ((int) Math.ceil(r5.a())) + 1 + layoutParams.leftMargin + layoutParams.rightMargin;
-        setMeasuredDimension(View.resolveSize(Math.max(getMeasuredWidth(), ceil), i), getMeasuredHeight());
-        int max = Math.max(getMeasuredWidth(), ceil);
-        float measuredWidth = getMeasuredWidth() / max;
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(max, TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(getMeasuredHeight(), TLObject.FLAG_30);
-        FrameLayout frameLayout = this.b;
-        frameLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        frameLayout.setScaleX(measuredWidth);
-        frameLayout.setScaleY(measuredWidth);
+    }
+
+    @Override // android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.y || super.verifyDrawable(drawable);
     }
 }

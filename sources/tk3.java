@@ -4,7 +4,7 @@ import android.app.Activity;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class tk3 extends UndoView {
     public final /* synthetic */ rl3 k0;
@@ -50,7 +50,7 @@ public final class tk3 extends UndoView {
                 if (i2 >= 0) {
                     TLRPC.Dialog dialog = (TLRPC.Dialog) rl3Var.T1.remove(i2);
                     rl3Var.f0[0].d.f();
-                    ol.d3(new fj7(this, i2, dialog, (byte) 18));
+                    ol.d3(new ej7(this, i2, dialog, (byte) 18));
                 } else {
                     rl3Var.U4(false, true);
                 }

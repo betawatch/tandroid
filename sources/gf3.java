@@ -8,9 +8,9 @@ import j$.util.Objects;
 import java.util.ArrayList;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class gf3 extends a8c {
+public final class gf3 extends z7c {
     public static final gf3 F0 = new gf3(new ff3());
     public static final String G0;
     public static final String H0;
@@ -42,7 +42,7 @@ public final class gf3 extends a8c {
     public final boolean z0;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         G0 = "rs";
         H0 = "rt";
         I0 = "ru";
@@ -77,12 +77,12 @@ public final class gf3 extends a8c {
         this.E0 = ff3Var.R;
     }
 
-    @Override // a8c
-    public final z7c a() {
+    @Override // z7c
+    public final y7c a() {
         return new ff3(this);
     }
 
-    @Override // a8c
+    @Override // z7c
     public final Bundle c() {
         Bundle c = super.c();
         c.putBoolean(G0, this.w0);
@@ -118,13 +118,13 @@ public final class gf3 extends a8c {
             int keyAt = sparseArray2.keyAt(i);
             for (Map.Entry entry : ((Map) sparseArray2.valueAt(i)).entrySet()) {
                 if (entry.getValue() != null) {
-                    rkc.c();
+                    qkc.c();
                     return null;
                 }
-                arrayList2.add((s7c) entry.getKey());
+                arrayList2.add((r7c) entry.getKey());
                 arrayList.add(Integer.valueOf(keyAt));
             }
-            c.putIntArray(Q0, uwe.e(arrayList));
+            c.putIntArray(Q0, twe.e(arrayList));
             c.putParcelableArrayList(R0, c41.c(arrayList2, new n41((byte) 5)));
             SparseArray<? extends Parcelable> sparseArray3 = new SparseArray<>(sparseArray.size());
             if (sparseArray.size() > 0) {
@@ -137,7 +137,7 @@ public final class gf3 extends a8c {
         }
     }
 
-    @Override // a8c
+    @Override // z7c
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
@@ -163,8 +163,8 @@ public final class gf3 extends a8c {
                                         Map map2 = (Map) sparseArray.valueAt(indexOfKey);
                                         if (map2.size() == map.size()) {
                                             for (Map.Entry entry : map.entrySet()) {
-                                                s7c s7cVar = (s7c) entry.getKey();
-                                                if (map2.containsKey(s7cVar) && Objects.equals(entry.getValue(), map2.get(s7cVar))) {
+                                                r7c r7cVar = (r7c) entry.getKey();
+                                                if (map2.containsKey(r7cVar) && Objects.equals(entry.getValue(), map2.get(r7cVar))) {
                                                 }
                                             }
                                         }
@@ -185,7 +185,7 @@ public final class gf3 extends a8c {
         return false;
     }
 
-    @Override // a8c
+    @Override // z7c
     public final int hashCode() {
         return (((((((((((((((super.hashCode() + 31) * 31) + (this.w0 ? 1 : 0)) * 961) + (this.x0 ? 1 : 0)) * 961) + (this.y0 ? 1 : 0)) * 28629151) + (this.z0 ? 1 : 0)) * 31) + (this.A0 ? 1 : 0)) * 31) + (this.B0 ? 1 : 0)) * 961) + (this.C0 ? 1 : 0)) * 31;
     }

@@ -12,7 +12,7 @@ import android.widget.ImageView;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ey0 extends FrameLayout {
     public final nm a;
@@ -23,24 +23,24 @@ public final class ey0 extends FrameLayout {
     public boolean f;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ey0(int i, stb stbVar, Context context) {
+    public ey0(int i, rtb rtbVar, Context context) {
         super(context);
         this.f = false;
         this.d = i;
         if (i != 4) {
-            setBackgroundDrawable(xtb.K0(stbVar, false));
+            setBackgroundDrawable(wtb.K0(rtbVar, false));
         }
         ImageView imageView = new ImageView(context);
         this.b = imageView;
         ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
         imageView.setScaleType(scaleType);
-        vub.s(imageView, xtb.J5, stbVar, PorterDuff.Mode.MULTIPLY);
-        addView(imageView, tye.e(56, 48, (pf6.a0 ? 5 : 3) | 16));
+        uub.s(imageView, wtb.J5, rtbVar, PorterDuff.Mode.MULTIPLY);
+        addView(imageView, sye.e(56, 48, (of6.a0 ? 5 : 3) | 16));
         ImageView imageView2 = new ImageView(context);
         this.c = imageView2;
         imageView2.setScaleType(scaleType);
-        vub.s(imageView2, xtb.h7, stbVar, PorterDuff.Mode.SRC_IN);
-        addView(imageView2, tye.e(56, 48, (pf6.a0 ? 3 : 5) | 16));
+        uub.s(imageView2, wtb.h7, rtbVar, PorterDuff.Mode.SRC_IN);
+        addView(imageView2, sye.e(56, 48, (of6.a0 ? 3 : 5) | 16));
         nm nmVar = new nm(context);
         this.a = nmVar;
         nmVar.setLines(1);
@@ -48,26 +48,26 @@ public final class ey0 extends FrameLayout {
         nmVar.setGravity(1);
         nmVar.setEllipsize(TextUtils.TruncateAt.END);
         if (i == 0 || i == 4) {
-            vub.X(nmVar, xtb.j5, stbVar);
+            uub.X(nmVar, wtb.j5, rtbVar);
             nmVar.setTextSize(1, 16.0f);
-            addView(nmVar, tye.e(-2, -2, (pf6.a0 ? 5 : 3) | 16));
+            addView(nmVar, sye.e(-2, -2, (of6.a0 ? 5 : 3) | 16));
             return;
         }
         if (i == 1) {
             nmVar.setGravity(17);
-            vub.X(nmVar, xtb.j5, stbVar);
+            uub.X(nmVar, wtb.j5, rtbVar);
             nmVar.setTextSize(1, 14.0f);
             nmVar.setTypeface(ol.o());
-            addView(nmVar, tye.c(-1.0f, -1));
+            addView(nmVar, sye.c(-1.0f, -1));
             return;
         }
         if (i == 2) {
             nmVar.setGravity(17);
-            vub.X(nmVar, xtb.Ji, stbVar);
+            uub.X(nmVar, wtb.Ji, rtbVar);
             nmVar.setTextSize(1, 14.0f);
             nmVar.setTypeface(ol.o());
-            nmVar.setBackground(otb.e(xtb.v0(xtb.Fi, stbVar), 6.0f));
-            addView(nmVar, tye.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
+            nmVar.setBackground(ntb.e(wtb.v0(wtb.Fi, rtbVar), 6.0f));
+            addView(nmVar, sye.d(-1, -1.0f, 0, 16.0f, 16.0f, 16.0f, 16.0f));
         }
     }
 
@@ -86,12 +86,12 @@ public final class ey0 extends FrameLayout {
             imageView.setImageResource(i);
         }
         imageView.setVisibility(0);
-        boolean z2 = pf6.a0;
+        boolean z2 = of6.a0;
         if (z) {
-            nmVar.setPadding(ol.M(z2 ? 21.0f : 72.0f), 0, ol.M(pf6.a0 ? 72.0f : 21.0f), 0);
-            imageView.setPadding(pf6.a0 ? 0 : ol.M(5.0f), 0, pf6.a0 ? ol.M(5.0f) : 5, 0);
+            nmVar.setPadding(ol.M(z2 ? 21.0f : 72.0f), 0, ol.M(of6.a0 ? 72.0f : 21.0f), 0);
+            imageView.setPadding(of6.a0 ? 0 : ol.M(5.0f), 0, of6.a0 ? ol.M(5.0f) : 5, 0);
         } else {
-            nmVar.setPadding(ol.M(z2 ? 16.0f : 72.0f), 0, ol.M(pf6.a0 ? 72.0f : 16.0f), 0);
+            nmVar.setPadding(ol.M(z2 ? 16.0f : 72.0f), 0, ol.M(of6.a0 ? 72.0f : 16.0f), 0);
             imageView.setPadding(0, 0, 0, 0);
         }
     }

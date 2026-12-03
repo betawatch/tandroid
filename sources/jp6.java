@@ -1,50 +1,23 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jp6 extends qr4 {
-    public static final Object h = new Object();
-    public final Object f;
-    public final Object g;
+public final class jp6 extends wxb {
+    public final bx6 e;
 
-    public jp6(xxb xxbVar, Object obj, Object obj2) {
-        super(xxbVar);
-        this.f = obj;
-        this.g = obj2;
+    public jp6(bx6 bx6Var) {
+        this.e = bx6Var;
     }
 
-    @Override // qr4, xxb
-    public final int b(Object obj) {
-        Object obj2;
-        if (h == obj && (obj2 = this.g) != null) {
-            obj = obj2;
-        }
-        return this.e.b(obj);
+    @Override // wxb
+    public final vxb m(int i, vxb vxbVar, long j) {
+        vxbVar.b(vxb.p, this.e, null, -9223372036854775807L, -9223372036854775807L, -9223372036854775807L, false, true, null, 0L, -9223372036854775807L, 0, 0, 0L);
+        vxbVar.j = true;
+        return vxbVar;
     }
 
-    @Override // qr4, xxb
-    public final uxb f(int i, uxb uxbVar, boolean z) {
-        this.e.f(i, uxbVar, z);
-        if (Objects.equals(uxbVar.b, this.g) && z) {
-            uxbVar.b = h;
-        }
-        return uxbVar;
-    }
-
-    @Override // qr4, xxb
-    public final Object l(int i) {
-        Object l = this.e.l(i);
-        return Objects.equals(l, this.g) ? h : l;
-    }
-
-    @Override // qr4, xxb
-    public final wxb m(int i, wxb wxbVar, long j) {
-        this.e.m(i, wxbVar, j);
-        if (Objects.equals(wxbVar.a, this.f)) {
-            wxbVar.a = wxb.p;
-        }
-        return wxbVar;
+    @Override // wxb
+    public final int o() {
+        return 1;
     }
 }

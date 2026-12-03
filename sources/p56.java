@@ -1,25 +1,42 @@
 // default package
 
 import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class p56 implements df2 {
-    public final /* synthetic */ rl3 a;
-    public final /* synthetic */ int b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class p56 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ q56 b;
+    public final /* synthetic */ k5 c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ e e;
 
-    public p56(rl3 rl3Var, int i) {
-        this.a = rl3Var;
-        this.b = i;
+    public /* synthetic */ p56(q56 q56Var, k5 k5Var, long j, e eVar, byte b) {
+        this.a = b;
+        this.b = q56Var;
+        this.c = k5Var;
+        this.d = j;
+        this.e = eVar;
     }
 
-    @Override // df2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        this.a.removeSelfFromStack();
-        es7.f(this.b).k(es7.s, new Object[0]);
-    }
-
-    @Override // df2
-    public final void a(TLRPC.User user) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
+            case 0:
+                ol.d3(new p56(this.b, this.c, this.d, this.e, (byte) 1));
+                break;
+            default:
+                k5 k5Var = this.c;
+                int i = k5Var.a;
+                yg7 s1 = yg7.s1(i);
+                long j = this.d;
+                long j2 = -j;
+                le2 g1 = s1.g1(j2, false, null);
+                TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(j2));
+                yg7.s1(i).j1(j);
+                arc.l(M0, null, false, Boolean.valueOf(g1 == null || !g1.b.rtmp_stream), this.b.h, this.e, k5Var);
+                break;
+        }
     }
 }

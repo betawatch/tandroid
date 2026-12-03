@@ -1,77 +1,11 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageManager;
-import android.net.Uri;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLObject;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class t35 {
-    public static final int a;
-    public static final t35 b;
+public interface t35 {
+    void onConnected(Bundle bundle);
 
-    static {
-        int i = m45.e;
-        a = 12451000;
-        b = new t35();
-    }
-
-    public Intent a(int i, Context context, String str) {
-        if (i != 1 && i != 2) {
-            if (i != 3) {
-                return null;
-            }
-            Uri fromParts = Uri.fromParts("package", "com.google.android.gms", null);
-            Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-            intent.setData(fromParts);
-            return intent;
-        }
-        if (context != null && ape.a(context)) {
-            Intent intent2 = new Intent("com.google.android.clockwork.home.UPDATE_ANDROID_WEAR_ACTION");
-            intent2.setPackage("com.google.android.wearable.app");
-            return intent2;
-        }
-        StringBuilder sb = new StringBuilder("gcore_");
-        sb.append(a);
-        sb.append("-");
-        if (!TextUtils.isEmpty(str)) {
-            sb.append(str);
-        }
-        sb.append("-");
-        if (context != null) {
-            sb.append(context.getPackageName());
-        }
-        sb.append("-");
-        if (context != null) {
-            try {
-                sb.append(aad.a(context).c(0, context.getPackageName()).versionCode);
-            } catch (PackageManager.NameNotFoundException unused) {
-            }
-        }
-        String sb2 = sb.toString();
-        Intent intent3 = new Intent("android.intent.action.VIEW");
-        Uri.Builder appendQueryParameter = Uri.parse("market://details").buildUpon().appendQueryParameter("id", "com.google.android.gms");
-        if (!TextUtils.isEmpty(sb2)) {
-            appendQueryParameter.appendQueryParameter("pcampaignid", sb2);
-        }
-        intent3.setData(appendQueryParameter.build());
-        intent3.setPackage("com.android.vending");
-        intent3.addFlags(TLObject.FLAG_19);
-        return intent3;
-    }
-
-    public int b(Context context) {
-        return c(context, a);
-    }
-
-    public final int c(Context context, int i) {
-        int c = m45.c(context, i);
-        if (c != 18 ? c == 1 ? m45.d(context) : false : true) {
-            return 18;
-        }
-        return c;
-    }
+    void onConnectionSuspended(int i);
 }

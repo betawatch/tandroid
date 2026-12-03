@@ -8,7 +8,7 @@ import android.graphics.Path;
 import android.text.TextPaint;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ur3 extends mg0 {
     @Override // mg0
@@ -16,7 +16,7 @@ public final class ur3 extends mg0 {
         if (mg0.C1) {
             ArrayList arrayList = this.d;
             int i = 0;
-            if (((m86) arrayList.get(0)).n) {
+            if (((l86) arrayList.get(0)).n) {
                 super.K();
                 return;
             }
@@ -25,9 +25,9 @@ public final class ur3 extends mg0 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                m86 m86Var = (m86) obj;
-                if (m86Var.n) {
-                    long j2 = m86Var.a.e;
+                l86 l86Var = (l86) obj;
+                if (l86Var.n) {
+                    long j2 = l86Var.a.e;
                     if (j2 > j) {
                         j = j2;
                     }
@@ -63,8 +63,8 @@ public final class ur3 extends mg0 {
     }
 
     @Override // mg0
-    public final m86 h(ol1 ol1Var) {
-        return new m86(ol1Var, false, this.X0);
+    public final l86 h(ol1 ol1Var) {
+        return new l86(ol1Var, false, this.X0);
     }
 
     @Override // mg0
@@ -86,16 +86,16 @@ public final class ur3 extends mg0 {
         if (this.i0 != null) {
             int i7 = 0;
             while (i7 < size) {
-                m86 m86Var = (m86) arrayList3.get(i7);
-                boolean z2 = m86Var.n;
-                float[] fArr = m86Var.l;
-                Paint paint = m86Var.b;
+                l86 l86Var = (l86) arrayList3.get(i7);
+                boolean z2 = l86Var.n;
+                float[] fArr = l86Var.l;
+                Paint paint = l86Var.b;
                 float f2 = 0.0f;
-                if (z2 || m86Var.o != 0.0f) {
-                    m86Var.e.reset();
+                if (z2 || l86Var.o != 0.0f) {
+                    l86Var.e.reset();
                     int length = ((tr3) this.i0).b.length;
-                    long[] jArr = m86Var.a.a;
-                    m86Var.f.reset();
+                    long[] jArr = l86Var.a.a;
+                    l86Var.f.reset();
                     int i8 = 0;
                     int i9 = 0;
                     while (true) {
@@ -139,7 +139,7 @@ public final class ur3 extends mg0 {
                                     fArr[i11] = f5;
                                 }
                             } else {
-                                Path path = m86Var.e;
+                                Path path = l86Var.e;
                                 if (i8 == 0) {
                                     path.moveTo(f4, f5);
                                 } else {
@@ -158,13 +158,13 @@ public final class ur3 extends mg0 {
                     arrayList = arrayList3;
                     i2 = measuredHeight2;
                     float f6 = f2;
-                    m86Var.j = i9;
-                    if (m86Var.n || m86Var.o != f6) {
-                        paint.setAlpha((int) (m86Var.o * 255.0f));
+                    l86Var.j = i9;
+                    if (l86Var.n || l86Var.o != f6) {
+                        paint.setAlpha((int) (l86Var.o * 255.0f));
                         if (z) {
-                            canvas.drawLines(fArr, 0, m86Var.j, paint);
+                            canvas.drawLines(fArr, 0, l86Var.j, paint);
                         } else {
-                            canvas.drawPath(m86Var.e, paint);
+                            canvas.drawPath(l86Var.e, paint);
                         }
                     }
                 } else {
@@ -205,15 +205,15 @@ public final class ur3 extends mg0 {
             if (i4 >= this.n0) {
                 return;
             }
-            m86 m86Var = (m86) arrayList.get(i4);
-            boolean z = m86Var.n;
-            Paint paint2 = m86Var.d;
-            if (z || m86Var.o != 0.0f) {
-                float f6 = m86Var.a.a[this.t0] * ((tr3) this.i0).l[this.o0];
+            l86 l86Var = (l86) arrayList.get(i4);
+            boolean z = l86Var.n;
+            Paint paint2 = l86Var.d;
+            if (z || l86Var.o != 0.0f) {
+                float f6 = l86Var.a.a[this.t0] * ((tr3) this.i0).l[this.o0];
                 float f7 = this.x;
                 float measuredHeight = (getMeasuredHeight() - this.s) - (((f6 - f7) / (this.w - f7)) * ((getMeasuredHeight() - this.s) - mg0.o1));
-                paint2.setAlpha((int) (m86Var.o * 255.0f * this.w0));
-                int i5 = (int) (m86Var.o * 255.0f * this.w0);
+                paint2.setAlpha((int) (l86Var.o * 255.0f * this.w0));
+                int i5 = (int) (l86Var.o * 255.0f * this.w0);
                 Paint paint3 = this.T;
                 paint3.setAlpha(i5);
                 canvas.drawPoint(f5, measuredHeight, paint2);
@@ -281,12 +281,12 @@ public final class ur3 extends mg0 {
                     } else {
                         if (charSequenceArr == null || arrayList.size() < 2) {
                             i4 = i10;
-                            textPaint2.setColor(xtb.v0(xtb.Pj, this.X0));
-                            textPaint2.setAlpha((int) utb.C(sl1Var2.f, this.f, f4, f));
+                            textPaint2.setColor(wtb.v0(wtb.Pj, this.X0));
+                            textPaint2.setAlpha((int) ttb.C(sl1Var2.f, this.f, f4, f));
                         } else {
                             i4 = i10;
-                            textPaint2.setColor(((m86) arrayList.get(i4)).m);
-                            textPaint2.setAlpha((int) utb.C(sl1Var2.f, ((m86) arrayList.get(i4)).o, f4, f));
+                            textPaint2.setColor(((l86) arrayList.get(i4)).m);
+                            textPaint2.setAlpha((int) ttb.C(sl1Var2.f, ((l86) arrayList.get(i4)).o, f4, f));
                         }
                         i3 = i4;
                         i2 = textSize;
@@ -295,10 +295,10 @@ public final class ur3 extends mg0 {
                         textPaint = textPaint2;
                     }
                     if (charSequenceArr != null && arrayList.size() > 1) {
-                        int i12 = ((m86) arrayList.get(i6)).m;
+                        int i12 = ((l86) arrayList.get(i6)).m;
                         TextPaint textPaint3 = this.P;
                         textPaint3.setColor(i12);
-                        textPaint3.setAlpha((int) utb.C(sl1Var2.f, ((m86) arrayList.get(i6)).o, f4, f));
+                        textPaint3.setAlpha((int) ttb.C(sl1Var2.f, ((l86) arrayList.get(i6)).o, f4, f));
                         sl1Var2.a(canvas, 1, i5, getMeasuredWidth() - mg0.l1, i11 - i2, textPaint3);
                     }
                     i5++;
@@ -334,7 +334,7 @@ public final class ur3 extends mg0 {
         int size = arrayList.size();
         long j = 0;
         for (int i3 = 0; i3 < size; i3++) {
-            long u = ((m86) arrayList.get(i3)).n ? (long) (((ol1) ((tr3) this.i0).d.get(i3)).b.u(i, i2) * ((tr3) this.i0).l[i3]) : 0L;
+            long u = ((l86) arrayList.get(i3)).n ? (long) (((ol1) ((tr3) this.i0).d.get(i3)).b.u(i, i2) * ((tr3) this.i0).l[i3]) : 0L;
             if (u > j) {
                 j = u;
             }
@@ -351,7 +351,7 @@ public final class ur3 extends mg0 {
         int size = arrayList.size();
         long j = Long.MAX_VALUE;
         for (int i3 = 0; i3 < size; i3++) {
-            long w = ((m86) arrayList.get(i3)).n ? (int) (((ol1) ((tr3) this.i0).d.get(i3)).b.w(i, i2) * ((tr3) this.i0).l[i3]) : 2147483647L;
+            long w = ((l86) arrayList.get(i3)).n ? (int) (((ol1) ((tr3) this.i0).d.get(i3)).b.w(i, i2) * ((tr3) this.i0).l[i3]) : 2147483647L;
             if (w < j) {
                 j = w;
             }

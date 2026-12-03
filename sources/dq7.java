@@ -1,36 +1,36 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_feed;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dq7 implements RequestDelegate {
+public final /* synthetic */ class dq7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xq7 b;
+    public final /* synthetic */ wq7 b;
+    public final /* synthetic */ tq7 c;
 
-    public /* synthetic */ dq7(xq7 xq7Var, byte b) {
+    public /* synthetic */ dq7(wq7 wq7Var, tq7 tq7Var, byte b) {
         this.a = b;
-        this.b = xq7Var;
+        this.b = wq7Var;
+        this.c = tq7Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        xq7 xq7Var = this.b;
+        tq7 tq7Var = this.c;
+        wq7 wq7Var = this.b;
         switch (b) {
             case 0:
-                ol.d3(new sp7(xq7Var, tLObject, (byte) 3));
+                wq7Var.T0(tq7Var);
                 break;
             default:
-                if (!(tLObject instanceof TLRPC.Updates)) {
-                    xq7Var.getClass();
-                    break;
-                } else {
-                    xq7Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    break;
-                }
+                wq7Var.getClass();
+                tq7Var.H = null;
+                TL_feed.TL_feed_readFeed tL_feed_readFeed = new TL_feed.TL_feed_readFeed();
+                tL_feed_readFeed.max_position = tq7Var.G;
+                wq7Var.getConnectionsManager().sendRequest(tL_feed_readFeed, new cq7(wq7Var, (byte) 1));
+                break;
         }
     }
 }

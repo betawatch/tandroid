@@ -1,33 +1,52 @@
 // default package
 
-import android.os.Bundle;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ex6 {
-    public static final String a;
-    public static final String b;
-    public static final String c;
-    public static final String d;
+public final class ex6 extends c4 {
+    public final long a;
+    public final long b;
+    public final boolean c;
+    public final boolean d;
+    public static final ii6 e = new ii6("MediaLiveSeekableRange", null);
+    public static final Parcelable.Creator<ex6> CREATOR = new rrd((byte) 1);
 
-    static {
-        String str = hic.a;
-        a = "0";
-        b = "1";
-        c = "2";
-        d = "3";
+    public ex6(long j, long j2, boolean z, boolean z2) {
+        this.a = Math.max(j, 0L);
+        this.b = Math.max(j2, 0L);
+        this.c = z;
+        this.d = z2;
     }
 
-    public static ex6 a(Bundle bundle) {
-        Bundle o = hic.o(bundle.getBundle(a));
-        bundle.getBoolean(b, false);
-        bundle.getBoolean(c, false);
-        bundle.getBoolean(d, false);
-        if (o == null) {
-            o = Bundle.EMPTY;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ex6 ex6Var = new ex6();
-        new Bundle(o);
-        return ex6Var;
+        if (!(obj instanceof ex6)) {
+            return false;
+        }
+        ex6 ex6Var = (ex6) obj;
+        return this.a == ex6Var.a && this.b == ex6Var.b && this.c == ex6Var.c && this.d == ex6Var.d;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 8);
+        parcel.writeLong(this.a);
+        v4f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        v4f.q(parcel, 5, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

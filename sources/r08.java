@@ -1,11 +1,9 @@
 // default package
 
-import android.graphics.fonts.Font;
+import android.graphics.Typeface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class r08 {
-    public Font a;
-    public String b;
-    public String c;
+public interface r08 {
+    Typeface a();
 }

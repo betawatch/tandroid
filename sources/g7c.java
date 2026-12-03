@@ -1,32 +1,48 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class g7c implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ i7c b;
+public final class g7c extends aec {
+    public static final /* synthetic */ int b = 0;
 
-    public /* synthetic */ g7c(i7c i7cVar, byte b) {
-        this.a = b;
-        this.b = i7cVar;
+    static {
+        aec.h(new g7c());
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        i7c i7cVar = this.b;
-        switch (b) {
-            case 0:
-                i7cVar.V = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                i7cVar.h();
-                i7cVar.g();
-                break;
-            default:
-                i7cVar.M = Math.max(1.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue());
-                i7cVar.h.invalidate();
-                break;
+    @Override // aec
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        h7c h7cVar = (h7c) view;
+        boolean z2 = false;
+        if (becVar.s) {
+            h7cVar.e();
+        } else {
+            Object obj = becVar.H;
+            if (obj == null) {
+                if (becVar.C == -2) {
+                    h7cVar.b(becVar.r, becVar.e);
+                } else {
+                    h7cVar.c((becVar.z & 1) != 0, becVar.r, becVar.e);
+                }
+            } else if (obj instanceof TLRPC.TL_forumTopic) {
+                if (becVar.J) {
+                    h7cVar.a(becVar.y, (TLRPC.TL_forumTopic) obj, becVar.e);
+                } else {
+                    h7cVar.f((TLRPC.TL_forumTopic) obj, becVar.e);
+                }
+            }
         }
+        if (pfcVar != null && pfcVar.k3 && h7cVar.F) {
+            z2 = true;
+        }
+        h7cVar.setReorder(z2);
+    }
+
+    @Override // aec
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new h7c(i, rtbVar, context);
     }
 }

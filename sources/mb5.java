@@ -1,16 +1,23 @@
 // default package
 
-import android.view.MotionEvent;
-import android.widget.FrameLayout;
+import android.graphics.Paint;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class mb5 extends FrameLayout {
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (getAlpha() <= 0.95f) {
-            return false;
+public final class mb5 extends Paint {
+    public final /* synthetic */ dd5 a;
+
+    public mb5(dd5 dd5Var) {
+        this.a = dd5Var;
+    }
+
+    @Override // android.graphics.Paint
+    public final void setAlpha(int i) {
+        super.setAlpha(i);
+        ViewGroup viewGroup = this.a.b;
+        if (viewGroup != null) {
+            viewGroup.invalidate();
         }
-        return super.dispatchTouchEvent(motionEvent);
     }
 }

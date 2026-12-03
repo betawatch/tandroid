@@ -1,61 +1,52 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
+import android.content.Context;
+import android.text.SpannableStringBuilder;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class zk9 implements jsb {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ bl9 d;
+public final class zk9 extends aec {
+    public static final /* synthetic */ int b = 0;
 
-    public zk9(bl9 bl9Var, Layout layout, int i, int i2) {
-        this.d = bl9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
+    static {
+        aec.h(new zk9());
     }
 
-    @Override // jsb
-    public final Layout a() {
-        return this.a;
-    }
-
-    @Override // jsb
-    public final Rect c() {
-        return null;
-    }
-
-    @Override // jsb
-    public final CharSequence getPrefix() {
-        return null;
-    }
-
-    @Override // jsb
-    public final int getRow() {
-        return 0;
-    }
-
-    @Override // jsb
-    public final CharSequence getText() {
-        jl0 jl0Var = this.d.f;
-        if (jl0Var == null) {
-            return "";
-        }
+    @Override // aec
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        al9 al9Var = (al9) view;
+        jl0 jl0Var = (jl0) becVar.H;
+        gn9 gn9Var = (gn9) becVar.I;
+        ml9 ml9Var = al9Var.d;
+        boolean z2 = al9Var.f != jl0Var;
+        al9Var.f = jl0Var;
+        al9Var.h = gn9Var;
         TL_iv.PageBlock pageBlock = jl0Var.b;
-        return pageBlock instanceof TL_iv.pageBlockDetails ? wr9.r(((TL_iv.pageBlockDetails) pageBlock).title, null, true) : "";
+        if (pageBlock instanceof TL_iv.pageBlockDetails) {
+            TL_iv.pageBlockDetails pageblockdetails = (TL_iv.pageBlockDetails) pageBlock;
+            al9Var.c.a(pageblockdetails.open ? 0.0f : 1.0f);
+            SpannableStringBuilder r = vr9.r(pageblockdetails.title, null, true);
+            if (!jl0Var.s) {
+                jl0Var.s = true;
+                jl0Var.r = r.length() == 0 || (vr9.q(0, r.length(), r) & 1) != 0;
+            }
+            ml9Var.setAutoBold(jl0Var.r);
+            if (z2 || !String.valueOf(ml9Var.getText()).equals(vr9.l(pageblockdetails.title))) {
+                ml9Var.setTextSilently(r);
+                ml9Var.f();
+            }
+        }
     }
 
-    @Override // jsb
-    public final int getX() {
-        return this.b;
+    @Override // aec
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new al9(context, rtbVar);
     }
 
-    @Override // jsb
-    public final int getY() {
-        return this.c;
+    @Override // aec
+    public final boolean f() {
+        return false;
     }
 }

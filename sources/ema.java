@@ -1,62 +1,43 @@
 // default package
 
-import android.os.Bundle;
-import java.util.ArrayList;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ema extends bw1 {
-    public boolean Nd;
-    public final /* synthetic */ int Od;
-    public final /* synthetic */ uoa Pd;
+public final class ema extends ed9 {
+    public final /* synthetic */ ula a;
+    public final /* synthetic */ vla b;
+    public final /* synthetic */ toa c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ema(uoa uoaVar, Bundle bundle, int i) {
-        super(bundle);
-        this.Pd = uoaVar;
-        this.Od = i;
-        this.Nd = true;
+    public ema(toa toaVar, ula ulaVar, vla vlaVar) {
+        this.c = toaVar;
+        this.a = ulaVar;
+        this.b = vlaVar;
     }
 
-    @Override // bw1, org.telegram.ui.ActionBar.e
-    public final void onTransitionAnimationStart(boolean z, boolean z2) {
-        uoa uoaVar = this.Pd;
-        goa goaVar = uoaVar.V;
-        if (this.Nd) {
-            if (this.k0 != null) {
-                Ba("");
-                this.k0.P(goaVar.x, false);
-            }
-            zs1 zs1Var = this.D1;
-            if (zs1Var != null) {
-                zs1Var.e(goaVar.y, false);
-            }
-            hw6 mediaDataController = uoaVar.y1.getMediaDataController();
-            int classGuid = getClassGuid();
-            fa9 fa9Var = goaVar.y;
-            String str = goaVar.x;
-            ArrayList arrayList = goaVar.n;
-            ArrayList arrayList2 = goaVar.h;
-            int i = goaVar.w;
-            boolean z3 = goaVar.s;
-            mediaDataController.R0 = fa9Var;
-            mediaDataController.e1 = str;
-            boolean[] zArr = mediaDataController.Y0;
-            zArr[0] = z3;
-            zArr[1] = true;
-            ArrayList arrayList3 = mediaDataController.a1;
-            arrayList3.clear();
-            arrayList3.addAll(arrayList2);
-            mediaDataController.b1.clear();
-            mediaDataController.b1.addAll(arrayList);
-            mediaDataController.n2();
-            int[] iArr = mediaDataController.X0;
-            iArr[0] = i;
-            iArr[1] = 0;
-            mediaDataController.f1 = this.Od;
-            mediaDataController.getNotificationCenter().k(es7.H0, Integer.valueOf(classGuid), 0, Integer.valueOf(mediaDataController.e0()), Long.valueOf(mediaDataController.getUserConfig().e()), Integer.valueOf(mediaDataController.f1), Integer.valueOf(mediaDataController.k0()), Boolean.TRUE);
-            this.Nd = false;
+    @Override // ed9
+    public final void a(RecyclerView recyclerView, int i) {
+        this.c.e1 = i != 0;
+    }
+
+    @Override // ed9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int i3;
+        int i4;
+        toa toaVar = this.c;
+        ioa[] ioaVarArr = toaVar.w1;
+        vla vlaVar = this.b;
+        ula ulaVar = this.a;
+        toaVar.z(ulaVar, (lc9) recyclerView, vlaVar);
+        if (i2 != 0 && ((i4 = toaVar.n0[0].F) == 0 || i4 == 5)) {
+            ioaVarArr[0].a.isEmpty();
         }
-        super.onTransitionAnimationStart(z, z2);
+        if (i2 != 0 && ((i3 = ulaVar.F) == 0 || toa.j0(i3))) {
+            toa.m1(ulaVar, ioaVarArr, true);
+        }
+        ulaVar.h.P0(true);
+        if (ulaVar.G != null) {
+            ulaVar.invalidate();
+        }
     }
 }

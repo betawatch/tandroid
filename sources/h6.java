@@ -9,9 +9,9 @@ import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h6 implements lw7, md, b25 {
+public final /* synthetic */ class h6 implements kw7, md, a25 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
 
@@ -20,9 +20,9 @@ public final /* synthetic */ class h6 implements lw7, md, b25 {
         this.b = eVar;
     }
 
-    @Override // b25
+    @Override // a25
     public final int g() {
-        return this.b.getThemedColor(xtb.a7);
+        return this.b.getThemedColor(wtb.a7);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:26:0x006e  */
@@ -38,15 +38,15 @@ public final /* synthetic */ class h6 implements lw7, md, b25 {
         e eVar = this.b;
         switch (b) {
             case 2:
-                zg7.s1(eVar.getCurrentAccount()).G3("spambot", eVar, 1, null);
+                yg7.s1(eVar.getCurrentAccount()).G3("spambot", eVar, 1, null);
                 break;
             case 3:
                 e eVar2 = this.b;
                 int currentAccount = eVar2.getCurrentAccount();
-                SharedPreferences sharedPreferences = zg7.s1(currentAccount).Y3;
+                SharedPreferences sharedPreferences = yg7.s1(currentAccount).Y3;
                 long b1 = ol.b1(sharedPreferences, "support_id2", 0L);
                 if (b1 != 0) {
-                    user = zg7.s1(currentAccount).X1(Long.valueOf(b1));
+                    user = yg7.s1(currentAccount).X1(Long.valueOf(b1));
                     if (user == null && (string = sharedPreferences.getString("support_user", null)) != null) {
                         try {
                             byte[] decode = Base64.decode(string, 0);
@@ -60,11 +60,11 @@ public final /* synthetic */ class h6 implements lw7, md, b25 {
                                 user = TLdeserialize;
                             }
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                         }
                     }
                     if (user == null) {
-                        zg7.s1(currentAccount).h4(user, true, false);
+                        yg7.s1(currentAccount).h4(user, true, false);
                         Bundle bundle = new Bundle();
                         bundle.putLong("user_id", user.id);
                         eVar2.presentFragment(new bw1(bundle));
@@ -82,14 +82,14 @@ public final /* synthetic */ class h6 implements lw7, md, b25 {
                 }
                 break;
             default:
-                eVar.presentFragment(new pdc(6, null));
+                eVar.presentFragment(new odc(6, null));
                 break;
         }
     }
 
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
         byte b = this.a;
-        return this.b.onInsetsInternal(view, e9dVar);
+        return this.b.onInsetsInternal(view, d9dVar);
     }
 }

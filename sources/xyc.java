@@ -4,39 +4,19 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class xyc extends View {
-    public final /* synthetic */ ezc a;
+    public final /* synthetic */ dzc a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xyc(ezc ezcVar, Context context) {
+    public xyc(dzc dzcVar, Context context) {
         super(context);
-        this.a = ezcVar;
+        this.a = dzcVar;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        ezc ezcVar = this.a;
-        if (ezcVar.Z0 > 0.0f) {
-            boolean z = ezcVar.Y0;
-            float f = ezcVar.V0;
-            float B = z ? utb.B(f, 2.0f, 3.0f, f * f) : 1.0f - ((float) Math.pow(1.0f - f, 4.0d));
-            boolean z2 = ezcVar.Y0;
-            float f2 = (z2 || B >= 1.0f) ? -1.0f : ezcVar.Z0 * 1.2f * B;
-            dzc dzcVar = ezcVar.T0;
-            if (dzcVar == null || B >= 1.0f) {
-                canvas2 = canvas;
-            } else {
-                float f3 = z2 ? 1.0f - B : 1.0f;
-                canvas2 = canvas;
-                ezcVar.t(canvas2, dzcVar, f3, f2, true);
-            }
-            dzc dzcVar2 = ezcVar.U0;
-            if (dzcVar2 != null) {
-                ezcVar.t(canvas2, dzcVar2, ezcVar.Y0 ? B : 1.0f, f2, false);
-            }
-        }
+        this.a.s(canvas);
     }
 }

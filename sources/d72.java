@@ -15,9 +15,9 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class d72 extends zc9 implements tm5 {
+public final class d72 extends yc9 implements sm5 {
     public Drawable a;
     public final Drawable c;
     public final s62 d;
@@ -31,22 +31,22 @@ public final class d72 extends zc9 implements tm5 {
         this.c = chatAttachAlertPhotoLayout.getContext().getResources().getDrawable(R.drawable.camera).mutate();
     }
 
-    @Override // tm5
-    public final void a(nkb nkbVar, RectF rectF) {
-        h(null, this.d, nkbVar, rectF);
+    @Override // sm5
+    public final void a(mkb mkbVar, RectF rectF) {
+        h(null, this.d, mkbVar, rectF);
     }
 
-    @Override // tm5
+    @Override // sm5
     public final void e(Canvas canvas, RectF rectF) {
         h(canvas, this.d, null, rectF);
     }
 
-    @Override // zc9
+    @Override // yc9
     public final void f(Canvas canvas, RecyclerView recyclerView) {
         h(canvas, recyclerView, null, null);
     }
 
-    public final void h(Canvas canvas, RecyclerView recyclerView, nkb nkbVar, RectF rectF) {
+    public final void h(Canvas canvas, RecyclerView recyclerView, mkb mkbVar, RectF rectF) {
         int top;
         c72 c72Var;
         c72 c72Var2;
@@ -54,20 +54,20 @@ public final class d72 extends zc9 implements tm5 {
         boolean z = chatAttachAlertPhotoLayout.p0;
         boolean z2 = (!z || canvas == null || rectF == null) ? false : true;
         if ((!z2 && (z || chatAttachAlertPhotoLayout.n0)) || !chatAttachAlertPhotoLayout.S.e || chatAttachAlertPhotoLayout.a1 || chatAttachAlertPhotoLayout.b1) {
-            if (nkbVar != null) {
-                nkbVar.b = true;
+            if (mkbVar != null) {
+                mkbVar.b = true;
                 return;
             }
             return;
         }
-        pd9 L = recyclerView.L(0);
+        od9 L = recyclerView.L(0);
         if (L != null) {
             top = L.a.getTop();
         } else {
             L = recyclerView.L(chatAttachAlertPhotoLayout.Y0);
             if (L == null) {
-                if (nkbVar != null) {
-                    nkbVar.b = true;
+                if (mkbVar != null) {
+                    mkbVar.b = true;
                     return;
                 }
                 return;
@@ -78,18 +78,18 @@ public final class d72 extends zc9 implements tm5 {
         int i = chatAttachAlertPhotoLayout.W0;
         int i2 = left + i;
         int M = ol.M(2.0f) + (i << 1) + top;
-        if (nkbVar != null) {
-            nkbVar.a(left);
-            nkbVar.a(top);
-            nkbVar.a(i2);
-            nkbVar.a(M);
+        if (mkbVar != null) {
+            mkbVar.a(left);
+            mkbVar.a(top);
+            mkbVar.a(i2);
+            mkbVar.a(M);
         }
         if (rectF == null || rectF.intersects(left, top, i2, M)) {
             Drawable drawable = this.c;
-            if (nkbVar != null) {
-                nkbVar.b(this.a != null && ((c72Var2 = chatAttachAlertPhotoLayout.e0) == null || !c72Var2.isInited() || chatAttachAlertPhotoLayout.c0));
-                nkbVar.b(chatAttachAlertPhotoLayout.e0 != null);
-                nkbVar.b(drawable != null);
+            if (mkbVar != null) {
+                mkbVar.b(this.a != null && ((c72Var2 = chatAttachAlertPhotoLayout.e0) == null || !c72Var2.isInited() || chatAttachAlertPhotoLayout.c0));
+                mkbVar.b(chatAttachAlertPhotoLayout.e0 != null);
+                mkbVar.b(drawable != null);
             }
             if (canvas != null) {
                 float M2 = ol.M(16.0f);
@@ -144,7 +144,7 @@ public final class d72 extends zc9 implements tm5 {
                 }
                 if (drawable != null) {
                     int M3 = ol.M(24.0f);
-                    int x = ny6.x(7.0f, i2, M3);
+                    int x = my6.x(7.0f, i2, M3);
                     int M4 = ol.M(7.0f) + top;
                     drawable.setBounds(x, M4, x + M3, M3 + M4);
                     drawable.draw(canvas);
@@ -163,7 +163,7 @@ public final class d72 extends zc9 implements tm5 {
         if (w22Var.H4 == null || chatAttachAlertPhotoLayout.e0 == null || chatAttachAlertPhotoLayout.c0 || chatAttachAlertPhotoLayout.n0 || chatAttachAlertPhotoLayout.p0 || w22Var.g3 || w22Var.N) {
             return false;
         }
-        return (w22Var.H1 == chatAttachAlertPhotoLayout || w22Var.I1 == chatAttachAlertPhotoLayout) && e25.f().a;
+        return (w22Var.H1 == chatAttachAlertPhotoLayout || w22Var.I1 == chatAttachAlertPhotoLayout) && d25.f().a;
     }
 
     public final void j() {

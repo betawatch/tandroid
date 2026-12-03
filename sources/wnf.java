@@ -1,36 +1,63 @@
 // default package
 
-import java.util.Arrays;
+import java.util.concurrent.Delayed;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class wnf {
-    public final Boolean a;
-    public final Boolean b;
-    public final Boolean c;
-    public final Boolean d;
-    public final Boolean e;
+public final class wnf extends hdf implements ScheduledFuture, ub6, Future {
+    public final cnf c;
+    public final ScheduledFuture d;
 
-    public /* synthetic */ wnf(rn2 rn2Var) {
-        this.a = (Boolean) rn2Var.b;
-        this.b = (Boolean) rn2Var.c;
-        this.c = (Boolean) rn2Var.d;
-        this.d = (Boolean) rn2Var.e;
-        this.e = (Boolean) rn2Var.f;
+    public wnf(cnf cnfVar, ScheduledFuture scheduledFuture) {
+        this.c = cnfVar;
+        this.d = scheduledFuture;
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof wnf)) {
-            return false;
-        }
-        wnf wnfVar = (wnf) obj;
-        return q1f.a(this.a, wnfVar.a) && q1f.a(this.b, wnfVar.b) && q1f.a(this.c, wnfVar.c) && q1f.a(this.d, wnfVar.d) && q1f.a(this.e, wnfVar.e);
+    @Override // ub6
+    public final void b(Runnable runnable, Executor executor) {
+        this.c.b(runnable, executor);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, this.d, this.e});
+    @Override // java.util.concurrent.Future
+    public final boolean cancel(boolean z) {
+        boolean cancel = this.c.cancel(z);
+        if (cancel) {
+            this.d.cancel(z);
+        }
+        return cancel;
+    }
+
+    @Override // java.lang.Comparable
+    public final /* bridge */ /* synthetic */ int compareTo(Delayed delayed) {
+        return this.d.compareTo(delayed);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get() {
+        return this.c.get();
+    }
+
+    @Override // java.util.concurrent.Delayed
+    public final long getDelay(TimeUnit timeUnit) {
+        return this.d.getDelay(timeUnit);
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isCancelled() {
+        return this.c.a instanceof umf;
+    }
+
+    @Override // java.util.concurrent.Future
+    public final boolean isDone() {
+        return this.c.isDone();
+    }
+
+    @Override // java.util.concurrent.Future
+    public final Object get(long j, TimeUnit timeUnit) {
+        return this.c.get(j, timeUnit);
     }
 }

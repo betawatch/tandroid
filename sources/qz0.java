@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class qz0 {
     public final int a;
@@ -8,20 +8,20 @@ public final class qz0 {
     public int c;
     public long d;
     public final boolean e;
-    public final d38 f;
-    public final d38 g;
+    public final c38 f;
+    public final c38 g;
     public int h;
     public int i;
 
-    public qz0(d38 d38Var, d38 d38Var2, boolean z) {
-        this.g = d38Var;
-        this.f = d38Var2;
+    public qz0(c38 c38Var, c38 c38Var2, boolean z) {
+        this.g = c38Var;
+        this.f = c38Var2;
         this.e = z;
-        d38Var2.N(12);
-        this.a = d38Var2.E();
-        d38Var.N(12);
-        this.i = d38Var.E();
-        qre.a("first_chunk must be 1", d38Var.m() == 1);
+        c38Var2.N(12);
+        this.a = c38Var2.E();
+        c38Var.N(12);
+        this.i = c38Var.E();
+        pre.a("first_chunk must be 1", c38Var.m() == 1);
         this.b = -1;
     }
 
@@ -32,15 +32,15 @@ public final class qz0 {
             return false;
         }
         boolean z = this.e;
-        d38 d38Var = this.f;
-        this.d = z ? d38Var.G() : d38Var.C();
+        c38 c38Var = this.f;
+        this.d = z ? c38Var.G() : c38Var.C();
         if (this.b == this.h) {
-            d38 d38Var2 = this.g;
-            this.c = d38Var2.E();
-            d38Var2.O(4);
+            c38 c38Var2 = this.g;
+            this.c = c38Var2.E();
+            c38Var2.O(4);
             int i2 = this.i - 1;
             this.i = i2;
-            this.h = i2 > 0 ? d38Var2.E() - 1 : -1;
+            this.h = i2 > 0 ? c38Var2.E() - 1 : -1;
         }
         return true;
     }

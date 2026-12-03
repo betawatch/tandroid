@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class bl2 extends qr4 {
+public final class bl2 extends pr4 {
     public final long f;
     public final long g;
     public final long h;
     public final boolean i;
 
-    public bl2(xxb xxbVar, long j, long j2, boolean z) {
-        super(xxbVar);
+    public bl2(wxb wxbVar, long j, long j2, boolean z) {
+        super(wxbVar);
         if (j2 != Long.MIN_VALUE && j2 < j) {
             throw new cl2(j, 2, j2);
         }
         boolean z2 = false;
-        if (xxbVar.h() != 1) {
+        if (wxbVar.h() != 1) {
             throw new cl2(0);
         }
-        wxb m = xxbVar.m(0, new wxb(), 0L);
+        vxb m = wxbVar.m(0, new vxb(), 0L);
         long max = Math.max(0L, j);
         if (!z && !m.j && max != 0 && !m.g) {
             throw new cl2(1);
@@ -39,46 +39,46 @@ public final class bl2 extends qr4 {
         this.i = z2;
     }
 
-    @Override // qr4, xxb
-    public final uxb f(int i, uxb uxbVar, boolean z) {
-        this.e.f(0, uxbVar, z);
-        long j = uxbVar.e - this.f;
+    @Override // pr4, wxb
+    public final txb f(int i, txb txbVar, boolean z) {
+        this.e.f(0, txbVar, z);
+        long j = txbVar.e - this.f;
         long j2 = this.h;
         long j3 = j2 != -9223372036854775807L ? j2 - j : -9223372036854775807L;
-        Object obj = uxbVar.a;
-        Object obj2 = uxbVar.b;
+        Object obj = txbVar.a;
+        Object obj2 = txbVar.b;
         ea eaVar = ea.c;
-        uxbVar.h(obj, obj2, 0, j3, j, uxbVar.f);
-        return uxbVar;
+        txbVar.h(obj, obj2, 0, j3, j, txbVar.f);
+        return txbVar;
     }
 
-    @Override // qr4, xxb
-    public final wxb m(int i, wxb wxbVar, long j) {
-        this.e.m(0, wxbVar, 0L);
-        long j2 = wxbVar.o;
+    @Override // pr4, wxb
+    public final vxb m(int i, vxb vxbVar, long j) {
+        this.e.m(0, vxbVar, 0L);
+        long j2 = vxbVar.o;
         long j3 = this.f;
-        wxbVar.o = j2 + j3;
-        wxbVar.l = this.h;
-        wxbVar.h = this.i;
-        long j4 = wxbVar.k;
+        vxbVar.o = j2 + j3;
+        vxbVar.l = this.h;
+        vxbVar.h = this.i;
+        long j4 = vxbVar.k;
         if (j4 != -9223372036854775807L) {
             long max = Math.max(j4, j3);
-            wxbVar.k = max;
+            vxbVar.k = max;
             long j5 = this.g;
             if (j5 != -9223372036854775807L) {
                 max = Math.min(max, j5);
             }
-            wxbVar.k = max - j3;
+            vxbVar.k = max - j3;
         }
-        long i0 = hic.i0(j3);
-        long j6 = wxbVar.d;
+        long i0 = gic.i0(j3);
+        long j6 = vxbVar.d;
         if (j6 != -9223372036854775807L) {
-            wxbVar.d = j6 + i0;
+            vxbVar.d = j6 + i0;
         }
-        long j7 = wxbVar.e;
+        long j7 = vxbVar.e;
         if (j7 != -9223372036854775807L) {
-            wxbVar.e = j7 + i0;
+            vxbVar.e = j7 + i0;
         }
-        return wxbVar;
+        return vxbVar;
     }
 }

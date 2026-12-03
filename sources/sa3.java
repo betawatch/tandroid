@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sa3 implements xb9, md {
+public final /* synthetic */ class sa3 implements wb9, md {
     public final /* synthetic */ wa3 a;
 
     public /* synthetic */ sa3(wa3 wa3Var) {
@@ -26,11 +26,11 @@ public final /* synthetic */ class sa3 implements xb9, md {
             va3[] va3VarArr = wa3Var.o3;
             if (i5 >= va3VarArr.length) {
                 i2 = ((e) za3Var).currentAccount;
-                t7b.c(i2).l(0);
+                s7b.c(i2).l(0);
                 i3 = ((e) za3Var).currentAccount;
-                t7b.c(i3).l(1);
+                s7b.c(i3).l(1);
                 i4 = ((e) za3Var).currentAccount;
-                t7b.c(i4).l(2);
+                s7b.c(i4).l(2);
                 wa3Var.f3 = true;
                 wa3Var.J1();
                 wa3Var.K1(true);
@@ -44,7 +44,7 @@ public final /* synthetic */ class sa3 implements xb9, md {
         }
     }
 
-    @Override // xb9
+    @Override // wb9
     public final int run() {
         wa3 wa3Var = this.a;
         ArrayList arrayList = wa3Var.k3;

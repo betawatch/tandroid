@@ -1,34 +1,96 @@
 // default package
 
-import android.graphics.Canvas;
+import android.os.SystemClock;
+import java.nio.charset.StandardCharsets;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public abstract class u6d {
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
+public final class u6d {
+    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public int d;
+    public int e;
+    public boolean i;
+    public boolean j;
+    public int l;
+    public long f = -4611686018427387904L;
+    public long g = -4611686018427387904L;
+    public long h = -4611686018427387904L;
+    public final long[] k = new long[10];
 
-    public u6d(int i, int i2, int i3, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
+    public u6d(JSONObject jSONObject) {
+        boolean z = false;
+        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
+        this.a = z2;
+        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
+        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
+            z = true;
+        }
+        this.c = z;
     }
 
-    public abstract Canvas a();
+    public final synchronized boolean a(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z) {
+            long[] jArr = this.k;
+            int i = this.l;
+            if (elapsedRealtime - jArr[i] >= 1000) {
+                jArr[i] = elapsedRealtime;
+                this.l = (i + 1) % jArr.length;
+                return true;
+            }
+        }
+        return false;
+    }
 
-    public abstract void b();
+    public final boolean b(long j) {
+        return this.e < this.d && j - this.f <= 10000;
+    }
 
-    public abstract void c(Canvas canvas, float f);
-
-    public abstract void d();
-
-    public boolean e() {
+    public final synchronized boolean c(boolean z) {
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (!z || !b(elapsedRealtime)) {
+            return false;
+        }
+        this.e = this.d;
         return true;
     }
 
-    public void f() {
+    public final synchronized boolean d(String str, boolean z, boolean z2) {
+        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (z2 && b(elapsedRealtime)) {
+            this.e = this.d;
+            this.h = -4611686018427387904L;
+            this.j = true;
+        } else {
+            if (!this.b || z || elapsedRealtime - this.g < 1000) {
+                return false;
+            }
+            this.g = elapsedRealtime;
+        }
+        this.i = true;
+        return true;
+    }
+
+    public final synchronized boolean e(String str, boolean z) {
+        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
+            return false;
+        }
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        if (b(elapsedRealtime)) {
+            this.e = this.d;
+        } else if (elapsedRealtime - this.h > 10000) {
+            return false;
+        }
+        this.h = -4611686018427387904L;
+        this.j = true;
+        this.i = true;
+        return true;
     }
 }

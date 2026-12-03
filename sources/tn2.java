@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class tn2 {
     public static final Pattern a = Pattern.compile("^rgb\\((\\d{1,3}),(\\d{1,3}),(\\d{1,3})\\)$");
@@ -114,7 +114,7 @@ public abstract class tn2 {
 
     public static int a(String str, boolean z) {
         int parseInt;
-        w2f.f(!TextUtils.isEmpty(str));
+        v2f.f(!TextUtils.isEmpty(str));
         String replace = str.replace(" ", "");
         if (replace.charAt(0) == '#') {
             int parseLong = (int) Long.parseLong(replace.substring(1), 16);
@@ -122,9 +122,9 @@ public abstract class tn2 {
                 return parseLong | (-16777216);
             }
             if (replace.length() == 9) {
-                return ((parseLong & es7.d4) << 24) | (parseLong >>> 8);
+                return ((parseLong & ds7.d4) << 24) | (parseLong >>> 8);
             }
-            zf8.d();
+            yf8.d();
             return 0;
         }
         if (replace.startsWith("rgba")) {
@@ -163,12 +163,12 @@ public abstract class tn2 {
                 return Color.rgb(parseInt4, parseInt5, Integer.parseInt(group8, 10));
             }
         } else {
-            Integer num = (Integer) d.get(hyd.c(replace));
+            Integer num = (Integer) d.get(gyd.c(replace));
             if (num != null) {
                 return num.intValue();
             }
         }
-        zf8.d();
+        yf8.d();
         return 0;
     }
 }

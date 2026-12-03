@@ -1,99 +1,121 @@
 // default package
 
 import android.os.Bundle;
+import android.view.KeyEvent;
+import android.widget.TextView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class v36 implements ll3 {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ TLRPC.User c;
-    public final /* synthetic */ String d;
-    public final /* synthetic */ int e;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v36 implements ll3, md {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ KeyEvent.Callback b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
+    public final /* synthetic */ Object f;
 
-    public /* synthetic */ v36(LaunchActivity launchActivity, String str, int i, TLRPC.User user) {
-        this.b = launchActivity;
-        this.d = str;
-        this.e = i;
-        this.c = user;
+    public /* synthetic */ v36(n52 n52Var, iv0 iv0Var, int i, j69 j69Var, TextView textView, pic picVar) {
+        this.b = n52Var;
+        this.c = iv0Var;
+        this.a = i;
+        this.d = j69Var;
+        this.e = textView;
+        this.f = picVar;
     }
 
     @Override // ll3
     public final boolean F() {
-        byte b = this.a;
         return false;
     }
 
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        n52 n52Var = (n52) this.b;
+        iv0 iv0Var = (iv0) this.c;
+        j69 j69Var = (j69) this.d;
+        TextView textView = (TextView) this.e;
+        pic picVar = (pic) this.f;
+        String obj = n52Var.getText().toString();
+        if (obj.length() <= 0 || obj.length() > 32) {
+            ol.A3(n52Var);
+            iv0Var.a(Boolean.FALSE);
+            return;
+        }
+        k69 f = k69.f(this.a);
+        int i2 = j69Var == null ? -1 : j69Var.a;
+        j69 d = f.d(obj);
+        if (d == null || d.a == i2) {
+            picVar.a(obj);
+            pdVar.dismiss();
+        } else {
+            ol.A3(n52Var);
+            textView.setText(of6.M0(2131752635, null));
+            iv0Var.a(Boolean.TRUE);
+        }
+    }
+
     @Override // ll3
-    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, r5c r5cVar) {
-        byte b = this.a;
-        int i3 = this.e;
-        String str = this.d;
-        TLRPC.User user = this.c;
-        LaunchActivity launchActivity = this.b;
-        switch (b) {
-            case 0:
-                String str2 = LaunchActivity.C1;
-                long j = ((oj7) arrayList.get(0)).a;
-                TLRPC.TL_inputMediaGame tL_inputMediaGame = new TLRPC.TL_inputMediaGame();
-                TLRPC.TL_inputGameShortName tL_inputGameShortName = new TLRPC.TL_inputGameShortName();
-                tL_inputMediaGame.id = tL_inputGameShortName;
-                tL_inputGameShortName.short_name = str;
-                tL_inputGameShortName.bot_id = zg7.s1(i3).q1(user);
-                dda.B(i3).o0(zg7.s1(i3).j1(j), tL_inputMediaGame, 0L, 0L);
-                Bundle l = wt2.l("scrollToTopOnResume", true);
-                if (uh3.B(j)) {
-                    l.putInt("enc_id", (int) (j & 4294967295L));
-                } else if (uh3.D(j)) {
-                    l.putLong("user_id", j);
-                } else {
-                    l.putLong("chat_id", -j);
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, q5c q5cVar) {
+        TLRPC.TL_chatAdminRights tL_chatAdminRights;
+        final LaunchActivity launchActivity = (LaunchActivity) this.b;
+        final TLRPC.User user = (TLRPC.User) this.c;
+        final String str = (String) this.d;
+        final String str2 = (String) this.e;
+        final rl3 rl3Var2 = (rl3) this.f;
+        String str3 = LaunchActivity.C1;
+        final long j = ((nj7) arrayList.get(0)).a;
+        final TLRPC.Chat M0 = yg7.s1(launchActivity.P).M0(Long.valueOf(-j));
+        final int i3 = this.a;
+        if (M0 == null || (!M0.creator && ((tL_chatAdminRights = M0.admin_rights) == null || !tL_chatAdminRights.add_admins))) {
+            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(launchActivity);
+            String M02 = of6.M0(2131754456, null);
+            pd pdVar = alertDialog$Builder.a;
+            pdVar.S = M02;
+            pdVar.U = ol.T2(of6.a0("AddMembersAlertNamesText", null, 2131754392, lhc.r(user), M0 == null ? "" : M0.title));
+            alertDialog$Builder.g(of6.M0(2131752562, null), null);
+            alertDialog$Builder.j(of6.M0(2131754456, null), new md() { // from class: c46
+                @Override // md
+                public final void n(pd pdVar2, int i4) {
+                    String str4 = LaunchActivity.C1;
+                    Bundle l = wt2.l("scrollToTopOnResume", true);
+                    long j2 = -j;
+                    l.putLong("chat_id", j2);
+                    bw1 bw1Var = new bw1(l);
+                    int i5 = i3;
+                    ds7.f(i5).k(ds7.s, new Object[0]);
+                    yg7.s1(i5).k(j2, user, str2, bw1Var, false, null, null);
+                    ((ActionBarLayout) LaunchActivity.this.N()).U(bw1Var, true, false);
                 }
-                if (zg7.s1(i3).C(l, rl3Var, null, null)) {
-                    es7.f(i3).k(4, new Object[0]);
-                    ((ActionBarLayout) launchActivity.N()).U(new bw1(l), true, false);
-                    break;
+            });
+            alertDialog$Builder.o();
+        } else {
+            yg7.s1(i3).I(M0, user, new mg7() { // from class: b46
+                @Override // mg7
+                public final void a(boolean z3, TLRPC.TL_chatAdminRights tL_chatAdminRights2, String str4) {
+                    String str5 = LaunchActivity.C1;
+                    ol.d3(new r46(LaunchActivity.this, str, tL_chatAdminRights2, z3, str2, i3, M0, rl3Var2, user, j, str4));
                 }
-                break;
-            default:
-                String str3 = LaunchActivity.C1;
-                long j2 = ((oj7) arrayList.get(0)).a;
-                Bundle l2 = wt2.l("scrollToTopOnResume", true);
-                if (uh3.B(j2)) {
-                    l2.putInt("enc_id", (int) (j2 & 4294967295L));
-                } else if (uh3.D(j2)) {
-                    l2.putLong("user_id", j2);
-                } else {
-                    l2.putLong("chat_id", -j2);
-                }
-                l2.putString("attach_bot", mhc.p(user));
-                if (str != null) {
-                    l2.putString("attach_bot_start_command", str);
-                }
-                if (zg7.s1(i3).C(l2, rl3Var, null, null)) {
-                    es7.f(i3).k(4, new Object[0]);
-                    ((ActionBarLayout) launchActivity.N()).U(new bw1(l2), true, false);
-                    break;
-                }
-                break;
+            });
         }
         return true;
     }
 
     @Override // ll3
     public final boolean t(rl3 rl3Var) {
-        byte b = this.a;
         return false;
     }
 
-    public /* synthetic */ v36(LaunchActivity launchActivity, TLRPC.User user, String str, int i) {
+    public /* synthetic */ v36(LaunchActivity launchActivity, int i, TLRPC.User user, String str, String str2, rl3 rl3Var) {
         this.b = launchActivity;
+        this.a = i;
         this.c = user;
         this.d = str;
-        this.e = i;
+        this.e = str2;
+        this.f = rl3Var;
     }
 }

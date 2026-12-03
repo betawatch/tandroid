@@ -1,38 +1,58 @@
 // default package
 
-import org.telegram.messenger.MediaController;
-import org.telegram.messenger.VideoEncodingService;
+import android.media.AudioRecordingConfiguration;
+import java.io.InputStream;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class qkc implements Runnable {
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class qkc implements md, y1d {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ VideoEncodingService b;
 
-    public /* synthetic */ qkc(VideoEncodingService videoEncodingService, byte b) {
+    public /* synthetic */ qkc(byte b) {
         this.a = b;
-        this.b = videoEncodingService;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        VideoEncodingService videoEncodingService = this.b;
-        switch (b) {
-            case 0:
-                VideoEncodingService videoEncodingService2 = VideoEncodingService.e;
-                videoEncodingService.b();
+    public static /* bridge */ /* synthetic */ AudioRecordingConfiguration b(Object obj) {
+        return (AudioRecordingConfiguration) obj;
+    }
+
+    public static /* synthetic */ void c() {
+        throw new ClassCastException();
+    }
+
+    public static /* synthetic */ void d(Object obj, String str) {
+        throw new RuntimeException(str + obj);
+    }
+
+    public static /* synthetic */ void e(String str) {
+        throw new UnsupportedOperationException(str);
+    }
+
+    public static /* synthetic */ void f(String str, Throwable th) {
+        throw new RuntimeException(str, th);
+    }
+
+    public static /* synthetic */ void g(StringBuilder sb, Object obj) {
+        sb.append(obj);
+        throw new IllegalStateException(sb.toString());
+    }
+
+    @Override // y1d
+    public final InputStream a() {
+        return a.b.getResources().openRawResource(R.raw.default_pattern);
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        switch (this.a) {
+            case 4:
+                pdVar.dismiss();
                 break;
             default:
-                VideoEncodingService videoEncodingService3 = VideoEncodingService.e;
-                qs6 qs6Var = MediaController.y().b0;
-                if (qs6Var == null) {
-                    videoEncodingService.stopSelf();
-                    break;
-                } else {
-                    videoEncodingService.a(qs6Var);
-                    break;
-                }
+                pdVar.dismiss();
+                break;
         }
     }
 }

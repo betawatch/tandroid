@@ -5,7 +5,7 @@ import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class zc1 {
     public final int a;
@@ -15,8 +15,8 @@ public final class zc1 {
     public final tm e;
     public final RectF f;
     public String g;
-    public nqb h;
-    public nqb i;
+    public mqb h;
+    public mqb i;
     public float j;
     public boolean k;
     public final /* synthetic */ ad1 l;
@@ -44,20 +44,20 @@ public final class zc1 {
     }
 
     public final void b(String str) {
-        nqb nqbVar;
+        mqb mqbVar;
         if (TextUtils.equals(str, this.g)) {
             return;
         }
         this.g = str;
         ad1 ad1Var = this.l;
         if (str == null) {
-            nqbVar = null;
+            mqbVar = null;
         } else {
-            nqb nqbVar2 = new nqb(str, 14.0f, ol.o());
-            nqbVar2.p = z00.d(110.0f, ad1Var.getWidth(), ol.M(40.0f));
-            nqbVar = nqbVar2;
+            mqb mqbVar2 = new mqb(str, 14.0f, ol.o());
+            mqbVar2.p = z00.d(110.0f, ad1Var.getWidth(), ol.M(40.0f));
+            mqbVar = mqbVar2;
         }
-        this.h = nqbVar;
+        this.h = mqbVar;
         ad1Var.invalidate();
     }
 }

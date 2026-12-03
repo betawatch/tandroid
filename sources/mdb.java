@@ -1,44 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class mdb extends bec {
-    public static final /* synthetic */ int c = 0;
-    public ns2 b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class mdb implements pic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ndb b;
 
-    static {
-        bec.h(new mdb());
+    public /* synthetic */ mdb(ndb ndbVar, byte b) {
+        this.a = b;
+        this.b = ndbVar;
     }
 
-    @Override // bec
-    public final void a(mc9 mc9Var, View view, cec cecVar) {
-        ((yoa) view).l(cecVar != null && cecVar.h, false);
-    }
-
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        yoa yoaVar = (yoa) view;
-        yoaVar.k(cecVar.w, (t87) cecVar.H, false);
-        yoaVar.i(cecVar.e, false);
-        yoaVar.l(cecVar.h, false);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        if (this.b == null) {
-            this.b = new ns2(context, stbVar);
+    @Override // pic
+    public final void a(Object obj) {
+        byte b = this.a;
+        ndb ndbVar = this.b;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) obj;
+        switch (b) {
+            case 0:
+                ndbVar.d(tL_messages_stickerSet);
+                break;
+            default:
+                ndbVar.b(tL_messages_stickerSet);
+                break;
         }
-        yoa yoaVar = new yoa(context, this.b, i);
-        yoaVar.x0 = true;
-        yoaVar.e0 = true;
-        return yoaVar;
-    }
-
-    @Override // bec
-    public final boolean e(cec cecVar, cec cecVar2) {
-        return cecVar.r == cecVar2.r && cecVar.e == cecVar2.e && cecVar.C == cecVar2.C;
     }
 }

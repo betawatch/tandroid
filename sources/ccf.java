@@ -1,32 +1,14 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class ccf {
-    public static boolean a(sga sgaVar, Collection collection) {
-        collection.getClass();
-        if (collection instanceof yod) {
-            collection = ((yod) collection).zza();
-        }
-        boolean z = false;
-        if (!(collection instanceof Set) || collection.size() <= sgaVar.size()) {
-            Iterator it = collection.iterator();
-            while (it.hasNext()) {
-                z |= sgaVar.remove(it.next());
-            }
-            return z;
-        }
-        Iterator<E> it2 = sgaVar.iterator();
-        while (it2.hasNext()) {
-            if (collection.contains(it2.next())) {
-                it2.remove();
-                z = true;
+    public static void a(int i, Object[] objArr) {
+        for (int i2 = 0; i2 < i; i2++) {
+            if (objArr[i2] == null) {
+                g7d.j(cn9.k(i2, "at index "));
+                return;
             }
         }
-        return z;
     }
 }

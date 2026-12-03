@@ -1,192 +1,129 @@
 // default package
 
 import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorSpace;
-import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.os.Build;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.Window;
-import android.view.WindowManager;
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class jn4 {
-    public final Context a;
-    public final fn4 b;
-    public final fn4 c;
-    public final WindowManager e;
-    public final View f;
-    public final WindowManager.LayoutParams g;
-    public ValueAnimator i;
-    public int j;
-    public int k;
-    public int l;
-    public float m;
-    public int n;
-    public RadialGradient r;
-    public final Paint s;
-    public final ArrayList d = new ArrayList();
-    public float h = 0.0f;
-    public float o = 0.75f;
-    public float p = 1.0f;
-    public final Matrix q = new Matrix();
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class jn4 extends View {
+    public int E;
+    public int F;
+    public RectF G;
+    public float H;
+    public ValueAnimator I;
+    public boolean a;
+    public boolean b;
+    public boolean c;
+    public String d;
+    public TextPaint e;
+    public Paint f;
+    public Paint h;
+    public Paint n;
+    public int r;
+    public int s;
+    public int w;
+    public int x;
+    public int y;
 
-    public jn4(Context context, WindowManager windowManager, View view, WindowManager.LayoutParams layoutParams) {
-        Paint paint = new Paint(1);
-        this.s = paint;
-        this.a = context;
-        this.e = windowManager;
-        this.f = view;
-        this.g = layoutParams;
-        this.b = new fn4(this, context, (byte) 0);
-        this.c = new fn4(this, context, (byte) 1);
-        paint.setAlpha(0);
-    }
-
-    public static int f(float f) {
-        return f < 0.5f ? lo2.f(Utilities.i(f / 0.5f, 1.0f, 0.0f), -7544833, -1) : lo2.f(Utilities.i((f - 0.5f) / 0.5f, 1.0f, 0.0f), -1, -70004);
-    }
-
-    public final void a(in4 in4Var) {
-        in4Var.setInvert(this.h);
-        this.d.add(in4Var);
-    }
-
-    public final void b(Canvas canvas, boolean z) {
-        if (this.r != null) {
-            g();
-            this.r.setLocalMatrix(this.q);
-            Paint paint = this.s;
-            if (z) {
-                canvas.drawRect(0.0f, 0.0f, this.j, this.k, paint);
-                return;
-            }
-            RectF rectF = ol.P;
-            fn4 fn4Var = this.c;
-            rectF.set(0.0f, 0.0f, fn4Var.getMeasuredWidth(), fn4Var.getMeasuredHeight());
-            canvas.drawRoundRect(rectF, ol.M(12.0f) - 2, ol.M(12.0f) - 2, paint);
+    public final void a(boolean z, boolean z2) {
+        this.b = z;
+        if (!this.a || !z2) {
+            this.H = z ? 1.0f : 0.0f;
+            return;
         }
-    }
-
-    public final void c(ngb ngbVar) {
-        h(this.p);
-        e(1.0f, 320L, ngbVar);
-    }
-
-    public final void d() {
-        h(-1.0f);
-        e(0.0f, 240L, null);
-    }
-
-    public final void e(float f, long j, Runnable runnable) {
-        ValueAnimator valueAnimator = this.i;
+        ValueAnimator valueAnimator = this.I;
         if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.i = null;
+            valueAnimator.removeAllListeners();
+            this.I.cancel();
         }
-        if (j <= 0) {
-            this.h = f;
-            i();
-            if (runnable != null) {
-                runnable.run();
-                return;
-            }
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.h, f);
-        this.i = ofFloat;
-        ofFloat.addUpdateListener(new yh4((Object) this, (byte) 4));
-        this.i.addListener(new gn4(this, f, runnable, (byte) 0));
-        this.i.setDuration(j);
-        this.i.setInterpolator(j63.i);
-        this.i.start();
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.H, z ? 1.0f : 0.0f);
+        this.I = ofFloat;
+        ofFloat.addUpdateListener(new xh4((Object) this, (byte) 5));
+        this.I.setDuration(300L);
+        this.I.start();
     }
 
-    public final void g() {
-        RadialGradient radialGradient;
-        int i = this.l;
-        int i2 = this.n;
-        fn4 fn4Var = this.b;
-        if (i == i2 && this.j == fn4Var.getMeasuredWidth() && this.k == fn4Var.getMeasuredHeight() && Math.abs(this.m - this.h) <= 0.005f) {
-            return;
-        }
-        this.l = this.n;
-        this.j = fn4Var.getMeasuredWidth();
-        int measuredHeight = fn4Var.getMeasuredHeight();
-        this.k = measuredHeight;
-        this.m = this.h;
-        if (this.j <= 0 || measuredHeight <= 0) {
-            return;
-        }
-        if (Build.VERSION.SDK_INT >= 29) {
-            float f = this.j * 0.5f;
-            float f2 = this.k * 0.4f;
-            float min = (2.0f - this.h) * (Math.min(r1, r11) / 2.0f) * 1.35f;
-            ColorSpace.Named named = ColorSpace.Named.EXTENDED_SRGB;
-            long[] jArr = {Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 0.0f, ColorSpace.get(named)).pack(), Color.valueOf(Color.red(this.n) / 255.0f, Color.green(this.n) / 255.0f, Color.blue(this.n) / 255.0f, 1.0f, ColorSpace.get(named)).pack()};
-            float[] fArr = {ol.S1(0.9f, 0.22f, this.h), 1.0f};
-            Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-            radialGradient = wl1.b(f, f2, min, jArr, fArr);
-            this.r = radialGradient;
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        float f;
+        Canvas canvas2;
+        int i = this.x;
+        RectF rectF = this.G;
+        Paint paint = this.h;
+        Paint paint2 = this.n;
+        Paint paint3 = this.f;
+        TextPaint textPaint = this.e;
+        super.draw(canvas);
+        float f2 = this.H;
+        if (f2 <= 0.5f) {
+            f = f2 / 0.5f;
+            paint3.setColor(Color.rgb(Color.red(this.r) + ((int) ((Color.red(this.s) - Color.red(this.r)) * f)), Color.green(this.r) + ((int) ((Color.green(this.s) - Color.green(this.r)) * f)), Color.blue(this.r) + ((int) ((Color.blue(this.s) - Color.blue(this.r)) * f))));
+            textPaint.setColor(Color.rgb(Color.red(this.s) + ((int) ((Color.red(this.w) - Color.red(this.s)) * f)), Color.green(this.s) + ((int) ((Color.green(this.w) - Color.green(this.s)) * f)), Color.blue(this.s) + ((int) ((Color.blue(this.w) - Color.blue(this.s)) * f))));
         } else {
-            RadialGradient radialGradient2 = new RadialGradient(this.j * 0.5f, this.k * 0.4f, (2.0f - this.h) * (Math.min(r1, r11) / 2.0f) * 1.35f, new int[]{lo2.o(this.n, 0), this.n}, new float[]{ol.S1(0.9f, 0.22f, this.h), 1.0f}, Shader.TileMode.CLAMP);
-            this.r = radialGradient2;
-            radialGradient = radialGradient2;
+            textPaint.setColor(this.w);
+            paint3.setColor(this.s);
+            f = 1.0f;
         }
-        this.s.setShader(radialGradient);
-        fn4Var.invalidate();
-        this.c.invalidate();
+        int measuredHeight = getMeasuredHeight() >> 1;
+        paint.setColor(this.s);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint3);
+        canvas.drawRoundRect(rectF, i / 2.0f, i / 2.0f, paint);
+        String str = this.d;
+        if (str != null) {
+            canvas.drawText(str, (f * this.E) + (getMeasuredWidth() >> 1), (textPaint.getTextSize() * 0.35f) + measuredHeight, textPaint);
+        }
+        float f3 = 2.0f - (this.H / 0.5f);
+        canvas.save();
+        canvas.scale(0.9f, 0.9f, ol.O(7.0f), measuredHeight);
+        canvas.translate(ol.M(12.0f), measuredHeight - ol.M(9.0f));
+        if (this.H > 0.5f) {
+            paint2.setColor(this.w);
+            float f4 = 1.0f - f3;
+            canvas2 = canvas;
+            canvas2.drawLine(ol.O(7.0f), (int) ol.O(13.0f), (int) (ol.O(7.0f) - (ol.M(4.0f) * f4)), (int) (ol.O(13.0f) - (ol.M(4.0f) * f4)), paint2);
+            canvas2.drawLine((int) ol.O(7.0f), (int) ol.O(13.0f), (int) ((ol.M(8.0f) * f4) + ol.O(7.0f)), (int) (ol.O(13.0f) - (ol.M(8.0f) * f4)), paint2);
+        } else {
+            canvas2 = canvas;
+        }
+        canvas2.restore();
     }
 
-    public final void h(float f) {
-        Window window;
-        WindowManager.LayoutParams layoutParams;
-        View view = this.f;
-        if (view != null && (layoutParams = this.g) != null) {
-            layoutParams.screenBrightness = f;
-            WindowManager windowManager = this.e;
-            if (windowManager != null) {
-                windowManager.updateViewLayout(view, layoutParams);
-                return;
-            }
-            return;
-        }
-        Activity X = ol.X(this.a);
-        if (X == null) {
-            X = LaunchActivity.H1;
-        }
-        if (X == null || X.isFinishing() || (window = X.getWindow()) == null) {
-            return;
-        }
-        WindowManager.LayoutParams attributes = window.getAttributes();
-        attributes.screenBrightness = f;
-        window.setAttributes(attributes);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.a = true;
     }
 
-    public final void i() {
-        int i = 0;
-        while (true) {
-            ArrayList arrayList = this.d;
-            if (i >= arrayList.size()) {
-                this.s.setAlpha((int) (this.p * 255.0f * this.h));
-                this.b.invalidate();
-                this.c.invalidate();
-                return;
-            }
-            ((in4) arrayList.get(i)).setInvert(this.h);
-            ((in4) arrayList.get(i)).invalidate();
-            i++;
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.a = false;
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        Paint paint = this.h;
+        RectF rectF = this.G;
+        int i3 = this.F;
+        String str = this.d;
+        setMeasuredDimension((str == null ? 0 : (int) this.e.measureText(str)) + (this.y << 1) + (i3 << 1), ol.M(4.0f) + this.x);
+        if (getMeasuredWidth() != 0) {
+            rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            rectF.inset((paint.getStrokeWidth() / 2.0f) + i3, (paint.getStrokeWidth() / 2.0f) + i3);
         }
+    }
+
+    public void setChecked(boolean z) {
+        a(z, true);
+    }
+
+    public void setText(String str) {
+        this.d = str;
+        requestLayout();
     }
 }

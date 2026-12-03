@@ -7,7 +7,7 @@ import android.view.View;
 import android.widget.ImageView;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class qr1 implements View.OnTouchListener {
     public View a;
@@ -15,7 +15,7 @@ public final class qr1 implements View.OnTouchListener {
     public final Rect c = new Rect();
     public boolean d;
     public boolean e;
-    public final ay4 f;
+    public final zx4 f;
     public final int[] h;
     public View n;
     public float r;
@@ -26,10 +26,10 @@ public final class qr1 implements View.OnTouchListener {
     public qr1(bw1 bw1Var, ImageView imageView) {
         this.x = bw1Var;
         this.w = imageView;
-        ay4 ay4Var = new ay4((Context) null, new co4((Object) this, (byte) 13));
-        this.f = ay4Var;
+        zx4 zx4Var = new zx4((Context) null, new bo4((Object) this, (byte) 13));
+        this.f = zx4Var;
         this.h = new int[2];
-        ay4Var.v = true;
+        zx4Var.v = true;
     }
 
     @Override // android.view.View.OnTouchListener

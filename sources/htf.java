@@ -1,33 +1,43 @@
 // default package
 
-import java.util.AbstractMap;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class htf extends rqf {
-    public final /* synthetic */ ngd h;
+public final class htf extends pid {
+    public final transient Object[] e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public htf(ngd ngdVar) {
-        super((byte) 3);
-        this.h = ngdVar;
+    public htf(Object[] objArr) {
+        super((byte) 5);
+        this.e = objArr;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        ngd ngdVar = this.h;
-        oef.a(i, ngdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = ngdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
+    @Override // pid, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            Object[] objArr = this.e;
+            Object obj3 = objArr[0];
+            obj3.getClass();
+            if (obj3.equals(obj)) {
+                obj2 = objArr[1];
+                obj2.getClass();
+                if (obj2 != null) {
+                    return null;
+                }
+                return obj2;
+            }
+        }
+        obj2 = null;
+        if (obj2 != null) {
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    @Override // java.util.Map
     public final int size() {
-        return this.h.r ? 1 : 0;
+        return 1;
     }
 }

@@ -1,27 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.ActivityInfo;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.ResolveInfo;
-import java.util.Iterator;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class k6f {
-    public static boolean a(Context context) {
-        ApplicationInfo applicationInfo;
-        Intent putExtra = new Intent().addFlags(TLObject.FLAG_28).setAction("com.android.settings.panel.action.MEDIA_OUTPUT").putExtra("com.android.settings.panel.extra.PACKAGE_NAME", context.getPackageName());
-        Iterator<ResolveInfo> it = context.getPackageManager().queryIntentActivities(putExtra, 0).iterator();
-        while (it.hasNext()) {
-            ActivityInfo activityInfo = it.next().activityInfo;
-            if (activityInfo != null && (applicationInfo = activityInfo.applicationInfo) != null && (applicationInfo.flags & es7.M1) != 0) {
-                context.startActivity(putExtra);
-                return true;
-            }
-        }
-        return false;
+public final class k6f implements wv7 {
+    public static final k6f a = new k6f();
+    public static final kd4 b = new kd4("errorCode", z00.n(ttb.p(ptd.class, new krd(1))));
+    public static final kd4 c = new kd4("durationMs", z00.n(ttb.p(ptd.class, new krd(2))));
+    public static final kd4 d = new kd4("subjectSegmenterOptions", z00.n(ttb.p(ptd.class, new krd(3))));
+
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        tmf tmfVar = (tmf) obj;
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, tmfVar.a);
+        xv7Var.a(c, tmfVar.b);
+        xv7Var.a(d, tmfVar.c);
     }
 }

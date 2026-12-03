@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class q4a {
-    public final long a;
-    public final int b;
-
-    public q4a(long j, int i) {
-        this.a = j;
-        this.b = i;
-    }
+    public static final sp4 d = new sp4(new u59(new dl1(':', (byte) 0), (byte) 12));
+    public static final sp4 e = new sp4(new u59(new dl1('*', (byte) 0), (byte) 12));
+    public final ArrayList a = new ArrayList();
+    public byte b = 0;
+    public int c;
 }

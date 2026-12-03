@@ -3,26 +3,26 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class hr0 {
     public static void a(e eVar, int i, TLRPC.User user) {
         if (eVar == null || user == null) {
             return;
         }
-        String r = mhc.r(user);
+        String r = lhc.r(user);
         if (!user.bot || !user.bot_can_edit) {
-            b41.b0(eVar).t(ol.T2(pf6.a0(null, null, 2131753037, r)), null).j();
+            b41.b0(eVar).t(ol.T2(of6.a0(null, null, 2131753037, r)), null).j();
             return;
         }
-        String M0 = pf6.M0(2131753036, null);
-        String M02 = pf6.M0(2131748920, null);
+        String M0 = of6.M0(2131753036, null);
+        String M02 = of6.M0(2131748920, null);
         gr0 gr0Var = new gr0(i, user, (byte) 0);
-        k05 k05Var = k05.o2;
-        g05 g05Var = new g05();
-        g05Var.a = M0;
-        g05Var.b = M02;
-        g05Var.c = gr0Var;
-        k05.Z0(eVar, false, null, g05Var);
+        j05 j05Var = j05.o2;
+        f05 f05Var = new f05();
+        f05Var.a = M0;
+        f05Var.b = M02;
+        f05Var.c = gr0Var;
+        j05.Z0(eVar, false, null, f05Var);
     }
 }

@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ut0 extends iz7 {
+public final class ut0 extends hz7 {
     public final /* synthetic */ byte M;
     public final /* synthetic */ Object N;
 
@@ -37,15 +37,15 @@ public final class ut0 extends iz7 {
                 break;
             default:
                 jk1 jk1Var = (jk1) obj;
-                qfc qfcVar = jk1Var.X0;
+                pfc pfcVar = jk1Var.X0;
                 vt0 vt0Var2 = jk1Var.O0;
                 if (vt0Var2 != null && !vt0Var2.isFocusable()) {
                     vt0Var2.setFocusable(true);
                     vt0Var2.setFocusableInTouchMode(true);
-                    int H12 = qfcVar.H1(3);
-                    if (H12 >= 0 && H12 < qfcVar.g3.E.size()) {
-                        qfcVar.G0();
-                        qfcVar.C0(H12);
+                    int H12 = pfcVar.H1(3);
+                    if (H12 >= 0 && H12 < pfcVar.g3.E.size()) {
+                        pfcVar.G0();
+                        pfcVar.C0(H12);
                     }
                     vt0Var2.requestFocus();
                 }

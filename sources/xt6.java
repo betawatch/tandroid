@@ -1,110 +1,214 @@
 // default package
 
-import org.telegram.SQLite.SQLiteCursor;
-import org.telegram.SQLite.SQLitePreparedStatement;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xt6 implements Runnable {
+public final /* synthetic */ class xt6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw6 b;
+    public final /* synthetic */ gw6 b;
     public final /* synthetic */ String c;
 
-    public /* synthetic */ xt6(hw6 hw6Var, String str, byte b) {
+    public /* synthetic */ xt6(gw6 gw6Var, String str, byte b) {
         this.a = b;
-        this.b = hw6Var;
+        this.b = gw6Var;
         this.c = str;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:24:0x00b8  */
-    /* JADX WARN: Removed duplicated region for block: B:27:0x00c0  */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        int i;
-        int i2;
-        TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference;
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        String str = this.c;
-        hw6 hw6Var = this.b;
+        final String str = this.c;
+        final gw6 gw6Var = this.b;
         switch (b) {
             case 0:
-                hw6 hw6Var2 = this.b;
-                String str2 = this.c;
-                String str3 = null;
-                try {
-                    SQLiteCursor queryFinalized = hw6Var2.getMessagesStorage().b.queryFinalized("SELECT alias, version, date FROM emoji_keywords_info_v2 WHERE lang = ?", str2);
-                    if (queryFinalized.next()) {
-                        str3 = queryFinalized.stringValue(0);
-                        i = queryFinalized.intValue(1);
-                        try {
-                            queryFinalized.longValue(2);
-                        } catch (Exception e) {
-                            e = e;
-                            ve4.g(e, true);
-                            String str4 = str3;
-                            i2 = i;
-                            boolean z = d21.a;
-                            if (i2 != -1) {
-                            }
-                            hw6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new sh((Object) hw6Var2, i2, (Object) str4, (Object) str2, (byte) 5));
-                            return;
+                final byte b2 = 0;
+                ol.d3(new Runnable() { // from class: xu6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        char c;
+                        ArrayList arrayList;
+                        switch (b2) {
+                            case 0:
+                                gw6 gw6Var2 = gw6Var;
+                                String str2 = str;
+                                TLObject tLObject2 = tLObject;
+                                ArrayList arrayList2 = (ArrayList) gw6Var2.b0.get(str2);
+                                if (tLObject2 != null) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                                    if (stickerSet != null) {
+                                        gw6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
+                                        String str3 = tL_messages_stickerSet.set.short_name;
+                                        if (str3 != null) {
+                                            gw6Var2.O.put(str3.toLowerCase(), tL_messages_stickerSet);
+                                        }
+                                    }
+                                    int size = arrayList2.size();
+                                    int i = 0;
+                                    while (i < size) {
+                                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
+                                        TLRPC.Document G0 = s87.G0(message);
+                                        int size2 = tL_messages_stickerSet.documents.size();
+                                        int i2 = 0;
+                                        while (true) {
+                                            if (i2 < size2) {
+                                                TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
+                                                arrayList = arrayList2;
+                                                if (document.id == G0.id && document.dc_id == G0.dc_id) {
+                                                    message.stickerVerified = 1;
+                                                } else {
+                                                    i2++;
+                                                    arrayList2 = arrayList;
+                                                }
+                                            } else {
+                                                arrayList = arrayList2;
+                                            }
+                                        }
+                                        if (message.stickerVerified == 0) {
+                                            message.stickerVerified = 2;
+                                        }
+                                        i++;
+                                        arrayList2 = arrayList;
+                                    }
+                                    c = 0;
+                                } else {
+                                    c = 0;
+                                    int size3 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (true) {
+                                        arrayList2 = arrayList2;
+                                        if (i3 < size3) {
+                                            ((TLRPC.Message) arrayList2.get(i3)).stickerVerified = 2;
+                                            i3++;
+                                        }
+                                    }
+                                }
+                                ds7 notificationCenter = gw6Var2.getNotificationCenter();
+                                Object[] objArr = new Object[1];
+                                objArr[c] = arrayList2;
+                                notificationCenter.k(ds7.q1, objArr);
+                                oj7 messagesStorage = gw6Var2.getMessagesStorage();
+                                messagesStorage.getClass();
+                                Utilities.d.c(new o51(messagesStorage, arrayList2, (byte) 16));
+                                break;
+                            default:
+                                gw6 gw6Var3 = gw6Var;
+                                String str4 = str;
+                                TLObject tLObject3 = tLObject;
+                                HashMap hashMap = gw6Var3.L0;
+                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
+                                if (arrayList3 != null) {
+                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                                        if (tLObject3 != null) {
+                                            ((iic) arrayList3.get(i4)).a(Boolean.TRUE, (TLRPC.TL_messages_stickerSet) tLObject3);
+                                        } else {
+                                            ((iic) arrayList3.get(i4)).a(Boolean.FALSE, null);
+                                        }
+                                    }
+                                }
+                                hashMap.remove(str4);
+                                break;
                         }
-                    } else {
-                        i = -1;
                     }
-                    queryFinalized.dispose();
-                } catch (Exception e2) {
-                    e = e2;
-                    i = -1;
-                }
-                String str42 = str3;
-                i2 = i;
-                boolean z2 = d21.a;
-                if (i2 != -1) {
-                    TLRPC.TL_messages_getEmojiKeywords tL_messages_getEmojiKeywords = new TLRPC.TL_messages_getEmojiKeywords();
-                    tL_messages_getEmojiKeywords.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywords;
-                } else {
-                    TLRPC.TL_messages_getEmojiKeywordsDifference tL_messages_getEmojiKeywordsDifference2 = new TLRPC.TL_messages_getEmojiKeywordsDifference();
-                    tL_messages_getEmojiKeywordsDifference2.lang_code = str2;
-                    tL_messages_getEmojiKeywordsDifference2.from_version = i2;
-                    tL_messages_getEmojiKeywordsDifference = tL_messages_getEmojiKeywordsDifference2;
-                }
-                hw6Var2.getConnectionsManager().sendRequest(tL_messages_getEmojiKeywordsDifference, new sh((Object) hw6Var2, i2, (Object) str42, (Object) str2, (byte) 5));
-            case 1:
-                try {
-                    SQLitePreparedStatement executeFast = hw6Var.getMessagesStorage().b.executeFast("DELETE FROM emoji_keywords_info_v2 WHERE lang = ?");
-                    executeFast.bindString(1, str);
-                    executeFast.step();
-                    executeFast.dispose();
-                    ol.d3(new xt6(hw6Var, str, (byte) 3));
-                    break;
-                } catch (Exception e3) {
-                    ve4.g(e3, true);
-                    return;
-                }
-            case 2:
-                hw6Var.C1.remove(str);
-                hw6Var.D1.add(str);
-                hw6Var.getNotificationCenter().k(es7.m3, new Object[0]);
-                break;
-            case 3:
-                hw6Var.C1.remove(str);
-                hw6Var.D1.add(str);
-                hw6Var.O(new String[]{str}, false);
-                hw6Var.getNotificationCenter().k(es7.m3, new Object[0]);
-                break;
-            case 4:
-                hw6Var.C1.remove(str);
-                hw6Var.getNotificationCenter().k(es7.K2, str);
+                });
                 break;
             default:
-                hw6Var.T.remove(str);
+                final byte b3 = 1;
+                ol.d3(new Runnable() { // from class: xu6
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        char c;
+                        ArrayList arrayList;
+                        switch (b3) {
+                            case 0:
+                                gw6 gw6Var2 = gw6Var;
+                                String str2 = str;
+                                TLObject tLObject2 = tLObject;
+                                ArrayList arrayList2 = (ArrayList) gw6Var2.b0.get(str2);
+                                if (tLObject2 != null) {
+                                    TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) tLObject2;
+                                    TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+                                    if (stickerSet != null) {
+                                        gw6Var2.J.k(stickerSet.id, tL_messages_stickerSet);
+                                        String str3 = tL_messages_stickerSet.set.short_name;
+                                        if (str3 != null) {
+                                            gw6Var2.O.put(str3.toLowerCase(), tL_messages_stickerSet);
+                                        }
+                                    }
+                                    int size = arrayList2.size();
+                                    int i = 0;
+                                    while (i < size) {
+                                        TLRPC.Message message = (TLRPC.Message) arrayList2.get(i);
+                                        TLRPC.Document G0 = s87.G0(message);
+                                        int size2 = tL_messages_stickerSet.documents.size();
+                                        int i2 = 0;
+                                        while (true) {
+                                            if (i2 < size2) {
+                                                TLRPC.Document document = tL_messages_stickerSet.documents.get(i2);
+                                                arrayList = arrayList2;
+                                                if (document.id == G0.id && document.dc_id == G0.dc_id) {
+                                                    message.stickerVerified = 1;
+                                                } else {
+                                                    i2++;
+                                                    arrayList2 = arrayList;
+                                                }
+                                            } else {
+                                                arrayList = arrayList2;
+                                            }
+                                        }
+                                        if (message.stickerVerified == 0) {
+                                            message.stickerVerified = 2;
+                                        }
+                                        i++;
+                                        arrayList2 = arrayList;
+                                    }
+                                    c = 0;
+                                } else {
+                                    c = 0;
+                                    int size3 = arrayList2.size();
+                                    int i3 = 0;
+                                    while (true) {
+                                        arrayList2 = arrayList2;
+                                        if (i3 < size3) {
+                                            ((TLRPC.Message) arrayList2.get(i3)).stickerVerified = 2;
+                                            i3++;
+                                        }
+                                    }
+                                }
+                                ds7 notificationCenter = gw6Var2.getNotificationCenter();
+                                Object[] objArr = new Object[1];
+                                objArr[c] = arrayList2;
+                                notificationCenter.k(ds7.q1, objArr);
+                                oj7 messagesStorage = gw6Var2.getMessagesStorage();
+                                messagesStorage.getClass();
+                                Utilities.d.c(new o51(messagesStorage, arrayList2, (byte) 16));
+                                break;
+                            default:
+                                gw6 gw6Var3 = gw6Var;
+                                String str4 = str;
+                                TLObject tLObject3 = tLObject;
+                                HashMap hashMap = gw6Var3.L0;
+                                ArrayList arrayList3 = (ArrayList) hashMap.get(str4);
+                                if (arrayList3 != null) {
+                                    for (int i4 = 0; i4 < arrayList3.size(); i4++) {
+                                        if (tLObject3 != null) {
+                                            ((iic) arrayList3.get(i4)).a(Boolean.TRUE, (TLRPC.TL_messages_stickerSet) tLObject3);
+                                        } else {
+                                            ((iic) arrayList3.get(i4)).a(Boolean.FALSE, null);
+                                        }
+                                    }
+                                }
+                                hashMap.remove(str4);
+                                break;
+                        }
+                    }
+                });
                 break;
         }
     }

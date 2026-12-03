@@ -1,92 +1,34 @@
 // default package
 
 import android.content.Context;
-import android.os.Process;
-import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class st8 {
-    public final Context a;
-    public final pmb b;
-    public final int c;
-    public final pmb d;
-    public final pmb e;
-    public boolean f;
+public final class st8 implements c29 {
+    public final /* synthetic */ byte a = 1;
+    public final c29 b;
+    public final iu5 c;
 
-    public st8(Context context, wic wicVar) {
-        context.getClass();
-        wicVar.getClass();
-        this.a = context;
-        final byte b = 0;
-        this.b = new pmb(new ku4(this) { // from class: rt8
-            public final /* synthetic */ st8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // ku4
-            public final Object invoke() {
-                byte b2 = b;
-                st8 st8Var = this.b;
-                switch (b2) {
-                    case 0:
-                        return ((ut8) st8Var.e.getValue()).a;
-                    default:
-                        return t4.f(st8Var.a);
-                }
-            }
-        });
-        this.c = Process.myPid();
-        this.d = new pmb(new wr2(wicVar, (byte) 2));
-        final byte b2 = 1;
-        this.e = new pmb(new ku4(this) { // from class: rt8
-            public final /* synthetic */ st8 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // ku4
-            public final Object invoke() {
-                byte b22 = b2;
-                st8 st8Var = this.b;
-                switch (b22) {
-                    case 0:
-                        return ((ut8) st8Var.e.getValue()).a;
-                    default:
-                        return t4.f(st8Var.a);
-                }
-            }
-        });
+    public st8(iu5 iu5Var, c29 c29Var) {
+        this.c = iu5Var;
+        this.b = c29Var;
     }
 
-    public final String a() {
-        return (String) this.b.getValue();
+    @Override // d29
+    public final Object get() {
+        byte b = this.a;
+        iu5 iu5Var = this.c;
+        c29 c29Var = this.b;
+        switch (b) {
+            case 0:
+                return new rt8((Context) iu5Var.a, (vic) c29Var.get());
+            default:
+                return new lf9((es) c29Var.get(), (jz2) iu5Var.a);
+        }
     }
 
-    public final Map b(Map map) {
-        pmb pmbVar = this.d;
-        if (map == null) {
-            Map singletonMap = Collections.singletonMap(a(), new qt8(Process.myPid(), (String) pmbVar.getValue()));
-            singletonMap.getClass();
-            return singletonMap;
-        }
-        LinkedHashMap linkedHashMap = new LinkedHashMap(map);
-        linkedHashMap.put(a(), new qt8(Process.myPid(), (String) pmbVar.getValue()));
-        int size = linkedHashMap.size();
-        if (size == 0) {
-            return b54.a;
-        }
-        if (size != 1) {
-            return new LinkedHashMap(linkedHashMap);
-        }
-        Map.Entry entry = (Map.Entry) linkedHashMap.entrySet().iterator().next();
-        Map singletonMap2 = Collections.singletonMap(entry.getKey(), entry.getValue());
-        singletonMap2.getClass();
-        return singletonMap2;
+    public st8(c29 c29Var, iu5 iu5Var) {
+        this.b = c29Var;
+        this.c = iu5Var;
     }
 }

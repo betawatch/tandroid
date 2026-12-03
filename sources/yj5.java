@@ -1,20 +1,303 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public abstract class yj5 {
-    public static int[] a() {
-        return new int[]{10000, 3600, 400, 20, -10787210, -8681059, -14341066, 2000, 1800, es7.C4, 10, -2013375, -1482439, -7666429, 500, 900, es7.d3, 7, -1214690, -1214690, -6606592, es7.Y3, 600, es7.f2, 4, -1926647, -1926647, -6668800, 100, es7.W4, es7.u1, 3, -12539616, -12539616, -15244800, 50, es7.E1, 80, 2, -12147733, -12147733, -16756594, 10, 60, 60, 1, -6988581, -6988581, -11991141, 0, 30, 30, 0, -6988581, -6988581, -11991141};
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class yj5 extends FrameLayout implements otb {
+    public final tm E;
+    public boolean F;
+    public final tm G;
+    public long H;
+    public int I;
+    public fq8 J;
+    public Drawable K;
+    public final af0 a;
+    public final xb b;
+    public final oc0 c;
+    public int d;
+    public TLRPC.User e;
+    public long f;
+    public final int h;
+    public float n;
+    public boolean r;
+    public final b03 s;
+    public final di2 w;
+    public final boolean x;
+    public boolean y;
+
+    public yj5(rtb rtbVar, Context context, boolean z) {
+        super(context);
+        this.c = new oc0((rtb) null);
+        this.h = xgc.t0;
+        j63 j63Var = j63.h;
+        this.E = new tm(this, 0L, 350L, j63Var);
+        this.G = new tm(this, 0L, 350L, j63Var);
+        this.I = wtb.d6;
+        this.x = z;
+        af0 af0Var = new af0(context);
+        this.a = af0Var;
+        af0Var.setRoundRadius(ol.M(27.0f));
+        addView(af0Var, sye.d(54, 54.0f, 49, 0.0f, 7.0f, 0.0f, 0.0f));
+        xb xbVar = new xb(context, (byte) 21);
+        this.b = xbVar;
+        ds7.i(xbVar);
+        uub.X(xbVar, wtb.G6, rtbVar);
+        xbVar.setTextSize(1, 12.0f);
+        xbVar.setMaxLines(1);
+        xbVar.setGravity(49);
+        xbVar.setLines(1);
+        xbVar.setEllipsize(TextUtils.TruncateAt.END);
+        addView(xbVar, sye.d(-1, -2.0f, 51, 6.0f, 64.0f, 6.0f, 0.0f));
+        b03 b03Var = new b03(context, rtbVar);
+        this.s = b03Var;
+        addView(b03Var, sye.d(-1, 28.0f, 48, 0.0f, 4.0f, 0.0f, 0.0f));
+        int i = wtb.W8;
+        int i2 = wtb.U8;
+        a03 a03Var = b03Var.a;
+        a03Var.v = i;
+        a03Var.w = i2;
+        b03Var.setGravity(5);
+        if (z) {
+            di2 di2Var = new di2(21, rtbVar, context);
+            this.w = di2Var;
+            di2Var.b(wtb.B5, wtb.h5, wtb.C5);
+            di2Var.setDrawUnchecked(false);
+            di2Var.setDrawBackgroundAsArc(4);
+            di2Var.setProgressDelegate(new n35((Object) this, (byte) 10));
+            addView(di2Var, sye.d(24, 24.0f, 49, 19.0f, 42.0f, 0.0f, 0.0f));
+            di2Var.a(false, false);
+            setWillNotDraw(false);
+        }
     }
 
-    public static int b(int i, int i2, int i3) {
-        int[] iArr = zg7.s1(i).U3;
-        for (int i4 = 0; i4 < iArr.length / 7; i4++) {
-            int i5 = i4 * 7;
-            if (i2 >= iArr[i5]) {
-                return iArr[i5 + 1 + i3];
-            }
+    public final void a(long j, boolean z, CharSequence charSequence) {
+        if (this.f != j) {
+            this.r = false;
+            invalidate();
         }
-        return 0;
+        this.f = j;
+        boolean D = uh3.D(j);
+        af0 af0Var = this.a;
+        int i = this.h;
+        oc0 oc0Var = this.c;
+        xb xbVar = this.b;
+        if (D) {
+            TLRPC.User X1 = yg7.s1(i).X1(Long.valueOf(j));
+            this.e = X1;
+            if (charSequence != null) {
+                xbVar.setText(charSequence);
+            } else if (X1 != null) {
+                xbVar.setText(lhc.k(X1, true));
+            } else {
+                xbVar.setText("");
+            }
+            oc0Var.q(this.e);
+            af0Var.g(this.e, oc0Var);
+        } else {
+            TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(-j));
+            if (charSequence != null) {
+                xbVar.setText(charSequence);
+            } else if (M0 != null) {
+                xbVar.setText(M0.title);
+            } else {
+                xbVar.setText("");
+            }
+            oc0Var.p(M0);
+            this.e = null;
+            af0Var.g(M0, oc0Var);
+        }
+        c(false);
+        b(0);
+    }
+
+    public final void b(int i) {
+        int i2;
+        int i3 = yg7.s5;
+        int i4 = i & 4;
+        int i5 = this.h;
+        if (i4 != 0 && this.e != null) {
+            this.e = yg7.s1(i5).X1(Long.valueOf(this.e.id));
+            this.a.invalidate();
+            invalidate();
+        }
+        if (i != 0 && (i & 256) == 0 && (i & 2048) == 0) {
+            return;
+        }
+        TLRPC.Dialog dialog = (TLRPC.Dialog) yg7.s1(i5).R.f(this.f);
+        b03 b03Var = this.s;
+        if (dialog == null || (i2 = dialog.unread_count) == 0) {
+            this.d = 0;
+            b03Var.a.c(0, this.r);
+        } else if (this.d != i2) {
+            this.d = i2;
+            b03Var.a.c(i2, this.r);
+        }
+    }
+
+    public final void c(boolean z) {
+        TL_account.RequirementToContact O2 = (!this.y || this.e == null) ? null : yg7.s1(this.h).O2(this.e.id);
+        boolean z2 = O2 instanceof TL_account.requirementToContactPremium;
+        if (this.F == z2 && this.H == uh3.j(O2)) {
+            return;
+        }
+        this.F = z2;
+        this.H = uh3.j(O2);
+        if (!z) {
+            this.E.f(this.F, true);
+            this.G.f(this.H > 0, true);
+        }
+        invalidate();
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:16:0x004c  */
+    /* JADX WARN: Removed duplicated region for block: B:22:0x005a  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0088  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x0184  */
+    /* JADX WARN: Removed duplicated region for block: B:42:0x006b  */
+    @Override // android.view.ViewGroup
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        boolean z;
+        float d;
+        fq8 fq8Var;
+        TLRPC.User user;
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (view == this.a) {
+            if (!this.F && (user = this.e) != null && !user.bot) {
+                TLRPC.UserStatus userStatus = user.status;
+                int i = this.h;
+                if ((userStatus != null && userStatus.expires > ConnectionsManager.getInstance(i).getCurrentTime()) || yg7.s1(i).a0.containsKey(Long.valueOf(this.e.id))) {
+                    z = true;
+                    if (!this.r) {
+                        this.n = z ? 1.0f : 0.0f;
+                    }
+                    float f = this.n;
+                    if (z) {
+                        if (f != 0.0f) {
+                            float f2 = f - 0.10666667f;
+                            this.n = f2;
+                            if (f2 < 0.0f) {
+                                this.n = 0.0f;
+                            }
+                            invalidate();
+                        }
+                    } else if (f != 1.0f) {
+                        float f3 = f + 0.10666667f;
+                        this.n = f3;
+                        if (f3 > 1.0f) {
+                            this.n = 1.0f;
+                        }
+                        invalidate();
+                    }
+                    d = this.E.d(this.F);
+                    if (d <= 0.0f) {
+                        float height = (view.getHeight() / 2.0f) + view.getY() + ol.M(18.0f);
+                        float width = (view.getWidth() / 2.0f) + view.getX() + ol.M(18.0f);
+                        canvas.save();
+                        wtb.s0.setColor(wtb.w0(null, this.I, false));
+                        canvas.drawCircle(width, height, ol.M(11.33f) * d, wtb.s0);
+                        fq8 fq8Var2 = this.J;
+                        if (fq8Var2 == null) {
+                            fq8 fq8Var3 = new fq8(wtb.Ck, wtb.Dk, -1, -1, null);
+                            this.J = fq8Var3;
+                            fq8Var = fq8Var3;
+                        } else {
+                            fq8Var = fq8Var2;
+                        }
+                        fq8Var.d((int) (width - ol.M(10.0f)), 0.0f, (int) (height - ol.M(10.0f)), (int) (ol.M(10.0f) + width), 0.0f, (int) (ol.M(10.0f) + height));
+                        canvas.drawCircle(width, height, ol.M(10.0f) * d, this.J.f);
+                        if (this.K == null) {
+                            Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_lock2).mutate();
+                            this.K = mutate;
+                            mutate.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
+                        }
+                        this.K.setBounds((int) (width - (((r6.getIntrinsicWidth() / 2.0f) * 0.875f) * d)), (int) (height - (((this.K.getIntrinsicHeight() / 2.0f) * 0.875f) * d)), (int) (((this.K.getIntrinsicWidth() / 2.0f) * 0.875f * d) + width), (int) (((this.K.getIntrinsicHeight() / 2.0f) * 0.875f * d) + height));
+                        this.K.setAlpha((int) (d * 255.0f));
+                        this.K.draw(canvas);
+                        canvas.restore();
+                    } else if (this.n != 0.0f) {
+                        int M = ol.M(53.0f);
+                        int M2 = ol.M(59.0f);
+                        canvas.save();
+                        float f4 = this.n;
+                        float f5 = M2;
+                        float f6 = M;
+                        canvas.scale(f4, f4, f5, f6);
+                        wtb.s0.setColor(wtb.w0(null, this.I, false));
+                        canvas.drawCircle(f5, f6, ol.M(7.0f), wtb.s0);
+                        wtb.s0.setColor(wtb.w0(null, wtb.T8, false));
+                        canvas.drawCircle(f5, f6, ol.M(5.0f), wtb.s0);
+                        canvas.restore();
+                    }
+                    this.r = true;
+                }
+            }
+            z = false;
+            if (!this.r) {
+            }
+            float f7 = this.n;
+            if (z) {
+            }
+            d = this.E.d(this.F);
+            if (d <= 0.0f) {
+            }
+            this.r = true;
+        }
+        return drawChild;
+    }
+
+    public long getDialogId() {
+        return this.f;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.x) {
+            af0 af0Var = this.a;
+            int measuredWidth = (af0Var.getMeasuredWidth() / 2) + af0Var.getLeft();
+            int measuredHeight = (af0Var.getMeasuredHeight() / 2) + af0Var.getTop();
+            wtb.n0.setColor(wtb.w0(null, wtb.B5, false));
+            wtb.n0.setAlpha((int) (this.w.getProgress() * 255.0f));
+            canvas.drawCircle(measuredWidth, measuredHeight, ol.M(28.0f), wtb.n0);
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(86.0f), TLObject.FLAG_30));
+        this.s.a.D = ol.M(13.0f);
+    }
+
+    @Override // otb
+    public final void updateColors() {
+        try {
+            b03 b03Var = this.s;
+            if (b03Var != null) {
+                b03Var.invalidate();
+            }
+            invalidate();
+        } catch (Exception e) {
+            ue4.g(e, true);
+        }
+    }
+
+    @Override // otb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

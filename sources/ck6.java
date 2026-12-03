@@ -1,47 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ck6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dk6 b;
+import android.view.View;
 
-    public /* synthetic */ ck6(dk6 dk6Var, byte b) {
-        this.a = b;
-        this.b = dk6Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class ck6 implements View.OnAttachStateChangeListener {
+    public boolean b;
+    public final /* synthetic */ dk6 d;
+    public long a = System.currentTimeMillis();
+    public final bk6 c = new bk6(this, (byte) 0);
+
+    public ck6(dk6 dk6Var) {
+        this.d = dk6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dk6 dk6Var = this.b;
-        switch (b) {
-            case 0:
-                ek6 ek6Var = dk6Var.d;
-                if (dk6Var.b) {
-                    boolean z = ek6Var.M;
-                    l79 l79Var = ek6Var.L;
-                    ej1 ej1Var = ek6Var.n;
-                    if (z && System.currentTimeMillis() - dk6Var.a >= 10000) {
-                        ej1Var.setAnimation(l79Var);
-                        l79Var.I(0, false, false);
-                        l79Var.u0 = new ck6(dk6Var, (byte) 1);
-                        ej1Var.d();
-                        dk6Var.a = System.currentTimeMillis();
-                    }
-                    ej1Var.postDelayed(dk6Var.c, 1000L);
-                    break;
-                }
-                break;
-            case 1:
-                ol.d3(new ck6(dk6Var, (byte) 2));
-                break;
-            default:
-                ek6 ek6Var2 = dk6Var.d;
-                l79 l79Var2 = ek6Var2.K;
-                l79Var2.I(0, false, false);
-                ek6Var2.n.setAnimation(l79Var2);
-                break;
-        }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.b = true;
+        view.post(this.c);
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        this.b = false;
+        view.removeCallbacks(this.c);
     }
 }

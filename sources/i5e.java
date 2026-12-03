@@ -1,65 +1,18 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class i5e extends pld {
-    public static final i5e c;
-    public final ArrayList b;
+public final class i5e implements wv7 {
+    public static final i5e a = new i5e();
+    public static final kd4 b = new kd4("identifyLanguageConfidenceThreshold", z00.n(ttb.o(sjd.class, new lid(1))));
+    public static final kd4 c = new kd4("identifyAllLanguagesConfidenceThreshold", z00.n(ttb.o(sjd.class, new lid(2))));
+    public static final kd4 d = new kd4("confidenceThreshold", z00.n(ttb.o(sjd.class, new lid(3))));
 
-    static {
-        i5e i5eVar = new i5e(new ArrayList(10));
-        c = i5eVar;
-        i5eVar.a = false;
-    }
-
-    public i5e(ArrayList arrayList) {
-        this.b = arrayList;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        h();
-        this.b.add(i, obj);
-        ((AbstractList) this).modCount++;
-    }
-
-    @Override // wvd
-    public final wvd f(int i) {
-        ArrayList arrayList = this.b;
-        if (i < arrayList.size()) {
-            zf8.d();
-            return null;
-        }
-        ArrayList arrayList2 = new ArrayList(i);
-        arrayList2.addAll(arrayList);
-        return new i5e(arrayList2);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object get(int i) {
-        return this.b.get(i);
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        h();
-        Object remove = this.b.remove(i);
-        ((AbstractList) this).modCount++;
-        return remove;
-    }
-
-    @Override // java.util.AbstractList, java.util.List
-    public final Object set(int i, Object obj) {
-        h();
-        Object obj2 = this.b.set(i, obj);
-        ((AbstractList) this).modCount++;
-        return obj2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.b.size();
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, null);
+        xv7Var.a(c, null);
+        xv7Var.a(d, ((tre) obj).a);
     }
 }

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 
 /* loaded from: classes.dex */
-public abstract class et extends gyd {
+public abstract class et extends fyd {
     public static boolean a(Object[] objArr, Object obj) {
         int i;
         objArr.getClass();
@@ -66,7 +66,7 @@ public abstract class et extends gyd {
             if (i > 1) {
                 sb.append((CharSequence) ",");
             }
-            bjb.a(sb, obj, null);
+            ajb.a(sb, obj, null);
         }
         sb.append((CharSequence) "]");
         return sb.toString();
@@ -85,7 +85,7 @@ public abstract class et extends gyd {
         ArrayList arrayList = new ArrayList(jArr.length);
         int length2 = jArr.length;
         while (i < length2) {
-            i = u5f.c(i, 1, jArr[i], arrayList);
+            i = t5f.c(i, 1, jArr[i], arrayList);
         }
         return arrayList;
     }

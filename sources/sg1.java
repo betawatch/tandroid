@@ -9,7 +9,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class sg1 implements bm1 {
     public final /* synthetic */ ug1 a;
@@ -27,15 +27,15 @@ public final class sg1 implements bm1 {
             Bundle bundle = new Bundle();
             bundle.putLong("chat_id", -j);
             i2 = ((e) xg1Var).currentAccount;
-            if (zg7.s1(i2).C(bundle, xg1Var, null, null)) {
+            if (yg7.s1(i2).C(bundle, xg1Var, null, null)) {
                 xg1Var.presentFragment(new bw1(bundle), true);
                 return;
             }
             return;
         }
         i = ((e) xg1Var).currentAccount;
-        if (j != ygc.h(i).e()) {
-            Bundle k = ny6.k(j, "user_id");
+        if (j != xgc.h(i).e()) {
+            Bundle k = my6.k(j, "user_id");
             xg1Var.J0(k, j);
             ProfileActivity profileActivity = new ProfileActivity(k, null);
             profileActivity.y3(0);
@@ -68,7 +68,7 @@ public final class sg1 implements bm1 {
     @Override // bm1
     public final void n(em1 em1Var) {
         xg1 xg1Var = this.a.n;
-        t87 messageObject = em1Var.getMessageObject();
+        s87 messageObject = em1Var.getMessageObject();
         if (messageObject.D == 22) {
             xi1 xi1Var = new xi1(a());
             xi1Var.m0 = xg1Var;
@@ -76,11 +76,11 @@ public final class sg1 implements bm1 {
             return;
         }
         PhotoViewer.r0().T1(null, xg1Var, null);
-        TLRPC.PhotoSize x = qe4.x(messageObject.p0, 640, false, null, false);
+        TLRPC.PhotoSize x = pe4.x(messageObject.p0, 640, false, null, false);
         if (x == null) {
             PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, xg1Var.D0);
         } else {
-            PhotoViewer.r0().k1(x.location, dr5.i(x, messageObject.k.action.photo), xg1Var.D0);
+            PhotoViewer.r0().k1(x.location, cr5.i(x, messageObject.k.action.photo), xg1Var.D0);
         }
     }
 

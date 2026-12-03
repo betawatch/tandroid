@@ -12,7 +12,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class n94 extends r4 {
     public static final Rect n = new Rect(ConnectionsManager.DEFAULT_DATACENTER_ID, ConnectionsManager.DEFAULT_DATACENTER_ID, TLObject.FLAG_31, TLObject.FLAG_31);
@@ -31,14 +31,14 @@ public abstract class n94 extends r4 {
         this.i = view;
         this.h = (AccessibilityManager) view.getContext().getSystemService("accessibility");
         view.setFocusable(true);
-        WeakHashMap weakHashMap = knc.a;
+        WeakHashMap weakHashMap = jnc.a;
         if (view.getImportantForAccessibility() == 0) {
             view.setImportantForAccessibility(1);
         }
     }
 
     @Override // r4
-    public final if9 a(View view) {
+    public final hf9 a(View view) {
         m94 m94Var = this.j;
         if (m94Var != null) {
             return m94Var;
@@ -70,7 +70,7 @@ public abstract class n94 extends r4 {
         obtain2.setEnabled(accessibilityNodeInfo.isEnabled());
         obtain2.setChecked(accessibilityNodeInfo.isChecked());
         if (obtain2.getText().isEmpty() && obtain2.getContentDescription() == null) {
-            el4.i("Callbacks must add text or a content description in populateEventForVirtualViewId()");
+            dl4.i("Callbacks must add text or a content description in populateEventForVirtualViewId()");
             return null;
         }
         obtain2.setClassName(accessibilityNodeInfo.getClassName());
@@ -131,12 +131,12 @@ public abstract class n94 extends r4 {
         if (i == -1) {
             AccessibilityNodeInfo obtain = AccessibilityNodeInfo.obtain(view);
             v4 v4Var = new v4(obtain);
-            WeakHashMap weakHashMap = knc.a;
+            WeakHashMap weakHashMap = jnc.a;
             view.onInitializeAccessibilityNodeInfo(obtain);
             ArrayList arrayList = new ArrayList();
             h(arrayList);
             if (obtain.getChildCount() > 0 && arrayList.size() > 0) {
-                el4.i("Views cannot have both real and virtual children");
+                dl4.i("Views cannot have both real and virtual children");
                 return null;
             }
             int size = arrayList.size();
@@ -156,22 +156,22 @@ public abstract class n94 extends r4 {
         obtain2.setParent(view);
         l(i, v4Var2);
         if (v4Var2.g() == null && obtain2.getContentDescription() == null) {
-            el4.i("Callbacks must add text or a content description in populateNodeForVirtualViewId()");
+            dl4.i("Callbacks must add text or a content description in populateNodeForVirtualViewId()");
             return null;
         }
         Rect rect2 = this.e;
         obtain2.getBoundsInParent(rect2);
         if (rect2.equals(rect)) {
-            el4.i("Callbacks must set parent bounds in populateNodeForVirtualViewId()");
+            dl4.i("Callbacks must set parent bounds in populateNodeForVirtualViewId()");
             return null;
         }
         int actions = obtain2.getActions();
         if ((actions & 64) != 0) {
-            el4.i("Callbacks must not add ACTION_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
+            dl4.i("Callbacks must not add ACTION_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
             return null;
         }
         if ((actions & 128) != 0) {
-            el4.i("Callbacks must not add ACTION_CLEAR_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
+            dl4.i("Callbacks must not add ACTION_CLEAR_ACCESSIBILITY_FOCUS in populateNodeForVirtualViewId()");
             return null;
         }
         obtain2.setPackageName(view.getContext().getPackageName());

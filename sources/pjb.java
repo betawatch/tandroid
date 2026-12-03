@@ -1,81 +1,10 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class pjb extends Drawable {
-    public zl0 a;
-    public int b;
-    public int c;
-    public int f;
-    public r25 j;
-    public boolean l;
-    public float m;
-    public float d = 1.0f;
-    public final RectF e = new RectF();
-    public final Paint g = new Paint(1);
-    public final u25 h = new u25();
-    public final float[] i = new float[8];
-    public int k = vub.b;
-
-    public final void a() {
-        this.k = vub.b;
-        zl0 zl0Var = this.a;
-        if (zl0Var == null) {
-            return;
-        }
-        this.b = xtb.p1(this.d, zl0Var.V());
-        this.c = xtb.p1(this.d, this.a.v0());
-        this.j = new r25(ol.O(1.0f), this.b, ol.O(0.6666667f), this.c, 0.0f, 0, 1.0f, 1.0f, 1.0f, 0.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        if (this.k != vub.b) {
-            try {
-                a();
-            } catch (Exception e) {
-                ve4.g(e, true);
-            }
-        }
-        float centerX = getBounds().centerX();
-        float centerY = getBounds().centerY();
-        float min = (Math.min(getBounds().width(), getBounds().height()) / 2.0f) - this.f;
-        RectF rectF = this.e;
-        rectF.set(centerX - min, centerY - min, centerX + min, centerY + min);
-        if (this.l) {
-            rectF.set(getBounds());
-            min = this.m;
-        }
-        Paint paint = this.g;
-        if (Color.alpha(paint.getColor()) > 0) {
-            canvas.drawCircle(centerX, centerY, min, paint);
-        }
-        if (this.j != null) {
-            Arrays.fill(this.i, min);
-            this.h.a(canvas, rectF.left, rectF.top, rectF.right, rectF.bottom, this.i, this.j, 1.0f);
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i / 255.0f;
-        a();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class pjb extends h5f {
+    public static final pjb b = new pjb();
+    public static final pjb c = new pjb();
+    public static final pjb d = new pjb();
+    public static final pjb e = new pjb();
 }

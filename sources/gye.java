@@ -1,16 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class gye {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+import android.os.IBinder;
+import android.os.IInterface;
 
-    public /* synthetic */ gye(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+/* loaded from: classes.dex */
+public final class gye extends m35 {
+    @Override // fh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
+        return queryLocalInterface instanceof rgf ? (rgf) queryLocalInterface : new rgf(iBinder);
     }
 
-    private final void a(int i) {
+    @Override // fh0
+    public final int i() {
+        return 11925000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.clearcut.service.START";
     }
 }

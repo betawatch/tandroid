@@ -2,28 +2,28 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class uk1 implements sk1 {
     public final long a;
     public final long b;
     public final boolean c;
-    public final u26 d;
+    public final t26 d;
 
-    public uk1(long j, long j2, boolean z, u26 u26Var) {
-        w2f.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
+    public uk1(long j, long j2, boolean z, t26 t26Var) {
+        v2f.f(j == -9223372036854775807L || j2 == -9223372036854775807L || j <= j2);
         this.a = j;
         this.b = j2;
         this.c = z;
-        this.d = u26Var;
+        this.d = t26Var;
     }
 
-    @Override // yj7
-    public final dr4 a() {
+    @Override // xj7
+    public final cr4 a() {
         return null;
     }
 
-    @Override // yj7
+    @Override // xj7
     public final byte[] c() {
         return null;
     }
@@ -40,9 +40,9 @@ public final class uk1 implements sk1 {
     }
 
     public final int hashCode() {
-        int b = (((rze.b(this.b) + ((rze.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
-        u26 u26Var = this.d;
-        return b + (u26Var != null ? u26Var.hashCode() : 0);
+        int b = (((qze.b(this.b) + ((qze.b(this.a) + 527) * 31)) * 31) + (this.c ? 1 : 0)) * 31;
+        t26 t26Var = this.d;
+        return b + (t26Var != null ? t26Var.hashCode() : 0);
     }
 
     public final String toString() {
@@ -51,17 +51,17 @@ public final class uk1 implements sk1 {
         sb.append(j == -9223372036854775807L ? "UNSET" : Long.valueOf(j));
         long j2 = this.b;
         String str = "";
-        sb.append(j2 == -9223372036854775807L ? "" : ny6.n(j2, ", endTimeMs="));
+        sb.append(j2 == -9223372036854775807L ? "" : my6.n(j2, ", endTimeMs="));
         sb.append(this.c ? ", hidden" : "");
-        u26 u26Var = this.d;
-        if (u26Var != null) {
-            str = ", title=" + u26Var;
+        t26 t26Var = this.d;
+        if (t26Var != null) {
+            str = ", title=" + t26Var;
         }
         sb.append(str);
         return sb.toString();
     }
 
-    @Override // yj7
-    public final void b(ix6 ix6Var) {
+    @Override // xj7
+    public final void b(hx6 hx6Var) {
     }
 }

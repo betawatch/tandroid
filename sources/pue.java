@@ -1,22 +1,41 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class pue implements wv7 {
+    public static final pue a = new pue();
+    public static final kd4 b = new kd4("appId", z00.n(ttb.q(tvd.class, new lud(1))));
+    public static final kd4 c = new kd4("appVersion", z00.n(ttb.q(tvd.class, new lud(2))));
+    public static final kd4 d = new kd4("firebaseProjectId", z00.n(ttb.q(tvd.class, new lud(3))));
+    public static final kd4 e = new kd4("mlSdkVersion", z00.n(ttb.q(tvd.class, new lud(4))));
+    public static final kd4 f = new kd4("tfliteSchemaVersion", z00.n(ttb.q(tvd.class, new lud(5))));
+    public static final kd4 g = new kd4("gcmSenderId", z00.n(ttb.q(tvd.class, new lud(6))));
+    public static final kd4 h = new kd4("apiKey", z00.n(ttb.q(tvd.class, new lud(7))));
+    public static final kd4 i = new kd4("languages", z00.n(ttb.q(tvd.class, new lud(8))));
+    public static final kd4 j = new kd4("mlSdkInstanceId", z00.n(ttb.q(tvd.class, new lud(9))));
+    public static final kd4 k = new kd4("isClearcutClient", z00.n(ttb.q(tvd.class, new lud(10))));
+    public static final kd4 l = new kd4("isStandaloneMlkit", z00.n(ttb.q(tvd.class, new lud(11))));
+    public static final kd4 m = new kd4("isJsonLogging", z00.n(ttb.q(tvd.class, new lud(12))));
+    public static final kd4 n = new kd4("buildLevel", z00.n(ttb.q(tvd.class, new lud(13))));
+    public static final kd4 o = new kd4("optionalModuleVersion", z00.n(ttb.q(tvd.class, new lud(14))));
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public abstract class pue {
-    public abstract void b();
-
-    public abstract void c(Canvas canvas);
-
-    public boolean d() {
-        return false;
-    }
-
-    public abstract void e(float f);
-
-    public void a(Rect rect, RectF rectF) {
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        lcf lcfVar = (lcf) obj;
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, lcfVar.a);
+        xv7Var.a(c, lcfVar.b);
+        xv7Var.a(d, null);
+        xv7Var.a(e, lcfVar.c);
+        xv7Var.a(f, lcfVar.d);
+        xv7Var.a(g, null);
+        xv7Var.a(h, null);
+        xv7Var.a(i, lcfVar.e);
+        xv7Var.a(j, lcfVar.f);
+        xv7Var.a(k, lcfVar.g);
+        xv7Var.a(l, lcfVar.h);
+        xv7Var.a(m, lcfVar.i);
+        xv7Var.a(n, lcfVar.j);
+        xv7Var.a(o, lcfVar.k);
     }
 }

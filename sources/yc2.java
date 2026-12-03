@@ -15,7 +15,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yc2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,21 +32,21 @@ public final /* synthetic */ class yc2 implements Runnable {
 
     private final void a() {
         k5 k5Var = (k5) this.d;
-        dda B = dda.B(k5Var.a);
+        cda B = cda.B(k5Var.a);
         ArrayList arrayList = (ArrayList) B.a.get("group_" + this.c);
         if (arrayList == null || arrayList.isEmpty()) {
             return;
         }
-        pca pcaVar = (pca) arrayList.get(0);
-        t87 t87Var = (t87) z00.g(1, pcaVar.x);
-        pcaVar.G = t87Var.e1();
-        t87Var.k.params.put("final", "1");
+        oca ocaVar = (oca) arrayList.get(0);
+        s87 s87Var = (s87) z00.g(1, ocaVar.x);
+        ocaVar.G = s87Var.e1();
+        s87Var.k.params.put("final", "1");
         TLRPC.TL_messages_messages tL_messages_messages = new TLRPC.TL_messages_messages();
-        tL_messages_messages.messages.add(t87Var.k);
-        if (!pcaVar.I && !pcaVar.J) {
-            pj7.a0(k5Var.a).i1(-2, 0, this.b != 0 ? 1 : 0, pcaVar.a, 0L, tL_messages_messages, false);
+        tL_messages_messages.messages.add(s87Var.k);
+        if (!ocaVar.I && !ocaVar.J) {
+            oj7.a0(k5Var.a).i1(-2, 0, this.b != 0 ? 1 : 0, ocaVar.a, 0L, tL_messages_messages, false);
         }
-        B.s0(pcaVar, true);
+        B.s0(ocaVar, true);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -66,7 +66,7 @@ public final /* synthetic */ class yc2 implements Runnable {
     */
     public final void run() {
         SQLiteCursor sQLiteCursor;
-        zg7 zg7Var;
+        yg7 yg7Var;
         SQLitePreparedStatement sQLitePreparedStatement;
         SQLiteCursor sQLiteCursor2;
         boolean z;
@@ -98,7 +98,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                         i6 = ((SparseIntArray) aj2Var.c).get(i6, 0);
                     }
                     if (i6 != 0) {
-                        ((ls9) aj2Var.b).I(this.c, 0L, i6);
+                        ((ks9) aj2Var.b).I(this.c, 0L, i6);
                         return;
                     }
                     return;
@@ -106,7 +106,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                 return;
             case 1:
                 try {
-                    SQLitePreparedStatement executeFast = ((jh6) obj).getMessagesStorage().b.executeFast("UPDATE sharing_locations SET proximity = ? WHERE uid = ?");
+                    SQLitePreparedStatement executeFast = ((ih6) obj).getMessagesStorage().b.executeFast("UPDATE sharing_locations SET proximity = ? WHERE uid = ?");
                     executeFast.requery();
                     executeFast.bindInteger(1, i6);
                     executeFast.bindLong(2, j2);
@@ -114,24 +114,24 @@ public final /* synthetic */ class yc2 implements Runnable {
                     executeFast.dispose();
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 2:
                 MediaController mediaController = (MediaController) obj;
                 ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                hw6.d0(i6).E1(this.c, mediaController.o1, null);
+                gw6.d0(i6).E1(this.c, mediaController.o1, null);
                 mediaController.M1 = null;
                 return;
             case 3:
-                zg7 zg7Var2 = (zg7) obj;
+                yg7 yg7Var2 = (yg7) obj;
                 long j3 = this.c;
-                pj7 messagesStorage = zg7Var2.getMessagesStorage();
+                oj7 messagesStorage = yg7Var2.getMessagesStorage();
                 messagesStorage.getClass();
                 try {
                     try {
                         ArrayList arrayList5 = new ArrayList();
-                        am6 am6Var = new am6();
+                        zl6 zl6Var = new zl6();
                         ArrayList arrayList6 = new ArrayList();
                         ArrayList arrayList7 = new ArrayList();
                         ArrayList arrayList8 = new ArrayList();
@@ -154,14 +154,14 @@ public final /* synthetic */ class yc2 implements Runnable {
                                                     try {
                                                         int intValue2 = sQLiteCursor2.intValue(2);
                                                         if (sQLiteCursor2.intValue(3) == 0) {
-                                                            Integer[] numArr = (Integer[]) am6Var.f(longValue);
+                                                            Integer[] numArr = (Integer[]) zl6Var.f(longValue);
                                                             if (numArr == null) {
-                                                                zg7Var = zg7Var2;
+                                                                yg7Var = yg7Var2;
                                                                 try {
                                                                     numArr = new Integer[2];
                                                                     numArr[i4] = 0;
                                                                     numArr[i7] = 0;
-                                                                    am6Var.k(longValue, numArr);
+                                                                    zl6Var.k(longValue, numArr);
                                                                 } catch (Exception e3) {
                                                                     e = e3;
                                                                     sQLiteCursor3 = sQLiteCursor2;
@@ -175,9 +175,9 @@ public final /* synthetic */ class yc2 implements Runnable {
                                                                         messagesStorage.E(arrayList3, z2);
                                                                         ol.d3(new o51(messagesStorage, arrayList4, (byte) 7));
                                                                         messagesStorage.getFileLoader().getClass();
-                                                                        qe4.q(0, arrayList6);
+                                                                        pe4.q(0, arrayList6);
                                                                         i = 0;
-                                                                        while (i < am6Var.m()) {
+                                                                        while (i < zl6Var.m()) {
                                                                         }
                                                                         ArrayList arrayList9 = arrayList2;
                                                                         SQLiteDatabase sQLiteDatabase2 = messagesStorage.b;
@@ -216,14 +216,14 @@ public final /* synthetic */ class yc2 implements Runnable {
                                                                             sQLitePreparedStatement2.dispose();
                                                                         }
                                                                         arrayList = null;
-                                                                        zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                                                                        yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                                                                         return;
                                                                     }
-                                                                    zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                                                                    yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                                                                     return;
                                                                 }
                                                             } else {
-                                                                zg7Var = zg7Var2;
+                                                                yg7Var = yg7Var2;
                                                             }
                                                             if (intValue2 < 2) {
                                                                 numArr[i7] = Integer.valueOf(numArr[i7].intValue() + 1);
@@ -252,9 +252,9 @@ public final /* synthetic */ class yc2 implements Runnable {
                                                                         messagesStorage.E(arrayList3, z2);
                                                                         ol.d3(new o51(messagesStorage, arrayList4, (byte) 7));
                                                                         messagesStorage.getFileLoader().getClass();
-                                                                        qe4.q(0, arrayList6);
+                                                                        pe4.q(0, arrayList6);
                                                                         i = 0;
-                                                                        while (i < am6Var.m()) {
+                                                                        while (i < zl6Var.m()) {
                                                                         }
                                                                         ArrayList arrayList92 = arrayList2;
                                                                         SQLiteDatabase sQLiteDatabase22 = messagesStorage.b;
@@ -280,7 +280,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                                                                         messagesStorage.b.executeFast("UPDATE media_counts_topics SET old = 1 WHERE uid = " + j).stepThis().dispose();
                                                                         messagesStorage.n2(arrayList92);
                                                                         arrayList = arrayList92;
-                                                                        zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                                                                        yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                                                                         return;
                                                                     }
                                                                 } catch (Throwable th) {
@@ -300,7 +300,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                                                             arrayList7 = arrayList7;
                                                             arrayList8 = arrayList8;
                                                             sQLiteCursor2 = sQLiteCursor3;
-                                                            zg7Var2 = zg7Var;
+                                                            yg7Var2 = yg7Var;
                                                             i5 = 0;
                                                             i7 = 1;
                                                         }
@@ -316,7 +316,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                                                     }
                                                 } catch (Exception e6) {
                                                     e = e6;
-                                                    zg7Var = zg7Var2;
+                                                    yg7Var = yg7Var2;
                                                 }
                                             } else {
                                                 i4 = i5;
@@ -328,18 +328,18 @@ public final /* synthetic */ class yc2 implements Runnable {
                                             arrayList7 = arrayList7;
                                             arrayList8 = arrayList8;
                                             sQLiteCursor2 = sQLiteCursor3;
-                                            zg7Var2 = zg7Var;
+                                            yg7Var2 = yg7Var;
                                             i5 = 0;
                                             i7 = 1;
                                         } catch (Exception e7) {
                                             e = e7;
                                             sQLiteCursor3 = sQLiteCursor2;
                                         }
-                                        zg7Var = zg7Var2;
+                                        yg7Var = yg7Var2;
                                     } catch (Exception e8) {
                                         e = e8;
                                         sQLiteCursor3 = sQLiteCursor2;
-                                        zg7Var = zg7Var2;
+                                        yg7Var = yg7Var2;
                                         arrayList3 = arrayList8;
                                         arrayList4 = arrayList7;
                                         z3 = 1;
@@ -349,9 +349,9 @@ public final /* synthetic */ class yc2 implements Runnable {
                                         messagesStorage.E(arrayList3, z2);
                                         ol.d3(new o51(messagesStorage, arrayList4, (byte) 7));
                                         messagesStorage.getFileLoader().getClass();
-                                        qe4.q(0, arrayList6);
+                                        pe4.q(0, arrayList6);
                                         i = 0;
-                                        while (i < am6Var.m()) {
+                                        while (i < zl6Var.m()) {
                                         }
                                         ArrayList arrayList922 = arrayList2;
                                         SQLiteDatabase sQLiteDatabase222 = messagesStorage.b;
@@ -377,7 +377,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                                         messagesStorage.b.executeFast("UPDATE media_counts_topics SET old = 1 WHERE uid = " + j).stepThis().dispose();
                                         messagesStorage.n2(arrayList922);
                                         arrayList = arrayList922;
-                                        zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                                        yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                                         return;
                                     }
                                 } catch (Throwable th3) {
@@ -401,7 +401,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                         }
                         sQLiteCursor3 = sQLiteCursor2;
                         arrayList2 = arrayList5;
-                        zg7Var = zg7Var2;
+                        yg7Var = yg7Var2;
                         arrayList3 = arrayList8;
                         arrayList4 = arrayList7;
                         z2 = true;
@@ -410,11 +410,11 @@ public final /* synthetic */ class yc2 implements Runnable {
                             messagesStorage.E(arrayList3, z2);
                             ol.d3(new o51(messagesStorage, arrayList4, (byte) 7));
                             messagesStorage.getFileLoader().getClass();
-                            qe4.q(0, arrayList6);
+                            pe4.q(0, arrayList6);
                             i = 0;
-                            while (i < am6Var.m()) {
-                                long j4 = am6Var.j(i);
-                                Integer[] numArr2 = (Integer[]) am6Var.n(i);
+                            while (i < zl6Var.m()) {
+                                long j4 = zl6Var.j(i);
+                                Integer[] numArr2 = (Integer[]) zl6Var.n(i);
                                 sQLiteCursor3 = messagesStorage.b.queryFinalized("SELECT unread_count, unread_count_i FROM dialogs WHERE did = " + j4, new Object[0]);
                                 if (sQLiteCursor3.next()) {
                                     i2 = sQLiteCursor3.intValue(0);
@@ -447,7 +447,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                                     if (sQLitePreparedStatement2 != null) {
                                     }
                                     arrayList = null;
-                                    zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                                    yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                                     return;
                                 } catch (Throwable th4) {
                                     th = th4;
@@ -477,12 +477,12 @@ public final /* synthetic */ class yc2 implements Runnable {
                             if (sQLitePreparedStatement2 != null) {
                             }
                             arrayList = null;
-                            zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                            yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                             return;
                         }
                     } catch (Exception e12) {
                         e = e12;
-                        zg7Var = zg7Var2;
+                        yg7Var = yg7Var2;
                     }
                     try {
                         intValue = !sQLiteCursor2.next() ? sQLiteCursor2.intValue(0) : 0;
@@ -508,7 +508,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                                         if (sQLitePreparedStatement2 != null) {
                                         }
                                         arrayList = null;
-                                        zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                                        yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                                         return;
                                     }
                                 } catch (Throwable th5) {
@@ -547,10 +547,10 @@ public final /* synthetic */ class yc2 implements Runnable {
                         if (sQLitePreparedStatement2 != null) {
                         }
                         arrayList = null;
-                        zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                        yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                         return;
                     }
-                    zg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
+                    yg7Var.getMessagesStorage().T1(j3, -j3, new ArrayList(), arrayList);
                     return;
                 } catch (Throwable th6) {
                     th = th6;
@@ -561,7 +561,7 @@ public final /* synthetic */ class yc2 implements Runnable {
                 a();
                 return;
             case 5:
-                ((uoa) obj).E0(i6, j2);
+                ((toa) obj).E0(i6, j2);
                 return;
             case 6:
                 Long l = (Long) obj;
@@ -569,26 +569,26 @@ public final /* synthetic */ class yc2 implements Runnable {
                 if (S != null) {
                     bw1 ga = bw1.ga(l.longValue());
                     S.presentFragment(ga);
-                    TLRPC.Chat M0 = zg7.s1(i6).M0(Long.valueOf(-l.longValue()));
+                    TLRPC.Chat M0 = yg7.s1(i6).M0(Long.valueOf(-l.longValue()));
                     if (M0 != null) {
-                        ol.e3(new v46(ga, this.c, M0, (byte) 1), 250L);
+                        ol.e3(new u46(ga, this.c, M0, (byte) 1), 250L);
                         return;
                     }
                     return;
                 }
                 return;
             default:
-                xbb xbbVar = (xbb) obj;
-                int max = Math.max(xbbVar.f.get(j2, 0), i6);
-                xbbVar.f.put(j2, max);
-                xbbVar.k.i(max, j2);
-                TL_stories.PeerStories x = xbbVar.x(j2);
+                wbb wbbVar = (wbb) obj;
+                int max = Math.max(wbbVar.f.get(j2, 0), i6);
+                wbbVar.f.put(j2, max);
+                wbbVar.k.i(max, j2);
+                TL_stories.PeerStories x = wbbVar.x(j2);
                 if (x == null || i6 <= x.max_read_id) {
                     return;
                 }
                 x.max_read_id = i6;
-                Collections.sort(xbbVar.g, xbbVar.J);
-                es7.f(xbbVar.a).k(es7.y5, new Object[0]);
+                Collections.sort(wbbVar.g, wbbVar.J);
+                ds7.f(wbbVar.a).k(ds7.y5, new Object[0]);
                 return;
         }
     }

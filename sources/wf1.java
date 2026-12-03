@@ -17,7 +17,7 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class wf1 extends e {
     public static final Paint I = new Paint(1);
@@ -27,8 +27,8 @@ public final class wf1 extends e {
     public sf1 F;
     public vf1 G;
     public uf1 H;
-    public era a;
-    public mc9 b;
+    public dra a;
+    public lc9 b;
     public pf1 c;
     public boolean d;
     public int e;
@@ -55,10 +55,10 @@ public final class wf1 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xtb.t8));
-        hashSet.add(Integer.valueOf(xtb.A8));
-        hashSet.add(Integer.valueOf(xtb.v8));
-        hashSet.add(Integer.valueOf(xtb.d6));
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.v8));
+        hashSet.add(Integer.valueOf(wtb.d6));
     }
 
     public final boolean c0(String str) {
@@ -87,11 +87,11 @@ public final class wf1 extends e {
             if (str.startsWith("_") || str.endsWith("_")) {
                 uf1 uf1Var2 = this.H;
                 if (uf1Var2 != null) {
-                    uf1Var2.setText(pf6.M0(2131743297, null));
+                    uf1Var2.setText(of6.M0(2131743297, null));
                     uf1 uf1Var3 = this.H;
-                    int i2 = xtb.p7;
+                    int i2 = wtb.p7;
                     uf1Var3.setTag(Integer.valueOf(i2));
-                    vub.X(this.H, i2, null);
+                    uub.X(this.H, i2, null);
                     vf1 vf1Var2 = this.G;
                     if (vf1Var2 != null) {
                         int i3 = vf1.f;
@@ -105,11 +105,11 @@ public final class wf1 extends e {
                     if (i4 == 0 && charAt >= '0' && charAt <= '9') {
                         uf1 uf1Var4 = this.H;
                         if (uf1Var4 != null) {
-                            uf1Var4.setText(pf6.M0(2131743293, null));
+                            uf1Var4.setText(of6.M0(2131743293, null));
                             uf1 uf1Var5 = this.H;
-                            int i5 = xtb.p7;
+                            int i5 = wtb.p7;
                             uf1Var5.setTag(Integer.valueOf(i5));
-                            vub.X(this.H, i5, null);
+                            uub.X(this.H, i5, null);
                             vf1 vf1Var3 = this.G;
                             if (vf1Var3 != null) {
                                 int i6 = vf1.f;
@@ -120,11 +120,11 @@ public final class wf1 extends e {
                     } else if ((charAt < '0' || charAt > '9') && ((charAt < 'a' || charAt > 'z') && ((charAt < 'A' || charAt > 'Z') && charAt != '_'))) {
                         uf1 uf1Var6 = this.H;
                         if (uf1Var6 != null) {
-                            uf1Var6.setText(pf6.M0(2131743297, null));
+                            uf1Var6.setText(of6.M0(2131743297, null));
                             uf1 uf1Var7 = this.H;
-                            int i7 = xtb.p7;
+                            int i7 = wtb.p7;
                             uf1Var7.setTag(Integer.valueOf(i7));
-                            vub.X(this.H, i7, null);
+                            uub.X(this.H, i7, null);
                             vf1 vf1Var4 = this.G;
                             if (vf1Var4 != null) {
                                 int i8 = vf1.f;
@@ -140,11 +140,11 @@ public final class wf1 extends e {
         if (str == null || str.length() < 4) {
             uf1 uf1Var8 = this.H;
             if (uf1Var8 != null) {
-                uf1Var8.setText(pf6.M0(2131743295, null));
+                uf1Var8.setText(of6.M0(2131743295, null));
                 uf1 uf1Var9 = this.H;
-                int i9 = xtb.p7;
+                int i9 = wtb.p7;
                 uf1Var9.setTag(Integer.valueOf(i9));
-                vub.X(this.H, i9, null);
+                uub.X(this.H, i9, null);
                 vf1 vf1Var5 = this.G;
                 if (vf1Var5 != null) {
                     int i10 = vf1.f;
@@ -161,11 +161,11 @@ public final class wf1 extends e {
                 uf1 uf1Var10 = this.H;
                 if (equals) {
                     if (uf1Var10 != null) {
-                        uf1Var10.setText(pf6.a0("UsernameAvailable", null, 2131743308, str));
+                        uf1Var10.setText(of6.a0("UsernameAvailable", null, 2131743308, str));
                         uf1 uf1Var11 = this.H;
-                        int i11 = xtb.w6;
+                        int i11 = wtb.w6;
                         uf1Var11.setTag(Integer.valueOf(i11));
-                        vub.X(this.H, i11, null);
+                        uub.X(this.H, i11, null);
                         vf1 vf1Var6 = this.G;
                         if (vf1Var6 != null) {
                             int i12 = vf1.f;
@@ -175,11 +175,11 @@ public final class wf1 extends e {
                     return true;
                 }
                 if (uf1Var10 != null) {
-                    uf1Var10.setText(pf6.M0(2131743307, null));
+                    uf1Var10.setText(of6.M0(2131743307, null));
                     uf1 uf1Var12 = this.H;
-                    int i13 = xtb.F6;
+                    int i13 = wtb.F6;
                     uf1Var12.setTag(Integer.valueOf(i13));
-                    vub.X(this.H, i13, null);
+                    uub.X(this.H, i13, null);
                     vf1 vf1Var7 = this.G;
                     if (vf1Var7 != null) {
                         int i14 = vf1.f;
@@ -194,11 +194,11 @@ public final class wf1 extends e {
             }
             uf1 uf1Var13 = this.H;
             if (uf1Var13 != null) {
-                uf1Var13.setText(pf6.M0(2131743296, null));
+                uf1Var13.setText(of6.M0(2131743296, null));
                 uf1 uf1Var14 = this.H;
-                int i15 = xtb.p7;
+                int i15 = wtb.p7;
                 uf1Var14.setTag(Integer.valueOf(i15));
-                vub.X(this.H, i15, null);
+                uub.X(this.H, i15, null);
                 vf1 vf1Var8 = this.G;
                 if (vf1Var8 != null) {
                     int i16 = vf1.f;
@@ -215,10 +215,10 @@ public final class wf1 extends e {
         String str;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        this.simpleActionBar.setTitle(pf6.M0(2131743315, null));
+        this.simpleActionBar.setTitle(of6.M0(2131743315, null));
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 19));
-        this.a = this.simpleActionBar.B(1, pf6.M0(2131745661, null), null, null);
-        TLRPC.User X1 = zg7.s1(this.currentAccount).X1(Long.valueOf(f0()));
+        this.a = this.simpleActionBar.B(1, of6.M0(2131745661, null), null, null);
+        TLRPC.User X1 = yg7.s1(this.currentAccount).X1(Long.valueOf(f0()));
         if (X1 == null) {
             X1 = e0();
         }
@@ -261,18 +261,18 @@ public final class wf1 extends e {
             }
         }
         this.fragmentView = new FrameLayout(context);
-        mc9 mc9Var = new mc9(context, null);
-        this.b = mc9Var;
-        mc9Var.y1();
-        this.b.setLayoutManager(new v86());
-        mc9 mc9Var2 = this.b;
+        lc9 lc9Var = new lc9(context, null);
+        this.b = lc9Var;
+        lc9Var.y1();
+        this.b.setLayoutManager(new u86());
+        lc9 lc9Var2 = this.b;
         pf1 pf1Var = new pf1(this);
         this.c = pf1Var;
-        mc9Var2.setAdapter(pf1Var);
-        vub.J(this.b, xtb.i6, getResourceProvider());
+        lc9Var2.setAdapter(pf1Var);
+        uub.J(this.b, wtb.i6, getResourceProvider());
         this.b.setSectionsDrawBackground(true);
-        new iy5(new p20(this, (byte) 2)).h(this.b);
-        ((FrameLayout) this.fragmentView).addView(this.b, tye.c(-1.0f, -1));
+        new hy5(new p20(this, (byte) 2)).h(this.b);
+        ((FrameLayout) this.fragmentView).addView(this.b, sye.c(-1.0f, -1));
         this.fragmentView.setOnTouchListener(new p8((byte) 23));
         this.b.setOnItemClickListener(new nf1(this));
         ol.e3(new ss0(this, (byte) 25), 40L);
@@ -296,12 +296,12 @@ public final class wf1 extends e {
     public final TLRPC.User e0() {
         long j = this.y;
         int i = this.currentAccount;
-        return j != 0 ? zg7.s1(i).X1(Long.valueOf(j)) : ygc.h(i).f();
+        return j != 0 ? yg7.s1(i).X1(Long.valueOf(j)) : xgc.h(i).f();
     }
 
     public final long f0() {
         long j = this.y;
-        return j != 0 ? j : ygc.h(this.currentAccount).e();
+        return j != 0 ? j : xgc.h(this.currentAccount).e();
     }
 
     public final /* synthetic */ void g0(String str) {
@@ -311,7 +311,7 @@ public final class wf1 extends e {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -328,13 +328,13 @@ public final class wf1 extends e {
         try {
             pdVar.dismiss();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         ArrayList arrayList = new ArrayList();
         arrayList.add(user);
-        zg7.s1(this.currentAccount).i4(arrayList, false);
-        pj7.a0(this.currentAccount).n1(arrayList, null, false, true);
-        ygc.h(this.currentAccount).u(true);
+        yg7.s1(this.currentAccount).i4(arrayList, false);
+        oj7.a0(this.currentAccount).n1(arrayList, null, false, true);
+        xgc.h(this.currentAccount).u(true);
         finishFragment();
     }
 
@@ -347,7 +347,7 @@ public final class wf1 extends e {
         try {
             pdVar.dismiss();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         qj.c0(this.currentAccount, tL_error, this, updateusername, new Object[0]);
         m0();
@@ -370,7 +370,7 @@ public final class wf1 extends e {
         if (getParentActivity() == null || e0 == null) {
             return;
         }
-        String p = mhc.p(e0);
+        String p = lhc.p(e0);
         if (p == null) {
             p = "";
         }
@@ -381,8 +381,8 @@ public final class wf1 extends e {
         pd pdVar = new pd(3, null, getParentActivity());
         TL_account.updateUsername updateusername = new TL_account.updateUsername();
         updateusername.username = this.r;
-        es7 f = es7.f(this.currentAccount);
-        int i = zg7.s5;
+        ds7 f = ds7.f(this.currentAccount);
+        int i = yg7.s5;
         f.k(2, 1);
         int sendRequest = ConnectionsManager.getInstance(this.currentAccount).sendRequest(updateusername, new co0((Object) this, (Object) pdVar, (Object) updateusername, (byte) 10), 2);
         ConnectionsManager.getInstance(this.currentAccount).bindRequestToGuid(sendRequest, this.classGuid);
@@ -428,7 +428,7 @@ public final class wf1 extends e {
                 reorderusernames = reorderusernames2;
             } else {
                 TL_bots.reorderUsernames reorderusernames3 = new TL_bots.reorderUsernames();
-                reorderusernames3.bot = zg7.s1(this.currentAccount).o1(j);
+                reorderusernames3.bot = yg7.s1(this.currentAccount).o1(j);
                 reorderusernames3.order = arrayList3;
                 reorderusernames = reorderusernames3;
             }
@@ -436,9 +436,9 @@ public final class wf1 extends e {
             ArrayList<TLRPC.TL_username> arrayList4 = new ArrayList<>();
             arrayList4.addAll(arrayList);
             arrayList4.addAll(arrayList2);
-            TLRPC.User X1 = zg7.s1(this.currentAccount).X1(Long.valueOf(f0()));
+            TLRPC.User X1 = yg7.s1(this.currentAccount).X1(Long.valueOf(f0()));
             X1.usernames = arrayList4;
-            zg7.s1(this.currentAccount).h4(X1, false, true);
+            yg7.s1(this.currentAccount).h4(X1, false, true);
         }
     }
 
@@ -448,8 +448,8 @@ public final class wf1 extends e {
         }
         for (int i = 0; i < this.b.getChildCount(); i++) {
             View childAt = this.b.getChildAt(i);
-            if ((childAt instanceof gj5) && i == 0) {
-                ol.C3(((gj5) childAt).getTextView());
+            if ((childAt instanceof fj5) && i == 0) {
+                ol.C3(((fj5) childAt).getTextView());
             } else if (childAt instanceof vf1) {
                 ol.C3(childAt);
             } else if (childAt instanceof qf1) {
@@ -570,7 +570,7 @@ public final class wf1 extends e {
     @Override // org.telegram.ui.ActionBar.e
     public final void onResume() {
         super.onResume();
-        if (zg7.e1().getBoolean("view_animations", true)) {
+        if (yg7.e1().getBoolean("view_animations", true)) {
             return;
         }
         d0(false);

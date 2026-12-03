@@ -8,13 +8,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public abstract class p53 extends FrameLayout {
     public final t53 E;
     public boolean F;
-    public final dhb a;
-    public we8 b;
+    public final chb a;
+    public ve8 b;
     public final tm c;
     public final tm d;
     public final o53 e;
@@ -27,7 +27,7 @@ public abstract class p53 extends FrameLayout {
     public final int[] x;
     public final int[] y;
 
-    public p53(Context context, dhb dhbVar) {
+    public p53(Context context, chb chbVar) {
         super(context);
         this.s = 0.0f;
         final byte b = 2;
@@ -35,7 +35,7 @@ public abstract class p53 extends FrameLayout {
         this.x = new int[2];
         this.y = new int[2];
         this.E = new t53();
-        this.a = dhbVar;
+        this.a = chbVar;
         o53 o53Var = new o53(this, context);
         this.e = o53Var;
         j63 j63Var = j63.h;
@@ -44,26 +44,26 @@ public abstract class p53 extends FrameLayout {
         final byte b2 = 1;
         h53 h53Var = new h53(this, context, b2);
         this.h = h53Var;
-        h53Var.setListener(new if9(this, (byte) 23));
+        h53Var.setListener(new hf9(this, (byte) 23));
         addView(h53Var);
         FrameLayout frameLayout = new FrameLayout(context);
         this.f = frameLayout;
-        addView(frameLayout, tye.e(-1, -1, es7.D1));
+        addView(frameLayout, sye.e(-1, -1, ds7.D1));
         s53 s53Var = new s53(context);
         this.n = s53Var;
         s53Var.setListener(new i53(this, b2));
-        frameLayout.addView(s53Var, tye.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        frameLayout.addView(s53Var, sye.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.r = frameLayout2;
-        frameLayout.addView(frameLayout2, tye.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, sye.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         wt2.t(textView, 1, 14.0f);
         final byte b3 = 0;
-        textView.setBackground(xtb.f0(-12763843, 0, -1));
+        textView.setBackground(wtb.f0(-12763843, 0, -1));
         textView.setTextColor(-1);
-        textView.setText(pf6.M0(2131752562, null));
+        textView.setText(of6.M0(2131752562, null));
         textView.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView, tye.e(-2, -1, es7.z1));
+        frameLayout2.addView(textView, sye.e(-2, -1, ds7.z1));
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: n53
             public final /* synthetic */ p53 b;
 
@@ -77,7 +77,7 @@ public abstract class p53 extends FrameLayout {
                 p53 p53Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((ahb) p53Var).G.l0(-1, false, true);
+                        ((zgb) p53Var).G.l0(-1, false, true);
                         break;
                     case 1:
                         p53Var.h.l(true);
@@ -87,19 +87,19 @@ public abstract class p53 extends FrameLayout {
                         s53Var2.b(0.0f);
                         break;
                     default:
-                        we8 we8Var = p53Var.b;
-                        if (we8Var != null) {
-                            we8Var.J0 = new ds6();
+                        ve8 ve8Var = p53Var.b;
+                        if (ve8Var != null) {
+                            ve8Var.J0 = new cs6();
                             p53Var.h.a(p53Var.b.J0);
-                            we8 we8Var2 = p53Var.b;
-                            we8Var2.J0.z = we8Var2.getOrientation();
+                            ve8 ve8Var2 = p53Var.b;
+                            ve8Var2.J0.z = ve8Var2.getOrientation();
                             p53Var.b.k();
                             p53Var.b.requestLayout();
                             p53Var.b.B0.requestLayout();
                             p53Var.b.B0.invalidate();
                             p53Var.b.B0.post(new be2(p53Var, (byte) 23));
                         }
-                        ((ahb) p53Var).G.l0(-1, false, true);
+                        ((zgb) p53Var).G.l0(-1, false, true);
                         break;
                 }
             }
@@ -107,11 +107,11 @@ public abstract class p53 extends FrameLayout {
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(ol.o());
-        textView2.setBackground(xtb.f0(-12763843, 0, -1));
+        textView2.setBackground(wtb.f0(-12763843, 0, -1));
         textView2.setTextColor(-1);
-        textView2.setText(pf6.M0(2131751653, null));
+        textView2.setText(of6.M0(2131751653, null));
         textView2.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView2, tye.e(-2, -1, es7.x1));
+        frameLayout2.addView(textView2, sye.e(-2, -1, ds7.x1));
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: n53
             public final /* synthetic */ p53 b;
 
@@ -125,7 +125,7 @@ public abstract class p53 extends FrameLayout {
                 p53 p53Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((ahb) p53Var).G.l0(-1, false, true);
+                        ((zgb) p53Var).G.l0(-1, false, true);
                         break;
                     case 1:
                         p53Var.h.l(true);
@@ -135,19 +135,19 @@ public abstract class p53 extends FrameLayout {
                         s53Var2.b(0.0f);
                         break;
                     default:
-                        we8 we8Var = p53Var.b;
-                        if (we8Var != null) {
-                            we8Var.J0 = new ds6();
+                        ve8 ve8Var = p53Var.b;
+                        if (ve8Var != null) {
+                            ve8Var.J0 = new cs6();
                             p53Var.h.a(p53Var.b.J0);
-                            we8 we8Var2 = p53Var.b;
-                            we8Var2.J0.z = we8Var2.getOrientation();
+                            ve8 ve8Var2 = p53Var.b;
+                            ve8Var2.J0.z = ve8Var2.getOrientation();
                             p53Var.b.k();
                             p53Var.b.requestLayout();
                             p53Var.b.B0.requestLayout();
                             p53Var.b.B0.invalidate();
                             p53Var.b.B0.post(new be2(p53Var, (byte) 23));
                         }
-                        ((ahb) p53Var).G.l0(-1, false, true);
+                        ((zgb) p53Var).G.l0(-1, false, true);
                         break;
                 }
             }
@@ -155,11 +155,11 @@ public abstract class p53 extends FrameLayout {
         TextView textView3 = new TextView(context);
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(ol.o());
-        textView3.setBackground(xtb.f0(-12763843, 0, -1));
+        textView3.setBackground(wtb.f0(-12763843, 0, -1));
         textView3.setTextColor(-15098625);
-        textView3.setText(pf6.M0(2131744328, null));
+        textView3.setText(of6.M0(2131744328, null));
         textView3.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView3, tye.e(-2, -1, es7.B1));
+        frameLayout2.addView(textView3, sye.e(-2, -1, ds7.B1));
         textView3.setOnClickListener(new View.OnClickListener(this) { // from class: n53
             public final /* synthetic */ p53 b;
 
@@ -173,7 +173,7 @@ public abstract class p53 extends FrameLayout {
                 p53 p53Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((ahb) p53Var).G.l0(-1, false, true);
+                        ((zgb) p53Var).G.l0(-1, false, true);
                         break;
                     case 1:
                         p53Var.h.l(true);
@@ -183,19 +183,19 @@ public abstract class p53 extends FrameLayout {
                         s53Var2.b(0.0f);
                         break;
                     default:
-                        we8 we8Var = p53Var.b;
-                        if (we8Var != null) {
-                            we8Var.J0 = new ds6();
+                        ve8 ve8Var = p53Var.b;
+                        if (ve8Var != null) {
+                            ve8Var.J0 = new cs6();
                             p53Var.h.a(p53Var.b.J0);
-                            we8 we8Var2 = p53Var.b;
-                            we8Var2.J0.z = we8Var2.getOrientation();
+                            ve8 ve8Var2 = p53Var.b;
+                            ve8Var2.J0.z = ve8Var2.getOrientation();
                             p53Var.b.k();
                             p53Var.b.requestLayout();
                             p53Var.b.B0.requestLayout();
                             p53Var.b.B0.invalidate();
                             p53Var.b.B0.post(new be2(p53Var, (byte) 23));
                         }
-                        ((ahb) p53Var).G.l0(-1, false, true);
+                        ((zgb) p53Var).G.l0(-1, false, true);
                         break;
                 }
             }
@@ -205,20 +205,20 @@ public abstract class p53 extends FrameLayout {
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getCurrentHeight() {
-        we8 we8Var = this.b;
-        if (we8Var == null) {
+        ve8 ve8Var = this.b;
+        if (ve8Var == null) {
             return 1;
         }
-        return (we8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentWidth() : this.b.getContentHeight();
+        return (ve8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentWidth() : this.b.getContentHeight();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getCurrentWidth() {
-        we8 we8Var = this.b;
-        if (we8Var == null) {
+        ve8 ve8Var = this.b;
+        if (ve8Var == null) {
             return 1;
         }
-        return (we8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentHeight() : this.b.getContentWidth();
+        return (ve8Var.getOrientation() == 90 || this.b.getOrientation() == 270) ? this.b.getContentHeight() : this.b.getContentWidth();
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -239,32 +239,32 @@ public abstract class p53 extends FrameLayout {
         super.onLayout(z, i, i2, i3, i4);
     }
 
-    public void set(we8 we8Var) {
-        if (we8Var == null) {
+    public void set(ve8 ve8Var) {
+        if (ve8Var == null) {
             return;
         }
-        this.b = we8Var;
+        this.b = ve8Var;
         setVisibility(0);
         this.F = false;
         h53 h53Var = this.h;
         h53Var.K = true;
         getLocationOnScreen(this.w);
         this.a.getLocationOnScreen(this.x);
-        we8Var.getLocationOnScreen(this.y);
-        ds6 ds6Var = we8Var.J0;
-        if (ds6Var == null) {
-            ds6Var = null;
+        ve8Var.getLocationOnScreen(this.y);
+        cs6 cs6Var = ve8Var.J0;
+        if (cs6Var == null) {
+            cs6Var = null;
         }
-        h53Var.p(we8Var.getOrientation(), this.E, ds6Var);
+        h53Var.p(ve8Var.getOrientation(), this.E, cs6Var);
         float rotation = h53Var.getRotation();
         s53 s53Var = this.n;
         s53Var.setRotation(rotation);
         tm tmVar = this.c;
-        if (ds6Var != null) {
-            s53Var.b(ds6Var.d);
-            s53Var.setRotated(ds6Var.k != 0);
-            s53Var.setMirrored(ds6Var.l);
-            tmVar.f(ds6Var.l, false);
+        if (cs6Var != null) {
+            s53Var.b(cs6Var.d);
+            s53Var.setRotated(cs6Var.k != 0);
+            s53Var.setMirrored(cs6Var.l);
+            tmVar.f(cs6Var.l, false);
         } else {
             s53Var.b(0.0f);
             s53Var.setRotated(false);

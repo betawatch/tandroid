@@ -1,162 +1,195 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Rect;
+import android.view.View;
+import android.view.ViewGroup;
+import j$.util.Objects;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class b99 extends i64 {
-    public final /* synthetic */ byte n;
-    public RectF r;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final class b99 extends j64 {
+    public boolean A0;
+    public float B0;
+    public fsa s0;
+    public ufb t0;
+    public ufb u0;
+    public y89 v0;
+    public y89 w0;
+    public ea9 x0;
+    public tm y0;
+    public tm z0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public b99(zu9 zu9Var, Context context) {
-        super(zu9Var, context);
-        this.n = (byte) 1;
-        this.r = new RectF();
+    @Override // j64, android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        fsa fsaVar = this.s0;
+        int padding = getPadding();
+        float e = this.z0.e(false, 1.0f);
+        if (e == 1.0f) {
+            this.u0 = null;
+        }
+        canvas.save();
+        float f = this.B0;
+        canvas.scale(f, f, getMeasuredWidth() / 2.0f, getMeasuredHeight() / 2.0f);
+        ufb ufbVar = this.u0;
+        if (ufbVar != null) {
+            ufbVar.e = (int) ((1.0f - e) * 255.0f);
+            ufbVar.setBounds(padding, padding, ((int) fsaVar.a) - padding, ((int) fsaVar.b) - padding);
+            this.u0.draw(canvas);
+        }
+        ufb ufbVar2 = this.t0;
+        ufbVar2.e = (int) (e * 255.0f);
+        ufbVar2.setBounds(padding, padding, ((int) fsaVar.a) - padding, ((int) fsaVar.b) - padding);
+        this.t0.draw(canvas);
+        Rect rect = ol.Q;
+        float width = (this.t0.getBounds().width() * 0.61f) / 2.0f;
+        rect.set((int) (this.t0.getBounds().centerX() - width), (int) (this.t0.getBounds().centerY() - width), (int) (this.t0.getBounds().centerX() + width), (int) (this.t0.getBounds().centerY() + width));
+        float e2 = this.y0.e(false, 1.0f);
+        this.v0.c(rect);
+        this.w0.c(rect);
+        this.v0.d(this.t0.a == 1 ? -1 : -16777216);
+        if (e2 == 1.0f) {
+            this.v0.a(canvas);
+        } else {
+            canvas.save();
+            float f2 = 1.0f - e2;
+            canvas.scale(f2, f2, rect.centerX(), rect.top);
+            y89 y89Var = this.w0;
+            y89Var.h = f2;
+            y89Var.a(canvas);
+            canvas.restore();
+            canvas.save();
+            canvas.scale(e2, e2, rect.centerX(), rect.bottom);
+            y89 y89Var2 = this.v0;
+            y89Var2.h = e2;
+            y89Var2.a(canvas);
+            canvas.restore();
+        }
+        canvas.restore();
     }
 
-    @Override // i64
-    public final int a(float f, float f2) {
-        switch (this.n) {
-            case 0:
-                float M = ol.M(1.0f);
-                float M2 = ol.M(19.5f);
-                float f3 = M + M2;
-                float f4 = f3 * 2.0f;
-                float z = cq1.z(getMeasuredHeight(), f4, 2.0f, f3);
-                if (f <= f3 - M2 || f2 <= z - M2 || f >= f3 + M2 || f2 >= z + M2) {
-                    if (f <= ((getMeasuredWidth() - f4) + f3) - M2 || f2 <= z - M2 || f >= (getMeasuredWidth() - f4) + f3 + M2 || f2 >= z + M2) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
-            case 1:
-                float M3 = ol.M(1.0f);
-                float M4 = ol.M(19.5f);
-                float f5 = M3 + M4;
-                float f6 = f5 * 2.0f;
-                float z2 = cq1.z(getMeasuredHeight(), f6, 2.0f, f5);
-                if (f <= f5 - M4 || f2 <= z2 - M4 || f >= f5 + M4 || f2 >= z2 + M4) {
-                    if (f <= ((getMeasuredWidth() - f6) + f5) - M4 || f2 <= z2 - M4 || f >= (getMeasuredWidth() - f6) + f5 + M4 || f2 >= z2 + M4) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
-            default:
-                float M5 = ol.M(1.0f);
-                float M6 = ol.M(19.5f);
-                float f7 = M5 + M6;
-                float f8 = f7 * 2.0f;
-                float z3 = cq1.z(getMeasuredHeight(), f8, 2.0f, f7);
-                if (f <= f7 - M6 || f2 <= z3 - M6 || f >= f7 + M6 || f2 >= z3 + M6) {
-                    if (f <= ((getMeasuredWidth() - f8) + f7) - M6 || f2 <= z3 - M6 || f >= (getMeasuredWidth() - f8) + f7 + M6 || f2 >= z3 + M6) {
-                        if (Math.pow(f2 - r6, 2.0d) + Math.pow(f - r6, 2.0d) < Math.pow(getMeasuredWidth() / 2.0f, 2.0d)) {
-                        }
-                    }
-                }
-                break;
+    public ea9 getCurrentReaction() {
+        return this.x0;
+    }
+
+    @Override // j64
+    public float getMaxScale() {
+        return 1.8f;
+    }
+
+    @Override // j64
+    public float getMinScale() {
+        return 0.5f;
+    }
+
+    public int getPadding() {
+        return (int) ((this.s0.b - ol.M(84.0f)) / 2.0f);
+    }
+
+    @Override // j64
+    public ib9 getSelectionBounds() {
+        ViewGroup viewGroup = (ViewGroup) getParent();
+        if (viewGroup == null) {
+            return new ib9();
         }
-        return 0;
+        float scaleX = viewGroup.getScaleX();
+        float scale = (getScale() + 0.4f) * getMeasuredWidth();
+        float f = scale / 2.0f;
+        float f2 = scale * scaleX;
+        return new ib9((getPositionX() - f) * scaleX, (getPositionY() - f) * scaleX, f2, f2);
+    }
+
+    @Override // j64
+    public final void k() {
+        fsa fsaVar = this.s0;
+        float f = fsaVar.a / 2.0f;
+        float f2 = fsaVar.b / 2.0f;
+        setX(getPositionX() - f);
+        setY(getPositionY() - f2);
+        m();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.v0.b(true);
+        this.w0.b(true);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.v0.b(false);
+        this.w0.b(false);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        fsa fsaVar = this.s0;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec((int) fsaVar.a, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) fsaVar.b, TLObject.FLAG_30));
+    }
+
+    public final void q(boolean z) {
+        ufb ufbVar = this.t0;
+        if (z) {
+            this.u0 = ufbVar;
+            ufb ufbVar2 = new ufb(this);
+            this.t0 = ufbVar2;
+            if (this.u0.a != 1) {
+                ufbVar2.a();
+            }
+            this.t0.b(this.A0, false);
+            this.t0.c(getScaleX());
+            this.z0.e(true, 0.0f);
+        } else {
+            ufbVar.a();
+        }
+        invalidate();
+    }
+
+    public final void r(boolean z) {
+        boolean z2 = !this.A0;
+        this.A0 = z2;
+        if (!z) {
+            this.t0.b(z2, z);
+            return;
+        }
+        boolean[] zArr = {false};
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        ofFloat.addUpdateListener(new sk(this, zArr, (byte) 24));
+        ofFloat.addListener(new zi8((Object) this, (Object) zArr, (byte) 5));
+        ofFloat.setInterpolator(j63.g);
+        ofFloat.setDuration(350L);
+        ofFloat.start();
+    }
+
+    public final void s(ea9 ea9Var, boolean z) {
+        if (Objects.equals(this.x0, ea9Var)) {
+            return;
+        }
+        if (!z) {
+            this.x0 = ea9Var;
+            this.v0.e(ea9Var);
+            invalidate();
+            return;
+        }
+        this.x0 = ea9Var;
+        this.w0.e(ea9Var);
+        y89 y89Var = this.v0;
+        this.v0 = this.w0;
+        this.w0 = y89Var;
+        this.y0.e(true, 0.0f);
+        invalidate();
     }
 
     @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        byte b = this.n;
-        Paint paint = this.c;
-        Paint paint2 = this.b;
-        switch (b) {
-            case 0:
-                RectF rectF = this.r;
-                super.onDraw(canvas);
-                int saveCount = canvas.getSaveCount();
-                float showAlpha = getShowAlpha();
-                if (showAlpha > 0.0f) {
-                    if (showAlpha < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha * 255.0f), 31);
-                    }
-                    float M = ol.M(1.0f);
-                    float O = ol.O(5.66f);
-                    float M2 = M + O + ol.M(15.0f);
-                    float measuredWidth = (getMeasuredWidth() / 2) - M2;
-                    float f = (2.0f * measuredWidth) + M2;
-                    rectF.set(M2, M2, f, f);
-                    Paint paint3 = this.a;
-                    canvas.drawArc(rectF, 0.0f, 180.0f, false, paint3);
-                    canvas.drawArc(rectF, 180.0f, 180.0f, false, paint3);
-                    float f2 = measuredWidth + M2;
-                    canvas.drawCircle(M2, f2, O, paint);
-                    canvas.drawCircle(M2, f2, O - ol.M(1.0f), paint2);
-                    canvas.drawCircle(f, f2, O, paint);
-                    canvas.drawCircle(f, f2, O - ol.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount);
-                    break;
-                }
-                break;
-            case 1:
-                RectF rectF2 = this.r;
-                super.onDraw(canvas);
-                int saveCount2 = canvas.getSaveCount();
-                float showAlpha2 = getShowAlpha();
-                if (showAlpha2 > 0.0f) {
-                    if (showAlpha2 < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha2 * 255.0f), 31);
-                    }
-                    float M3 = ol.M(1.0f);
-                    float O2 = ol.O(5.66f);
-                    float M4 = M3 + O2 + ol.M(15.0f);
-                    float measuredWidth2 = (getMeasuredWidth() / 2.0f) - M4;
-                    float f3 = (2.0f * measuredWidth2) + M4;
-                    rectF2.set(M4, M4, f3, f3);
-                    Paint paint4 = this.a;
-                    canvas.drawArc(rectF2, 0.0f, 180.0f, false, paint4);
-                    canvas.drawArc(rectF2, 180.0f, 180.0f, false, paint4);
-                    float f4 = measuredWidth2 + M4;
-                    canvas.drawCircle(M4, f4, O2, paint);
-                    canvas.drawCircle(M4, f4, O2 - ol.M(1.0f), paint2);
-                    canvas.drawCircle(f3, f4, O2, paint);
-                    canvas.drawCircle(f3, f4, O2 - ol.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount2);
-                    break;
-                }
-                break;
-            default:
-                RectF rectF3 = this.r;
-                super.onDraw(canvas);
-                int saveCount3 = canvas.getSaveCount();
-                float showAlpha3 = getShowAlpha();
-                if (showAlpha3 > 0.0f) {
-                    if (showAlpha3 < 1.0f) {
-                        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), (int) (showAlpha3 * 255.0f), 31);
-                    }
-                    float M5 = ol.M(1.0f);
-                    float O3 = ol.O(5.66f);
-                    float M6 = M5 + O3 + ol.M(15.0f);
-                    float measuredWidth3 = (getMeasuredWidth() / 2) - M6;
-                    float f5 = (2.0f * measuredWidth3) + M6;
-                    rectF3.set(M6, M6, f5, f5);
-                    Paint paint5 = this.a;
-                    canvas.drawArc(rectF3, 0.0f, 180.0f, false, paint5);
-                    canvas.drawArc(rectF3, 180.0f, 180.0f, false, paint5);
-                    float f6 = measuredWidth3 + M6;
-                    canvas.drawCircle(M6, f6, O3, paint);
-                    canvas.drawCircle(M6, f6, O3 - ol.M(1.0f), paint2);
-                    canvas.drawCircle(f5, f6, O3, paint);
-                    canvas.drawCircle(f5, f6, O3 - ol.M(1.0f), paint2);
-                    canvas.restoreToCount(saveCount3);
-                    break;
-                }
-                break;
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            super.setScaleX(f);
+            this.t0.c(f);
+            invalidate();
         }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ b99(j64 j64Var, Context context, byte b) {
-        super(j64Var, context);
-        this.n = b;
     }
 }

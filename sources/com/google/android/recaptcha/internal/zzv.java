@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzv extends ulb implements av4 {
+final class zzv extends tlb implements zu4 {
     final /* synthetic */ zzx zza;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -18,14 +18,14 @@ final class zzv extends ulb implements av4 {
         return new zzv(this.zza, wy2Var);
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzv) create((zzhk) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzv) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     @Override // ng0
     public final Object invokeSuspend(Object obj) {
-        k4f.b(obj);
+        j4f.b(obj);
         zzx zzxVar = this.zza;
         String zza = zzbs.zza(zzx.zzb(zzxVar));
         if (zza.length() == 0) {

@@ -1,170 +1,86 @@
 // default package
 
-import android.os.Trace;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lx4 implements Runnable {
-    public static final ThreadLocal e = new ThreadLocal();
-    public static final ky6 f = new ky6((byte) 7);
-    public ArrayList a;
-    public long b;
-    public long c;
-    public ArrayList d;
+public final class lx4 {
+    public static final Pattern c = Pattern.compile("^ [0-9a-fA-F]{8} ([0-9a-fA-F]{8}) ([0-9a-fA-F]{8})");
+    public int a = -1;
+    public int b = -1;
 
-    public static pd9 c(RecyclerView recyclerView, int i, long j) {
-        int U = recyclerView.e.U();
-        for (int i2 = 0; i2 < U; i2++) {
-            pd9 V = RecyclerView.V(recyclerView.e.T(i2));
-            if (V.c == i && !V.h()) {
-                return null;
-            }
+    public final boolean a(String str) {
+        Matcher matcher = c.matcher(str);
+        if (!matcher.find()) {
+            return false;
         }
-        dj2 dj2Var = recyclerView.b;
         try {
-            recyclerView.k0();
-            pd9 k = dj2Var.k(i, j);
-            if (k != null) {
-                if (!k.g() || k.h()) {
-                    dj2Var.a(k, false);
-                } else {
-                    dj2Var.h(k.a);
-                }
+            String group = matcher.group(1);
+            String str2 = gic.a;
+            int parseInt = Integer.parseInt(group, 16);
+            int parseInt2 = Integer.parseInt(matcher.group(2), 16);
+            if (parseInt <= 0 && parseInt2 <= 0) {
+                return false;
             }
-            return k;
-        } catch (Exception e2) {
-            ve4.g(e2, true);
-            ol.d3(new vl4(recyclerView, (byte) 14));
-            return null;
-        } finally {
-            recyclerView.l0(false);
+            this.a = parseInt;
+            this.b = parseInt2;
+            return true;
+        } catch (NumberFormatException unused) {
+            return false;
         }
     }
 
-    public final void a(RecyclerView recyclerView, int i, int i2) {
-        if (recyclerView.H && this.b == 0) {
-            this.b = recyclerView.getNanoTime();
-            recyclerView.post(this);
-        }
-        bo boVar = recyclerView.u0;
-        boVar.c = i;
-        boVar.d = i2;
-    }
-
-    public final void b(long j) {
-        kx4 kx4Var;
-        RecyclerView recyclerView;
-        RecyclerView recyclerView2;
-        kx4 kx4Var2;
-        ArrayList arrayList = this.d;
-        ArrayList arrayList2 = this.a;
-        int size = arrayList2.size();
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
+    
+        if (r0.apply(r6) == false) goto L25;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(zj7 zj7Var) {
+        xj7 xj7Var;
+        zj7Var.getClass();
+        fs5 p = is5.p();
+        xj7[] xj7VarArr = zj7Var.a;
+        int length = xj7VarArr.length;
         int i = 0;
-        for (int i2 = 0; i2 < size; i2++) {
-            RecyclerView recyclerView3 = (RecyclerView) arrayList2.get(i2);
-            int windowVisibility = recyclerView3.getWindowVisibility();
-            bo boVar = recyclerView3.u0;
-            if (windowVisibility == 0) {
-                boVar.c(recyclerView3, false);
-                i += boVar.e;
+        while (true) {
+            xj7 xj7Var2 = null;
+            if (i >= length) {
+                break;
+            }
+            xj7 xj7Var3 = xj7VarArr[i];
+            if (to2.class.isAssignableFrom(xj7Var3.getClass())) {
+                xj7 xj7Var4 = (xj7) to2.class.cast(xj7Var3);
+                if (((to2) xj7Var4).c.equals("iTunSMPB")) {
+                    xj7Var2 = xj7Var4;
+                }
+            }
+            if (xj7Var2 != null) {
+                p.c(xj7Var2);
+            }
+            i++;
+        }
+        gs5 listIterator = p.f().listIterator(0);
+        while (listIterator.hasNext()) {
+            if (a(((to2) listIterator.next()).d)) {
+                return;
             }
         }
-        arrayList.ensureCapacity(i);
-        int i3 = 0;
-        for (int i4 = 0; i4 < size; i4++) {
-            RecyclerView recyclerView4 = (RecyclerView) arrayList2.get(i4);
-            if (recyclerView4.getWindowVisibility() == 0) {
-                bo boVar2 = recyclerView4.u0;
-                int abs = Math.abs(boVar2.d) + Math.abs(boVar2.c);
-                for (int i5 = 0; i5 < (boVar2.e << 1); i5 += 2) {
-                    if (i3 >= arrayList.size()) {
-                        kx4Var2 = new kx4();
-                        arrayList.add(kx4Var2);
-                    } else {
-                        kx4Var2 = (kx4) arrayList.get(i3);
-                    }
-                    int[] iArr = boVar2.b;
-                    int i6 = iArr[i5 + 1];
-                    kx4Var2.a = i6 <= abs;
-                    kx4Var2.b = abs;
-                    kx4Var2.c = i6;
-                    kx4Var2.d = recyclerView4;
-                    kx4Var2.e = iArr[i5];
-                    i3++;
-                }
+        md3 md3Var = new md3((byte) 2);
+        fs5 p2 = is5.p();
+        for (xj7 xj7Var5 : zj7Var.a) {
+            if (kv5.class.isAssignableFrom(xj7Var5.getClass())) {
+                xj7Var = (xj7) kv5.class.cast(xj7Var5);
+            }
+            xj7Var = null;
+            if (xj7Var != null) {
+                p2.c(xj7Var);
             }
         }
-        Collections.sort(arrayList, f);
-        for (int i7 = 0; i7 < arrayList.size() && (recyclerView = (kx4Var = (kx4) arrayList.get(i7)).d) != null; i7++) {
-            pd9 c = c(recyclerView, kx4Var.e, kx4Var.a ? Long.MAX_VALUE : j);
-            if (c != null && c.b != null && c.g() && !c.h() && (recyclerView2 = (RecyclerView) c.b.get()) != null) {
-                if (recyclerView2.R && recyclerView2.e.U() != 0) {
-                    recyclerView2.s0();
-                }
-                bo boVar3 = recyclerView2.u0;
-                boVar3.c(recyclerView2, true);
-                if (boVar3.e != 0) {
-                    try {
-                        int i8 = l7c.a;
-                        Trace.beginSection("RV Nested Prefetch");
-                        md9 md9Var = recyclerView2.v0;
-                        sc9 sc9Var = recyclerView2.x;
-                        md9Var.d = (byte) 1;
-                        md9Var.e = sc9Var.b();
-                        md9Var.g = false;
-                        md9Var.h = false;
-                        md9Var.i = false;
-                        for (int i9 = 0; i9 < (boVar3.e << 1); i9 += 2) {
-                            c(recyclerView2, boVar3.b[i9], j);
-                        }
-                        Trace.endSection();
-                    } catch (Throwable th) {
-                        int i10 = l7c.a;
-                        Trace.endSection();
-                        throw th;
-                    }
-                } else {
-                    continue;
-                }
-            }
-            kx4Var.a = false;
-            kx4Var.b = 0;
-            kx4Var.c = 0;
-            kx4Var.d = null;
-            kx4Var.e = 0;
-        }
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        ArrayList arrayList = this.a;
-        try {
-            int i = l7c.a;
-            Trace.beginSection("RV Prefetch");
-            if (!arrayList.isEmpty()) {
-                int size = arrayList.size();
-                long j = 0;
-                for (int i2 = 0; i2 < size; i2++) {
-                    RecyclerView recyclerView = (RecyclerView) arrayList.get(i2);
-                    if (recyclerView.getWindowVisibility() == 0) {
-                        j = Math.max(recyclerView.getDrawingTime(), j);
-                    }
-                }
-                if (j != 0) {
-                    b(TimeUnit.MILLISECONDS.toNanos(j) + this.c);
-                }
-            }
-            this.b = 0L;
-            Trace.endSection();
-        } catch (Throwable th) {
-            this.b = 0L;
-            int i3 = l7c.a;
-            Trace.endSection();
-            throw th;
+        gs5 listIterator2 = p2.f().listIterator(0);
+        while (listIterator2.hasNext() && !a(((kv5) listIterator2.next()).d)) {
         }
     }
 }

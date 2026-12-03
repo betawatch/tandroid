@@ -1,12 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.concurrent.atomic.AtomicReferenceArray;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class w9a {
-    public static final int a = m6f.b(100, 12, "kotlinx.coroutines.semaphore.maxSpinCycles");
-    public static final iu5 b = new iu5("PERMIT");
-    public static final iu5 c = new iu5("TAKEN");
-    public static final iu5 d = new iu5("BROKEN");
-    public static final iu5 e = new iu5("CANCELLED");
-    public static final int f = m6f.b(16, 12, "kotlinx.coroutines.semaphore.segmentSize");
+public final class w9a extends r4a {
+    public final /* synthetic */ AtomicReferenceArray g;
+
+    public w9a(long j, w9a w9aVar, int i) {
+        super(j, w9aVar, i);
+        this.g = new AtomicReferenceArray(v9a.f);
+    }
+
+    @Override // r4a
+    public final int g() {
+        return v9a.f;
+    }
+
+    @Override // r4a
+    public final void h(int i, jz2 jz2Var) {
+        this.g.set(i, v9a.e);
+        i();
+    }
+
+    public final String toString() {
+        return "SemaphoreSegment[id=" + this.d + ", hashCode=" + hashCode() + ']';
+    }
 }

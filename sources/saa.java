@@ -2,33 +2,30 @@
 
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class saa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dda b;
-    public final /* synthetic */ TL_update.TL_updateNewMessage c;
+    public final /* synthetic */ cda b;
+    public final /* synthetic */ TL_update.TL_updateNewChannelMessage c;
 
-    public /* synthetic */ saa(dda ddaVar, TL_update.TL_updateNewMessage tL_updateNewMessage, byte b) {
+    public /* synthetic */ saa(cda cdaVar, TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage, byte b) {
         this.a = b;
-        this.b = ddaVar;
-        this.c = tL_updateNewMessage;
+        this.b = cdaVar;
+        this.c = tL_updateNewChannelMessage;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        TL_update.TL_updateNewMessage tL_updateNewMessage = this.c;
-        dda ddaVar = this.b;
+        TL_update.TL_updateNewChannelMessage tL_updateNewChannelMessage = this.c;
+        cda cdaVar = this.b;
         switch (b) {
             case 0:
-                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
-                break;
-            case 1:
-                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                cdaVar.getMessagesController().U3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
                 break;
             default:
-                ddaVar.getMessagesController().V3(tL_updateNewMessage.pts, -1, tL_updateNewMessage.pts_count);
+                cdaVar.getMessagesController().U3(tL_updateNewChannelMessage.pts, tL_updateNewChannelMessage.pts_count, tL_updateNewChannelMessage.message.peer_id.channel_id);
                 break;
         }
     }

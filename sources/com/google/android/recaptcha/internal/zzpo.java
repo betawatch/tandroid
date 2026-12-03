@@ -3,7 +3,7 @@ package com.google.android.recaptcha.internal;
 import j$.util.Objects;
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 class zzpo extends zzpp {
     public static final /* synthetic */ int zzc = 0;
@@ -15,7 +15,7 @@ class zzpo extends zzpp {
         if (ch == null || !zzpkVar.zzd('=')) {
             this.zzb = ch;
         } else {
-            of6.i(zzmg.zza("Padding character %s was already in alphabet", ch));
+            nf6.i(zzmg.zza("Padding character %s was already in alphabet", ch));
             throw null;
         }
     }
@@ -58,7 +58,7 @@ class zzpo extends zzpp {
         int length = zze.length();
         zzpk zzpkVar = this.zza;
         if (!zzpkVar.zzc(length)) {
-            throw new zzpn(dn9.k(zze.length(), "Invalid input length "));
+            throw new zzpn(cn9.k(zze.length(), "Invalid input length "));
         }
         int i2 = 0;
         int i3 = 0;

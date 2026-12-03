@@ -1,126 +1,49 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ig5 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ kg5 b;
-    public final /* synthetic */ String c;
+public final class ig5 extends s8b {
+    public final /* synthetic */ byte L;
 
-    public /* synthetic */ ig5(kg5 kg5Var, String str, byte b) {
-        this.a = b;
-        this.b = kg5Var;
-        this.c = str;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ ig5(Context context, View view, int i, rtb rtbVar, byte b) {
+        super(context, view, i, rtbVar);
+        this.L = b;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r15v1, types: [pf6] */
-    /* JADX WARN: Type inference failed for: r3v0 */
-    /* JADX WARN: Type inference failed for: r3v2, types: [boolean, int] */
-    /* JADX WARN: Type inference failed for: r3v4 */
-    /* JADX WARN: Type inference failed for: r9v1 */
-    /* JADX WARN: Type inference failed for: r9v2 */
-    /* JADX WARN: Type inference failed for: r9v5 */
-    /* JADX WARN: Type inference failed for: r9v7 */
-    @Override // java.lang.Runnable
-    public final void run() {
-        String K;
-        String str;
-        ?? r3 = 0;
-        byte b = 1;
-        switch (this.a) {
+    @Override // s8b, android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.L) {
             case 0:
-                kg5 kg5Var = this.b;
-                String str2 = this.c;
-                kg5Var.getClass();
-                ol.d3(new ig5(kg5Var, str2, b));
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().w0(false);
                 break;
             case 1:
-                kg5 kg5Var2 = this.b;
-                String str3 = this.c;
-                c1a c1aVar = kg5Var2.f;
-                mg5 mg5Var = kg5Var2.J;
-                c1aVar.g(str3, true, mg5Var.P || mg5Var.Q, true, false, 0L, false, 0, 0);
-                uq3 uq3Var = Utilities.g;
-                ig5 ig5Var = new ig5(kg5Var2, str3, (byte) 2);
-                kg5Var2.h = ig5Var;
-                uq3Var.c(ig5Var);
+                super.onAttachedToWindow();
+                this.b.getImageReceiver().w0(false);
                 break;
             default:
-                kg5 kg5Var3 = this.b;
-                String str4 = this.c;
-                ArrayList arrayList = kg5Var3.r;
-                String lowerCase = str4.trim().toLowerCase();
-                if (!lowerCase.isEmpty()) {
-                    String S0 = pf6.D0().S0(lowerCase, true, false);
-                    if (lowerCase.equals(S0) || S0.isEmpty()) {
-                        S0 = null;
-                    }
-                    int i = (S0 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i];
-                    strArr[0] = lowerCase;
-                    if (S0 != null) {
-                        strArr[1] = S0;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i2 = 0;
-                    while (i2 < arrayList.size()) {
-                        TLObject tLObject = (TLObject) arrayList.get(i2);
-                        boolean z = tLObject instanceof TLRPC.User;
-                        if (z) {
-                            TLRPC.User user = (TLRPC.User) tLObject;
-                            str = ix2.m(r3, user.first_name, user.last_name).toLowerCase();
-                            K = mhc.p(user);
-                        } else if (tLObject instanceof TLRPC.Chat) {
-                            TLRPC.Chat chat = (TLRPC.Chat) tLObject;
-                            String str5 = chat.title;
-                            K = ne2.K(chat, r3);
-                            str = str5;
-                        } else {
-                            i2++;
-                            r3 = 0;
-                        }
-                        String S02 = pf6.D0().S0(str, true, r3);
-                        if (str.equals(S02)) {
-                            S02 = null;
-                        }
-                        boolean z2 = r3;
-                        int i3 = r3;
-                        while (true) {
-                            if (i3 < i) {
-                                String str6 = strArr[i3];
-                                ?? r9 = (str.startsWith(str6) || dn9.t(" ", str6, str) || (S02 != null && (S02.startsWith(str6) || dn9.t(" ", str6, S02)))) ? 1 : (K == null || !K.startsWith(str6)) ? z2 : 2;
-                                if (r9 != 0) {
-                                    if (r9 != 1) {
-                                        arrayList3.add(ol.s0(z00.i("@", K), null, "@" + str6));
-                                    } else if (z) {
-                                        TLRPC.User user2 = (TLRPC.User) tLObject;
-                                        arrayList3.add(ol.s0(user2.first_name, user2.last_name, str6));
-                                    } else if (tLObject instanceof TLRPC.Chat) {
-                                        arrayList3.add(ol.s0(((TLRPC.Chat) tLObject).title, null, str6));
-                                    }
-                                    arrayList2.add(tLObject);
-                                } else {
-                                    z2 = r9;
-                                    i3++;
-                                }
-                            }
-                        }
-                        i2++;
-                        r3 = 0;
-                    }
-                    ol.d3(new ph4(kg5Var3, arrayList2, arrayList3, (byte) 23));
-                    break;
-                } else {
-                    ol.d3(new ph4(kg5Var3, new ArrayList(), new ArrayList(), (byte) 23));
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // s8b, android.view.View
+    public final void setVisibility(int i) {
+        switch (this.L) {
+            case 2:
+                super.setVisibility(i);
+                if (i != 0) {
+                    e(false, false);
                     break;
                 }
+                break;
+            default:
+                super.setVisibility(i);
+                break;
         }
     }
 }

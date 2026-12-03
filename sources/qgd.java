@@ -1,36 +1,46 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
+import android.content.Context;
+import android.os.Build;
+import android.os.UserManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
-public final class qgd implements IInterface {
-    public final IBinder a;
+public abstract class qgd {
+    public static volatile UserManager a;
+    public static volatile boolean b;
 
-    public qgd(IBinder iBinder) {
-        this.a = iBinder;
+    static {
+        b = !(Build.VERSION.SDK_INT >= 24);
     }
 
-    public final void a(yyd yydVar, py4 py4Var) {
-        Parcel obtain = Parcel.obtain();
-        Parcel obtain2 = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken("com.google.android.gms.common.internal.IGmsServiceBroker");
-            obtain.writeStrongBinder(yydVar);
-            obtain.writeInt(1);
-            lbf.a(py4Var, obtain, 0);
-            this.a.transact(46, obtain, obtain2, 0);
-            obtain2.readException();
-        } finally {
-            obtain2.recycle();
-            obtain.recycle();
+    public static boolean a(Context context) {
+        if (Build.VERSION.SDK_INT < 24) {
+            return false;
         }
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
+        boolean z = b;
+        if (!z) {
+            UserManager userManager = a;
+            if (userManager == null) {
+                synchronized (qgd.class) {
+                    userManager = a;
+                    if (userManager == null) {
+                        UserManager userManager2 = (UserManager) context.getSystemService(UserManager.class);
+                        a = userManager2;
+                        if (userManager2 == null) {
+                            b = true;
+                            z = true;
+                        } else {
+                            userManager = userManager2;
+                        }
+                    }
+                }
+            }
+            z = userManager.isUserUnlocked();
+            b = z;
+            if (z) {
+                a = null;
+            }
+        }
+        return !z;
     }
 }

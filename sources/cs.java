@@ -6,25 +6,25 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class cs extends t5f {
+public final class cs extends s5f {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ cs(byte b) {
         this.a = b;
     }
 
-    public static g74 c(d38 d38Var) {
-        String v = d38Var.v();
+    public static g74 c(c38 c38Var) {
+        String v = c38Var.v();
         v.getClass();
-        String v2 = d38Var.v();
+        String v2 = c38Var.v();
         v2.getClass();
-        return new g74(v, v2, d38Var.u(), d38Var.u(), Arrays.copyOfRange(d38Var.a, d38Var.b, d38Var.c));
+        return new g74(v, v2, c38Var.u(), c38Var.u(), Arrays.copyOfRange(c38Var.a, c38Var.b, c38Var.c));
     }
 
-    @Override // t5f
-    public final ak7 b(ck7 ck7Var, ByteBuffer byteBuffer) {
+    @Override // s5f
+    public final zj7 b(bk7 bk7Var, ByteBuffer byteBuffer) {
         switch (this.a) {
             case 0:
                 if (byteBuffer.get() != 116) {
@@ -81,9 +81,9 @@ public final class cs extends t5f {
                 if (arrayList.isEmpty()) {
                     return null;
                 }
-                return new ak7(arrayList);
+                return new zj7(arrayList);
             default:
-                return new ak7(c(new d38(byteBuffer.limit(), byteBuffer.array())));
+                return new zj7(c(new c38(byteBuffer.limit(), byteBuffer.array())));
         }
     }
 }

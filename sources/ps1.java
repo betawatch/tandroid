@@ -6,7 +6,7 @@ import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.Drawable;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ps1 extends mw1 {
     public eg0 e;
@@ -24,13 +24,13 @@ public final class ps1 extends mw1 {
     @Override // mw1
     public final void d() {
         try {
-            int themedColor = this.n.getThemedColor(xtb.nf);
+            int themedColor = this.n.getThemedColor(wtb.nf);
             if (this.e != null) {
                 Drawable background = getBackground();
                 Drawable drawable = this.e;
                 if (background == drawable) {
                     if (themedColor != this.f) {
-                        xtb.F1(drawable, 436207615 & themedColor, true);
+                        wtb.F1(drawable, 436207615 & themedColor, true);
                     }
                     if (getImageView() != null && (themedColor != this.f || getImageView().getColorFilter() == null)) {
                         getImageView().setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
@@ -42,7 +42,7 @@ public final class ps1 extends mw1 {
                     return;
                 }
             }
-            eg0 W = xtb.W(ol.M(19.0f), themedColor & 436207615, this.h ? ol.M(4.0f) : 0, ol.M(3.0f), 0, ol.M(3.0f));
+            eg0 W = wtb.W(ol.M(19.0f), themedColor & 436207615, this.h ? ol.M(4.0f) : 0, ol.M(3.0f), 0, ol.M(3.0f));
             this.e = W;
             setBackground(W);
             if (getImageView() != null) {
@@ -52,7 +52,7 @@ public final class ps1 extends mw1 {
             if (getTextView() != null) {
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

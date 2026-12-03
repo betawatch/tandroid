@@ -5,9 +5,9 @@ import java.io.InterruptedIOException;
 import java.util.Arrays;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class bd3 implements ga4 {
+public final class bd3 implements fa4 {
     public final y83 b;
     public final long c;
     public long d;
@@ -17,7 +17,7 @@ public final class bd3 implements ga4 {
     public final byte[] a = new byte[TLObject.FLAG_12];
 
     static {
-        dx6.a("media3.extractor");
+        cx6.a("media3.extractor");
     }
 
     public bd3(y83 y83Var, long j, long j2) {
@@ -46,12 +46,12 @@ public final class bd3 implements ga4 {
         return true;
     }
 
-    @Override // ga4
+    @Override // fa4
     public final void b(int i, int i2, byte[] bArr) {
         d(bArr, i, i2, false);
     }
 
-    @Override // ga4
+    @Override // fa4
     public final boolean c(byte[] bArr, int i, int i2, boolean z) {
         int min;
         int i3 = this.h;
@@ -72,7 +72,7 @@ public final class bd3 implements ga4 {
         return i4 != -1;
     }
 
-    @Override // ga4
+    @Override // fa4
     public final boolean d(byte[] bArr, int i, int i2, boolean z) {
         if (!a(i2, z)) {
             return false;
@@ -81,7 +81,7 @@ public final class bd3 implements ga4 {
         return true;
     }
 
-    @Override // ga4
+    @Override // fa4
     public final long e() {
         return this.d + this.f;
     }
@@ -90,26 +90,26 @@ public final class bd3 implements ga4 {
         int i2 = this.f + i;
         byte[] bArr = this.e;
         if (i2 > bArr.length) {
-            this.e = Arrays.copyOf(this.e, hic.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
+            this.e = Arrays.copyOf(this.e, gic.i(bArr.length << 1, 65536 + i2, i2 + TLObject.FLAG_19));
         }
     }
 
-    @Override // ga4
+    @Override // fa4
     public final void g(int i) {
         a(i, false);
     }
 
-    @Override // ga4
+    @Override // fa4
     public final long getLength() {
         return this.c;
     }
 
-    @Override // ga4
+    @Override // fa4
     public final long getPosition() {
         return this.d;
     }
 
-    @Override // ga4
+    @Override // fa4
     public final void h() {
         this.f = 0;
     }
@@ -192,7 +192,7 @@ public final class bd3 implements ga4 {
         this.e = bArr2;
     }
 
-    @Override // ga4
+    @Override // fa4
     public final void n(int i) {
         l(i, false);
     }
@@ -220,7 +220,7 @@ public final class bd3 implements ga4 {
         return i4;
     }
 
-    @Override // ga4
+    @Override // fa4
     public final void readFully(byte[] bArr, int i, int i2) {
         c(bArr, i, i2, false);
     }

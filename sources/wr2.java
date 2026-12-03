@@ -2,9 +2,9 @@
 
 import java.util.UUID;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class wr2 implements ku4 {
+public final /* synthetic */ class wr2 implements ju4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class wr2 implements ku4 {
         this.b = obj;
     }
 
-    @Override // ku4
+    @Override // ju4
     public final Object invoke() {
         byte b = this.a;
         Object obj = this.b;
@@ -22,10 +22,10 @@ public final /* synthetic */ class wr2 implements ku4 {
                 ((fs2) obj).reportFullyDrawn();
                 return null;
             case 1:
-                ((fm4) obj).a.await();
-                return gfc.a;
+                ((em4) obj).a.await();
+                return ffc.a;
             default:
-                ((wic) obj).getClass();
+                ((vic) obj).getClass();
                 UUID randomUUID = UUID.randomUUID();
                 randomUUID.getClass();
                 String uuid = randomUUID.toString();

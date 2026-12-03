@@ -6,7 +6,7 @@ import android.graphics.Point;
 import android.view.View;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class h82 extends View {
     public final /* synthetic */ byte a;
@@ -21,20 +21,20 @@ public final class h82 extends View {
     public final void onDraw(Canvas canvas) {
         switch (this.a) {
             case 14:
-                canvas.drawLine(pf6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (pf6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, xtb.j0);
+                canvas.drawLine(of6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
                 break;
             case 15:
-                canvas.drawLine(pf6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (pf6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, xtb.j0);
+                canvas.drawLine(of6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
                 break;
             case 16:
-                canvas.drawLine(pf6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (pf6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, xtb.j0);
+                canvas.drawLine(of6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
                 break;
             case 17:
-                canvas.drawLine(pf6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (pf6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, xtb.j0);
+                canvas.drawLine(of6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
                 break;
             case 27:
                 super.onDraw(canvas);
-                canvas.drawLine(0.0f, ol.M(14.0f), 2.0f, getMeasuredHeight() - ol.M(14.0f), xtb.j0);
+                canvas.drawLine(0.0f, ol.M(14.0f), 2.0f, getMeasuredHeight() - ol.M(14.0f), wtb.j0);
                 break;
             default:
                 super.onDraw(canvas);
@@ -73,7 +73,7 @@ public final class h82 extends View {
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec((int) (i4 * (i3 < i4 ? 0.56f : 0.3f)), TLObject.FLAG_30));
                 break;
             case 9:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(ed5.q5 ? 0.0f : 8.0f), TLObject.FLAG_30));
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(dd5.q5 ? 0.0f : 8.0f), TLObject.FLAG_30));
                 break;
             case 10:
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(5.0f), TLObject.FLAG_30));

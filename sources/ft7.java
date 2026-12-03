@@ -1,54 +1,16 @@
 // default package
 
-import android.app.Notification;
-import android.os.Parcel;
+import android.content.ComponentName;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ft7 {
-    public final String a;
-    public final int b;
-    public final String c;
-    public final Notification d;
+    public final ComponentName a;
+    public final IBinder b;
 
-    public ft7(String str, int i, String str2, Notification notification) {
-        this.a = str;
-        this.b = i;
-        this.c = str2;
-        this.d = notification;
-    }
-
-    public final void a(uo5 uo5Var) {
-        String str = this.a;
-        int i = this.b;
-        String str2 = this.c;
-        so5 so5Var = (so5) uo5Var;
-        so5Var.getClass();
-        Parcel obtain = Parcel.obtain();
-        try {
-            obtain.writeInterfaceToken(uo5.g);
-            obtain.writeString(str);
-            obtain.writeInt(i);
-            obtain.writeString(str2);
-            Notification notification = this.d;
-            if (notification != null) {
-                obtain.writeInt(1);
-                notification.writeToParcel(obtain, 0);
-            } else {
-                obtain.writeInt(0);
-            }
-            so5Var.a.transact(1, obtain, null, 1);
-        } finally {
-            obtain.recycle();
-        }
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("NotifyTask[packageName:");
-        sb.append(this.a);
-        sb.append(", id:");
-        sb.append(this.b);
-        sb.append(", tag:");
-        return z00.k(sb, this.c, "]");
+    public ft7(ComponentName componentName, IBinder iBinder) {
+        this.a = componentName;
+        this.b = iBinder;
     }
 }

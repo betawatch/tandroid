@@ -1,14 +1,27 @@
 // default package
 
-import java.util.LinkedHashSet;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
-public final class uld {
-    public final LinkedHashSet a = new LinkedHashSet();
-    public final a07 b;
+public abstract class uld {
+    public static final Class a;
+    public static final boolean b;
 
-    public uld(a07 a07Var) {
-        this.b = a07Var;
+    static {
+        Class<?> cls;
+        Class<?> cls2 = null;
+        try {
+            cls = Class.forName("libcore.io.Memory");
+        } catch (Throwable unused) {
+            cls = null;
+        }
+        a = cls;
+        try {
+            cls2 = Class.forName("org.robolectric.Robolectric");
+        } catch (Throwable unused2) {
+        }
+        b = cls2 != null;
+    }
+
+    public static boolean a() {
+        return (a == null || b) ? false : true;
     }
 }

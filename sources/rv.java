@@ -10,18 +10,18 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class rv extends View {
-    public final /* synthetic */ sm5 a;
+    public final /* synthetic */ rm5 a;
     public final /* synthetic */ px b;
     public final /* synthetic */ sv c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rv(sv svVar, Activity activity, sm5 sm5Var, px pxVar) {
+    public rv(sv svVar, Activity activity, rm5 rm5Var, px pxVar) {
         super(activity);
         this.c = svVar;
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
     }
 
@@ -49,12 +49,12 @@ public final class rv extends View {
         if (pageblockpreformatted != null) {
             CharSequence charSequence = svVar.h;
             px pxVar = this.b;
-            sm5 sm5Var = this.a;
+            rm5 rm5Var = this.a;
             if (charSequence == null) {
                 TL_iv.RichText richText = pageblockpreformatted.text;
                 int M = ol.M(5000.0f);
                 HashSet hashSet = o.d1;
-                CharSequence z = o.z(sm5Var, pxVar.F, this, richText, richText, pageblockpreformatted, M);
+                CharSequence z = o.z(rm5Var, pxVar.F, this, richText, richText, pageblockpreformatted, M);
                 svVar.h = z;
                 TL_iv.pageBlockPreformatted pageblockpreformatted2 = svVar.f;
                 boolean z2 = pageblockpreformatted2.diff;
@@ -65,7 +65,7 @@ public final class rv extends View {
                     svVar.h = cm2.b(svVar.h, svVar.f.language);
                 }
             }
-            nw m = o.m(sm5Var, this, svVar.h, null, ol.M(5000.0f), 0, svVar.f, pxVar);
+            nw m = o.m(rm5Var, this, svVar.h, null, ol.M(5000.0f), 0, svVar.f, pxVar);
             svVar.c = m;
             if (m != null) {
                 i3 = m.d.getHeight();

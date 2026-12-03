@@ -2,9 +2,9 @@
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class br3 extends spb {
+public abstract class br3 extends rpb {
     public int c;
 
     public br3(int i) {
@@ -23,7 +23,7 @@ public abstract class br3 extends spb {
     }
 
     public final void h(Throwable th) {
-        ale.a(d().getContext(), new vz2("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
+        zke.a(d().getContext(), new vz2("Fatal exception in coroutines machinery for " + this + ". Please read KDoc to 'handleFatalException' method and report this incident to maintainers", th));
     }
 
     public abstract Object i();
@@ -37,9 +37,9 @@ public abstract class br3 extends spb {
             xy2 xy2Var = zq3Var.e;
             Object obj = zq3Var.h;
             jz2 context = xy2Var.getContext();
-            Object c = xod.c(context, obj);
-            bz5 bz5Var = null;
-            yec c2 = c != xod.a ? pke.c(xy2Var, context, c) : null;
+            Object c = wod.c(context, obj);
+            az5 az5Var = null;
+            xec c2 = c != wod.a ? oke.c(xy2Var, context, c) : null;
             try {
                 jz2 context2 = xy2Var.getContext();
                 Object i = i();
@@ -51,24 +51,24 @@ public abstract class br3 extends spb {
                         z = false;
                     }
                     if (z) {
-                        bz5Var = (bz5) context2.get(kj5.c);
+                        az5Var = (az5) context2.get(jj5.c);
                     }
                 }
-                if (bz5Var != null && !bz5Var.isActive()) {
-                    CancellationException cancellationException = bz5Var.getCancellationException();
+                if (az5Var != null && !az5Var.isActive()) {
+                    CancellationException cancellationException = az5Var.getCancellationException();
                     c(cancellationException);
-                    xy2Var.resumeWith(k4f.a(cancellationException));
+                    xy2Var.resumeWith(j4f.a(cancellationException));
                 } else if (f != null) {
-                    xy2Var.resumeWith(new rj9(f));
+                    xy2Var.resumeWith(new qj9(f));
                 } else {
                     xy2Var.resumeWith(g(i));
                 }
                 if (c2 == null || c2.S()) {
-                    xod.a(context, c);
+                    wod.a(context, c);
                 }
             } catch (Throwable th) {
                 if (c2 == null || c2.S()) {
-                    xod.a(context, c);
+                    wod.a(context, c);
                 }
                 throw th;
             }

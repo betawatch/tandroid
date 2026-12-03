@@ -1,29 +1,25 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class s89 extends fd9 {
-    public final /* synthetic */ v86 a;
-    public final /* synthetic */ y89 b;
+public final class s89 extends kn4 {
+    public final /* synthetic */ x89 V;
 
-    public s89(y89 y89Var, v86 v86Var) {
-        this.b = y89Var;
-        this.a = v86Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public s89(x89 x89Var, Context context, rtb rtbVar) {
+        super(context, rtbVar);
+        this.V = x89Var;
     }
 
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        int loadCount;
-        y89 y89Var = this.b;
-        if (y89Var.x && y89Var.y && !y89Var.w) {
-            int M0 = this.a.M0();
-            int b = y89Var.f.b() - 1;
-            loadCount = y89Var.getLoadCount();
-            if (M0 >= b - loadCount) {
-                y89Var.c();
-            }
+    @Override // kn4
+    public final int getAdditionalHeight() {
+        n77 n77Var;
+        x89 x89Var = this.V;
+        if (x89Var.I.isEmpty() || (n77Var = x89Var.K) == null) {
+            return 0;
         }
+        return ol.M(8.0f) + n77Var.getMeasuredHeight();
     }
 }

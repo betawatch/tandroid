@@ -1,21 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.concurrent.CancellationException;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jyb extends qr4 {
-    public final cx6 f;
+public final class jyb extends CancellationException {
+    public final transient kyb a;
 
-    public jyb(xxb xxbVar, cx6 cx6Var) {
-        super(xxbVar);
-        this.f = cx6Var;
-    }
-
-    @Override // qr4, xxb
-    public final wxb m(int i, wxb wxbVar, long j) {
-        super.m(i, wxbVar, j);
-        cx6 cx6Var = this.f;
-        wxbVar.b = cx6Var;
-        xw6 xw6Var = cx6Var.b;
-        return wxbVar;
+    public jyb(String str, kyb kybVar) {
+        super(str);
+        this.a = kybVar;
     }
 }

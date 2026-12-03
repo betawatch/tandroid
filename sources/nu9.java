@@ -1,30 +1,15 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class nu9 {
-    public static final nu9 a;
-    public static final nu9 b;
-    public static final nu9 c;
-    public static final /* synthetic */ nu9[] d;
+public enum nu9 {
+    b(30),
+    c(60);
 
-    static {
-        nu9 nu9Var = new nu9("HIGH", 0);
-        a = nu9Var;
-        nu9 nu9Var2 = new nu9("MEDIUM", 1);
-        b = nu9Var2;
-        nu9 nu9Var3 = new nu9("LOW", 2);
-        c = nu9Var3;
-        d = new nu9[]{nu9Var, nu9Var2, nu9Var3};
-    }
+    public final byte a;
 
-    public static nu9 valueOf(String str) {
-        return (nu9) Enum.valueOf(nu9.class, str);
-    }
-
-    public static nu9[] values() {
-        return (nu9[]) d.clone();
+    /* JADX WARN: Multi-variable type inference failed */
+    nu9(int i) {
+        this.a = i;
     }
 }

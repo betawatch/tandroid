@@ -12,13 +12,13 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class ExecutorsRegistrar implements ComponentRegistrar {
-    public static final f66 a = new f66(new ls2((byte) 1));
-    public static final f66 b = new f66(new ls2((byte) 2));
-    public static final f66 c = new f66(new ls2((byte) 3));
-    public static final f66 d = new f66(new ls2((byte) 4));
+    public static final e66 a = new e66(new ls2((byte) 1));
+    public static final e66 b = new e66(new ls2((byte) 2));
+    public static final e66 c = new e66(new ls2((byte) 3));
+    public static final e66 d = new e66(new ls2((byte) 4));
 
     public static ag3 a() {
         StrictMode.ThreadPolicy.Builder detectNetwork = new StrictMode.ThreadPolicy.Builder().detectNetwork();
@@ -31,40 +31,40 @@ public class ExecutorsRegistrar implements ComponentRegistrar {
 
     @Override // com.google.firebase.components.ComponentRegistrar
     public final List getComponents() {
-        t59 t59Var = new t59(le0.class, ScheduledExecutorService.class);
-        t59[] t59VarArr = {new t59(le0.class, ExecutorService.class), new t59(le0.class, Executor.class)};
+        s59 s59Var = new s59(le0.class, ScheduledExecutorService.class);
+        s59[] s59VarArr = {new s59(le0.class, ExecutorService.class), new s59(le0.class, Executor.class)};
         HashSet hashSet = new HashSet();
         HashSet hashSet2 = new HashSet();
         HashSet hashSet3 = new HashSet();
-        hashSet.add(t59Var);
+        hashSet.add(s59Var);
         for (int i = 0; i < 2; i++) {
-            x2f.a(t59VarArr[i], "Null interface");
+            w2f.a(s59VarArr[i], "Null interface");
         }
-        Collections.addAll(hashSet, t59VarArr);
+        Collections.addAll(hashSet, s59VarArr);
         vr2 vr2Var = new vr2(null, new HashSet(hashSet), new HashSet(hashSet2), 0, 0, new xt3((byte) 12), hashSet3);
-        t59 t59Var2 = new t59(ll0.class, ScheduledExecutorService.class);
-        t59[] t59VarArr2 = {new t59(ll0.class, ExecutorService.class), new t59(ll0.class, Executor.class)};
+        s59 s59Var2 = new s59(ll0.class, ScheduledExecutorService.class);
+        s59[] s59VarArr2 = {new s59(ll0.class, ExecutorService.class), new s59(ll0.class, Executor.class)};
         HashSet hashSet4 = new HashSet();
         HashSet hashSet5 = new HashSet();
         HashSet hashSet6 = new HashSet();
-        hashSet4.add(t59Var2);
+        hashSet4.add(s59Var2);
         for (int i2 = 0; i2 < 2; i2++) {
-            x2f.a(t59VarArr2[i2], "Null interface");
+            w2f.a(s59VarArr2[i2], "Null interface");
         }
-        Collections.addAll(hashSet4, t59VarArr2);
+        Collections.addAll(hashSet4, s59VarArr2);
         vr2 vr2Var2 = new vr2(null, new HashSet(hashSet4), new HashSet(hashSet5), 0, 0, new xt3((byte) 13), hashSet6);
-        t59 t59Var3 = new t59(j76.class, ScheduledExecutorService.class);
-        t59[] t59VarArr3 = {new t59(j76.class, ExecutorService.class), new t59(j76.class, Executor.class)};
+        s59 s59Var3 = new s59(i76.class, ScheduledExecutorService.class);
+        s59[] s59VarArr3 = {new s59(i76.class, ExecutorService.class), new s59(i76.class, Executor.class)};
         HashSet hashSet7 = new HashSet();
         HashSet hashSet8 = new HashSet();
         HashSet hashSet9 = new HashSet();
-        hashSet7.add(t59Var3);
+        hashSet7.add(s59Var3);
         for (int i3 = 0; i3 < 2; i3++) {
-            x2f.a(t59VarArr3[i3], "Null interface");
+            w2f.a(s59VarArr3[i3], "Null interface");
         }
-        Collections.addAll(hashSet7, t59VarArr3);
+        Collections.addAll(hashSet7, s59VarArr3);
         vr2 vr2Var3 = new vr2(null, new HashSet(hashSet7), new HashSet(hashSet8), 0, 0, new xt3((byte) 14), hashSet9);
-        ur2 a2 = vr2.a(new t59(nec.class, Executor.class));
+        ur2 a2 = vr2.a(new s59(mec.class, Executor.class));
         a2.f = new xt3((byte) 15);
         return Arrays.asList(vr2Var, vr2Var2, vr2Var3, a2.b());
     }

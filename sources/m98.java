@@ -1,37 +1,37 @@
 // default package
 
-import org.webrtc.MediaConstraints;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.PeerConnection;
 import org.webrtc.SdpObserver;
+import org.webrtc.SessionDescription;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class m98 implements NativeLifecycleLock.NativeRunnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ PeerConnection b;
     public final /* synthetic */ SdpObserver c;
-    public final /* synthetic */ MediaConstraints d;
+    public final /* synthetic */ SessionDescription d;
 
-    public /* synthetic */ m98(PeerConnection peerConnection, SdpObserver sdpObserver, MediaConstraints mediaConstraints, byte b) {
+    public /* synthetic */ m98(PeerConnection peerConnection, SdpObserver sdpObserver, SessionDescription sessionDescription, byte b) {
         this.a = b;
         this.b = peerConnection;
         this.c = sdpObserver;
-        this.d = mediaConstraints;
+        this.d = sessionDescription;
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativeRunnable
     public final void run() {
         byte b = this.a;
-        MediaConstraints mediaConstraints = this.d;
+        SessionDescription sessionDescription = this.d;
         SdpObserver sdpObserver = this.c;
         PeerConnection peerConnection = this.b;
         switch (b) {
             case 0:
-                peerConnection.lambda$createOffer$4(sdpObserver, mediaConstraints);
+                peerConnection.lambda$setLocalDescription$7(sdpObserver, sessionDescription);
                 break;
             default:
-                peerConnection.lambda$createAnswer$5(sdpObserver, mediaConstraints);
+                peerConnection.lambda$setRemoteDescription$8(sdpObserver, sessionDescription);
                 break;
         }
     }

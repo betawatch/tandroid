@@ -1,43 +1,45 @@
 // default package
 
+import android.os.Bundle;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jz9 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nz9 b;
+public final class jz9 extends lz9 {
+    public final /* synthetic */ TLRPC.User b;
 
-    public /* synthetic */ jz9(nz9 nz9Var, byte b) {
-        this.a = b;
-        this.b = nz9Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jz9(String str, TLRPC.User user) {
+        super(str);
+        this.b = user;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        nz9 nz9Var = this.b;
-        switch (b) {
-            case 0:
-                mz9 mz9Var = (mz9) obj;
-                nz9Var.I = null;
-                nz9Var.F = mz9Var;
-                nz9Var.E = mz9Var != null;
-                nz9Var.a();
-                nz9Var.invalidate();
-                xfb xfbVar = nz9Var.b;
-                if (xfbVar != null) {
-                    xfbVar.run();
-                    break;
-                }
-                break;
-            default:
-                e eVar = (e) obj;
-                mz9 mz9Var2 = nz9Var.F;
-                if (mz9Var2 != null || eVar == null) {
-                    mz9Var2.c(eVar);
-                    break;
-                }
+    @Override // lz9
+    public final String b() {
+        return lhc.r(this.b);
+    }
+
+    @Override // lz9
+    public final void c(e eVar) {
+        TLRPC.User user = this.b;
+        if (user.id != xgc.h(xgc.t0).e()) {
+            eVar.presentFragment(ProfileActivity.Q2(user.id));
+            return;
         }
+        Bundle bundle = new Bundle();
+        bundle.putLong("user_id", user.id);
+        bundle.putBoolean("my_profile", true);
+        eVar.presentFragment(new ProfileActivity(bundle, null));
+    }
+
+    @Override // lz9
+    public final void d(ImageReceiver imageReceiver) {
+        oc0 oc0Var = new oc0((rtb) null);
+        TLRPC.User user = this.b;
+        oc0Var.q(user);
+        imageReceiver.U(user, oc0Var, null);
     }
 }

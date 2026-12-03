@@ -2,15 +2,15 @@
 
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class lr1 extends zl0 {
     public final /* synthetic */ byte s;
     public final /* synthetic */ bw1 w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ lr1(bw1 bw1Var, stb stbVar, int i, byte b) {
-        super(i, stbVar);
+    public /* synthetic */ lr1(bw1 bw1Var, rtb rtbVar, int i, byte b) {
+        super(i, rtbVar);
         this.s = b;
         this.w = bw1Var;
     }
@@ -24,8 +24,8 @@ public final class lr1 extends zl0 {
         switch (b) {
             case 0:
                 i = ((e) bw1Var).currentAccount;
-                if (!i0e.d(i, bw1Var.Da)) {
-                    return lo2.o(bw1Var.getThemedColor(xtb.Je), es7.d4);
+                if (!h0e.d(i, bw1Var.Da)) {
+                    return lo2.o(bw1Var.getThemedColor(wtb.Je), ds7.d4);
                 }
                 zv1 zv1Var = bw1Var.Da;
                 if (zv1Var == null || zv1Var.b()) {
@@ -33,13 +33,13 @@ public final class lr1 extends zl0 {
                     return this.d;
                 }
                 a();
-                return lo2.o(this.d, es7.s3);
+                return lo2.o(this.d, ds7.s3);
             case 1:
                 return bw1Var.x.Q1();
             default:
                 i2 = ((e) bw1Var).currentAccount;
-                if (!i0e.d(i2, bw1Var.Da)) {
-                    return lo2.o(bw1Var.getThemedColor(xtb.d6), es7.d4);
+                if (!h0e.d(i2, bw1Var.Da)) {
+                    return lo2.o(bw1Var.getThemedColor(wtb.d6), ds7.d4);
                 }
                 zv1 zv1Var2 = bw1Var.Da;
                 if (zv1Var2 == null || zv1Var2.b()) {
@@ -47,7 +47,7 @@ public final class lr1 extends zl0 {
                     return this.d;
                 }
                 a();
-                return lo2.o(this.d, es7.s3);
+                return lo2.o(this.d, ds7.s3);
         }
     }
 

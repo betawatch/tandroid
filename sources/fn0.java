@@ -2,47 +2,29 @@
 
 import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fn0 {
     public final String a;
-    public final boolean b;
+    public volatile boolean b;
     public volatile boolean c;
     public volatile boolean d;
-    public volatile boolean e;
 
-    public fn0(String str, boolean z) {
+    public fn0(String str) {
         this.a = str;
-        this.b = z;
     }
 
     public final void a() {
-        if (this.c) {
+        if (this.b) {
             return;
         }
         synchronized (this) {
-            if (!this.c) {
-                SharedPreferences sharedPreferences = mha.a;
-                this.d = sharedPreferences.contains(this.a);
-                this.e = sharedPreferences.getBoolean(this.a, this.b);
-                this.c = true;
+            if (!this.b) {
+                SharedPreferences sharedPreferences = lha.a;
+                this.c = sharedPreferences.contains(this.a);
+                this.d = sharedPreferences.getBoolean(this.a, true);
+                this.b = true;
             }
         }
-    }
-
-    public final synchronized boolean b() {
-        boolean z;
-        if (!this.c) {
-            SharedPreferences sharedPreferences = mha.a;
-            this.d = sharedPreferences.contains(this.a);
-            this.e = sharedPreferences.getBoolean(this.a, this.b);
-            this.c = true;
-        }
-        z = !this.e;
-        this.e = z;
-        this.d = true;
-        this.c = true;
-        mha.a.edit().putBoolean(this.a, z).apply();
-        return z;
     }
 }

@@ -1,31 +1,36 @@
 // default package
 
+import android.graphics.Path;
 import android.view.View;
-import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class wx5 extends m8 {
-    public final /* synthetic */ ViewGroup o;
-    public final /* synthetic */ cy5 p;
+public final /* synthetic */ class wx5 implements pic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ View d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wx5(cy5 cy5Var, View view, ViewGroup viewGroup) {
-        super(view, -2, -2);
-        this.p = cy5Var;
-        this.o = viewGroup;
+    public /* synthetic */ wx5(View view, float f, float f2, byte b) {
+        this.a = b;
+        this.d = view;
+        this.b = f;
+        this.c = f2;
     }
 
-    @Override // m8, android.widget.PopupWindow
-    public final void dismiss() {
-        d(true);
-        ViewGroup viewGroup = this.o;
-        cy5 cy5Var = this.p;
-        cy5Var.w(viewGroup);
-        Runnable runnable = cy5Var.p;
-        if (runnable != null) {
-            runnable.run();
-            cy5Var.p = null;
+    @Override // pic
+    public final void a(Object obj) {
+        byte b = this.a;
+        float f = this.c;
+        float f2 = this.b;
+        View view = this.d;
+        switch (b) {
+            case 0:
+                ((xx5) view).a(f2, f, (Path) obj);
+                break;
+            default:
+                ((xoa) view).n(f2, f);
+                break;
         }
     }
 }

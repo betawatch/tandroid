@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class l2e implements xv7 {
-    public static final l2e a = new l2e();
-
-    static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)), 4)), 5)));
-    }
-
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class l2e {
+    public static final Object a(jz2 jz2Var, Object obj, Object obj2, zu4 zu4Var, wy2 wy2Var) {
+        Object c = wod.c(jz2Var, obj2);
+        try {
+            yva yvaVar = new yva(wy2Var, jz2Var);
+            qdc.a(2, zu4Var);
+            Object invoke = zu4Var.invoke(obj, yvaVar);
+            wod.a(jz2Var, c);
+            if (invoke == sz2.a) {
+                wy2Var.getClass();
+            }
+            return invoke;
+        } catch (Throwable th) {
+            wod.a(jz2Var, c);
+            throw th;
         }
-        throw null;
     }
 }

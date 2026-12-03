@@ -1,387 +1,154 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.drawable.Drawable;
-import android.os.Bundle;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.text.style.ImageSpan;
-import java.util.ArrayList;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.e;
+import android.R;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.text.StaticLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class kr4 {
-    public static final /* synthetic */ int a = 0;
+public final class kr4 {
+    public final ld2 a;
+    public final t51 d;
+    public int f;
+    public eg0 g;
+    public ue6 h;
+    public final Path b = new Path();
+    public final Rect c = new Rect();
+    public final RectF e = new RectF();
 
-    public static void a(bw1 bw1Var, oj7 oj7Var) {
-        TLRPC.TL_forumTopic f;
-        if (oj7Var.b == 0 || (f = bw1Var.getMessagesController().h4.f(-oj7Var.a, oj7Var.b)) == null) {
+    public kr4(ld2 ld2Var) {
+        this.a = ld2Var;
+        this.d = new t51(ld2Var, 0.8f, 1.4f);
+    }
+
+    public final void a(Canvas canvas, boolean z) {
+        canvas.save();
+        canvas.clipPath(this.b);
+        eg0 eg0Var = this.g;
+        Rect rect = this.c;
+        if (eg0Var != null) {
+            eg0Var.setBounds(rect);
+            this.g.draw(canvas);
+        }
+        ue6 ue6Var = this.h;
+        if (z) {
+            if (ue6Var == null) {
+                ue6 ue6Var2 = new ue6();
+                this.h = ue6Var2;
+                ue6Var2.D = true;
+            } else if (ue6Var.c() || this.h.d()) {
+                ue6 ue6Var3 = this.h;
+                ue6Var3.b = -1L;
+                ue6Var3.c = -1L;
+            }
+        } else if (ue6Var != null && !ue6Var.d() && !this.h.c()) {
+            this.h.a();
+        }
+        canvas.restore();
+        ue6 ue6Var4 = this.h;
+        if (ue6Var4 == null || ue6Var4.c()) {
             return;
         }
-        if (oj7Var.a > 0) {
-            if (mhc.w(bw1Var.getMessagesController().X1(Long.valueOf(oj7Var.a)))) {
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(new t87(bw1Var.getCurrentAccount(), f.topicStartMessage, false, false));
-                bw1Var.Ob(arrayList, null, f.id, f.read_inbox_max_id, f.read_outbox_max_id, f);
-                bw1Var.getMessagesController().W4(-oj7Var.a, oj7Var.b);
-                return;
-            }
-            return;
-        }
-        TLRPC.Chat M0 = bw1Var.getMessagesController().M0(Long.valueOf(-oj7Var.a));
-        if (M0 == null) {
-            return;
-        }
-        if (!ne2.p0(M0)) {
-            ArrayList arrayList2 = new ArrayList();
-            arrayList2.add(new t87(bw1Var.getCurrentAccount(), f.topicStartMessage, false, false));
-            bw1Var.Ob(arrayList2, M0, f.id, f.read_inbox_max_id, f.read_outbox_max_id, f);
-        } else if (ne2.A(ygc.t0, M0, 24)) {
-            int i = f.read_inbox_max_id;
-            int i2 = f.read_outbox_max_id;
-            bw1Var.A4 = i;
-            bw1Var.B4 = i2;
-            bw1Var.C4 = Math.max(1, i);
-            bw1Var.s4 = uh3.n(f.from_id);
-            bw1Var.hd();
-            bw1Var.zd(false);
-            bw1Var.Pc(false);
-        }
-        bw1Var.getMessagesController().W4(-oj7Var.a, oj7Var.b);
+        this.h.l(this.b);
+        this.h.g(wtb.p1(0.7f, this.f), wtb.p1(1.3f, this.f), wtb.p1(1.5f, this.f), wtb.p1(2.0f, this.f));
+        this.h.setBounds(rect);
+        canvas.save();
+        this.h.draw(canvas);
+        canvas.restore();
+        this.a.invalidate();
     }
 
-    public static void b(t87 t87Var) {
-        TLRPC.TL_forumTopic f;
-        TLRPC.Message message = t87Var.k;
-        int i = t87Var.K1;
-        if (t87.B0(message) > 0 || (f = zg7.s1(i).h4.f(-t87.B0(t87Var.k), t87.b2(i, t87Var.k, true, false))) == null) {
-            return;
+    public final void b(StaticLayout[] staticLayoutArr, boolean z) {
+        float M;
+        int M2 = ol.M(4.0f) + (((int) wtb.X2.getTextSize()) << 1);
+        float max = Math.max(0, Math.min(6, lka.T0) - 1);
+        float min = Math.min(9, lka.T0);
+        float min2 = Math.min(3, lka.T0);
+        float f = -ol.M(z00.B(min, 9.0f, 2.66f, 4.0f));
+        float f2 = -ol.M(3.0f);
+        float M3 = ol.M(5.0f) + M2;
+        float lineWidth = staticLayoutArr[0].getLineWidth(0) + ol.M(r1);
+        float lineWidth2 = staticLayoutArr[1].getLineWidth(0) + ol.M(r1);
+        this.b.rewind();
+        if (!z) {
+            max = lka.T0 / 2.0f;
         }
-        Drawable drawable = t87Var.i2[0];
-        if (drawable instanceof hr4) {
-            ((hr4) drawable).b(f.icon_color);
-        }
-    }
-
-    public static SpannableStringBuilder c(TLRPC.TL_forumTopic tL_forumTopic, t87 t87Var) {
-        TLRPC.Chat M0;
-        TLRPC.User user;
-        if (tL_forumTopic != null) {
-            TLRPC.MessageAction messageAction = t87Var.k.action;
-            if (messageAction instanceof TLRPC.TL_messageActionTopicCreate) {
-                return ol.H2(pf6.M0(2131743642, null), k(tL_forumTopic, null, null), "%s");
-            }
-            if (messageAction instanceof TLRPC.TL_messageActionTopicEdit) {
-                TLRPC.TL_messageActionTopicEdit tL_messageActionTopicEdit = (TLRPC.TL_messageActionTopicEdit) messageAction;
-                long Z0 = t87Var.Z0();
-                boolean D = uh3.D(Z0);
-                int i = t87Var.K1;
-                if (D) {
-                    user = zg7.s1(i).X1(Long.valueOf(Z0));
-                    M0 = null;
-                } else {
-                    M0 = zg7.s1(i).M0(Long.valueOf(-Z0));
-                    user = null;
-                }
-                String m = user != null ? ix2.m(0, user.first_name, user.last_name) : M0 != null ? M0.title : null;
-                int i2 = tL_messageActionTopicEdit.flags;
-                if ((i2 & 8) != 0) {
-                    return ol.H2(pf6.M0(tL_messageActionTopicEdit.hidden ? 2131743660 : 2131743646, null), m, "%s");
-                }
-                if ((i2 & 4) != 0) {
-                    return ol.H2(ol.H2(pf6.M0(tL_messageActionTopicEdit.closed ? 2131743643 : 2131743638, null), k(tL_forumTopic, null, null), "%2$s"), m, "%1$s");
-                }
-                int i3 = i2 & 1;
-                int i4 = i2 & 2;
-                if (i3 != 0) {
-                    if (i4 == 0) {
-                        return ol.H2(ol.H2(pf6.M0(2131743640, null), tL_messageActionTopicEdit.title, "%2$s"), m, "%1$s");
-                    }
-                    TLRPC.TL_forumTopic tL_forumTopic2 = new TLRPC.TL_forumTopic();
-                    tL_forumTopic2.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
-                    tL_forumTopic2.title = tL_messageActionTopicEdit.title;
-                    return ol.H2(ol.H2(pf6.M0(2131743639, null), k(tL_forumTopic2, null, null), "%2$s"), m, "%1$s");
-                }
-                if (i4 != 0) {
-                    TLRPC.TL_forumTopic tL_forumTopic3 = new TLRPC.TL_forumTopic();
-                    tL_forumTopic3.icon_emoji_id = tL_messageActionTopicEdit.icon_emoji_id;
-                    tL_forumTopic3.title = "";
-                    return ol.H2(ol.H2(pf6.M0(2131743641, null), k(tL_forumTopic3, null, null), "%2$s"), m, "%1$s");
-                }
-            }
-        }
-        return null;
-    }
-
-    public static jr4 d(Context context, float f, int i, boolean z) {
-        if (context == null) {
-            return null;
-        }
-        jr4 jr4Var = new jr4();
-        jr4Var.a = context.getResources().getDrawable(z ? R.drawable.msg_filled_general_large : R.drawable.msg_filled_general).mutate();
-        jr4Var.b = f;
-        jr4Var.a(i);
-        return jr4Var;
-    }
-
-    public static po2 e(int i, String str) {
-        hr4 hr4Var = new hr4(i);
-        p66 p66Var = new p66(1, null);
-        String trim = str.trim();
-        p66Var.a(trim.length() >= 1 ? trim.substring(0, 1).toUpperCase() : "");
-        po2 po2Var = new po2(hr4Var, p66Var, 0, 0);
-        po2Var.x = true;
-        return po2Var;
-    }
-
-    public static po2 f(TLRPC.TL_forumTopic tL_forumTopic) {
-        if (tL_forumTopic == null) {
-            return null;
-        }
-        return e(tL_forumTopic.icon_color, tL_forumTopic.title);
-    }
-
-    public static void g(ArrayList arrayList, long j) {
-        if (arrayList != null) {
-            int i = 0;
-            while (i < arrayList.size()) {
-                if (j != t87.b2(((t87) arrayList.get(i)).K1, ((t87) arrayList.get(i)).k, true, false)) {
-                    arrayList.remove(i);
-                    i--;
-                }
-                i++;
-            }
-        }
-    }
-
-    public static bw1 h(e eVar, long j, TLRPC.TL_forumTopic tL_forumTopic, int i, Bundle bundle) {
-        TLRPC.TL_forumTopic tL_forumTopic2;
-        TLRPC.TL_forumTopic f;
-        if (eVar == null || tL_forumTopic == null) {
-            return null;
-        }
-        TLRPC.Chat M0 = eVar.getMessagesController().M0(Long.valueOf(j));
-        bundle.putLong("chat_id", j);
-        if (i != 0) {
-            bundle.putInt("message_id", i);
-        } else if (tL_forumTopic.read_inbox_max_id == 0) {
-            bundle.putInt("message_id", tL_forumTopic.id);
-        }
-        bundle.putInt("unread_count", tL_forumTopic.unread_count);
-        bundle.putBoolean("historyPreloaded", false);
-        bw1 bw1Var = new bw1(bundle);
-        TLRPC.Message message = tL_forumTopic.topicStartMessage;
-        if (message != null || (f = eVar.getMessagesController().h4.f(j, tL_forumTopic.id)) == null) {
-            tL_forumTopic2 = tL_forumTopic;
-        } else {
-            message = f.topicStartMessage;
-            tL_forumTopic2 = f;
-        }
-        if (message == null) {
-            return null;
-        }
-        ArrayList arrayList = new ArrayList();
-        arrayList.add(new t87(eVar.getCurrentAccount(), message, false, false));
-        bw1Var.Ob(arrayList, M0, tL_forumTopic2.id, tL_forumTopic2.read_inbox_max_id, tL_forumTopic2.read_outbox_max_id, tL_forumTopic2);
-        if (i != 0) {
-            bw1Var.e8 = i;
-        }
-        return bw1Var;
-    }
-
-    public static String i(int i, long j) {
-        return j(i, zg7.s1(i).M0(Long.valueOf(-j)), true);
-    }
-
-    public static String j(int i, TLRPC.Chat chat, boolean z) {
-        if (ne2.p0(chat)) {
-            TLRPC.Chat M0 = zg7.s1(i).M0(Long.valueOf(chat.linked_monoforum_id));
-            if (M0 != null) {
-                String str = M0.title;
-                return z ? str : pf6.a0(null, null, 2131748089, str);
-            }
-        } else if (chat != null && chat.linked_monoforum_id != 0) {
-            String str2 = chat.title;
-            return z ? str2 : pf6.a0(null, null, 2131748089, str2);
-        }
-        if (chat != null) {
-            return chat.title;
-        }
-        return null;
-    }
-
-    public static CharSequence k(TLRPC.ForumTopic forumTopic, TextPaint textPaint, Drawable[] drawableArr) {
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        if (!(forumTopic instanceof TLRPC.TL_forumTopic)) {
-            return "DELETED";
-        }
-        TLRPC.TL_forumTopic tL_forumTopic = (TLRPC.TL_forumTopic) forumTopic;
-        if (tL_forumTopic.id == 1) {
-            try {
-                jr4 d = d(a.b, 1.0f, textPaint == null ? xtb.w0(null, xtb.rd, false) : textPaint.getColor(), false);
-                d.setBounds(0, 0, textPaint == null ? ol.M(14.0f) : (int) textPaint.getTextSize(), textPaint == null ? ol.M(14.0f) : (int) textPaint.getTextSize());
-                spannableStringBuilder.append((CharSequence) " ");
-                if (drawableArr != null) {
-                    drawableArr[0] = d;
-                }
-                spannableStringBuilder.setSpan(new ImageSpan(d, 2), 0, 1, 33);
-            } catch (Exception unused) {
-            }
-        } else if (tL_forumTopic.icon_emoji_id != 0) {
-            spannableStringBuilder.append((CharSequence) " ");
-            om omVar = new om(tL_forumTopic.icon_emoji_id, 0.95f, textPaint != null ? textPaint.getFontMetricsInt() : null);
-            spannableStringBuilder.setSpan(omVar, 0, 1, 33);
-            omVar.top = true;
-            omVar.cacheType = 13;
-        } else {
-            spannableStringBuilder.append((CharSequence) " ");
-            po2 f = f(tL_forumTopic);
-            if (drawableArr != null) {
-                drawableArr[0] = f.a;
-            }
-            f.setBounds(0, 0, (int) (f.getIntrinsicWidth() * 0.65f), (int) (f.getIntrinsicHeight() * 0.65f));
-            Drawable drawable = f.b;
-            if (drawable instanceof p66) {
-                ((p66) drawable).i = 0.7f;
-            }
-            if (textPaint != null) {
-                mo2 mo2Var = new mo2(0, f);
-                mo2Var.c((int) (Math.abs(textPaint.getFontMetrics().ascent) + Math.abs(textPaint.getFontMetrics().descent)));
-                spannableStringBuilder.setSpan(mo2Var, 0, 1, 33);
+        float M4 = ol.M(max) << 1;
+        RectF rectF = this.e;
+        rectF.set(f, f2, f + M4, M4 + f2);
+        this.b.arcTo(rectF, 180.0f, 90.0f);
+        float f3 = lineWidth - lineWidth2;
+        float max2 = Math.abs(f3) < ((float) ol.M(min2 + min)) ? Math.max(lineWidth, lineWidth2) : lineWidth;
+        if (Math.abs(f3) > ol.M(r14)) {
+            float M5 = ol.M(min2) << 1;
+            if (lineWidth < lineWidth2) {
+                float A = ig4.A(M3, f2, 0.45f, f2);
+                M = ol.M(min) << 1;
+                rectF.set(max2 - M, f2, max2, f2 + M);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(lineWidth, A - M5, M5 + lineWidth, A);
+                this.b.arcTo(rectF, 180.0f, -90.0f);
+                float f4 = lineWidth2 - (M3 - A);
+                rectF.set(f4, A, lineWidth2, M3);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                rectF.set(f4, A, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
             } else {
-                spannableStringBuilder.setSpan(new ImageSpan(f), 0, 1, 33);
+                float A2 = ig4.A(M3, f2, 0.55f, f2);
+                float f5 = A2 - f2;
+                rectF.set(max2 - f5, f2, max2, A2);
+                this.b.arcTo(rectF, 270.0f, 90.0f);
+                M = ol.M(min) << 1;
+                rectF.set(lineWidth - f5, f2, lineWidth, A2);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
+                rectF.set(lineWidth2, A2, lineWidth2 + M5, M5 + A2);
+                this.b.arcTo(rectF, 270.0f, -90.0f);
+                rectF.set(lineWidth2 - M, M3 - M, lineWidth2, M3);
+                this.b.arcTo(rectF, 0.0f, 90.0f);
             }
+        } else {
+            M = ol.M(min) << 1;
+            float f6 = max2 - M;
+            rectF.set(f6, f2, max2, f2 + M);
+            this.b.arcTo(rectF, 270.0f, 90.0f);
+            rectF.set(f6, M3 - M, max2, M3);
+            this.b.arcTo(rectF, 0.0f, 90.0f);
         }
-        if (!TextUtils.isEmpty(tL_forumTopic.title)) {
-            spannableStringBuilder.append((CharSequence) " ");
-            spannableStringBuilder.append((CharSequence) tL_forumTopic.title);
-        }
-        return spannableStringBuilder;
+        rectF.set(f, M3 - M, M + f, M3);
+        this.b.arcTo(rectF, 90.0f, 90.0f);
+        this.b.close();
+        this.c.set((int) f, (int) f2, (int) Math.max(lineWidth, lineWidth2), (int) M3);
     }
 
-    public static boolean l(t87 t87Var) {
-        return t87Var != null && (t87Var.k.action instanceof TLRPC.TL_messageActionTopicCreate);
-    }
-
-    public static ArrayList m(ArrayList arrayList) {
-        ArrayList arrayList2 = new ArrayList(arrayList.size());
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            TLRPC.savedDialog saveddialog = (TLRPC.savedDialog) obj;
-            if (saveddialog instanceof TLRPC.TL_monoForumDialog) {
-                TLRPC.TL_monoForumDialog tL_monoForumDialog = (TLRPC.TL_monoForumDialog) saveddialog;
-                long n = uh3.n(tL_monoForumDialog.peer);
-                TLRPC.TL_forumTopic tL_forumTopic = new TLRPC.TL_forumTopic();
-                tL_forumTopic.id = (int) ((n >>> 32) ^ n);
-                tL_forumTopic.title = Long.toString(n);
-                tL_forumTopic.top_message = tL_monoForumDialog.top_message;
-                tL_forumTopic.read_inbox_max_id = tL_monoForumDialog.read_inbox_max_id;
-                tL_forumTopic.read_outbox_max_id = tL_monoForumDialog.read_outbox_max_id;
-                tL_forumTopic.unread_reactions_count = tL_monoForumDialog.unread_reactions_count;
-                tL_forumTopic.unread_count = tL_monoForumDialog.unread_count;
-                tL_forumTopic.draft = tL_monoForumDialog.draft;
-                tL_forumTopic.notify_settings = new TLRPC.TL_peerNotifySettings();
-                tL_forumTopic.from_id = tL_monoForumDialog.peer;
-                tL_forumTopic.nopaid_messages_exception = tL_monoForumDialog.nopaid_messages_exception;
-                arrayList2.add(tL_forumTopic);
+    public final void c(int i) {
+        if (this.f != i) {
+            eg0 eg0Var = this.g;
+            if (eg0Var == null) {
+                this.g = wtb.f0(i, 2, -1);
+            } else {
+                wtb.F1(eg0Var, i, true);
             }
-        }
-        return arrayList2;
-    }
-
-    public static void n(e eVar, long j, TLRPC.TL_forumTopic tL_forumTopic, int i) {
-        bw1 h = h(eVar, j, tL_forumTopic, i, new Bundle());
-        if (h != null) {
-            eVar.presentFragment(h);
+            this.g.setCallback(this.a);
+            this.f = i;
         }
     }
 
-    public static void o(int i, TLRPC.Chat chat, oc0 oc0Var, af0 af0Var) {
-        TLRPC.Chat M0 = ne2.p0(chat) ? zg7.s1(i).M0(Long.valueOf(chat.linked_monoforum_id)) : null;
-        if (M0 != null) {
-            chat = M0;
+    public final void d(boolean z) {
+        eg0 eg0Var;
+        Rect rect = this.c;
+        float centerX = rect.centerX();
+        float centerY = rect.centerY();
+        this.d.c(z);
+        if (z && (eg0Var = this.g) != null) {
+            eg0Var.setHotspot(centerX, centerY);
         }
-        oc0Var.p(chat);
-        af0Var.g(M0, oc0Var);
-    }
-
-    public static void p(int i, TLRPC.Chat chat, oc0 oc0Var, ImageReceiver imageReceiver) {
-        TLRPC.Chat M0 = ne2.p0(chat) ? zg7.s1(i).M0(Long.valueOf(chat.linked_monoforum_id)) : null;
-        if (M0 != null) {
-            chat = M0;
+        eg0 eg0Var2 = this.g;
+        if (eg0Var2 != null) {
+            eg0Var2.setState(z ? new int[]{R.attr.state_enabled, R.attr.state_pressed} : new int[0]);
         }
-        oc0Var.p(chat);
-        imageReceiver.U(M0, oc0Var, null);
-    }
-
-    public static void q(af0 af0Var, TLRPC.TL_forumTopic tL_forumTopic, boolean z, boolean z2, stb stbVar) {
-        if (tL_forumTopic == null || af0Var == null) {
-            return;
-        }
-        if (tL_forumTopic.id == 1) {
-            af0Var.setAnimatedEmojiDrawable(null);
-            Context context = af0Var.getContext();
-            int i = xtb.v8;
-            jr4 d = d(context, 0.75f, xtb.v0(i, stbVar), z2);
-            af0Var.setImageDrawable(d);
-            if (d != null) {
-                vub.x(af0Var, d, i, stbVar, PorterDuff.Mode.MULTIPLY);
-                return;
-            }
-            return;
-        }
-        if (tL_forumTopic.icon_emoji_id == 0) {
-            af0Var.setAnimatedEmojiDrawable(null);
-            af0Var.setImageDrawable(f(tL_forumTopic));
-            return;
-        }
-        af0Var.setImageDrawable(null);
-        dm dmVar = af0Var.e;
-        if (dmVar == null || tL_forumTopic.icon_emoji_id != dmVar.h()) {
-            dm dmVar2 = new dm(z2 ? 11 : 10, ygc.t0, tL_forumTopic.icon_emoji_id);
-            dmVar2.setColorFilter(z ? new PorterDuffColorFilter(xtb.w0(null, xtb.A8, false), PorterDuff.Mode.SRC_IN) : xtb.n0(stbVar));
-            af0Var.setAnimatedEmojiDrawable(dmVar2);
-        }
-    }
-
-    public static void r(long j, ActionBarLayout actionBarLayout) {
-        e lastFragment = actionBarLayout.getLastFragment();
-        if (lastFragment instanceof bw1) {
-            bw1 bw1Var = (bw1) lastFragment;
-            if ((-bw1Var.a()) == j && bw1Var.getMessagesController().M0(Long.valueOf(j)).forum && bw1Var.getParentLayout() != null) {
-                if (((ActionBarLayout) bw1Var.getParentLayout()).h()) {
-                    ol.e3(new aq1(bw1Var, (byte) 8), 500L);
-                } else {
-                    r5c.M0(bw1Var);
-                }
-            }
-        }
-        if (lastFragment instanceof r5c) {
-            r5c r5cVar = (r5c) lastFragment;
-            long j2 = r5cVar.a;
-            if ((-(-j2)) != j || r5cVar.getMessagesController().M0(Long.valueOf(j)).forum) {
-                return;
-            }
-            if (r5cVar.getParentLayout() != null && ((ActionBarLayout) r5cVar.getParentLayout()).h()) {
-                ol.e3(new ir4(r5cVar, (byte) 0), 500L);
-                return;
-            }
-            r5cVar.I = true;
-            bw1 bw1Var2 = new bw1(ny6.k(j2, "chat_id"));
-            bw1Var2.Ia = true;
-            r5cVar.presentFragment(bw1Var2);
-        }
+        this.a.invalidate();
     }
 }

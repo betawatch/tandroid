@@ -5,7 +5,7 @@ import android.text.TextUtils;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class vy0 {
     public boolean A;
@@ -20,7 +20,7 @@ public class vy0 {
     public o J;
     public us0 K;
     public boolean L;
-    public x5d a;
+    public w5d a;
     public kw0 b;
     public m c;
     public Object d;
@@ -59,15 +59,15 @@ public class vy0 {
                 oVar.p();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
     public String b() {
         if (this.J != null) {
-            return TextUtils.isEmpty(this.E) ? pf6.M0(2131742470, null) : this.E;
+            return TextUtils.isEmpty(this.E) ? of6.M0(2131742470, null) : this.E;
         }
-        x5d x5dVar = this.a;
-        return x5dVar == null ? "" : x5dVar.g == 6 ? x5dVar.e : mhc.r(zg7.s1(x5dVar.a).X1(Long.valueOf(this.a.c)));
+        w5d w5dVar = this.a;
+        return w5dVar == null ? "" : w5dVar.g == 6 ? w5dVar.e : lhc.r(yg7.s1(w5dVar.a).X1(Long.valueOf(this.a.c)));
     }
 }

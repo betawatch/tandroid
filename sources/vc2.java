@@ -4,7 +4,7 @@ import android.R;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vc2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,13 +32,13 @@ public final /* synthetic */ class vc2 implements Runnable {
                 fm2Var.a(ld2Var.oc);
                 fm2Var.a(ld2Var.pc);
                 ld2Var.k3();
-                t87 t87Var = ld2Var.T5;
-                if (t87Var != null) {
-                    t87Var.n0(null);
-                    t87 t87Var2 = ld2Var.T5;
-                    if (t87Var2.z != null) {
-                        t87Var2.z = null;
-                        t87Var2.k0();
+                s87 s87Var = ld2Var.T5;
+                if (s87Var != null) {
+                    s87Var.n0(null);
+                    s87 s87Var2 = ld2Var.T5;
+                    if (s87Var2.z != null) {
+                        s87Var2.z = null;
+                        s87Var2.k0();
                     }
                     fd2 fd2Var = ld2Var.ib;
                     if (fd2Var != null) {
@@ -61,25 +61,25 @@ public final /* synthetic */ class vc2 implements Runnable {
             case 5:
                 ld2Var.S5 = false;
                 ld2Var.getMessageObject().N0 = true;
-                r87 r87Var = ld2Var.t3;
-                if (r87Var != null) {
-                    ArrayList arrayList = r87Var.f;
+                q87 q87Var = ld2Var.t3;
+                if (q87Var != null) {
+                    ArrayList arrayList = q87Var.f;
                     int size = arrayList.size();
                     int i2 = 0;
                     while (i2 < size) {
                         Object obj = arrayList.get(i2);
                         i2++;
-                        ((q87) obj).y.clear();
+                        ((p87) obj).y.clear();
                     }
                 }
-                r87 r87Var2 = ld2Var.p3;
-                if (r87Var2 != null) {
-                    ArrayList arrayList2 = r87Var2.f;
+                q87 q87Var2 = ld2Var.p3;
+                if (q87Var2 != null) {
+                    ArrayList arrayList2 = q87Var2.f;
                     int size2 = arrayList2.size();
                     while (i < size2) {
                         Object obj2 = arrayList2.get(i);
                         i++;
-                        ((q87) obj2).y.clear();
+                        ((p87) obj2).y.clear();
                     }
                 } else {
                     ArrayList arrayList3 = ld2Var.T5.B2;
@@ -88,7 +88,7 @@ public final /* synthetic */ class vc2 implements Runnable {
                         while (i < size3) {
                             Object obj3 = arrayList3.get(i);
                             i++;
-                            ((q87) obj3).y.clear();
+                            ((p87) obj3).y.clear();
                         }
                     }
                 }
@@ -124,7 +124,7 @@ public final /* synthetic */ class vc2 implements Runnable {
                 ld2Var.k3();
                 break;
             case 12:
-                int i3 = w69.v;
+                int i3 = v69.v;
                 if (ld2Var != null) {
                     ld2Var.invalidate();
                 }
@@ -134,7 +134,7 @@ public final /* synthetic */ class vc2 implements Runnable {
                 }
                 break;
             default:
-                int i4 = w69.v;
+                int i4 = v69.v;
                 if (ld2Var != null) {
                     ld2Var.invalidate();
                 }

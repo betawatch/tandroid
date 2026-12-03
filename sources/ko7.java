@@ -1,34 +1,36 @@
 // default package
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ko7 {
-    public static final Pattern c = Pattern.compile("[ |\t]*([^/^ ^;^,]+/[^ ^;^,]+)", 2);
-    public static final Pattern d = Pattern.compile("[ |\t]*(charset)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public static final Pattern e = Pattern.compile("[ |\t]*(boundary)[ |\t]*=[ |\t]*['|\"]?([^\"^'^;^,]*)['|\"]?", 2);
-    public final String a;
-    public final String b;
+public final class ko7 implements Iterable {
+    public final HashMap a = new HashMap();
+    public final ArrayList b = new ArrayList();
 
-    public ko7(String str) {
-        String str2;
-        this.a = str;
-        str2 = "";
+    public ko7(HashMap hashMap) {
+        String str = (String) hashMap.get("cookie");
         if (str != null) {
-            Matcher matcher = c.matcher(str);
-            str2 = matcher.find() ? matcher.group(1) : "";
-            Matcher matcher2 = d.matcher(str);
-            this.b = matcher2.find() ? matcher2.group(2) : null;
-        } else {
-            this.b = "UTF-8";
-        }
-        if ("multipart/form-data".equalsIgnoreCase(str2)) {
-            Matcher matcher3 = e.matcher(str);
-            if (matcher3.find()) {
-                matcher3.group(2);
+            for (String str2 : str.split(";")) {
+                String[] split = str2.trim().split("=");
+                if (split.length == 2) {
+                    this.a.put(split[0], split[1]);
+                }
             }
         }
+    }
+
+    public final void h() {
+        Iterator it = this.b.iterator();
+        if (it.hasNext()) {
+            throw my6.l(it);
+        }
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator iterator() {
+        return this.a.keySet().iterator();
     }
 }

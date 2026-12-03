@@ -18,9 +18,9 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.FragmentContextView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx9, nj7, gg5, gj7, e93 {
+public final /* synthetic */ class h12 implements oj, md, yn3, hr5, qg6, l37, kx9, mj7, fg5, fj7, e93 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
@@ -31,13 +31,13 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
         this.c = qb0Var;
     }
 
-    @Override // ir5
+    @Override // hr5
     public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         switch (this.a) {
             case 4:
                 f11 f11Var = (f11) this.c;
                 long j = this.b;
-                gr5 p = imageReceiver.p();
+                fr5 p = imageReceiver.p();
                 if (z && p != null) {
                     Bitmap bitmap = p.c;
                     if (bitmap == null) {
@@ -53,7 +53,7 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
             default:
                 ResultCallback resultCallback = (ResultCallback) this.c;
                 long j2 = this.b;
-                gr5 p2 = imageReceiver.p();
+                fr5 p2 = imageReceiver.p();
                 if (z && p2 != null && !p2.c.isRecycled()) {
                     Bitmap bitmap2 = p2.c;
                     if (bitmap2 == null) {
@@ -79,67 +79,67 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
         }
     }
 
-    @Override // ir5
+    @Override // hr5
     public final void H(int i, Drawable drawable) {
         byte b = this.a;
     }
 
-    @Override // nj7
+    @Override // mj7
     public final void a(String str) {
-        nfb nfbVar = (nfb) this.c;
-        zg7.s1(nfbVar.a0.a).O1().q(this.b, str, new efb(nfbVar, (byte) 2));
+        mfb mfbVar = (mfb) this.c;
+        yg7.s1(mfbVar.a0.a).O1().q(this.b, str, new dfb(mfbVar, (byte) 2));
     }
 
-    @Override // lx9
+    @Override // kx9
     public final Object apply(Object obj) {
         qb0 qb0Var = (qb0) this.c;
         SQLiteDatabase sQLiteDatabase = (SQLiteDatabase) obj;
         ContentValues contentValues = new ContentValues();
         contentValues.put("next_request_ms", Long.valueOf(this.b));
         String str = qb0Var.a;
-        wr8 wr8Var = qb0Var.c;
-        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(xr8.a(wr8Var))}) < 1) {
+        vr8 vr8Var = qb0Var.c;
+        if (sQLiteDatabase.update("transport_contexts", contentValues, "backend_name = ? and priority = ?", new String[]{str, String.valueOf(wr8.a(vr8Var))}) < 1) {
             contentValues.put("backend_name", str);
-            contentValues.put("priority", Integer.valueOf(xr8.a(wr8Var)));
+            contentValues.put("priority", Integer.valueOf(wr8.a(vr8Var)));
             sQLiteDatabase.insert("transport_contexts", null, contentValues);
         }
         return null;
     }
 
-    @Override // rg6
+    @Override // qg6
     public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         byte b = this.a;
         Object obj = this.c;
         switch (b) {
             case 6:
                 float[] fArr = FragmentContextView.W0;
-                dda.B(((ih6) obj).h.K1).q0(bda.d(messageMedia, this.b, null, null, null, null, true, 0));
+                cda.B(((hh6) obj).h.K1).q0(ada.d(messageMedia, this.b, null, null, null, null, true, 0));
                 break;
             default:
                 String str = LaunchActivity.C1;
-                dda.B(((int[]) obj)[0]).q0(bda.d(messageMedia, this.b, null, null, null, null, true, 0));
+                cda.B(((int[]) obj)[0]).q0(ada.d(messageMedia, this.b, null, null, null, null, true, 0));
                 break;
         }
     }
 
     @Override // yn3
     public final void c(TLRPC.TL_error tL_error, String str) {
-        qic qicVar = (qic) this.c;
+        pic picVar = (pic) this.c;
         if (str == null) {
             cp3.K(tL_error);
         }
-        ol.e3(new yo3(qicVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
+        ol.e3(new yo3(picVar, str), Math.max(0L, (this.b + 1200) - SystemClock.uptimeMillis()));
     }
 
     @Override // e93
     public final g93 createDataSource() {
-        return new ilc(((mlc) this.c).h.createDataSource(), this.b);
+        return new hlc(((llc) this.c).h.createDataSource(), this.b);
     }
 
-    @Override // gg5
+    @Override // fg5
     public final void g(int i, ArrayList arrayList) {
-        c5c c5cVar = (c5c) this.c;
-        e eVar = c5cVar.b;
+        b5c b5cVar = (b5c) this.c;
+        e eVar = b5cVar.b;
         int size = arrayList.size();
         int[] iArr = new int[1];
         TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers = new TLRPC.TL_messages_invitedUsers();
@@ -147,10 +147,10 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
         int i2 = 0;
         while (i2 < size) {
             TLRPC.User user = (TLRPC.User) arrayList.get(i2);
-            zg7 messagesController = eVar.getMessagesController();
+            yg7 messagesController = eVar.getMessagesController();
             rc rcVar = new rc((byte) 10);
             long j = this.b;
-            messagesController.j(j, user, i, null, eVar, false, rcVar, null, new eh1(c5cVar, tL_messages_invitedUsers, iArr, size, arrayList, j), false);
+            messagesController.j(j, user, i, null, eVar, false, rcVar, null, new eh1(b5cVar, tL_messages_invitedUsers, iArr, size, arrayList, j), false);
             i2++;
             size = size;
             iArr = iArr;
@@ -158,21 +158,21 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
         }
     }
 
-    @Override // gj7
+    @Override // fj7
     public final void i(boolean z) {
-        bw1 bw1Var = ((j7c) this.c).s;
-        if (op8.A(bw1Var)) {
+        bw1 bw1Var = ((i7c) this.c).s;
+        if (np8.A(bw1Var)) {
             bw1Var.Ha(this.b, false);
         }
     }
 
-    @Override // m37
-    public final Object l(v17 v17Var, u07 u07Var, int i) {
+    @Override // l37
+    public final Object l(u17 u17Var, t07 t07Var, int i) {
         try {
-            return v17Var.o(u07Var, js5.u(cx6.a(u07Var.c, (Bundle) this.c)), 0, this.b);
+            return u17Var.o(t07Var, is5.u(bx6.a(t07Var.c, (Bundle) this.c)), 0, this.b);
         } catch (RuntimeException e) {
-            bmd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
-            return eue.b(e);
+            amd.g("MediaSessionStub", "Ignoring malformed Bundle for MediaItem", e);
+            return due.b(e);
         }
     }
 
@@ -183,15 +183,15 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
         Object obj = this.c;
         switch (b) {
             case 1:
-                s2a s2aVar = ((rl3) obj).D0.e0;
-                pn3 pn3Var = (pn3) s2aVar.y0.f(j);
+                r2a r2aVar = ((rl3) obj).D0.e0;
+                pn3 pn3Var = (pn3) r2aVar.y0.f(j);
                 if (pn3Var != null) {
-                    s2aVar.y0.l(j);
-                    s2aVar.u0.remove(pn3Var);
-                    s2aVar.w0.remove(pn3Var);
-                    s2aVar.v0.remove(pn3Var);
-                    s2aVar.f();
-                    pj7.a0(s2aVar.t0).a.c(new vt((Object) s2aVar, j, (byte) 15));
+                    r2aVar.y0.l(j);
+                    r2aVar.u0.remove(pn3Var);
+                    r2aVar.w0.remove(pn3Var);
+                    r2aVar.v0.remove(pn3Var);
+                    r2aVar.f();
+                    oj7.a0(r2aVar.t0).a.c(new vt((Object) r2aVar, j, (byte) 15));
                     break;
                 }
                 break;
@@ -201,7 +201,7 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
         }
     }
 
-    @Override // ir5
+    @Override // hr5
     public final void w(ImageReceiver imageReceiver) {
         byte b = this.a;
     }
@@ -229,10 +229,10 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
         }
     }
 
-    public /* synthetic */ h12(cp3 cp3Var, long j, qic qicVar) {
+    public /* synthetic */ h12(cp3 cp3Var, long j, pic picVar) {
         this.a = (byte) 3;
         this.b = j;
-        this.c = qicVar;
+        this.c = picVar;
     }
 
     public /* synthetic */ h12(Object obj, long j, byte b) {
@@ -247,7 +247,7 @@ public final /* synthetic */ class h12 implements oj, md, yn3, ir5, rg6, m37, lx
     private final void j(ImageReceiver imageReceiver) {
     }
 
-    @Override // gg5
+    @Override // fg5
     public final void f(TLRPC.User user) {
     }
 

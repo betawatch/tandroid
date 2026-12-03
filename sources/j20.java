@@ -2,7 +2,7 @@
 
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class j20 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,8 +38,8 @@ public final class j20 implements Runnable {
                 break;
             default:
                 f30 f30Var2 = k20Var.I;
-                mlc mlcVar = MediaController.y().j0;
-                long U = mlcVar == null ? 0L : mlcVar.U();
+                llc llcVar = MediaController.y().j0;
+                long U = llcVar == null ? 0L : llcVar.U();
                 if (U != 0 && U != -9223372036854775807L) {
                     float f = f30Var2.x2;
                     long currentTimeMillis = System.currentTimeMillis();
@@ -52,18 +52,18 @@ public final class j20 implements Runnable {
                         f2 = 0.0f;
                     }
                     f30Var2.x2 = f2;
-                    t87 t87Var = MediaController.y().v0;
-                    if (t87Var != null && t87Var.I3()) {
-                        f30Var2.R0(t87Var, false);
+                    s87 s87Var = MediaController.y().v0;
+                    if (s87Var != null && s87Var.I3()) {
+                        f30Var2.R0(s87Var, false);
                     }
                     if (f30Var2.w2 == -1 && k20Var.w > 0) {
                         if (j2 > 200 || f30Var2.x2 == 0.0f) {
                             k20Var.y = currentTimeMillis;
                             if (f30Var2.x2 == 0.0f) {
                                 MediaController.y().j0(MediaController.y().v0, 0.0f);
-                                mlc mlcVar2 = MediaController.y().j0;
-                                if (mlcVar2 != null) {
-                                    mlcVar2.f0();
+                                llc llcVar2 = MediaController.y().j0;
+                                if (llcVar2 != null) {
+                                    llcVar2.f0();
                                 }
                             } else {
                                 MediaController.y().j0(MediaController.y().v0, f2);

@@ -1,130 +1,28 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
-import org.telegram.messenger.a;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.LaunchActivity;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
 public abstract class i2f {
-    public static int a = 1500;
-
-    public static boolean a() {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = ol.X(a.b);
-        }
-        if (activity == null) {
-            return false;
-        }
-        return activity.shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS");
-    }
-
-    public static void b(String[] strArr, String[] strArr2, qic qicVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = ol.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) != 0) {
-                for (String str2 : strArr) {
-                    if (activity.shouldShowRequestPermissionRationale(str2)) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                        int i = xtb.L5;
-                        alertDialog$Builder.l(R.raw.permission_request_camera, 72, xtb.w0(null, i, false), null);
-                        alertDialog$Builder.m(i, null);
-                        alertDialog$Builder.a.U = ol.T2(pf6.M0(2131747023, null));
-                        alertDialog$Builder.j(pf6.M0(2131747014, null), new ve(activity, (byte) 3));
-                        alertDialog$Builder.g(pf6.M0(2131751729, null), null);
-                        alertDialog$Builder.a.show();
-                        qicVar.a(Boolean.FALSE);
-                        return;
-                    }
-                }
-                e(strArr2, new yb8(strArr2, activity, qicVar, (byte) 1));
-                return;
+    public static boolean a(ac8 ac8Var, ac8 ac8Var2) {
+        if (ac8Var == null) {
+            if (ac8Var2 == null) {
+                return true;
             }
+        } else if (ac8Var2 != null) {
+            String str = ac8Var.d;
+            String str2 = ac8Var2.d;
+            return (str == null && str2 == null) ? Objects.equals(Objects.toString(ac8Var.a), Objects.toString(ac8Var2.a)) && Objects.equals(ac8Var.c, ac8Var2.c) && Boolean.valueOf(ac8Var.e).equals(Boolean.valueOf(ac8Var2.e)) && Boolean.valueOf(ac8Var.f).equals(Boolean.valueOf(ac8Var2.f)) : Objects.equals(str, str2);
         }
-        qicVar.a(Boolean.TRUE);
+        return false;
     }
 
-    public static void c(int i, int i2, String[] strArr, String[] strArr2, qic qicVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = ol.X(a.b);
+    public static int b(ac8 ac8Var) {
+        if (ac8Var == null) {
+            return 0;
         }
-        if (activity == null) {
-            return;
-        }
-        for (String str : strArr) {
-            if (activity.checkSelfPermission(str) == 0) {
-                qicVar.a(Boolean.TRUE);
-                return;
-            }
-        }
-        for (String str2 : strArr) {
-            if (!activity.shouldShowRequestPermissionRationale(str2)) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, null, activity);
-                int i3 = xtb.L5;
-                alertDialog$Builder.l(i, 72, xtb.w0(null, i3, false), null);
-                alertDialog$Builder.m(i3, null);
-                alertDialog$Builder.a.U = ol.T2(pf6.M0(i2, null));
-                alertDialog$Builder.j(pf6.M0(2131747014, null), new ve(activity, (byte) 2));
-                alertDialog$Builder.g(pf6.M0(2131751729, null), null);
-                alertDialog$Builder.a.show();
-                qicVar.a(Boolean.FALSE);
-                return;
-            }
-        }
-        e(strArr2, new yb8(strArr2, activity, qicVar, (byte) 0));
-    }
-
-    public static boolean d(String str) {
-        Context context = LaunchActivity.H1;
-        if (context == null) {
-            context = ol.X(a.b);
-        }
-        return context != null && context.checkSelfPermission(str) == 0;
-    }
-
-    public static void e(String[] strArr, qic qicVar) {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = ol.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        int i = a;
-        a = i + 1;
-        as7[] as7VarArr = new as7[1];
-        as7VarArr[0] = new zb8(i, qicVar, as7VarArr);
-        es7.e().a(as7VarArr[0], es7.s5);
-        activity.requestPermissions(strArr, i);
-    }
-
-    public static void f() {
-        Activity activity = LaunchActivity.H1;
-        if (activity == null) {
-            activity = ol.X(a.b);
-        }
-        if (activity == null) {
-            return;
-        }
-        Intent intent = new Intent("android.settings.APPLICATION_DETAILS_SETTINGS");
-        intent.setData(Uri.parse("package:" + a.b.getPackageName()));
-        try {
-            activity.startActivity(intent);
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
+        String str = ac8Var.d;
+        return str != null ? str.hashCode() : Objects.hash(ac8Var.a, ac8Var.c, Boolean.valueOf(ac8Var.e), Boolean.valueOf(ac8Var.f));
     }
 }

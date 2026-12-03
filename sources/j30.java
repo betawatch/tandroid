@@ -7,9 +7,9 @@ import java.io.File;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class j30 implements ypf {
+public final class j30 implements xpf {
     public long a;
     public Object b;
     public Object c;
@@ -52,30 +52,30 @@ public final class j30 implements ypf {
 
     public final k30 a() {
         Object obj;
-        if (!((xxb) this.b).p() && (obj = this.c) != null) {
-            w2f.f(((xxb) this.b).b(obj) != -1);
+        if (!((wxb) this.b).p() && (obj = this.c) != null) {
+            v2f.f(((wxb) this.b).b(obj) != -1);
         }
         return new k30(this);
     }
 
-    @Override // ypf
+    @Override // xpf
     public final dy zza() {
-        dye dyeVar = (dye) this.b;
-        vgf vgfVar = (vgf) this.c;
+        cye cyeVar = (cye) this.b;
+        ugf ugfVar = (ugf) this.c;
         long j = this.a;
-        zf4 zf4Var = new zf4();
-        zf4Var.c = egf.b;
-        nyd nydVar = new nyd((byte) 11);
-        nydVar.d = dyeVar.e.a();
-        nydVar.b = vgfVar;
-        nydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
-        zf4Var.e = new umf(nydVar);
-        return new dy(zf4Var, 0);
+        yf4 yf4Var = new yf4();
+        yf4Var.c = dgf.b;
+        myd mydVar = new myd((byte) 11);
+        mydVar.d = cyeVar.e.a();
+        mydVar.b = ugfVar;
+        mydVar.c = Long.valueOf((SystemClock.elapsedRealtime() - j) & Long.MAX_VALUE);
+        yf4Var.e = new tmf(mydVar);
+        return new dy(yf4Var, 0);
     }
 
     public j30() {
         this.a = 0L;
-        this.b = xxb.a;
+        this.b = wxb.a;
         this.c = null;
     }
 

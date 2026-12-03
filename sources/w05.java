@@ -1,29 +1,25 @@
 // default package
 
-import android.view.ViewTreeObserver;
+import android.graphics.drawable.Drawable;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class w05 extends yi9 {
-    public final /* synthetic */ ViewTreeObserver d0;
-    public final /* synthetic */ o05 e0;
+public final class w05 extends bm {
+    public final /* synthetic */ x05 N;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w05(long j, String str, long j2, stb stbVar, ViewTreeObserver viewTreeObserver, o05 o05Var) {
-        super(j, str, j2, stbVar);
-        this.d0 = viewTreeObserver;
-        this.e0 = o05Var;
+    public w05(x05 x05Var, ViewGroup viewGroup, int i) {
+        super(i, viewGroup);
+        this.N = x05Var;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onPause() {
-        super.onPause();
-        this.d0.removeOnPreDrawListener(this.e0);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onResume() {
-        super.onResume();
-        this.d0.addOnPreDrawListener(this.e0);
+    @Override // bm, lm
+    public final void invalidate() {
+        super.invalidate();
+        Drawable drawable = this.N;
+        if (drawable.getCallback() != null) {
+            drawable.getCallback().invalidateDrawable(drawable);
+        }
     }
 }

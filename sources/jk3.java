@@ -7,9 +7,9 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jk3 extends bs9 {
+public final class jk3 extends as9 {
     public boolean T;
     public ql3 U;
     public final /* synthetic */ kl3 V;
@@ -27,7 +27,7 @@ public final class jk3 extends bs9 {
         this.N = true;
     }
 
-    @Override // bs9
+    @Override // as9
     public final void d(boolean z) {
         ql3 ql3Var = this.U;
         ql3Var.c.G = true;
@@ -63,9 +63,9 @@ public final class jk3 extends bs9 {
         rl3Var.q5();
     }
 
-    @Override // bs9
+    @Override // as9
     public final void e(boolean z) {
-        e25 e25Var;
+        d25 d25Var;
         int i;
         rl3 rl3Var = this.a0;
         rl3Var.E = true;
@@ -75,8 +75,8 @@ public final class jk3 extends bs9 {
         this.U = ql3Var;
         if (ql3Var.G == null) {
             ql3Var.G = new hk3(this.W, null);
-            e25Var = ((e) rl3Var).glassEngine;
-            e25Var.b(this.U.G);
+            d25Var = ((e) rl3Var).glassEngine;
+            d25Var.b(this.U.G);
             this.U.G.setLayoutManager(new ik3(this, this.U));
             ql3 ql3Var2 = this.U;
             int i2 = this.U.s;
@@ -94,7 +94,7 @@ public final class jk3 extends bs9 {
         }
         if (!z) {
             rl3Var.R = false;
-            pd9 M = this.U.a.M((rl3Var.y3() && this.U.s == 0) ? 1 : 0, false);
+            od9 M = this.U.a.M((rl3Var.y3() && this.U.s == 0) ? 1 : 0, false);
             rl3Var.W4((M == null || M.a.getTop() < this.U.a.getPaddingTop()) ? -rl3Var.q3() : 0.0f);
         }
         this.U.a.G0();
@@ -124,7 +124,7 @@ public final class jk3 extends bs9 {
         rl3Var.q5();
     }
 
-    @Override // bs9
+    @Override // as9
     public final boolean getOccupyStatusbar() {
         a aVar;
         a aVar2;
@@ -137,7 +137,7 @@ public final class jk3 extends bs9 {
         return aVar2.getOccupyStatusBar();
     }
 
-    @Override // bs9
+    @Override // as9
     public final void setOpenProgress(float f) {
         a aVar;
         a aVar2;
@@ -172,7 +172,7 @@ public final class jk3 extends bs9 {
         }
         if (rl3Var.Y2 != 0 || rl3Var.a3 != 0) {
             Paint paint = rl3Var.h1;
-            int i = xtb.d6;
+            int i = wtb.d6;
             paint.setColor(lo2.f(f, rl3Var.getThemedColor(i), rl3Var.getThemedColor(i)));
         }
         ql3 ql3Var = this.U;

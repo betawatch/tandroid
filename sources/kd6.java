@@ -1,53 +1,29 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
 import android.view.View;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class kd6 extends TextView {
-    public int a;
-    public final no3 b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final class kd6 extends aec {
+    public static final /* synthetic */ int b = 0;
 
-    public kd6(Context context) {
-        super(context);
-        this.a = -1;
-        this.b = new no3((byte) 8);
+    static {
+        aec.h(new kd6());
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        int i = this.a;
-        if (i < 0) {
-            i = getLayout() == null ? 0 : (int) getLayout().getLineWidth(0);
-            this.a = i;
-        }
-        if (i <= ol.M(100.0f)) {
-            super.onDraw(canvas);
-            return;
-        }
-        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
-        super.onDraw(canvas);
-        canvas.save();
-        RectF rectF = ol.P;
-        rectF.set(getWidth() - ol.M(15.0f), 0.0f, getWidth(), getHeight());
-        this.b.r(canvas, rectF, 2, 1.0f);
-        canvas.restore();
-        canvas.restore();
+    @Override // aec
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        ((ld6) view).set((nd6) becVar.H);
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(100.0f), TLObject.FLAG_31), i2);
+    @Override // aec
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new ld6(context);
     }
 
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        this.a = -1;
+    @Override // aec
+    public final boolean e(bec becVar, bec becVar2) {
+        return becVar.H == becVar2.H;
     }
 }

@@ -5,7 +5,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class qo2 {
     public int a;
@@ -17,7 +17,7 @@ public final class qo2 {
     public Object g;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public qo2(spe speVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
+    public qo2(rpe rpeVar, ArrayList arrayList, int[] iArr, int[] iArr2, boolean z) {
         int i;
         int i2;
         this.d = arrayList;
@@ -25,10 +25,10 @@ public final class qo2 {
         this.f = iArr2;
         Arrays.fill(iArr, 0);
         Arrays.fill(iArr2, 0);
-        this.g = speVar;
-        int d = speVar.d();
+        this.g = rpeVar;
+        int d = rpeVar.d();
         this.a = d;
-        int c = speVar.c();
+        int c = rpeVar.c();
         this.b = c;
         this.c = z;
         mq3 mq3Var = arrayList.isEmpty() ? null : (mq3) arrayList.get(0);
@@ -70,7 +70,7 @@ public final class qo2 {
                 if (i7 < i8) {
                     int i9 = i + i7;
                     int i10 = i2 + i7;
-                    int i11 = ((spe) this.g).a(i9, i10) ? 1 : 2;
+                    int i11 = ((rpe) this.g).a(i9, i10) ? 1 : 2;
                     iArr[i9] = (i10 << 5) | i11;
                     iArr2[i10] = (i9 << 5) | i11;
                     i7++;
@@ -101,8 +101,8 @@ public final class qo2 {
 
     public final ro2 a() {
         int i;
-        w2f.o("Exactly one of sessionCommand and playerCommand should be set", (((uea) this.d) == null) != (this.a == -1));
-        if (((fs5) this.f) == null) {
+        v2f.o("Exactly one of sessionCommand and playerCommand should be set", (((tea) this.d) == null) != (this.a == -1));
+        if (((es5) this.f) == null) {
             int i2 = this.a;
             if (i2 != 1) {
                 if (i2 != 11 && i2 != 7) {
@@ -117,17 +117,17 @@ public final class qo2 {
             } else {
                 i = 1;
             }
-            this.f = new fs5(new int[]{i}, 1);
+            this.f = new es5(new int[]{i}, 1);
         }
-        return new ro2((uea) this.d, this.a, this.b, (Bundle) this.e, this.c, (fs5) this.f, this.g);
+        return new ro2((tea) this.d, this.a, this.b, (Bundle) this.e, this.c, (es5) this.f, this.g);
     }
 
-    public final void b(tb6 tb6Var) {
+    public final void b(sb6 sb6Var) {
         int i;
         int[] iArr = (int[]) this.e;
         ArrayList arrayList = (ArrayList) this.d;
-        spe speVar = (spe) this.g;
-        zh0 zh0Var = tb6Var instanceof zh0 ? (zh0) tb6Var : new zh0(tb6Var);
+        rpe rpeVar = (rpe) this.g;
+        zh0 zh0Var = sb6Var instanceof zh0 ? (zh0) sb6Var : new zh0(sb6Var);
         ArrayList arrayList2 = new ArrayList();
         int i2 = this.a;
         int size = arrayList.size() - 1;
@@ -148,7 +148,7 @@ public final class qo2 {
                         int i10 = iArr2[i9];
                         ArrayList arrayList3 = arrayList;
                         int i11 = i10 & 31;
-                        spe speVar2 = speVar;
+                        rpe rpeVar2 = rpeVar;
                         if (i11 == 0) {
                             i = i8;
                             boolean z2 = true;
@@ -169,11 +169,11 @@ public final class qo2 {
                             zh0Var.q(i9, e.b - 1);
                             if (i11 == 4) {
                                 int i14 = e.b - 1;
-                                speVar2.getClass();
+                                rpeVar2.getClass();
                                 zh0Var.m0(i14, 1);
                             }
                         } else if (i11 != 16) {
-                            rkc.g(dn9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
+                            qkc.g(cn9.m(i9, "unknown flag for pos ", " "), Long.toBinaryString(i11));
                             return;
                         } else {
                             arrayList2.add(new kq3(i9, i9, true));
@@ -181,14 +181,14 @@ public final class qo2 {
                         }
                         i8 = i - 1;
                         arrayList = arrayList3;
-                        speVar = speVar2;
+                        rpeVar = rpeVar2;
                     }
                 } else {
                     zh0Var.X(i5, i7);
                 }
             }
             ArrayList arrayList4 = arrayList;
-            spe speVar3 = speVar;
+            rpe rpeVar3 = rpeVar;
             if (i6 < i3) {
                 int i15 = i3 - i6;
                 if (z) {
@@ -210,12 +210,12 @@ public final class qo2 {
                         } else if (i19 == 4 || i19 == 8) {
                             zh0Var.q(e(i18 >> 5, arrayList2, true).b, i5);
                             if (i19 == 4) {
-                                speVar3.getClass();
+                                rpeVar3.getClass();
                                 zh0Var.m0(i5, 1);
                             }
                         } else {
                             if (i19 != 16) {
-                                rkc.g(dn9.m(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
+                                qkc.g(cn9.m(i17, "unknown flag for pos ", " "), Long.toBinaryString(i19));
                                 return;
                             }
                             arrayList2.add(new kq3(i17, i5, false));
@@ -231,7 +231,7 @@ public final class qo2 {
                 if (i4 >= 0) {
                     int i21 = i2 + i4;
                     if ((iArr2[i21] & 31) == 2) {
-                        speVar3.getClass();
+                        rpeVar3.getClass();
                         zh0Var.m0(i21, 1);
                     }
                 }
@@ -240,13 +240,13 @@ public final class qo2 {
             size--;
             iArr = iArr2;
             arrayList = arrayList4;
-            speVar = speVar3;
+            rpeVar = rpeVar3;
         }
         zh0Var.a();
     }
 
-    public final void c(sc9 sc9Var) {
-        b(new sfd(sc9Var));
+    public final void c(rc9 rc9Var) {
+        b(new rfd(rc9Var));
     }
 
     public final void d(int i, int i2, int i3, boolean z) {
@@ -255,7 +255,7 @@ public final class qo2 {
         int i6;
         int[] iArr = (int[]) this.e;
         int[] iArr2 = (int[]) this.f;
-        spe speVar = (spe) this.g;
+        rpe rpeVar = (rpe) this.g;
         if (z) {
             i2--;
             i5 = i;
@@ -272,8 +272,8 @@ public final class qo2 {
             int i10 = mq3Var.b + i8;
             if (z) {
                 for (int i11 = i5 - 1; i11 >= i9; i11--) {
-                    if (speVar.b(i11, i4)) {
-                        i6 = speVar.a(i11, i4) ? 8 : 4;
+                    if (rpeVar.b(i11, i4)) {
+                        i6 = rpeVar.a(i11, i4) ? 8 : 4;
                         iArr2[i4] = (i11 << 5) | 16;
                         iArr[i11] = (i4 << 5) | i6;
                         return;
@@ -281,8 +281,8 @@ public final class qo2 {
                 }
             } else {
                 for (int i12 = i2 - 1; i12 >= i10; i12--) {
-                    if (speVar.b(i4, i12)) {
-                        i6 = speVar.a(i4, i12) ? 8 : 4;
+                    if (rpeVar.b(i4, i12)) {
+                        i6 = rpeVar.a(i4, i12) ? 8 : 4;
                         int i13 = i - 1;
                         iArr[i13] = (i12 << 5) | 16;
                         iArr2[i12] = (i13 << 5) | i6;

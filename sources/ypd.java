@@ -1,142 +1,60 @@
 // default package
 
-import j$.lang.Iterable$-CC;
-import j$.util.Collection;
-import j$.util.Spliterator;
-import j$.util.Spliterators;
-import j$.util.stream.Stream;
-import java.io.Serializable;
-import java.util.AbstractCollection;
-import java.util.Arrays;
-import java.util.Spliterator;
-import java.util.function.Consumer;
-import java.util.function.IntFunction;
-import java.util.function.Predicate;
-import java.util.stream.Stream;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ypd extends AbstractCollection implements Serializable, Collection {
-    public static final Object[] a = new Object[0];
+public final class ypd extends c4 implements Parcelable {
+    public static final Parcelable.Creator<ypd> CREATOR = new ukd(25);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+    public ypd(String str, String str2, String str3) {
+        u2f.h(str);
+        this.a = str;
+        u2f.h(str2);
+        this.b = str2;
+        u2f.h(str3);
+        this.c = str3;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean addAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final void clear() {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.lang.Iterable, j$.util.Collection
-    public final /* synthetic */ void forEach(Consumer consumer) {
-        Iterable$-CC.$default$forEach(this, consumer);
-    }
-
-    public abstract int h(Object[] objArr);
-
-    public int i() {
-        throw new UnsupportedOperationException();
-    }
-
-    public int j() {
-        throw new UnsupportedOperationException();
-    }
-
-    public abstract pqd k();
-
-    public abstract boolean l();
-
-    public Object[] m() {
-        return null;
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ Stream parallelStream() {
-        return Stream.Wrapper.convert(parallelStream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean removeAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ boolean removeIf(Predicate predicate) {
-        return Collection.-CC.$default$removeIf(this, predicate);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final boolean retainAll(java.util.Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Collection, java.lang.Iterable
-    public final /* synthetic */ Spliterator spliterator() {
-        return Spliterator.Wrapper.convert(spliterator());
-    }
-
-    @Override // java.util.Collection
-    public final /* synthetic */ java.util.stream.Stream stream() {
-        return Stream.Wrapper.convert(stream());
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray(Object[] objArr) {
-        objArr.getClass();
-        int size = size();
-        int length = objArr.length;
-        if (length < size) {
-            Object[] m = m();
-            if (m != null) {
-                return Arrays.copyOfRange(m, j(), i(), objArr.getClass());
-            }
-            if (length != 0) {
-                objArr = Arrays.copyOf(objArr, 0);
-            }
-            objArr = Arrays.copyOf(objArr, size);
-        } else if (length > size) {
-            objArr[size] = null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        h(objArr);
-        return objArr;
+        if (!(obj instanceof ypd)) {
+            return false;
+        }
+        ypd ypdVar = (ypd) obj;
+        return this.a.equals(ypdVar.a) && p1f.a(ypdVar.b, this.b) && p1f.a(ypdVar.c, this.c);
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream parallelStream() {
-        return Collection.-CC.$default$parallelStream(this);
+    public final int hashCode() {
+        return this.a.hashCode();
     }
 
-    @Override // java.util.Collection, java.lang.Iterable, j$.util.Collection
-    public final j$.util.Spliterator spliterator() {
-        return Spliterators.spliterator(this, 1296);
+    public final String toString() {
+        String str = this.a;
+        int i = 0;
+        for (char c : str.toCharArray()) {
+            i += c;
+        }
+        String trim = str.trim();
+        int length = trim.length();
+        if (length > 25) {
+            trim = trim.substring(0, 10) + "..." + trim.substring(length - 10, length) + "::" + i;
+        }
+        return z00.k(ttb.l("Channel{token=", trim, ", nodeId=", this.b, ", path="), this.c, "}");
     }
 
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ j$.util.stream.Stream stream() {
-        return Collection.-CC.$default$stream(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection
-    public final Object[] toArray() {
-        return toArray(a);
-    }
-
-    @Override // java.util.Collection, j$.util.Collection
-    public final /* synthetic */ Object[] toArray(IntFunction intFunction) {
-        Object[] array;
-        array = toArray((Object[]) intFunction.apply(0));
-        return array;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.l(parcel, 3, this.b);
+        v4f.l(parcel, 4, this.c);
+        v4f.s(parcel, r);
     }
 }

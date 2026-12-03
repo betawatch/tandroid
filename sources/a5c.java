@@ -1,25 +1,50 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.app.Activity;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class a5c extends hx5 {
-    public final /* synthetic */ long q2;
-    public final /* synthetic */ c5c r2;
+public final class a5c extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ q5c c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public a5c(c5c c5cVar, Context context, int i, am6 am6Var, long j, e eVar, long j2) {
-        super(context, i, am6Var, j, eVar, null);
-        this.r2 = c5cVar;
-        this.q2 = j2;
+    public /* synthetic */ a5c(q5c q5cVar, boolean z, byte b) {
+        this.a = b;
+        this.c = q5cVar;
+        this.b = z;
     }
 
-    @Override // hx5
-    public final boolean H0() {
-        TLRPC.Chat M0 = this.r2.b.getMessagesController().M0(Long.valueOf(this.q2));
-        return M0 != null && ne2.y(3, M0);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        int i;
+        byte b = this.a;
+        q5c q5cVar = this.c;
+        boolean z = this.b;
+        switch (b) {
+            case 0:
+                super.onAnimationEnd(animator);
+                q5cVar.W0(z ? 1.0f : 0.0f);
+                if (!z) {
+                    Activity parentActivity = q5cVar.getParentActivity();
+                    i = ((e) q5cVar).classGuid;
+                    ol.h3(parentActivity, i);
+                    q5cVar.s0.setVisibility(8);
+                    q5cVar.U0(true);
+                    break;
+                } else {
+                    q5cVar.r0.setVisibility(8);
+                    break;
+                }
+            default:
+                if (!z) {
+                    q5cVar.p0.setVisibility(8);
+                    break;
+                }
+                break;
+        }
     }
 }

@@ -1,35 +1,15 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class n76 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ o76 b;
-    public final /* synthetic */ p76 c;
-
-    public /* synthetic */ n76(p76 p76Var, o76 o76Var, byte b) {
-        this.a = b;
-        this.c = p76Var;
-        this.b = o76Var;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        p76 p76Var = this.c;
-        o76 o76Var = this.b;
-        switch (b) {
-            case 0:
-                o76Var.f = null;
-                p76Var.a();
-                break;
-            default:
-                o76Var.f = null;
-                p76Var.a();
-                break;
-        }
-    }
+public final class n76 {
+    public boolean a;
+    public final ArrayList b = new ArrayList();
+    public float c;
+    public boolean d;
+    public float e;
+    public ValueAnimator f;
 }

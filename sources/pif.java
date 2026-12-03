@@ -1,42 +1,45 @@
 // default package
 
-import java.util.Collection;
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class pif implements Iterator {
-    public Map.Entry a;
-    public final /* synthetic */ Iterator b;
+public final class pif {
+    public Object a;
+    public ppf b;
+    public mrf c;
+    public boolean d;
 
-    public pif(gbf gbfVar, Iterator it) {
-        this.b = it;
+    public final void a(Object obj) {
+        this.d = true;
+        ppf ppfVar = this.b;
+        if (ppfVar != null) {
+            bof bofVar = ppfVar.b;
+            bofVar.getClass();
+            if (obj == null) {
+                obj = ggf.h;
+            }
+            if (ggf.f.d(bofVar, null, obj)) {
+                ggf.d(bofVar);
+                this.a = null;
+                this.b = null;
+                this.c = null;
+            }
+        }
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        Map.Entry entry = (Map.Entry) this.b.next();
-        this.a = entry;
-        return entry.getKey();
-    }
-
-    @Override // java.util.Iterator
-    public final void remove() {
-        Map.Entry entry = this.a;
-        if (!(entry != null)) {
-            knb.g("no calls to next() since the last call to remove()");
+    public final void finalize() {
+        mrf mrfVar;
+        ppf ppfVar = this.b;
+        if (ppfVar != null) {
+            bof bofVar = ppfVar.b;
+            if (!bofVar.isDone()) {
+                if (ggf.f.d(bofVar, null, new hhe(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
+                    ggf.d(bofVar);
+                }
+            }
+        }
+        if (this.d || (mrfVar = this.c) == null) {
             return;
         }
-        Collection collection = (Collection) entry.getValue();
-        this.b.remove();
-        collection.size();
-        collection.clear();
-        this.a = null;
+        mrfVar.i(null);
     }
 }

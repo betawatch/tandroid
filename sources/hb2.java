@@ -4,26 +4,26 @@ import android.view.View;
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hb2 extends lc9 {
+public final class hb2 extends kc9 {
     public final /* synthetic */ ib2 c;
 
     public hb2(ib2 ib2Var) {
         this.c = ib2Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return pd9Var.f == 1;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        return od9Var.f == 1;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         return this.c.i3.O.size() + 2;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         if (i == 0) {
             return 0;
@@ -31,21 +31,21 @@ public final class hb2 extends lc9 {
         return i <= this.c.i3.O.size() ? 1 : 2;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
         ib2 ib2Var = this.c;
         jb2 jb2Var = ib2Var.i3;
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
+        int i2 = od9Var.f;
+        View view = od9Var.a;
         if (i2 == 0) {
-            gj5 gj5Var = (gj5) view;
-            vub.h(xtb.d6, ib2Var.o2, gj5Var);
-            gj5Var.setText(pf6.M0(2131743285, null));
+            fj5 fj5Var = (fj5) view;
+            uub.h(wtb.d6, ib2Var.o2, fj5Var);
+            fj5Var.setText(of6.M0(2131743285, null));
             return;
         }
         if (i2 != 1) {
             if (i2 == 2) {
-                ((grb) view).setText(pf6.M0(2131743284, null));
+                ((frb) view).setText(of6.M0(2131743284, null));
                 return;
             }
             return;
@@ -62,19 +62,19 @@ public final class hb2 extends lc9 {
         jb2Var.P = sf1Var;
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         ib2 ib2Var = this.c;
-        stb stbVar = ib2Var.o2;
+        rtb rtbVar = ib2Var.o2;
         if (i == 0) {
-            return new wb9(new gj5(ib2Var.getContext(), stbVar));
+            return new vb9(new fj5(ib2Var.getContext(), rtbVar));
         }
         if (i == 1) {
-            return new wb9(new of1(this, ib2Var.getContext(), stbVar));
+            return new vb9(new of1(this, ib2Var.getContext(), rtbVar));
         }
         if (i != 2) {
             return null;
         }
-        return new wb9(new grb(12, stbVar, ib2Var.getContext()));
+        return new vb9(new frb(12, rtbVar, ib2Var.getContext()));
     }
 }

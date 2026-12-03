@@ -1,20 +1,24 @@
 // default package
 
-import android.os.Parcel;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tqf extends nad {
-    public final brf Z(zv7 zv7Var, nqf nqfVar) {
-        Parcel obtain = Parcel.obtain();
-        obtain.writeInterfaceToken(this.c);
-        int i = gsd.a;
-        obtain.writeStrongBinder(zv7Var);
-        obtain.writeInt(1);
-        nqfVar.writeToParcel(obtain, 0);
-        Parcel T = T(obtain, 3);
-        brf createFromParcel = T.readInt() == 0 ? null : brf.CREATOR.createFromParcel(T);
-        T.recycle();
-        return createFromParcel;
+public enum tqf {
+    b(Void.class, null),
+    c(Integer.class, 0),
+    d(Long.class, 0L),
+    e(Float.class, Float.valueOf(0.0f)),
+    f(Double.class, Double.valueOf(0.0d)),
+    h(Boolean.class, Boolean.FALSE),
+    n(String.class, ""),
+    r(epf.class, epf.c),
+    s(Integer.class, null),
+    w(Object.class, null);
+
+    public final Class a;
+
+    tqf(Class cls, Serializable serializable) {
+        this.a = cls;
     }
 }

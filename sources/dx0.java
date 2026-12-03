@@ -11,7 +11,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dx0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,13 +25,13 @@ public final /* synthetic */ class dx0 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         File P0;
-        j7d j7dVar;
+        i7d i7dVar;
         byte b = this.a;
         byte b2 = 1;
         int i = this.b;
         switch (b) {
             case 0:
-                hw6.d0(i).H0(false, true, null);
+                gw6.d0(i).H0(false, true, null);
                 break;
             case 1:
                 ConnectionsManager.lambda$onUpdate$13(i);
@@ -44,10 +44,10 @@ public final /* synthetic */ class dx0 implements Runnable {
                 break;
             case 4:
                 try {
-                    pj7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
+                    oj7.a0(i).b.executeFast("DELETE FROM search_recent WHERE 1").stepThis().dispose();
                     break;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 5:
@@ -55,13 +55,13 @@ public final /* synthetic */ class dx0 implements Runnable {
                 a.F = true;
                 a.H = 0L;
                 if (VoIPService.getSharedInstance() == null) {
-                    zg7.s1(i).a4 = false;
+                    yg7.s1(i).a4 = false;
                     break;
                 }
                 break;
             case 6:
                 int i2 = NotificationRepeat.a;
-                fu7.l0.c(new st7(fu7.n(i), b2));
+                eu7.l0.c(new rt7(eu7.n(i), b2));
                 break;
             case 7:
                 OpusDred.lambda$prefetch$5(i);
@@ -86,34 +86,34 @@ public final /* synthetic */ class dx0 implements Runnable {
                 try {
                     P0 = ol.P0();
                 } catch (Throwable th) {
-                    ve4.g(th, true);
+                    ue4.g(th, true);
                 }
                 if (P0 != null) {
                     Utilities.clearDir(P0.getAbsolutePath(), 0, j, false);
-                    SharedPreferences.Editor edit = zg7.e1().edit();
-                    edit.putInt("lastLogsCheckTime", mka.G);
+                    SharedPreferences.Editor edit = yg7.e1().edit();
+                    edit.putInt("lastLogsCheckTime", lka.G);
                     edit.apply();
                     break;
                 }
                 break;
             case 14:
-                hw6.d0(i).D(5);
+                gw6.d0(i).D(5);
                 break;
             case 15:
                 String n = cq1.n(i, "/");
-                c7d.y(n, c7d.b.keySet());
-                c7d.y(n, c7d.c.keySet());
-                c7d.y(n, c7d.d.keySet());
+                b7d.y(n, b7d.b.keySet());
+                b7d.y(n, b7d.c.keySet());
+                b7d.y(n, b7d.d.keySet());
                 break;
             default:
-                c7d.y(i + "/", c7d.b.keySet());
-                for (y6d y6dVar : c7d.a.values()) {
-                    if (y6dVar.b == i && y6dVar.x.isEmpty() && (j7dVar = y6dVar.v) != null) {
-                        j7dVar.n();
-                        j7dVar.f = null;
-                        j7dVar.h = 0;
-                        j7dVar.j = 0;
-                        j7dVar.k = false;
+                b7d.y(i + "/", b7d.b.keySet());
+                for (x6d x6dVar : b7d.a.values()) {
+                    if (x6dVar.b == i && x6dVar.x.isEmpty() && (i7dVar = x6dVar.v) != null) {
+                        i7dVar.n();
+                        i7dVar.f = null;
+                        i7dVar.h = 0;
+                        i7dVar.j = 0;
+                        i7dVar.k = false;
                     }
                 }
                 break;

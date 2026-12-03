@@ -2,7 +2,7 @@
 
 import android.graphics.Bitmap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mg2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,10 +22,10 @@ public final /* synthetic */ class mg2 implements Runnable {
         long j = this.b;
         switch (b) {
             case 0:
-                t9f.d(t9f.c(j), bitmap);
+                s9f.d(s9f.c(j), bitmap);
                 break;
             default:
-                t9f.d("thumb_" + j, bitmap);
+                s9f.d("thumb_" + j, bitmap);
                 break;
         }
     }

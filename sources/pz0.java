@@ -5,7 +5,7 @@ import java.io.RandomAccessFile;
 import java.nio.ByteBuffer;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class pz0 {
     public long a;
@@ -48,7 +48,7 @@ public final class pz0 {
         oi2 oi2Var;
         long j6;
         RandomAccessFile randomAccessFile;
-        te9 te9Var;
+        se9 se9Var;
         int i;
         int i2;
         long length = file.length();
@@ -116,21 +116,21 @@ public final class pz0 {
                 try {
                     str = d(randomAccessFile2, byteBuffer, length);
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
                 randomAccessFile2.close();
                 if (str != 0) {
                     try {
-                        oi2Var = gpd.a(str);
-                    } catch (g38 | NumberFormatException | XmlPullParserException unused) {
-                        bmd.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
+                        oi2Var = fpd.a(str);
+                    } catch (f38 | NumberFormatException | XmlPullParserException unused) {
+                        amd.f("MotionPhotoXmpParser", "Ignoring unexpected XMP metadata");
                     }
                     if (j5 <= j4 && oi2Var != 0) {
-                        te9Var = (te9) oi2Var.c;
-                        for (i = 0; i < te9Var.d; i++) {
-                            ol7 ol7Var = (ol7) te9Var.get(i);
-                            if ("MotionPhoto".equalsIgnoreCase(ol7Var.b)) {
-                                long j10 = ol7Var.c;
+                        se9Var = (se9) oi2Var.c;
+                        for (i = 0; i < se9Var.d; i++) {
+                            nl7 nl7Var = (nl7) se9Var.get(i);
+                            if ("MotionPhoto".equalsIgnoreCase(nl7Var.b)) {
+                                long j10 = nl7Var.c;
                                 if (j10 > j4 && j10 < length) {
                                     j5 = length - j10;
                                 }
@@ -159,8 +159,8 @@ public final class pz0 {
                 }
                 oi2Var = pz0Var;
                 if (j5 <= j4) {
-                    te9Var = (te9) oi2Var.c;
-                    while (i < te9Var.d) {
+                    se9Var = (se9) oi2Var.c;
+                    while (i < se9Var.d) {
                     }
                 }
                 if (j5 > j4) {

@@ -2,23 +2,47 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class pgb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ ohb c;
+    public final /* synthetic */ nhb b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public pgb(ohb ohbVar, int i, int i2) {
-        this.c = ohbVar;
-        this.a = i;
-        this.b = i2;
+    public /* synthetic */ pgb(nhb nhbVar, byte b) {
+        this.a = b;
+        this.b = nhbVar;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        this.c.M(this.a, this.b);
+        byte b = this.a;
+        nhb nhbVar = this.b;
+        switch (b) {
+            case 0:
+                nhbVar.k2 = null;
+                nhbVar.r.setTranslationY(0.0f);
+                nhbVar.r.b(0.0f);
+                break;
+            case 1:
+                nhbVar.n.removeView(nhbVar.N0);
+                nhbVar.N0 = null;
+                nhbVar.o2 = null;
+                nhbVar.q2 = null;
+                nhbVar.d1.M.b(nhbVar.g0 != 1);
+                break;
+            default:
+                xgb xgbVar = nhbVar.E2;
+                if (xgbVar != null) {
+                    if (xgbVar.getParent() != null) {
+                        ((ViewGroup) nhbVar.E2.getParent()).removeView(nhbVar.E2);
+                    }
+                    nhbVar.E2 = null;
+                }
+                nhbVar.G2 = null;
+                super.onAnimationEnd(animator);
+                break;
+        }
     }
 }

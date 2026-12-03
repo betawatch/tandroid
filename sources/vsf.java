@@ -1,57 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vsf extends c4 {
-    public static final Parcelable.Creator<vsf> CREATOR = new frf((byte) 14);
-    public final dte a;
-    public final long b;
-    public final int c;
-    public final String d;
-    public final ehe e;
-    public final boolean f;
-    public final int h;
-    public final int n;
-    public final String r;
+public abstract class vsf implements rod {
+    public transient fbf a;
+    public transient e3 b;
 
-    public vsf(dte dteVar, long j, int i, String str, ehe eheVar, boolean z, int i2, int i3, String str2) {
-        this.a = dteVar;
-        this.b = j;
-        this.c = i;
-        this.d = str;
-        this.e = eheVar;
-        this.f = z;
-        this.h = i2;
-        this.n = i3;
-        this.r = str2;
+    public final Map a() {
+        e3 e3Var = this.b;
+        if (e3Var != null) {
+            return e3Var;
+        }
+        ctf ctfVar = (ctf) this;
+        e3 e3Var2 = new e3(ctfVar, ctfVar.c, (byte) 1);
+        this.b = e3Var2;
+        return e3Var2;
+    }
+
+    public final Set b() {
+        fbf fbfVar = this.a;
+        if (fbfVar != null) {
+            return fbfVar;
+        }
+        ctf ctfVar = (ctf) this;
+        fbf fbfVar2 = new fbf(ctfVar, ctfVar.c);
+        this.a = fbfVar2;
+        return fbfVar2;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof rod) {
+            return a().equals(((vsf) ((rod) obj)).a());
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return ((br2) ((e3) a()).d).hashCode();
     }
 
     public final String toString() {
-        Locale locale = Locale.US;
-        return "UsageInfo[documentId=" + this.a + ", timestamp=" + this.b + ", usageType=" + this.c + ", status=" + this.n + "]";
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 1, this.a, i);
-        w4f.q(parcel, 2, 8);
-        parcel.writeLong(this.b);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        w4f.l(parcel, 4, this.d);
-        w4f.k(parcel, 5, this.e, i);
-        w4f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        w4f.q(parcel, 7, 4);
-        parcel.writeInt(this.h);
-        w4f.q(parcel, 8, 4);
-        parcel.writeInt(this.n);
-        w4f.l(parcel, 9, this.r);
-        w4f.s(parcel, r);
+        return ((br2) ((e3) a()).d).toString();
     }
 }

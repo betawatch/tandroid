@@ -1,61 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
+import java.security.SecureRandom;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class mk7 {
-    public final vk7 a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final /* synthetic */ no3 e;
+public abstract class mk7 {
+    public static final SecureRandom a = new SecureRandom();
 
-    public mk7(no3 no3Var, vk7 vk7Var, int i, int i2, int i3) {
-        this.e = no3Var;
-        this.a = vk7Var;
-        this.b = i;
-        this.c = i2;
-        this.d = i3;
-    }
-
-    public final int a() {
-        vk7 vk7Var = this.a;
-        vk7 vk7Var2 = vk7.h;
-        int i = this.d;
-        if (vk7Var != vk7Var2) {
-            return i;
+    public static byte[] a(String str) {
+        if (str == null) {
+            return null;
         }
-        qk4 qk4Var = (qk4) this.e.c;
-        zu3 zu3Var = (zu3) qk4Var.c;
-        String str = (String) qk4Var.b;
-        int i2 = this.b;
-        return str.substring(i2, i + i2).getBytes(zu3Var.a[this.c].charset()).length;
+        try {
+            return str.getBytes("UTF-8");
+        } catch (UnsupportedEncodingException unused) {
+            return null;
+        }
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder();
-        vk7 vk7Var = this.a;
-        sb.append(vk7Var);
-        sb.append('(');
-        qk4 qk4Var = (qk4) this.e.c;
-        if (vk7Var == vk7.n) {
-            zu3 zu3Var = (zu3) qk4Var.c;
-            sb.append(zu3Var.a[this.c].charset().displayName());
-        } else {
-            String str = (String) qk4Var.b;
-            int i = this.d;
-            int i2 = this.b;
-            String substring = str.substring(i2, i + i2);
-            StringBuilder sb2 = new StringBuilder();
-            for (int i3 = 0; i3 < substring.length(); i3++) {
-                if (substring.charAt(i3) < ' ' || substring.charAt(i3) > '~') {
-                    sb2.append('.');
+    public static String b(InputStream inputStream) {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        while (true) {
+            int read = inputStream.read();
+            if (read == -1) {
+                if (byteArrayOutputStream.size() == 0) {
+                    return null;
+                }
+            } else {
+                if (read == 10) {
+                    break;
+                }
+                if (read != 13) {
+                    byteArrayOutputStream.write(read);
                 } else {
-                    sb2.append(substring.charAt(i3));
+                    int read2 = inputStream.read();
+                    if (read2 == -1) {
+                        byteArrayOutputStream.write(read);
+                        break;
+                    }
+                    if (read2 == 10) {
+                        break;
+                    }
+                    byteArrayOutputStream.write(read);
+                    byteArrayOutputStream.write(read2);
                 }
             }
-            sb.append(sb2.toString());
         }
-        sb.append(')');
-        return sb.toString();
+        return byteArrayOutputStream.toString("UTF-8");
     }
 }

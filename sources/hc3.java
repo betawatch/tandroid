@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class hc3 {
-    public final uk8 a;
+    public final tk8 a;
     public final long b;
     public final long c;
     public long d;
 
-    public hc3(uk8 uk8Var, long j, long j2) {
-        this.a = uk8Var;
+    public hc3(tk8 tk8Var, long j, long j2) {
+        this.a = tk8Var;
         this.b = j;
         this.c = j2;
     }

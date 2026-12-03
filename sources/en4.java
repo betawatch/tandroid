@@ -1,30 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final /* synthetic */ class en4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ jn4 b;
-    public final /* synthetic */ bn9 c;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.view.View;
 
-    public /* synthetic */ en4(jn4 jn4Var, bn9 bn9Var, byte b) {
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final class en4 extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ in4 b;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ en4(in4 in4Var, Context context, byte b) {
+        super(context);
         this.a = b;
-        this.b = jn4Var;
-        this.c = bn9Var;
+        this.b = in4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
         byte b = this.a;
-        bn9 bn9Var = this.c;
-        jn4 jn4Var = this.b;
-        jn4Var.getClass();
+        in4 in4Var = this.b;
         switch (b) {
             case 0:
-                ol.e3(new en4(jn4Var, bn9Var, (byte) 1), 320L);
+                in4Var.q.reset();
+                in4Var.b(canvas, true);
                 break;
             default:
-                bn9Var.a(new wl3(jn4Var, (byte) 9));
+                Matrix matrix = in4Var.q;
+                matrix.reset();
+                matrix.postTranslate(-getX(), (-getY()) + ol.m);
+                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
+                in4Var.b(canvas, false);
+                break;
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.a) {
+            case 0:
+                super.onMeasure(i, i2);
+                this.b.g();
+                break;
+            default:
+                super.onMeasure(i, i2);
                 break;
         }
     }

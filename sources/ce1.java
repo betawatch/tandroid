@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ce1 extends c4 {
-    public static final Parcelable.Creator<ce1> CREATOR = new z9e((byte) 10);
+    public static final Parcelable.Creator<ce1> CREATOR = new y9e((byte) 10);
     public ArrayList a;
     public boolean b;
     public boolean c;
@@ -15,17 +15,17 @@ public final class ce1 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.h(parcel, 1, this.a);
+        int r = v4f.r(parcel, 20293);
+        v4f.h(parcel, 1, this.a);
         boolean z = this.b;
-        w4f.q(parcel, 2, 4);
+        v4f.q(parcel, 2, 4);
         parcel.writeInt(z ? 1 : 0);
         boolean z2 = this.c;
-        w4f.q(parcel, 3, 4);
+        v4f.q(parcel, 3, 4);
         parcel.writeInt(z2 ? 1 : 0);
         int i2 = this.d;
-        w4f.q(parcel, 4, 4);
+        v4f.q(parcel, 4, 4);
         parcel.writeInt(i2);
-        w4f.s(parcel, r);
+        v4f.s(parcel, r);
     }
 }

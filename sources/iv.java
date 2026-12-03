@@ -10,19 +10,19 @@ import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class iv extends View implements yrb, pw {
-    public final sm5 a;
+public final class iv extends View implements xrb, pw {
+    public final rm5 a;
     public final px b;
     public nw c;
     public TL_iv.pageBlockKicker d;
     public int e;
     public int f;
 
-    public iv(Activity activity, sm5 sm5Var, px pxVar) {
+    public iv(Activity activity, rm5 rm5Var, px pxVar) {
         super(activity);
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
     }
 
@@ -32,7 +32,7 @@ public final class iv extends View implements yrb, pw {
         if (nwVar == null) {
             return -1;
         }
-        return op8.h(this.a, 18.0f, nwVar.m() + nwVar.s);
+        return np8.h(this.a, 18.0f, nwVar.m() + nwVar.s);
     }
 
     @Override // pw
@@ -41,7 +41,7 @@ public final class iv extends View implements yrb, pw {
         if (nwVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, nwVar.n() + nwVar.s);
+        return np8.C(this.a, 18.0f, nwVar.n() + nwVar.s);
     }
 
     @Override // pw
@@ -50,14 +50,14 @@ public final class iv extends View implements yrb, pw {
         if (nwVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, nwVar.o() + nwVar.s);
+        return np8.C(this.a, 18.0f, nwVar.o() + nwVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return op8.a(this);
+        return np8.a(this);
     }
 
-    @Override // yrb
+    @Override // xrb
     public final void k(ArrayList arrayList) {
         nw nwVar = this.c;
         if (nwVar != null) {
@@ -114,8 +114,8 @@ public final class iv extends View implements yrb, pw {
         iv ivVar;
         int i3;
         int size = View.MeasureSpec.getSize(i);
-        sm5 sm5Var = this.a;
-        sm5Var.getClass();
+        rm5 rm5Var = this.a;
+        rm5Var.getClass();
         this.e = ol.M(18.0f);
         TL_iv.pageBlockKicker pageblockkicker = this.d;
         if (pageblockkicker != null) {
@@ -127,16 +127,16 @@ public final class iv extends View implements yrb, pw {
                 i3 = 0;
             }
             TL_iv.RichText richText = this.d.text;
-            sm5 sm5Var2 = this.a;
-            int h = op8.h(sm5Var2, 36.0f, size);
+            rm5 rm5Var2 = this.a;
+            int h = np8.h(rm5Var2, 36.0f, size);
             int i4 = this.f;
             TL_iv.pageBlockKicker pageblockkicker2 = this.d;
             px pxVar = this.b;
             ivVar = this;
-            nw n = o.n(sm5Var2, ivVar, null, richText, h, i4, pageblockkicker2, (pxVar == null || !pxVar.H) ? Layout.Alignment.ALIGN_NORMAL : g6b.a(), 0, this.b);
+            nw n = o.n(rm5Var2, ivVar, null, richText, h, i4, pageblockkicker2, (pxVar == null || !pxVar.H) ? Layout.Alignment.ALIGN_NORMAL : f6b.a(), 0, this.b);
             ivVar.c = n;
             if (n != null) {
-                sm5Var.getClass();
+                rm5Var.getClass();
                 i3 += ivVar.c.d.getHeight() + ol.M(16.0f);
                 nw nwVar = ivVar.c;
                 nwVar.s = ivVar.e;

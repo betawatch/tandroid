@@ -1,64 +1,51 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
-import java.util.Arrays;
+import android.widget.FrameLayout;
 import java.util.HashSet;
 import java.util.Iterator;
-import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class mm5 {
-    public static Runnable c;
-    public static Boolean h;
-    public static final HashSet a = new HashSet();
-    public static volatile boolean b = false;
-    public static boolean d = true;
-    public static boolean e = false;
-    public static boolean f = false;
-    public static boolean g = false;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public abstract class mm5 extends FrameLayout {
+    public static final HashSet b = new HashSet();
+    public static boolean c = false;
+    public final boolean a;
 
-    public static void a() {
-        py2 py2Var = cr5.z().p;
-        CountDownLatch countDownLatch = (CountDownLatch) py2Var.c;
-        if (countDownLatch != null) {
-            countDownLatch.countDown();
-            py2Var.c = null;
+    public mm5(Context context) {
+        super(context);
+        this.a = lka.o() == 2;
+    }
+
+    public final void a(boolean z) {
+        c = false;
+        if (z) {
+            setLayerType(0, null);
         }
-        b = false;
-        e = false;
-        g = false;
-        c = null;
-        Iterator it = a.iterator();
+        HashSet hashSet = b;
+        Iterator it = hashSet.iterator();
         while (it.hasNext()) {
             ((View) it.next()).invalidate();
         }
-        a.clear();
+        hashSet.clear();
     }
 
-    public static boolean b(View view) {
-        if (b) {
-            a.add(view);
+    @Override // android.view.View
+    public final void invalidate() {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate();
         }
-        return b;
     }
 
-    public static boolean c(View... viewArr) {
-        Boolean bool = h;
-        if (bool == null) {
-            bool = Boolean.valueOf(mka.o() != 2);
-            h = bool;
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        if (c) {
+            b.add(this);
+        } else {
+            super.invalidate(i, i2, i3, i4);
         }
-        if (!bool.booleanValue()) {
-            return false;
-        }
-        if (b) {
-            a.addAll(Arrays.asList(viewArr));
-        }
-        return b;
-    }
-
-    public static boolean d() {
-        return b || e || g;
     }
 }

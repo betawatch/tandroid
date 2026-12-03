@@ -1,33 +1,39 @@
 // default package
 
-import java.util.AbstractMap;
+import java.io.Serializable;
+import java.util.Comparator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class xqd extends znd {
-    public final /* synthetic */ brd h;
+public final class xqd extends twd implements Serializable {
+    public final Comparator a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xqd(brd brdVar) {
-        super((byte) 1);
-        this.h = brdVar;
+    public xqd(Comparator comparator) {
+        comparator.getClass();
+        this.a = comparator;
     }
 
-    @Override // java.util.List
-    public final /* synthetic */ Object get(int i) {
-        brd brdVar = this.h;
-        agf.a(i, brdVar.r ? 1 : 0);
-        int i2 = i << 1;
-        Object[] objArr = brdVar.n;
-        Object obj = objArr[i2];
-        obj.getClass();
-        Object obj2 = objArr[i2 + 1];
-        obj2.getClass();
-        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return this.a.compare(obj, obj2);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.h.r ? 1 : 0;
+    @Override // java.util.Comparator
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof xqd) {
+            return this.a.equals(((xqd) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return this.a.toString();
     }
 }

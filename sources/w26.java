@@ -1,23 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import java.io.Serializable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class w26 extends c4 {
-    public static final Parcelable.Creator<w26> CREATOR = new z9e((byte) 3);
-    public String a;
-    public String b;
-    public ArrayList c;
+public abstract class w26 implements jv4, Serializable {
+    public final byte a;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 2, this.a);
-        w4f.l(parcel, 3, this.b);
-        w4f.p(parcel, 4, this.c);
-        w4f.s(parcel, r);
+    /* JADX WARN: Multi-variable type inference failed */
+    public w26(int i) {
+        this.a = i;
+    }
+
+    @Override // jv4
+    public final int getArity() {
+        return this.a;
+    }
+
+    public final String toString() {
+        be9.a.getClass();
+        return ce9.a(this);
     }
 }

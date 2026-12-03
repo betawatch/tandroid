@@ -3,19 +3,19 @@
 import android.app.Activity;
 import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class wa extends qfc {
+public final class wa extends pfc {
     public final /* synthetic */ byte n3 = 3;
     public final /* synthetic */ Object o3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(Context context, int i, rn8 rn8Var, fz8 fz8Var, fz8 fz8Var2, stb stbVar, rla rlaVar) {
-        super(context, i, 0, false, rn8Var, fz8Var, fz8Var2, stbVar, 3, 1);
-        this.o3 = rlaVar;
+    public wa(Context context, int i, qn8 qn8Var, ez8 ez8Var, ez8 ez8Var2, rtb rtbVar, qla qlaVar) {
+        super(context, i, 0, false, qn8Var, ez8Var, ez8Var2, rtbVar, 3, 1);
+        this.o3 = qlaVar;
     }
 
-    @Override // mc9
+    @Override // lc9
     public final boolean I0(float f) {
         switch (this.n3) {
             case 1:
@@ -26,7 +26,7 @@ public final class wa extends qfc {
         }
     }
 
-    @Override // qfc
+    @Override // pfc
     public final void M1() {
         switch (this.n3) {
             case 1:
@@ -36,16 +36,16 @@ public final class wa extends qfc {
         }
     }
 
-    @Override // qfc
+    @Override // pfc
     public final void R1() {
         switch (this.n3) {
             case 2:
-                ol.e0(((kgb) this.o3).b, new lm7(this, (byte) 2));
+                ol.e0(((jgb) this.o3).b, new km7(this, (byte) 2));
                 break;
         }
     }
 
-    @Override // mc9
+    @Override // lc9
     public final Integer a1(int i) {
         switch (this.n3) {
             case 2:
@@ -68,7 +68,7 @@ public final class wa extends qfc {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.n3;
         Object obj = this.o3;
@@ -84,36 +84,36 @@ public final class wa extends qfc {
                 break;
             case 3:
                 super.onLayout(z, i, i2, i3, i4);
-                ((rla) obj).p();
+                ((qla) obj).p();
                 break;
             case 4:
                 super.onLayout(z, i, i2, i3, i4);
-                ((nfc) obj).c = -1;
+                ((mfc) obj).c = -1;
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(kgb kgbVar, Activity activity, int i, jn7 jn7Var, aq6 aq6Var, w73 w73Var) {
-        super(activity, i, 0, false, jn7Var, aq6Var, null, w73Var, -1, 0);
-        this.o3 = kgbVar;
+    public wa(jgb jgbVar, Activity activity, int i, in7 in7Var, zp6 zp6Var, w73 w73Var) {
+        super(activity, i, 0, false, in7Var, zp6Var, null, w73Var, -1, 0);
+        this.o3 = jgbVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(fb fbVar, Activity activity, int i, c cVar, ua uaVar, po5 po5Var) {
-        super(activity, i, 0, false, cVar, uaVar, null, po5Var);
+    public wa(fb fbVar, Activity activity, int i, c cVar, ua uaVar, oo5 oo5Var) {
+        super(activity, i, 0, false, cVar, uaVar, null, oo5Var);
         this.o3 = fbVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(g32 g32Var, Context context, int i, c cVar, a32 a32Var, a32 a32Var2, stb stbVar) {
-        super(context, i, 0, false, cVar, a32Var, a32Var2, stbVar);
+    public wa(g32 g32Var, Context context, int i, c cVar, a32 a32Var, a32 a32Var2, rtb rtbVar) {
+        super(context, i, 0, false, cVar, a32Var, a32Var2, rtbVar);
         this.o3 = g32Var;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public wa(nfc nfcVar, nfc nfcVar2, aab aabVar, mfc mfcVar, mfc mfcVar2) {
-        super(nfcVar2, aabVar, mfcVar, mfcVar2);
-        this.o3 = nfcVar;
+    public wa(mfc mfcVar, mfc mfcVar2, z9b z9bVar, lfc lfcVar, lfc lfcVar2) {
+        super(mfcVar2, z9bVar, lfcVar, lfcVar2);
+        this.o3 = mfcVar;
     }
 }

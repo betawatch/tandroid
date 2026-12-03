@@ -1,37 +1,38 @@
 // default package
 
-import android.content.Context;
+import org.telegram.messenger.PushListenerController;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lx7 implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Context b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class lx7 implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ String b;
     public final /* synthetic */ int c;
-    public final /* synthetic */ stb d;
-    public final /* synthetic */ kx7 e;
 
-    public /* synthetic */ lx7(Context context, int i, stb stbVar, kx7 kx7Var, byte b) {
-        this.a = b;
-        this.b = context;
+    public /* synthetic */ lx7(int i, String str) {
         this.c = i;
-        this.d = stbVar;
-        this.e = kx7Var;
+        this.b = str;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        kx7 kx7Var = this.e;
+        int i = this.c;
+        String str = this.b;
         switch (b) {
             case 0:
-                b41 j = kx7Var.j();
-                gy7.t(this.b, this.c, this.d, j, (String) obj, null);
+                t31 t = sx7.h().t(of6.a0(null, null, i, str), null);
+                t.u = true;
+                t.j();
                 break;
             default:
-                b41 j2 = kx7Var.j();
-                gy7.t(this.b, this.c, this.d, j2, (String) obj, null);
+                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
                 break;
         }
+    }
+
+    public /* synthetic */ lx7(String str, int i) {
+        this.b = str;
+        this.c = i;
     }
 }

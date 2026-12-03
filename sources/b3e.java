@@ -1,37 +1,50 @@
 // default package
 
-import java.io.IOException;
-import java.nio.charset.Charset;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class b3e {
-    protected int zza;
+public final class b3e extends v2e {
+    public static final b3e e = new b3e(0, new Object[0]);
+    public final transient Object[] c;
+    public final transient int d;
 
-    public final byte[] a() {
-        try {
-            lde ldeVar = (lde) this;
-            int e = ldeVar.e();
-            byte[] bArr = new byte[e];
-            l7e l7eVar = new l7e(e, bArr);
-            jme a = rle.c.a(ldeVar.getClass());
-            hxd hxdVar = l7eVar.a;
-            if (hxdVar == null) {
-                hxdVar = new hxd();
-                Charset charset = qee.a;
-                hxdVar.a = l7eVar;
-                l7eVar.a = hxdVar;
-            }
-            a.f(ldeVar, hxdVar);
-            if (e - l7eVar.d == 0) {
-                return bArr;
-            }
-            throw new IllegalStateException("Did not write as much data as expected.");
-        } catch (IOException e2) {
-            rkc.f(jg4.y("Serializing ", getClass().getName(), " to a byte array threw an IOException (should never happen)."), e2);
-            return null;
-        }
+    public b3e(int i, Object[] objArr) {
+        this.c = objArr;
+        this.d = i;
     }
 
-    public abstract int b(jme jmeVar);
+    @Override // java.util.List
+    public final Object get(int i) {
+        vcf.a(i, this.d);
+        Object obj = this.c[i];
+        obj.getClass();
+        return obj;
+    }
+
+    @Override // v2e, i2e
+    public final int h(Object[] objArr) {
+        Object[] objArr2 = this.c;
+        int i = this.d;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // i2e
+    public final int i() {
+        return this.d;
+    }
+
+    @Override // i2e
+    public final boolean k() {
+        return false;
+    }
+
+    @Override // i2e
+    public final Object[] l() {
+        return this.c;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
+    }
 }

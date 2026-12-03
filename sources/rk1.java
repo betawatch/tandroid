@@ -2,9 +2,9 @@
 
 import java.util.concurrent.atomic.AtomicReferenceArray;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class rk1 extends s4a {
+public final class rk1 extends r4a {
     public final x11 g;
     public final /* synthetic */ AtomicReferenceArray h;
 
@@ -14,7 +14,7 @@ public final class rk1 extends s4a {
         this.h = new AtomicReferenceArray(z11.b << 1);
     }
 
-    @Override // s4a
+    @Override // r4a
     public final int g() {
         return z11.b;
     }
@@ -39,7 +39,7 @@ public final class rk1 extends s4a {
     
         return;
      */
-    @Override // s4a
+    @Override // r4a
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -52,9 +52,9 @@ public final class rk1 extends s4a {
         this.h.get(i << 1);
         while (true) {
             Object l = l(i);
-            boolean z2 = l instanceof ruc;
+            boolean z2 = l instanceof quc;
             x11 x11Var = this.g;
-            if (z2 || (l instanceof suc)) {
+            if (z2 || (l instanceof ruc)) {
                 if (k(i, l, z ? z11.j : z11.k)) {
                     n(i, null);
                     m(i, !z);
@@ -72,7 +72,7 @@ public final class rk1 extends s4a {
                     if (l == z11.i || l == z11.d || l == z11.l) {
                         return;
                     }
-                    v95.h(l, "unexpected state: ");
+                    u95.h(l, "unexpected state: ");
                     return;
                 }
             }
@@ -108,7 +108,7 @@ public final class rk1 extends s4a {
         this.h.set(i << 1, obj);
     }
 
-    public final void o(int i, iu5 iu5Var) {
-        this.h.set((i << 1) + 1, iu5Var);
+    public final void o(int i, hu5 hu5Var) {
+        this.h.set((i << 1) + 1, hu5Var);
     }
 }

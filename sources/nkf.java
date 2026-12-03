@@ -1,14 +1,25 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class nkf extends mad {
-    public final /* synthetic */ zbe b;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.RemoteViews;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nkf(zbe zbeVar) {
-        super((byte) 11, false);
-        this.b = zbeVar;
-        attachInterface(this, "com.google.android.gms.safetynet.internal.ISafetyNetCallbacks");
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class nkf extends c4 {
+    public static final Parcelable.Creator<nkf> CREATOR = new kbf((byte) 17);
+    public String[] a;
+    public int[] b;
+    public RemoteViews c;
+    public byte[] d;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.m(parcel, 1, this.a);
+        v4f.g(parcel, 2, this.b);
+        v4f.k(parcel, 3, this.c, i);
+        v4f.c(parcel, 4, this.d);
+        v4f.s(parcel, r);
     }
 }

@@ -9,7 +9,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class RenderSynchronizer {
     private static final float DEFAULT_TARGET_FPS = 30.0f;
@@ -24,7 +24,7 @@ public final class RenderSynchronizer {
     private boolean renderWindowOpen;
     private final long targetFrameIntervalNanos;
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     public interface Listener {
         void onRenderWindowClose();
 
@@ -37,7 +37,7 @@ public final class RenderSynchronizer {
         this.targetFrameIntervalNanos = Math.round(1.0E9f / f);
         Handler handler = new Handler(Looper.getMainLooper());
         this.mainThreadHandler = handler;
-        handler.post(new sf9(this, (byte) 1));
+        handler.post(new rf9(this, (byte) 1));
         Logging.d(TAG, "Created");
     }
 
@@ -57,7 +57,7 @@ public final class RenderSynchronizer {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$registerListener$1() {
-        this.choreographer.postFrameCallback(new bu4(this, (byte) 3));
+        this.choreographer.postFrameCallback(new au4(this, (byte) 3));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -68,7 +68,7 @@ public final class RenderSynchronizer {
                 this.isListening = false;
                 return;
             }
-            this.choreographer.postFrameCallback(new bu4(this, (byte) 3));
+            this.choreographer.postFrameCallback(new au4(this, (byte) 3));
             long j2 = j - this.lastOpenedTimeNanos;
             long j3 = j - this.lastRefreshTimeNanos;
             this.lastRefreshTimeNanos = j;
@@ -102,7 +102,7 @@ public final class RenderSynchronizer {
             if (!this.isListening) {
                 Logging.d(TAG, "First listener, subscribing to frame callbacks");
                 this.isListening = true;
-                this.mainThreadHandler.post(new sf9(this, (byte) 0));
+                this.mainThreadHandler.post(new rf9(this, (byte) 0));
             }
         }
     }

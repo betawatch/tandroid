@@ -1,44 +1,16 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.HashMap;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ocf {
-    public static sqf j;
-    public static final itf k;
-    public final String a;
-    public final String b;
-    public final fcf c;
-    public final apa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        k = new itf(objArr);
-    }
-
-    public ocf(Context context, apa apaVar, fcf fcfVar) {
-        this.a = context.getPackageName();
-        this.b = xo2.a(context);
-        this.d = apaVar;
-        this.c = fcfVar;
-        rdf.O3();
-        this.g = "vision-common";
-        if9.I0();
-        this.e = if9.O0(new yk7(this, (byte) 6));
-        if9.I0();
-        apaVar.getClass();
-        this.f = if9.O0(new r8f(apaVar, (byte) 1));
-        itf itfVar = k;
-        this.h = itfVar.containsKey("vision-common") ? xu3.d(context, (String) itfVar.get("vision-common"), false) : -1;
+public abstract class ocf {
+    public static /* synthetic */ boolean a(Unsafe unsafe, jvd jvdVar, long j, Object obj, Object obj2) {
+        while (!unsafe.compareAndSwapObject(jvdVar, j, obj, obj2)) {
+            if (unsafe.getObject(jvdVar, j) != obj && unsafe.getObject(jvdVar, j) != obj) {
+                return false;
+            }
+        }
+        return true;
     }
 }

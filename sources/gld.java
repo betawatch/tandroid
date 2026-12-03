@@ -1,117 +1,35 @@
 // default package
 
-import android.os.Looper;
-import java.util.Locale;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class gld {
-    public static final Object i = new Object();
-    public final ji6 a;
-    public final int b;
-    public final String c;
-    public rkd g;
-    public ppa h;
-    public long e = -1;
-    public long f = 0;
-    public final le9 d = new le9(Looper.getMainLooper(), (byte) 3);
+public final /* synthetic */ class gld implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cmd b;
 
-    public gld(long j, String str) {
-        this.b = (int) j;
-        this.c = str;
-        this.a = new ji6("RequestTracker", str);
+    public /* synthetic */ gld(cmd cmdVar, byte b) {
+        this.a = b;
+        this.b = cmdVar;
     }
 
-    public final void a(long j, rkd rkdVar) {
-        rkd rkdVar2;
-        long j2;
-        long j3;
-        long currentTimeMillis = System.currentTimeMillis();
-        Object obj = i;
-        synchronized (obj) {
-            rkdVar2 = this.g;
-            j2 = this.e;
-            j3 = this.f;
-            this.e = j;
-            this.g = rkdVar;
-            this.f = currentTimeMillis;
-        }
-        if (rkdVar2 != null) {
-            rkdVar2.t0(this.c, j2, j3, currentTimeMillis);
-        }
-        synchronized (obj) {
-            ppa ppaVar = this.h;
-            if (ppaVar != null) {
-                this.d.removeCallbacks(ppaVar);
-            }
-            ppa ppaVar2 = new ppa((Object) this, (byte) 29);
-            this.h = ppaVar2;
-            this.d.postDelayed(ppaVar2, this.b);
-        }
-    }
-
-    public final void b(long j, int i2, ckd ckdVar) {
-        synchronized (i) {
-            if (c(j)) {
-                Locale locale = Locale.ROOT;
-                e(i2, ckdVar, "request " + j + " completed");
-            }
-        }
-    }
-
-    public final boolean c(long j) {
-        boolean z;
-        synchronized (i) {
-            long j2 = this.e;
-            z = false;
-            if (j2 != -1 && j2 == j) {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    public final boolean d() {
-        boolean z;
-        synchronized (i) {
-            z = this.e != -1;
-        }
-        return z;
-    }
-
-    public final void e(int i2, ckd ckdVar, String str) {
-        this.a.b(str, new Object[0]);
-        Object obj = i;
-        synchronized (obj) {
-            if (this.g != null) {
-                long currentTimeMillis = System.currentTimeMillis();
-                rkd rkdVar = this.g;
-                v2f.h(rkdVar);
-                rkdVar.b0(this.c, this.e, i2, ckdVar, this.f, currentTimeMillis);
-            }
-            this.e = -1L;
-            this.g = null;
-            synchronized (obj) {
-                try {
-                    ppa ppaVar = this.h;
-                    if (ppaVar != null) {
-                        this.d.removeCallbacks(ppaVar);
-                        this.h = null;
-                    }
-                } finally {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cmd cmdVar = this.b;
+        switch (b) {
+            case 0:
+                ipb ipbVar = cmdVar.e;
+                h07 h07Var = (h07) ipbVar.c;
+                if (h07Var == null) {
+                    h07Var = h07.d((Context) ipbVar.b);
+                    ipbVar.c = h07Var;
                 }
-            }
-        }
-    }
-
-    public final boolean f(int i2) {
-        synchronized (i) {
-            if (!d()) {
-                return false;
-            }
-            Locale locale = Locale.ROOT;
-            e(i2, null, "clearing request " + this.e);
-            return true;
+                h07Var.h(cmdVar);
+                break;
+            default:
+                cmdVar.n();
+                break;
         }
     }
 }

@@ -4,7 +4,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public enum s64 implements Parcelable {
     b(9),
@@ -20,7 +20,7 @@ public enum s64 implements Parcelable {
     x(35),
     y(36);
 
-    public static final Parcelable.Creator<s64> CREATOR = new frf(7);
+    public static final Parcelable.Creator<s64> CREATOR = new erf(7);
     public final byte a;
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -35,7 +35,7 @@ public enum s64 implements Parcelable {
             }
         }
         Locale locale = Locale.US;
-        throw new r64(jg4.n(i, "Error code ", " is not supported"));
+        throw new r64(ig4.n(i, "Error code ", " is not supported"));
     }
 
     @Override // android.os.Parcelable

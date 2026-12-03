@@ -7,18 +7,18 @@ import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputConnectionWrapper;
 import android.widget.EditText;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class pz3 extends InputConnectionWrapper {
     public final EditText a;
-    public final kj5 b;
+    public final jj5 b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public pz3(EditText editText, InputConnection inputConnection, EditorInfo editorInfo) {
         super(inputConnection, false);
-        kj5 kj5Var = new kj5((byte) 19);
+        jj5 jj5Var = new jj5((byte) 19);
         this.a = editText;
-        this.b = kj5Var;
+        this.b = jj5Var;
         if (jz3.j != null) {
             jz3 a = jz3.a();
             if (a.b() != 1 || editorInfo == null) {
@@ -30,9 +30,9 @@ public final class pz3 extends InputConnectionWrapper {
             ak akVar = a.e;
             akVar.getClass();
             Bundle bundle = editorInfo.extras;
-            ek7 ek7Var = (ek7) ((hea) akVar.c).a;
-            int a2 = ek7Var.a(4);
-            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? ek7Var.b.getInt(a2 + ek7Var.a) : 0);
+            dk7 dk7Var = (dk7) ((gea) akVar.c).a;
+            int a2 = dk7Var.a(4);
+            bundle.putInt("android.support.text.emoji.emojiCompat_metadataVersion", a2 != 0 ? dk7Var.b.getInt(a2 + dk7Var.a) : 0);
             editorInfo.extras.putBoolean("android.support.text.emoji.emojiCompat_replaceAll", false);
         }
     }

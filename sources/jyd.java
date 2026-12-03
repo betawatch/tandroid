@@ -1,63 +1,42 @@
 // default package
 
-import java.util.Iterator;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jyd extends wtd {
-    public final transient Object s;
-
-    public jyd(Object obj) {
-        super((byte) 4);
-        this.s = obj;
-    }
-
-    @Override // wtd
-    public final htd A() {
-        Object[] objArr = {this.s};
-        for (int i = 0; i < 1; i++) {
-            nrd nrdVar = htd.n;
-            if (objArr[i] == null) {
-                h7d.j(dn9.k(i, "at index "));
-                return null;
-            }
+public final class jyd extends m35 {
+    @Override // fh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return htd.A(1, objArr);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cloudmessaging.internal.ICloudMessagingService");
+        return queryLocalInterface instanceof k4e ? (k4e) queryLocalInterface : new k4e(iBinder);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        return this.s.equals(obj);
+    @Override // fh0
+    public final ab4[] f() {
+        return ovd.b;
     }
 
-    @Override // wtd, java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return this.s.hashCode();
+    @Override // fh0
+    public final int i() {
+        return 261200000;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final /* synthetic */ Iterator iterator() {
-        return new qvd(this.s);
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.cloudmessaging.internal.ICloudMessagingService";
     }
 
-    @Override // tad
-    public final int p(Object[] objArr) {
-        objArr[0] = this.s;
-        return 1;
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.cloudmessaging.service.START";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 1;
-    }
-
-    @Override // java.util.AbstractCollection
-    public final String toString() {
-        return jg4.y("[", this.s.toString(), "]");
-    }
-
-    @Override // tad
-    public final vfc u() {
-        return new qvd(this.s);
+    @Override // fh0
+    public final boolean x() {
+        return true;
     }
 }

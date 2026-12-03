@@ -1,20 +1,6 @@
 // default package
 
-import android.graphics.Bitmap;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public abstract class bk8 {
-    public static vq3 a;
-    public static final nw4 b = new nw4(25165824, (byte) 2);
-    public static final ju4 c = new ju4(16, 0.75f, true, (byte) 2);
-    public static final HashMap d = new HashMap();
-
-    public static int a(Bitmap bitmap) {
-        if (bitmap == null) {
-            return 0;
-        }
-        return bitmap.getAllocationByteCount();
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class bk8 extends Exception {
 }

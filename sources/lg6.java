@@ -1,49 +1,45 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class lg6 extends wg6 {
-    public boolean e0;
-    public final /* synthetic */ vg6 f0;
+public final class lg6 extends View {
+    public final Drawable a;
+    public final ImageReceiver b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lg6(vg6 vg6Var, Context context, int i, long j, stb stbVar, boolean z, boolean z2) {
-        super(context, i, j, false, stbVar, false, z, z2);
-        this.f0 = vg6Var;
-        this.e0 = true;
+    public lg6(tg6 tg6Var, Context context) {
+        super(context);
+        this.a = getContext().getResources().getDrawable(R.drawable.map_pin_photo).mutate();
+        oc0 oc0Var = new oc0((rtb) null);
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.b = imageReceiver;
+        oc0Var.q(tg6Var.getUserConfig().f());
+        imageReceiver.U(tg6Var.getUserConfig().f(), oc0Var, null);
     }
 
-    @Override // wg6
-    public final void J() {
-        this.f0.B0(null);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        int M = ol.M(62.0f);
+        int M2 = ol.M(85.0f);
+        Drawable drawable = this.a;
+        drawable.setBounds(0, 0, M, M2);
+        drawable.draw(canvas);
+        int M3 = ol.M(62.0f);
+        ImageReceiver imageReceiver = this.b;
+        imageReceiver.q0(M3);
+        imageReceiver.i0(ol.M(6.0f), ol.M(6.0f), ol.M(50.0f), ol.M(50.0f));
+        imageReceiver.h(canvas, null);
     }
 
-    @Override // wg6
-    public final void N(ArrayList arrayList) {
-        int i;
-        vg6 vg6Var = this.f0;
-        t87 t87Var = vg6Var.J0;
-        if (t87Var != null && t87Var.C3()) {
-            if (arrayList != null) {
-                i = 0;
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    qg6 qg6Var = (qg6) arrayList.get(i2);
-                    if (qg6Var != null && !mhc.D(qg6Var.c)) {
-                        i++;
-                    }
-                }
-            } else {
-                i = 0;
-            }
-            if (this.e0 && i == 1) {
-                vg6Var.q0 = ((qg6) arrayList.get(0)).a;
-            }
-            this.e0 = false;
-            vg6Var.W.setVisibility(i != 1 ? 8 : 0);
-        }
-        super.N(arrayList);
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(85.0f), TLObject.FLAG_30));
     }
 }

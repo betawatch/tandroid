@@ -4,9 +4,9 @@ import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class lh2 extends spe {
+public final class lh2 extends rpe {
     public int a;
     public int d;
     public int e;
@@ -31,12 +31,12 @@ public final class lh2 extends spe {
         }
     }
 
-    @Override // spe
+    @Override // rpe
     public final boolean a(int i, int i2) {
         return b(i, i2) && this.m.D0 != i2;
     }
 
-    @Override // spe
+    @Override // rpe
     public final boolean b(int i, int i2) {
         int i3 = this.h;
         rh2 rh2Var = this.m;
@@ -51,12 +51,12 @@ public final class lh2 extends spe {
         return (i < i5 || i >= this.e || i2 < rh2Var.E0 || i2 >= rh2Var.F0) ? this.b.get(i) == this.c.get(i2) : ((TLObject) this.j.get(i - i5)).equals(rh2Var.F.get(i2 - rh2Var.E0));
     }
 
-    @Override // spe
+    @Override // rpe
     public final int c() {
         return this.m.d1;
     }
 
-    @Override // spe
+    @Override // rpe
     public final int d() {
         return this.a;
     }

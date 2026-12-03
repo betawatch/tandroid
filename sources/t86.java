@@ -1,70 +1,25 @@
 // default package
 
-import android.view.View;
-import java.util.List;
-import org.telegram.tgnet.ConnectionsManager;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class t86 {
-    public boolean a;
+public final class t86 implements Parcelable {
+    public static final Parcelable.Creator<t86> CREATOR = new e41((byte) 24);
+    public int a;
     public int b;
-    public int c;
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public int i;
-    public int j;
-    public List k;
-    public boolean l;
+    public boolean c;
 
-    public final void a(View view) {
-        int b;
-        int size = this.k.size();
-        View view2 = null;
-        int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
-        for (int i2 = 0; i2 < size; i2++) {
-            View view3 = ((pd9) this.k.get(i2)).a;
-            bd9 bd9Var = (bd9) view3.getLayoutParams();
-            if (view3 != view && !bd9Var.a.j() && (b = (bd9Var.b() - this.d) * this.e) >= 0 && b < i) {
-                view2 = view3;
-                if (b == 0) {
-                    break;
-                } else {
-                    i = b;
-                }
-            }
-        }
-        if (view2 == null) {
-            this.d = -1;
-        } else {
-            this.d = ((bd9) view2.getLayoutParams()).b();
-        }
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final boolean b(md9 md9Var) {
-        int i = this.d;
-        return i >= 0 && i < md9Var.b();
-    }
-
-    public final View c(dj2 dj2Var) {
-        List list = this.k;
-        if (list == null) {
-            View view = dj2Var.k(this.d, Long.MAX_VALUE).a;
-            this.d += this.e;
-            return view;
-        }
-        int size = list.size();
-        for (int i = 0; i < size; i++) {
-            View view2 = ((pd9) this.k.get(i)).a;
-            bd9 bd9Var = (bd9) view2.getLayoutParams();
-            if (!bd9Var.a.j() && this.d == bd9Var.b()) {
-                a(view2);
-                return view2;
-            }
-        }
-        return null;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(this.a);
+        parcel.writeInt(this.b);
+        parcel.writeInt(this.c ? 1 : 0);
     }
 }

@@ -1,61 +1,72 @@
 // default package
 
-import android.hardware.display.DisplayManager;
-import android.os.Handler;
-import android.view.Choreographer;
-import android.view.Choreographer$VsyncCallback;
+import android.content.Context;
+import android.os.Build;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class alc extends ykc implements Choreographer$VsyncCallback {
-    public final Handler e;
+public final class alc {
+    public final Context a;
+    public boolean b;
+    public xkc c;
+    public boolean d;
+    public Surface e;
+    public float f;
+    public float g;
+    public float h = 1.0f;
+    public int i = 0;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public long n;
+    public long o;
+    public long p;
+    public long q;
 
-    public alc(Choreographer choreographer, DisplayManager displayManager) {
-        super(choreographer, displayManager);
-        this.e = hic.q(null);
+    public alc(Context context) {
+        this.a = context;
     }
 
-    @Override // ykc
     public final void a() {
-        this.b.registerDisplayListener(this, hic.q(null));
-        Choreographer choreographer = this.a;
-        choreographer.removeVsyncCallback(this);
-        choreographer.postVsyncCallback(this);
+        Surface surface;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || this.g == 0.0f || !surface.isValid()) {
+            return;
+        }
+        this.g = 0.0f;
+        cqa.w(this.e, 0.0f);
     }
 
-    @Override // ykc
     public final void b() {
-        this.b.unregisterDisplayListener(this);
-        this.e.removeCallbacksAndMessages(null);
-        this.a.removeVsyncCallback(this);
-        this.c = -9223372036854775807L;
-        this.d = -9223372036854775807L;
+        this.o = -1L;
+        this.l = -1L;
+        this.n = -9223372036854775807L;
+        this.j = 0L;
+        this.k = 0L;
     }
 
-    public final /* synthetic */ void c() {
-        this.a.postVsyncCallback(this);
-    }
-
-    @Override // android.hardware.display.DisplayManager.DisplayListener
-    public final void onDisplayChanged(int i) {
-        if (i == 0) {
-            this.e.removeCallbacksAndMessages(null);
-            Choreographer choreographer = this.a;
-            choreographer.removeVsyncCallback(this);
-            choreographer.postVsyncCallback(this);
+    public final void c(boolean z) {
+        Surface surface;
+        float f;
+        if (Build.VERSION.SDK_INT < 30 || (surface = this.e) == null || this.i == Integer.MIN_VALUE || !surface.isValid()) {
+            return;
         }
-    }
-
-    public final void onVsync(Choreographer.FrameData frameData) {
-        this.c = frameData.getFrameTimeNanos();
-        Choreographer.FrameTimeline[] frameTimelines = frameData.getFrameTimelines();
-        if (frameTimelines.length >= 2) {
-            long expectedPresentationTimeNanos = frameTimelines[1].getExpectedPresentationTimeNanos() - frameTimelines[0].getExpectedPresentationTimeNanos();
-            this.d = expectedPresentationTimeNanos != 0 ? expectedPresentationTimeNanos : -9223372036854775807L;
-        } else {
-            this.d = -9223372036854775807L;
+        if (this.d) {
+            float f2 = this.f;
+            if (f2 != -1.0f) {
+                f = f2 * this.h;
+                if (z && this.g == f) {
+                    return;
+                }
+                this.g = f;
+                cqa.w(this.e, f);
+            }
         }
-        this.e.removeCallbacksAndMessages(null);
-        this.e.postDelayed(new dyb(this, (byte) 19), 500L);
+        f = 0.0f;
+        if (z) {
+        }
+        this.g = f;
+        cqa.w(this.e, f);
     }
 }

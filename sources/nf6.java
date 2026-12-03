@@ -1,148 +1,140 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.media.MediaCodecInfo;
+import android.media.MediaRoute2Info;
+import android.os.Build;
+import java.util.List;
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nf6 {
+public final /* synthetic */ class nf6 implements tq6, vx4, t17, l37, kv2, j37 {
     public final /* synthetic */ byte a;
 
-    public final int a(int i) {
-        switch (this.a) {
-            case 0:
-                int i2 = i % 100;
-                if (i == 0) {
-                    return 1;
-                }
-                if (i == 1) {
-                    return 2;
-                }
-                if (i == 2) {
-                    return 4;
-                }
-                if (i2 < 3 || i2 > 10) {
-                    return (i2 < 11 || i2 > 99) ? 0 : 16;
-                }
-                return 8;
-            case 1:
-                int i3 = i % 100;
-                int i4 = i % 10;
-                if (i4 == 1 && i3 != 11) {
-                    return 2;
-                }
-                if (i4 < 2 || i4 > 4 || (i3 >= 12 && i3 <= 14)) {
-                    return (i4 == 0 || (i4 >= 5 && i4 <= 9) || (i3 >= 11 && i3 <= 14)) ? 16 : 0;
-                }
-                return 8;
-            case 2:
-                if (i == 0) {
-                    return 1;
-                }
-                if (i == 1) {
-                    return 2;
-                }
-                if (i == 2) {
-                    return 4;
-                }
-                if (i == 3) {
-                    return 8;
-                }
-                return i == 6 ? 16 : 0;
-            case 3:
-                if (i != 1) {
-                    return (i < 2 || i > 4) ? 0 : 8;
-                }
-                return 2;
-            case 4:
-                return (i < 0 || i >= 2) ? 0 : 2;
-            case 5:
-                if (i != 0) {
-                    return i == 1 ? 2 : 0;
-                }
-                return 1;
-            case 6:
-                if (i != 0) {
-                    return (i % 10 != 1 || i % 100 == 11) ? 0 : 2;
-                }
-                return 1;
-            case 7:
-                int i5 = i % 100;
-                int i6 = i % 10;
-                if (i6 != 1 || (i5 >= 11 && i5 <= 19)) {
-                    return (i6 < 2 || i6 > 9 || (i5 >= 11 && i5 <= 19)) ? 0 : 8;
-                }
-                return 2;
-            case 8:
-                return (i % 10 != 1 || i == 11) ? 0 : 2;
-            case 9:
-                int i7 = i % 100;
-                if (i == 1) {
-                    return 2;
-                }
-                if (i == 0 || (i7 >= 2 && i7 <= 10)) {
-                    return 8;
-                }
-                return (i7 < 11 || i7 > 19) ? 0 : 16;
-            case 10:
-                return 0;
-            case 11:
-                return i == 1 ? 2 : 0;
-            case 12:
-                int i8 = i % 100;
-                int i9 = i % 10;
-                if (i == 1) {
-                    return 2;
-                }
-                if (i9 < 2 || i9 > 4 || (i8 >= 12 && i8 <= 14)) {
-                    return ((i9 < 0 || i9 > 1) && (i9 < 5 || i9 > 9) && (i8 < 12 || i8 > 14)) ? 0 : 16;
-                }
-                return 8;
-            case 13:
-                int i10 = i % 100;
-                if (i == 1) {
-                    return 2;
-                }
-                return (i == 0 || (i10 >= 1 && i10 <= 19)) ? 8 : 0;
-            case 14:
-                int i11 = i % 100;
-                int i12 = i % 10;
-                if (i12 != 1 || i11 == 11) {
-                    return (i12 < 2 || i12 > 4 || (i11 >= 12 && i11 <= 14)) ? 0 : 8;
-                }
-                return 2;
-            case 15:
-                int i13 = i % 100;
-                if (i13 == 1) {
-                    return 2;
-                }
-                if (i13 == 2) {
-                    return 4;
-                }
-                return (i13 < 3 || i13 > 4) ? 0 : 8;
-            case 16:
-                if (i < 0 || i > 1) {
-                    return (i < 2 || i > 10) ? 0 : 8;
-                }
-                return 2;
-            case 17:
-                if (i != 1) {
-                    return i == 2 ? 4 : 0;
-                }
-                return 2;
-            case 18:
-                if (i == 0) {
-                    return 1;
-                }
-                if (i == 1) {
-                    return 2;
-                }
-                if (i == 2) {
-                    return 4;
-                }
-                if (i == 3) {
-                    return 8;
-                }
-                return i == 6 ? 16 : 0;
-            default:
-                return (i == 0 || i == 1) ? 2 : 0;
+    public static /* bridge */ /* synthetic */ MediaCodecInfo.VideoCapabilities.PerformancePoint e(Object obj) {
+        return (MediaCodecInfo.VideoCapabilities.PerformancePoint) obj;
+    }
+
+    public static /* bridge */ /* synthetic */ MediaRoute2Info f(Object obj) {
+        return (MediaRoute2Info) obj;
+    }
+
+    public static /* synthetic */ void g(int i, StringBuilder sb) {
+        sb.append(i);
+        throw new IndexOutOfBoundsException(sb.toString());
+    }
+
+    public static /* synthetic */ void h(Object obj, String str) {
+        throw new IllegalArgumentException(str + obj);
+    }
+
+    public static /* synthetic */ void i(String str) {
+        throw new IllegalArgumentException(str);
+    }
+
+    @Override // tq6
+    public final int a(Object obj) {
+        String str = ((lq6) obj).a;
+        if (str.startsWith("OMX.google") || str.startsWith("c2.android")) {
+            return 1;
         }
+        return (Build.VERSION.SDK_INT >= 26 || !str.equals("OMX.MTK.AUDIO.DECODER.RAW")) ? 0 : -1;
+    }
+
+    @Override // kv2
+    public final void accept(Object obj) {
+        tl8 tl8Var = (tl8) obj;
+        switch (this.a) {
+            case 19:
+                tl8Var.C0();
+                break;
+            case 20:
+                tl8Var.d0();
+                break;
+            case 21:
+            default:
+                tl8Var.I();
+                break;
+            case 22:
+                tl8Var.E0();
+                break;
+            case 23:
+                tl8Var.C();
+                break;
+        }
+    }
+
+    @Override // t17
+    public final void b(s07 s07Var, int i) {
+        switch (this.a) {
+            case 14:
+                s07Var.getClass();
+                break;
+            case 15:
+                s07Var.b(i);
+                break;
+            default:
+                s07Var.getClass();
+                break;
+        }
+    }
+
+    @Override // j37
+    public final void c(tl8 tl8Var, t07 t07Var, List list) {
+        switch (this.a) {
+            case 27:
+                tl8Var.w0(list);
+                break;
+            default:
+                tl8Var.w0(list);
+                break;
+        }
+    }
+
+    @Override // vx4
+    public final Object j(Object obj) {
+        switch (this.a) {
+            case 8:
+                return new TLRPC.TL_messageEntityBold();
+            case 9:
+                return new TLRPC.TL_messageEntityItalic();
+            case 10:
+                return new TLRPC.TL_messageEntitySpoiler();
+            default:
+                return new TLRPC.TL_messageEntityStrike();
+        }
+    }
+
+    @Override // l37
+    public final Object l(u17 u17Var, t07 t07Var, int i) {
+        switch (this.a) {
+            case 17:
+                u17Var.getClass();
+                throw new ClassCastException();
+            case 18:
+                u17Var.getClass();
+                throw new ClassCastException();
+            case 19:
+            case 20:
+            case 22:
+            case 23:
+            default:
+                u17Var.getClass();
+                throw new ClassCastException();
+            case 21:
+                return u17Var.m(t07Var);
+            case 24:
+                u17Var.getClass();
+                throw new ClassCastException();
+            case 25:
+                jqf jqfVar = u17Var.e;
+                u17Var.q(t07Var);
+                jqfVar.getClass();
+                return due.c(new sfa(-6));
+        }
+    }
+
+    public /* synthetic */ nf6(byte b) {
+        this.a = b;
     }
 }

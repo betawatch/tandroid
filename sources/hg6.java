@@ -1,12 +1,10 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hg6 implements RequestDelegate {
+public final class hg6 extends ed9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ug6 b;
 
@@ -15,97 +13,38 @@ public final /* synthetic */ class hg6 implements RequestDelegate {
         this.b = ug6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // ed9
+    public final void a(RecyclerView recyclerView, int i) {
         byte b = this.a;
-        final ug6 ug6Var = this.b;
+        ug6 ug6Var = this.b;
         switch (b) {
             case 0:
-                ug6Var.getClass();
-                final byte b2 = 1;
-                ol.d3(new Runnable() { // from class: bg6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ug6 ug6Var2 = ug6Var;
-                        switch (b3) {
-                            case 0:
-                                ug6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        ug6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        utb.x(null, 2131743520, b41.b0(ug6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b41.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        ug6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        ug6Var2.b.b(false);
-                                        utb.x(null, 2131743520, b41.b0(ug6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    ug6Var2.b.b(false);
-                                    b41.e0(tL_error2);
-                                    break;
-                                }
-                        }
-                    }
-                });
+                if (i == 1 && ug6Var.u0 && ug6Var.v0) {
+                    ol.u1(ug6Var.getParentActivity().getCurrentFocus());
+                    break;
+                }
                 break;
             default:
-                final byte b3 = 0;
-                ol.d3(new Runnable() { // from class: bg6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLObject tLObject2 = tLObject;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        ug6 ug6Var2 = ug6Var;
-                        switch (b32) {
-                            case 0:
-                                ug6Var2.b.b(false);
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        ug6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        utb.x(null, 2131743520, b41.b0(ug6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    b41.e0(tL_error2);
-                                    break;
-                                }
-                            default:
-                                if (tL_error2 == null) {
-                                    if (!(tLObject2 instanceof TLRPC.TL_boolFalse)) {
-                                        ug6Var2.finishFragment();
-                                        break;
-                                    } else {
-                                        ug6Var2.b.b(false);
-                                        utb.x(null, 2131743520, b41.b0(ug6Var2), null);
-                                        break;
-                                    }
-                                } else {
-                                    ug6Var2.b.b(false);
-                                    b41.e0(tL_error2);
-                                    break;
-                                }
-                        }
-                    }
-                });
+                boolean z = i != 0;
+                ug6Var.N = z;
+                if (!z && ug6Var.I != null) {
+                    ug6Var.I = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // ed9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        switch (this.a) {
+            case 1:
+                ug6 ug6Var = this.b;
+                ug6Var.N0(false);
+                if (ug6Var.I != null) {
+                    ug6Var.K += i2;
+                    break;
+                }
                 break;
         }
     }

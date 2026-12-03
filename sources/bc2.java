@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class bc2 extends lc9 {
+public final class bc2 extends kc9 {
     public final Context c;
     public ArrayList d = new ArrayList();
     public ArrayList e = new ArrayList();
@@ -22,17 +22,17 @@ public final class bc2 extends lc9 {
         this.c = context;
     }
 
-    @Override // sc9
-    public final void A(pd9 pd9Var) {
-        View view = pd9Var.a;
-        if (view instanceof ln6) {
-            ((ln6) view).a();
+    @Override // rc9
+    public final void A(od9 od9Var) {
+        View view = od9Var.a;
+        if (view instanceof kn6) {
+            ((kn6) view).a();
         }
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return pd9Var.f != 1;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        return od9Var.f != 1;
     }
 
     public final void E(ArrayList arrayList, ArrayList arrayList2) {
@@ -64,18 +64,18 @@ public final class bc2 extends lc9 {
         }
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         return this.d.size();
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         return 0;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
         TLRPC.Chat chat = (TLRPC.Chat) this.d.get(i);
         String K = ne2.K(chat, false);
         CharSequence charSequence = (CharSequence) this.e.get(i);
@@ -86,15 +86,15 @@ public final class bc2 extends lc9 {
                 charSequence = null;
             }
         }
-        ln6 ln6Var = (ln6) pd9Var.a;
-        ln6Var.setTag(Integer.valueOf(i));
-        ln6Var.c(chat, charSequence, charSequence2, false);
+        kn6 kn6Var = (kn6) od9Var.a;
+        kn6Var.setTag(Integer.valueOf(i));
+        kn6Var.c(chat, charSequence, charSequence2, false);
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        ln6 ln6Var = new ln6(this.c, 6, 2, false, null);
-        vub.h(xtb.d6, null, ln6Var);
-        return new wb9(ln6Var);
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
+        kn6 kn6Var = new kn6(this.c, 6, 2, false, null);
+        uub.h(wtb.d6, null, kn6Var);
+        return new vb9(kn6Var);
     }
 }

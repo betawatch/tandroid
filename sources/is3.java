@@ -5,7 +5,7 @@ import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class is3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,13 +34,13 @@ public final /* synthetic */ class is3 implements Runnable {
                         if (byteBufferValue != null) {
                             TLRPC.Message TLdeserialize = TLRPC.Message.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), false);
                             if (TLdeserialize != null) {
-                                TLdeserialize.readAttachPath(byteBufferValue, ygc.h(ms3Var.currentAccount).n);
-                                t87 t87Var = new t87(ms3Var.currentAccount, TLdeserialize, false, false);
-                                arrayList3.add(t87Var);
+                                TLdeserialize.readAttachPath(byteBufferValue, xgc.h(ms3Var.currentAccount).n);
+                                s87 s87Var = new s87(ms3Var.currentAccount, TLdeserialize, false, false);
+                                arrayList3.add(s87Var);
                                 if (intValue == 0) {
-                                    arrayList.add(t87Var);
+                                    arrayList.add(s87Var);
                                 } else {
-                                    arrayList2.add(t87Var);
+                                    arrayList2.add(s87Var);
                                 }
                             }
                             byteBufferValue.reuse();
@@ -48,19 +48,19 @@ public final /* synthetic */ class is3 implements Runnable {
                     }
                     queryFinalized.dispose();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
                 ms3Var.getFileLoader().m(arrayList);
                 ms3Var.getFileLoader().m(arrayList2);
                 ol.d3(new dx2(ms3Var, arrayList, arrayList2, (byte) 13));
                 break;
             case 1:
-                ms3Var.getNotificationCenter().a(ms3Var, es7.Z1);
-                ms3Var.getNotificationCenter().a(ms3Var, es7.Y1);
-                ms3Var.getNotificationCenter().a(ms3Var, es7.X1);
-                ms3Var.getNotificationCenter().a(ms3Var, es7.W1);
-                ms3Var.getNotificationCenter().a(ms3Var, es7.R1);
-                ms3Var.getNotificationCenter().a(ms3Var, es7.S1);
+                ms3Var.getNotificationCenter().a(ms3Var, ds7.Z1);
+                ms3Var.getNotificationCenter().a(ms3Var, ds7.Y1);
+                ms3Var.getNotificationCenter().a(ms3Var, ds7.X1);
+                ms3Var.getNotificationCenter().a(ms3Var, ds7.W1);
+                ms3Var.getNotificationCenter().a(ms3Var, ds7.R1);
+                ms3Var.getNotificationCenter().a(ms3Var, ds7.S1);
                 ms3Var.s(false);
                 break;
             default:
@@ -68,7 +68,7 @@ public final /* synthetic */ class is3 implements Runnable {
                     ms3Var.getMessagesStorage().b.executeFast("DELETE FROM downloading_documents WHERE state = 1").stepThis().dispose();
                     break;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
         }

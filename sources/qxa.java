@@ -1,30 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class qxa implements md {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ q0b b;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ qxa(q0b q0bVar, byte b) {
-        this.a = b;
-        this.b = q0bVar;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class qxa implements RequestDelegate {
+    public final /* synthetic */ byte a = 1;
+    public final /* synthetic */ p0b b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ Object f;
+
+    public /* synthetic */ qxa(p0b p0bVar, long j, long j2, pic picVar, long j3) {
+        this.b = p0bVar;
+        this.c = j;
+        this.d = j2;
+        this.f = picVar;
+        this.e = j3;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        q0b q0bVar = this.b;
+        Object obj = this.f;
         switch (b) {
             case 0:
-                q0bVar.S1();
-                break;
-            case 1:
-                ywc.O0(q0bVar.a, q0bVar.H0, q0bVar.getContext());
+                p0b p0bVar = this.b;
+                p0bVar.getClass();
+                ol.d3(new wxa(p0bVar, (pd) obj, tLObject, this.c, this.d, this.e, tL_error));
                 break;
             default:
-                q0bVar.S1();
+                ol.d3(new wxa(this.b, tLObject, this.c, this.d, (pic) obj, tL_error, this.e));
                 break;
         }
+    }
+
+    public /* synthetic */ qxa(p0b p0bVar, pd pdVar, long j, long j2, long j3) {
+        this.b = p0bVar;
+        this.f = pdVar;
+        this.c = j;
+        this.d = j2;
+        this.e = j3;
     }
 }

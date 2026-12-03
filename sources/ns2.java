@@ -26,9 +26,9 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ns2 implements gs2, okb {
+public final class ns2 implements gs2, nkb {
     public static final ls2 n = new ls2(0);
     public static final byte[] r = {0, 7, 8, 15};
     public static final byte[] s = {0, 119, -120, -1};
@@ -54,7 +54,7 @@ public final class ns2 implements gs2, okb {
         ArrayList arrayList3 = new ArrayList();
         int i = 0;
         Object[] objArr = 0;
-        arrayList3.add(vr2.c(y64Var, y64.class, ckb.class, n39.class));
+        arrayList3.add(vr2.c(y64Var, y64.class, bkb.class, m39.class));
         arrayList3.add(vr2.c(this, ns2.class, new Class[0]));
         int size = arrayList2.size();
         int i2 = 0;
@@ -79,12 +79,12 @@ public final class ns2 implements gs2, okb {
             Iterator it = arrayList4.iterator();
             while (it.hasNext()) {
                 try {
-                    ComponentRegistrar componentRegistrar = (ComponentRegistrar) ((f29) it.next()).get();
+                    ComponentRegistrar componentRegistrar = (ComponentRegistrar) ((e29) it.next()).get();
                     if (componentRegistrar != null) {
                         arrayList3.addAll(((ks2) this.h).f(componentRegistrar));
                         it.remove();
                     }
-                } catch (xv5 e) {
+                } catch (wv5 e) {
                     it.remove();
                     Log.w("ComponentDiscovery", "Invalid component registrar.", e);
                 }
@@ -109,11 +109,11 @@ public final class ns2 implements gs2, okb {
                 }
             }
             if (((HashMap) this.a).isEmpty()) {
-                ene.a(arrayList3);
+                dne.a(arrayList3);
             } else {
                 ArrayList arrayList6 = new ArrayList(((HashMap) this.a).keySet());
                 arrayList6.addAll(arrayList3);
-                ene.a(arrayList6);
+                dne.a(arrayList6);
             }
             int size3 = arrayList3.size();
             int i5 = 0;
@@ -121,7 +121,7 @@ public final class ns2 implements gs2, okb {
                 Object obj4 = arrayList3.get(i5);
                 i5++;
                 vr2 vr2Var2 = (vr2) obj4;
-                ((HashMap) this.a).put(vr2Var2, new f66(new ms2(this, vr2Var2, objArr == true ? 1 : 0)));
+                ((HashMap) this.a).put(vr2Var2, new e66(new ms2(this, vr2Var2, objArr == true ? 1 : 0)));
             }
             arrayList5.addAll(q(arrayList3));
             arrayList5.addAll(r());
@@ -152,16 +152,16 @@ public final class ns2 implements gs2, okb {
         iArr[0] = 0;
         for (int i = 1; i < 16; i++) {
             if (i < 8) {
-                iArr[i] = k(es7.d4, (i & 1) != 0 ? 255 : 0, (i & 2) != 0 ? 255 : 0, (i & 4) != 0 ? 255 : 0);
+                iArr[i] = k(ds7.d4, (i & 1) != 0 ? 255 : 0, (i & 2) != 0 ? 255 : 0, (i & 4) != 0 ? 255 : 0);
             } else {
                 int i2 = i & 1;
-                int i3 = es7.K1;
+                int i3 = ds7.K1;
                 int i4 = i2 != 0 ? 127 : 0;
                 int i5 = (i & 2) != 0 ? 127 : 0;
                 if ((i & 4) == 0) {
                     i3 = 0;
                 }
-                iArr[i] = k(es7.d4, i4, i5, i3);
+                iArr[i] = k(ds7.d4, i4, i5, i3);
             }
         }
         return iArr;
@@ -172,7 +172,7 @@ public final class ns2 implements gs2, okb {
         int[] iArr = new int[256];
         iArr[0] = 0;
         for (int i2 = 0; i2 < 256; i2++) {
-            int i3 = es7.d4;
+            int i3 = ds7.d4;
             if (i2 < 8) {
                 int i4 = (i2 & 1) != 0 ? 255 : 0;
                 int i5 = (i2 & 2) != 0 ? 255 : 0;
@@ -181,8 +181,8 @@ public final class ns2 implements gs2, okb {
                 }
                 iArr[i2] = k(63, i4, i5, i3);
             } else {
-                int i6 = i2 & es7.R1;
-                int i7 = es7.z2;
+                int i6 = i2 & ds7.R1;
+                int i7 = ds7.z2;
                 if (i6 == 0) {
                     int i8 = ((i2 & 1) != 0 ? 85 : 0) + ((i2 & 16) != 0 ? 170 : 0);
                     int i9 = ((i2 & 2) != 0 ? 85 : 0) + ((i2 & 32) != 0 ? 170 : 0);
@@ -190,7 +190,7 @@ public final class ns2 implements gs2, okb {
                     if ((i2 & 64) == 0) {
                         i7 = 0;
                     }
-                    iArr[i2] = k(es7.d4, i8, i9, i + i7);
+                    iArr[i2] = k(ds7.d4, i8, i9, i + i7);
                 } else if (i6 == 8) {
                     int i10 = ((i2 & 1) != 0 ? 85 : 0) + ((i2 & 16) != 0 ? 170 : 0);
                     int i11 = ((i2 & 2) != 0 ? 85 : 0) + ((i2 & 32) != 0 ? 170 : 0);
@@ -198,11 +198,11 @@ public final class ns2 implements gs2, okb {
                     if ((i2 & 64) == 0) {
                         i7 = 0;
                     }
-                    iArr[i2] = k(es7.K1, i10, i11, i + i7);
+                    iArr[i2] = k(ds7.K1, i10, i11, i + i7);
                 } else if (i6 == 128) {
-                    iArr[i2] = k(es7.d4, ((i2 & 1) != 0 ? 43 : 0) + es7.K1 + ((i2 & 16) != 0 ? 85 : 0), ((i2 & 2) != 0 ? 43 : 0) + es7.K1 + ((i2 & 32) != 0 ? 85 : 0), ((i2 & 4) == 0 ? 0 : 43) + es7.K1 + ((i2 & 64) == 0 ? 0 : 85));
+                    iArr[i2] = k(ds7.d4, ((i2 & 1) != 0 ? 43 : 0) + ds7.K1 + ((i2 & 16) != 0 ? 85 : 0), ((i2 & 2) != 0 ? 43 : 0) + ds7.K1 + ((i2 & 32) != 0 ? 85 : 0), ((i2 & 4) == 0 ? 0 : 43) + ds7.K1 + ((i2 & 64) == 0 ? 0 : 85));
                 } else if (i6 == 136) {
-                    iArr[i2] = k(es7.d4, ((i2 & 1) != 0 ? 43 : 0) + ((i2 & 16) != 0 ? 85 : 0), ((i2 & 2) != 0 ? 43 : 0) + ((i2 & 32) != 0 ? 85 : 0), ((i2 & 4) == 0 ? 0 : 43) + ((i2 & 64) == 0 ? 0 : 85));
+                    iArr[i2] = k(ds7.d4, ((i2 & 1) != 0 ? 43 : 0) + ((i2 & 16) != 0 ? 85 : 0), ((i2 & 2) != 0 ? 43 : 0) + ((i2 & 32) != 0 ? 85 : 0), ((i2 & 4) == 0 ? 0 : 43) + ((i2 & 64) == 0 ? 0 : 85));
                 }
             }
         }
@@ -483,7 +483,7 @@ public final class ns2 implements gs2, okb {
             double d = i3;
             double d2 = i4 - 128;
             double d3 = f - 128;
-            iArr2[f5] = k((byte) (255 - (f2 & es7.d4)), hic.i((int) ((1.402d * d2) + d), 0, es7.d4), hic.i((int) ((d - (0.34414d * d3)) - (d2 * 0.71414d)), 0, es7.d4), hic.i((int) ((d3 * 1.772d) + d), 0, es7.d4));
+            iArr2[f5] = k((byte) (255 - (f2 & ds7.d4)), gic.i((int) ((1.402d * d2) + d), 0, ds7.d4), gic.i((int) ((d - (0.34414d * d3)) - (d2 * 0.71414d)), 0, ds7.d4), gic.i((int) ((d3 * 1.772d) + d), 0, ds7.d4));
             i7 = i2;
             i8 = 0;
             f3 = f3;
@@ -501,7 +501,7 @@ public final class ns2 implements gs2, okb {
         int f2 = ze1Var.f(2);
         boolean e = ze1Var.e();
         ze1Var.n(1);
-        byte[] bArr2 = hic.b;
+        byte[] bArr2 = gic.b;
         if (f2 == 1) {
             ze1Var.n(ze1Var.f(8) << 4);
         } else if (f2 == 0) {
@@ -522,8 +522,8 @@ public final class ns2 implements gs2, okb {
     }
 
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
-    @Override // okb
-    public final void E(byte[] bArr, int i, int i2, nkb nkbVar, kv2 kv2Var) {
+    @Override // nkb
+    public final void E(byte[] bArr, int i, int i2, mkb mkbVar, kv2 kv2Var) {
         o63 o63Var;
         SparseArray sparseArray;
         int i3;
@@ -567,7 +567,7 @@ public final class ns2 implements gs2, okb {
             int f3 = ze1Var.f(16);
             int d = ze1Var.d() + f3;
             if ((f3 << 3) > ze1Var.b()) {
-                bmd.f("DvbParser", "Data field length exceeds limit");
+                amd.f("DvbParser", "Data field length exceeds limit");
                 ze1Var.n(ze1Var.b());
                 sparseArray3 = sparseArray5;
                 i10 = i16;
@@ -746,8 +746,8 @@ public final class ns2 implements gs2, okb {
         Paint paint5 = paint3;
         qk0 qk0Var4 = ou3Var.i;
         if (qk0Var4 == null) {
-            hs5 hs5Var = js5.b;
-            o63Var = new o63(-9223372036854775807L, -9223372036854775807L, te9.e);
+            gs5 gs5Var = is5.b;
+            o63Var = new o63(-9223372036854775807L, -9223372036854775807L, se9.e);
         } else {
             ju3 ju3Var = ou3Var.h;
             if (ju3Var == null) {
@@ -898,36 +898,36 @@ public final class ns2 implements gs2, okb {
         kv2Var.accept(o63Var);
     }
 
-    @Override // okb
+    @Override // nkb
     public final int K() {
         return 2;
     }
 
     @Override // gs2
     public final Object b(Class cls) {
-        return j(t59.a(cls));
+        return j(s59.a(cls));
     }
 
     @Override // gs2
-    public final Set c(t59 t59Var) {
-        f29 f29Var;
+    public final Set c(s59 s59Var) {
+        e29 e29Var;
         synchronized (this) {
-            f29Var = (h66) ((HashMap) this.c).get(t59Var);
-            if (f29Var == null) {
-                f29Var = n;
+            e29Var = (g66) ((HashMap) this.c).get(s59Var);
+            if (e29Var == null) {
+                e29Var = n;
             }
         }
-        return (Set) f29Var.get();
+        return (Set) e29Var.get();
     }
 
     public final void d(HashMap hashMap, boolean z) {
         ArrayDeque arrayDeque;
         for (Map.Entry entry : hashMap.entrySet()) {
             vr2 vr2Var = (vr2) entry.getKey();
-            f29 f29Var = (f29) entry.getValue();
+            e29 e29Var = (e29) entry.getValue();
             byte b = vr2Var.d;
             if (b == 1 || (b == 2 && z)) {
-                f29Var.get();
+                e29Var.get();
             }
         }
         y64 y64Var = (y64) this.e;
@@ -942,31 +942,31 @@ public final class ns2 implements gs2, okb {
         if (arrayDeque != null) {
             Iterator it = arrayDeque.iterator();
             if (it.hasNext()) {
-                throw ny6.l(it);
+                throw my6.l(it);
             }
         }
     }
 
     @Override // gs2
-    public final f29 e(Class cls) {
-        return i(t59.a(cls));
+    public final e29 e(Class cls) {
+        return i(s59.a(cls));
     }
 
     @Override // gs2
-    public final yy7 h(t59 t59Var) {
-        f29 i = i(t59Var);
-        return i == null ? new yy7(yy7.c, yy7.d) : i instanceof yy7 ? (yy7) i : new yy7(null, i);
+    public final xy7 h(s59 s59Var) {
+        e29 i = i(s59Var);
+        return i == null ? new xy7(xy7.c, xy7.d) : i instanceof xy7 ? (xy7) i : new xy7(null, i);
     }
 
     @Override // gs2
-    public final synchronized f29 i(t59 t59Var) {
-        x2f.a(t59Var, "Null interface requested.");
-        return (f29) ((HashMap) this.b).get(t59Var);
+    public final synchronized e29 i(s59 s59Var) {
+        w2f.a(s59Var, "Null interface requested.");
+        return (e29) ((HashMap) this.b).get(s59Var);
     }
 
     @Override // gs2
-    public final Object j(t59 t59Var) {
-        f29 i = i(t59Var);
+    public final Object j(s59 s59Var) {
+        e29 i = i(s59Var);
         if (i == null) {
             return null;
         }
@@ -994,23 +994,23 @@ public final class ns2 implements gs2, okb {
         for (vr2 vr2Var : ((HashMap) this.a).keySet()) {
             for (pg3 pg3Var : vr2Var.c) {
                 boolean z = pg3Var.b == 2;
-                t59 t59Var = pg3Var.a;
-                if (z && !hashMap2.containsKey(t59Var)) {
+                s59 s59Var = pg3Var.a;
+                if (z && !hashMap2.containsKey(s59Var)) {
                     Set set = Collections.EMPTY_SET;
-                    h66 h66Var = new h66();
-                    h66Var.b = null;
-                    h66Var.a = Collections.newSetFromMap(new ConcurrentHashMap());
-                    h66Var.a.addAll(set);
-                    hashMap2.put(t59Var, h66Var);
-                } else if (hashMap.containsKey(t59Var)) {
+                    g66 g66Var = new g66();
+                    g66Var.b = null;
+                    g66Var.a = Collections.newSetFromMap(new ConcurrentHashMap());
+                    g66Var.a.addAll(set);
+                    hashMap2.put(s59Var, g66Var);
+                } else if (hashMap.containsKey(s59Var)) {
                     continue;
                 } else {
                     byte b = pg3Var.b;
                     if (b == 1) {
-                        throw new qg3("Unsatisfied dependency for component " + vr2Var + ": " + t59Var);
+                        throw new qg3("Unsatisfied dependency for component " + vr2Var + ": " + s59Var);
                     }
                     if (b != 2) {
-                        hashMap.put(t59Var, new yy7(yy7.c, yy7.d));
+                        hashMap.put(s59Var, new xy7(xy7.c, xy7.d));
                     }
                 }
             }
@@ -1027,12 +1027,12 @@ public final class ns2 implements gs2, okb {
             i++;
             vr2 vr2Var = (vr2) obj;
             if (!vr2Var.e) {
-                f29 f29Var = (f29) ((HashMap) this.a).get(vr2Var);
-                for (t59 t59Var : vr2Var.b) {
-                    if (hashMap.containsKey(t59Var)) {
-                        arrayList2.add(new xb2((yy7) ((f29) hashMap.get(t59Var)), f29Var, (byte) 22));
+                e29 e29Var = (e29) ((HashMap) this.a).get(vr2Var);
+                for (s59 s59Var : vr2Var.b) {
+                    if (hashMap.containsKey(s59Var)) {
+                        arrayList2.add(new xb2((xy7) ((e29) hashMap.get(s59Var)), e29Var, (byte) 22));
                     } else {
-                        hashMap.put(t59Var, f29Var);
+                        hashMap.put(s59Var, e29Var);
                     }
                 }
             }
@@ -1047,36 +1047,36 @@ public final class ns2 implements gs2, okb {
         for (Map.Entry entry : ((HashMap) this.a).entrySet()) {
             vr2 vr2Var = (vr2) entry.getKey();
             if (vr2Var.e) {
-                f29 f29Var = (f29) entry.getValue();
-                for (t59 t59Var : vr2Var.b) {
-                    if (!hashMap2.containsKey(t59Var)) {
-                        hashMap2.put(t59Var, new HashSet());
+                e29 e29Var = (e29) entry.getValue();
+                for (s59 s59Var : vr2Var.b) {
+                    if (!hashMap2.containsKey(s59Var)) {
+                        hashMap2.put(s59Var, new HashSet());
                     }
-                    ((Set) hashMap2.get(t59Var)).add(f29Var);
+                    ((Set) hashMap2.get(s59Var)).add(e29Var);
                 }
             }
         }
         for (Map.Entry entry2 : hashMap2.entrySet()) {
             if (hashMap.containsKey(entry2.getKey())) {
-                h66 h66Var = (h66) hashMap.get(entry2.getKey());
+                g66 g66Var = (g66) hashMap.get(entry2.getKey());
                 Iterator it = ((Set) entry2.getValue()).iterator();
                 while (it.hasNext()) {
-                    arrayList.add(new xb2(h66Var, (f29) it.next(), (byte) 23));
+                    arrayList.add(new xb2(g66Var, (e29) it.next(), (byte) 23));
                 }
             } else {
-                t59 t59Var2 = (t59) entry2.getKey();
+                s59 s59Var2 = (s59) entry2.getKey();
                 Set set = (Set) ((Collection) entry2.getValue());
-                h66 h66Var2 = new h66();
-                h66Var2.b = null;
-                h66Var2.a = Collections.newSetFromMap(new ConcurrentHashMap());
-                h66Var2.a.addAll(set);
-                hashMap.put(t59Var2, h66Var2);
+                g66 g66Var2 = new g66();
+                g66Var2.b = null;
+                g66Var2.a = Collections.newSetFromMap(new ConcurrentHashMap());
+                g66Var2.a.addAll(set);
+                hashMap.put(s59Var2, g66Var2);
             }
         }
         return arrayList;
     }
 
-    @Override // okb
+    @Override // nkb
     public final void reset() {
         ou3 ou3Var = (ou3) this.f;
         ou3Var.c.clear();
@@ -1088,22 +1088,22 @@ public final class ns2 implements gs2, okb {
         ou3Var.i = null;
     }
 
-    @Override // okb
-    public final /* synthetic */ ekb s(int i, int i2, byte[] bArr) {
-        return dn9.c(this, bArr, i2);
+    @Override // nkb
+    public final /* synthetic */ dkb s(int i, int i2, byte[] bArr) {
+        return cn9.c(this, bArr, i2);
     }
 
-    public ns2(String str, zf4 zf4Var, o17 o17Var) {
-        this.d = new qk4(this, false);
-        this.e = new qk4(this, true);
+    public ns2(String str, yf4 yf4Var, n17 n17Var) {
+        this.d = new pk4(this, false);
+        this.e = new pk4(this, true);
         this.f = new fj2((byte) 4);
         this.h = new AtomicMarkableReference(null, false);
         this.c = str;
-        this.a = new wj7(zf4Var);
-        this.b = o17Var;
+        this.a = new vj7(yf4Var);
+        this.b = n17Var;
     }
 
-    public ns2(Context context, stb stbVar) {
+    public ns2(Context context, rtb rtbVar) {
         TextPaint textPaint = new TextPaint(1);
         this.b = textPaint;
         Paint paint = new Paint();
@@ -1120,6 +1120,6 @@ public final class ns2 implements gs2, okb {
         Drawable mutate2 = context.getDrawable(R.drawable.filled_views).mutate();
         this.e = mutate2;
         mutate2.setBounds(0, 0, (int) (mutate2.getIntrinsicWidth() * 0.7f), (int) (mutate2.getIntrinsicHeight() * 0.7f));
-        paint.setColor(xtb.v0(xtb.Ci, stbVar));
+        paint.setColor(wtb.v0(wtb.Ci, rtbVar));
     }
 }

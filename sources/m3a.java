@@ -2,62 +2,53 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
-import java.lang.reflect.Method;
+import android.animation.AnimatorSet;
 import org.telegram.ui.SecretMediaViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class m3a extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oh8 b;
+    public final /* synthetic */ SecretMediaViewer b;
 
-    public /* synthetic */ m3a(oh8 oh8Var, byte b) {
+    public /* synthetic */ m3a(SecretMediaViewer secretMediaViewer, byte b) {
         this.a = b;
-        this.b = oh8Var;
+        this.b = secretMediaViewer;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        oh8 oh8Var = this.b;
+        SecretMediaViewer secretMediaViewer = this.b;
         switch (b) {
             case 0:
-                SecretMediaViewer secretMediaViewer = (SecretMediaViewer) oh8Var.b;
-                secretMediaViewer.Y.getNextView().setText((CharSequence) null);
-                lh8 lh8Var = secretMediaViewer.Z;
-                lh8Var.l0 = false;
-                if (lh8Var.m0 >= 0) {
-                    ((ViewGroup.MarginLayoutParams) lh8Var.o0.getLayoutParams()).topMargin = lh8Var.m0;
-                    lh8Var.m0 = -1;
-                    lh8Var.requestLayout();
+                Runnable runnable = secretMediaViewer.n0;
+                if (runnable != null) {
+                    runnable.run();
+                    secretMediaViewer.n0 = null;
+                    break;
+                }
+                break;
+            case 1:
+                AnimatorSet animatorSet = secretMediaViewer.H;
+                if (animatorSet != null && animatorSet.equals(animator)) {
+                    secretMediaViewer.G.setVisibility(8);
+                    secretMediaViewer.H = null;
+                    secretMediaViewer.Z.scrollTo(0, 0);
+                    break;
+                }
+                break;
+            case 2:
+                Runnable runnable2 = secretMediaViewer.n0;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    secretMediaViewer.n0 = null;
                     break;
                 }
                 break;
             default:
-                ((SecretMediaViewer) oh8Var.b).Y.setTranslationY(0.0f);
-                break;
-        }
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationStart(Animator animator) {
-        switch (this.a) {
-            case 0:
-                lh8 lh8Var = ((SecretMediaViewer) this.b.b).Z;
-                Method method = lh8Var.f0;
-                if (method != null) {
-                    try {
-                        method.invoke(lh8Var, null);
-                        break;
-                    } catch (Exception e) {
-                        ve4.g(e, true);
-                        return;
-                    }
-                }
-                break;
-            default:
-                super.onAnimationStart(animator);
+                secretMediaViewer.J0 = null;
+                secretMediaViewer.e.invalidate();
                 break;
         }
     }

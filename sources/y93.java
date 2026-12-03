@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class y93 implements gp4 {
+public final class y93 implements fp4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -15,7 +15,7 @@ public final class y93 implements gp4 {
 
     /* JADX WARN: Removed duplicated region for block: B:27:0x0062  */
     /* JADX WARN: Removed duplicated region for block: B:33:0x006f  */
-    @Override // gp4
+    @Override // fp4
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -24,7 +24,7 @@ public final class y93 implements gp4 {
         int i;
         Object g;
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         sz2 sz2Var = sz2.a;
         Object obj2 = this.b;
         switch (b) {
@@ -37,27 +37,27 @@ public final class y93 implements gp4 {
                         Object obj3 = x93Var.a;
                         i = x93Var.b;
                         if (i != 0) {
-                            k4f.b(obj3);
-                            gp4 gp4Var = (gp4) obj2;
-                            a6b a6bVar = (a6b) obj;
-                            if (a6bVar instanceof ja9) {
-                                throw ((ja9) a6bVar).b;
+                            j4f.b(obj3);
+                            fp4 fp4Var = (fp4) obj2;
+                            z5b z5bVar = (z5b) obj;
+                            if (z5bVar instanceof ia9) {
+                                throw ((ia9) z5bVar).b;
                             }
-                            if (a6bVar instanceof j83) {
-                                Object obj4 = ((j83) a6bVar).b;
+                            if (z5bVar instanceof j83) {
+                                Object obj4 = ((j83) z5bVar).b;
                                 x93Var.b = 1;
-                                return gp4Var.c(obj4, x93Var) == sz2Var ? sz2Var : gfcVar;
+                                return fp4Var.c(obj4, x93Var) == sz2Var ? sz2Var : ffcVar;
                             }
-                            if (!(a6bVar instanceof nk4 ? true : a6bVar instanceof oec)) {
+                            if (!(z5bVar instanceof mk4 ? true : z5bVar instanceof nec)) {
                                 throw new pr2();
                             }
-                            knb.g("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                            jnb.g("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
                         } else {
                             if (i == 1) {
-                                k4f.b(obj3);
-                                return gfcVar;
+                                j4f.b(obj3);
+                                return ffcVar;
                             }
-                            knb.g("call to 'resume' before 'invoke' with coroutine");
+                            jnb.g("call to 'resume' before 'invoke' with coroutine");
                         }
                         return null;
                     }
@@ -70,18 +70,18 @@ public final class y93 implements gp4 {
                 return null;
             case 1:
                 na3 na3Var = (na3) obj2;
-                return ((na3Var.h.s() instanceof nk4) || (g = na3Var.g(true, wy2Var)) != sz2Var) ? gfcVar : g;
+                return ((na3Var.h.s() instanceof mk4) || (g = na3Var.g(true, wy2Var)) != sz2Var) ? ffcVar : g;
             default:
-                bfa bfaVar = (bfa) obj;
-                npa npaVar = (npa) obj2;
-                bfaVar.getClass();
-                npaVar.h = bfaVar;
-                if (npaVar.j) {
-                    npaVar.j = false;
-                    npaVar.b();
+                afa afaVar = (afa) obj;
+                mpa mpaVar = (mpa) obj2;
+                afaVar.getClass();
+                mpaVar.h = afaVar;
+                if (mpaVar.j) {
+                    mpaVar.j = false;
+                    mpaVar.b();
                 }
-                Object e = npaVar.e(bfaVar.a.a, kpa.a, wy2Var);
-                return e == sz2Var ? e : gfcVar;
+                Object e = mpaVar.e(afaVar.a.a, jpa.a, wy2Var);
+                return e == sz2Var ? e : ffcVar;
         }
     }
 }

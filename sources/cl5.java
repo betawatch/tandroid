@@ -2,20 +2,26 @@
 
 import android.net.Uri;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class cl5 {
     public final Uri a;
-    public final dr4 b;
+    public final cr4 b;
     public final String c;
     public final String d;
     public final String e;
+    public final String f;
+    public final String g;
+    public final String h;
 
-    public cl5(Uri uri, dr4 dr4Var, String str, String str2, String str3) {
+    public cl5(Uri uri, cr4 cr4Var, String str, String str2, String str3, String str4, String str5, String str6) {
         this.a = uri;
-        this.b = dr4Var;
+        this.b = cr4Var;
         this.c = str;
         this.d = str2;
         this.e = str3;
+        this.f = str4;
+        this.g = str5;
+        this.h = str6;
     }
 }

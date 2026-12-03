@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nd3 extends xte implements Map {
+public final class nd3 extends wte implements Map {
     public final Map b;
 
     public nd3(Map map) {
@@ -26,36 +26,36 @@ public final class nd3 extends xte implements Map {
 
     @Override // java.util.Map
     public final boolean containsValue(Object obj) {
-        qo6 qo6Var = new qo6(entrySet().iterator());
+        po6 po6Var = new po6(entrySet().iterator());
         if (obj == null) {
-            while (qo6Var.hasNext()) {
-                if (qo6Var.next() == null) {
+            while (po6Var.hasNext()) {
+                if (po6Var.next() == null) {
                     return true;
                 }
             }
             return false;
         }
-        while (qo6Var.hasNext()) {
-            if (obj.equals(qo6Var.next())) {
+        while (po6Var.hasNext()) {
+            if (obj.equals(po6Var.next())) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // xte
+    @Override // wte
     public final Object d() {
         return this.b;
     }
 
     @Override // java.util.Map
     public final Set entrySet() {
-        return m5f.b(this.b.entrySet(), new md3((byte) 0));
+        return l5f.b(this.b.entrySet(), new md3((byte) 0));
     }
 
     @Override // java.util.Map
     public final boolean equals(Object obj) {
-        return obj != null && uze.b(this, obj);
+        return obj != null && tze.b(this, obj);
     }
 
     @Override // java.util.Map
@@ -68,7 +68,7 @@ public final class nd3 extends xte implements Map {
 
     @Override // java.util.Map
     public final int hashCode() {
-        return m5f.c(entrySet());
+        return l5f.c(entrySet());
     }
 
     @Override // java.util.Map
@@ -79,7 +79,7 @@ public final class nd3 extends xte implements Map {
 
     @Override // java.util.Map
     public final Set keySet() {
-        return m5f.b(this.b.keySet(), new md3((byte) 1));
+        return l5f.b(this.b.keySet(), new md3((byte) 1));
     }
 
     @Override // java.util.Map

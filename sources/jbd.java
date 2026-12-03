@@ -1,24 +1,32 @@
 // default package
 
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jbd {
-    static {
-        String[] strArr = {"TestSessionManager"};
-        if (strArr.length != 0) {
-            StringBuilder sb = new StringBuilder();
-            sb.append('[');
-            for (String str : strArr) {
-                if (sb.length() > 1) {
-                    sb.append(",");
-                }
-                sb.append(str);
-            }
-            sb.append("] ");
-        }
-        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
-        }
+public final class jbd extends c4 {
+    public static final Parcelable.Creator<jbd> CREATOR = new i17((byte) 22);
+    public final int a;
+    public final String b;
+    public final int c;
+
+    public jbd(int i, int i2, String str) {
+        str.getClass();
+        this.a = i;
+        this.b = str;
+        this.c = i2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.getClass();
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.l(parcel, 2, this.b);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        v4f.s(parcel, r);
     }
 }

@@ -1,80 +1,61 @@
 // default package
 
-import java.util.ListIterator;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ond extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final znd d;
+public final class ond implements Iterator {
+    public final /* synthetic */ byte a;
+    public Iterator b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ond(znd zndVar, int i) {
-        super((byte) 8);
-        int size = zndVar.size();
-        if (i < 0 || i > size) {
-            xt3.g(agf.c(i, size, "index"));
-            throw null;
+    public ond(Iterator it, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                it.getClass();
+                this.b = it;
+                break;
+            default:
+                it.getClass();
+                this.b = it;
+                break;
         }
-        this.b = size;
-        this.c = i;
-        this.d = zndVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
+    @Override // java.util.Iterator
     public final boolean hasNext() {
-        return this.c < this.b;
+        switch (this.a) {
+        }
+        return this.b.hasNext();
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
+    @Override // java.util.Iterator
     public final Object next() {
-        if (!hasNext()) {
-            v95.m();
-            return null;
+        switch (this.a) {
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+        return (String) this.b.next();
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            v95.m();
-            return null;
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                this.b.remove();
+                return;
+            case 1:
+                this.b.remove();
+                return;
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    public ond(lsf lsfVar) {
+        this.a = (byte) 4;
+        this.b = lsfVar.a.iterator();
     }
 }

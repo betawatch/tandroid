@@ -1,39 +1,37 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
+import j$.util.DesugarCollections;
+import java.util.HashSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class f35 extends FrameLayout {
-    public final LinearLayout a;
-    public float b;
-    public final Rect c;
-    public final Rect d;
-    public final Paint e;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class f35 {
+    public static volatile f35 b;
+    public final HashSet a;
 
-    public f35(Context context) {
-        super(context);
-        this.c = new Rect();
-        this.d = new Rect();
-        this.e = new Paint(1);
-        setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
-        LinearLayout linearLayout = new LinearLayout(context);
-        this.a = linearLayout;
-        linearLayout.setOrientation(0);
-        addView(linearLayout, tye.c(-1.0f, -1));
+    public f35(byte b2) {
+        switch (b2) {
+            case 1:
+                this.a = new HashSet();
+                break;
+            default:
+                this.a = new HashSet();
+                break;
+        }
     }
 
-    public void setLensVisibility(float f) {
-        this.b = f;
-        int M = ol.M(f * 7.0f);
-        Rect rect = this.c;
-        Rect rect2 = this.d;
-        rect2.set(rect);
-        int i = -M;
-        rect2.inset(i, i);
+    public final void a(se9 se9Var) {
+        for (int i = 0; i < se9Var.d; i++) {
+            this.a.add(new tea(((Integer) se9Var.get(i)).intValue()));
+        }
+    }
+
+    public final Set b() {
+        Set unmodifiableSet;
+        synchronized (this.a) {
+            unmodifiableSet = DesugarCollections.unmodifiableSet(this.a);
+        }
+        return unmodifiableSet;
     }
 }

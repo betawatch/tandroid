@@ -16,9 +16,9 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ps2 implements f2d {
+public abstract class ps2 implements e2d {
     public final Object a;
     public final Object b;
     public final Object c;
@@ -28,7 +28,7 @@ public abstract class ps2 implements f2d {
             case 1:
                 this.b = new AtomicInteger(0);
                 this.c = new AtomicBoolean(false);
-                this.a = new qk4((byte) 13);
+                this.a = new pk4((byte) 13);
                 break;
             case 2:
                 this.a = new Paint(2);
@@ -37,20 +37,20 @@ public abstract class ps2 implements f2d {
                 break;
             default:
                 this.a = new Paint(2);
-                this.b = new dia(Shader.TileMode.REPEAT);
+                this.b = new cia(Shader.TileMode.REPEAT);
                 this.c = new float[4];
                 break;
         }
     }
 
     public final Task a(final Executor executor, final Callable callable, final CancellationToken cancellationToken) {
-        v2f.k(((AtomicInteger) this.b).get() > 0);
+        u2f.k(((AtomicInteger) this.b).get() > 0);
         if (cancellationToken.isCancellationRequested()) {
             return Tasks.forCanceled();
         }
         final CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(cancellationTokenSource.getToken());
-        ((qk4) this.a).L(new Runnable() { // from class: eef
+        ((pk4) this.a).L(new Runnable() { // from class: def
             @Override // java.lang.Runnable
             public final void run() {
                 Callable callable2 = callable;
@@ -81,7 +81,7 @@ public abstract class ps2 implements f2d {
                             taskCompletionSource2.setResult(call);
                         }
                     } catch (RuntimeException e) {
-                        throw new qk7("Internal error has occurred when executing ML Kit tasks", e);
+                        throw new pk7("Internal error has occurred when executing ML Kit tasks", e);
                     }
                 } catch (Exception e2) {
                     if (cancellationToken2.isCancellationRequested()) {
@@ -91,7 +91,7 @@ public abstract class ps2 implements f2d {
                     }
                 }
             }
-        }, new Executor() { // from class: mbf
+        }, new Executor() { // from class: lbf
             @Override // java.util.concurrent.Executor
             public final void execute(Runnable runnable) {
                 try {
@@ -109,22 +109,22 @@ public abstract class ps2 implements f2d {
         return taskCompletionSource.getTask();
     }
 
-    public final void b(Canvas canvas, Bitmap bitmap, t1d t1dVar) {
+    public final void b(Canvas canvas, Bitmap bitmap, s1d s1dVar) {
         Paint paint = (Paint) this.c;
         paint.setShader(null);
         paint.setColor(-16777216);
-        paint.setAlpha(t1dVar.a);
-        RectF rectF = t1dVar.b;
-        float f = t1dVar.e;
+        paint.setAlpha(s1dVar.a);
+        RectF rectF = s1dVar.b;
+        float f = s1dVar.e;
         float width = bitmap.getWidth() * f;
         float height = bitmap.getHeight() * f;
-        int floor = (int) Math.floor((rectF.left - t1dVar.f) / width);
-        int ceil = (int) Math.ceil((rectF.right - t1dVar.f) / width);
-        int ceil2 = (int) Math.ceil((rectF.bottom - t1dVar.g) / height);
-        for (int floor2 = (int) Math.floor((rectF.top - t1dVar.g) / height); floor2 < ceil2; floor2++) {
+        int floor = (int) Math.floor((rectF.left - s1dVar.f) / width);
+        int ceil = (int) Math.ceil((rectF.right - s1dVar.f) / width);
+        int ceil2 = (int) Math.ceil((rectF.bottom - s1dVar.g) / height);
+        for (int floor2 = (int) Math.floor((rectF.top - s1dVar.g) / height); floor2 < ceil2; floor2++) {
             for (int i = floor; i < ceil; i++) {
                 canvas.save();
-                canvas.translate((i * width) + t1dVar.f, (floor2 * height) + t1dVar.g);
+                canvas.translate((i * width) + s1dVar.f, (floor2 * height) + s1dVar.g);
                 canvas.scale(f, f);
                 canvas.drawBitmap(bitmap, 0.0f, 0.0f, paint);
                 canvas.restore();
@@ -132,42 +132,42 @@ public abstract class ps2 implements f2d {
         }
     }
 
-    public final void c(Canvas canvas, t1d t1dVar) {
-        int i = t1dVar.a;
+    public final void c(Canvas canvas, s1d s1dVar) {
+        int i = s1dVar.a;
         Paint paint = (Paint) this.a;
         if (i >= 255) {
             paint.setXfermode(ts2.a);
-            paint.setAlpha(es7.d4);
+            paint.setAlpha(ds7.d4);
         } else {
             paint.setXfermode(null);
-            paint.setAlpha(t1dVar.a);
+            paint.setAlpha(s1dVar.a);
         }
-        canvas.drawRect(t1dVar.b, paint);
+        canvas.drawRect(s1dVar.b, paint);
     }
 
     public abstract void d();
 
     public abstract void e();
 
-    public final boolean f(Bitmap bitmap, t1d t1dVar) {
-        dia diaVar = (dia) this.b;
-        boolean c = diaVar.c(bitmap);
-        diaVar.d.setLocalMatrix(t1dVar.d);
-        Matrix matrix = t1dVar.d;
+    public final boolean f(Bitmap bitmap, s1d s1dVar) {
+        cia ciaVar = (cia) this.b;
+        boolean c = ciaVar.c(bitmap);
+        ciaVar.d.setLocalMatrix(s1dVar.d);
+        Matrix matrix = s1dVar.d;
         float[] fArr = (float[]) this.c;
-        dia.d(matrix, fArr);
+        cia.d(matrix, fArr);
         boolean z = false;
-        if (dia.a(fArr[0]) && dia.a(fArr[1])) {
+        if (cia.a(fArr[0]) && cia.a(fArr[1])) {
             z = true;
         }
-        diaVar.b(z);
+        ciaVar.b(z);
         return c;
     }
 
     public final void g(Executor executor) {
-        v2f.k(((AtomicInteger) this.b).get() > 0);
+        u2f.k(((AtomicInteger) this.b).get() > 0);
         TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        ((qk4) this.a).L(new dxd(this, taskCompletionSource, (byte) 19), executor);
+        ((pk4) this.a).L(new cxd(this, taskCompletionSource, (byte) 19), executor);
         taskCompletionSource.getTask();
     }
 }

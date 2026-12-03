@@ -1,41 +1,58 @@
 // default package
 
-import java.io.BufferedOutputStream;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class n5d extends BufferedOutputStream {
-    public final void a(m5d m5dVar) {
-        byte[] bArr;
-        write((m5dVar.a ? 128 : 0) | (m5dVar.b ? 64 : 0) | (m5dVar.c ? 32 : 0) | (m5dVar.d ? 16 : 0) | (m5dVar.e & 15));
-        byte[] bArr2 = m5dVar.g;
-        int length = bArr2 == null ? 0 : bArr2.length;
-        write(length <= 125 ? length | 128 : length <= 65535 ? es7.c4 : 255);
-        byte[] bArr3 = m5dVar.g;
-        int length2 = bArr3 == null ? 0 : bArr3.length;
-        if (length2 > 125) {
-            if (length2 <= 65535) {
-                bArr = new byte[]{(byte) ((length2 >> 8) & es7.d4), (byte) (length2 & es7.d4)};
-            } else {
-                bArr = new byte[8];
-                for (int i = 7; i >= 0; i--) {
-                    bArr[i] = (byte) (length2 & es7.d4);
-                    length2 >>>= 8;
+public abstract class n5d extends Thread {
+    public final h5d a;
+
+    public n5d(String str, h5d h5dVar, int i) {
+        super(str);
+        this.a = h5dVar;
+    }
+
+    public abstract void a();
+
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        pk4 pk4Var = this.a.d;
+        int i = 0;
+        if (pk4Var != null) {
+            ArrayList arrayList = (ArrayList) pk4Var.u();
+            int size = arrayList.size();
+            int i2 = 0;
+            while (i2 < size) {
+                Object obj = arrayList.get(i2);
+                i2++;
+                k75 k75Var = (k75) obj;
+                try {
+                    try {
+                        k75Var.getClass();
+                    } catch (Throwable unused) {
+                        k75Var.getClass();
+                    }
+                } catch (Throwable unused2) {
                 }
             }
-            write(bArr);
         }
-        byte[] bArr4 = new byte[4];
-        nk7.a.nextBytes(bArr4);
-        write(bArr4);
-        byte[] bArr5 = m5dVar.g;
-        if (bArr5 == null) {
-            return;
+        a();
+        if (pk4Var != null) {
+            ArrayList arrayList2 = (ArrayList) pk4Var.u();
+            int size2 = arrayList2.size();
+            while (i < size2) {
+                Object obj2 = arrayList2.get(i);
+                i++;
+                k75 k75Var2 = (k75) obj2;
+                try {
+                    try {
+                        k75Var2.getClass();
+                    } catch (Throwable unused3) {
+                        k75Var2.getClass();
+                    }
+                } catch (Throwable unused4) {
+                }
+            }
         }
-        byte[] bArr6 = new byte[bArr5.length];
-        for (int i2 = 0; i2 < bArr5.length; i2++) {
-            bArr6[i2] = (byte) ((bArr5[i2] ^ bArr4[i2 % 4]) & es7.d4);
-        }
-        write(bArr6);
     }
 }

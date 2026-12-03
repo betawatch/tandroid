@@ -1,85 +1,184 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.SurfaceTexture;
-import android.view.TextureView;
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class tj8 extends TextureView implements TextureView.SurfaceTextureListener {
-    public SurfaceTexture a;
-    public TextureView.SurfaceTextureListener b;
-    public Runnable c;
-    public long d;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public abstract class tj8 extends View {
+    public Bitmap a;
+    public final Paint b;
+    public final Paint c;
+    public final Paint d;
+    public float e;
+    public float f;
+    private Path h;
+    public final Rect n;
+    public final RectF r;
+    public int s;
+    public boolean w;
+    public lv2 x;
+    public float y;
 
-    public tj8(Activity activity) {
-        super(activity);
-        setOpaque(false);
-        super.setSurfaceTextureListener(this);
+    public tj8(Context context, Bitmap bitmap) {
+        super(context);
+        Paint paint = new Paint(1);
+        this.b = paint;
+        Paint paint2 = new Paint(1);
+        this.c = paint2;
+        Paint paint3 = new Paint(1);
+        this.d = paint3;
+        this.e = 0.5f;
+        this.f = 0.5f;
+        this.h = new Path();
+        this.n = new Rect();
+        this.r = new RectF();
+        this.a = bitmap;
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint.setStrokeWidth(ol.M(4.0f));
+        paint.setColor(-1);
+        paint2.setStyle(style);
+        paint2.setStrokeWidth(ol.M(1.0f));
+        paint2.setColor(-1711276033);
+        paint3.setStyle(style);
+        paint3.setStrokeWidth(ol.M(12.0f));
     }
 
-    @Override // android.view.TextureView, android.view.View
-    public final void onAttachedToWindow() {
-        if (this.a != null) {
-            SurfaceTexture surfaceTexture = getSurfaceTexture();
-            SurfaceTexture surfaceTexture2 = this.a;
-            if (surfaceTexture != surfaceTexture2) {
-                setSurfaceTexture(surfaceTexture2);
+    public final void a(boolean z) {
+        if (this.w) {
+            return;
+        }
+        this.w = true;
+        ValueAnimator duration = ValueAnimator.ofFloat(1.0f, 0.0f).setDuration(150L);
+        duration.setInterpolator(j63.f);
+        duration.addUpdateListener(new lt7(this, (byte) 13));
+        duration.addListener(new zh4((byte) 22, this, z));
+        duration.start();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        ((zn2) this).E.n1.e();
+        this.a.recycle();
+        this.a = null;
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        float min = Math.min(getWidth(), getHeight()) * 0.2f;
+        float width = this.e * getWidth();
+        float height = this.f * getHeight();
+        int round = Math.round(this.e * this.a.getWidth());
+        int round2 = Math.round(this.f * this.a.getHeight());
+        int pixel = this.a.getPixel(Utilities.j(round, r5.getWidth() - 1, 0), Utilities.j(round2, this.a.getHeight() - 1, 0));
+        this.s = pixel;
+        Paint paint = this.d;
+        paint.setColor(pixel);
+        float f = this.y;
+        if (f == 0.0f || f == 1.0f) {
+            canvas.save();
+        } else {
+            RectF rectF = ol.P;
+            rectF.set(width - min, height - min, width + min, height + min);
+            canvas.saveLayerAlpha(rectF, (int) (this.y * 255.0f), 31);
+        }
+        float f2 = (this.y * 0.5f) + 0.5f;
+        canvas.scale(f2, f2, width, height);
+        this.h.rewind();
+        Path path = this.h;
+        Path.Direction direction = Path.Direction.CW;
+        path.addCircle(width, height, min, direction);
+        canvas.clipPath(this.h);
+        Rect rect = this.n;
+        rect.set(round - 4, round2 - 4, round + 4, round2 + 4);
+        RectF rectF2 = this.r;
+        rectF2.set(width - min, height - min, width + min, height + min);
+        canvas.drawBitmap(this.a, rect, rectF2, (Paint) null);
+        float strokeWidth = min - (paint.getStrokeWidth() / 2.0f);
+        canvas.drawCircle(width, height, strokeWidth, paint);
+        float strokeWidth2 = strokeWidth - (paint.getStrokeWidth() / 2.0f);
+        Paint paint2 = this.b;
+        float strokeWidth3 = strokeWidth2 - (paint2.getStrokeWidth() / 2.0f);
+        canvas.drawCircle(width, height, strokeWidth3, paint2);
+        float strokeWidth4 = strokeWidth3 - (paint2.getStrokeWidth() / 2.0f);
+        this.h.rewind();
+        this.h.addCircle(width, height, strokeWidth4, direction);
+        canvas.clipPath(this.h);
+        float f3 = (strokeWidth4 * 2.0f) / 8.0f;
+        this.h.rewind();
+        float f4 = -3.5f;
+        for (float f5 = -3.5f; f5 < 4.5f; f5 += 1.0f) {
+            float f6 = (f5 * f3) + width;
+            this.h.moveTo(f6, height - strokeWidth4);
+            this.h.lineTo(f6, height + strokeWidth4);
+        }
+        while (true) {
+            Path path2 = this.h;
+            if (f4 >= 4.5f) {
+                canvas.drawPath(path2, this.c);
+                float f7 = f3 / 2.0f;
+                rectF2.set(width - f7, height - f7, width + f7, height + f7);
+                canvas.drawRoundRect(rectF2, ol.M(1.0f), ol.M(1.0f), paint2);
+                canvas.restore();
+                return;
             }
-        }
-        super.onAttachedToWindow();
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
-        this.a = surfaceTexture;
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
+            float f8 = (f4 * f3) + height;
+            path2.moveTo(width - strokeWidth4, f8);
+            this.h.lineTo(width + strokeWidth4, f8);
+            f4 += 1.0f;
         }
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
-        if (surfaceTexture == this.a) {
-            post(new d78(this, surfaceTexture, (byte) 19));
-            return false;
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (i == 0 || i2 == 0 || i3 == 0 || i4 == 0 || !isLaidOut()) {
+            return;
         }
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
+        this.e = (i3 * this.e) / i;
+        this.f = (i4 * this.f) / i2;
     }
 
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        int actionMasked = motionEvent.getActionMasked();
+        if (actionMasked == 0) {
+            this.e = motionEvent.getX() / getWidth();
+            this.f = motionEvent.getY() / getHeight();
+            invalidate();
+            getParent().requestDisallowInterceptTouchEvent(true);
+            return true;
         }
-    }
-
-    @Override // android.view.TextureView.SurfaceTextureListener
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
-        if (surfaceTextureListener != null) {
-            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
+        if (actionMasked == 1) {
+            a(true);
+            return true;
         }
-        if (this.c != null) {
-            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
-                Runnable runnable = this.c;
-                this.c = null;
-                runnable.run();
+        if (actionMasked != 2) {
+            if (actionMasked != 3) {
+                return true;
             }
+            a(false);
+            return true;
         }
+        this.e = motionEvent.getX() / getWidth();
+        this.f = motionEvent.getY() / getHeight();
+        invalidate();
+        return true;
     }
 
-    public void setFirstFrameCallback(Runnable runnable) {
-        this.c = runnable;
-        SurfaceTexture surfaceTexture = this.a;
-        this.d = surfaceTexture != null ? surfaceTexture.getTimestamp() : 0L;
-    }
-
-    @Override // android.view.TextureView
-    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
-        this.b = surfaceTextureListener;
+    public void setColorListener(lv2 lv2Var) {
+        this.x = lv2Var;
     }
 }

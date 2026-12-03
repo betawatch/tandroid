@@ -1,12 +1,32 @@
 // default package
 
-import android.view.MenuItem;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ro4 implements MenuItem.OnMenuItemClickListener {
-    @Override // android.view.MenuItem.OnMenuItemClickListener
-    public final boolean onMenuItemClick(MenuItem menuItem) {
-        return false;
+public final /* synthetic */ class ro4 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ bp4 b;
+
+    public /* synthetic */ ro4(bp4 bp4Var, byte b) {
+        this.a = b;
+        this.b = bp4Var;
+    }
+
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        bp4 bp4Var = this.b;
+        switch (b) {
+            case 0:
+                bp4Var.f();
+                break;
+            case 1:
+                bp4Var.f();
+                break;
+            default:
+                bp4Var.f();
+                break;
+        }
     }
 }

@@ -1,40 +1,32 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mk6 implements RequestDelegate {
+public final /* synthetic */ class mk6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vk6 b;
-    public final /* synthetic */ Bundle c;
+    public final /* synthetic */ uk6 b;
+    public final /* synthetic */ int c;
 
-    public /* synthetic */ mk6(vk6 vk6Var, Bundle bundle, byte b) {
+    public /* synthetic */ mk6(uk6 uk6Var, int i, byte b) {
         this.a = b;
-        this.b = vk6Var;
-        this.c = bundle;
+        this.b = uk6Var;
+        this.c = i;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
-        switch (this.a) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = this.c;
+        uk6 uk6Var = this.b;
+        switch (b) {
             case 0:
-                vk6 vk6Var = this.b;
-                if (tLObject == null) {
-                    if (tL_error != null && tL_error.text != null) {
-                        ol.d3(new x96(vk6Var, tL_error, (byte) 19));
-                        break;
-                    }
-                } else {
-                    ol.d3(new pw5(vk6Var, this.c, tLObject, (byte) 27));
-                    break;
-                }
+                ol.d3(new mk6(uk6Var, i, (byte) 1));
+                break;
+            case 1:
+                uk6Var.z(i);
                 break;
             default:
-                ol.d3(new z95(this.b, tL_error, this.c, tLObject, (byte) 18));
+                uk6Var.f.f[i].E(1.0f);
                 break;
         }
     }

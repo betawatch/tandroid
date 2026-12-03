@@ -20,13 +20,13 @@ import android.view.ViewConfiguration;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class mg0 extends View implements ul1 {
     public static final boolean B1;
     public static final boolean C1;
-    public static final ya4 D1;
-    public x8c A0;
+    public static final xa4 D1;
+    public w8c A0;
     public final int B0;
     public final int C0;
     public float D0;
@@ -68,7 +68,7 @@ public abstract class mg0 extends View implements ul1 {
     public float V0;
     public final Rect W;
     public float W0;
-    public final stb X0;
+    public final rtb X0;
     public int Y0;
     public int Z0;
     public lg0 a;
@@ -112,7 +112,7 @@ public abstract class mg0 extends View implements ul1 {
     public int s;
     public boolean s0;
     public int t0;
-    public n66 u0;
+    public m66 u0;
     public boolean v0;
     public float w;
     public float w0;
@@ -141,12 +141,12 @@ public abstract class mg0 extends View implements ul1 {
     static {
         B1 = Build.VERSION.SDK_INT < 28;
         C1 = true;
-        D1 = new ya4((byte) 1);
+        D1 = new xa4((byte) 1);
     }
 
     /* JADX WARN: Type inference failed for: r1v10, types: [hg0] */
     /* JADX WARN: Type inference failed for: r1v9, types: [hg0] */
-    public mg0(Context context, stb stbVar) {
+    public mg0(Context context, rtb rtbVar) {
         super(context);
         this.b = new ArrayList(10);
         this.c = new ArrayList(25);
@@ -255,7 +255,7 @@ public abstract class mg0 extends View implements ul1 {
         arrayList.add(rect);
         this.c1 = 0L;
         this.j1 = false;
-        this.X0 = stbVar;
+        this.X0 = rtbVar;
         t();
         this.B0 = ViewConfiguration.get(context).getScaledTouchSlop();
     }
@@ -389,9 +389,9 @@ public abstract class mg0 extends View implements ul1 {
                 kg0 kg0Var = this.R0;
                 if (kg0Var != null) {
                     getSelectedDate();
-                    z6b z6bVar = (z6b) ((xoa) kg0Var).b;
-                    z6bVar.f();
-                    z6bVar.b.u0.d(false, false);
+                    y6b y6bVar = (y6b) ((woa) kg0Var).b;
+                    y6bVar.f();
+                    y6bVar.b.u0.d(false, false);
                 }
                 B();
                 invalidate();
@@ -523,7 +523,7 @@ public abstract class mg0 extends View implements ul1 {
                 this.x = f7;
                 arrayList.clear();
                 arrayList.add(f);
-                f.f = es7.d4;
+                f.f = ds7.d4;
                 return;
             }
             arrayList.add(f);
@@ -593,23 +593,23 @@ public abstract class mg0 extends View implements ul1 {
     }
 
     public final void G() {
-        int i = this.y0 ? xtb.Qj : xtb.Pj;
-        stb stbVar = this.X0;
-        int v0 = xtb.v0(i, stbVar);
+        int i = this.y0 ? wtb.Qj : wtb.Pj;
+        rtb rtbVar = this.X0;
+        int v0 = wtb.v0(i, rtbVar);
         this.O.setColor(v0);
-        this.P.setColor(xtb.v0(this.y0 ? xtb.Qj : xtb.Pj, stbVar));
-        int v02 = xtb.v0(xtb.Pj, stbVar);
+        this.P.setColor(wtb.v0(this.y0 ? wtb.Qj : wtb.Pj, rtbVar));
+        int v02 = wtb.v0(wtb.Pj, rtbVar);
         this.Q.setColor(v02);
-        int v03 = xtb.v0(xtb.Rj, stbVar);
+        int v03 = wtb.v0(wtb.Rj, rtbVar);
         Paint paint = this.M;
         paint.setColor(v03);
-        int v04 = xtb.v0(xtb.Sj, stbVar);
+        int v04 = wtb.v0(wtb.Sj, rtbVar);
         Paint paint2 = this.N;
         paint2.setColor(v04);
-        this.R.setColor(xtb.v0(xtb.Uj, stbVar));
-        this.S.setColor(xtb.v0(xtb.Tj, stbVar));
-        this.T.setColor(xtb.v0(xtb.d6, stbVar));
-        this.U.setColor(xtb.v0(xtb.Vj, stbVar));
+        this.R.setColor(wtb.v0(wtb.Uj, rtbVar));
+        this.S.setColor(wtb.v0(wtb.Tj, rtbVar));
+        this.T.setColor(wtb.v0(wtb.d6, rtbVar));
+        this.U.setColor(wtb.v0(wtb.Vj, rtbVar));
         this.u0.b();
         this.n = paint.getAlpha();
         this.r = paint2.getAlpha();
@@ -621,7 +621,7 @@ public abstract class mg0 extends View implements ul1 {
         while (i2 < size) {
             Object obj = arrayList.get(i2);
             i2++;
-            ((m86) obj).a();
+            ((l86) obj).a();
         }
         if (this.v0) {
             int i3 = this.t0;
@@ -676,12 +676,12 @@ public abstract class mg0 extends View implements ul1 {
                         double d = highestOneBit;
                         double d2 = 0.2d * d;
                         nl1 nl1Var3 = new nl1(highestOneBit, (int) (d + d2), (int) (d - d2));
-                        nl1Var3.d = es7.d4;
+                        nl1Var3.d = ds7.d4;
                         nl1 nl1Var4 = this.j0;
                         ArrayList arrayList = this.c;
                         if (nl1Var4 == null) {
                             this.j0 = nl1Var3;
-                            nl1Var3.d = es7.d4;
+                            nl1Var3.d = ds7.d4;
                             arrayList.add(nl1Var3);
                             return;
                         }
@@ -737,9 +737,9 @@ public abstract class mg0 extends View implements ul1 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                m86 m86Var = (m86) obj;
-                boolean z = m86Var.n;
-                ol1 ol1Var = m86Var.a;
+                l86 l86Var = (l86) obj;
+                boolean z = l86Var.n;
+                ol1 ol1Var = l86Var.a;
                 if (z) {
                     long j3 = ol1Var.e;
                     if (j3 > j2) {
@@ -814,8 +814,8 @@ public abstract class mg0 extends View implements ul1 {
         return new sl1(j, j2, this.Q0, this.i0.h, i, this.O, this.P);
     }
 
-    public n66 g() {
-        return new n66(getContext(), this.X0);
+    public m66 g() {
+        return new m66(getContext(), this.X0);
     }
 
     public long getEndDate() {
@@ -850,7 +850,7 @@ public abstract class mg0 extends View implements ul1 {
         return this.i0.a[this.G];
     }
 
-    public m86 h(ol1 ol1Var) {
+    public l86 h(ol1 ol1Var) {
         return new jf0(ol1Var, this.X0);
     }
 
@@ -945,13 +945,13 @@ public abstract class mg0 extends View implements ul1 {
                                 c = c2;
                                 TextPaint textPaint = this.Q;
                                 if (f7 < f9) {
-                                    textPaint.setAlpha((int) (i2 * jg4.x(f9, f7, f9, f) * this.h * f2));
+                                    textPaint.setAlpha((int) (i2 * ig4.x(f9, f7, f9, f) * this.h * f2));
                                     i = i12;
                                 } else {
                                     i = i12;
                                     float f10 = this.h;
                                     if (f7 > f8) {
-                                        textPaint.setAlpha((int) utb.C(i2, jg4.x(f7, f8, f4, f), f10, f2));
+                                        textPaint.setAlpha((int) ttb.C(i2, ig4.x(f7, f8, f4, f), f10, f2));
                                     } else {
                                         textPaint.setAlpha((int) (i2 * f10 * f2));
                                     }
@@ -1019,17 +1019,17 @@ public abstract class mg0 extends View implements ul1 {
         int i2 = 2;
         int i3 = 1;
         if (b == 2) {
-            x8c x8cVar = this.A0;
-            float f16 = x8cVar.f;
+            w8c w8cVar = this.A0;
+            float f16 = w8cVar.f;
             f = f16 > 0.5f ? 0.0f : 1.0f - (f16 * 2.0f);
-            canvas.scale((f16 * 2.0f) + 1.0f, 1.0f, x8cVar.d, x8cVar.e);
+            canvas.scale((f16 * 2.0f) + 1.0f, 1.0f, w8cVar.d, w8cVar.e);
         } else if (b == 1) {
             float f17 = this.A0.f;
             f = f17 < 0.3f ? 0.0f : f17;
             canvas.save();
-            x8c x8cVar2 = this.A0;
-            float f18 = x8cVar2.f;
-            canvas.scale(f18, f18, x8cVar2.d, x8cVar2.e);
+            w8c w8cVar2 = this.A0;
+            float f18 = w8cVar2.f;
+            canvas.scale(f18, f18, w8cVar2.d, w8cVar2.e);
         } else {
             f = b == 3 ? this.A0.f : 1.0f;
         }
@@ -1041,14 +1041,14 @@ public abstract class mg0 extends View implements ul1 {
                 canvas.restore();
                 return;
             }
-            m86 m86Var = (m86) arrayList.get(i5);
-            boolean z2 = m86Var.n;
-            float[] fArr = m86Var.k;
+            l86 l86Var = (l86) arrayList.get(i5);
+            boolean z2 = l86Var.n;
+            float[] fArr = l86Var.k;
             float f19 = f14;
-            Paint paint2 = m86Var.c;
-            if (z2 || m86Var.o != f15) {
-                long[] jArr = m86Var.a.a;
-                m86Var.f.reset();
+            Paint paint2 = l86Var.c;
+            if (z2 || l86Var.o != f15) {
+                long[] jArr = l86Var.a.a;
+                l86Var.f.reset();
                 float[] fArr2 = ((tr3) this.i0).b;
                 int i6 = ((int) (f12 / (fArr2.length < i2 ? 1.0f : fArr2[i3] * f11))) + i3;
                 int max = Math.max(i4, this.G - i6);
@@ -1076,7 +1076,7 @@ public abstract class mg0 extends View implements ul1 {
                         float f23 = (f21 - f22) / (this.w - f22);
                         float strokeWidth = paint3.getStrokeWidth() / f19;
                         f7 = f12;
-                        float B = ny6.B((getMeasuredHeight() - this.s) - o1, strokeWidth, f23, (getMeasuredHeight() - this.s) - strokeWidth);
+                        float B = my6.B((getMeasuredHeight() - this.s) - o1, strokeWidth, f23, (getMeasuredHeight() - this.s) - strokeWidth);
                         if (z) {
                             int i8 = i7 + 1;
                             if (i7 == 0) {
@@ -1092,7 +1092,7 @@ public abstract class mg0 extends View implements ul1 {
                                 fArr[i9] = B;
                             }
                         } else {
-                            Path path = m86Var.f;
+                            Path path = l86Var.f;
                             if (z3) {
                                 path.moveTo(f20, B);
                                 z3 = false;
@@ -1118,12 +1118,12 @@ public abstract class mg0 extends View implements ul1 {
                     paint = paint4;
                     paint.setStrokeCap(Paint.Cap.ROUND);
                 }
-                paint.setAlpha((int) (m86Var.o * 255.0f * f));
+                paint.setAlpha((int) (l86Var.o * 255.0f * f));
                 if (z) {
                     i = 0;
                     canvas.drawLines(fArr, 0, i7, paint);
                 } else {
-                    canvas.drawPath(m86Var.f, paint);
+                    canvas.drawPath(l86Var.f, paint);
                     i = 0;
                 }
             } else {
@@ -1170,8 +1170,8 @@ public abstract class mg0 extends View implements ul1 {
                 }
                 Paint paint = this.M;
                 paint.setAlpha((int) ((this.n / 255.0f) * sl1Var.f * f2 * f));
-                this.O.setAlpha((int) utb.C(sl1Var.f, this.f, f2, f));
-                this.P.setAlpha((int) utb.C(sl1Var.f, this.f, f2, f));
+                this.O.setAlpha((int) ttb.C(sl1Var.f, this.f, f2, f));
+                this.P.setAlpha((int) ttb.C(sl1Var.f, this.f, f2, f));
                 int measuredHeight = (getMeasuredHeight() - this.s) - o1;
                 for (i = !this.Q0 ? 1 : 0; i < length; i++) {
                     float measuredHeight2 = getMeasuredHeight() - this.s;
@@ -1187,8 +1187,8 @@ public abstract class mg0 extends View implements ul1 {
         }
         Paint paint2 = this.M;
         paint2.setAlpha((int) ((this.n / 255.0f) * sl1Var.f * f2 * f));
-        this.O.setAlpha((int) utb.C(sl1Var.f, this.f, f2, f));
-        this.P.setAlpha((int) utb.C(sl1Var.f, this.f, f2, f));
+        this.O.setAlpha((int) ttb.C(sl1Var.f, this.f, f2, f));
+        this.P.setAlpha((int) ttb.C(sl1Var.f, this.f, f2, f));
         int measuredHeight3 = (getMeasuredHeight() - this.s) - o1;
         while (i < length) {
         }
@@ -1247,11 +1247,11 @@ public abstract class mg0 extends View implements ul1 {
         int i11 = (int) ((vl1Var.l * f4) + f6);
         byte b4 = this.z0;
         if (b4 == 1) {
-            x8c x8cVar = this.A0;
-            int i12 = (int) ((x8cVar.a * f4) + f6);
+            w8c w8cVar = this.A0;
+            int i12 = (int) ((w8cVar.a * f4) + f6);
             b = 1;
-            int i13 = (int) ((f4 * x8cVar.b) + f6);
-            float f7 = 1.0f - x8cVar.f;
+            int i13 = (int) ((f4 * w8cVar.b) + f6);
+            float f7 = 1.0f - w8cVar.f;
             i10 = (int) (((i12 - i10) * f7) + i10);
             i11 = (int) ((f7 * (i13 - i11)) + i11);
         } else {
@@ -1273,9 +1273,9 @@ public abstract class mg0 extends View implements ul1 {
                             if (i15 >= arrayList.size()) {
                                 break;
                             }
-                            m86 m86Var = (m86) arrayList.get(i15);
-                            ValueAnimator valueAnimator2 = m86Var.h;
-                            if ((valueAnimator2 == null || !valueAnimator2.isRunning()) && ((valueAnimator = m86Var.i) == null || !valueAnimator.isRunning())) {
+                            l86 l86Var = (l86) arrayList.get(i15);
+                            ValueAnimator valueAnimator2 = l86Var.h;
+                            if ((valueAnimator2 == null || !valueAnimator2.isRunning()) && ((valueAnimator = l86Var.i) == null || !valueAnimator.isRunning())) {
                                 i15++;
                                 f = f2;
                             }
@@ -1303,9 +1303,9 @@ public abstract class mg0 extends View implements ul1 {
                         byte b6 = this.z0;
                         if (b6 == 2) {
                             float f8 = this.D0;
-                            x8c x8cVar2 = this.A0;
-                            float f9 = (x8cVar2.c * f8) + f6;
-                            paint3.setAlpha((int) ((1.0f - x8cVar2.f) * 255.0f));
+                            w8c w8cVar2 = this.A0;
+                            float f9 = (w8cVar2.c * f8) + f6;
+                            paint3.setAlpha((int) ((1.0f - w8cVar2.f) * 255.0f));
                             canvas.save();
                             paint = paint2;
                             i3 = i6;
@@ -1320,14 +1320,14 @@ public abstract class mg0 extends View implements ul1 {
                             if (b6 == b7) {
                                 float f10 = ((i7 - i9) + i9) >> b7;
                                 float f11 = this.D0;
-                                x8c x8cVar3 = this.A0;
-                                float f12 = x8cVar3.c;
+                                w8c w8cVar3 = this.A0;
+                                float f12 = w8cVar3.c;
                                 float f13 = f11 * f12;
                                 float f14 = f13 + f6;
                                 if (f12 <= 0.5f) {
                                     f13 = (1.0f - f12) * f11;
                                 }
-                                float f15 = f13 * x8cVar3.f;
+                                float f15 = f13 * w8cVar3.f;
                                 canvas.save();
                                 i4 = i14;
                                 canvas.clipRect(f14 - f15, i9, f15 + f14, i7);
@@ -1507,7 +1507,7 @@ public abstract class mg0 extends View implements ul1 {
                                 arrayList2 = arrayList3;
                                 f2 = pl1Var.e;
                             }
-                            float x = dn9.x(j, f2, f4, 1.0f) * (i3 - measuredHeight2);
+                            float x = cn9.x(j, f2, f4, 1.0f) * (i3 - measuredHeight2);
                             fArr[i8] = f;
                             fArr[i8 + 1] = x;
                             int i10 = i8 + 3;
@@ -1570,15 +1570,15 @@ public abstract class mg0 extends View implements ul1 {
             if (i4 >= this.n0) {
                 return;
             }
-            m86 m86Var = (m86) arrayList.get(i4);
-            boolean z = m86Var.n;
-            Paint paint2 = m86Var.d;
-            if (z || m86Var.o != 0.0f) {
-                float f7 = m86Var.a.a[this.t0];
+            l86 l86Var = (l86) arrayList.get(i4);
+            boolean z = l86Var.n;
+            Paint paint2 = l86Var.d;
+            if (z || l86Var.o != 0.0f) {
+                float f7 = l86Var.a.a[this.t0];
                 float f8 = this.x;
                 float measuredHeight = (getMeasuredHeight() - this.s) - (((f7 - f8) / (this.w - f8)) * ((getMeasuredHeight() - this.s) - o1));
-                paint2.setAlpha((int) (m86Var.o * 255.0f * this.w0));
-                int i5 = (int) (m86Var.o * 255.0f * this.w0);
+                paint2.setAlpha((int) (l86Var.o * 255.0f * this.w0));
+                int i5 = (int) (l86Var.o * 255.0f * this.w0);
                 Paint paint3 = this.T;
                 paint3.setAlpha(i5);
                 canvas.drawPoint(f6, measuredHeight, paint2);
@@ -1797,10 +1797,10 @@ public abstract class mg0 extends View implements ul1 {
                     f2 = this.A0.f;
                 }
                 this.M.setAlpha((int) ((this.n / 255.0f) * sl1Var.f * f2 * f));
-                int C = (int) utb.C(sl1Var.f, this.f, f2, f);
+                int C = (int) ttb.C(sl1Var.f, this.f, f2, f);
                 TextPaint textPaint2 = this.O;
                 textPaint2.setAlpha(C);
-                int C2 = (int) utb.C(sl1Var.f, this.f, f2, f);
+                int C2 = (int) ttb.C(sl1Var.f, this.f, f2, f);
                 TextPaint textPaint3 = this.P;
                 textPaint3.setAlpha(C2);
                 int measuredHeight = getMeasuredHeight() - this.s;
@@ -1839,10 +1839,10 @@ public abstract class mg0 extends View implements ul1 {
         if (b != 2) {
         }
         this.M.setAlpha((int) ((this.n / 255.0f) * sl1Var.f * f2 * f));
-        int C3 = (int) utb.C(sl1Var.f, this.f, f2, f);
+        int C3 = (int) ttb.C(sl1Var.f, this.f, f2, f);
         TextPaint textPaint22 = this.O;
         textPaint22.setAlpha(C3);
-        int C22 = (int) utb.C(sl1Var.f, this.f, f2, f);
+        int C22 = (int) ttb.C(sl1Var.f, this.f, f2, f);
         TextPaint textPaint32 = this.P;
         textPaint32.setAlpha(C22);
         int measuredHeight3 = getMeasuredHeight() - this.s;
@@ -1859,8 +1859,8 @@ public abstract class mg0 extends View implements ul1 {
         int size = arrayList.size();
         long j = 0;
         for (int i3 = 0; i3 < size; i3++) {
-            if (((m86) arrayList.get(i3)).n) {
-                long u = ((m86) arrayList.get(i3)).a.b.u(i, i2);
+            if (((l86) arrayList.get(i3)).n) {
+                long u = ((l86) arrayList.get(i3)).a.b.u(i, i2);
                 if (u > j) {
                     j = u;
                 }
@@ -1874,8 +1874,8 @@ public abstract class mg0 extends View implements ul1 {
         int size = arrayList.size();
         long j = Long.MAX_VALUE;
         for (int i3 = 0; i3 < size; i3++) {
-            if (((m86) arrayList.get(i3)).n) {
-                long w = ((m86) arrayList.get(i3)).a.b.w(i, i2);
+            if (((l86) arrayList.get(i3)).n) {
+                long w = ((l86) arrayList.get(i3)).a.b.w(i, i2);
                 if (w < j) {
                     j = w;
                 }
@@ -1915,7 +1915,7 @@ public abstract class mg0 extends View implements ul1 {
         paint.setStrokeCap(cap);
         setLayerType(2, null);
         setWillNotDraw(false);
-        n66 g = g();
+        m66 g = g();
         this.u0 = g;
         g.setVisibility(8);
         Paint paint2 = this.V;
@@ -1932,9 +1932,9 @@ public abstract class mg0 extends View implements ul1 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            m86 m86Var = (m86) obj;
-            boolean z = m86Var.n;
-            ol1 ol1Var = m86Var.a;
+            l86 l86Var = (l86) obj;
+            boolean z = l86Var.n;
+            ol1 ol1Var = l86Var.a;
             if (z) {
                 long j = ol1Var.e;
                 if (j > this.k0) {
@@ -2026,17 +2026,17 @@ public abstract class mg0 extends View implements ul1 {
             if (i >= this.n0) {
                 break;
             }
-            final m86 m86Var = (m86) arrayList.get(i);
-            if (m86Var.n && (valueAnimator3 = m86Var.i) != null) {
+            final l86 l86Var = (l86) arrayList.get(i);
+            if (l86Var.n && (valueAnimator3 = l86Var.i) != null) {
                 valueAnimator3.cancel();
             }
-            if (!m86Var.n && (valueAnimator2 = m86Var.h) != null) {
+            if (!l86Var.n && (valueAnimator2 = l86Var.h) != null) {
                 valueAnimator2.cancel();
             }
-            if (m86Var.n && m86Var.o != 1.0f) {
-                ValueAnimator valueAnimator4 = m86Var.h;
+            if (l86Var.n && l86Var.o != 1.0f) {
+                ValueAnimator valueAnimator4 = l86Var.h;
                 if (valueAnimator4 == null || !valueAnimator4.isRunning()) {
-                    ValueAnimator e = e(m86Var.o, 1.0f, new ValueAnimator.AnimatorUpdateListener(this) { // from class: ig0
+                    ValueAnimator e = e(l86Var.o, 1.0f, new ValueAnimator.AnimatorUpdateListener(this) { // from class: ig0
                         public final /* synthetic */ mg0 b;
 
                         {
@@ -2046,30 +2046,30 @@ public abstract class mg0 extends View implements ul1 {
                         @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                         public final void onAnimationUpdate(ValueAnimator valueAnimator5) {
                             byte b3 = b2;
-                            m86 m86Var2 = m86Var;
+                            l86 l86Var2 = l86Var;
                             mg0 mg0Var = this.b;
                             switch (b3) {
                                 case 0:
-                                    m86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
+                                    l86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
                                     mg0Var.I = true;
                                     mg0Var.invalidate();
                                     break;
                                 default:
-                                    m86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
+                                    l86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
                                     mg0Var.I = true;
                                     mg0Var.invalidate();
                                     break;
                             }
                         }
                     });
-                    m86Var.h = e;
+                    l86Var.h = e;
                     e.start();
                 } else {
                     this.o0++;
                 }
             }
-            if (!m86Var.n && m86Var.o != 0.0f && ((valueAnimator = m86Var.i) == null || !valueAnimator.isRunning())) {
-                ValueAnimator e2 = e(m86Var.o, 0.0f, new ValueAnimator.AnimatorUpdateListener(this) { // from class: ig0
+            if (!l86Var.n && l86Var.o != 0.0f && ((valueAnimator = l86Var.i) == null || !valueAnimator.isRunning())) {
+                ValueAnimator e2 = e(l86Var.o, 0.0f, new ValueAnimator.AnimatorUpdateListener(this) { // from class: ig0
                     public final /* synthetic */ mg0 b;
 
                     {
@@ -2079,37 +2079,37 @@ public abstract class mg0 extends View implements ul1 {
                     @Override // android.animation.ValueAnimator.AnimatorUpdateListener
                     public final void onAnimationUpdate(ValueAnimator valueAnimator5) {
                         byte b3 = b;
-                        m86 m86Var2 = m86Var;
+                        l86 l86Var2 = l86Var;
                         mg0 mg0Var = this.b;
                         switch (b3) {
                             case 0:
-                                m86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
+                                l86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
                                 mg0Var.I = true;
                                 mg0Var.invalidate();
                                 break;
                             default:
-                                m86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
+                                l86Var2.o = ((Float) valueAnimator5.getAnimatedValue()).floatValue();
                                 mg0Var.I = true;
                                 mg0Var.invalidate();
                                 break;
                         }
                     }
                 });
-                m86Var.i = e2;
+                l86Var.i = e2;
                 e2.start();
             }
             this.o0++;
         }
         K();
         if (this.v0) {
-            n66 n66Var = this.u0;
+            m66 m66Var = this.u0;
             int i2 = this.t0;
             pl1 pl1Var = this.i0;
-            n66Var.c(i2, pl1Var.a[i2], arrayList, true, pl1Var.j, pl1Var.h);
+            m66Var.c(i2, pl1Var.a[i2], arrayList, true, pl1Var.j, pl1Var.h);
         }
     }
 
-    public void q(x8c x8cVar) {
+    public void q(w8c w8cVar) {
     }
 
     public void y() {

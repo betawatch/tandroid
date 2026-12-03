@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class k81 extends g81 {
     public final ArrayList f;
@@ -19,8 +19,8 @@ public final class k81 extends g81 {
         this.f = new ArrayList();
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
         return true;
     }
 
@@ -43,11 +43,11 @@ public final class k81 extends g81 {
         E(arrayList, arrayList2);
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
         String G;
-        if (pd9Var.f == 1) {
-            w71 w71Var = (w71) pd9Var.a;
+        if (od9Var.f == 1) {
+            w71 w71Var = (w71) od9Var.a;
             ArrayList arrayList = this.e;
             r71 r71Var = ((n81) arrayList.get(i)).c;
             u81 u81Var = this.h;
@@ -55,7 +55,7 @@ public final class k81 extends g81 {
             r71 r71Var2 = w71Var.a;
             boolean z = r71Var2 != null && r71Var2.a == r71Var.a;
             if (r71Var.a == Long.MAX_VALUE) {
-                G = pf6.M0(2131752620, null);
+                G = of6.M0(2131752620, null);
                 w71Var.getImageView().getAvatarDrawable().f(14);
                 w71Var.getImageView().g(null, w71Var.getImageView().getAvatarDrawable());
             } else {
@@ -81,17 +81,17 @@ public final class k81 extends g81 {
                 }
                 di2 di2Var = new di2(21, w71Var.b, w71Var.getContext());
                 w71Var.n = di2Var;
-                di2Var.b(-1, xtb.d6, xtb.k7);
+                di2Var.b(-1, wtb.d6, wtb.k7);
                 w71Var.n.setDrawUnchecked(false);
                 w71Var.n.setDrawBackgroundAsArc(3);
-                w71Var.addView(w71Var.n, tye.d(24, 24.0f, (pf6.a0 ? 5 : 3) | 48, 38.0f, 25.0f, 38.0f, 0.0f));
+                w71Var.addView(w71Var.n, sye.d(24, 24.0f, (of6.a0 ? 5 : 3) | 48, 38.0f, 25.0f, 38.0f, 0.0f));
             }
             w71Var.n.a(contains, z);
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        return new wb9(i == 1 ? new w71(this.h.getContext(), null) : null);
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
+        return new vb9(i == 1 ? new w71(this.h.getContext(), null) : null);
     }
 }

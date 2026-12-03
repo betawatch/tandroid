@@ -1,19 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class r9f implements xv7 {
-    public static final r9f a = new r9f();
+public final /* synthetic */ class r9f implements e29 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dbc b;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    public /* synthetic */ r9f(dbc dbcVar, byte b) {
+        this.a = b;
+        this.b = dbcVar;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // e29
+    public final Object get() {
+        byte b = this.a;
+        dbc dbcVar = this.b;
+        switch (b) {
+            case 0:
+                return dbcVar.a("FIREBASE_ML_SDK", new q54("json"), qaf.y);
+            case 1:
+                return dbcVar.a("FIREBASE_ML_SDK", new q54("proto"), wk7.x);
+            case 2:
+                return dbcVar.a("FIREBASE_ML_SDK", new q54("json"), lpf.y);
+            case 3:
+                return dbcVar.a("FIREBASE_ML_SDK", new q54("proto"), qdf.E);
+            case 4:
+                return dbcVar.a("FIREBASE_ML_SDK", new q54("json"), jj5.E);
+            case 5:
+                return dbcVar.a("FIREBASE_ML_SDK", new q54("proto"), gl2.E);
+            case 6:
+                return dbcVar.a("FIREBASE_ML_SDK", new q54("json"), khe.y);
+            default:
+                return dbcVar.a("FIREBASE_ML_SDK", new q54("proto"), wk7.E);
         }
-        throw null;
     }
 }

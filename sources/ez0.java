@@ -30,7 +30,7 @@ import java.util.Iterator;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ez0 extends View {
     public float E;
@@ -66,7 +66,7 @@ public final class ez0 extends View {
     public final RectF f0;
     private final Path g0;
     public final OverScroller h;
-    public nqb h0;
+    public mqb h0;
     public boolean i0;
     public eg0 j0;
     public no3 k0;
@@ -95,9 +95,9 @@ public final class ez0 extends View {
         this.r = viewConfiguration.getScaledMinimumFlingVelocity();
         az0 az0Var = new az0(this, this);
         this.w = az0Var;
-        knc.l(this, az0Var);
+        jnc.l(this, az0Var);
         setImportantForAccessibility(2);
-        cnc.i(this, new ah0(this, (byte) 16));
+        bnc.i(this, new ah0(this, (byte) 16));
     }
 
     public static void g(ViewGroup viewGroup, float f, final y0 y0Var) {
@@ -291,7 +291,7 @@ public final class ez0 extends View {
                 this.g0.addRoundRect(rectF3, y, y, Path.Direction.CW);
                 canvas2.save();
                 canvas2.clipPath(this.g0);
-                float B = ny6.B(1.0f, this.e, ol.M(50.0f), rectF3.top);
+                float B = my6.B(1.0f, this.e, ol.M(50.0f), rectF3.top);
                 rectF2.set(rectF3.left, B, rectF3.right, ol.M(50.0f) + B);
                 this.a.setupTab(this.c);
                 this.c.a(y, this.e, 1.0f, canvas, rectF2);
@@ -335,7 +335,7 @@ public final class ez0 extends View {
             canvas2.drawRect(0.0f, 0.0f, width, height, this.P);
         }
         Canvas canvas3 = canvas;
-        canvas3.saveLayerAlpha(0.0f, 0.0f, width, height, es7.d4, 31);
+        canvas3.saveLayerAlpha(0.0f, 0.0f, width, height, ds7.d4, 31);
         float M = ol.M(55.0f) + ol.M(40.0f) + ol.m;
         float M2 = ol.M(68.0f);
         int min = (int) Math.min(ol.M(340.0f), 0.95f * width);
@@ -466,16 +466,16 @@ public final class ez0 extends View {
         canvas3.restore();
         canvas3.restore();
         if (this.h0 == null) {
-            this.h0 = new nqb(pf6.M0(2131753084, null), 14.0f, ol.o());
+            this.h0 = new mqb(of6.M0(2131753084, null), 14.0f, ol.o());
         }
-        if (this.j0 == null || this.i0 != xtb.I.o()) {
-            boolean o = xtb.I.o();
+        if (this.j0 == null || this.i0 != wtb.I.o()) {
+            boolean o = wtb.I.o();
             this.i0 = o;
             if (o) {
-                i0 = xtb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
+                i0 = wtb.i0(64, 64, 64, 64, 553648127, 872415231, 872415231);
                 this.j0 = i0;
             } else {
-                i0 = xtb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
+                i0 = wtb.i0(64, 64, 64, 64, 771751936, 1140850688, 1140850688);
                 this.j0 = i0;
             }
             i0.setCallback(this);
@@ -595,10 +595,10 @@ public final class ez0 extends View {
             dz0 dz0Var3 = this.x;
             if (dz0Var3 != null) {
                 if (dz0Var3.k.i) {
-                    if (!this.I && !this.H && yze.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > ol.e) {
+                    if (!this.I && !this.H && xze.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > ol.e) {
                         this.I = true;
                     }
-                    if (!this.H && !this.I && yze.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > ol.e) {
+                    if (!this.H && !this.I && xze.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > ol.e) {
                         if (!overScroller.isFinished()) {
                             overScroller.abortAnimation();
                         }
@@ -617,10 +617,10 @@ public final class ez0 extends View {
                         }
                     }
                 } else {
-                    if (!this.y && !this.I && !this.H && yze.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > ol.e) {
+                    if (!this.y && !this.I && !this.H && xze.a(this.F, motionEvent.getY(), motionEvent.getX(), motionEvent.getY()) > ol.e) {
                         this.I = true;
                     }
-                    if (!this.y && !this.H && !this.I && yze.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > ol.e) {
+                    if (!this.y && !this.H && !this.I && xze.a(motionEvent.getX(), this.E, motionEvent.getX(), motionEvent.getY()) > ol.e) {
                         if (!overScroller.isFinished()) {
                             overScroller.abortAnimation();
                         }
@@ -731,14 +731,14 @@ public final class ez0 extends View {
                             wy0 wy0Var = this.a;
                             vy0 vy0Var = dz0Var8.c;
                             final byte b2 = z ? (byte) 1 : (byte) 0;
-                            wy0Var.g(vy0Var, new qic(this) { // from class: yy0
+                            wy0Var.g(vy0Var, new pic(this) { // from class: yy0
                                 public final /* synthetic */ ez0 b;
 
                                 {
                                     this.b = this;
                                 }
 
-                                @Override // qic
+                                @Override // pic
                                 public final void a(Object obj) {
                                     byte b3 = b2;
                                     dz0 dz0Var9 = dz0Var8;
@@ -795,14 +795,14 @@ public final class ez0 extends View {
                 }
             } else {
                 final dz0 dz0Var9 = this.x;
-                this.a.g(dz0Var9.c, new qic(this) { // from class: yy0
+                this.a.g(dz0Var9.c, new pic(this) { // from class: yy0
                     public final /* synthetic */ ez0 b;
 
                     {
                         this.b = this;
                     }
 
-                    @Override // qic
+                    @Override // pic
                     public final void a(Object obj) {
                         byte b3 = b;
                         dz0 dz0Var92 = dz0Var9;
@@ -858,7 +858,7 @@ public final class ez0 extends View {
                 r8 = obj;
             } else {
                 r8 = obj;
-                if (yze.a(this.F, this.E, motionEvent.getX(), motionEvent.getY()) <= ol.e) {
+                if (xze.a(this.F, this.E, motionEvent.getX(), motionEvent.getY()) <= ol.e) {
                     r8 = obj;
                     if (!this.H) {
                         r8 = obj;
@@ -947,7 +947,7 @@ public final class ez0 extends View {
         this.O = bitmapShader;
         paint.setShader(bitmapShader);
         ColorMatrix colorMatrix = new ColorMatrix();
-        ol.i(colorMatrix, xtb.I.o() ? 0.08f : 0.25f);
+        ol.i(colorMatrix, wtb.I.o() ? 0.08f : 0.25f);
         this.P.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
         this.Q = new Matrix();
         ArrayList arrayList = this.S;

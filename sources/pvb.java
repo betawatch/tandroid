@@ -2,35 +2,167 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Rect;
+import android.graphics.Paint;
 import android.graphics.drawable.Drawable;
+import android.os.SystemClock;
+import android.view.View;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class pvb extends FrameLayout {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ Rect b;
-    public final /* synthetic */ nwb c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zr7 b;
+    public final Object c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pvb(nwb nwbVar, Context context, int i, Rect rect) {
+    public pvb(mwb mwbVar, Context context, byte b) {
         super(context);
-        this.c = nwbVar;
-        this.a = i;
-        this.b = rect;
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = mwbVar;
+                super(context);
+                this.c = new int[2];
+                break;
+            default:
+                this.b = mwbVar;
+                this.c = new Paint();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        switch (this.a) {
+            case 3:
+                super.dispatchDraw(canvas);
+                break;
+            default:
+                super.dispatchDraw(canvas);
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        switch (this.a) {
+            case 3:
+                xwc xwcVar = (xwc) this.b;
+                if (view != xwcVar.A0 || !xwcVar.G) {
+                    return super.drawChild(canvas, view, j);
+                }
+                int save = canvas.save();
+                canvas.concat(xwcVar.J);
+                boolean drawChild = super.drawChild(canvas, view, j);
+                canvas.restoreToCount(save);
+                return drawChild;
+            default:
+                return super.drawChild(canvas, view, j);
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        switch (this.a) {
+            case 1:
+                super.invalidate();
+                k7 k7Var = ((mwb) this.b).v0;
+                if (k7Var != null) {
+                    k7Var.invalidate();
+                    break;
+                }
+                break;
+            default:
+                super.invalidate();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        switch (this.a) {
+            case 3:
+                super.onAttachedToWindow();
+                getViewTreeObserver().addOnPreDrawListener((et1) this.c);
+                break;
+            default:
+                super.onAttachedToWindow();
+                break;
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        switch (this.a) {
+            case 3:
+                getViewTreeObserver().removeOnPreDrawListener((et1) this.c);
+                super.onDetachedFromWindow();
+                break;
+            default:
+                super.onDetachedFromWindow();
+                break;
+        }
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        nwb nwbVar = this.c;
-        Drawable drawable = nwbVar.r;
-        Rect rect = this.b;
-        if (this.a == 0) {
-            drawable.setBounds(nwbVar.X.getLeft() - rect.left, 0, nwbVar.X.getRight() + rect.right, getMeasuredHeight());
-        } else {
-            drawable.setBounds(-rect.left, 0, getMeasuredWidth() + rect.right, getMeasuredHeight());
+        byte b = this.a;
+        Object obj = this.c;
+        zr7 zr7Var = this.b;
+        switch (b) {
+            case 0:
+                int intrinsicHeight = wtb.i3.getIntrinsicHeight();
+                wtb.i3.setBounds(0, 0, getMeasuredWidth(), intrinsicHeight);
+                wtb.i3.draw(canvas);
+                Paint paint = (Paint) obj;
+                paint.setColor(((mwb) zr7Var).getThemedColor(wtb.Je));
+                canvas.drawRect(0.0f, intrinsicHeight, getMeasuredWidth(), getMeasuredHeight(), paint);
+                break;
+            case 1:
+                int[] iArr = (int[]) obj;
+                mwb mwbVar = (mwb) zr7Var;
+                if (!ol.D) {
+                    getLocationInWindow(iArr);
+                    if (mwbVar.u0.getTranslationY() != iArr[1]) {
+                        mwbVar.u0.setTranslationY(-r0);
+                        mwbVar.v0.invalidate();
+                    }
+                    if (SystemClock.elapsedRealtime() < mwbVar.R) {
+                        invalidate();
+                        break;
+                    }
+                }
+                break;
+            case 2:
+                canvas.save();
+                frc frcVar = ((grc) zr7Var).b;
+                canvas.scale(frcVar.getScaleX(), frcVar.getScaleY(), frcVar.getPivotX() + frcVar.getLeft(), frcVar.getPivotY() + frcVar.getTop());
+                Drawable drawable = (Drawable) obj;
+                drawable.setBounds(frcVar.getLeft() - ol.M(2.0f), frcVar.getTop() - ol.M(2.0f), ol.M(2.0f) + frcVar.getRight(), ol.M(2.0f) + frcVar.getBottom());
+                drawable.draw(canvas);
+                canvas.restore();
+                super.onDraw(canvas);
+                break;
+            default:
+                super.onDraw(canvas);
+                break;
         }
-        nwbVar.r.draw(canvas);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pvb(xwc xwcVar, Context context) {
+        super(context);
+        this.a = (byte) 3;
+        this.b = xwcVar;
+        this.c = new et1(this, (byte) 8);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public pvb(grc grcVar, Context context, Drawable drawable) {
+        super(context);
+        this.a = (byte) 2;
+        this.b = grcVar;
+        this.c = drawable;
     }
 }

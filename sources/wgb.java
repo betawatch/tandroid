@@ -1,22 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.text.style.ImageSpan;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class wgb implements in4 {
-    public final /* synthetic */ ohb a;
+public final class wgb extends ImageSpan {
+    public final /* synthetic */ Drawable a;
 
-    public wgb(ohb ohbVar) {
-        this.a = ohbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wgb(Drawable drawable, Drawable drawable2) {
+        super(drawable);
+        this.a = drawable2;
     }
 
-    @Override // in4
-    public final void setInvert(float f) {
-        ohb ohbVar = this.a;
-        ol.k3(ohbVar.n, f > 0.5f);
-        ol.n3(ohbVar.n, f > 0.5f);
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        canvas.save();
+        canvas.translate(0.0f, ol.M(1.0f) + ((i5 - i3) / 2));
+        this.a.setAlpha(paint.getAlpha());
+        super.draw(canvas, charSequence, i, i2, f, i3, i4, i5, paint);
+        canvas.restore();
     }
 
-    @Override // in4
-    public final void invalidate() {
+    @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        return (super.getSize(paint, charSequence, i, i2, fontMetricsInt) / 3) << 1;
     }
 }

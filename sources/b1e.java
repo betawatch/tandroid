@@ -1,62 +1,19 @@
 // default package
 
-import java.text.SimpleDateFormat;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class b1e {
-    public static final StringBuilder a;
+public final class b1e implements wv7 {
+    public static final b1e a = new b1e();
 
     static {
-        Locale locale = Locale.ROOT;
-        new SimpleDateFormat("MM-dd HH:mm:ss.SSS", locale);
-        new SimpleDateFormat("MM-dd HH:mm:ss", locale);
-        a = new StringBuilder(33);
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)));
     }
 
-    public static void a(long j, StringBuilder sb) {
-        if (j == 0) {
-            sb.append("0s");
-            return;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        sb.ensureCapacity(sb.length() + 27);
-        boolean z = false;
-        if (j < 0) {
-            sb.append("-");
-            if (j != Long.MIN_VALUE) {
-                j = -j;
-            } else {
-                j = Long.MAX_VALUE;
-                z = true;
-            }
-        }
-        if (j >= 86400000) {
-            sb.append(j / 86400000);
-            sb.append("d");
-            j %= 86400000;
-        }
-        if (true == z) {
-            j = 25975808;
-        }
-        if (j >= 3600000) {
-            sb.append(j / 3600000);
-            sb.append("h");
-            j %= 3600000;
-        }
-        if (j >= 60000) {
-            sb.append(j / 60000);
-            sb.append("m");
-            j %= 60000;
-        }
-        if (j >= 1000) {
-            sb.append(j / 1000);
-            sb.append("s");
-            j %= 1000;
-        }
-        if (j > 0) {
-            sb.append(j);
-            sb.append("ms");
-        }
+        throw null;
     }
 }

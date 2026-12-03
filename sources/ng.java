@@ -5,7 +5,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ng implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final /* synthetic */ class ng implements RequestDelegate {
                 break;
             case 2:
                 vd2 vd2Var = (vd2) obj2;
-                t87 t87Var = (t87) obj;
+                s87 s87Var = (s87) obj;
                 if (tLObject != null) {
                     TL_stories.TL_stories_stories tL_stories_stories = (TL_stories.TL_stories_stories) tLObject;
                     TL_stories.StoryItem storyItem = tL_stories_stories.stories.size() > 0 ? tL_stories_stories.stories.get(0) : null;
@@ -47,7 +47,7 @@ public final /* synthetic */ class ng implements RequestDelegate {
                     TL_stories.StoryItem storyItem2 = storyItem;
                     storyItem2.lastUpdateTime = System.currentTimeMillis();
                     storyItem2.id = i;
-                    ol.d3(new fe7((Object) vd2Var, (Object) t87Var, this.c, (Object) storyItem2, (byte) 6));
+                    ol.d3(new ee7((Object) vd2Var, (Object) s87Var, this.c, (Object) storyItem2, (byte) 6));
                     break;
                 }
                 break;
@@ -55,32 +55,32 @@ public final /* synthetic */ class ng implements RequestDelegate {
                 ol.d3(new uz(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 5));
                 break;
             case 4:
-                ol.d3(new oe((da7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
+                ol.d3(new oe((ca7) obj2, tL_error, tLObject, this.c, this.b, (TLRPC.Chat) obj));
                 break;
             case 5:
-                zg7 zg7Var = (zg7) obj2;
+                yg7 yg7Var = (yg7) obj2;
                 TLRPC.TL_help_promoData tL_help_promoData = (TLRPC.TL_help_promoData) obj;
-                if (i == zg7Var.p2) {
-                    zg7Var.o2 = 0;
+                if (i == yg7Var.p2) {
+                    yg7Var.o2 = 0;
                     TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = (TLRPC.TL_messages_peerDialogs) tLObject;
                     if (tL_messages_peerDialogs == null || tL_messages_peerDialogs.dialogs.isEmpty()) {
-                        ol.d3(new oc7(zg7Var, (byte) 29));
+                        ol.d3(new nc7(yg7Var, (byte) 29));
                     } else {
-                        zg7Var.getMessagesStorage().n1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
+                        yg7Var.getMessagesStorage().n1(tL_help_promoData.users, tL_help_promoData.chats, true, true);
                         TLRPC.TL_messages_dialogs tL_messages_dialogs = new TLRPC.TL_messages_dialogs();
                         tL_messages_dialogs.chats = tL_messages_peerDialogs.chats;
                         tL_messages_dialogs.users = tL_messages_peerDialogs.users;
                         tL_messages_dialogs.dialogs = tL_messages_peerDialogs.dialogs;
                         tL_messages_dialogs.messages = tL_messages_peerDialogs.messages;
-                        zg7Var.getMessagesStorage().e1(tL_messages_dialogs, 2);
-                        ol.d3(new fe7((Object) zg7Var, (Object) tL_help_promoData, (Object) tL_messages_peerDialogs, this.c, (byte) 1));
+                        yg7Var.getMessagesStorage().e1(tL_messages_dialogs, 2);
+                        ol.d3(new ee7((Object) yg7Var, (Object) tL_help_promoData, (Object) tL_messages_peerDialogs, this.c, (byte) 1));
                     }
-                    zg7Var.n2 = false;
+                    yg7Var.n2 = false;
                     break;
                 }
                 break;
             case 6:
-                ol.d3(new ub7(obj2, obj, this.b, this.c, (byte) 18));
+                ol.d3(new tb7(obj2, obj, this.b, this.c, (byte) 18));
                 break;
             default:
                 ol.d3(new uz(obj2, (Object) tLObject, this.b, obj, this.c, (byte) 13));
@@ -88,9 +88,9 @@ public final /* synthetic */ class ng implements RequestDelegate {
         }
     }
 
-    public /* synthetic */ ng(da7 da7Var, long j, int i, TLRPC.Chat chat) {
+    public /* synthetic */ ng(ca7 ca7Var, long j, int i, TLRPC.Chat chat) {
         this.a = (byte) 4;
-        this.d = da7Var;
+        this.d = ca7Var;
         this.c = j;
         this.b = i;
         this.e = chat;

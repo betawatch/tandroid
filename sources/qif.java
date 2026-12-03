@@ -1,45 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class qif {
-    public Object a;
-    public qpf b;
-    public nrf c;
-    public boolean d;
+import com.google.android.gms.common.api.Status;
 
-    public final void a(Object obj) {
-        this.d = true;
-        qpf qpfVar = this.b;
-        if (qpfVar != null) {
-            cof cofVar = qpfVar.b;
-            cofVar.getClass();
-            if (obj == null) {
-                obj = hgf.h;
-            }
-            if (hgf.f.d(cofVar, null, obj)) {
-                hgf.d(cofVar);
-                this.a = null;
-                this.b = null;
-                this.c = null;
-            }
-        }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class qif implements sj9 {
+    public final Status a;
+    public final cgd b;
+
+    public qif(Status status, cgd cgdVar) {
+        this.a = status;
+        this.b = cgdVar;
     }
 
-    public final void finalize() {
-        nrf nrfVar;
-        qpf qpfVar = this.b;
-        if (qpfVar != null) {
-            cof cofVar = qpfVar.b;
-            if (!cofVar.isDone()) {
-                if (hgf.f.d(cofVar, null, new ihe(new j2("The completer object was garbage collected - this future would otherwise never complete. The tag was: ".concat(String.valueOf(this.a)), (byte) 4)))) {
-                    hgf.d(cofVar);
-                }
-            }
-        }
-        if (this.d || (nrfVar = this.c) == null) {
-            return;
-        }
-        nrfVar.i(null);
+    @Override // sj9
+    public final Status a() {
+        return this.a;
     }
 }

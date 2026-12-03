@@ -5,9 +5,9 @@ import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.StickersActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class eh2 extends v86 {
+public final class eh2 extends u86 {
     public final /* synthetic */ byte I;
     public final /* synthetic */ Object J;
 
@@ -18,58 +18,58 @@ public final class eh2 extends v86 {
         this.J = viewGroup;
     }
 
-    @Override // ad9
-    public final void R(dj2 dj2Var, md9 md9Var, v4 v4Var) {
+    @Override // zc9
+    public final void R(dj2 dj2Var, ld9 ld9Var, v4 v4Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 2:
-                super.R(dj2Var, md9Var, v4Var);
-                if (!((mk4) obj).isEnabled()) {
+                super.R(dj2Var, ld9Var, v4Var);
+                if (!((lk4) obj).isEnabled()) {
                     v4Var.p(false);
                     break;
                 }
                 break;
             case 9:
-                super.R(dj2Var, md9Var, v4Var);
-                if (((voc) obj).W) {
+                super.R(dj2Var, ld9Var, v4Var);
+                if (((uoc) obj).W) {
                     v4Var.p(false);
                     break;
                 }
                 break;
             default:
-                super.R(dj2Var, md9Var, v4Var);
+                super.R(dj2Var, ld9Var, v4Var);
                 break;
         }
     }
 
-    @Override // v86
-    public final int V0(md9 md9Var) {
+    @Override // u86
+    public final int V0(ld9 ld9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 7:
-                if (!((qfc) obj).i3) {
+                if (!((pfc) obj).i3) {
                     break;
                 } else {
                     break;
                 }
             case 8:
-                if (!((x6c) obj).i3) {
+                if (!((w6c) obj).i3) {
                     break;
                 } else {
                     break;
                 }
         }
-        return super.V0(md9Var);
+        return super.V0(ld9Var);
     }
 
-    @Override // v86
+    @Override // u86
     public final void j1(boolean z) {
         switch (this.I) {
             case 3:
                 super.j1(z);
-                ((z57) this.J).b.setTranslationY(ol.M(6.0f) * (z ? -1 : 1));
+                ((y57) this.J).b.setTranslationY(ol.M(6.0f) * (z ? -1 : 1));
                 break;
             default:
                 super.j1(z);
@@ -77,57 +77,57 @@ public final class eh2 extends v86 {
         }
     }
 
-    @Override // v86, ad9
-    public final int l0(int i, dj2 dj2Var, md9 md9Var) {
+    @Override // u86, zc9
+    public final int l0(int i, dj2 dj2Var, ld9 ld9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
             case 1:
-                if (((aj4) obj).K.o()) {
+                if (((zi4) obj).K.o()) {
                     i = 0;
                 }
-                return super.l0(i, dj2Var, md9Var);
+                return super.l0(i, dj2Var, ld9Var);
             case 4:
-                r99 r99Var = (r99) obj;
-                ru ruVar = r99Var.b;
-                if (i < 0 && r99Var.C0 != 0.0f) {
-                    float pullingLeftProgress = r99Var.getPullingLeftProgress();
-                    r99Var.C0 += i;
-                    if ((pullingLeftProgress > 1.0f) != (r99Var.getPullingLeftProgress() > 1.0f)) {
+                q99 q99Var = (q99) obj;
+                ru ruVar = q99Var.b;
+                if (i < 0 && q99Var.C0 != 0.0f) {
+                    float pullingLeftProgress = q99Var.getPullingLeftProgress();
+                    q99Var.C0 += i;
+                    if ((pullingLeftProgress > 1.0f) != (q99Var.getPullingLeftProgress() > 1.0f)) {
                         try {
                             ruVar.performHapticFeedback(3);
                         } catch (Exception unused) {
                         }
                     }
-                    float f = r99Var.C0;
+                    float f = q99Var.C0;
                     if (f < 0.0f) {
                         i = (int) f;
-                        r99Var.C0 = 0.0f;
+                        q99Var.C0 = 0.0f;
                     } else {
                         i = 0;
                     }
-                    eu euVar = r99Var.T;
+                    eu euVar = q99Var.T;
                     if (euVar != null) {
                         euVar.invalidate();
                     }
                     ruVar.invalidate();
                 }
-                int l0 = super.l0(i, dj2Var, md9Var);
-                if (i > 0 && l0 == 0 && ruVar.getScrollState() == 1 && r99Var.n()) {
-                    ValueAnimator valueAnimator = r99Var.z0;
+                int l0 = super.l0(i, dj2Var, ld9Var);
+                if (i > 0 && l0 == 0 && ruVar.getScrollState() == 1 && q99Var.n()) {
+                    ValueAnimator valueAnimator = q99Var.z0;
                     if (valueAnimator != null) {
                         valueAnimator.removeAllListeners();
-                        r99Var.z0.cancel();
+                        q99Var.z0.cancel();
                     }
-                    float pullingLeftProgress2 = r99Var.getPullingLeftProgress();
-                    r99Var.C0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + r99Var.C0;
-                    if ((pullingLeftProgress2 > 1.0f) != (r99Var.getPullingLeftProgress() > 1.0f)) {
+                    float pullingLeftProgress2 = q99Var.getPullingLeftProgress();
+                    q99Var.C0 = (i * (pullingLeftProgress2 > 1.0f ? 0.05f : 0.6f)) + q99Var.C0;
+                    if ((pullingLeftProgress2 > 1.0f) != (q99Var.getPullingLeftProgress() > 1.0f)) {
                         try {
                             ruVar.performHapticFeedback(3);
                         } catch (Exception unused2) {
                         }
                     }
-                    eu euVar2 = r99Var.T;
+                    eu euVar2 = q99Var.T;
                     if (euVar2 != null) {
                         euVar2.invalidate();
                     }
@@ -135,12 +135,12 @@ public final class eh2 extends v86 {
                 }
                 return l0;
             default:
-                return super.l0(i, dj2Var, md9Var);
+                return super.l0(i, dj2Var, ld9Var);
         }
     }
 
-    @Override // v86, ad9
-    public final int n0(int i, dj2 dj2Var, md9 md9Var) {
+    @Override // u86, zc9
+    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
         byte b = this.I;
         Object obj = this.J;
         switch (b) {
@@ -151,19 +151,19 @@ public final class eh2 extends v86 {
                 }
                 break;
             case 5:
-                nqa nqaVar = (nqa) obj;
-                if (i > 0 && nqaVar.O != null) {
+                mqa mqaVar = (mqa) obj;
+                if (i > 0 && mqaVar.O != null) {
                     int i2 = 0;
                     while (i2 < i) {
-                        int min = Math.min(i - i2, Math.max(1, Math.round((nqaVar.getHeight() - nqaVar.V) * 0.5f)));
-                        float p = nqaVar.p();
+                        int min = Math.min(i - i2, Math.max(1, Math.round((mqaVar.getHeight() - mqaVar.V) * 0.5f)));
+                        float p = mqaVar.p();
                         if (!Float.isInfinite(p)) {
-                            min = Math.min(min, Math.max(0, Math.round(p - nqaVar.V)));
+                            min = Math.min(min, Math.max(0, Math.round(p - mqaVar.V)));
                         }
                         if (min == 0) {
                             break;
                         } else {
-                            int n0 = super.n0(min, dj2Var, md9Var);
+                            int n0 = super.n0(min, dj2Var, ld9Var);
                             i2 += n0;
                             if (n0 < min) {
                                 break;
@@ -176,29 +176,29 @@ public final class eh2 extends v86 {
                 }
                 break;
         }
-        return super.n0(i, dj2Var, md9Var);
+        return super.n0(i, dj2Var, ld9Var);
     }
 
-    @Override // ad9
-    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+    @Override // zc9
+    public final void u0(RecyclerView recyclerView, ld9 ld9Var, int i) {
         switch (this.I) {
             case 1:
-                ti4 ti4Var = new ti4(this, recyclerView.getContext());
-                ti4Var.a = i;
-                v0(ti4Var);
+                si4 si4Var = new si4(this, recyclerView.getContext());
+                si4Var.a = i;
+                v0(si4Var);
                 break;
             case 9:
-                qoc qocVar = new qoc(this, recyclerView.getContext());
-                qocVar.a = i;
-                v0(qocVar);
+                poc pocVar = new poc(this, recyclerView.getContext());
+                pocVar.a = i;
+                v0(pocVar);
                 break;
             default:
-                super.u0(recyclerView, md9Var, i);
+                super.u0(recyclerView, ld9Var, i);
                 break;
         }
     }
 
-    @Override // v86, ad9
+    @Override // u86, zc9
     public final boolean x0() {
         switch (this.I) {
             case 1:
@@ -214,14 +214,14 @@ public final class eh2 extends v86 {
         }
     }
 
-    @Override // v86
-    public final void y0(md9 md9Var, int[] iArr) {
+    @Override // u86
+    public final void y0(ld9 ld9Var, int[] iArr) {
         switch (this.I) {
             case 6:
                 iArr[1] = ((StickersActivity) this.J).a.getHeight();
                 break;
             default:
-                super.y0(md9Var, iArr);
+                super.y0(ld9Var, iArr);
                 break;
         }
     }
@@ -239,9 +239,9 @@ public final class eh2 extends v86 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eh2(qfc qfcVar, int i) {
+    public eh2(pfc pfcVar, int i) {
         super(i, false);
         this.I = (byte) 7;
-        this.J = qfcVar;
+        this.J = pfcVar;
     }
 }

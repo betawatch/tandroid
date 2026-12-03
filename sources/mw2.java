@@ -8,7 +8,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class mw2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -35,7 +35,7 @@ public final /* synthetic */ class mw2 implements Runnable {
         synchronized (ix2Var.c) {
             ix2Var.b = false;
         }
-        ix2Var.getNotificationCenter().k(es7.N, new Object[0]);
+        ix2Var.getNotificationCenter().k(ds7.N, new Object[0]);
     }
 
     @Override // java.lang.Runnable
@@ -53,7 +53,7 @@ public final /* synthetic */ class mw2 implements Runnable {
                         int i2 = 0;
                         while (true) {
                             if (i2 < 4) {
-                                TLRPC.User f = ygc.h(i2).f();
+                                TLRPC.User f = xgc.h(i2).f();
                                 if (f != null) {
                                     if (account.name.equals("" + f.id)) {
                                         if (i2 == ix2Var.currentAccount) {
@@ -95,7 +95,7 @@ public final /* synthetic */ class mw2 implements Runnable {
             case 1:
                 ix2 ix2Var2 = this.b;
                 if (d21.a) {
-                    ve4.b("force import contacts");
+                    ue4.b("force import contacts");
                 }
                 ix2Var2.F(new HashMap(), true, true, true, true, false, false);
                 return;
@@ -106,7 +106,7 @@ public final /* synthetic */ class mw2 implements Runnable {
                 ix2 ix2Var3 = this.b;
                 if (ix2Var3.e()) {
                     if (d21.a) {
-                        ve4.b("detected contacts change");
+                        ue4.b("detected contacts change");
                     }
                     ix2Var3.F(ix2.q(ix2Var3.Z), true, false, true, false, true, false);
                     return;
@@ -135,8 +135,8 @@ public final /* synthetic */ class mw2 implements Runnable {
                 b();
                 return;
             case 8:
-                pj7 messagesStorage = this.b.getMessagesStorage();
-                messagesStorage.a.c(new pi7(messagesStorage, z, b));
+                oj7 messagesStorage = this.b.getMessagesStorage();
+                messagesStorage.a.c(new oi7(messagesStorage, z, b));
                 return;
             default:
                 ix2 ix2Var6 = this.b;

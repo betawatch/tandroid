@@ -3,7 +3,7 @@
 import android.graphics.Canvas;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class hk3 extends pm0 {
     @Override // pm0
@@ -11,22 +11,22 @@ public final class hk3 extends pm0 {
         return ol.M(48.0f);
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
-    @Override // pm0, mc9, android.view.ViewGroup, android.view.View
+    @Override // pm0, lc9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
     }
 }

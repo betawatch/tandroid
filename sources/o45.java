@@ -1,31 +1,21 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class o45 extends c4 {
-    public static final Parcelable.Creator<o45> CREATOR = new j17((byte) 27);
-    public final int a;
-    public final int b;
-    public final Bundle c;
+public final class o45 implements sj9 {
+    public final Status a;
+    public final GoogleSignInAccount b;
 
-    public o45(int i, int i2, Bundle bundle) {
-        this.a = i;
-        this.b = i2;
-        this.c = bundle;
+    public o45(GoogleSignInAccount googleSignInAccount, Status status) {
+        this.b = googleSignInAccount;
+        this.a = status;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        w4f.b(parcel, 3, this.c);
-        w4f.s(parcel, r);
+    @Override // sj9
+    public final Status a() {
+        return this.a;
     }
 }

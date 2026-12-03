@@ -1,30 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum v0c extends q2c {
+public enum v0c extends p2c {
     public v0c() {
-        super("ScriptDataDoubleEscaped", 28);
+        super("CharacterReferenceInData", 1);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        char i = jl1Var.i();
-        if (i == 0) {
-            a0cVar.m(this);
-            jl1Var.a();
-            a0cVar.f((char) 65533);
-        } else if (i == '-') {
-            a0cVar.f(i);
-            a0cVar.a(q2c.T);
-        } else if (i == '<') {
-            a0cVar.f(i);
-            a0cVar.a(q2c.V);
-        } else if (i != 65535) {
-            a0cVar.h(jl1Var.g('-', '<', 0));
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        int[] c = zzbVar.c(null, false);
+        if (c == null) {
+            zzbVar.f('&');
         } else {
-            a0cVar.l(this);
-            a0cVar.c = q2c.a;
+            zzbVar.h(new String(c, 0, c.length));
         }
+        zzbVar.c = p2c.a;
     }
 }

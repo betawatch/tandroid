@@ -5,7 +5,7 @@ import android.view.View;
 import androidx.appcompat.widget.SearchView;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class pv3 implements View.OnFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -47,13 +47,13 @@ public final class pv3 implements View.OnFocusChangeListener {
                 break;
             default:
                 if (z) {
-                    c7a c7aVar = (c7a) callback;
-                    c7aVar.Z1 = true;
-                    v86 v86Var = (v86) c7aVar.j1.getLayoutManager();
-                    x86 x86Var = new x86(c7aVar.getContext(), 2);
-                    x86Var.a = 1;
-                    x86Var.p = (a.getCurrentActionBarHeight() + ol.m) - ol.M(1.0f);
-                    v86Var.v0(x86Var);
+                    b7a b7aVar = (b7a) callback;
+                    b7aVar.Z1 = true;
+                    u86 u86Var = (u86) b7aVar.j1.getLayoutManager();
+                    w86 w86Var = new w86(b7aVar.getContext(), 2);
+                    w86Var.a = 1;
+                    w86Var.p = (a.getCurrentActionBarHeight() + ol.m) - ol.M(1.0f);
+                    u86Var.v0(w86Var);
                     break;
                 }
                 break;

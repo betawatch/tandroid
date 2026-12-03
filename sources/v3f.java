@@ -1,19 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class v3f implements xv7 {
-    public static final v3f a = new v3f();
-
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
-
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+public abstract class v3f {
+    public static cv5 a(int i, int i2) {
+        if (i2 > Integer.MIN_VALUE) {
+            return new cv5(i, i2 - 1, 1);
         }
-        throw null;
+        cv5 cv5Var = cv5.d;
+        return cv5.d;
     }
 }

@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class i22 implements ie8 {
+public final class i22 implements he8 {
     public boolean a;
     public final /* synthetic */ HashMap b;
     public final /* synthetic */ ArrayList c;
@@ -19,12 +19,12 @@ public final class i22 implements ie8 {
         this.c = arrayList;
     }
 
-    @Override // ie8
+    @Override // he8
     public final boolean d() {
         return true;
     }
 
-    @Override // ie8
+    @Override // he8
     public final void s(int i, boolean z, boolean z2) {
         if (z) {
             return;
@@ -43,41 +43,41 @@ public final class i22 implements ie8 {
                 return;
             }
             Object obj = hashMap.get(arrayList2.get(i2));
-            cda cdaVar = new cda();
-            arrayList.add(cdaVar);
-            ps6 ps6Var = (ps6) obj;
-            String str = ps6Var.h;
+            bda bdaVar = new bda();
+            arrayList.add(bdaVar);
+            os6 os6Var = (os6) obj;
+            String str = os6Var.h;
             if (str != null) {
-                cdaVar.c = str;
+                bdaVar.c = str;
             } else {
-                cdaVar.l = ps6Var;
+                bdaVar.l = os6Var;
             }
-            cdaVar.e = ps6Var.c;
-            cdaVar.k = ps6Var.s;
-            CharSequence charSequence = ps6Var.I;
-            cdaVar.d = charSequence != null ? charSequence.toString() : null;
-            cdaVar.i = ps6Var.n;
-            cdaVar.j = ps6Var.r;
-            cdaVar.h = ps6Var.x;
-            TLRPC.BotInlineResult botInlineResult = ps6Var.N;
-            if (botInlineResult != null && ps6Var.H) {
-                cdaVar.m = botInlineResult;
-                cdaVar.n = ps6Var.O;
+            bdaVar.e = os6Var.c;
+            bdaVar.k = os6Var.s;
+            CharSequence charSequence = os6Var.I;
+            bdaVar.d = charSequence != null ? charSequence.toString() : null;
+            bdaVar.i = os6Var.n;
+            bdaVar.j = os6Var.r;
+            bdaVar.h = os6Var.x;
+            TLRPC.BotInlineResult botInlineResult = os6Var.N;
+            if (botInlineResult != null && os6Var.H) {
+                bdaVar.m = botInlineResult;
+                bdaVar.n = os6Var.O;
             }
             System.currentTimeMillis();
             i2++;
         }
     }
 
-    @Override // ie8
+    @Override // he8
     public final void b() {
     }
 
-    @Override // ie8
+    @Override // he8
     public final void j(Editable editable) {
     }
 
-    @Override // ie8
+    @Override // he8
     public final void q() {
     }
 }

@@ -1,41 +1,13 @@
 // default package
 
-import java.util.Map;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class i8f {
-    public static pcc a(pcc pccVar, String[] strArr, Map map) {
-        int i = 0;
-        if (pccVar == null) {
-            if (strArr == null) {
-                return null;
-            }
-            if (strArr.length == 1) {
-                return (pcc) map.get(strArr[0]);
-            }
-            if (strArr.length > 1) {
-                pcc pccVar2 = new pcc();
-                int length = strArr.length;
-                while (i < length) {
-                    pccVar2.a((pcc) map.get(strArr[i]));
-                    i++;
-                }
-                return pccVar2;
-            }
-        } else if (strArr != null) {
-            if (strArr.length == 1) {
-                pccVar.a((pcc) map.get(strArr[0]));
-                return pccVar;
-            }
-            if (strArr.length > 1) {
-                int length2 = strArr.length;
-                while (i < length2) {
-                    pccVar.a((pcc) map.get(strArr[i]));
-                    i++;
-                }
-            }
-        }
-        return pccVar;
+public final class i8f {
+    public final s8f a;
+    public final rqd b;
+
+    public /* synthetic */ i8f(pib pibVar) {
+        this.a = (s8f) pibVar.b;
+        this.b = (rqd) pibVar.c;
     }
 }

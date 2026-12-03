@@ -11,12 +11,12 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class s51 {
     public final Context a;
     public final int b;
-    public final stb c;
+    public final rtb c;
     public final e d;
     public final Runnable e;
     public int f;
@@ -51,35 +51,35 @@ public final class s51 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(ArrayList arrayList, lfc lfcVar, boolean z) {
+    public final void a(ArrayList arrayList, kfc kfcVar, boolean z) {
         String str;
-        lfcVar.V();
+        kfcVar.V();
         int d = d();
         str = "";
         if (!this.h) {
-            String M0 = (d & 1) != 0 ? pf6.M0(2131750733, null) : "";
+            String M0 = (d & 1) != 0 ? of6.M0(2131750733, null) : "";
             if ((d & 2) != 0) {
                 if (!TextUtils.isEmpty(M0)) {
                     M0 = M0.concat(", ");
                 }
-                M0 = M0.concat(pf6.M0(2131750684, null));
+                M0 = M0.concat(of6.M0(2131750684, null));
             }
             if ((d & 4) != 0) {
                 if (!TextUtils.isEmpty(M0)) {
                     M0 = M0.concat(", ");
                 }
-                M0 = M0.concat(pf6.M0(2131750748, null));
+                M0 = M0.concat(of6.M0(2131750748, null));
             }
             if ((d & 8) != 0) {
                 if (!TextUtils.isEmpty(M0)) {
                     M0 = M0.concat(", ");
                 }
-                M0 = M0.concat(pf6.M0(2131750675, null));
+                M0 = M0.concat(of6.M0(2131750675, null));
             }
             ArrayList arrayList2 = this.j;
             if (!arrayList2.isEmpty()) {
                 if (TextUtils.isEmpty(M0)) {
-                    M0 = M0.concat(pf6.H(',', "Chats", arrayList2.size()));
+                    M0 = M0.concat(of6.H(',', "Chats", arrayList2.size()));
                 } else {
                     StringBuilder l = z00.l(M0, " + ");
                     l.append(arrayList2.size());
@@ -87,9 +87,9 @@ public final class s51 {
                 }
             }
             if (TextUtils.isEmpty(M0)) {
-                M0 = pf6.M0(2131752750, null);
+                M0 = of6.M0(2131752750, null);
             }
-            cec f = cec.f(pf6.M0(2131752751, null), M0, 101);
+            bec f = bec.f(of6.M0(2131752751, null), M0, 101);
             f.g = z;
             arrayList.add(f);
         }
@@ -97,29 +97,29 @@ public final class s51 {
         boolean z3 = this.h;
         if (!z2) {
         }
-        str = (d & 1) != 0 ? pf6.M0(2131750733, null) : "";
+        str = (d & 1) != 0 ? of6.M0(2131750733, null) : "";
         if ((d & 2) != 0) {
             if (!TextUtils.isEmpty(str)) {
                 str = str.concat(", ");
             }
-            str = str.concat(pf6.M0(2131750684, null));
+            str = str.concat(of6.M0(2131750684, null));
         }
         if ((d & 4) != 0) {
             if (!TextUtils.isEmpty(str)) {
                 str = str.concat(", ");
             }
-            str = str.concat(pf6.M0(2131750748, null));
+            str = str.concat(of6.M0(2131750748, null));
         }
         if ((d & 8) != 0) {
             if (!TextUtils.isEmpty(str)) {
                 str = str.concat(", ");
             }
-            str = str.concat(pf6.M0(2131750675, null));
+            str = str.concat(of6.M0(2131750675, null));
         }
         ArrayList arrayList3 = this.k;
         if (!arrayList3.isEmpty()) {
             if (TextUtils.isEmpty(str)) {
-                str = str.concat(pf6.H(',', "Chats", arrayList3.size()));
+                str = str.concat(of6.H(',', "Chats", arrayList3.size()));
             } else {
                 StringBuilder l2 = z00.l(str, " + ");
                 l2.append(arrayList3.size());
@@ -127,12 +127,12 @@ public final class s51 {
             }
         }
         if (TextUtils.isEmpty(str)) {
-            str = pf6.M0(2131752752, null);
+            str = of6.M0(2131752752, null);
         }
-        cec f2 = cec.f(pf6.M0(2131752753, null), str, es7.n1);
+        bec f2 = bec.f(of6.M0(2131752753, null), str, ds7.n1);
         f2.g = z;
         arrayList.add(f2);
-        lfcVar.U();
+        kfcVar.U();
     }
 
     public final TL_account.TL_inputBusinessBotRecipients b() {
@@ -148,7 +148,7 @@ public final class s51 {
         ArrayList arrayList = this.k;
         ArrayList arrayList2 = z ? arrayList : this.j;
         if (!arrayList2.isEmpty()) {
-            zg7 s1 = zg7.s1(ygc.t0);
+            yg7 s1 = yg7.s1(xgc.t0);
             tL_inputBusinessBotRecipients.flags |= 16;
             for (int i = 0; i < arrayList2.size(); i++) {
                 Long l = (Long) arrayList2.get(i);
@@ -157,7 +157,7 @@ public final class s51 {
             }
         }
         if (!this.h) {
-            zg7 s12 = zg7.s1(ygc.t0);
+            yg7 s12 = yg7.s1(xgc.t0);
             tL_inputBusinessBotRecipients.flags |= 64;
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
                 Long l2 = (Long) arrayList.get(i2);
@@ -181,7 +181,7 @@ public final class s51 {
         ArrayList arrayList = this.k;
         ArrayList arrayList2 = z ? arrayList : this.j;
         if (!arrayList2.isEmpty()) {
-            zg7 s1 = zg7.s1(ygc.t0);
+            yg7 s1 = yg7.s1(xgc.t0);
             tL_businessBotRecipients.flags |= 16;
             for (int i = 0; i < arrayList2.size(); i++) {
                 Long l = (Long) arrayList2.get(i);
@@ -191,7 +191,7 @@ public final class s51 {
             }
         }
         if (!this.h) {
-            zg7 s12 = zg7.s1(ygc.t0);
+            yg7 s12 = yg7.s1(xgc.t0);
             tL_businessBotRecipients.flags |= 64;
             for (int i2 = 0; i2 < arrayList.size(); i2++) {
                 Long l2 = (Long) arrayList.get(i2);
@@ -219,7 +219,7 @@ public final class s51 {
         tL_inputBusinessRecipients.exclude_selected = z;
         ArrayList arrayList = z ? this.k : this.j;
         if (!arrayList.isEmpty()) {
-            zg7 s1 = zg7.s1(ygc.t0);
+            yg7 s1 = yg7.s1(xgc.t0);
             tL_inputBusinessRecipients.flags |= 16;
             for (int i = 0; i < arrayList.size(); i++) {
                 Long l = (Long) arrayList.get(i);
@@ -242,7 +242,7 @@ public final class s51 {
         tL_businessRecipients.exclude_selected = z;
         ArrayList arrayList = z ? this.k : this.j;
         if (!arrayList.isEmpty()) {
-            zg7 s1 = zg7.s1(ygc.t0);
+            yg7 s1 = yg7.s1(xgc.t0);
             tL_businessRecipients.flags |= 16;
             for (int i = 0; i < arrayList.size(); i++) {
                 Long l = (Long) arrayList.get(i);
@@ -283,9 +283,9 @@ public final class s51 {
         return false;
     }
 
-    public final boolean h(cec cecVar) {
+    public final boolean h(bec becVar) {
         boolean z;
-        int i = cecVar.d;
+        int i = becVar.d;
         e eVar = this.d;
         byte b = 0;
         byte b2 = 1;
@@ -302,18 +302,18 @@ public final class s51 {
                     runnable.run();
                     return true;
                 }
-                if (cecVar.a != 11) {
+                if (becVar.a != 11) {
                     return false;
                 }
-                boolean z2 = cecVar.x;
-                String A1 = zg7.s1(this.b).A1(cecVar.y, false);
+                boolean z2 = becVar.x;
+                String A1 = yg7.s1(this.b).A1(becVar.y, false);
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, this.c, this.a);
-                String M0 = pf6.M0(!z2 ? 2131752659 : 2131752657, null);
+                String M0 = of6.M0(!z2 ? 2131752659 : 2131752657, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M0;
-                pdVar.U = pf6.a0(null, null, !z2 ? 2131752660 : 2131752658, A1);
-                alertDialog$Builder.j(pf6.M0(2131746035, null), new ih(this, z2, cecVar, b2));
-                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                pdVar.U = of6.a0(null, null, !z2 ? 2131752660 : 2131752658, A1);
+                alertDialog$Builder.j(of6.M0(2131746035, null), new ih(this, z2, becVar, b2));
+                alertDialog$Builder.g(of6.M0(2131752562, null), null);
                 if (eVar != null) {
                     eVar.showDialog(pdVar);
                     return true;
@@ -422,20 +422,20 @@ public final class s51 {
         arrayList2.addAll(this.l.exclude_users);
     }
 
-    public final boolean k(qfc qfcVar) {
+    public final boolean k(pfc pfcVar) {
         if (this.h || !this.j.isEmpty() || this.f != 0) {
             return true;
         }
         vx0.E.a();
-        View I1 = qfcVar.I1(101);
+        View I1 = pfcVar.I1(101);
         int i = -this.m;
         this.m = i;
         ol.B3(i, I1, null);
-        qfcVar.C0(qfcVar.H1(101));
+        pfcVar.C0(pfcVar.H1(101));
         return false;
     }
 
-    public s51(Activity activity, int i, be2 be2Var, stb stbVar) {
+    public s51(Activity activity, int i, be2 be2Var, rtb rtbVar) {
         this.j = new ArrayList();
         this.k = new ArrayList();
         this.m = -4;
@@ -443,6 +443,6 @@ public final class s51 {
         this.b = i;
         this.d = null;
         this.e = be2Var;
-        this.c = stbVar;
+        this.c = rtbVar;
     }
 }

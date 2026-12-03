@@ -11,38 +11,38 @@ import android.webkit.WebView;
 import java.io.InputStream;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class a implements qic {
-    public final /* synthetic */ nyb a;
+public final /* synthetic */ class a implements pic {
+    public final /* synthetic */ myb a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ oyb c;
-    public final /* synthetic */ j4d d;
-    public final /* synthetic */ qic e;
+    public final /* synthetic */ nyb c;
+    public final /* synthetic */ i4d d;
+    public final /* synthetic */ pic e;
 
-    public /* synthetic */ a(nyb nybVar, boolean[] zArr, oyb oybVar, j4d j4dVar, qic qicVar) {
-        this.a = nybVar;
+    public /* synthetic */ a(myb mybVar, boolean[] zArr, nyb nybVar, i4d i4dVar, pic picVar) {
+        this.a = mybVar;
         this.b = zArr;
-        this.c = oybVar;
-        this.d = j4dVar;
-        this.e = qicVar;
+        this.c = nybVar;
+        this.d = i4dVar;
+        this.e = picVar;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
-        nyb nybVar = this.a;
+        myb mybVar = this.a;
         boolean[] zArr = this.b;
-        oyb oybVar = this.c;
-        j4d j4dVar = this.d;
-        qic qicVar = this.e;
+        nyb nybVar = this.c;
+        i4d i4dVar = this.d;
+        pic picVar = this.e;
         InputStream inputStream = (InputStream) obj;
-        oyb.a(nybVar);
+        nyb.a(mybVar);
         if (zArr[0]) {
             return;
         }
-        nyb d = oyb.d(oybVar, "readHTML");
-        String str = j4dVar.a;
-        final fv0 fv0Var = new fv0(d, zArr, oybVar, j4dVar, qicVar, (byte) 9);
+        myb d = nyb.d(nybVar, "readHTML");
+        String str = i4dVar.a;
+        final fv0 fv0Var = new fv0(d, zArr, nybVar, i4dVar, picVar, (byte) 9);
         if (inputStream == null) {
             fv0Var.a(null);
             return;
@@ -61,8 +61,8 @@ public final /* synthetic */ class a implements qic {
             fv0Var.a(null);
             return;
         }
-        final sw8 sw8Var = new sw8(context, (byte) 23);
-        ((ViewGroup) rootView).addView(sw8Var);
+        final rw8 rw8Var = new rw8(context, (byte) 23);
+        ((ViewGroup) rootView).addView(rw8Var);
         final WebView webView = new WebView(context);
         WebSettings settings = webView.getSettings();
         settings.setAllowContentAccess(false);
@@ -74,14 +74,14 @@ public final /* synthetic */ class a implements qic {
         settings.setDomStorageEnabled(false);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        webView.setWebViewClient(new e4d(j4dVar, inputStream));
-        webView.setWebChromeClient(new f4d());
-        sw8Var.addView(webView, tye.c(-1.0f, -1));
+        webView.setWebViewClient(new d4d(i4dVar, inputStream));
+        webView.setWebChromeClient(new e4d());
+        rw8Var.addView(webView, sye.c(-1.0f, -1));
         final boolean[] zArr2 = {false};
         webView.addJavascriptInterface(new Object() { // from class: org.telegram.ui.web.WebInstantView$4
             @JavascriptInterface
             public void done(String str2) {
-                ol.d3(new m2b(zArr2, webView, sw8Var, str2, fv0Var, (byte) 11));
+                ol.d3(new l2b(zArr2, webView, rw8Var, str2, fv0Var, (byte) 11));
             }
         }, "Instant");
         webView.loadUrl(str);

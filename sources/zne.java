@@ -1,32 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum zne implements jze {
-    b(0),
-    c(1),
-    d(2),
-    e(3),
-    f(4),
-    h(5),
-    n(6),
-    r(7),
-    s(8),
-    w(9),
-    x(10),
-    y(11),
-    E(12),
-    F(13);
+public final class zne extends c4 {
+    public static final Parcelable.Creator<zne> CREATOR = new y9e((byte) 26);
+    public final int a;
+    public final int b;
+    public final byte[] c;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    zne(int i) {
+    public zne(int i, int i2, byte[] bArr) {
         this.a = i;
+        this.b = i2;
+        this.c = bArr;
     }
 
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "<" + zne.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        v4f.c(parcel, 3, this.c);
+        v4f.s(parcel, r);
     }
 }

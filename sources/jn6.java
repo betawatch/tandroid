@@ -1,39 +1,7 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stories;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jn6 extends af0 {
-    public final /* synthetic */ stb H;
-    public final /* synthetic */ ln6 I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jn6(ln6 ln6Var, Context context, stb stbVar) {
-        super(context);
-        this.I = ln6Var;
-        this.H = stbVar;
-    }
-
-    @Override // af0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        ln6 ln6Var = this.I;
-        kcb kcbVar = ln6Var.O;
-        if (ln6Var.r == null) {
-            super.onDraw(canvas);
-            return;
-        }
-        float M = ol.M(1.0f);
-        kcbVar.F.set(M, M, getMeasuredWidth() - r2, getMeasuredHeight() - r2);
-        kcbVar.a = false;
-        kcbVar.b = false;
-        kcbVar.v = true;
-        kcbVar.o = false;
-        kcbVar.J = this.H;
-        TL_stories.StoryItem storyItem = ln6Var.r;
-        kcbVar.d = storyItem;
-        ncb.h(storyItem.dialogId, canvas, this.a, kcbVar);
-    }
+public interface jn6 {
+    boolean a(kn6 kn6Var, boolean z);
 }

@@ -3,20 +3,20 @@
 import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ya9 extends bec {
+public final class ya9 extends aec {
     public static final /* synthetic */ int b = 0;
 
     static {
-        bec.h(new ya9());
+        aec.h(new ya9());
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        ln4 ln4Var = new ln4(context, null);
-        ln4Var.setViewType(16);
-        ln4Var.setMinimumHeight(ol.M(48.0f));
-        return ln4Var;
+    @Override // aec
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        kn4 kn4Var = new kn4(context, null);
+        kn4Var.setViewType(16);
+        kn4Var.setMinimumHeight(ol.M(48.0f));
+        return kn4Var;
     }
 }

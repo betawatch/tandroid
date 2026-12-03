@@ -16,9 +16,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class f54 implements ov4 {
+public final class f54 implements nv4 {
     public static HashMap E;
     public static final String[] e = {"/dev/socket/genyd", "/dev/socket/baseband_genyd"};
     public static final String[] f = {"goldfish"};
@@ -41,11 +41,11 @@ public final class f54 implements ov4 {
         x = new j5[]{new j5("init.svc.qemud", str), new j5("init.svc.qemu-props", str), new j5("qemu.hw.mainkeys", str), new j5("qemu.sf.fake_camera", str), new j5("qemu.sf.lcd_density", str), new j5("ro.bootloader", str2), new j5("ro.bootmode", str2), new j5("ro.hardware", "goldfish"), new j5("ro.kernel.android.qemud", str), new j5("ro.kernel.qemu.gles", str), new j5("ro.kernel.qemu", "1"), new j5("ro.product.device", "generic"), new j5("ro.product.model", str3), new j5("ro.product.name", str3), new j5("ro.serialno", null)};
     }
 
-    public f54(Window window, cn4 cn4Var) {
+    public f54(Window window, bn4 bn4Var) {
         this.a = false;
         this.b = false;
         this.c = window;
-        this.d = cn4Var;
+        this.d = bn4Var;
     }
 
     /* JADX WARN: Removed duplicated region for block: B:41:0x00d9  */
@@ -85,7 +85,7 @@ public final class f54 implements ov4 {
 
     public static f54 l(Context context) {
         if (context == null) {
-            of6.i("Context must not be null.");
+            nf6.i("Context must not be null.");
             return null;
         }
         f54 f54Var = y;
@@ -122,9 +122,9 @@ public final class f54 implements ov4 {
         if (i2 < 0 || i2 >= arrayList.size()) {
             return false;
         }
-        t87 t87Var = (t87) arrayList.get(i2);
-        if (t87Var.U == 0) {
-            return !z ? sparseArray.get(t87Var.e1(), null) == null : sparseArray.get(t87Var.e1(), null) != null;
+        s87 s87Var = (s87) arrayList.get(i2);
+        if (s87Var.U == 0) {
+            return !z ? sparseArray.get(s87Var.e1(), null) == null : sparseArray.get(s87Var.e1(), null) != null;
         }
         return false;
     }
@@ -223,15 +223,15 @@ public final class f54 implements ov4 {
             return;
         }
         this.a = true;
-        vl4 vl4Var = (vl4) this.c;
-        if (vl4Var != null) {
-            vl4Var.run();
+        ul4 ul4Var = (ul4) this.c;
+        if (ul4Var != null) {
+            ul4Var.run();
         }
-        q55 q55Var = (q55) this.d;
-        if (q55Var == null || this.b) {
+        p55 p55Var = (p55) this.d;
+        if (p55Var == null || this.b) {
             return;
         }
-        q55Var.run();
+        p55Var.run();
     }
 
     public final void g() {
@@ -279,7 +279,7 @@ public final class f54 implements ov4 {
             if (z2) {
                 return z2;
             }
-            boolean a = ekd.a();
+            boolean a = dkd.a();
             this.b = a;
             return a;
         } catch (Exception unused) {
@@ -288,7 +288,7 @@ public final class f54 implements ov4 {
     }
 
     public final void i() {
-        boolean z = this.a && ((cn4) this.d).run();
+        boolean z = this.a && ((bn4) this.d).run();
         if (z != this.b) {
             this.b = z;
             int i = z ? 1 : -1;
@@ -324,7 +324,7 @@ public final class f54 implements ov4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void j(float f2, float f3, int i, boolean z) {
-        pd9 L;
+        od9 L;
         bw1 bw1Var = (bw1) this.d;
         ArrayList arrayList = bw1Var.M6;
         SparseArray[] sparseArrayArr = bw1Var.o6;
@@ -335,15 +335,15 @@ public final class f54 implements ov4 {
         if (i2 < 0 || i2 >= arrayList.size()) {
             return;
         }
-        t87 t87Var = (t87) arrayList.get(i2);
+        s87 s87Var = (s87) arrayList.get(i2);
         if (z) {
-            if (sparseArrayArr[0].indexOfKey(t87Var.e1()) >= 0 || sparseArrayArr[1].indexOfKey(t87Var.e1()) >= 0) {
+            if (sparseArrayArr[0].indexOfKey(s87Var.e1()) >= 0 || sparseArrayArr[1].indexOfKey(s87Var.e1()) >= 0) {
                 return;
             }
-        } else if (sparseArrayArr[0].indexOfKey(t87Var.e1()) < 0 && sparseArrayArr[1].indexOfKey(t87Var.e1()) < 0) {
+        } else if (sparseArrayArr[0].indexOfKey(s87Var.e1()) < 0 && sparseArrayArr[1].indexOfKey(s87Var.e1()) < 0) {
             return;
         }
-        if (t87Var.U == 0) {
+        if (s87Var.U == 0) {
             if (z) {
                 if (sparseArrayArr[1].size() + sparseArrayArr[0].size() >= 100) {
                     this.a = true;
@@ -355,7 +355,7 @@ public final class f54 implements ov4 {
                             return;
                         }
                     }
-                    bw1Var.D4(t87Var, false, true);
+                    bw1Var.D4(s87Var, false, true);
                     bw1Var.Kc();
                     bw1Var.Gd(false);
                 }
@@ -364,27 +364,27 @@ public final class f54 implements ov4 {
             L = bw1Var.A0.L(i);
             if (L != null) {
             }
-            bw1Var.D4(t87Var, false, true);
+            bw1Var.D4(s87Var, false, true);
             bw1Var.Kc();
             bw1Var.Gd(false);
         }
     }
 
-    @Override // ov4
+    @Override // nv4
     public final void onSuccess(Object obj) {
-        v07 v07Var = (v07) obj;
-        v17 v17Var = ((n27) this.d).j;
-        j27 j27Var = new j27(this, v07Var, this.a, this.b, (u07) this.c, (byte) 0);
-        v17Var.getClass();
-        j27Var.run();
+        u07 u07Var = (u07) obj;
+        u17 u17Var = ((m27) this.d).j;
+        i27 i27Var = new i27(this, u07Var, this.a, this.b, (t07) this.c, (byte) 0);
+        u17Var.getClass();
+        i27Var.run();
     }
 
-    public f54(vl4 vl4Var, q55 q55Var) {
-        this.c = vl4Var;
-        this.d = q55Var;
+    public f54(ul4 ul4Var, p55 p55Var) {
+        this.c = ul4Var;
+        this.d = p55Var;
     }
 
-    @Override // ov4
+    @Override // nv4
     public final void k(Throwable th) {
     }
 }

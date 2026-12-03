@@ -6,7 +6,7 @@ import android.text.TextWatcher;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class kc1 implements TextWatcher {
     public int a;
@@ -29,7 +29,7 @@ public final class kc1 implements TextWatcher {
         unVar.a();
         unVar.setText(valueOf);
         unVar.setTextColor(pc1Var.x >= captionLimit ? -1280137 : -1);
-        if (pc1Var.x > captionLimit && !ygc.h(pc1Var.V).p() && pc1Var.x < pc1Var.getCaptionPremiumLimit() && pc1Var.x > this.a && (pc1Var.e() || zg7.s1(pc1Var.V).L3())) {
+        if (pc1Var.x > captionLimit && !xgc.h(pc1Var.V).p() && pc1Var.x < pc1Var.getCaptionPremiumLimit() && pc1Var.x > this.a && (pc1Var.e() || yg7.s1(pc1Var.V).L3())) {
             int i2 = -pc1Var.O;
             pc1Var.O = i2;
             ol.B3(i2, unVar, null);
@@ -71,21 +71,21 @@ public final class kc1 implements TextWatcher {
             lc1 lc1Var = new lc1(pc1Var, pc1Var.getContext(), pc1Var.y, LaunchActivity.Q(), new w73(), (byte) 0);
             pc1Var.N = lc1Var;
             pc1Var.U = new um0(pc1Var.P, lc1Var, 0, false);
-            pc1Var.N.p(new if9(pc1Var, (byte) 14));
+            pc1Var.N.p(new hf9(pc1Var, (byte) 14));
             im0 im0Var = pc1Var.h0;
             if (im0Var != null) {
                 lc1 lc1Var2 = pc1Var.N;
                 gm0 c = im0Var.c(lc1Var2, null, false);
-                c.q(i0e.i(pc1Var.a));
+                c.q(h0e.i(pc1Var.a));
                 lc1Var2.setBackgroundDrawable(c);
             }
-            pc1Var.b.addView(pc1Var.N, tye.e(-1, -1, 83));
+            pc1Var.b.addView(pc1Var.N, sye.e(-1, -1, 83));
             pc1Var.w();
         }
         if (pc1Var.N.getAdapter() != null) {
-            p57 adapter = pc1Var.N.getAdapter();
-            zg7.s1(pc1Var.V).X1(Long.valueOf(pc1Var.y));
-            TLRPC.Chat M0 = zg7.s1(pc1Var.V).M0(Long.valueOf(-pc1Var.y));
+            o57 adapter = pc1Var.N.getAdapter();
+            yg7.s1(pc1Var.V).X1(Long.valueOf(pc1Var.y));
+            TLRPC.Chat M0 = yg7.s1(pc1Var.V).M0(Long.valueOf(-pc1Var.y));
             adapter.getClass();
             adapter.m0 = M0;
             pc1Var.N.getAdapter().U(charSequence, jc1Var.getEditText().getSelectionStart(), null, false, false);

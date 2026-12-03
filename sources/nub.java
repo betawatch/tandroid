@@ -1,162 +1,118 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
 import android.view.View;
-import android.view.ViewParent;
-import org.telegram.tgnet.TLObject;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class nub extends mc9 {
-    public final /* synthetic */ byte f3;
+public final class nub extends FrameLayout implements otb {
+    public final pwb a;
+    public final e4a b;
+    public final tqb c;
+    public final byte d;
+    public final byte e;
+    public final TextPaint f;
+    public int h;
+    public int n;
+    public final /* synthetic */ ThemeActivity r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nub(Context context) {
+    public nub(ThemeActivity themeActivity, Context context) {
         super(context);
-        this.f3 = (byte) 12;
+        qo5 qo5Var;
+        this.r = themeActivity;
+        this.d = (byte) 12;
+        this.e = (byte) 30;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.f = textPaint;
+        textPaint.setTextSize(ol.M(16.0f));
+        e4a e4aVar = new e4a(context);
+        this.b = e4aVar;
+        e4aVar.setReportChanges(true);
+        e4aVar.setSeparatorsCount(19);
+        e4aVar.setDelegate(new xc9(this, (byte) 15));
+        e4aVar.setImportantForAccessibility(2);
+        addView(e4aVar, sye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
+        boolean z = d21.a;
+        tqb tqbVar = new tqb(context);
+        this.c = tqbVar;
+        tqbVar.setBackground(wtb.L0(false));
+        tqbVar.f(of6.M0(2131751789, null), lka.C0, false);
+        tqbVar.setOnClickListener(new fya(this, (byte) 16));
+        qo5Var = ((e) themeActivity).parentLayout;
+        pwb pwbVar = new pwb(context, qo5Var, 0);
+        this.a = pwbVar;
+        pwbVar.setImportantForAccessibility(4);
+        addView(pwbVar, sye.d(-1, -2.0f, 51, 0.0f, 53.0f, 0.0f, 0.0f));
     }
 
-    @Override // mc9
-    public final Integer a1(int i) {
-        switch (this.f3) {
-            case 1:
-                return 0;
-            case 2:
-                return 0;
-            case 5:
-                return 0;
-            case 8:
-                return 0;
-            case 13:
-                return 0;
-            default:
-                return super.a1(i);
-        }
+    @Override // otb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Mj));
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 0:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-            case 6:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent = getParent().getParent();
-                    boolean z = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z = false;
-                    }
-                    parent.requestDisallowInterceptTouchEvent(z);
-                }
-                break;
-            case 11:
-                if (getParent() != null && getParent().getParent() != null) {
-                    ViewParent parent2 = getParent().getParent();
-                    boolean z2 = true;
-                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
-                        z2 = false;
-                    }
-                    parent2.requestDisallowInterceptTouchEvent(z2);
-                }
-                break;
-            case 14:
-                if (getParent() != null && getParent().getParent() != null) {
-                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
-                }
-                break;
-        }
-        return super.onInterceptTouchEvent(motionEvent);
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+        this.b.invalidate();
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = wtb.w0(null, wtb.I6, false);
+        TextPaint textPaint = this.f;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(lka.R0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.b.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        switch (this.f3) {
-            case 4:
-                int size = View.MeasureSpec.getSize(i2);
-                int b = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
-                if (b <= size) {
-                    size = b;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
-                break;
-            case 9:
-                int size2 = View.MeasureSpec.getSize(i2);
-                int b2 = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
-                if (b2 <= size2) {
-                    size2 = b2;
-                }
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+        super.onMeasure(i, i2);
+        int size = View.MeasureSpec.getSize(i);
+        if (this.h != size) {
+            int i3 = lka.R0;
+            byte b = this.d;
+            this.b.setProgress((i3 - b) / (this.e - b));
+            this.h = size;
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.f3) {
-            case 12:
-                if (motionEvent.getAction() == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
-                }
-                break;
-        }
-        return super.onTouchEvent(motionEvent);
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.b.getSeekBarAccessibilityDelegate().g(this, i, bundle);
     }
 
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
-    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
-        switch (this.f3) {
-            case 3:
-                rect.bottom = ol.M(60.0f) + rect.bottom;
-                break;
-            case 10:
-                rect.bottom = ol.M(60.0f) + rect.bottom;
-                break;
+    @Override // otb
+    public final void updateColors() {
+        e4a e4aVar = this.b;
+        if (e4aVar == null) {
+            return;
         }
-        return super.requestChildRectangleOnScreen(view, rect, z);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean requestFocus(int i, Rect rect) {
-        switch (this.f3) {
-            case 7:
-                return false;
-            default:
-                return super.requestFocus(i, rect);
+        try {
+            int w0 = wtb.w0(null, wtb.Mj, false);
+            if (w0 != this.n) {
+                this.n = w0;
+                e4aVar.setOuterColor(w0);
+            }
+            invalidate();
+        } catch (Exception e) {
+            ue4.g(e, true);
         }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView
-    public final void v0(View view, View view2) {
-        switch (this.f3) {
-            case 3:
-                if (view instanceof fn8) {
-                    super.v0(view, view2);
-                    break;
-                }
-                break;
-            case 10:
-                if (view instanceof fn8) {
-                    super.v0(view, view2);
-                    break;
-                }
-                break;
-            default:
-                super.v0(view, view2);
-                break;
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ nub(Context context, stb stbVar, byte b) {
-        super(context, stbVar);
-        this.f3 = b;
     }
 }

@@ -1,39 +1,59 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
+import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ty8 implements qic {
+public final /* synthetic */ class ty8 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oz8 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ FrameLayout d;
 
-    public /* synthetic */ ty8(oz8 oz8Var, byte b) {
+    public /* synthetic */ ty8(FrameLayout frameLayout, boolean z, int i, byte b) {
         this.a = b;
-        this.b = oz8Var;
+        this.d = frameLayout;
+        this.b = z;
+        this.c = i;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        oz8 oz8Var = this.b;
+        boolean z = this.b;
+        FrameLayout frameLayout = this.d;
         switch (b) {
             case 0:
-                oz8Var.f(true);
-                voc vocVar = oz8Var.n;
-                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
-                vocVar.e(i, oz8Var.e.f(i) + 1);
-                e eVar = oz8Var.a;
-                if (eVar instanceof ProfileActivity) {
-                    ((ProfileActivity) eVar).k3(true);
+                qla qlaVar = (qla) frameLayout;
+                if (qlaVar.e.h() && qlaVar.h.getCurrentPosition() != 0) {
+                    qlaVar.a();
+                    break;
+                } else {
+                    int i = this.c;
+                    if (!z) {
+                        j05.a1(false, nk0.a(i).b());
+                        break;
+                    } else {
+                        g15 g15Var = new g15(qlaVar.getContext(), i, qlaVar.c, null, null);
+                        g15Var.V0(nk0.a(i).c(qlaVar.c));
+                        g15Var.show();
+                        break;
+                    }
                 }
-                oz8Var.o();
                 break;
             default:
-                oz8Var.e.b(new ty8(oz8Var, (byte) 0), (String) obj);
-                break;
+                toa toaVar = (toa) frameLayout;
+                e eVar = toaVar.y1;
+                if (!z) {
+                    eVar.getMessagesController().Y3.edit().putBoolean("story_keep", true).apply();
+                    nhb.D(eVar.getParentActivity(), eVar.getCurrentAccount()).R(null);
+                    break;
+                } else {
+                    toaVar.U0(this.c, toaVar.m1, eVar);
+                    break;
+                }
         }
     }
 }

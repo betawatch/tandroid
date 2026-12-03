@@ -1,39 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import org.telegram.tgnet.tl.TL_stats;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class q7b extends af0 {
-    public final /* synthetic */ stb H;
-    public final /* synthetic */ s7b I;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public q7b(s7b s7bVar, Context context, stb stbVar) {
-        super(context);
-        this.I = s7bVar;
-        this.H = stbVar;
-    }
-
-    @Override // af0, android.view.View
-    public final void onDraw(Canvas canvas) {
-        s7b s7bVar = this.I;
-        kcb kcbVar = s7bVar.r;
-        m7b m7bVar = s7bVar.w;
-        if (m7bVar == null || !(m7bVar.a instanceof TL_stats.TL_postInteractionCountersStory)) {
-            super.onDraw(canvas);
-            return;
-        }
-        float M = ol.M(1.0f);
-        kcbVar.F.set(M, M, getMeasuredWidth() - r0, getMeasuredHeight() - r0);
-        kcbVar.a = false;
-        kcbVar.b = false;
-        kcbVar.v = true;
-        kcbVar.o = false;
-        kcbVar.z = 1;
-        kcbVar.J = this.H;
-        ncb.h(0L, canvas, this.a, kcbVar);
+public final class q7b extends tra {
+    @Override // tra
+    public final boolean k(CharSequence charSequence) {
+        return l(sx3.m(charSequence, getPaint().getFontMetricsInt(), false, null, 0), false);
     }
 }

@@ -7,7 +7,7 @@ import android.os.SystemClock;
 import android.text.Spanned;
 import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gq3 extends ReplacementSpan {
     public final long a;
@@ -38,7 +38,7 @@ public final class gq3 extends ReplacementSpan {
                 charCount++;
             }
             float f5 = f4;
-            float w = ny6.w((uptimeMillis - gq3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
+            float w = my6.w((uptimeMillis - gq3Var.a) - ((i7 - i) * 22), 320.0f, 1.0f, 0.0f);
             if (w > 0.0f) {
                 float measureText = paint.measureText(charSequence2, i, i7) + f;
                 float measureText2 = paint.measureText(charSequence2, i7, charCount);

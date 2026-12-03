@@ -18,7 +18,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ic3 implements u40 {
     public long A;
@@ -49,22 +49,22 @@ public final class ic3 implements u40 {
     public long Z;
     public final Context a;
     public boolean a0;
-    public final o17 b;
+    public final n17 b;
     public boolean b0;
     public final lj1 c;
     public long c0;
-    public final ccc d;
+    public final bcc d;
     public long d0;
-    public final azb e;
+    public final zyb e;
     public Handler e0;
-    public final azb f;
-    public final te9 g;
+    public final zyb f;
+    public final se9 g;
     public final ArrayDeque h;
     public byte i;
     public gc3 j;
     public final rz0 k;
     public final rz0 l;
-    public ol8 m;
+    public nl8 m;
     public r40 n;
     public dj2 o;
     public dj2 p;
@@ -75,7 +75,7 @@ public final class ic3 implements u40 {
     public n00 u;
     public hc3 v;
     public hc3 w;
-    public uk8 x;
+    public tk8 x;
     public boolean y;
     public long z;
 
@@ -84,23 +84,23 @@ public final class ic3 implements u40 {
         Context context = (Context) z30Var.b;
         this.a = context == null ? null : context.getApplicationContext();
         this.u = n00.i;
-        this.b = (o17) z30Var.d;
+        this.b = (n17) z30Var.d;
         this.i = (byte) 0;
         this.r = (j50) z30Var.f;
         lj1 lj1Var = new lj1();
         this.c = lj1Var;
-        ccc cccVar = new ccc();
-        cccVar.m = hic.b;
-        this.d = cccVar;
-        this.e = new azb((byte) 1);
-        this.f = new azb((byte) 0);
-        this.g = js5.v(cccVar, lj1Var);
+        bcc bccVar = new bcc();
+        bccVar.m = gic.b;
+        this.d = bccVar;
+        this.e = new zyb((byte) 1);
+        this.f = new zyb((byte) 0);
+        this.g = is5.v(bccVar, lj1Var);
         this.K = 1.0f;
         this.T = 0;
         this.V = new sb0();
-        uk8 uk8Var = uk8.d;
-        this.w = new hc3(uk8Var, 0L, 0L);
-        this.x = uk8Var;
+        tk8 tk8Var = tk8.d;
+        this.w = new hc3(tk8Var, 0L, 0L);
+        this.x = tk8Var;
         this.y = false;
         this.h = new ArrayDeque();
         this.k = new rz0(this);
@@ -144,7 +144,7 @@ public final class ic3 implements u40 {
                 i2 = i10 + i9;
             }
             int i13 = byteBuffer.get(i2 + 26) + 27 + i2;
-            return (int) ((y1f.b(byteBuffer.get(i13), byteBuffer.limit() - i13 > 1 ? byteBuffer.get(i13 + 1) : (byte) 0) * 48000) / 1000000);
+            return (int) ((x1f.b(byteBuffer.get(i13), byteBuffer.limit() - i13 > 1 ? byteBuffer.get(i13 + 1) : (byte) 0) * 48000) / 1000000);
         }
         if (i != 30) {
             switch (i) {
@@ -156,7 +156,7 @@ public final class ic3 implements u40 {
                     break;
                 case 9:
                     int position = byteBuffer.position();
-                    String str = hic.a;
+                    String str = gic.a;
                     int i14 = byteBuffer.getInt(position);
                     if (byteBuffer.order() != ByteOrder.BIG_ENDIAN) {
                         i14 = Integer.reverseBytes(i14);
@@ -169,7 +169,7 @@ public final class ic3 implements u40 {
                             if (i7 != 1) {
                                 if (i7 != 2) {
                                     if (i7 != 3) {
-                                        zf8.d();
+                                        yf8.d();
                                         return 0;
                                     }
                                     i5 = 384;
@@ -180,7 +180,7 @@ public final class ic3 implements u40 {
                             if (i5 == -1) {
                                 return i5;
                             }
-                            zf8.d();
+                            yf8.d();
                             return 0;
                         }
                     }
@@ -201,7 +201,7 @@ public final class ic3 implements u40 {
                             int i17 = position2;
                             while (true) {
                                 if (i17 <= limit) {
-                                    String str2 = hic.a;
+                                    String str2 = gic.a;
                                     int i18 = byteBuffer.getInt(i17 + 4);
                                     if (byteBuffer.order() != ByteOrder.BIG_ENDIAN) {
                                         i18 = Integer.reverseBytes(i18);
@@ -228,11 +228,11 @@ public final class ic3 implements u40 {
                             int position3 = byteBuffer.position();
                             byteBuffer.get(bArr);
                             byteBuffer.position(position3);
-                            return ro7.e(new ze1(16, bArr)).c;
+                            return qo7.e(new ze1(16, bArr)).c;
                         case 18:
                             break;
                         default:
-                            knb.g(dn9.k(i, "Unexpected audio encoding: "));
+                            jnb.g(cn9.k(i, "Unexpected audio encoding: "));
                             return 0;
                     }
             }
@@ -329,10 +329,10 @@ public final class ic3 implements u40 {
         float f;
         double max;
         double d;
-        w2f.p(this.N == null);
+        v2f.p(this.N == null);
         if (byteBuffer.hasRemaining()) {
             if (this.p.d()) {
-                int b0 = (int) hic.b0(hic.T(20L), ((p10) this.p.e).b, 1000000L, RoundingMode.UP);
+                int b0 = (int) gic.b0(gic.T(20L), ((p10) this.p.e).b, 1000000L, RoundingMode.UP);
                 long l = l();
                 long j = b0;
                 if (l < j) {
@@ -346,7 +346,7 @@ public final class ic3 implements u40 {
                         if (i4 != 2) {
                             if (i4 != 3) {
                                 if (i4 == 4) {
-                                    h = hic.h(byteBuffer.getFloat(), -1.0f, 1.0f);
+                                    h = gic.h(byteBuffer.getFloat(), -1.0f, 1.0f);
                                 } else if (i4 == 21) {
                                     i = ((byteBuffer.get() & 255) << 8) | ((byteBuffer.get() & 255) << 16);
                                     b = byteBuffer.get();
@@ -361,10 +361,10 @@ public final class ic3 implements u40 {
                                         if (i4 == 1879048192) {
                                             max = Math.max(-1.0d, Math.min(byteBuffer.getDouble(), 1.0d));
                                         } else if (i4 == 1895825408) {
-                                            h = hic.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt())), -1.0f, 1.0f);
+                                            h = gic.h(Float.intBitsToFloat(Integer.reverseBytes(byteBuffer.getInt())), -1.0f, 1.0f);
                                         } else {
                                             if (i4 != 1912602624) {
-                                                knb.c();
+                                                jnb.c();
                                                 return;
                                             }
                                             max = Math.max(-1.0d, Math.min(Double.longBitsToDouble(Long.reverseBytes(byteBuffer.getLong())), 1.0d));
@@ -416,7 +416,7 @@ public final class ic3 implements u40 {
                                         byteBuffer2.putInt(Integer.reverseBytes(Float.floatToIntBits(i7 < 0 ? (-i7) / (-2.1474836E9f) : i7 / 2.1474836E9f)));
                                     } else {
                                         if (i4 != 1912602624) {
-                                            knb.c();
+                                            jnb.c();
                                             return;
                                         }
                                         byteBuffer2.putLong(Long.reverseBytes(Double.doubleToLongBits(i7 < 0 ? (-i7) / (-2.147483648E9d) : i7 / 2.147483647E9d)));
@@ -457,15 +457,15 @@ public final class ic3 implements u40 {
         }
     }
 
-    public final void C(uk8 uk8Var) {
+    public final void C(tk8 tk8Var) {
         if (E()) {
-            this.x = uk8Var;
+            this.x = tk8Var;
             x();
             return;
         }
-        uk8 uk8Var2 = new uk8(hic.h(uk8Var.a, 0.1f, 8.0f), hic.h(uk8Var.b, 0.1f, 8.0f));
-        this.x = uk8Var2;
-        hc3 hc3Var = new hc3(uk8Var2, -9223372036854775807L, -9223372036854775807L);
+        tk8 tk8Var2 = new tk8(gic.h(tk8Var.a, 0.1f, 8.0f), gic.h(tk8Var.b, 0.1f, 8.0f));
+        this.x = tk8Var2;
+        hc3 hc3Var = new hc3(tk8Var2, -9223372036854775807L, -9223372036854775807L);
         if (p()) {
             this.v = hc3Var;
         } else {
@@ -481,26 +481,26 @@ public final class ic3 implements u40 {
             j2 = 0;
         } else {
             j2 = j - this.J;
-            if (((xxb) dj2Var.g) != xxb.a && dj2Var.h != null) {
-                uxb uxbVar = new uxb();
+            if (((wxb) dj2Var.g) != wxb.a && dj2Var.h != null) {
+                txb txbVar = new txb();
                 dj2 dj2Var2 = this.p;
-                ((xxb) dj2Var2.g).g(dj2Var2.h, uxbVar);
-                j2 += uxbVar.e;
+                ((wxb) dj2Var2.g).g(dj2Var2.h, txbVar);
+                j2 += txbVar.e;
             }
         }
         h30 h30Var = this.q;
         j30 j30Var = new j30();
         dj2 dj2Var3 = this.p;
-        j30Var.b = (xxb) dj2Var3.g;
+        j30Var.b = (wxb) dj2Var3.g;
         j30Var.c = dj2Var3.h;
         j30Var.a = j2;
         k30 a = j30Var.a();
-        te9 te9Var = h30Var.a;
+        se9 se9Var = h30Var.a;
         ArrayList arrayList = h30Var.b;
         arrayList.clear();
         h30Var.d = false;
-        for (int i = 0; i < te9Var.d; i++) {
-            m30 m30Var = (m30) te9Var.get(i);
+        for (int i = 0; i < se9Var.d; i++) {
+            m30 m30Var = (m30) se9Var.get(i);
             m30Var.c(a);
             if (m30Var.isActive()) {
                 j30 j30Var2 = new j30();
@@ -525,42 +525,42 @@ public final class ic3 implements u40 {
     }
 
     public final void a(long j) {
-        uk8 uk8Var;
+        tk8 tk8Var;
         boolean E = E();
         boolean z = false;
-        o17 o17Var = this.b;
+        n17 n17Var = this.b;
         if (E) {
-            uk8Var = uk8.d;
+            tk8Var = tk8.d;
         } else {
             if (this.Y || !this.p.d()) {
-                uk8Var = uk8.d;
+                tk8Var = tk8.d;
             } else {
-                int i = ((dr4) this.p.c).Q;
-                uk8Var = this.x;
-                zta ztaVar = (zta) o17Var.d;
-                float f = uk8Var.a;
-                w2f.f(f > 0.0f);
-                if (ztaVar.b != f) {
-                    ztaVar.b = f;
-                    ztaVar.h = true;
+                int i = ((cr4) this.p.c).Q;
+                tk8Var = this.x;
+                yta ytaVar = (yta) n17Var.d;
+                float f = tk8Var.a;
+                v2f.f(f > 0.0f);
+                if (ytaVar.b != f) {
+                    ytaVar.b = f;
+                    ytaVar.h = true;
                 }
-                float f2 = uk8Var.b;
-                w2f.f(f2 > 0.0f);
-                if (ztaVar.c != f2) {
-                    ztaVar.c = f2;
-                    ztaVar.h = true;
+                float f2 = tk8Var.b;
+                v2f.f(f2 > 0.0f);
+                if (ytaVar.c != f2) {
+                    ytaVar.c = f2;
+                    ytaVar.h = true;
                 }
             }
-            this.x = uk8Var;
+            this.x = tk8Var;
         }
-        uk8 uk8Var2 = uk8Var;
+        tk8 tk8Var2 = tk8Var;
         if (!this.Y && this.p.d()) {
-            int i2 = ((dr4) this.p.c).Q;
+            int i2 = ((cr4) this.p.c).Q;
             z = this.y;
-            ((vqa) o17Var.c).j = z;
+            ((uqa) n17Var.c).j = z;
         }
         this.y = z;
-        this.h.add(new hc3(uk8Var2, Math.max(0L, j), hic.Z(((p10) this.p.e).b, l())));
+        this.h.add(new hc3(tk8Var2, Math.max(0L, j), gic.Z(((p10) this.p.e).b, l())));
         D(j);
         r40 r40Var = this.n;
         if (r40Var != null) {
@@ -572,7 +572,7 @@ public final class ic3 implements u40 {
         try {
             return ((j50) this.r).a(p10Var);
         } catch (n10 e) {
-            q40 q40Var = new q40(p10Var.b, p10Var.c, p10Var.a, p10Var.f, (dr4) this.p.c, p10Var.e, e);
+            q40 q40Var = new q40(p10Var.b, p10Var.c, p10Var.a, p10Var.f, (cr4) this.p.c, p10Var.e, e);
             r40 r40Var = this.n;
             if (r40Var == null) {
                 throw q40Var;
@@ -585,104 +585,104 @@ public final class ic3 implements u40 {
     public final void c(o40 o40Var) {
         int i;
         h30 h30Var;
-        dr4 dr4Var;
+        cr4 cr4Var;
         int i2;
         if (this.s == null && this.a != null) {
             fc3 fc3Var = new fc3(this);
             this.s = fc3Var;
             j50 j50Var = (j50) this.r;
             j50Var.f();
-            cc6 cc6Var = j50Var.e;
-            if (cc6Var == null) {
-                cc6Var = new cc6(Thread.currentThread());
-                j50Var.e = cc6Var;
+            bc6 bc6Var = j50Var.e;
+            if (bc6Var == null) {
+                bc6Var = new bc6(Thread.currentThread());
+                j50Var.e = bc6Var;
             }
-            cc6Var.a(fc3Var);
+            bc6Var.a(fc3Var);
         }
-        dr4 dr4Var2 = o40Var.a;
-        String str = dr4Var2.t;
-        int i3 = dr4Var2.N;
-        int i4 = dr4Var2.Q;
+        cr4 cr4Var2 = o40Var.a;
+        String str = cr4Var2.t;
+        int i3 = cr4Var2.N;
+        int i4 = cr4Var2.Q;
         if ("audio/raw".equals(str)) {
-            w2f.f(hic.N(i4));
-            int u = hic.u(i4) * i3;
-            gs5 gs5Var = new gs5(4);
-            gs5Var.d(this.g);
-            gs5Var.c(this.e);
+            v2f.f(gic.N(i4));
+            int u = gic.u(i4) * i3;
+            fs5 fs5Var = new fs5(4);
+            fs5Var.d(this.g);
+            fs5Var.c(this.e);
             m30[] m30VarArr = (m30[]) this.b.b;
             int length = m30VarArr.length;
-            m1f.a(length, m30VarArr);
-            gs5Var.e(length);
-            System.arraycopy(m30VarArr, 0, gs5Var.a, gs5Var.b, length);
-            gs5Var.b += length;
-            h30 h30Var2 = new h30(gs5Var.f());
+            l1f.a(length, m30VarArr);
+            fs5Var.e(length);
+            System.arraycopy(m30VarArr, 0, fs5Var.a, fs5Var.b, length);
+            fs5Var.b += length;
+            h30 h30Var2 = new h30(fs5Var.f());
             if (h30Var2.equals(this.q)) {
                 h30Var2 = this.q;
             }
-            int i5 = dr4Var2.R;
-            int i6 = dr4Var2.S;
-            ccc cccVar = this.d;
-            cccVar.i = i5;
-            cccVar.j = i6;
+            int i5 = cr4Var2.R;
+            int i6 = cr4Var2.S;
+            bcc bccVar = this.d;
+            bccVar.i = i5;
+            bccVar.j = i6;
             this.c.i = o40Var.b;
-            i30 i30Var = new i30(dr4Var2.P, i3, i4);
+            i30 i30Var = new i30(cr4Var2.P, i3, i4);
             try {
-                te9 te9Var = h30Var2.a;
+                se9 se9Var = h30Var2.a;
                 if (i30Var.equals(i30.e)) {
                     throw new l30(i30Var);
                 }
-                for (int i7 = 0; i7 < te9Var.d; i7++) {
-                    m30 m30Var = (m30) te9Var.get(i7);
+                for (int i7 = 0; i7 < se9Var.d; i7++) {
+                    m30 m30Var = (m30) se9Var.get(i7);
                     i30 e = m30Var.e(i30Var);
                     if (m30Var.isActive()) {
-                        w2f.p(!e.equals(i30.e));
+                        v2f.p(!e.equals(i30.e));
                         i30Var = e;
                     }
                 }
                 int i8 = i30Var.b;
                 int i9 = i30Var.c;
-                cr4 a = dr4Var2.a();
+                br4 a = cr4Var2.a();
                 a.P = i9;
                 a.O = i30Var.a;
                 a.M = i8;
-                a.N = i8 == i3 ? dr4Var2.O : -1;
-                dr4 dr4Var3 = new dr4(a);
+                a.N = i8 == i3 ? cr4Var2.O : -1;
+                cr4 cr4Var3 = new cr4(a);
                 i = u;
                 h30Var = h30Var2;
-                i2 = hic.u(i9) * i8;
-                dr4Var = dr4Var3;
+                i2 = gic.u(i9) * i8;
+                cr4Var = cr4Var3;
             } catch (l30 e2) {
-                throw new p40(e2, dr4Var2);
+                throw new p40(e2, cr4Var2);
             }
         } else {
-            hs5 hs5Var = js5.b;
+            gs5 gs5Var = is5.b;
             i = -1;
-            h30Var = new h30(te9.e);
-            dr4Var = dr4Var2;
+            h30Var = new h30(se9.e);
+            cr4Var = cr4Var2;
             i2 = -1;
         }
-        l10 i10 = i(dr4Var);
-        dr4 dr4Var4 = (dr4) i10.a;
+        l10 i10 = i(cr4Var);
+        cr4 cr4Var4 = (cr4) i10.a;
         try {
             p10 c = ((j50) this.r).c(i10);
             boolean z = c.e;
             if (c.a == 0) {
-                throw new p40("Invalid output encoding (isOffload=" + z + ")", dr4Var4);
+                throw new p40("Invalid output encoding (isOffload=" + z + ")", cr4Var4);
             }
             if (c.c == 0) {
-                throw new p40("Invalid output channel config (isOffload=" + z + ")", dr4Var4);
+                throw new p40("Invalid output channel config (isOffload=" + z + ")", cr4Var4);
             }
             this.a0 = false;
-            xxb xxbVar = o40Var.c;
-            s37 s37Var = o40Var.d;
-            dj2 dj2Var = new dj2(dr4Var2, dr4Var, i, i2, c, h30Var, xxbVar, s37Var != null ? s37Var.a : null);
+            wxb wxbVar = o40Var.c;
+            r37 r37Var = o40Var.d;
+            dj2 dj2Var = new dj2(cr4Var2, cr4Var, i, i2, c, h30Var, wxbVar, r37Var != null ? r37Var.a : null);
             if (p()) {
                 this.o = dj2Var;
             } else {
                 this.p = dj2Var;
             }
         } catch (k10 e3) {
-            throw new p40(e3, dr4Var2);
+            throw new p40(e3, cr4Var2);
         }
     }
 
@@ -731,7 +731,7 @@ public final class ic3 implements u40 {
             dj2 dj2Var = this.p;
             if (g) {
                 if (!dj2Var.d()) {
-                    w2f.p(this.N == this.L);
+                    v2f.p(this.N == this.L);
                     this.C = ((this.D * this.M) - this.F) + this.C;
                     this.F = 0L;
                 }
@@ -741,8 +741,8 @@ public final class ic3 implements u40 {
             if (dj2Var.d() || remaining2 <= 0) {
                 return;
             }
-            w2f.p(this.E > 0);
-            long b0 = hic.b0(this.E - this.N.remaining(), this.M * this.D, this.E, RoundingMode.CEILING);
+            v2f.p(this.E > 0);
+            long b0 = gic.b0(this.E - this.N.remaining(), this.M * this.D, this.E, RoundingMode.CEILING);
             this.C += b0 - this.F;
             this.F = b0;
         } catch (j10 e) {
@@ -755,7 +755,7 @@ public final class ic3 implements u40 {
                         }
                     }
                 }
-                t40 t40Var = new t40(e.a, (dr4) this.p.c, r2);
+                t40 t40Var = new t40(e.a, (cr4) this.p.c, r2);
                 r40Var = this.n;
                 if (r40Var != null) {
                     r40Var.g0(t40Var);
@@ -767,7 +767,7 @@ public final class ic3 implements u40 {
                 return;
             }
             r2 = false;
-            t40 t40Var2 = new t40(e.a, (dr4) this.p.c, r2);
+            t40 t40Var2 = new t40(e.a, (cr4) this.p.c, r2);
             r40Var = this.n;
             if (r40Var != null) {
             }
@@ -841,8 +841,8 @@ public final class ic3 implements u40 {
                 h50Var.d = null;
             }
             AudioTrack audioTrack = h50Var.a;
-            cc6 cc6Var = h50Var.i;
-            Handler q = hic.q(null);
+            bc6 bc6Var = h50Var.i;
+            Handler q = gic.q(null);
             synchronized (h50.s) {
                 ScheduledExecutorService scheduledExecutorService = h50.t;
                 if (scheduledExecutorService == null) {
@@ -850,7 +850,7 @@ public final class ic3 implements u40 {
                     h50.t = scheduledExecutorService;
                 }
                 h50.u++;
-                scheduledExecutorService.schedule(new aw6((Object) audioTrack, (Object) q, (Object) cc6Var, (byte) 14), 20L, TimeUnit.MILLISECONDS);
+                scheduledExecutorService.schedule(new zv6((Object) audioTrack, (Object) q, (Object) bc6Var, (byte) 14), 20L, TimeUnit.MILLISECONDS);
             }
             this.t = null;
         }
@@ -875,12 +875,12 @@ public final class ic3 implements u40 {
             return -9223372036854775807L;
         }
         if (this.p.d()) {
-            return hic.Z(((p10) this.p.e).b, this.t.a.getBufferSizeInFrames());
+            return gic.Z(((p10) this.p.e).b, this.t.a.getBufferSizeInFrames());
         }
         long bufferSizeInFrames = this.t.a.getBufferSizeInFrames();
-        int b = qre.b(((p10) this.p.e).a);
-        w2f.p(b != -2147483647);
-        return hic.b0(bufferSizeInFrames, 1000000L, b, RoundingMode.DOWN);
+        int b = pre.b(((p10) this.p.e).a);
+        v2f.p(b != -2147483647);
+        return gic.b0(bufferSizeInFrames, 1000000L, b, RoundingMode.DOWN);
     }
 
     public final long h() {
@@ -889,7 +889,7 @@ public final class ic3 implements u40 {
         if (!p() || this.H) {
             return Long.MIN_VALUE;
         }
-        long min = Math.min(this.t.a(), hic.Z(((p10) this.p.e).b, l()));
+        long min = Math.min(this.t.a(), gic.Z(((p10) this.p.e).b, l()));
         while (true) {
             arrayDeque = this.h;
             if (arrayDeque.isEmpty() || min < ((hc3) arrayDeque.getFirst()).c) {
@@ -899,22 +899,22 @@ public final class ic3 implements u40 {
         }
         hc3 hc3Var = this.w;
         long j2 = min - hc3Var.c;
-        long D = hic.D(j2, hc3Var.a.a);
+        long D = gic.D(j2, hc3Var.a.a);
         boolean isEmpty = arrayDeque.isEmpty();
-        o17 o17Var = this.b;
+        n17 n17Var = this.b;
         if (isEmpty) {
-            zta ztaVar = (zta) o17Var.d;
-            if (ztaVar.isActive()) {
-                if (ztaVar.m >= 1024) {
-                    long j3 = ztaVar.l;
-                    ztaVar.i.getClass();
+            yta ytaVar = (yta) n17Var.d;
+            if (ytaVar.isActive()) {
+                if (ytaVar.m >= 1024) {
+                    long j3 = ytaVar.l;
+                    ytaVar.i.getClass();
                     long o = j3 - (r8.i.o() * (r8.j * r8.b));
-                    int i = ztaVar.g.a;
-                    int i2 = ztaVar.f.a;
-                    long j4 = ztaVar.m;
-                    j2 = i == i2 ? hic.b0(j2, o, j4, RoundingMode.DOWN) : hic.b0(j2, o * i, j4 * i2, RoundingMode.DOWN);
+                    int i = ytaVar.g.a;
+                    int i2 = ytaVar.f.a;
+                    long j4 = ytaVar.m;
+                    j2 = i == i2 ? gic.b0(j2, o, j4, RoundingMode.DOWN) : gic.b0(j2, o * i, j4 * i2, RoundingMode.DOWN);
                 } else {
-                    j2 = (long) (ztaVar.b * j2);
+                    j2 = (long) (ytaVar.b * j2);
                 }
             }
             hc3 hc3Var2 = this.w;
@@ -924,11 +924,11 @@ public final class ic3 implements u40 {
             hc3 hc3Var3 = this.w;
             j = hc3Var3.b + D + hc3Var3.d;
         }
-        long j5 = ((vqa) o17Var.c).l;
-        long Z = hic.Z(((p10) this.p.e).b, j5) + j;
+        long j5 = ((uqa) n17Var.c).l;
+        long Z = gic.Z(((p10) this.p.e).b, j5) + j;
         long j6 = this.c0;
         if (j5 > j6) {
-            long Z2 = hic.Z(((p10) this.p.e).b, j5 - j6);
+            long Z2 = gic.Z(((p10) this.p.e).b, j5 - j6);
             this.c0 = j5;
             this.d0 += Z2;
             Handler handler = this.e0;
@@ -942,9 +942,9 @@ public final class ic3 implements u40 {
         return Z;
     }
 
-    public final l10 i(dr4 dr4Var) {
+    public final l10 i(cr4 cr4Var) {
         l10 l10Var = new l10();
-        l10Var.a = dr4Var;
+        l10Var.a = cr4Var;
         l10Var.b = n00.i;
         l10Var.e = 0;
         l10Var.f = -1;
@@ -955,7 +955,7 @@ public final class ic3 implements u40 {
         l10Var.g = this.Y;
         l10Var.f = this.X;
         l10 l10Var2 = new l10();
-        l10Var2.a = (dr4) l10Var.a;
+        l10Var2.a = (cr4) l10Var.a;
         l10Var2.b = (n00) l10Var.b;
         l10Var2.c = (AudioDeviceInfo) l10Var.c;
         l10Var2.d = l10Var.d;
@@ -965,17 +965,17 @@ public final class ic3 implements u40 {
         return l10Var2;
     }
 
-    public final int j(dr4 dr4Var) {
+    public final int j(cr4 cr4Var) {
         boolean z;
-        if (!hic.N(dr4Var.Q) || dr4Var.Q == 2) {
+        if (!gic.N(cr4Var.Q) || cr4Var.Q == 2) {
             z = false;
         } else {
-            cr4 a = dr4Var.a();
+            br4 a = cr4Var.a();
             a.P = 2;
-            dr4Var = new dr4(a);
+            cr4Var = new cr4(a);
             z = true;
         }
-        byte b = ((j50) this.r).b(i(dr4Var)).d;
+        byte b = ((j50) this.r).b(i(cr4Var)).d;
         if (b != 1) {
             if (b != 2) {
                 return 0;
@@ -1010,12 +1010,12 @@ public final class ic3 implements u40 {
     public final boolean m(long j, int i, ByteBuffer byteBuffer) {
         long j2;
         ByteBuffer byteBuffer2 = this.L;
-        w2f.f(byteBuffer2 == null || byteBuffer == byteBuffer2);
+        v2f.f(byteBuffer2 == null || byteBuffer == byteBuffer2);
         if (this.o != null) {
             if (e()) {
                 if (this.t != null) {
                     p10 p10Var = (p10) this.p.e;
-                    i((dr4) this.o.d);
+                    i((cr4) this.o.d);
                     if (!((p10) this.o.e).equals(p10Var)) {
                         s();
                         if (!n()) {
@@ -1030,8 +1030,8 @@ public final class ic3 implements u40 {
                 if (h50Var != null && h50Var.c() && ((p10) this.p.e).k) {
                     this.t.e();
                     h50 h50Var2 = this.t;
-                    dr4 dr4Var = (dr4) this.p.c;
-                    h50Var2.d(dr4Var.R, dr4Var.S);
+                    cr4 cr4Var = (cr4) this.p.c;
+                    h50Var2.d(cr4Var.R, cr4Var.S);
                     this.b0 = true;
                 }
                 a(j);
@@ -1066,7 +1066,7 @@ public final class ic3 implements u40 {
             }
         }
         if (this.L == null) {
-            w2f.f(byteBuffer.order() == ByteOrder.LITTLE_ENDIAN);
+            v2f.f(byteBuffer.order() == ByteOrder.LITTLE_ENDIAN);
             if (byteBuffer.hasRemaining()) {
                 if (!this.p.d() && this.D == 0) {
                     int k = k(((p10) this.p.e).a, byteBuffer);
@@ -1082,11 +1082,11 @@ public final class ic3 implements u40 {
                 long j3 = this.I;
                 dj2 dj2Var = this.p;
                 j2 = -9223372036854775807L;
-                long Z = hic.Z(((dr4) dj2Var.c).P, (dj2Var.d() ? this.z / this.p.a : this.A) - this.d.o) + j3;
+                long Z = gic.Z(((cr4) dj2Var.c).P, (dj2Var.d() ? this.z / this.p.a : this.A) - this.d.o) + j3;
                 if (!this.G && Math.abs(Z - j) > 200000) {
                     r40 r40Var = this.n;
                     if (r40Var != null) {
-                        StringBuilder o = op8.o(Z, "Unexpected audio track timestamp discontinuity: expected ", ", got ");
+                        StringBuilder o = np8.o(Z, "Unexpected audio track timestamp discontinuity: expected ", ", got ");
                         o.append(j);
                         r40Var.g0(new s40(o.toString()));
                     }
@@ -1130,7 +1130,7 @@ public final class ic3 implements u40 {
         if (k50Var.v != j2 && b > 0) {
             k50Var.b.getClass();
             if (SystemClock.elapsedRealtime() - k50Var.v >= 200) {
-                bmd.f("DefaultAudioSink", "Resetting stalled audio output");
+                amd.f("DefaultAudioSink", "Resetting stalled audio output");
                 f();
                 return true;
             }
@@ -1149,7 +1149,7 @@ public final class ic3 implements u40 {
         long a = this.t.a();
         h50 h50Var = this.t;
         h50Var.getClass();
-        return l > hic.b0(a, (long) h50Var.a.getSampleRate(), 1000000L, RoundingMode.UP);
+        return l > gic.b0(a, (long) h50Var.a.getSampleRate(), 1000000L, RoundingMode.UP);
     }
 
     public final boolean o() {
@@ -1171,16 +1171,16 @@ public final class ic3 implements u40 {
         } catch (q40 e) {
             p10 p10Var = (p10) this.p.e;
             int i = p10Var.f;
-            boolean N = hic.N(p10Var.a);
+            boolean N = gic.N(p10Var.a);
             dj2 dj2Var = this.p;
             if (N) {
                 b = ((p10) dj2Var.e).b * dj2Var.b;
             } else {
-                int i2 = ((dr4) dj2Var.c).k;
+                int i2 = ((cr4) dj2Var.c).k;
                 if (i2 != -1) {
                     b = i2 / 8;
                 } else {
-                    b = qre.b(((p10) dj2Var.e).a);
+                    b = pre.b(((p10) dj2Var.e).a);
                     if (b == -2147483647) {
                         b = 1000000;
                     }
@@ -1223,13 +1223,13 @@ public final class ic3 implements u40 {
             dj2 dj2Var2 = this.p;
             if (((p10) dj2Var2.e).k) {
                 h50 h50Var2 = this.t;
-                dr4 dr4Var = (dr4) dj2Var2.c;
-                h50Var2.d(dr4Var.R, dr4Var.S);
+                cr4 cr4Var = (cr4) dj2Var2.c;
+                h50Var2.d(cr4Var.R, cr4Var.S);
             }
         }
-        ol8 ol8Var = this.m;
-        if (ol8Var != null) {
-            this.t.f(ol8Var);
+        nl8 nl8Var = this.m;
+        if (nl8Var != null) {
+            this.t.f(nl8Var);
         }
         if (p()) {
             this.t.a.setVolume(this.K);
@@ -1246,7 +1246,7 @@ public final class ic3 implements u40 {
         r40 r40Var = this.n;
         if (r40Var != null) {
             Object obj = this.p.e;
-            r40Var.K(new kj5((byte) 14));
+            r40Var.K(new jj5((byte) 14));
             if (z2) {
                 this.U = true;
                 dj2 dj2Var3 = this.p;
@@ -1292,9 +1292,9 @@ public final class ic3 implements u40 {
             k50 k50Var = h50Var.e;
             if (k50Var.u != -9223372036854775807L) {
                 k50Var.b.getClass();
-                k50Var.u = hic.T(SystemClock.elapsedRealtime());
+                k50Var.u = gic.T(SystemClock.elapsedRealtime());
             }
-            k50Var.j = hic.Z(k50Var.e, k50Var.a());
+            k50Var.j = gic.Z(k50Var.e, k50Var.a());
             k50Var.h.a(0);
             if (!h50Var.j || h50Var.c()) {
                 h50Var.a.play();
@@ -1319,7 +1319,7 @@ public final class ic3 implements u40 {
         long b = h50Var.b();
         k50Var.w = k50Var.a();
         k50Var.b.getClass();
-        k50Var.u = hic.T(SystemClock.elapsedRealtime());
+        k50Var.u = gic.T(SystemClock.elapsedRealtime());
         k50Var.x = b;
         h50Var.a.stop();
         h50Var.o = 0;
@@ -1389,9 +1389,9 @@ public final class ic3 implements u40 {
                 dj2Var = dj2Var2;
             }
             try {
-                this.p = this.p.c(((j50) this.r).c(i((dr4) dj2Var.d)));
+                this.p = this.p.c(((j50) this.r).c(i((cr4) dj2Var.d)));
             } catch (k10 e) {
-                cqa.k(new p40(e, (dr4) this.p.c));
+                bqa.k(new p40(e, (cr4) this.p.c));
                 return;
             }
         }
@@ -1400,7 +1400,7 @@ public final class ic3 implements u40 {
 
     public final void w() {
         f();
-        hs5 listIterator = this.g.listIterator(0);
+        gs5 listIterator = this.g.listIterator(0);
         while (listIterator.hasNext()) {
             ((m30) listIterator.next()).reset();
         }
@@ -1408,9 +1408,9 @@ public final class ic3 implements u40 {
         this.f.reset();
         h30 h30Var = this.q;
         if (h30Var != null) {
-            te9 te9Var = h30Var.a;
-            for (int i = 0; i < te9Var.d; i++) {
-                m30 m30Var = (m30) te9Var.get(i);
+            se9 se9Var = h30Var.a;
+            for (int i = 0; i < se9Var.d; i++) {
+                m30 m30Var = (m30) se9Var.get(i);
                 m30Var.c(k30.d);
                 m30Var.reset();
             }
@@ -1426,19 +1426,19 @@ public final class ic3 implements u40 {
     public final void x() {
         if (p()) {
             h50 h50Var = this.t;
-            uk8 uk8Var = this.x;
+            tk8 tk8Var = this.x;
             AudioTrack audioTrack = h50Var.a;
             try {
-                audioTrack.setPlaybackParams(new PlaybackParams().allowDefaults().setSpeed(hic.h(uk8Var.a, 0.1f, 8.0f)).setPitch(hic.h(uk8Var.b, 0.1f, 8.0f)).setAudioFallbackMode(2));
+                audioTrack.setPlaybackParams(new PlaybackParams().allowDefaults().setSpeed(gic.h(tk8Var.a, 0.1f, 8.0f)).setPitch(gic.h(tk8Var.b, 0.1f, 8.0f)).setAudioFallbackMode(2));
             } catch (IllegalArgumentException e) {
-                bmd.g("AudioTrackAudioOutput", "Failed to set playback params", e);
+                amd.g("AudioTrackAudioOutput", "Failed to set playback params", e);
             }
             k50 k50Var = h50Var.e;
             k50Var.i = audioTrack.getPlaybackParams().getSpeed();
             k50Var.h.a(0);
             k50Var.e();
             PlaybackParams playbackParams = this.t.a.getPlaybackParams();
-            this.x = new uk8(playbackParams.getSpeed(), playbackParams.getPitch());
+            this.x = new tk8(playbackParams.getSpeed(), playbackParams.getPitch());
         }
     }
 
@@ -1452,12 +1452,12 @@ public final class ic3 implements u40 {
         if (fc3Var != null) {
             j50 j50Var = (j50) q10Var;
             j50Var.f();
-            cc6 cc6Var = j50Var.e;
-            if (cc6Var == null) {
-                cc6Var = new cc6(Thread.currentThread());
-                j50Var.e = cc6Var;
+            bc6 bc6Var = j50Var.e;
+            if (bc6Var == null) {
+                bc6Var = new bc6(Thread.currentThread());
+                j50Var.e = bc6Var;
             }
-            cc6Var.a(fc3Var);
+            bc6Var.a(fc3Var);
         }
         v();
     }

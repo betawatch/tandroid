@@ -12,9 +12,9 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class f22 extends psa {
+public final class f22 extends osa {
     public int q0;
     public boolean r0;
     public float s0;
@@ -28,7 +28,7 @@ public final class f22 extends psa {
         this.t0 = new Paint();
     }
 
-    @Override // psa
+    @Override // osa
     public final int R() {
         vy vyVar = this.u0.T;
         int max = Math.max(0, vyVar.g - vyVar.e);
@@ -37,13 +37,13 @@ public final class f22 extends psa {
         return i;
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // osa, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         w22 w22Var;
-        stb stbVar;
+        rtb rtbVar;
         float f;
-        stb stbVar2;
+        rtb rtbVar2;
         int max;
         int measuredHeight;
         int i;
@@ -53,7 +53,7 @@ public final class f22 extends psa {
         w22 w22Var2 = this.u0;
         int i4 = w22Var2.w;
         gm0 gm0Var = w22Var2.J1;
-        stb stbVar3 = w22Var2.a;
+        rtb rtbVar3 = w22Var2.a;
         if (w22Var2.H1 != null) {
             xy xyVar = w22Var2.f3;
             if (xyVar.x) {
@@ -75,7 +75,7 @@ public final class f22 extends psa {
             ly lyVar = w22Var.b4;
             xy xyVar2 = w22Var.f3;
             int measuredWidth = getMeasuredWidth();
-            int v0 = xtb.v0(xtb.zj, stbVar3);
+            int v0 = wtb.v0(wtb.zj, rtbVar3);
             RectF rectF2 = w22Var.q4 ? w22Var.o4 : null;
             RectF rectF3 = lyVar.e;
             int i5 = lyVar.b;
@@ -87,15 +87,15 @@ public final class f22 extends psa {
                 i2 = v0;
                 i3 = round;
                 i = i5;
-                stbVar = stbVar3;
+                rtbVar = rtbVar3;
                 rectF = rectF3;
             } else {
-                float w = dn9.w(45.0f, xyVar2.e, i5);
+                float w = cn9.w(45.0f, xyVar2.e, i5);
                 float f4 = round - i5;
                 float f5 = measuredWidth;
                 i = i5;
                 RectF rectF4 = rectF2;
-                stbVar = stbVar3;
+                rtbVar = rtbVar3;
                 rectF = rectF3;
                 i2 = v0;
                 i3 = round;
@@ -117,7 +117,7 @@ public final class f22 extends psa {
         } else {
             canvas2 = canvas;
             w22Var = w22Var2;
-            stbVar = stbVar3;
+            rtbVar = rtbVar3;
             f = 0.0f;
         }
         super.dispatchDraw(canvas);
@@ -141,10 +141,10 @@ public final class f22 extends psa {
             nw3 nw3Var = i7 == 0 ? w22Var.N1 : w22Var.Y1;
             r44 emojiView2 = nw3Var != null ? nw3Var.getEmojiView() : null;
             if (emojiView2 == null || emojiView2.getVisibility() != 0 || (max = Math.max(getMeasuredHeight() - i6, (int) emojiView2.getY())) >= getMeasuredHeight()) {
-                stbVar2 = stbVar;
+                rtbVar2 = rtbVar;
             } else {
-                stbVar2 = stbVar;
-                int p1 = xtb.p1(ol.R0(i6), xtb.v0(xtb.zf, stbVar2));
+                rtbVar2 = rtbVar;
+                int p1 = wtb.p1(ol.R0(i6), wtb.v0(wtb.zf, rtbVar2));
                 Paint paint2 = this.t0;
                 paint2.setColor(p1);
                 canvas2.save();
@@ -155,7 +155,7 @@ public final class f22 extends psa {
             }
             i7++;
             canvas2 = canvas;
-            stbVar = stbVar2;
+            rtbVar = rtbVar2;
         }
     }
 
@@ -163,7 +163,7 @@ public final class f22 extends psa {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         w22 w22Var = this.u0;
         int i = w22Var.w;
-        bra braVar = w22Var.h2;
+        ara araVar = w22Var.h2;
         xy xyVar = w22Var.f3;
         gm0 gm0Var = w22Var.J1;
         if (view instanceof k22) {
@@ -179,7 +179,7 @@ public final class f22 extends psa {
             canvas.restore();
             return drawChild;
         }
-        if (view != w22Var.g2 && view != braVar) {
+        if (view != w22Var.g2 && view != araVar) {
             if (!(view instanceof r44) || gm0Var == null) {
                 return super.drawChild(canvas, view, j);
             }
@@ -195,7 +195,7 @@ public final class f22 extends psa {
         if (alpha <= 0.0f) {
             return false;
         }
-        if (alpha >= 1.0f || view == braVar) {
+        if (alpha >= 1.0f || view == araVar) {
             return super.drawChild(canvas, view, j);
         }
         canvas.save();
@@ -228,7 +228,7 @@ public final class f22 extends psa {
     /* JADX WARN: Removed duplicated region for block: B:74:0x00eb  */
     /* JADX WARN: Removed duplicated region for block: B:85:0x0106  */
     /* JADX WARN: Removed duplicated region for block: B:92:0x00b4  */
-    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // osa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -279,7 +279,7 @@ public final class f22 extends psa {
                 if (i16 == -1) {
                     i16 = 51;
                 }
-                int i17 = i16 & es7.w1;
+                int i17 = i16 & ds7.w1;
                 int i18 = i16 & 7;
                 if (i18 == 1) {
                     i5 = ((i12 - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -292,7 +292,7 @@ public final class f22 extends psa {
                         } else if (i17 != 80) {
                             i10 = layoutParams.topMargin;
                         } else {
-                            i8 = jg4.f(i4, i15, i2, measuredHeight);
+                            i8 = ig4.f(i4, i15, i2, measuredHeight);
                             i9 = layoutParams.bottomMargin;
                         }
                         if (childAt != w22Var.g2 || childAt == w22Var.h2 || childAt == w22Var.e1 || childAt == w22Var.k2) {
@@ -655,7 +655,7 @@ public final class f22 extends psa {
     public final void onDraw(Canvas canvas) {
     }
 
-    @Override // psa
+    @Override // osa
     public final void I(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
     }
 }

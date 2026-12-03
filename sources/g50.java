@@ -2,7 +2,7 @@
 
 import android.os.Handler;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class g50 {
     public final Handler a;
@@ -11,7 +11,7 @@ public final class g50 {
 
     public g50(h50 h50Var) {
         this.c = h50Var;
-        Handler q = hic.q(null);
+        Handler q = gic.q(null);
         this.a = q;
         f50 f50Var = new f50(this);
         this.b = f50Var;

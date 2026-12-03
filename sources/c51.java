@@ -3,20 +3,20 @@
 import android.content.Context;
 import android.text.Editable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class c51 extends bw3 {
     public final /* synthetic */ byte F;
     public final /* synthetic */ e51 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public c51(e51 e51Var, Context context, String str, int i, stb stbVar, byte b) {
-        super(context, str, false, false, i, stbVar);
+    public c51(e51 e51Var, Context context, String str, int i, rtb rtbVar, byte b) {
+        super(context, str, false, false, i, rtbVar);
         this.F = b;
         switch (b) {
             case 1:
                 this.G = e51Var;
-                super(context, str, true, false, i, stbVar);
+                super(context, str, true, false, i, rtbVar);
                 break;
             default:
                 this.G = e51Var;

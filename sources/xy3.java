@@ -11,7 +11,7 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class xy3 extends wy3 {
     public Drawable i;
@@ -52,14 +52,14 @@ public final class xy3 extends wy3 {
         canvas.scale(a, a, rectF.centerX(), rectF.centerY());
         canvas.drawRoundRect(rectF, ol.M(8.0f), ol.M(8.0f), this.o.a);
         if (this.j != null) {
-            canvas.saveLayerAlpha(rectF, es7.d4, 31);
+            canvas.saveLayerAlpha(rectF, ds7.d4, 31);
         }
         Drawable drawable = this.i;
         Drawable drawable2 = drawable;
         if (drawable == null) {
             ox3 f5 = sx3.f(null);
             this.i = f5;
-            boolean A = op8.A(f5);
+            boolean A = np8.A(f5);
             drawable2 = f5;
             if (A) {
                 f5.a = false;
@@ -79,7 +79,7 @@ public final class xy3 extends wy3 {
             this.j.draw(canvas);
             canvas.restore();
         }
-        dn9.n(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + ol.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
+        cn9.n(this.k.getHeight(), 2.0f, (this.c / 2.0f) + rectF.top, (rectF.left + ol.M(6 + (this.i != null ? 28 : 0))) - this.m, canvas);
         this.k.draw(canvas);
         canvas.restore();
     }

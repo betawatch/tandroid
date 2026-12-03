@@ -1,80 +1,14 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.RectF;
-import android.view.MotionEvent;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class k9c extends un {
-    public final Paint s;
-    public final ka6 w;
-    public final /* synthetic */ m9c x;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public k9c(m9c m9cVar, Context context) {
-        super(context, false, false, false);
-        this.x = m9cVar;
-        this.s = new Paint(1);
-        this.w = new ka6();
-    }
-
-    @Override // un, android.view.View
-    public final void onDraw(Canvas canvas) {
-        RectF rectF;
-        if (pf6.a0) {
-            rectF = ol.P;
-            rectF.set(getWidth() - d(), (getHeight() - ol.M(18.0f)) / 2.0f, getWidth(), (ol.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = ol.P;
-            rectF.set(0.0f, (getHeight() - ol.M(18.0f)) / 2.0f, d(), (ol.M(18.0f) + getHeight()) / 2.0f);
-        }
-        p9c p9cVar = this.x.n;
-        int i = xtb.Gj;
-        String[] strArr = p9c.N1;
-        int p1 = xtb.p1(0.1175f, xtb.v0(i, p9cVar.H0));
-        Paint paint = this.s;
-        paint.setColor(p1);
-        canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), paint);
-        if (this.w.g(canvas)) {
-            invalidate();
-        }
-        super.onDraw(canvas);
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        RectF rectF;
-        p9c p9cVar = this.x.n;
-        int action = motionEvent.getAction();
-        ka6 ka6Var = this.w;
-        if (action != 0) {
-            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
-                if (motionEvent.getAction() == 1) {
-                    performClick();
-                }
-                ka6Var.e(true);
-                invalidate();
-            }
-            return super.onTouchEvent(motionEvent);
-        }
-        String[] strArr = p9c.N1;
-        oa6 oa6Var = new oa6(null, p9cVar.H0, motionEvent.getX(), motionEvent.getY(), 0);
-        oa6Var.d(xtb.p1(0.1175f, xtb.v0(xtb.Gj, p9cVar.H0)));
-        da6 b = oa6Var.b();
-        if (pf6.a0) {
-            rectF = ol.P;
-            rectF.set(getWidth() - d(), (getHeight() - ol.M(18.0f)) / 2.0f, getWidth(), (ol.M(18.0f) + getHeight()) / 2.0f);
-        } else {
-            rectF = ol.P;
-            rectF.set(0.0f, (getHeight() - ol.M(18.0f)) / 2.0f, d(), (ol.M(18.0f) + getHeight()) / 2.0f);
-        }
-        b.addRect(rectF, Path.Direction.CW);
-        ka6Var.a(oa6Var, null);
-        invalidate();
-        return true;
+public final class k9c extends ActionBarPopupWindow$ActionBarPopupWindowLayout {
+    @Override // org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.min((int) (ol.q.y * 0.33f), View.MeasureSpec.getSize(i2)), TLObject.FLAG_30));
     }
 }

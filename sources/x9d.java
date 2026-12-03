@@ -1,148 +1,73 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.IBinder;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayDeque;
-import java.util.concurrent.ScheduledThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicIntegerFieldUpdater;
+import java.util.concurrent.atomic.AtomicReferenceArray;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class x9d implements ServiceConnection {
-    public final Context a;
-    public final Intent b;
-    public final ScheduledThreadPoolExecutor c;
-    public final ArrayDeque d;
-    public v9d e;
-    public boolean f;
+public final class x9d {
+    public static final /* synthetic */ AtomicIntegerFieldUpdater b;
+    public static final /* synthetic */ AtomicIntegerFieldUpdater c;
+    public static final /* synthetic */ long d;
+    public static final /* synthetic */ long e;
+    public static final /* synthetic */ long f;
+    public static final /* synthetic */ long g;
+    public final AtomicReferenceArray a = new AtomicReferenceArray(128);
+    private volatile /* synthetic */ int blockingTasksInBuffer$volatile;
+    private volatile /* synthetic */ int consumerIndex$volatile;
+    private volatile /* synthetic */ Object lastScheduledTask$volatile;
+    private volatile /* synthetic */ int producerIndex$volatile;
 
-    public x9d(Context context) {
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = new ScheduledThreadPoolExecutor(1, new iv7("Firebase-FirebaseInstanceIdServiceConnection"));
-        scheduledThreadPoolExecutor.setKeepAliveTime(40L, TimeUnit.SECONDS);
-        scheduledThreadPoolExecutor.allowCoreThreadTimeOut(true);
-        this.d = new ArrayDeque();
-        this.f = false;
-        Context applicationContext = context.getApplicationContext();
-        this.a = applicationContext;
-        this.b = new Intent("com.google.firebase.MESSAGING_EVENT").setPackage(applicationContext.getPackageName());
-        this.c = scheduledThreadPoolExecutor;
+    static {
+        Unsafe unsafe = qx.a;
+        f = unsafe.objectFieldOffset(x9d.class.getDeclaredField("lastScheduledTask$volatile"));
+        b = AtomicIntegerFieldUpdater.newUpdater(x9d.class, "producerIndex$volatile");
+        g = unsafe.objectFieldOffset(x9d.class.getDeclaredField("producerIndex$volatile"));
+        e = unsafe.objectFieldOffset(x9d.class.getDeclaredField("consumerIndex$volatile"));
+        c = AtomicIntegerFieldUpdater.newUpdater(x9d.class, "blockingTasksInBuffer$volatile");
+        d = unsafe.objectFieldOffset(x9d.class.getDeclaredField("blockingTasksInBuffer$volatile"));
     }
 
-    public final synchronized void a() {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "flush queue called");
-        }
-        while (!this.d.isEmpty()) {
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "found intent to be delivered");
+    public final int a() {
+        return qx.a.getIntVolatile(this, g) - qx.a.getIntVolatile(this, e);
+    }
+
+    public final rpb b() {
+        rpb rpbVar;
+        while (true) {
+            Unsafe unsafe = qx.a;
+            long j = e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile - unsafe.getIntVolatile(this, g) == 0) {
+                return null;
             }
-            v9d v9dVar = this.e;
-            if (v9dVar == null || !v9dVar.isBinderAlive()) {
-                c();
-                return;
+            int i = intVolatile & ds7.K1;
+            x9d x9dVar = this;
+            if (unsafe.compareAndSwapInt(x9dVar, j, intVolatile, intVolatile + 1) && (rpbVar = (rpb) x9dVar.a.getAndSet(i, null)) != null) {
+                if (rpbVar.b) {
+                    c.decrementAndGet(x9dVar);
+                }
+                return rpbVar;
             }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "binder is alive, sending the intent.");
-            }
-            this.e.a((w9d) this.d.poll());
+            this = x9dVar;
         }
     }
 
-    public final synchronized Task b(Intent intent) {
-        w9d w9dVar;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "new intent queued in the bind-strategy delivery");
-        }
-        w9dVar = new w9d(intent);
-        ScheduledThreadPoolExecutor scheduledThreadPoolExecutor = this.c;
-        w9dVar.b.getTask().addOnCompleteListener(scheduledThreadPoolExecutor, new ezb(scheduledThreadPoolExecutor.schedule(new a7d(w9dVar, (byte) 2), 20L, TimeUnit.SECONDS), (byte) 26));
-        this.d.add(w9dVar);
-        a();
-        return w9dVar.b.getTask();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0058 A[LOOP:0: B:15:0x0050->B:17:0x0058, LOOP_END] */
-    /* JADX WARN: Removed duplicated region for block: B:18:0x0065 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c() {
-        x9d x9dVar;
-        ArrayDeque arrayDeque;
-        uu2 H;
-        Context context;
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            StringBuilder sb = new StringBuilder("binder is dead. start connection? ");
-            sb.append(!this.f);
-            Log.d("FirebaseMessaging", sb.toString());
-        }
-        if (this.f) {
-            return;
-        }
-        this.f = true;
-        try {
-            H = uu2.H();
-            context = this.a;
-            x9dVar = this;
-            try {
-            } catch (SecurityException e) {
-                e = e;
-                Log.e("FirebaseMessaging", "Exception while binding the service", e);
-                x9dVar.f = false;
-                while (true) {
-                    arrayDeque = x9dVar.d;
-                    if (!arrayDeque.isEmpty()) {
-                    }
-                    ((w9d) arrayDeque.poll()).b.trySetResult(null);
+    public final rpb c(int i, boolean z) {
+        int i2 = i & ds7.K1;
+        AtomicReferenceArray atomicReferenceArray = this.a;
+        rpb rpbVar = (rpb) atomicReferenceArray.get(i2);
+        if (rpbVar != null && rpbVar.b == z) {
+            while (!atomicReferenceArray.compareAndSet(i2, rpbVar, null)) {
+                if (atomicReferenceArray.get(i2) != rpbVar) {
                 }
             }
-        } catch (SecurityException e2) {
-            e = e2;
-            x9dVar = this;
-        }
-        if (H.N(context, context.getClass().getName(), this.b, x9dVar, 65)) {
-            return;
-        }
-        Log.e("FirebaseMessaging", "binding to the service failed");
-        x9dVar.f = false;
-        while (true) {
-            arrayDeque = x9dVar.d;
-            if (!arrayDeque.isEmpty()) {
-                return;
-            } else {
-                ((w9d) arrayDeque.poll()).b.trySetResult(null);
+            if (z) {
+                c.decrementAndGet(this);
             }
+            return rpbVar;
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final synchronized void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceConnected: " + componentName);
-        }
-        this.f = false;
-        if (iBinder instanceof v9d) {
-            this.e = (v9d) iBinder;
-            a();
-            return;
-        }
-        Log.e("FirebaseMessaging", "Invalid service connection: " + iBinder);
-        ArrayDeque arrayDeque = this.d;
-        while (!arrayDeque.isEmpty()) {
-            ((w9d) arrayDeque.poll()).b.trySetResult(null);
-        }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "onServiceDisconnected: " + componentName);
-        }
-        a();
+        return null;
     }
 }

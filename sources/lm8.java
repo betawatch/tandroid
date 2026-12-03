@@ -1,44 +1,32 @@
 // default package
 
-import android.view.View;
+import android.graphics.Canvas;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class lm8 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ImageReceiver b;
+public final class lm8 extends em8 {
+    public final TLRPC.MessageMedia b;
 
-    public /* synthetic */ lm8(ImageReceiver imageReceiver, byte b) {
-        this.a = b;
-        this.b = imageReceiver;
+    public lm8(TLRPC.MessageMedia messageMedia) {
+        this.b = messageMedia;
+        this.a.q0(ol.M(7.0f));
+        ImageReceiver imageReceiver = this.a;
+        TLRPC.GeoPoint geoPoint = messageMedia.geo;
+        if (geoPoint == null) {
+            imageReceiver.f();
+            return;
+        }
+        int min = Math.min(2, (int) Math.ceil(ol.p));
+        int i = a4d.i;
+        imageReceiver.a0(cr5.p(a4d.a(geoPoint.lat, geoPoint._long, geoPoint.access_hash, 38, 38, 13, min)), null, null, null, null, null, 0);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.I();
-                break;
-            default:
-                imageReceiver.I();
-                break;
-        }
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        byte b = this.a;
-        ImageReceiver imageReceiver = this.b;
-        switch (b) {
-            case 0:
-                imageReceiver.K();
-                break;
-            default:
-                imageReceiver.K();
-                break;
-        }
+    @Override // em8
+    public final void c(Canvas canvas, int i, int i2) {
+        ImageReceiver imageReceiver = this.a;
+        imageReceiver.i0(0.0f, 0.0f, i, i2);
+        imageReceiver.h(canvas, null);
     }
 }

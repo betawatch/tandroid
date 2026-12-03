@@ -2,10 +2,10 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class mv1 extends y3f {
-    public t87 a;
+public final class mv1 extends x3f {
+    public s87 a;
     public int b = 0;
     public boolean c = true;
     public int d = 0;
@@ -18,12 +18,12 @@ public final class mv1 extends y3f {
         this.h = bw1Var;
     }
 
-    @Override // y3f
+    @Override // x3f
     public final void a() {
-        t87 t87Var = this.a;
+        s87 s87Var = this.a;
         bw1 bw1Var = this.h;
         ku1 ku1Var = bw1Var.D0;
-        if (t87Var != null) {
+        if (s87Var != null) {
             ku1Var.O();
             int indexOf = bw1Var.M6.indexOf(this.a) + bw1Var.D0.K;
             if (indexOf >= 0) {
@@ -39,7 +39,7 @@ public final class mv1 extends y3f {
         ol.d3(new ap1(this, (byte) 11));
     }
 
-    @Override // y3f
+    @Override // x3f
     public final void c() {
         bw1 bw1Var = this.h;
         bw1Var.ha = bw1Var.getNotificationCenter().p(bw1.Kd, bw1Var.ha, true);
@@ -49,7 +49,7 @@ public final class mv1 extends y3f {
         }
     }
 
-    @Override // y3f
+    @Override // x3f
     public final void d(View view) {
         if (view instanceof ld2) {
             ld2 ld2Var = (ld2) view;

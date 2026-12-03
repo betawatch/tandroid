@@ -1,77 +1,39 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Iterator;
+import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class cs7 extends ArrayList {
-    public HashSet a;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class cs7 implements zr7 {
+    public final ds7 a;
+    public final WeakReference b;
+    public final int c;
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean add(Object obj) {
-        if (this.a.add(obj)) {
-            return super.add(obj);
-        }
-        return false;
+    public cs7(ds7 ds7Var, zr7 zr7Var) {
+        this.a = ds7Var;
+        this.b = new WeakReference(zr7Var);
+        this.c = System.identityHashCode(zr7Var);
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean addAll(Collection collection) {
-        Iterator it = collection.iterator();
-        boolean z = false;
-        while (it.hasNext()) {
-            if (add(it.next())) {
-                z = true;
-            }
-        }
-        return z;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final void clear() {
-        this.a.clear();
-        super.clear();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean contains(Object obj) {
-        return this.a.contains(obj);
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean remove(Object obj) {
-        if (this.a.remove(obj)) {
-            return super.remove(obj);
-        }
-        return false;
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final void add(int i, Object obj) {
-        if (this.a.add(obj)) {
-            super.add(i, obj);
+    @Override // zr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        zr7 zr7Var = (zr7) this.b.get();
+        if (zr7Var != null) {
+            zr7Var.didReceivedNotification(i, i2, objArr);
+        } else {
+            this.a.n(this, i);
         }
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final Object remove(int i) {
-        Object remove = super.remove(i);
-        if (remove != null) {
-            this.a.remove(remove);
+    public final boolean equals(Object obj) {
+        zr7 zr7Var;
+        if (this != obj) {
+            return (obj instanceof cs7) && (zr7Var = (zr7) this.b.get()) != null && zr7Var == ((cs7) obj).b.get();
         }
-        return remove;
+        return true;
     }
 
-    @Override // java.util.ArrayList, java.util.AbstractList, java.util.List
-    public final boolean addAll(int i, Collection collection) {
-        throw new UnsupportedOperationException();
+    public final int hashCode() {
+        return this.c;
     }
 }

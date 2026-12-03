@@ -1,21 +1,13 @@
 // default package
 
-import android.os.Bundle;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public interface ycd {
-    void F0(int i);
+public abstract class ycd {
+    public final xcd a;
 
-    void H1();
+    public ycd(xcd xcdVar) {
+        this.a = xcdVar;
+    }
 
-    void J(Bundle bundle);
-
-    void a();
-
-    hh0 c(hh0 hh0Var);
-
-    boolean m1();
-
-    void x1(ru2 ru2Var, mo moVar, boolean z);
+    public abstract void a();
 }

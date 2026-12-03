@@ -4,9 +4,9 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class i0 extends uqb {
+public final class i0 extends tqb {
     public boolean L;
     public float M;
     public float N;
@@ -29,7 +29,7 @@ public final class i0 extends uqb {
         valueTextView.setAlpha(this.M);
     }
 
-    @Override // uqb, android.widget.FrameLayout, android.view.View
+    @Override // tqb, android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         setMeasuredDimension(getMeasuredWidth(), Math.round(ol.V1(this.M, ol.M(50.0f), ol.M(60.0f))));

@@ -1,109 +1,94 @@
 // default package
 
-import android.content.SharedPreferences;
-import android.widget.TextView;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.os.Bundle;
+import android.text.TextPaint;
+import android.view.View;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.FrameLayout;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hub extends d6 {
-    public final /* synthetic */ ThemeActivity a;
+public final class hub extends FrameLayout implements otb {
+    public final e4a a;
+    public final byte b;
+    public final TextPaint c;
+    public int d;
+    public final /* synthetic */ ThemeActivity e;
 
-    public hub(ThemeActivity themeActivity) {
-        this.a = themeActivity;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hub(ThemeActivity themeActivity, Context context) {
+        super(context);
+        this.e = themeActivity;
+        this.b = (byte) 17;
+        setWillNotDraw(false);
+        TextPaint textPaint = new TextPaint(1);
+        this.c = textPaint;
+        textPaint.setTextSize(ol.M(16.0f));
+        e4a e4aVar = new e4a(context);
+        this.a = e4aVar;
+        e4aVar.setReportChanges(true);
+        e4aVar.setSeparatorsCount(18);
+        e4aVar.setDelegate(new u59(this, (byte) 15));
+        e4aVar.setImportantForAccessibility(2);
+        addView(e4aVar, sye.d(-1, 38.0f, 51, 5.0f, 5.0f, 39.0f, 0.0f));
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:53:0x014c  */
-    /* JADX WARN: Removed duplicated region for block: B:56:0x0151  */
-    @Override // d6
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(int i) {
-        if (i == -1) {
-            this.a.finishFragment();
+    @Override // otb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Mj));
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        this.a.invalidate();
+    }
+
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int w0 = wtb.w0(null, wtb.I6, false);
+        TextPaint textPaint = this.c;
+        textPaint.setColor(w0);
+        canvas.drawText(String.valueOf(lka.T0), getMeasuredWidth() - ol.M(39.0f), ol.M(28.0f), textPaint);
+    }
+
+    @Override // android.view.View
+    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
+        this.a.getSeekBarAccessibilityDelegate().e(this, accessibilityNodeInfo);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
+        this.a.setProgress(lka.T0 / this.b);
+    }
+
+    @Override // android.view.View
+    public final boolean performAccessibilityAction(int i, Bundle bundle) {
+        return super.performAccessibilityAction(i, bundle) || this.a.getSeekBarAccessibilityDelegate().g(this, i, bundle);
+    }
+
+    @Override // otb
+    public final void updateColors() {
+        e4a e4aVar = this.a;
+        if (e4aVar == null) {
             return;
         }
-        if (i == 1) {
-            this.a.v0();
-            return;
-        }
-        if (i == 2) {
-            vtb i2 = xtb.B0().i(false);
-            TLRPC.TL_theme tL_theme = i2.r;
-            ThemeActivity themeActivity = this.a;
-            if (tL_theme == null) {
-                themeActivity.getMessagesController().I4(i2.b, i2);
-                es7.e().k(es7.v4, i2.b, i2);
-                return;
+        try {
+            int w0 = wtb.w0(null, wtb.Mj, false);
+            if (w0 != this.d) {
+                this.d = w0;
+                e4aVar.setOuterColor(w0);
             }
-            String str = "https://" + themeActivity.getMessagesController().N2 + "/addtheme/" + i2.r.slug;
-            this.a.showDialog(new zja(this.a.getParentActivity(), null, str, false, str, false, null));
-            return;
-        }
-        if (i == 3) {
-            this.a.w0();
-            return;
-        }
-        if (i == 4) {
-            if (this.a.getParentActivity() != null) {
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(this.a.getParentActivity());
-                alertDialog$Builder.a.S = pf6.M0(2131743785, "ThemeResetToDefaultsTitle");
-                alertDialog$Builder.a.U = pf6.M0(2131743786, "ThemeResetToDefaultsText");
-                alertDialog$Builder.j(pf6.M0(2131745832, "Reset"), new xoa(this, (byte) 27));
-                alertDialog$Builder.g(pf6.M0(2131752562, "Cancel"), null);
-                pd pdVar = alertDialog$Builder.a;
-                this.a.showDialog(pdVar);
-                TextView textView = (TextView) pdVar.c(-1);
-                if (textView != null) {
-                    vub.X(textView, xtb.q7, null);
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        if (i == 5) {
-            SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
-            String str2 = "Blue";
-            String string = sharedPreferences.getString("lastDayTheme", "Blue");
-            if (xtb.O0(string) == null || xtb.O0(string).o()) {
-                string = "Blue";
-            }
-            String str3 = "Dark Blue";
-            String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-            if (xtb.O0(string2) == null || !xtb.O0(string2).o()) {
-                string2 = "Dark Blue";
-            }
-            wtb wtbVar = xtb.I;
-            if (!string.equals(string2)) {
-                str3 = string2;
-            } else if (wtbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
-                str3 = string2;
-                boolean equals = str2.equals(wtbVar.k());
-                wtb O0 = !equals ? xtb.O0(str3) : xtb.O0(str2);
-                int[] iArr = {(this.a.s.getIconView().getMeasuredWidth() / 2) + r9, (this.a.s.getIconView().getMeasuredHeight() / 2) + r9};
-                this.a.s.getIconView().getLocationInWindow(iArr);
-                int i3 = iArr[0];
-                int i4 = iArr[1];
-                es7.e().k(es7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), this.a.s.getIconView());
-                this.a.F0(true);
-                xtb.K1(this.a);
-            }
-            str2 = string;
-            boolean equals2 = str2.equals(wtbVar.k());
-            if (!equals2) {
-            }
-            int[] iArr2 = {(this.a.s.getIconView().getMeasuredWidth() / 2) + i3, (this.a.s.getIconView().getMeasuredHeight() / 2) + i4};
-            this.a.s.getIconView().getLocationInWindow(iArr2);
-            int i32 = iArr2[0];
-            int i42 = iArr2[1];
-            es7.e().k(es7.w4, O0, Boolean.FALSE, iArr2, -1, Boolean.valueOf(equals2), this.a.s.getIconView());
-            this.a.F0(true);
-            xtb.K1(this.a);
+            invalidate();
+        } catch (Exception e) {
+            ue4.g(e, true);
         }
     }
 }

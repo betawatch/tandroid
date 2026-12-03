@@ -1,30 +1,19 @@
 // default package
 
-import android.location.Location;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class g57 implements zca {
-    public final /* synthetic */ p57 a;
+public final class g57 extends qp {
+    public final /* synthetic */ o57 g;
 
-    public g57(p57 p57Var) {
-        this.a = p57Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g57(o57 o57Var, f57 f57Var) {
+        super(f57Var);
+        this.g = o57Var;
     }
 
-    @Override // zca
-    public final void E() {
-        this.a.Q();
-    }
-
-    @Override // zca
-    public final void N(Location location) {
-        p57 p57Var = this.a;
-        TLRPC.User user = p57Var.x0;
-        if (user == null || !user.bot_inline_geo) {
-            return;
-        }
-        p57Var.A0 = location;
-        p57Var.T(true, user, p57Var.s0, "");
+    @Override // qp
+    public final void o() {
+        super.o();
+        this.g.A0 = null;
     }
 }

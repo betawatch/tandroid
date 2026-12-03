@@ -6,13 +6,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class TemplateWrapper {
     private int mCurrentTaskStep;
     private String mId;
     private boolean mIsRefresh;
-    private iqb mTemplate;
+    private hqb mTemplate;
     private List<TemplateInfo> mTemplateInfoForScreenStack;
 
     private TemplateWrapper() {
@@ -36,10 +36,10 @@ public final class TemplateWrapper {
         return UUID.randomUUID().toString();
     }
 
-    public static TemplateWrapper wrap(iqb iqbVar, String str) {
-        Objects.requireNonNull(iqbVar);
+    public static TemplateWrapper wrap(hqb hqbVar, String str) {
+        Objects.requireNonNull(hqbVar);
         Objects.requireNonNull(str);
-        return new TemplateWrapper(iqbVar, str);
+        return new TemplateWrapper(hqbVar, str);
     }
 
     public int getCurrentTaskStep() {
@@ -52,10 +52,10 @@ public final class TemplateWrapper {
         return str;
     }
 
-    public iqb getTemplate() {
-        iqb iqbVar = this.mTemplate;
-        Objects.requireNonNull(iqbVar);
-        return iqbVar;
+    public hqb getTemplate() {
+        hqb hqbVar = this.mTemplate;
+        Objects.requireNonNull(hqbVar);
+        return hqbVar;
     }
 
     public List<TemplateInfo> getTemplateInfosForScreenStack() {
@@ -79,8 +79,8 @@ public final class TemplateWrapper {
         this.mIsRefresh = z;
     }
 
-    public void setTemplate(iqb iqbVar) {
-        this.mTemplate = iqbVar;
+    public void setTemplate(hqb hqbVar) {
+        this.mTemplate = hqbVar;
     }
 
     public void setTemplateInfosForScreenStack(List<TemplateInfo> list) {
@@ -94,13 +94,13 @@ public final class TemplateWrapper {
         return z00.k(sb, this.mId, "]");
     }
 
-    public static TemplateWrapper wrap(iqb iqbVar) {
-        return wrap(iqbVar, createRandomId());
+    public static TemplateWrapper wrap(hqb hqbVar) {
+        return wrap(hqbVar, createRandomId());
     }
 
-    private TemplateWrapper(iqb iqbVar, String str) {
+    private TemplateWrapper(hqb hqbVar, String str) {
         this.mTemplateInfoForScreenStack = new ArrayList();
-        this.mTemplate = iqbVar;
+        this.mTemplate = hqbVar;
         this.mId = str;
     }
 }

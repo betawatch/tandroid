@@ -1,48 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.Paint;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class pv8 implements df2 {
-    public final /* synthetic */ TLRPC.Chat a;
-    public final /* synthetic */ gf2 b;
-    public final /* synthetic */ ProfileActivity c;
+public final class pv8 extends Paint {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public pv8(ProfileActivity profileActivity, TLRPC.Chat chat, gf2 gf2Var) {
-        this.c = profileActivity;
-        this.a = chat;
-        this.b = gf2Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ pv8(Object obj, byte b) {
+        super(1);
+        this.a = b;
+        this.b = obj;
     }
 
-    @Override // df2
-    public final void a(TLRPC.User user) {
-        ProfileActivity profileActivity = this.c;
-        profileActivity.M.m(-profileActivity.f1, user, profileActivity.F2.megagroup ? 10 : 9);
-    }
-
-    @Override // df2
-    public final void b(int i, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, String str) {
-        TLRPC.Chat chat;
-        ProfileActivity profileActivity = this.c;
-        profileActivity.removeSelfFromStack();
-        TLRPC.User X1 = profileActivity.getMessagesController().X1(Long.valueOf(profileActivity.e1));
-        if (X1 == null || (chat = this.a) == null || profileActivity.e1 == 0) {
-            return;
-        }
-        gf2 gf2Var = this.b;
-        if (!gf2Var.R || gf2Var.getParentLayout() == null) {
-            return;
-        }
-        for (e eVar : gf2Var.getParentLayout().getFragmentStack()) {
-            if (eVar instanceof xg1) {
-                xg1 xg1Var = (xg1) eVar;
-                xg1Var.Z0();
-                ol.d3(new bb8(xg1Var, X1, chat, (byte) 14));
-                return;
-            }
+    @Override // android.graphics.Paint
+    public final void setAlpha(int i) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 0:
+                super.setAlpha(i);
+                ((ProfileActivity) obj).fragmentView.invalidate();
+                break;
+            default:
+                super.setAlpha(i);
+                vt9 vt9Var = (vt9) obj;
+                vt9Var.a.setAlpha(Math.round(i * 0.2f));
+                vt9Var.invalidate();
+                break;
         }
     }
 }

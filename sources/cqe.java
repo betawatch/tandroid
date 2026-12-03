@@ -1,47 +1,81 @@
 // default package
 
-import java.util.Arrays;
+import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class cqe extends are {
-    public final long a;
-
-    public cqe(long j) {
-        this.a = j;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        are areVar = (are) obj;
-        if (zza() != areVar.zza()) {
-            return zza() - areVar.zza();
+public abstract class cqe {
+    public static boolean a(double d) {
+        if (dqe.b(d)) {
+            return d == 0.0d || 52 - Long.numberOfTrailingZeros(dqe.a(d)) <= Math.getExponent(d);
         }
-        long abs = Math.abs(this.a);
-        long abs2 = Math.abs(((cqe) areVar).a);
-        if (abs < abs2) {
-            return -1;
+        return false;
+    }
+
+    public static boolean b(double d) {
+        if (d > 0.0d && dqe.b(d)) {
+            long a = dqe.a(d);
+            if ((a & (a - 1)) == 0) {
+                return true;
+            }
         }
-        return abs > abs2 ? 1 : 0;
+        return false;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0070  */
+    /* JADX WARN: Removed duplicated region for block: B:28:? A[RETURN, SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int c(double d) {
+        boolean b;
+        RoundingMode roundingMode = RoundingMode.CEILING;
+        v2f.e("x must be positive and finite", d > 0.0d && dqe.b(d));
+        int exponent = Math.getExponent(d);
+        if (Math.getExponent(d) < -1022) {
+            return c(d * 4.503599627370496E15d) - 52;
         }
-        return obj != null && cqe.class == obj.getClass() && this.a == ((cqe) obj).a;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(zza()), Long.valueOf(this.a)});
-    }
-
-    public final String toString() {
-        return Long.toString(this.a);
-    }
-
-    @Override // are
-    public final int zza() {
-        return are.c(this.a >= 0 ? (byte) 0 : (byte) 32);
+        switch (vr3.a[roundingMode.ordinal()]) {
+            case 1:
+                vze.b(b(d));
+                return !r2 ? exponent + 1 : exponent;
+            case 2:
+                if (!r2) {
+                }
+                break;
+            case 3:
+                r2 = !b(d);
+                if (!r2) {
+                }
+                break;
+            case 4:
+                r2 = exponent < 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 5:
+                r2 = exponent >= 0;
+                b = b(d);
+                r2 &= !b;
+                if (!r2) {
+                }
+                break;
+            case 6:
+            case 7:
+            case 8:
+                double longBitsToDouble = Double.longBitsToDouble((Double.doubleToRawLongBits(d) & 4503599627370495L) | 4607182418800017408L);
+                if (longBitsToDouble * longBitsToDouble > 2.0d) {
+                    r2 = true;
+                }
+                if (!r2) {
+                }
+                break;
+            default:
+                u95.g();
+                return 0;
+        }
     }
 }

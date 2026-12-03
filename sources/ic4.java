@@ -1,30 +1,80 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class ic4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nc4 b;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.text.Layout;
+import android.text.Spanned;
+import android.text.StaticLayout;
+import android.text.TextPaint;
+import android.text.style.LeadingMarginSpan;
+import android.text.style.LineHeightSpan;
+import android.text.style.MetricAffectingSpan;
 
-    public /* synthetic */ ic4(nc4 nc4Var, byte b) {
-        this.a = b;
-        this.b = nc4Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class ic4 extends MetricAffectingSpan implements LeadingMarginSpan, LineHeightSpan {
+    public final zl2 a;
+    public final boolean b;
+    public final boolean c;
+    public final p87 d;
+
+    public ic4(zl2 zl2Var, boolean z, boolean z2, boolean z3, TextPaint textPaint) {
+        p87 p87Var = new p87();
+        this.d = p87Var;
+        this.a = zl2Var;
+        this.b = z;
+        this.c = z2;
+        p87Var.p(zl2Var.a, z3);
+        TextPaint textPaint2 = new TextPaint(textPaint);
+        a(textPaint2);
+        p87Var.e = StaticLayout.Builder.obtain("M", 0, 1, textPaint2, ol.M(100.0f)).setIncludePad(false).build();
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        byte b2 = 0;
-        nc4 nc4Var = this.b;
-        switch (b) {
-            case 0:
-                nc4Var.U = false;
-                nc4Var.T = true;
-                nc4Var.g();
-                break;
-            default:
-                nc4Var.post(new ic4(nc4Var, b2));
-                break;
+    public final void a(TextPaint textPaint) {
+        textPaint.setTextSize(ol.M(lka.R0 - this.a.c));
+        textPaint.setTypeface(Typeface.MONOSPACE);
+    }
+
+    public final int b() {
+        return ol.M(12.0f) + (this.c ? 0 : ol.M(8.0f));
+    }
+
+    public final int c() {
+        return this.d.i() + (this.b ? 0 : ol.M(8.0f));
+    }
+
+    @Override // android.text.style.LineHeightSpan
+    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
+        if (charSequence instanceof Spanned) {
+            Spanned spanned = (Spanned) charSequence;
+            if (i <= spanned.getSpanStart(this)) {
+                fontMetricsInt.ascent -= c();
+                fontMetricsInt.top -= c();
+            }
+            if (i2 >= spanned.getSpanEnd(this)) {
+                fontMetricsInt.descent = b() + fontMetricsInt.descent;
+                fontMetricsInt.bottom = b() + fontMetricsInt.bottom;
+            }
         }
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final int getLeadingMargin(boolean z) {
+        return ol.M(14.0f);
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.MetricAffectingSpan
+    public final void updateMeasureState(TextPaint textPaint) {
+        a(textPaint);
+    }
+
+    @Override // android.text.style.LeadingMarginSpan
+    public final void drawLeadingMargin(Canvas canvas, Paint paint, int i, int i2, int i3, int i4, int i5, CharSequence charSequence, int i6, int i7, boolean z, Layout layout) {
     }
 }

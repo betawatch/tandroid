@@ -1,18 +1,69 @@
 // default package
 
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Build;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class gpe {
-    public static boolean a(int i) {
-        if (i == 8 || i == 7) {
-            return true;
+    public static Boolean a;
+    public static Boolean b;
+    public static Boolean c;
+    public static Boolean d;
+    public static Boolean e;
+    public static Boolean f;
+    public static Boolean g;
+
+    public static boolean a(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = f;
+        if (bool == null) {
+            bool = Boolean.valueOf(Build.VERSION.SDK_INT >= 26 && packageManager.hasSystemFeature("android.hardware.type.automotive"));
+            f = bool;
         }
-        int i2 = Build.VERSION.SDK_INT;
-        if (i2 < 31 || !(i == 26 || i == 27)) {
-            return i2 >= 33 && i == 30;
+        return bool.booleanValue();
+    }
+
+    public static boolean b(Resources resources) {
+        boolean z = false;
+        if (resources == null) {
+            return false;
         }
-        return true;
+        Boolean bool = d;
+        if (bool == null) {
+            Configuration configuration = resources.getConfiguration();
+            if ((configuration.screenLayout & 15) <= 3 && configuration.smallestScreenWidthDp >= 600) {
+                z = true;
+            }
+            bool = Boolean.valueOf(z);
+            d = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean c(Context context) {
+        Resources resources = context.getResources();
+        if (resources == null) {
+            return false;
+        }
+        Boolean bool = b;
+        if (bool == null) {
+            bool = Boolean.valueOf((resources.getConfiguration().screenLayout & 15) > 3 || b(resources));
+            b = bool;
+        }
+        return bool.booleanValue();
+    }
+
+    public static boolean d(Context context) {
+        PackageManager packageManager = context.getPackageManager();
+        Boolean bool = g;
+        if (bool == null) {
+            bool = Boolean.valueOf(packageManager.hasSystemFeature("com.google.android.tv") || packageManager.hasSystemFeature("android.hardware.type.television") || packageManager.hasSystemFeature("android.software.leanback"));
+            g = bool;
+        }
+        return bool.booleanValue();
     }
 }

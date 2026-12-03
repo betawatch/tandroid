@@ -4,16 +4,16 @@ import android.view.View;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class nf1 implements ac9 {
+public final class nf1 implements zb9 {
     public final /* synthetic */ wf1 a;
 
     public nf1(wf1 wf1Var) {
         this.a = wf1Var;
     }
 
-    @Override // ac9
+    @Override // zb9
     public final void c(int i, View view) {
         boolean z = view instanceof sf1;
         wf1 wf1Var = this.a;
@@ -35,12 +35,12 @@ public final class nf1 implements ac9 {
             return;
         }
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, wf1Var.getResourceProvider(), wf1Var.getParentActivity());
-        String M0 = pf6.M0(tL_username.active ? 2131743305 : 2131743312, null);
+        String M0 = of6.M0(tL_username.active ? 2131743305 : 2131743312, null);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = M0;
-        pdVar.U = pf6.M0(tL_username.active ? 2131743303 : 2131743310, null);
-        alertDialog$Builder.j(pf6.M0(tL_username.active ? 2131749071 : 2131745068, null), new mn((Object) this, (Object) tL_username, i, (Object) view, (byte) 2));
-        alertDialog$Builder.g(pf6.M0(2131752562, null), new on0((byte) 20));
+        pdVar.U = of6.M0(tL_username.active ? 2131743303 : 2131743310, null);
+        alertDialog$Builder.j(of6.M0(tL_username.active ? 2131749071 : 2131745068, null), new mn((Object) this, (Object) tL_username, i, (Object) view, (byte) 2));
+        alertDialog$Builder.g(of6.M0(2131752562, null), new on0((byte) 20));
         alertDialog$Builder.o();
     }
 }

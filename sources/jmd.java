@@ -1,19 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jmd extends cpd {
-    public static final jmd a = new jmd();
-
-    public final boolean equals(Object obj) {
-        return obj == this;
-    }
-
-    public final int hashCode() {
-        return 2040732332;
-    }
-
-    public final String toString() {
-        return "Optional.absent()";
-    }
+public abstract class jmd {
+    public static final hu5 a = new hu5("NO_OWNER");
 }

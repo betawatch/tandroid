@@ -1,83 +1,80 @@
 // default package
 
 import android.view.View;
+import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class jn9 implements bp9 {
-    public final /* synthetic */ n47 a;
+public final class jn9 implements ap9 {
+    public final /* synthetic */ m47 a;
     public final /* synthetic */ jl0 b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ yn9 d;
+    public final /* synthetic */ xn9 c;
 
-    public jn9(yn9 yn9Var, n47 n47Var, jl0 jl0Var, String str) {
-        this.d = yn9Var;
-        this.a = n47Var;
+    public jn9(xn9 xn9Var, m47 m47Var, jl0 jl0Var) {
+        this.c = xn9Var;
+        this.a = m47Var;
         this.b = jl0Var;
-        this.c = str;
     }
 
-    @Override // bp9
+    @Override // ap9
     public final void a() {
-        n47 n47Var = this.a;
-        n47Var.a = (byte) 3;
-        yn9 yn9Var = this.d;
-        yn9Var.h4.remove(n47Var);
-        yn9Var.t3.remove(this.b);
-        yn9Var.g3.O(true);
-        yn9Var.p3.onContentChanged();
-    }
-
-    @Override // bp9
-    public final void e(TLRPC.Document document) {
-        String str = this.c;
-        document.localPath = str;
-        yn9 yn9Var = this.d;
-        qe4.H(yn9Var.n3).g0(str, document);
-        n47 n47Var = this.a;
-        n47Var.h = document;
-        n47Var.a = (byte) 2;
-        TL_iv.PageBlock pageBlock = this.b.b;
-        if (pageBlock instanceof TL_iv.pageBlockDocument) {
-            ((TL_iv.pageBlockDocument) pageBlock).document_id = document.id;
+        m47 m47Var = this.a;
+        m47Var.a = (byte) 3;
+        xn9 xn9Var = this.c;
+        xn9Var.h4.remove(m47Var);
+        ArrayList arrayList = xn9Var.t3;
+        int indexOf = arrayList.indexOf(this.b);
+        if (indexOf >= 0) {
+            arrayList.remove(indexOf);
+            xn9Var.g3.O(true);
         }
-        yn9Var.h4.remove(n47Var);
-        yn9Var.g3.O(false);
-        yn9Var.p3.onContentChanged();
+        xn9Var.p3.onContentChanged();
     }
 
-    @Override // bp9
+    @Override // ap9
+    public final void f(TLRPC.Document document) {
+        m47 m47Var = this.a;
+        m47Var.h = document;
+        m47Var.i = document;
+        m47Var.a = (byte) 2;
+        TL_iv.PageBlock pageBlock = this.b.b;
+        if (pageBlock instanceof TL_iv.pageBlockAudio) {
+            ((TL_iv.pageBlockAudio) pageBlock).audio_id = document.id;
+        }
+        xn9 xn9Var = this.c;
+        xn9Var.h4.remove(m47Var);
+        xn9Var.g3.O(false);
+        xn9Var.p3.onContentChanged();
+    }
+
+    @Override // ap9
     public final void g(float f) {
         this.a.f = f;
         jl0 jl0Var = this.b;
-        yn9 yn9Var = this.d;
-        View J1 = yn9Var.J1(jl0Var);
-        if (J1 instanceof hl9) {
-            hl9 hl9Var = (hl9) J1;
-            hl9Var.g(hl9Var.i());
-            hl9Var.l();
-            hl9Var.n(false);
-            hl9Var.requestLayout();
-            hl9Var.invalidate();
+        xn9 xn9Var = this.c;
+        View J1 = xn9Var.J1(jl0Var);
+        if (J1 instanceof hk9) {
+            ((hk9) J1).o(false);
+            J1.invalidate();
         }
-        yn9Var.p3.onContentChanged();
+        xn9Var.p3.onContentChanged();
     }
 
-    @Override // bp9
+    @Override // ap9
     public final void c(TLRPC.Photo photo) {
     }
 
-    @Override // bp9
+    @Override // ap9
     public final void d(TLRPC.Document document) {
     }
 
-    @Override // bp9
-    public final void f(TLRPC.Document document) {
+    @Override // ap9
+    public final void e(TLRPC.Document document) {
     }
 
-    @Override // bp9
+    @Override // ap9
     public final void b(int i, int i2) {
     }
 }

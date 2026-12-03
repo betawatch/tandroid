@@ -25,7 +25,7 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class sc2 extends AccessibilityNodeProvider {
     public final ld2 a;
@@ -68,25 +68,25 @@ public final class sc2 extends AccessibilityNodeProvider {
         return null;
     }
 
-    public final np9 b(int[] iArr, int i) {
-        rq9 rq9Var;
-        t87 t87Var = this.a.T5;
-        if (t87Var == null || (rq9Var = t87Var.y2) == null) {
+    public final mp9 b(int[] iArr, int i) {
+        qq9 qq9Var;
+        s87 s87Var = this.a.T5;
+        if (s87Var == null || (qq9Var = s87Var.y2) == null) {
             return null;
         }
-        ArrayList arrayList = rq9Var.g;
+        ArrayList arrayList = qq9Var.g;
         int i2 = i - 6000;
         if (i2 < 0) {
             return null;
         }
         int i3 = 0;
         for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            np9 np9Var = (np9) arrayList.get(i4);
-            if (np9Var.T()) {
-                int D = np9Var.D() + (np9Var.r == null ? 0 : 1) + i3;
+            mp9 mp9Var = (mp9) arrayList.get(i4);
+            if (mp9Var.T()) {
+                int D = mp9Var.D() + (mp9Var.r == null ? 0 : 1) + i3;
                 if (i2 < D) {
                     iArr[0] = i2 - i3;
-                    return np9Var;
+                    return mp9Var;
                 }
                 i3 = D;
             }
@@ -167,7 +167,7 @@ public final class sc2 extends AccessibilityNodeProvider {
         ArrayList arrayList5;
         long j2;
         TLRPC.Document document;
-        rq9 rq9Var;
+        qq9 qq9Var;
         TLRPC.TL_messageReactions tL_messageReactions;
         int i4;
         ArrayList<TLRPC.ReactionCount> arrayList6;
@@ -190,8 +190,8 @@ public final class sc2 extends AccessibilityNodeProvider {
         int i8;
         md2 md2Var;
         byte b2;
-        t87 t87Var;
-        rq9 rq9Var2;
+        s87 s87Var;
+        qq9 qq9Var2;
         int i9;
         RectF rectF;
         ArrayList arrayList8;
@@ -213,7 +213,7 @@ public final class sc2 extends AccessibilityNodeProvider {
             if (i == 5000) {
                 TLRPC.User user = ld2Var.za;
                 if (user != null) {
-                    obtain.setText(mhc.r(user));
+                    obtain.setText(lhc.r(user));
                     float f = ld2Var.w9;
                     int i11 = (int) f;
                     float f2 = ld2Var.x9;
@@ -236,7 +236,7 @@ public final class sc2 extends AccessibilityNodeProvider {
             }
             if (i >= 6000) {
                 int[] iArr2 = {0};
-                np9 b3 = b(iArr2, i);
+                mp9 b3 = b(iArr2, i);
                 if (b3 != null) {
                     obtain.setText(b3.y(iArr2[0]));
                     b3.x(iArr2[0], rect);
@@ -292,19 +292,19 @@ public final class sc2 extends AccessibilityNodeProvider {
                             }
                             Object obj = arrayList11.get(i13);
                             i13++;
-                            q87 q87Var = (q87) obj;
-                            int length = q87Var.e.getText().length();
-                            int i14 = q87Var.n;
+                            p87 p87Var = (p87) obj;
+                            int length = p87Var.e.getText().length();
+                            int i14 = p87Var.n;
                             int[] iArr3 = iArr;
                             int i15 = Z1[0];
                             if (i14 <= i15) {
                                 int i16 = length + i14;
                                 int i17 = Z1[1];
                                 if (i16 >= i17) {
-                                    q87Var.e.getSelectionPath(i15 - i14, i17 - i14, this.b);
+                                    p87Var.e.getSelectionPath(i15 - i14, i17 - i14, this.b);
                                     this.b.computeBounds(rectF2, true);
                                     rect.set((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
-                                    rect.offset(0, (int) q87Var.r(ld2Var.p3.f, ld2Var.yb));
+                                    rect.offset(0, (int) p87Var.r(ld2Var.p3.f, ld2Var.yb));
                                     rect.offset(ld2Var.o0, ld2Var.u0);
                                     obtain.setBoundsInParent(rect);
                                     if (sparseArray.get(i) == null) {
@@ -346,19 +346,19 @@ public final class sc2 extends AccessibilityNodeProvider {
                             }
                             Object obj2 = arrayList12.get(i18);
                             i18++;
-                            q87 q87Var2 = (q87) obj2;
-                            int length2 = q87Var2.e.getText().length();
-                            int i19 = q87Var2.n;
+                            p87 p87Var2 = (p87) obj2;
+                            int length2 = p87Var2.e.getText().length();
+                            int i19 = p87Var2.n;
                             int i20 = Z12[0];
                             if (i19 <= i20) {
                                 int i21 = length2 + i19;
                                 arrayList2 = arrayList12;
                                 int i22 = Z12[1];
                                 if (i21 >= i22) {
-                                    q87Var2.e.getSelectionPath(i20 - i19, i22 - i19, this.b);
+                                    p87Var2.e.getSelectionPath(i20 - i19, i22 - i19, this.b);
                                     this.b.computeBounds(rectF2, true);
                                     rect.set((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
-                                    rect.offset(0, (int) q87Var2.r(ld2Var.T5.B2, ld2Var.yb));
+                                    rect.offset(0, (int) p87Var2.r(ld2Var.T5.B2, ld2Var.yb));
                                     rect.offset(ld2Var.o0, ld2Var.u0);
                                     obtain.setBoundsInParent(rect);
                                     if (sparseArray.get(i) == null) {
@@ -431,7 +431,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                                 str2 = "AccDescrQuizIncorrectAnswer";
                                 i3 = 2131754789;
                             }
-                            sb.append(pf6.M0(i3, str2));
+                            sb.append(of6.M0(i3, str2));
                         }
                     } else {
                         obtain.setClassName("android.widget.Button");
@@ -458,7 +458,7 @@ public final class sc2 extends AccessibilityNodeProvider {
             if (i == 495) {
                 obtain.setClassName("android.widget.Button");
                 obtain.setEnabled(true);
-                obtain.setText(pf6.L0(2131754790));
+                obtain.setText(of6.L0(2131754790));
                 obtain.addAction(16);
                 rect.set(ld2Var.r5 - ol.M(8.0f), ld2Var.s5 - ol.M(8.0f), ol.M(32.0f) + ld2Var.r5, ol.M(32.0f) + ld2Var.s5);
                 obtain.setBoundsInParent(rect);
@@ -519,9 +519,9 @@ public final class sc2 extends AccessibilityNodeProvider {
                         obtain.setClassName("android.widget.ImageButton");
                         obtain.setEnabled(true);
                         if (ld2Var.I2(ld2Var.T5)) {
-                            obtain.setContentDescription(pf6.M0(2131754814, "AccDescrOpenChat"));
+                            obtain.setContentDescription(of6.M0(2131754814, "AccDescrOpenChat"));
                         } else {
-                            obtain.setContentDescription(pf6.M0(2131745174, "ShareFile"));
+                            obtain.setContentDescription(of6.M0(2131745174, "ShareFile"));
                         }
                         obtain.addAction(16);
                         int i30 = (int) ld2Var.g9;
@@ -536,7 +536,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                         obtain.setClickable(true);
                     } else if (i == 497) {
                         obtain.setEnabled(true);
-                        StringBuilder sb2 = new StringBuilder(pf6.M0(2131745977, "Reply"));
+                        StringBuilder sb2 = new StringBuilder(of6.M0(2131745977, "Reply"));
                         sb2.append(", ");
                         StaticLayout staticLayout4 = ld2Var.T7;
                         if (staticLayout4 != null) {
@@ -589,13 +589,13 @@ public final class sc2 extends AccessibilityNodeProvider {
                         obtain.setClassName("android.widget.Button");
                         obtain.setEnabled(true);
                         int repliesCount = ld2Var.getRepliesCount();
-                        t87 t87Var2 = ld2Var.T5;
-                        if (t87Var2 == null || t87Var2.P5() || ld2Var.T5.G2()) {
-                            S = (ld2Var.x6 || repliesCount <= 0) ? null : pf6.S(null, repliesCount);
+                        s87 s87Var2 = ld2Var.T5;
+                        if (s87Var2 == null || s87Var2.P5() || ld2Var.T5.G2()) {
+                            S = (ld2Var.x6 || repliesCount <= 0) ? null : of6.S(null, repliesCount);
                         } else if (ld2Var.x6) {
-                            S = pf6.M0(2131743190, "ViewInChat");
+                            S = of6.M0(2131743190, "ViewInChat");
                         } else {
-                            S = repliesCount == 0 ? pf6.M0(2131748751, "LeaveAComment") : pf6.G(repliesCount, "CommentsCount", new Object[0]);
+                            S = repliesCount == 0 ? of6.M0(2131748751, "LeaveAComment") : of6.G(repliesCount, "CommentsCount", new Object[0]);
                         }
                         if (S != null) {
                             obtain.setText(S);
@@ -620,7 +620,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                             str = "AccActionOpenTranscription";
                             i2 = 2131754927;
                         }
-                        obtain.setText(pf6.M0(i2, str));
+                        obtain.setText(of6.M0(i2, str));
                         obtain.addAction(16);
                         if (ld2Var.M4 != null) {
                             rect.set((int) ld2Var.F1().b, (int) ld2Var.F1().c, (int) (ld2Var.F1().b + ld2Var.M4.G()), (int) (ld2Var.F1().c + ld2Var.M4.j()));
@@ -670,15 +670,15 @@ public final class sc2 extends AccessibilityNodeProvider {
         }
         AccessibilityNodeInfo obtain2 = AccessibilityNodeInfo.obtain(ld2Var);
         ld2Var.onInitializeAccessibilityNodeInfo(obtain2);
-        t87 t87Var3 = ld2Var.T5;
-        if (t87Var3 != null && t87Var3.N3()) {
-            t87 t87Var4 = ld2Var.T5;
-            if (!t87Var4.r1 && t87Var4.E4()) {
+        s87 s87Var3 = ld2Var.T5;
+        if (s87Var3 != null && s87Var3.N3()) {
+            s87 s87Var4 = ld2Var.T5;
+            if (!s87Var4.r1 && s87Var4.E4()) {
                 z5 = true;
-                t87 t87Var5 = ld2Var.T5;
-                boolean z8 = t87Var5 == null && t87Var5.R2();
-                t87 t87Var6 = ld2Var.T5;
-                j = t87Var6 == null ? t87Var6.H0 : 0L;
+                s87 s87Var5 = ld2Var.T5;
+                boolean z8 = s87Var5 == null && s87Var5.R2();
+                s87 s87Var6 = ld2Var.T5;
+                j = s87Var6 == null ? s87Var6.H0 : 0L;
                 spannableStringBuilder = ld2Var.P2;
                 if (spannableStringBuilder == null) {
                     staticLayoutArr = staticLayoutArr2;
@@ -700,15 +700,15 @@ public final class sc2 extends AccessibilityNodeProvider {
                             if (collectionItemInfo != null) {
                                 accessibilityNodeInfo2.setCollectionItemInfo(AccessibilityNodeInfo.CollectionItemInfo.obtain(collectionItemInfo.getRowIndex(), 1, 0, 1, false));
                             }
-                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, pf6.M0(2131754932, "AccActionMessageOptions")));
+                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, of6.M0(2131754932, "AccActionMessageOptions")));
                             int iconForCurrentState = ld2Var.getIconForCurrentState();
-                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState != 0 ? iconForCurrentState != 1 ? iconForCurrentState != 2 ? iconForCurrentState != 3 ? iconForCurrentState != 5 ? ld2Var.T5.D == 16 ? pf6.M0(2131752606, "CallAgain") : null : pf6.M0(2131754929, "AccActionOpenFile") : pf6.M0(2131754937, "AccActionCancelDownload") : pf6.M0(2131754934, "AccActionDownload") : pf6.M0(2131754926, "AccActionPause") : pf6.M0(2131754925, "AccActionPlay")));
-                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, pf6.M0(2131754933, "AccActionEnterSelectionMode")));
+                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState != 0 ? iconForCurrentState != 1 ? iconForCurrentState != 2 ? iconForCurrentState != 3 ? iconForCurrentState != 5 ? ld2Var.T5.D == 16 ? of6.M0(2131752606, "CallAgain") : null : of6.M0(2131754929, "AccActionOpenFile") : of6.M0(2131754937, "AccActionCancelDownload") : of6.M0(2131754934, "AccActionDownload") : of6.M0(2131754926, "AccActionPause") : of6.M0(2131754925, "AccActionPlay")));
+                            accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, of6.M0(2131754933, "AccActionEnterSelectionMode")));
                             if (ld2Var.getMiniIconForCurrentState() == 2) {
-                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_small_button, pf6.M0(2131754934, "AccActionDownload")));
+                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_small_button, of6.M0(2131754934, "AccActionDownload")));
                             }
                             if (!ld2Var.Y8 || ld2Var.v8) {
-                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, pf6.M0(2131743967, "SummaryTitle")));
+                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, of6.M0(2131743967, "SummaryTitle")));
                             }
                             arrayList7 = ld2Var.T5.B2;
                             if (arrayList7 != null) {
@@ -720,8 +720,8 @@ public final class sc2 extends AccessibilityNodeProvider {
                                     }
                                     Object obj3 = arrayList7.get(i35);
                                     i35++;
-                                    if (((q87) obj3).O) {
-                                        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_copy_code, pf6.M0(2131751722, "CopyCode")));
+                                    if (((p87) obj3).O) {
+                                        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_copy_code, of6.M0(2131751722, "CopyCode")));
                                         break;
                                     }
                                 }
@@ -813,13 +813,13 @@ public final class sc2 extends AccessibilityNodeProvider {
                             if (ld2Var.T7 != null) {
                                 accessibilityNodeInfo2.addChild(ld2Var, 497);
                             }
-                            t87Var = ld2Var.T5;
-                            if (t87Var != null && (rq9Var2 = t87Var.y2) != null) {
+                            s87Var = ld2Var.T5;
+                            if (s87Var != null && (qq9Var2 = s87Var.y2) != null) {
                                 int i40 = 0;
-                                for (i9 = 0; i9 < rq9Var2.g.size(); i9++) {
-                                    np9 np9Var = (np9) rq9Var2.g.get(i9);
-                                    if (np9Var.T()) {
-                                        int D = np9Var.D() + (np9Var.r == null ? 0 : 1);
+                                for (i9 = 0; i9 < qq9Var2.g.size(); i9++) {
+                                    mp9 mp9Var = (mp9) qq9Var2.g.get(i9);
+                                    if (mp9Var.T()) {
+                                        int D = mp9Var.D() + (mp9Var.r == null ? 0 : 1);
                                         for (int i41 = 0; i41 < D; i41++) {
                                             accessibilityNodeInfo2.addChild(ld2Var, i40 + 6000 + i41);
                                         }
@@ -828,7 +828,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                                 }
                             }
                             if (staticLayoutArr[0] != null && staticLayoutArr[1] != null) {
-                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_forwarded_origin, pf6.M0(2131754928, "AccActionOpenForwardedOrigin")));
+                                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_forwarded_origin, of6.M0(2131754928, "AccActionOpenForwardedOrigin")));
                             }
                             if (ld2Var.k1 && ld2Var.getBackground() == null) {
                                 return accessibilityNodeInfo2;
@@ -851,7 +851,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                     arrayList5 = arrayList4;
                     j2 = j;
                 } else {
-                    spannableStringBuilder.append((CharSequence) mhc.r(ld2Var.za));
+                    spannableStringBuilder.append((CharSequence) lhc.r(ld2Var.za));
                     accessibilityNodeInfo = obtain2;
                     arrayList5 = arrayList4;
                     spannableStringBuilder.setSpan(new rc2(this, ld2Var.za), 0, spannableStringBuilder.length(), 33);
@@ -860,7 +860,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                         j2 = j;
                     } else if (ld2Var.o9) {
                         j2 = j;
-                        spannableStringBuilder.append(' ').append((CharSequence) pf6.Z(ld2Var.m9 ? 2131754722 : 2131754721, adminAccessibilityText));
+                        spannableStringBuilder.append(' ').append((CharSequence) of6.Z(ld2Var.m9 ? 2131754722 : 2131754721, adminAccessibilityText));
                     } else {
                         j2 = j;
                         spannableStringBuilder.append((CharSequence) ", ").append(adminAccessibilityText);
@@ -880,28 +880,28 @@ public final class sc2 extends AccessibilityNodeProvider {
                 }
                 document = ld2Var.N1;
                 if (document != null && ld2Var.M1 == 1) {
-                    t = qe4.t(document);
+                    t = pe4.t(document);
                     if (t.indexOf(46) != -1) {
-                        spannableStringBuilder.append((CharSequence) pf6.Z(2131754885, t.substring(t.lastIndexOf(46) + 1).toUpperCase(Locale.ROOT)));
+                        spannableStringBuilder.append((CharSequence) of6.Z(2131754885, t.substring(t.lastIndexOf(46) + 1).toUpperCase(Locale.ROOT)));
                     }
                 }
-                rq9Var = ld2Var.T5.y2;
-                if (rq9Var == null && !rq9Var.g.isEmpty()) {
+                qq9Var = ld2Var.T5.y2;
+                if (qq9Var == null && !qq9Var.g.isEmpty()) {
                     ArrayList arrayList14 = ld2Var.T5.y2.g;
                     int size7 = arrayList14.size();
                     int i43 = 0;
                     while (i43 < size7) {
                         Object obj7 = arrayList14.get(i43);
                         i43++;
-                        np9 np9Var2 = (np9) obj7;
-                        if (np9Var2.T()) {
+                        mp9 mp9Var2 = (mp9) obj7;
+                        if (mp9Var2.T()) {
                             int length3 = spannableStringBuilder.length();
                             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder();
-                            np9Var2.l(spannableStringBuilder2);
+                            mp9Var2.l(spannableStringBuilder2);
                             ArrayList arrayList15 = arrayList14;
-                            CharSequence z9 = np9Var2.z();
+                            CharSequence z9 = mp9Var2.z();
                             int i44 = size7;
-                            CharSequence text = (!np9Var2.x || (staticLayout = np9Var2.d) == null) ? null : staticLayout.getText();
+                            CharSequence text = (!mp9Var2.x || (staticLayout = mp9Var2.d) == null) ? null : staticLayout.getText();
                             if (!TextUtils.isEmpty(text)) {
                                 spannableStringBuilder.append(text);
                                 if (!TextUtils.isEmpty(z9) || spannableStringBuilder2.length() > 0) {
@@ -938,7 +938,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                                 int spanStart = spanned.getSpanStart(zl2Var);
                                 Spanned spanned2 = spanned;
                                 if (spanStart >= 0) {
-                                    spannableStringBuilder3.insert(spanStart, (CharSequence) (((Object) (TextUtils.isEmpty(zl2Var.a) ? pf6.L0(2131754893) : pf6.Z(2131754892, q87.b(zl2Var.a)))) + ". "));
+                                    spannableStringBuilder3.insert(spanStart, (CharSequence) (((Object) (TextUtils.isEmpty(zl2Var.a) ? of6.L0(2131754893) : of6.Z(2131754892, p87.b(zl2Var.a)))) + ". "));
                                 }
                                 i45++;
                                 length4 = i46;
@@ -958,21 +958,21 @@ public final class sc2 extends AccessibilityNodeProvider {
                         str4 = "AccDescrUploadProgress";
                         i6 = 2131754737;
                     }
-                    spannableStringBuilder.append((CharSequence) pf6.Y(i6, str4, ol.j0(ld2Var.T5.H0, false, false), ol.j0(ld2Var.A1, false, false)));
+                    spannableStringBuilder.append((CharSequence) of6.Y(i6, str4, ol.j0(ld2Var.T5.H0, false, false), ol.j0(ld2Var.A1, false, false)));
                 }
                 if (!ld2Var.T5.I3()) {
                     spannableStringBuilder.append((CharSequence) "\n");
-                    spannableStringBuilder.append((CharSequence) pf6.Y(2131754827, "AccDescrMusicInfo", ld2Var.T5.w1(true), ld2Var.T5.y1(true)));
+                    spannableStringBuilder.append((CharSequence) of6.Y(2131754827, "AccDescrMusicInfo", ld2Var.T5.w1(true), ld2Var.T5.y1(true)));
                     spannableStringBuilder.append((CharSequence) ", ");
-                    spannableStringBuilder.append((CharSequence) pf6.z((int) ld2Var.T5.L0()));
+                    spannableStringBuilder.append((CharSequence) of6.z((int) ld2Var.T5.L0()));
                 } else if (ld2Var.T5.O4() || ld2Var.Ob) {
                     spannableStringBuilder.append((CharSequence) ", ");
-                    spannableStringBuilder.append((CharSequence) pf6.z((int) ld2Var.T5.L0()));
+                    spannableStringBuilder.append((CharSequence) of6.z((int) ld2Var.T5.L0()));
                     spannableStringBuilder.append((CharSequence) ", ");
                     if (ld2Var.T5.R2()) {
-                        spannableStringBuilder.append((CharSequence) pf6.M0(2131754833, "AccDescrMsgNotPlayed"));
+                        spannableStringBuilder.append((CharSequence) of6.M0(2131754833, "AccDescrMsgNotPlayed"));
                     } else {
-                        spannableStringBuilder.append((CharSequence) pf6.M0(2131754832, "AccDescrMsgPlayed"));
+                        spannableStringBuilder.append((CharSequence) of6.M0(2131754832, "AccDescrMsgPlayed"));
                     }
                 }
                 if (ld2Var.m5 != null) {
@@ -980,19 +980,19 @@ public final class sc2 extends AccessibilityNodeProvider {
                     spannableStringBuilder.append((CharSequence) ld2Var.m5.question.text);
                     spannableStringBuilder.append((CharSequence) ", ");
                     if (ld2Var.a5) {
-                        M0 = pf6.M0(2131750647, "FinalResults");
+                        M0 = of6.M0(2131750647, "FinalResults");
                     } else {
                         TLRPC.Poll poll2 = ld2Var.m5;
                         boolean z10 = poll2.quiz;
                         boolean z11 = poll2.public_voters;
-                        M0 = z10 ? z11 ? pf6.M0(2131746159, "QuizPoll") : pf6.M0(2131754233, "AnonymousQuizPoll") : z11 ? pf6.M0(2131746302, "PublicPoll") : pf6.M0(2131754234, "AnonymousPoll");
+                        M0 = z10 ? z11 ? of6.M0(2131746159, "QuizPoll") : of6.M0(2131754233, "AnonymousQuizPoll") : z11 ? of6.M0(2131746302, "PublicPoll") : of6.M0(2131754234, "AnonymousPoll");
                     }
                     spannableStringBuilder.append((CharSequence) M0);
                 }
                 if (ld2Var.N1 != null) {
                     if (ld2Var.M1 == 4) {
                         spannableStringBuilder.append((CharSequence) ", ");
-                        spannableStringBuilder.append((CharSequence) pf6.z((int) ld2Var.T5.L0()));
+                        spannableStringBuilder.append((CharSequence) of6.z((int) ld2Var.T5.L0()));
                     }
                     if (ld2Var.R3 == 0 || ld2Var.M1 == 1) {
                         spannableStringBuilder.append((CharSequence) ", ");
@@ -1002,19 +1002,19 @@ public final class sc2 extends AccessibilityNodeProvider {
                 if (!ld2Var.T5.S4()) {
                     spannableStringBuilder.append((CharSequence) "\n");
                     spannableStringBuilder.append(ld2Var.T5.i2());
-                } else if (t87.n1(ld2Var.T5.k) != null && !TextUtils.isEmpty(ld2Var.T5.z)) {
+                } else if (s87.n1(ld2Var.T5.k) != null && !TextUtils.isEmpty(ld2Var.T5.z)) {
                     spannableStringBuilder.append((CharSequence) "\n");
                     spannableStringBuilder.append(ld2Var.T5.z);
                 }
                 if (ld2Var.T5.N3()) {
                     spannableStringBuilder.append((CharSequence) "\n");
-                    spannableStringBuilder.append((CharSequence) pf6.Y(2131754784, "AccDescrReceivedDate", pf6.M0(2131743751, "TodayAt") + " " + ((Object) ld2Var.U9)));
+                    spannableStringBuilder.append((CharSequence) of6.Y(2131754784, "AccDescrReceivedDate", of6.M0(2131743751, "TodayAt") + " " + ((Object) ld2Var.U9)));
                 } else if (ld2Var.T5.p4()) {
                     spannableStringBuilder.append((CharSequence) "\n");
                     if (ld2Var.T5.r1) {
-                        spannableStringBuilder.append((CharSequence) pf6.Y(2131754776, "AccDescrScheduledDate", ld2Var.U9));
+                        spannableStringBuilder.append((CharSequence) of6.Y(2131754776, "AccDescrScheduledDate", ld2Var.U9));
                     } else {
-                        spannableStringBuilder.append((CharSequence) pf6.Y(2131754760, "AccDescrSentDate", pf6.M0(2131743751, "TodayAt") + " " + ((Object) ld2Var.U9)));
+                        spannableStringBuilder.append((CharSequence) of6.Y(2131754760, "AccDescrSentDate", of6.M0(2131743751, "TodayAt") + " " + ((Object) ld2Var.U9)));
                         spannableStringBuilder.append((CharSequence) ", ");
                         if (ld2Var.T5.E4()) {
                             str3 = "AccDescrMsgUnread";
@@ -1023,11 +1023,11 @@ public final class sc2 extends AccessibilityNodeProvider {
                             str3 = "AccDescrMsgRead";
                             i5 = 2131754831;
                         }
-                        spannableStringBuilder.append((CharSequence) pf6.M0(i5, str3));
+                        spannableStringBuilder.append((CharSequence) of6.M0(i5, str3));
                     }
                 } else if (ld2Var.T5.n4()) {
                     spannableStringBuilder.append((CharSequence) "\n");
-                    spannableStringBuilder.append((CharSequence) pf6.M0(2131754830, "AccDescrMsgSending"));
+                    spannableStringBuilder.append((CharSequence) of6.M0(2131754830, "AccDescrMsgSending"));
                     RadialProgress2 radialProgress2 = ld2Var.Q0;
                     float f6 = (radialProgress2.c ? radialProgress2.j : radialProgress2.i).w;
                     if (f6 > 0.0f) {
@@ -1035,11 +1035,11 @@ public final class sc2 extends AccessibilityNodeProvider {
                     }
                 } else if (ld2Var.T5.m4()) {
                     spannableStringBuilder.append((CharSequence) "\n");
-                    spannableStringBuilder.append((CharSequence) pf6.M0(2131754829, "AccDescrMsgSendingError"));
+                    spannableStringBuilder.append((CharSequence) of6.M0(2131754829, "AccDescrMsgSendingError"));
                 }
                 if (ld2Var.getRepliesCount() > 0 && !ld2Var.A7) {
                     spannableStringBuilder.append((CharSequence) "\n");
-                    spannableStringBuilder.append((CharSequence) pf6.G(ld2Var.getRepliesCount(), "AccDescrNumberOfReplies", new Object[0]));
+                    spannableStringBuilder.append((CharSequence) of6.G(ld2Var.getRepliesCount(), "AccDescrNumberOfReplies", new Object[0]));
                 }
                 tL_messageReactions = ld2Var.T5.k.reactions;
                 if (tL_messageReactions != null && (arrayList6 = tL_messageReactions.results) != null) {
@@ -1055,23 +1055,23 @@ public final class sc2 extends AccessibilityNodeProvider {
                             if (arrayList16 == null || arrayList16.size() != 1 || (messagePeerReaction = ld2Var.T5.k.reactions.recent_reactions.get(0)) == null) {
                                 z6 = false;
                             } else {
-                                TLRPC.User X1 = zg7.s1(ld2Var.d6).X1(Long.valueOf(t87.B1(messagePeerReaction.peer_id)));
-                                z6 = mhc.D(X1);
+                                TLRPC.User X1 = yg7.s1(ld2Var.d6).X1(Long.valueOf(s87.B1(messagePeerReaction.peer_id)));
+                                z6 = lhc.D(X1);
                                 if (X1 != null) {
-                                    str5 = mhc.j(X1);
+                                    str5 = lhc.j(X1);
                                 }
                             }
                             if (z6) {
-                                spannableStringBuilder.append((CharSequence) pf6.Y(2131754720, "AccDescrYouReactedWith", str6));
+                                spannableStringBuilder.append((CharSequence) of6.Y(2131754720, "AccDescrYouReactedWith", str6));
                             } else {
-                                spannableStringBuilder.append((CharSequence) pf6.Y(2131754786, "AccDescrReactedWith", str5, str6));
+                                spannableStringBuilder.append((CharSequence) of6.Y(2131754786, "AccDescrReactedWith", str5, str6));
                             }
                         } else if (i47 > 1) {
                             spannableStringBuilder.append((CharSequence) "\n");
-                            spannableStringBuilder.append((CharSequence) pf6.G(reactionCount.count, "AccDescrNumberOfPeopleReactions", str6));
+                            spannableStringBuilder.append((CharSequence) of6.G(reactionCount.count, "AccDescrNumberOfPeopleReactions", str6));
                         }
                     } else {
-                        spannableStringBuilder.append((CharSequence) pf6.M0(2131746101, "Reactions")).append((CharSequence) ": ");
+                        spannableStringBuilder.append((CharSequence) of6.M0(2131746101, "Reactions")).append((CharSequence) ": ");
                         int size8 = ld2Var.T5.k.reactions.results.size();
                         int i48 = 0;
                         while (i48 < size8) {
@@ -1089,7 +1089,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                 if ((ld2Var.T5.k.flags & 1024) == 0) {
                     spannableStringBuilder.append((CharSequence) "\n");
                     i4 = 0;
-                    spannableStringBuilder.append((CharSequence) pf6.G(ld2Var.T5.k.views, "AccDescrNumberOfViews", new Object[0]));
+                    spannableStringBuilder.append((CharSequence) of6.G(ld2Var.T5.k.views, "AccDescrNumberOfViews", new Object[0]));
                 } else {
                     i4 = 0;
                 }
@@ -1110,15 +1110,15 @@ public final class sc2 extends AccessibilityNodeProvider {
                 collectionItemInfo = accessibilityNodeInfo2.getCollectionItemInfo();
                 if (collectionItemInfo != null) {
                 }
-                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, pf6.M0(2131754932, "AccActionMessageOptions")));
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, of6.M0(2131754932, "AccActionMessageOptions")));
                 int iconForCurrentState2 = ld2Var.getIconForCurrentState();
-                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState2 != 0 ? iconForCurrentState2 != 1 ? iconForCurrentState2 != 2 ? iconForCurrentState2 != 3 ? iconForCurrentState2 != 5 ? ld2Var.T5.D == 16 ? pf6.M0(2131752606, "CallAgain") : null : pf6.M0(2131754929, "AccActionOpenFile") : pf6.M0(2131754937, "AccActionCancelDownload") : pf6.M0(2131754934, "AccActionDownload") : pf6.M0(2131754926, "AccActionPause") : pf6.M0(2131754925, "AccActionPlay")));
-                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, pf6.M0(2131754933, "AccActionEnterSelectionMode")));
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState2 != 0 ? iconForCurrentState2 != 1 ? iconForCurrentState2 != 2 ? iconForCurrentState2 != 3 ? iconForCurrentState2 != 5 ? ld2Var.T5.D == 16 ? of6.M0(2131752606, "CallAgain") : null : of6.M0(2131754929, "AccActionOpenFile") : of6.M0(2131754937, "AccActionCancelDownload") : of6.M0(2131754934, "AccActionDownload") : of6.M0(2131754926, "AccActionPause") : of6.M0(2131754925, "AccActionPlay")));
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, of6.M0(2131754933, "AccActionEnterSelectionMode")));
                 if (ld2Var.getMiniIconForCurrentState() == 2) {
                 }
                 if (!ld2Var.Y8) {
                 }
-                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, pf6.M0(2131743967, "SummaryTitle")));
+                accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, of6.M0(2131743967, "SummaryTitle")));
                 arrayList7 = ld2Var.T5.B2;
                 if (arrayList7 != null) {
                 }
@@ -1166,14 +1166,14 @@ public final class sc2 extends AccessibilityNodeProvider {
                 accessibilityNodeInfo2.addChild(ld2Var, 498);
                 if (ld2Var.T7 != null) {
                 }
-                t87Var = ld2Var.T5;
-                if (t87Var != null) {
+                s87Var = ld2Var.T5;
+                if (s87Var != null) {
                     int i402 = 0;
-                    while (i9 < rq9Var2.g.size()) {
+                    while (i9 < qq9Var2.g.size()) {
                     }
                 }
                 if (staticLayoutArr[0] != null) {
-                    accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_forwarded_origin, pf6.M0(2131754928, "AccActionOpenForwardedOrigin")));
+                    accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_open_forwarded_origin, of6.M0(2131754928, "AccActionOpenForwardedOrigin")));
                 }
                 if (ld2Var.k1) {
                 }
@@ -1182,11 +1182,11 @@ public final class sc2 extends AccessibilityNodeProvider {
             }
         }
         z5 = false;
-        t87 t87Var52 = ld2Var.T5;
-        if (t87Var52 == null) {
+        s87 s87Var52 = ld2Var.T5;
+        if (s87Var52 == null) {
         }
-        t87 t87Var62 = ld2Var.T5;
-        if (t87Var62 == null) {
+        s87 s87Var62 = ld2Var.T5;
+        if (s87Var62 == null) {
         }
         spannableStringBuilder = ld2Var.P2;
         if (spannableStringBuilder == null) {
@@ -1201,12 +1201,12 @@ public final class sc2 extends AccessibilityNodeProvider {
         }
         document = ld2Var.N1;
         if (document != null) {
-            t = qe4.t(document);
+            t = pe4.t(document);
             if (t.indexOf(46) != -1) {
             }
         }
-        rq9Var = ld2Var.T5.y2;
-        if (rq9Var == null) {
+        qq9Var = ld2Var.T5.y2;
+        if (qq9Var == null) {
         }
         if (!TextUtils.isEmpty(ld2Var.T5.v)) {
         }
@@ -1214,7 +1214,7 @@ public final class sc2 extends AccessibilityNodeProvider {
             spannableStringBuilder.append((CharSequence) "\n");
             if (ld2Var.T5.n4()) {
             }
-            spannableStringBuilder.append((CharSequence) pf6.Y(i6, str4, ol.j0(ld2Var.T5.H0, false, false), ol.j0(ld2Var.A1, false, false)));
+            spannableStringBuilder.append((CharSequence) of6.Y(i6, str4, ol.j0(ld2Var.T5.H0, false, false), ol.j0(ld2Var.A1, false, false)));
         }
         if (!ld2Var.T5.I3()) {
         }
@@ -1228,7 +1228,7 @@ public final class sc2 extends AccessibilityNodeProvider {
         }
         if (ld2Var.getRepliesCount() > 0) {
             spannableStringBuilder.append((CharSequence) "\n");
-            spannableStringBuilder.append((CharSequence) pf6.G(ld2Var.getRepliesCount(), "AccDescrNumberOfReplies", new Object[0]));
+            spannableStringBuilder.append((CharSequence) of6.G(ld2Var.getRepliesCount(), "AccDescrNumberOfReplies", new Object[0]));
         }
         tL_messageReactions = ld2Var.T5.k.reactions;
         if (tL_messageReactions != null) {
@@ -1251,15 +1251,15 @@ public final class sc2 extends AccessibilityNodeProvider {
         collectionItemInfo = accessibilityNodeInfo2.getCollectionItemInfo();
         if (collectionItemInfo != null) {
         }
-        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, pf6.M0(2131754932, "AccActionMessageOptions")));
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_msg_options, of6.M0(2131754932, "AccActionMessageOptions")));
         int iconForCurrentState22 = ld2Var.getIconForCurrentState();
-        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState22 != 0 ? iconForCurrentState22 != 1 ? iconForCurrentState22 != 2 ? iconForCurrentState22 != 3 ? iconForCurrentState22 != 5 ? ld2Var.T5.D == 16 ? pf6.M0(2131752606, "CallAgain") : null : pf6.M0(2131754929, "AccActionOpenFile") : pf6.M0(2131754937, "AccActionCancelDownload") : pf6.M0(2131754934, "AccActionDownload") : pf6.M0(2131754926, "AccActionPause") : pf6.M0(2131754925, "AccActionPlay")));
-        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, pf6.M0(2131754933, "AccActionEnterSelectionMode")));
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, iconForCurrentState22 != 0 ? iconForCurrentState22 != 1 ? iconForCurrentState22 != 2 ? iconForCurrentState22 != 3 ? iconForCurrentState22 != 5 ? ld2Var.T5.D == 16 ? of6.M0(2131752606, "CallAgain") : null : of6.M0(2131754929, "AccActionOpenFile") : of6.M0(2131754937, "AccActionCancelDownload") : of6.M0(2131754934, "AccActionDownload") : of6.M0(2131754926, "AccActionPause") : of6.M0(2131754925, "AccActionPlay")));
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, of6.M0(2131754933, "AccActionEnterSelectionMode")));
         if (ld2Var.getMiniIconForCurrentState() == 2) {
         }
         if (!ld2Var.Y8) {
         }
-        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, pf6.M0(2131743967, "SummaryTitle")));
+        accessibilityNodeInfo2.addAction(new AccessibilityNodeInfo.AccessibilityAction(R.id.acc_action_summarize, of6.M0(2131743967, "SummaryTitle")));
         arrayList7 = ld2Var.T5.B2;
         if (arrayList7 != null) {
         }
@@ -1295,8 +1295,8 @@ public final class sc2 extends AccessibilityNodeProvider {
         accessibilityNodeInfo2.addChild(ld2Var, 498);
         if (ld2Var.T7 != null) {
         }
-        t87Var = ld2Var.T5;
-        if (t87Var != null) {
+        s87Var = ld2Var.T5;
+        if (s87Var != null) {
         }
         if (staticLayoutArr[0] != null) {
         }
@@ -1339,7 +1339,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                 }
             } else if (i >= 6000) {
                 int[] iArr = {0};
-                np9 b = b(iArr, i);
+                mp9 b = b(iArr, i);
                 if (b != null) {
                     int i3 = iArr[0];
                     CheckBoxBase checkBoxBase = b.r;
@@ -1357,7 +1357,7 @@ public final class sc2 extends AccessibilityNodeProvider {
                         if (b.r == null || i4 != 0) {
                             E = b.E();
                         } else {
-                            E = pf6.M0(b.H() ? 2131754898 : 2131754825, null);
+                            E = of6.M0(b.H() ? 2131754898 : 2131754825, null);
                         }
                         ol.h2(E);
                         return true;

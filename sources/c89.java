@@ -1,48 +1,51 @@
 // default package
 
-import android.os.Bundle;
+import android.media.Rating;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class c89 {
-    public static final String a;
-
-    static {
-        String str = hic.a;
-        a = "0";
+    public static float a(Rating rating) {
+        return rating.getPercentRating();
     }
 
-    public static c89 a(Bundle bundle) {
-        String str = a;
-        int i = bundle.getInt(str, -1);
-        if (i == 0) {
-            String str2 = pj5.d;
-            w2f.f(bundle.getInt(str, -1) == 0);
-            return bundle.getBoolean(pj5.d, false) ? new pj5(bundle.getBoolean(pj5.e, false)) : new pj5();
-        }
-        if (i == 1) {
-            String str3 = ub8.c;
-            w2f.f(bundle.getInt(str, -1) == 1);
-            float f = bundle.getFloat(ub8.c, -1.0f);
-            return f == -1.0f ? new ub8() : new ub8(f);
-        }
-        if (i == 2) {
-            String str4 = y0b.d;
-            w2f.f(bundle.getInt(str, -1) == 2);
-            int i2 = bundle.getInt(y0b.d, 5);
-            float f2 = bundle.getFloat(y0b.e, -1.0f);
-            return f2 == -1.0f ? new y0b(i2) : new y0b(i2, f2);
-        }
-        if (i != 3) {
-            of6.i(dn9.k(i, "Unknown RatingType: "));
-            return null;
-        }
-        String str5 = hxb.d;
-        w2f.f(bundle.getInt(str, -1) == 3);
-        return bundle.getBoolean(hxb.d, false) ? new hxb(bundle.getBoolean(hxb.e, false)) : new hxb();
+    public static int b(Rating rating) {
+        return rating.getRatingStyle();
     }
 
-    public abstract boolean b();
+    public static float c(Rating rating) {
+        return rating.getStarRating();
+    }
 
-    public abstract Bundle c();
+    public static boolean d(Rating rating) {
+        return rating.hasHeart();
+    }
+
+    public static boolean e(Rating rating) {
+        return rating.isRated();
+    }
+
+    public static boolean f(Rating rating) {
+        return rating.isThumbUp();
+    }
+
+    public static Rating g(boolean z) {
+        return Rating.newHeartRating(z);
+    }
+
+    public static Rating h(float f) {
+        return Rating.newPercentageRating(f);
+    }
+
+    public static Rating i(int i, float f) {
+        return Rating.newStarRating(i, f);
+    }
+
+    public static Rating j(boolean z) {
+        return Rating.newThumbRating(z);
+    }
+
+    public static Rating k(int i) {
+        return Rating.newUnratedRating(i);
+    }
 }

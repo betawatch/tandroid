@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class wy0 extends FrameLayout {
     public static final HashMap L = new HashMap();
@@ -60,15 +60,15 @@ public final class wy0 extends FrameLayout {
         this.h = new sl(this, 200L, j63Var, 0);
         this.r = new sl(this, 200L, j63Var, 0);
         this.w = new tm(this, 0L, 200L, j63Var);
-        this.x = ygc.t0;
+        this.x = xgc.t0;
         this.F = new RectF();
         this.J = new HashSet();
         this.K = new HashSet();
         this.d = actionBarLayout;
-        setNavigationBarColor(xtb.w0(null, xtb.a7, false));
+        setNavigationBarColor(wtb.w0(null, wtb.a7, false));
         uy0 uy0Var = new uy0(this, this);
         this.e = uy0Var;
-        knc.l(this, uy0Var);
+        jnc.l(this, uy0Var);
         n();
         o(false);
     }
@@ -251,35 +251,35 @@ public final class wy0 extends FrameLayout {
         tabs.isEmpty();
     }
 
-    public final void g(vy0 vy0Var, qic qicVar) {
+    public final void g(vy0 vy0Var, pic picVar) {
         String str;
         if (vy0Var == null) {
-            qicVar.a(Boolean.TRUE);
+            picVar.a(Boolean.TRUE);
             return;
         }
         if (!vy0Var.y) {
             h(this.x, vy0Var, true);
-            qicVar.a(Boolean.TRUE);
+            picVar.a(Boolean.TRUE);
             return;
         }
-        TLRPC.User X1 = zg7.s1(vy0Var.a.a).X1(Long.valueOf(vy0Var.a.c));
+        TLRPC.User X1 = yg7.s1(vy0Var.a.a).X1(Long.valueOf(vy0Var.a.c));
         if (X1 != null) {
             str = ix2.m(0, X1.first_name, X1.last_name);
         } else {
-            x5d x5dVar = vy0Var.a;
-            str = x5dVar.g == 6 ? x5dVar.e : null;
+            w5d w5dVar = vy0Var.a;
+            str = w5dVar.g == 6 ? w5dVar.e : null;
         }
         boolean[] zArr = {false};
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = str;
-        pdVar.U = pf6.M0(2131752890, null);
-        alertDialog$Builder.j(pf6.M0(2131752889, null), new eh(this, zArr, vy0Var, qicVar, r9));
-        alertDialog$Builder.g(pf6.M0(2131752562, null), new pe(zArr, (Object) qicVar, (Object) r9, (byte) 8));
+        pdVar.U = of6.M0(2131752890, null);
+        alertDialog$Builder.j(of6.M0(2131752889, null), new eh(this, zArr, vy0Var, picVar, r9));
+        alertDialog$Builder.g(of6.M0(2131752562, null), new pe(zArr, (Object) picVar, (Object) r9, (byte) 8));
         pd[] pdVarArr = {pdVar};
-        pdVar.setOnDismissListener(new ry0(zArr, qicVar));
+        pdVar.setOnDismissListener(new ry0(zArr, picVar));
         pdVarArr[0].show();
-        vub.X((TextView) pdVarArr[0].c(-1), xtb.q7, null);
+        uub.X((TextView) pdVarArr[0].c(-1), wtb.q7, null);
     }
 
     public Paint getBackgroundPaint() {
@@ -370,7 +370,7 @@ public final class wy0 extends FrameLayout {
                 z = false;
             }
             this.f = i;
-            int v = xtb.v(i, xtb.p1((ol.B(i) > 0.721f ? 1 : (ol.B(i) == 0.721f ? 0 : -1)) < 0 ? 0.08f : 0.75f, -1));
+            int v = wtb.v(i, wtb.p1((ol.B(i) > 0.721f ? 1 : (ol.B(i) == 0.721f ? 0 : -1)) < 0 ? 0.08f : 0.75f, -1));
             this.n = v;
             this.s = ol.B(v) < 0.721f;
             if (!z) {
@@ -425,17 +425,17 @@ public final class wy0 extends FrameLayout {
         return this.E || this.y;
     }
 
-    public final vy0 k(t87 t87Var) {
+    public final vy0 k(s87 s87Var) {
         TLRPC.Message message;
         TLRPC.MessageMedia messageMedia;
         TLRPC.WebPage webPage;
-        if (t87Var == null || (message = t87Var.k) == null || (messageMedia = message.media) == null || (webPage = messageMedia.webpage) == null) {
+        if (s87Var == null || (message = s87Var.k) == null || (messageMedia = message.media) == null || (webPage = messageMedia.webpage) == null) {
             return null;
         }
         return m(webPage);
     }
 
-    public final vy0 l(x5d x5dVar) {
+    public final vy0 l(w5d w5dVar) {
         Integer valueOf = Integer.valueOf(this.x);
         HashMap hashMap = L;
         ArrayList arrayList = (ArrayList) hashMap.get(valueOf);
@@ -447,7 +447,7 @@ public final class wy0 extends FrameLayout {
         }
         for (int i = 0; i < arrayList.size(); i++) {
             vy0 vy0Var = (vy0) arrayList.get(i);
-            if (x5dVar.equals(vy0Var.a)) {
+            if (w5dVar.equals(vy0Var.a)) {
                 e(vy0Var);
                 return vy0Var;
             }
@@ -485,24 +485,24 @@ public final class wy0 extends FrameLayout {
                 m = sx3.m(ty0Var.a.b(), getTextPaint().getFontMetricsInt(), false, null, 0);
                 ty0Var.v = null;
             } else {
-                m = sx3.m(pf6.G(tabs.size() - 1, "BotMoreTabs", ty0Var.a.b()), getTextPaint().getFontMetricsInt(), false, null, 0);
+                m = sx3.m(of6.G(tabs.size() - 1, "BotMoreTabs", ty0Var.a.b()), getTextPaint().getFontMetricsInt(), false, null, 0);
                 if (m == null) {
                     ty0Var.v = null;
                 } else {
-                    ty0Var.v = new nqb(m, 17.0f, ol.o());
+                    ty0Var.v = new mqb(m, 17.0f, ol.o());
                 }
             }
             charSequence = m;
         }
         if (tabs.isEmpty()) {
             setImportantForAccessibility(2);
-            setContentDescription(pf6.a0(null, null, 2131754744, ""));
+            setContentDescription(of6.a0(null, null, 2131754744, ""));
         } else {
             setImportantForAccessibility(1);
             if (charSequence == null) {
                 charSequence = "";
             }
-            setContentDescription(pf6.a0(null, null, 2131754744, charSequence));
+            setContentDescription(of6.a0(null, null, 2131754744, charSequence));
         }
     }
 
@@ -532,8 +532,8 @@ public final class wy0 extends FrameLayout {
             }
             Object parent = getParent();
             if (parent instanceof View) {
-                WeakHashMap weakHashMap = knc.a;
-                anc.c((View) parent);
+                WeakHashMap weakHashMap = jnc.a;
+                zmc.c((View) parent);
             }
         }
     }

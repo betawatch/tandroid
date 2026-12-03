@@ -1,88 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
+import android.opengl.EGLContext;
+import org.webrtc.EglBase14;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class npc extends FrameLayout {
-    public int a;
-    public int b;
-    public int c;
-    public int d;
-    public boolean e;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final class npc implements EglBase14.Context {
+    public final EGLContext a;
 
-    public npc(Context context) {
-        super(context);
-        this.d = 68;
-        this.e = true;
+    public npc(EGLContext eGLContext) {
+        this.a = eGLContext;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return false;
+    @Override // org.webrtc.EglBase.Context
+    public final long getNativeEglContext() {
+        return this.a.getNativeHandle();
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        if (this.e) {
-            int childCount = (int) (((getChildCount() - this.a) / 2.0f) * (this.b + (this.c << 1)));
-            for (int i5 = 0; i5 < getChildCount(); i5++) {
-                View childAt = getChildAt(i5);
-                if (childAt.getVisibility() != 8) {
-                    int i6 = this.c;
-                    childAt.layout(childCount + i6, 0, childAt.getMeasuredWidth() + i6 + childCount, childAt.getMeasuredHeight());
-                    childCount = childAt.getMeasuredWidth() + (this.c << 1) + childCount;
-                }
-            }
-            return;
-        }
-        int measuredWidth = this.a > 0 ? (getMeasuredWidth() - this.b) / (this.a - 1) : 0;
-        int i7 = 0;
-        for (int i8 = 0; i8 < getChildCount(); i8++) {
-            View childAt2 = getChildAt(i8);
-            if (childAt2.getVisibility() != 8) {
-                int i9 = i7 * measuredWidth;
-                childAt2.layout(i9, 0, childAt2.getMeasuredWidth() + i9, childAt2.getMeasuredHeight());
-                i7++;
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        this.a = 0;
-        for (int i3 = 0; i3 < getChildCount(); i3++) {
-            if (getChildAt(i3).getVisibility() != 8) {
-                this.a++;
-            }
-        }
-        this.b = ol.M(this.d);
-        this.c = ((size / getChildCount()) - this.b) / 2;
-        int i4 = 0;
-        for (int i5 = 0; i5 < getChildCount(); i5++) {
-            if (getChildAt(i5).getVisibility() != 8) {
-                getChildAt(i5).measure(View.MeasureSpec.makeMeasureSpec(this.b, TLObject.FLAG_30), i2);
-                if (getChildAt(i5).getMeasuredHeight() > i4) {
-                    i4 = getChildAt(i5).getMeasuredHeight();
-                }
-            }
-        }
-        setMeasuredDimension(size, Math.max(i4, ol.M(80.0f)));
-    }
-
-    public void setChildSize(int i) {
-        this.d = i;
-    }
-
-    public void setUseStartPadding(boolean z) {
-        this.e = z;
+    @Override // org.webrtc.EglBase14.Context
+    public final EGLContext getRawContext() {
+        return this.a;
     }
 }

@@ -1,300 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.hardware.display.DisplayManager;
-import android.os.Build;
-import android.os.SystemClock;
-import android.view.Choreographer;
-import android.view.Surface;
+import android.util.Range;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class wkc {
-    public final ar6 a;
-    public final blc b;
-    public final short c;
-    public boolean d;
-    public long g;
-    public boolean i;
-    public boolean l;
-    public boolean m;
-    public int e = 0;
-    public long f = -9223372036854775807L;
-    public long h = -9223372036854775807L;
-    public float j = 1.0f;
-    public rmb k = rmb.a;
+    public long a;
+    public long b;
+    public double c;
+    public Range d;
 
-    /* JADX WARN: Type inference failed for: r2v1, types: [int, short] */
-    public wkc(Context context, ar6 ar6Var, long j) {
-        this.a = ar6Var;
-        this.c = (int) j;
-        this.b = new blc(context);
+    public wkc() {
+        Range range = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d));
+        this.d = range;
+        this.c = ((Double) range.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:113:0x00ac, code lost:
-    
-        if (r18 > 100000) goto L49;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:119:0x00b7, code lost:
-    
-        if (r31 >= r35) goto L49;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final int a(long j, long j2, long j3, long j4, boolean z, boolean z2, long j5, long j6, pz0 pz0Var) {
-        long j7;
-        boolean z3;
-        long j8;
-        long j9;
-        long j10;
-        long j11;
-        float f;
-        float f2;
-        pz0Var.a = -9223372036854775807L;
-        pz0Var.b = -9223372036854775807L;
-        boolean z4 = this.d;
-        if (z4 && this.f == -9223372036854775807L) {
-            this.f = j2;
-        }
-        long j12 = (long) ((j - j2) / this.j);
-        if (z4) {
-            this.k.getClass();
-            j12 -= hic.T(SystemClock.elapsedRealtime()) - j3;
-        }
-        pz0Var.a = j12;
-        if (!z || z2) {
-            if (this.l) {
-                if (this.h == -9223372036854775807L || this.i) {
-                    int i = this.e;
-                    if (i != 0) {
-                        if (i == 1) {
-                            j7 = -9223372036854775807L;
-                        } else if (i == 2) {
-                            j7 = -9223372036854775807L;
-                        } else {
-                            if (i != 3) {
-                                knb.c();
-                                return 0;
-                            }
-                            this.k.getClass();
-                            j7 = -9223372036854775807L;
-                            long T = hic.T(SystemClock.elapsedRealtime()) - this.g;
-                            if (this.d) {
-                                long j13 = this.f;
-                                if (j13 != -9223372036854775807L) {
-                                    if (j13 != j2) {
-                                        if (j12 < -30000) {
-                                        }
-                                    }
-                                }
-                            }
-                            z3 = false;
-                        }
-                        z3 = true;
-                    } else {
-                        j7 = -9223372036854775807L;
-                        z3 = this.d;
-                    }
-                } else {
-                    z3 = false;
-                    j7 = -9223372036854775807L;
-                }
-                if (z3) {
-                    return 0;
-                }
-                if (!this.d || j2 == this.f) {
-                    return 5;
-                }
-                this.k.getClass();
-                long nanoTime = System.nanoTime();
-                blc blcVar = this.b;
-                long j14 = (pz0Var.a * 1000) + nanoTime;
-                long j15 = blcVar.n;
-                if (j != j15) {
-                    blcVar.o = blcVar.l;
-                    blcVar.p = blcVar.m;
-                    blcVar.q = j15;
-                    blcVar.j = blcVar.k;
-                }
-                long j16 = blcVar.o;
-                if (j16 != -1) {
-                    if (j5 != j7) {
-                        f = (j6 - j16) * j5;
-                        f2 = blcVar.h;
-                    } else {
-                        f = (j - blcVar.q) * 1000;
-                        f2 = blcVar.h;
-                    }
-                    long j17 = blcVar.p + ((long) (f / f2));
-                    if (Math.abs(j14 - j17) <= 20000000) {
-                        j14 = j17;
-                    } else {
-                        blcVar.b();
-                    }
-                }
-                blcVar.l = j6;
-                blcVar.m = j14;
-                blcVar.n = j;
-                ykc ykcVar = blcVar.c;
-                if (ykcVar != null) {
-                    long j18 = ykcVar.c;
-                    long j19 = blcVar.c.d;
-                    if (j18 != j7 && j19 != j7) {
-                        long j20 = (((j14 - j18) / j19) * j19) + j18;
-                        if (j14 <= j20) {
-                            j8 = j20 - j19;
-                        } else {
-                            j20 += j19;
-                            j8 = j20;
-                        }
-                        long j21 = j20 - j14;
-                        long j22 = j14 - j8;
-                        long abs = Math.abs(j21 - j22);
-                        if (abs < j19 / 2) {
-                            j10 = j19;
-                            long j23 = j10 / 4;
-                            j9 = j8;
-                            if (abs < j23) {
-                                j11 = blcVar.j;
-                                if (j11 != 0) {
-                                    blcVar.k = j11;
-                                } else {
-                                    if (j21 < j22) {
-                                        j23 = -j23;
-                                    }
-                                    blcVar.k = j23;
-                                    j11 = j23;
-                                }
-                            } else {
-                                j11 = 0;
-                                blcVar.k = 0L;
-                            }
-                        } else {
-                            j9 = j8;
-                            j10 = j19;
-                            j11 = blcVar.j;
-                            blcVar.k = j11;
-                        }
-                        if (j21 + j11 >= j22) {
-                            j20 = j9;
-                        }
-                        j14 = j20 - ((j10 * 80) / 100);
-                    }
-                }
-                pz0Var.b = j14;
-                long j24 = (j14 - nanoTime) / 1000;
-                pz0Var.a = j24;
-                boolean z5 = (this.h == j7 || this.i) ? false : true;
-                if (this.a.U0(j24, j2, z2, z5)) {
-                    return 4;
-                }
-                long j25 = pz0Var.a;
-                return (j25 >= -30000 || z2) ? j25 <= 50000 ? 1 : 5 : z5 ? 3 : 2;
-            }
-            if (this.a.U0(j12, j2, z2, true)) {
-                return 4;
-            }
-            if (!this.d || pz0Var.a >= 30000) {
-                this.m = true;
-                return 5;
+    public final void a(long j, long j2) {
+        double doubleValue;
+        v2f.f(j != -9223372036854775807L);
+        v2f.f(j2 != -9223372036854775807L);
+        long j3 = this.a;
+        if (j3 != -9223372036854775807L) {
+            if (this.b != -9223372036854775807L && j != j3) {
+                doubleValue = (j2 - r4) / (j - j3);
+                this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+                this.a = j;
+                this.b = j2;
             }
         }
-        return 3;
+        doubleValue = ((Double) this.d.getUpper()).doubleValue();
+        this.c = (((Double) this.d.clamp(Double.valueOf(doubleValue))).doubleValue() * 0.20000000298023224d) + (this.c * 0.800000011920929d);
+        this.a = j;
+        this.b = j2;
     }
 
-    public final boolean b(boolean z) {
-        if (z && (this.e == 3 || (this.m && !this.l))) {
-            this.h = -9223372036854775807L;
-            return true;
-        }
-        if (this.h == -9223372036854775807L) {
-            return false;
-        }
-        this.k.getClass();
-        if (SystemClock.elapsedRealtime() < this.h) {
-            return true;
-        }
-        this.h = -9223372036854775807L;
-        return false;
+    public final void b() {
+        this.c = ((Double) this.d.getUpper()).doubleValue();
+        this.a = -9223372036854775807L;
+        this.b = -9223372036854775807L;
     }
 
-    public final void c(boolean z) {
-        long j;
-        this.i = z;
-        long j2 = this.c;
-        if (j2 > 0) {
-            this.k.getClass();
-            j = SystemClock.elapsedRealtime() + j2;
-        } else {
-            j = -9223372036854775807L;
-        }
-        this.h = j;
-    }
-
-    public final void d() {
-        this.d = true;
-        this.k.getClass();
-        this.g = hic.T(SystemClock.elapsedRealtime());
-        blc blcVar = this.b;
-        blcVar.d = true;
-        blcVar.b();
-        if (!blcVar.b) {
-            DisplayManager displayManager = (DisplayManager) blcVar.a.getSystemService("display");
-            ykc ykcVar = null;
-            if (displayManager != null) {
-                try {
-                    Choreographer choreographer = Choreographer.getInstance();
-                    ykcVar = Build.VERSION.SDK_INT >= 33 ? new alc(choreographer, displayManager) : new zkc(choreographer, displayManager);
-                } catch (RuntimeException e) {
-                    bmd.g("VideoFrameReleaseHelper", "Vsync sampling disabled due to platform error", e);
-                }
-            }
-            blcVar.c = ykcVar;
-            blcVar.b = true;
-        }
-        ykc ykcVar2 = blcVar.c;
-        if (ykcVar2 != null) {
-            ykcVar2.a();
-        }
-        blcVar.c(false);
-    }
-
-    public final void e(int i) {
-        if (i == 0) {
-            this.e = 1;
-        } else if (i == 1) {
-            this.e = 0;
-        } else {
-            if (i != 2) {
-                knb.c();
-                return;
-            }
-            this.e = Math.min(this.e, 2);
-        }
-        this.b.b();
-    }
-
-    public final void f(Surface surface) {
-        this.l = surface != null;
-        this.m = false;
-        blc blcVar = this.b;
-        if (blcVar.e != surface) {
-            blcVar.a();
-            blcVar.e = surface;
-            blcVar.c(true);
-        }
-        this.e = Math.min(this.e, 1);
-    }
-
-    public final void g(float f) {
-        w2f.f(f > 0.0f);
-        if (f == this.j) {
-            return;
-        }
-        this.j = f;
-        blc blcVar = this.b;
-        blcVar.h = f;
-        blcVar.c(false);
+    public final void c(float f) {
+        v2f.f(f > 0.0f);
+        this.d = new Range(Double.valueOf(0.0d), Double.valueOf(1.0d / f));
+        b();
     }
 }

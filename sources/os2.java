@@ -6,7 +6,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class os2 extends Drawable {
     public final Drawable a;
@@ -16,7 +16,7 @@ public final class os2 extends Drawable {
     public final ArrayList c = new ArrayList();
     public boolean f = false;
     public final tm g = new tm(new be2(this, 14), 420, j63.h);
-    public int h = es7.d4;
+    public int h = ds7.d4;
 
     public os2(Drawable drawable, Drawable drawable2) {
         this.a = drawable;

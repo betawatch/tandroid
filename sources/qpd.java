@@ -1,8 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class qpd {
-    public static final bb4 a = new bb4("is_user_verifying_platform_authenticator_available_for_credential", 1);
-    public static final bb4 b = new bb4("is_user_verifying_platform_authenticator_available", 1);
+public final class qpd extends gmd {
+    public final transient wpd h;
+    public final transient tpd n;
+
+    public qpd(wpd wpdVar, tpd tpdVar) {
+        super((byte) 0);
+        this.h = wpdVar;
+        this.n = tpdVar;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.h.get(obj) != null;
+    }
+
+    @Override // ikd
+    public final int h(Object[] objArr) {
+        return this.n.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return this.n.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        this.h.getClass();
+        return 1;
+    }
 }

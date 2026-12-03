@@ -24,7 +24,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class yv0 extends WebViewClient {
     public boolean a = true;
@@ -50,8 +50,8 @@ public final class yv0 extends WebViewClient {
             l11Var2.a = Utilities.c.nextLong();
             kw0Var.e.b = System.currentTimeMillis();
             kw0Var.e.c = ow0.r(kw0Var.getUrl());
-            kw0Var.e.d = o4d.a(kw0Var);
-            y0e.c(kw0Var.e);
+            kw0Var.e.d = n4d.a(kw0Var);
+            x0e.c(kw0Var.e);
         }
         kw0Var.b("doUpdateVisitedHistory " + str + " " + z);
         ow0 ow0Var = kw0Var.R;
@@ -67,7 +67,7 @@ public final class yv0 extends WebViewClient {
         kw0 kw0Var = this.e;
         kw0Var.b("onPageCommitVisible " + str);
         boolean z = this.c;
-        if (z && !t5d.a("DOCUMENT_START_SCRIPT") && (ow0Var = kw0Var.R) != null) {
+        if (z && !s5d.a("DOCUMENT_START_SCRIPT") && (ow0Var = kw0Var.R) != null) {
             boolean z2 = ow0.R0;
             if (ow0Var.o()) {
                 kw0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
@@ -95,7 +95,7 @@ public final class yv0 extends WebViewClient {
         kw0Var.b = true;
         kw0Var.b("onPageFinished");
         boolean z = this.c;
-        if (z && !t5d.a("DOCUMENT_START_SCRIPT") && (ow0Var = kw0Var.R) != null) {
+        if (z && !s5d.a("DOCUMENT_START_SCRIPT") && (ow0Var = kw0Var.R) != null) {
             boolean z2 = ow0.R0;
             if (ow0Var.o()) {
                 kw0Var.c("window.TelegramWebviewProxy={postEvent:function(eventType,eventData){window.TelegramWebviewProxyMessage.postMessage(JSON.stringify({eventType:eventType,eventData:eventData}));}};");
@@ -264,14 +264,14 @@ public final class yv0 extends WebViewClient {
             ow0 ow0Var = kw0Var.R;
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ow0Var == null ? null : ow0Var.e, context);
             pd pdVar = alertDialog$Builder.a;
-            pdVar.S = pf6.M0(2131752061, null);
-            pdVar.U = ol.O2(pf6.M0(2131752062, null), -1, 0, new xv0(this, (byte) 2), null);
-            alertDialog$Builder.j(pf6.M0(2131747545, null), null);
+            pdVar.S = of6.M0(2131752061, null);
+            pdVar.U = ol.O2(of6.M0(2131752062, null), -1, 0, new xv0(this, (byte) 2), null);
+            alertDialog$Builder.j(of6.M0(2131747545, null), null);
             pdVar.setOnDismissListener(new o1(this, (byte) 7));
             alertDialog$Builder.o();
             return true;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return false;
         }
     }
@@ -345,7 +345,7 @@ public final class yv0 extends WebViewClient {
             } catch (Exception e2) {
                 e = e2;
                 httpURLConnection2 = httpURLConnection;
-                ve4.g(e, true);
+                ue4.g(e, true);
                 if (httpURLConnection2 != null) {
                     httpURLConnection2.disconnect();
                 }
@@ -407,7 +407,7 @@ public final class yv0 extends WebViewClient {
                             return true;
                         }
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                     }
                 }
                 if (parse != null && parse.getScheme() != null && !"https".equals(parse.getScheme()) && !"http".equals(parse.getScheme()) && !"tonsite".equals(parse.getScheme())) {
@@ -424,7 +424,7 @@ public final class yv0 extends WebViewClient {
                 return false;
             }
             if (z || !"1".equals(parse.getQueryParameter("embed")) || !"t.me".equals(parse.getAuthority())) {
-                if (zg7.s1(kw0Var.R.N).K3 != null && zg7.s1(kw0Var.R.N).K3.contains(parse.getScheme())) {
+                if (yg7.s1(kw0Var.R.N).K3 != null && yg7.s1(kw0Var.R.N).K3.contains(parse.getScheme())) {
                     ow0 ow0Var = kw0Var.R;
                     if (kw0Var.f != null) {
                         sv0 sv0Var4 = ow0Var.c;

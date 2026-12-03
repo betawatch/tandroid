@@ -1,71 +1,119 @@
 // default package
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import android.util.Log;
-import com.google.android.gms.wearable.internal.DataItemAssetParcelable;
-import java.util.HashMap;
+import java.nio.charset.Charset;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
-public final class t0e extends c4 {
-    public static final Parcelable.Creator<t0e> CREATOR = new a1e(0);
-    public final Uri a;
-    public final HashMap b;
-    public final byte[] c;
+public final class t0e extends LinkedHashMap {
+    public static final t0e b;
+    public boolean a = true;
 
-    public t0e(Uri uri, Bundle bundle, byte[] bArr) {
-        this.a = uri;
-        HashMap hashMap = new HashMap();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        v2f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (String str : bundle.keySet()) {
-            Parcelable parcelable = bundle.getParcelable(str);
-            v2f.h(parcelable);
-            hashMap.put(str, (DataItemAssetParcelable) parcelable);
-        }
-        this.b = hashMap;
-        this.c = bArr;
+    static {
+        t0e t0eVar = new t0e();
+        b = t0eVar;
+        t0eVar.a = false;
     }
 
-    public final String toString() {
-        boolean isLoggable = Log.isLoggable("DataItem", 3);
-        StringBuilder sb = new StringBuilder("DataItemParcelable[@");
-        sb.append(Integer.toHexString(hashCode()));
-        byte[] bArr = this.c;
-        sb.append(",dataSz=".concat((bArr == null ? "null" : Integer.valueOf(bArr.length)).toString()));
-        HashMap hashMap = this.b;
-        sb.append(", numAssets=" + hashMap.size());
-        sb.append(", uri=".concat(String.valueOf(this.a)));
-        if (!isLoggable) {
-            sb.append("]");
-            return sb.toString();
+    public static int c(Object obj) {
+        if (!(obj instanceof byte[])) {
+            if (!(obj instanceof oie)) {
+                return obj.hashCode();
+            }
+            g7d.b();
+            return 0;
         }
-        sb.append("]\n  assets: ");
-        for (String str : hashMap.keySet()) {
-            sb.append("\n    " + str + ": " + String.valueOf(hashMap.get(str)));
+        byte[] bArr = (byte[]) obj;
+        int length = bArr.length;
+        Charset charset = nud.a;
+        int i = length;
+        for (byte b2 : bArr) {
+            i = (i * 31) + b2;
         }
-        sb.append("\n  ]");
-        return sb.toString();
+        if (i == 0) {
+            return 1;
+        }
+        return i;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 2, this.a, i);
-        Bundle bundle = new Bundle();
-        ClassLoader classLoader = DataItemAssetParcelable.class.getClassLoader();
-        v2f.h(classLoader);
-        bundle.setClassLoader(classLoader);
-        for (Map.Entry entry : this.b.entrySet()) {
-            bundle.putParcelable((String) entry.getKey(), new DataItemAssetParcelable((DataItemAssetParcelable) entry.getValue()));
+    public final void b() {
+        if (this.a) {
+            return;
         }
-        w4f.b(parcel, 4, bundle);
-        w4f.c(parcel, 5, this.c);
-        w4f.s(parcel, r);
+        g7d.b();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        b();
+        super.clear();
+    }
+
+    @Override // java.util.LinkedHashMap, java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        return isEmpty() ? Collections.EMPTY_SET : super.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof Map)) {
+            return false;
+        }
+        Map map = (Map) obj;
+        if (this == map) {
+            return true;
+        }
+        if (size() != map.size()) {
+            return false;
+        }
+        for (Map.Entry entry : entrySet()) {
+            if (!map.containsKey(entry.getKey())) {
+                return false;
+            }
+            Object value = entry.getValue();
+            Object obj2 = map.get(entry.getKey());
+            if (!(((value instanceof byte[]) && (obj2 instanceof byte[])) ? Arrays.equals((byte[]) value, (byte[]) obj2) : value.equals(obj2))) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int hashCode() {
+        int i = 0;
+        for (Map.Entry entry : entrySet()) {
+            i += c(entry.getKey()) ^ c(entry.getValue());
+        }
+        return i;
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object put(Object obj, Object obj2) {
+        b();
+        Charset charset = nud.a;
+        obj.getClass();
+        obj2.getClass();
+        return super.put(obj, obj2);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final void putAll(Map map) {
+        b();
+        for (Object obj : map.keySet()) {
+            Charset charset = nud.a;
+            obj.getClass();
+            map.get(obj).getClass();
+        }
+        super.putAll(map);
+    }
+
+    @Override // java.util.HashMap, java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        b();
+        return super.remove(obj);
     }
 }

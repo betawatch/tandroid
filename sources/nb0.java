@@ -2,7 +2,7 @@
 
 import android.os.Build;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class nb0 {
     public final int a;
@@ -18,7 +18,7 @@ public final class nb0 {
         String str3 = Build.PRODUCT;
         this.a = i;
         if (str == null) {
-            h7d.j("Null model");
+            g7d.j("Null model");
             throw null;
         }
         this.b = i2;
@@ -27,13 +27,13 @@ public final class nb0 {
         this.e = z;
         this.f = i3;
         if (str2 == null) {
-            h7d.j("Null manufacturer");
+            g7d.j("Null manufacturer");
             throw null;
         }
         if (str3 != null) {
             return;
         }
-        h7d.j("Null modelClass");
+        g7d.j("Null modelClass");
         throw null;
     }
 

@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.Components.p;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class c7 extends ImageView {
     public final /* synthetic */ byte a;
@@ -42,9 +42,9 @@ public final class c7 extends ImageView {
         switch (this.a) {
             case 2:
                 super.invalidate();
-                za5 za5Var = (za5) this.b;
-                za5Var.g0.invalidate();
-                za5Var.invalidate();
+                ya5 ya5Var = (ya5) this.b;
+                ya5Var.g0.invalidate();
+                ya5Var.invalidate();
                 break;
             default:
                 super.invalidate();
@@ -87,7 +87,7 @@ public final class c7 extends ImageView {
             case 4:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
                 accessibilityNodeInfo.setCheckable(true);
-                accessibilityNodeInfo.setChecked(((pdc) this.b).n.getTransformationMethod() == null);
+                accessibilityNodeInfo.setChecked(((odc) this.b).n.getTransformationMethod() == null);
                 break;
             default:
                 super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
@@ -133,16 +133,16 @@ public final class c7 extends ImageView {
                     while (i < size) {
                         Object obj = arrayList.get(i);
                         i++;
-                        ((fk5) obj).setTranslationY(f);
+                        ((ek5) obj).setTranslationY(f);
                     }
                 }
-                pg8 pg8Var = photoViewer.h1;
-                if (pg8Var != null) {
-                    pg8Var.setTranslationY(f);
+                og8 og8Var = photoViewer.h1;
+                if (og8Var != null) {
+                    og8Var.setTranslationY(f);
                 }
-                td6 td6Var = photoViewer.g1;
-                if (td6Var != null) {
-                    td6Var.setTranslationY(f);
+                sd6 sd6Var = photoViewer.g1;
+                if (sd6Var != null) {
+                    sd6Var.setTranslationY(f);
                     break;
                 }
                 break;

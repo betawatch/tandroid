@@ -1,80 +1,134 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.Context;
+import java.lang.ref.ReferenceQueue;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class wmd extends c4 {
-    public static final Parcelable.Creator<wmd> CREATOR = new frf(13);
-    public int a;
-    public final boolean b;
-    public final String c;
-    public final String d;
-    public final byte[] e;
-    public final boolean f;
+public final /* synthetic */ class wmd implements js2, sje, wu3 {
+    public final /* synthetic */ byte a;
 
-    public wmd() {
-        this.a = 0;
-        this.b = true;
-        this.c = null;
-        this.d = null;
-        this.e = null;
-        this.f = false;
+    public /* synthetic */ wmd(byte b) {
+        this.a = b;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
-        sb.append(this.a);
-        sb.append("' } { uploadable: '");
-        sb.append(this.b);
-        sb.append("' } ");
-        String str = this.c;
-        if (str != null) {
-            op8.z("{ completionToken: '", str, "' } ", sb);
-        }
-        String str2 = this.d;
-        if (str2 != null) {
-            op8.z("{ accountName: '", str2, "' } ", sb);
-        }
-        byte[] bArr = this.e;
-        if (bArr != null) {
-            sb.append("{ ssbContext: [ ");
-            for (byte b : bArr) {
-                sb.append("0x");
-                sb.append(Integer.toHexString(b));
-                sb.append(" ");
+    public static boolean b(int i, byte[] bArr) {
+        int i2;
+        int i3 = 0;
+        while (true) {
+            if (i3 >= i) {
+                break;
             }
-            sb.append("] } ");
+            if (bArr[i3] >= 0) {
+                i3++;
+            } else {
+                while (i3 < i) {
+                    int i4 = i3 + 1;
+                    i2 = bArr[i3];
+                    if (i2 < 0) {
+                        if (i2 >= -32) {
+                            if (i2 >= -16) {
+                                if (i4 < i - 2) {
+                                    int i5 = i3 + 2;
+                                    int i6 = bArr[i4];
+                                    if (i6 <= -65) {
+                                        if ((((i6 + ds7.w1) + (i2 << 28)) >> 30) == 0) {
+                                            int i7 = i3 + 3;
+                                            if (bArr[i5] <= 65471) {
+                                                i3 += 4;
+                                                if (bArr[i7] > 65471) {
+                                                }
+                                            }
+                                        }
+                                    }
+                                    i2 = -1;
+                                    break;
+                                }
+                                i2 = psf.a(bArr, i4, i);
+                                break;
+                            }
+                            if (i4 < i - 1) {
+                                int i8 = i3 + 2;
+                                char c = bArr[i4];
+                                if (c <= 65471 && ((i2 != -32 || c >= 65440) && (i2 != -19 || c < 65440))) {
+                                    i3 += 3;
+                                    if (bArr[i8] > 65471) {
+                                    }
+                                }
+                                i2 = -1;
+                                break;
+                            }
+                            i2 = psf.a(bArr, i4, i);
+                            break;
+                        }
+                        if (i4 < i) {
+                            if (i2 >= -62) {
+                                i3 += 2;
+                                if (bArr[i4] > 65471) {
+                                }
+                            }
+                            i2 = -1;
+                            break;
+                        }
+                        break;
+                    }
+                    i3 = i4;
+                }
+            }
         }
-        sb.append("{ contextOnly: '");
-        sb.append(this.f);
-        sb.append("' } }");
-        return sb.toString();
+        i2 = 0;
+        return i2 == 0;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        int i2 = this.a;
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(i2);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        w4f.l(parcel, 3, this.c);
-        w4f.l(parcel, 4, this.d);
-        w4f.c(parcel, 5, this.e);
-        w4f.q(parcel, 6, 4);
-        parcel.writeInt(this.f ? 1 : 0);
-        w4f.s(parcel, r);
+    @Override // js2
+    public final Object X(rn2 rn2Var) {
+        switch (this.a) {
+            case 0:
+                return new qk7();
+            default:
+                ek2 ek2Var = new ek2();
+                ew ewVar = new ew((byte) 15);
+                ReferenceQueue referenceQueue = ek2Var.a;
+                Set set = ek2Var.b;
+                set.add(new syd(ek2Var, referenceQueue, set, ewVar));
+                Thread thread = new Thread(new cxd(referenceQueue, set, (byte) 16), "MlKitCleaner");
+                thread.setDaemon(true);
+                thread.start();
+                return ek2Var;
+        }
     }
 
-    public wmd(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
-        this.a = i;
-        this.b = z;
-        this.c = str;
-        this.d = str2;
-        this.e = bArr;
-        this.f = z2;
+    @Override // wu3
+    public final od0 a(Context context, String str, vu3 vu3Var) {
+        od0 od0Var = new od0();
+        od0Var.a = vu3Var.b(context, str);
+        int i = 1;
+        int a = vu3Var.a(context, str, true);
+        od0Var.b = a;
+        int i2 = od0Var.a;
+        if (i2 == 0) {
+            i2 = 0;
+            if (a == 0) {
+                i = 0;
+                od0Var.c = i;
+                return od0Var;
+            }
+        }
+        if (a < i2) {
+            i = -1;
+        }
+        od0Var.c = i;
+        return od0Var;
+    }
+
+    @Override // sje
+    public final cme zzb(Class cls) {
+        throw new IllegalStateException("This should never be called.");
+    }
+
+    @Override // sje
+    public final boolean zzc(Class cls) {
+        return false;
     }
 }

@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class rs implements lab {
+public final class rs implements kab {
     public final /* synthetic */ View a;
     public final /* synthetic */ TLRPC.StickerSetCovered b;
     public final /* synthetic */ ts c;
@@ -16,14 +16,14 @@ public final class rs implements lab {
         this.b = stickerSetCovered;
     }
 
-    @Override // lab
+    @Override // kab
     public final void a() {
-        e19 e19Var = ((qs) this.a).f;
-        if (e19Var != null) {
-            e19Var.a(true, true);
+        d19 d19Var = ((qs) this.a).f;
+        if (d19Var != null) {
+            d19Var.a(true, true);
         }
-        am6 am6Var = this.c.a;
+        zl6 zl6Var = this.c.a;
         TLRPC.StickerSetCovered stickerSetCovered = this.b;
-        am6Var.k(stickerSetCovered.set.id, stickerSetCovered);
+        zl6Var.k(stickerSetCovered.set.id, stickerSetCovered);
     }
 }

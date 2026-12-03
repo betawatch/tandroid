@@ -1,58 +1,49 @@
 // default package
 
-import android.widget.FrameLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.util.LongSparseArray;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class r47 extends c57 {
-    public final /* synthetic */ byte E = 1;
-    public final /* synthetic */ Object F;
+public final class r47 extends og0 {
+    public static final r47[] b = new r47[4];
+    public final LongSparseArray a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r47(ov0 ov0Var, ov0 ov0Var2, FrameLayout frameLayout, long j) {
-        super(ov0Var2, frameLayout, j, true);
-        this.F = ov0Var;
+    public r47(int i) {
+        super(i);
+        this.a = new LongSparseArray();
     }
 
-    @Override // c57
-    public final void f(String str, boolean z, boolean z2) {
-        a aVar;
-        byte b = this.E;
-        Object obj = this.F;
-        switch (b) {
-            case 0:
-                if (!z2) {
-                    super.f(str, z, z2);
-                    break;
-                } else {
-                    aVar = ((e) ((ov0) obj)).actionBar;
-                    aVar.setSearchFieldText("");
-                    break;
-                }
-            default:
-                o02 o02Var = (o02) obj;
-                t8b t8bVar = o02Var.M1;
-                if (!this.e.isEmpty()) {
-                    if (!z2) {
-                        super.f(str, z, z2);
-                        break;
-                    } else {
-                        o02Var.r1.L.setText("");
-                        break;
-                    }
-                } else if (t8bVar.getVisibility() != 4) {
-                    t8bVar.setVisibility(4);
-                    break;
-                }
-                break;
+    public static r47 a(int i) {
+        r47 r47Var;
+        r47[] r47VarArr = b;
+        r47 r47Var2 = r47VarArr[i];
+        if (r47Var2 != null) {
+            return r47Var2;
         }
+        synchronized (r47.class) {
+            r47Var = r47VarArr[i];
+            if (r47Var == null) {
+                r47Var = new r47(i);
+                r47VarArr[i] = r47Var;
+            }
+        }
+        return r47Var;
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public r47(o02 o02Var, e eVar, by0 by0Var, long j) {
-        super(eVar, by0Var, j, false);
-        this.F = o02Var;
+    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
+        long j = -s87.B1(tL_updatePendingJoinRequests.peer);
+        this.a.put(j, null);
+        TLRPC.ChatFull N0 = getMessagesController().N0(j);
+        if (N0 != null) {
+            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
+            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
+            N0.flags |= 131072;
+            getMessagesStorage().P1(N0, false);
+            ds7 notificationCenter = getNotificationCenter();
+            Boolean bool = Boolean.FALSE;
+            notificationCenter.k(ds7.T, N0, 0, bool, bool);
+        }
     }
 }

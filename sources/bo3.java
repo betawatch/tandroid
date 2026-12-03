@@ -2,17 +2,17 @@
 
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class bo3 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean[] b;
-    public final /* synthetic */ q8c c;
+    public final /* synthetic */ p8c c;
 
-    public /* synthetic */ bo3(boolean[] zArr, q8c q8cVar, byte b) {
+    public /* synthetic */ bo3(boolean[] zArr, p8c p8cVar, byte b) {
         this.a = b;
         this.b = zArr;
-        this.c = q8cVar;
+        this.c = p8cVar;
     }
 
     @Override // java.lang.Runnable
@@ -20,19 +20,19 @@ public final /* synthetic */ class bo3 implements Runnable {
         switch (this.a) {
             case 0:
                 boolean[] zArr = this.b;
-                q8c q8cVar = this.c;
+                p8c p8cVar = this.c;
                 lo3[] lo3VarArr = DictationAsr.a;
                 if (!zArr[0]) {
-                    q8cVar.a(null, null, true);
+                    p8cVar.a(null, null, true);
                     break;
                 }
                 break;
             default:
                 boolean[] zArr2 = this.b;
-                q8c q8cVar2 = this.c;
+                p8c p8cVar2 = this.c;
                 lo3[] lo3VarArr2 = DictationAsr.a;
                 if (!zArr2[0]) {
-                    q8cVar2.a(null, null, true);
+                    p8cVar2.a(null, null, true);
                     break;
                 }
                 break;

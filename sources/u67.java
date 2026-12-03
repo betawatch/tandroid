@@ -1,90 +1,47 @@
 // default package
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
-import android.view.KeyEvent;
-import android.view.MotionEvent;
-import android.widget.HeaderViewListAdapter;
-import android.widget.ListAdapter;
-import androidx.appcompat.view.menu.ListMenuItemView;
+import android.os.Build;
+import android.util.Log;
+import android.widget.PopupWindow;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class u67 extends wt3 {
-    public final byte E;
-    public g67 F;
-    public h67 G;
-    public final byte y;
+public final class u67 extends pb6 implements f67 {
+    public static final Method U;
+    public ks9 T;
 
-    public u67(Context context, boolean z) {
-        super(context, z);
-        if (1 == t67.a(context.getResources().getConfiguration())) {
-            this.y = (byte) 21;
-            this.E = (byte) 22;
-        } else {
-            this.y = (byte) 22;
-            this.E = (byte) 21;
+    static {
+        try {
+            if (Build.VERSION.SDK_INT <= 28) {
+                U = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
+            }
+        } catch (NoSuchMethodException unused) {
+            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
         }
     }
 
-    @Override // wt3, android.view.View
-    public final boolean onHoverEvent(MotionEvent motionEvent) {
-        a67 a67Var;
-        int i;
-        int pointToPosition;
-        int i2;
-        if (this.F != null) {
-            ListAdapter adapter = getAdapter();
-            if (adapter instanceof HeaderViewListAdapter) {
-                HeaderViewListAdapter headerViewListAdapter = (HeaderViewListAdapter) adapter;
-                i = headerViewListAdapter.getHeadersCount();
-                a67Var = (a67) headerViewListAdapter.getWrappedAdapter();
-            } else {
-                a67Var = (a67) adapter;
-                i = 0;
-            }
-            h67 item = (motionEvent.getAction() == 10 || (pointToPosition = pointToPosition((int) motionEvent.getX(), (int) motionEvent.getY())) == -1 || (i2 = pointToPosition - i) < 0 || i2 >= a67Var.getCount()) ? null : a67Var.getItem(i2);
-            h67 h67Var = this.G;
-            if (h67Var != item) {
-                d67 d67Var = a67Var.a;
-                if (h67Var != null) {
-                    this.F.g(d67Var, h67Var);
-                }
-                this.G = item;
-                if (item != null) {
-                    this.F.o(d67Var, item);
-                }
-            }
+    @Override // f67
+    public final void g(c67 c67Var, g67 g67Var) {
+        ks9 ks9Var = this.T;
+        if (ks9Var != null) {
+            ks9Var.g(c67Var, g67Var);
         }
-        return super.onHoverEvent(motionEvent);
     }
 
-    @Override // android.widget.ListView, android.widget.AbsListView, android.view.View, android.view.KeyEvent.Callback
-    public final boolean onKeyDown(int i, KeyEvent keyEvent) {
-        ListMenuItemView listMenuItemView = (ListMenuItemView) getSelectedView();
-        if (listMenuItemView != null) {
-            if (i == this.y) {
-                if (listMenuItemView.isEnabled() && listMenuItemView.getItemData().hasSubMenu()) {
-                    performItemClick(listMenuItemView, getSelectedItemPosition(), getSelectedItemId());
-                }
-                return true;
-            }
-            if (i == this.E) {
-                setSelection(-1);
-                ListAdapter adapter = getAdapter();
-                (adapter instanceof HeaderViewListAdapter ? (a67) ((HeaderViewListAdapter) adapter).getWrappedAdapter() : (a67) adapter).a.c(false);
-                return true;
-            }
+    @Override // f67
+    public final void o(c67 c67Var, g67 g67Var) {
+        ks9 ks9Var = this.T;
+        if (ks9Var != null) {
+            ks9Var.o(c67Var, g67Var);
         }
-        return super.onKeyDown(i, keyEvent);
     }
 
-    public void setHoverListener(g67 g67Var) {
-        this.F = g67Var;
-    }
-
-    @Override // wt3, android.widget.AbsListView
-    public /* bridge */ /* synthetic */ void setSelector(Drawable drawable) {
-        super.setSelector(drawable);
+    @Override // pb6
+    public final wt3 q(Context context, boolean z) {
+        t67 t67Var = new t67(context, z);
+        t67Var.setHoverListener(this);
+        return t67Var;
     }
 }

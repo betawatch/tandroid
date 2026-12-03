@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zq3 extends br3 implements tz2, wy2 {
     public static final /* synthetic */ long n = qx.a.objectFieldOffset(zq3.class.getDeclaredField("_reusableCancellableContinuation$volatile"));
@@ -14,8 +14,8 @@ public final class zq3 extends br3 implements tz2, wy2 {
         super(-1);
         this.d = mz2Var;
         this.e = xy2Var;
-        this.f = rdc.a;
-        this.h = xod.b(xy2Var.getContext());
+        this.f = qdc.a;
+        this.h = wod.b(xy2Var.getContext());
     }
 
     @Override // tz2
@@ -31,13 +31,13 @@ public final class zq3 extends br3 implements tz2, wy2 {
     @Override // br3
     public final Object i() {
         Object obj = this.f;
-        this.f = rdc.a;
+        this.f = qdc.a;
         return obj;
     }
 
     @Override // wy2
     public final void resumeWith(Object obj) {
-        Throwable a = sj9.a(obj);
+        Throwable a = rj9.a(obj);
         Object or2Var = a == null ? obj : new or2(a, false);
         xy2 xy2Var = this.e;
         jz2 context = xy2Var.getContext();
@@ -48,7 +48,7 @@ public final class zq3 extends br3 implements tz2, wy2 {
             mz2Var.c(xy2Var.getContext(), this);
             return;
         }
-        a74 a2 = axb.a();
+        a74 a2 = zwb.a();
         if (a2.c >= 4294967296L) {
             this.f = or2Var;
             this.c = 0;
@@ -63,13 +63,13 @@ public final class zq3 extends br3 implements tz2, wy2 {
         a2.g(true);
         try {
             jz2 context2 = xy2Var.getContext();
-            Object c = xod.c(context2, this.h);
+            Object c = wod.c(context2, this.h);
             try {
                 xy2Var.resumeWith(obj);
                 while (a2.i()) {
                 }
             } finally {
-                xod.a(context2, c);
+                wod.a(context2, c);
             }
         } finally {
             try {

@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import android.app.Application;
 import com.google.android.gms.tasks.Task;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzr extends ulb implements av4 {
+final class zzr extends tlb implements zu4 {
     int zza;
     final /* synthetic */ zzu zzb;
     final /* synthetic */ String zzc;
@@ -22,9 +22,9 @@ final class zzr extends ulb implements av4 {
         return new zzr(this.zzb, this.zzc, wy2Var);
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzr) create((zzhk) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzr) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:22:0x007d, code lost:
@@ -51,7 +51,7 @@ final class zzr extends ulb implements av4 {
         try {
             try {
                 if (i == 0) {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     rf3Var = this.zzb.zzc;
                     if (rf3Var == null) {
                         rf3Var = null;
@@ -60,10 +60,10 @@ final class zzr extends ulb implements av4 {
                     obj = rf3Var.await(this);
                 } else {
                     if (i != 1) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                         String str2 = ((o74) obj).a;
                         if (str2 == null) {
-                            knb.g("Required value was null.");
+                            jnb.g("Required value was null.");
                             return null;
                         }
                         String str3 = this.zzc;
@@ -72,9 +72,9 @@ final class zzr extends ulb implements av4 {
                         zzxi zzf2 = zzxj.zzf();
                         zzf2.zze(str2);
                         zzf.zzf((zzxj) zzf2.zzk());
-                        return new sj9((zzxx) zzf.zzk());
+                        return new rj9((zzxx) zzf.zzk());
                     }
-                    k4f.b(obj);
+                    j4f.b(obj);
                 }
                 n74 n74Var = new n74();
                 zzu zzuVar = this.zzb;
@@ -86,21 +86,21 @@ final class zzr extends ulb implements av4 {
                 n74Var.b = this.zzc;
                 Application zzl = zzu.zzl(zzuVar);
                 zzl.getClass();
-                jd4 jd4Var = new jd4(zzl, jd4.s, jo.g, q35.c);
-                tpb b = upb.b();
-                b.c = new bb4[]{hqd.a};
-                b.a = new hxd(n74Var);
+                id4 id4Var = new id4(zzl, id4.s, jo.g, p35.c);
+                spb b = tpb.b();
+                b.c = new ab4[]{gqd.a};
+                b.a = new gxd(n74Var);
                 b.d = (char) 34002;
-                Task e = jd4Var.e(0, b.a());
+                Task e = id4Var.e(0, b.a());
                 e.getClass();
                 rf3 zza = zzdf.zza(e);
                 this.zza = 2;
                 obj = zza.await(this);
             } catch (Exception unused) {
-                return new sj9(new rj9(new zzcg(zzce.zzb, zzcd.zzau, null, null, 12, null)));
+                return new rj9(new qj9(new zzcg(zzce.zzb, zzcd.zzau, null, null, 12, null)));
             }
         } catch (Exception unused2) {
-            return new sj9(new rj9(new zzcg(zzce.zzb, zzcd.zzat, null, null, 12, null)));
+            return new rj9(new qj9(new zzcg(zzce.zzb, zzcd.zzat, null, null, 12, null)));
         }
     }
 }

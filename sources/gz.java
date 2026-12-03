@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gz implements ta4, xz2 {
+public final /* synthetic */ class gz implements sa4, xz2 {
     public final /* synthetic */ sz a;
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    @Override // sa4
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         this.a.Z0();
     }
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class gz implements ta4, xz2 {
         szVar.a1(j, szVar.n2);
     }
 
-    @Override // ta4
+    @Override // sa4
     public final void G(float f, int i) {
     }
 }

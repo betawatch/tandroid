@@ -1,25 +1,44 @@
 // default package
 
-import java.lang.ref.WeakReference;
+import android.os.Bundle;
+import java.util.concurrent.locks.ReentrantLock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qcd extends icd {
-    public final WeakReference c;
+public final class qcd implements t35, u35 {
+    public final /* synthetic */ rcd a;
 
-    public qcd(scd scdVar) {
-        super((byte) 1);
-        this.c = new WeakReference(scdVar);
+    public /* synthetic */ qcd(rcd rcdVar) {
+        this.a = rcdVar;
     }
 
-    @Override // icd
-    public final void U(led ledVar) {
-        scd scdVar = (scd) this.c.get();
-        if (scdVar == null) {
-            return;
+    @Override // t35
+    public final void onConnected(Bundle bundle) {
+        rcd rcdVar = this.a;
+        u2f.h(rcdVar.I);
+        nqa nqaVar = rcdVar.w;
+        u2f.h(nqaVar);
+        nqaVar.B(new pcd(rcdVar));
+    }
+
+    @Override // u35
+    public final void onConnectionFailed(ru2 ru2Var) {
+        rcd rcdVar = this.a;
+        ReentrantLock reentrantLock = rcdVar.b;
+        reentrantLock.lock();
+        try {
+            if (rcdVar.x && !ru2Var.b()) {
+                rcdVar.f();
+                rcdVar.b();
+            } else {
+                rcdVar.g(ru2Var);
+            }
+        } finally {
+            reentrantLock.unlock();
         }
-        ocd ocdVar = new ocd(this, scdVar, scdVar, ledVar);
-        tcd tcdVar = scdVar.a.e;
-        tcdVar.sendMessage(tcdVar.obtainMessage(1, ocdVar));
+    }
+
+    @Override // t35
+    public final void onConnectionSuspended(int i) {
     }
 }

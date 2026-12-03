@@ -12,11 +12,11 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class a1 extends FrameLayout {
     public final int a;
-    public final stb b;
+    public final rtb b;
     public final x0 c;
     public final FrameLayout d;
     public int e;
@@ -27,12 +27,12 @@ public final class a1 extends FrameLayout {
     public final tm s;
     public r w;
 
-    public a1(Context context, int i, int i2, boolean z, stb stbVar) {
+    public a1(Context context, int i, int i2, boolean z, rtb rtbVar) {
         super(context);
         this.r = -1;
         this.a = i;
-        this.b = stbVar;
-        x0 x0Var = new x0(this, context, stbVar);
+        this.b = rtbVar;
+        x0 x0Var = new x0(this, context, rtbVar);
         this.c = x0Var;
         x0Var.setOrientation(i2);
         j63 j63Var = j63.h;
@@ -40,7 +40,7 @@ public final class a1 extends FrameLayout {
         this.s = new tm(x0Var, 0L, 320L, j63Var);
         if (!z) {
             this.d = null;
-            addView(x0Var, tye.e(-1, -1, es7.D1));
+            addView(x0Var, sye.e(-1, -1, ds7.D1));
             return;
         }
         if (i2 == 0) {
@@ -53,10 +53,10 @@ public final class a1 extends FrameLayout {
             scrollView.setFillViewport(true);
         }
         this.d.addView(x0Var);
-        addView(this.d, tye.e(-1, -1, es7.D1));
+        addView(this.d, sye.e(-1, -1, ds7.D1));
     }
 
-    public final void a(int i, String str, qic qicVar) {
+    public final void a(int i, String str, pic picVar) {
         x0 x0Var = this.c;
         int childCount = x0Var.getChildCount();
         z0 z0Var = new z0(this.a, this.b, getContext());
@@ -65,11 +65,11 @@ public final class a1 extends FrameLayout {
         z0Var.f = false;
         z0Var.h.setImageResource(i);
         z0Var.n.setText(str);
-        z0Var.setOnClickListener(new w0(qicVar, childCount, (byte) 0));
-        x0Var.addView(z0Var, tye.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, es7.D1));
+        z0Var.setOnClickListener(new w0(picVar, childCount, (byte) 0));
+        x0Var.addView(z0Var, sye.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, ds7.D1));
     }
 
-    public final void b(TL_aicompose.AiComposeTone aiComposeTone, qic qicVar) {
+    public final void b(TL_aicompose.AiComposeTone aiComposeTone, pic picVar) {
         z0 z0Var = new z0(this.a, this.b, getContext());
         z0Var.e = aiComposeTone;
         z0Var.c = this.e;
@@ -79,24 +79,24 @@ public final class a1 extends FrameLayout {
         if (aiComposeTone == null) {
             z0Var.d = false;
             z0Var.updateColors();
-            String M0 = pf6.M0(2131754972, null);
+            String M0 = of6.M0(2131754972, null);
             z0Var.f = false;
             af0Var.setImageResource(R.drawable.tone_create);
             textView.setText(M0);
         } else if (aiComposeTone instanceof u0) {
             z0Var.d = false;
             z0Var.updateColors();
-            String M02 = pf6.M0(2131754970, null);
+            String M02 = of6.M0(2131754970, null);
             z0Var.f = false;
             af0Var.setImageResource(R.drawable.iv_prompt);
             textView.setText(M02);
         } else {
             z0Var.a(null, aiComposeTone.title, Long.valueOf(aiComposeTone.emoji_id));
         }
-        z0Var.setOnClickListener(new t(qicVar, aiComposeTone, (byte) 2));
+        z0Var.setOnClickListener(new t(picVar, aiComposeTone, (byte) 2));
         z0Var.setOnLongClickListener(new v0(this, z0Var, r2));
         x0 x0Var = this.c;
-        x0Var.addView(z0Var, tye.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, es7.D1));
+        x0Var.addView(z0Var, sye.p(x0Var.getOrientation() == 0 ? 0 : -1, x0Var.getOrientation() != 1 ? (byte) -1 : (byte) 0, 1.0f, ds7.D1));
     }
 
     public final void c(int i, boolean z) {
@@ -160,9 +160,9 @@ public final class a1 extends FrameLayout {
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         if (this.f) {
-            Paint U0 = xtb.U0("paintDivider", this.b);
+            Paint U0 = wtb.U0("paintDivider", this.b);
             if (U0 == null) {
-                U0 = xtb.j0;
+                U0 = wtb.j0;
             }
             canvas.drawRect(ol.M(10.0f), getHeight() - 1, getWidth() - ol.M(10.0f), getHeight(), U0);
         }

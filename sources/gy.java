@@ -8,9 +8,9 @@ import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class gy implements kq6 {
+public final class gy implements jq6 {
     public static final ArrayDeque h = new ArrayDeque();
     public static final Object n = new Object();
     public final MediaCodec a;
@@ -45,7 +45,7 @@ public final class gy implements kq6 {
         }
     }
 
-    @Override // kq6
+    @Override // jq6
     public final void a(int i, f63 f63Var, long j, int i2) {
         c();
         fy d = d();
@@ -102,11 +102,11 @@ public final class gy implements kq6 {
             cryptoInfo.setPattern(new MediaCodec.CryptoInfo.Pattern(f63Var.g, f63Var.h));
         }
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = gic.a;
         d1Var.obtainMessage(2, d).sendToTarget();
     }
 
-    @Override // kq6
+    @Override // jq6
     public final void b(int i, int i2, int i3, long j) {
         c();
         fy d = d();
@@ -115,11 +115,11 @@ public final class gy implements kq6 {
         d.d = j;
         d.e = i3;
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = gic.a;
         d1Var.obtainMessage(1, d).sendToTarget();
     }
 
-    @Override // kq6
+    @Override // jq6
     public final void c() {
         RuntimeException runtimeException = (RuntimeException) this.d.getAndSet(null);
         if (runtimeException != null) {
@@ -127,7 +127,7 @@ public final class gy implements kq6 {
         }
     }
 
-    @Override // kq6
+    @Override // jq6
     public final void flush() {
         if (this.f) {
             try {
@@ -144,20 +144,20 @@ public final class gy implements kq6 {
                 jt2Var.a();
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
-                cqa.k(e);
+                bqa.k(e);
             }
         }
     }
 
-    @Override // kq6
+    @Override // jq6
     public final void setParameters(Bundle bundle) {
         c();
         d1 d1Var = this.c;
-        String str = hic.a;
+        String str = gic.a;
         d1Var.obtainMessage(4, bundle).sendToTarget();
     }
 
-    @Override // kq6
+    @Override // jq6
     public final void shutdown() {
         if (this.f) {
             flush();
@@ -166,7 +166,7 @@ public final class gy implements kq6 {
         this.f = false;
     }
 
-    @Override // kq6
+    @Override // jq6
     public final void start() {
         if (this.f) {
             return;

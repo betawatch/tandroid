@@ -2,7 +2,7 @@
 
 import java.util.LinkedList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class v21 implements ru3 {
     public final /* synthetic */ byte a;
@@ -16,7 +16,7 @@ public final /* synthetic */ class v21 implements ru3 {
     }
 
     @Override // ru3
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
+    public final void a(mva mvaVar, boolean z, float f, float f2) {
         byte b = this.a;
         Object obj = this.c;
         Object obj2 = this.b;
@@ -32,7 +32,7 @@ public final /* synthetic */ class v21 implements ru3 {
             case 1:
                 w22 w22Var = (w22) obj2;
                 sr0 sr0Var = (sr0) obj;
-                if (w22Var.z2 == nvaVar) {
+                if (w22Var.z2 == mvaVar) {
                     w22Var.H1.C(1.0f);
                     w22Var.I1.C(1.0f);
                     w22Var.H1.t();
@@ -45,7 +45,7 @@ public final /* synthetic */ class v21 implements ru3 {
             case 2:
                 q32 q32Var = (q32) obj2;
                 Runnable runnable = (Runnable) obj;
-                if (nvaVar == q32Var.H) {
+                if (mvaVar == q32Var.H) {
                     q32Var.H = null;
                     if (runnable != null) {
                         runnable.run();
@@ -67,41 +67,41 @@ public final /* synthetic */ class v21 implements ru3 {
                 }
                 break;
             case 3:
-                ((iz4) obj2).b(0.0f);
-                ((vl4) obj).run();
+                ((hz4) obj2).b(0.0f);
+                ((ul4) obj).run();
                 break;
             case 4:
-                e48 e48Var = (e48) obj2;
-                nl7 nl7Var = (nl7) obj;
-                LinkedList linkedList = e48Var.V;
-                e48Var.U = null;
-                nl7Var.w = null;
-                nl7Var.z();
+                d48 d48Var = (d48) obj2;
+                ml7 ml7Var = (ml7) obj;
+                LinkedList linkedList = d48Var.V;
+                d48Var.U = null;
+                ml7Var.w = null;
+                ml7Var.z();
                 if (!z) {
-                    nl7Var.f = 1.0f;
-                    nl7Var.z();
+                    ml7Var.f = 1.0f;
+                    ml7Var.z();
                     if (!linkedList.isEmpty()) {
                         ((Runnable) linkedList.poll()).run();
-                        e48Var.W.poll();
+                        d48Var.W.poll();
                         break;
                     }
                 }
                 break;
             case 5:
-                nda ndaVar = (nda) obj2;
-                nva nvaVar2 = (nva) obj;
+                mda mdaVar = (mda) obj2;
+                mva mvaVar2 = (mva) obj;
                 if (!z) {
-                    ndaVar.z.remove(nvaVar2);
-                    nvaVar.d();
+                    mdaVar.z.remove(mvaVar2);
+                    mvaVar.d();
                     break;
                 }
                 break;
             default:
                 ky1 ky1Var = (ky1) obj2;
-                nva nvaVar3 = (nva) obj;
+                mva mvaVar3 = (mva) obj;
                 if (!z) {
-                    ky1Var.z.remove(nvaVar3);
-                    nvaVar.d();
+                    ky1Var.z.remove(mvaVar3);
+                    mvaVar.d();
                     break;
                 } else {
                     ky1Var.getClass();

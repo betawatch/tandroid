@@ -1,18 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class g1f implements xv7 {
-    public static final g1f a = new g1f();
+public final class g1f extends kde {
+    private static final g1f zzb;
+    private int zzd;
+    private mue zze;
+    private long zzf;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+        g1f g1fVar = new g1f();
+        zzb = g1fVar;
+        kde.k(g1f.class, g1fVar);
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static /* synthetic */ void n(g1f g1fVar, mue mueVar) {
+        g1fVar.zze = mueVar;
+        g1fVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void o(g1f g1fVar, long j) {
+        g1fVar.zzd |= 2;
+        g1fVar.zzf = j;
+    }
+
+    public static v0f p() {
+        return (v0f) zzb.f();
+    }
+
+    @Override // kde
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new cme(zzb, "\u0004\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001ဉ\u0000\u0002ဂ\u0001", new Object[]{"zzd", "zze", "zzf"});
+        }
+        if (i2 == 3) {
+            return new g1f();
+        }
+        if (i2 == 4) {
+            return new v0f(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

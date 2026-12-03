@@ -1,64 +1,30 @@
 // default package
 
-import java.math.BigDecimal;
-import java.math.BigInteger;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class v4a extends t4a {
-    public final ys9 j;
-    public final ys9 k;
-    public final long l;
+public final class v4a {
+    public final long a;
+    public final long b;
 
-    public v4a(x79 x79Var, long j, long j2, long j3, long j4, long j5, ArrayList arrayList, long j6, ys9 ys9Var, ys9 ys9Var2, long j7, long j8) {
-        super(x79Var, j, j2, j3, j5, arrayList, j6, j7, j8);
-        this.j = ys9Var;
-        this.k = ys9Var2;
-        this.l = j4;
+    public v4a(long j, long j2) {
+        this.a = j;
+        this.b = j2;
     }
 
-    @Override // y4a
-    public final y4a a() {
-        return new v4a(this.a, this.b, 0L, this.d, this.l, this.e, this.f, this.i, this.j, this.k, this.g, this.h);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj != null && v4a.class == obj.getClass()) {
+            v4a v4aVar = (v4a) obj;
+            if (this.a == v4aVar.a && this.b == v4aVar.b) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // y4a
-    public final x79 b(fh9 fh9Var) {
-        ys9 ys9Var = this.j;
-        if (ys9Var == null) {
-            return this.a;
-        }
-        dr4 dr4Var = fh9Var.a;
-        return new x79(0L, -1L, ys9Var.j(dr4Var.k, 0L, 0L, dr4Var.a));
-    }
-
-    @Override // t4a
-    public final long e(long j) {
-        if (this.f != null) {
-            return r0.size();
-        }
-        long j2 = this.l;
-        if (j2 != -1) {
-            return (j2 - this.d) + 1;
-        }
-        if (j == -9223372036854775807L) {
-            return -1L;
-        }
-        BigInteger multiply = BigInteger.valueOf(j).multiply(BigInteger.valueOf(this.b));
-        BigInteger multiply2 = BigInteger.valueOf(this.e).multiply(BigInteger.valueOf(1000000L));
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        int i = ri0.a;
-        return new BigDecimal(multiply).divide(new BigDecimal(multiply2), 0, roundingMode).toBigIntegerExact().longValue();
-    }
-
-    @Override // t4a
-    public final x79 i(dh9 dh9Var, long j) {
-        ArrayList arrayList = this.f;
-        long j2 = j - this.d;
-        long j3 = arrayList != null ? ((w4a) arrayList.get((int) j2)).a : j2 * this.e;
-        dr4 dr4Var = dh9Var.a;
-        return new x79(0L, -1L, this.k.j(dr4Var.k, j, j3, dr4Var.a));
+    public final int hashCode() {
+        return (((int) this.a) * 31) + ((int) this.b);
     }
 }

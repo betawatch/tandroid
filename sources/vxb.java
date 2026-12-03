@@ -1,179 +1,117 @@
 // default package
 
+import android.net.Uri;
 import j$.util.Objects;
-import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vxb extends xxb {
-    public final te9 e;
-    public final te9 f;
-    public final int[] g;
-    public final int[] h;
-    public final ns5 i;
+public final class vxb {
+    public static final String A;
+    public static final String B;
+    public static final String C;
+    public static final String D;
+    public static final String E;
+    public static final Object p = new Object();
+    public static final bx6 q;
+    public static final String r;
+    public static final String s;
+    public static final String t;
+    public static final String u;
+    public static final String v;
+    public static final String w;
+    public static final String x;
+    public static final String y;
+    public static final String z;
+    public Object a = p;
+    public bx6 b = q;
+    public Object c;
+    public long d;
+    public long e;
+    public long f;
+    public boolean g;
+    public boolean h;
+    public vw6 i;
+    public boolean j;
+    public long k;
+    public long l;
+    public int m;
+    public int n;
+    public long o;
 
-    public vxb(te9 te9Var, te9 te9Var2, int[] iArr) {
-        int i;
-        int i2;
-        te9 te9Var3 = te9Var;
-        int i3 = te9Var3.d;
-        int i4 = te9Var3.d;
-        int i5 = 1;
-        w2f.f(i3 == iArr.length);
-        this.g = iArr;
-        this.h = new int[iArr.length];
-        for (int i6 = 0; i6 < iArr.length; i6++) {
-            this.h[iArr[i6]] = i6;
-        }
-        gs5 p = js5.p();
-        int i7 = 0;
-        while (i7 < i4) {
-            wxb wxbVar = (wxb) te9Var3.get(i7);
-            if (i4 <= i5 || !Objects.equals(wxbVar.a, wxb.p)) {
-                i = i7;
-                i2 = i4;
-            } else {
-                wxb wxbVar2 = new wxb();
-                i = i7;
-                i2 = i4;
-                wxbVar2.b(new Object(), wxbVar.b, wxbVar.c, wxbVar.d, wxbVar.e, wxbVar.f, wxbVar.g, wxbVar.h, wxbVar.i, wxbVar.k, wxbVar.l, wxbVar.m, wxbVar.n, wxbVar.o);
-                wxbVar2.j = wxbVar.j;
-                wxbVar = wxbVar2;
-            }
-            p.c(wxbVar);
-            i7 = i + 1;
-            te9Var3 = te9Var;
-            i4 = i2;
-            i5 = 1;
-        }
-        this.e = p.f();
-        gs5 p2 = js5.p();
-        HashMap hashMap = new HashMap(uze.a(te9Var2.d));
-        for (int i8 = 0; i8 < te9Var2.d; i8++) {
-            uxb uxbVar = (uxb) te9Var2.get(i8);
-            if (uxbVar.b == null) {
-                uxb uxbVar2 = new uxb();
-                Object obj = uxbVar.a;
-                Object obj2 = new Object();
-                int i9 = uxbVar.c;
-                long j = uxbVar.d;
-                long j2 = uxbVar.e;
-                ea eaVar = ea.c;
-                uxbVar2.h(obj, obj2, i9, j, j2, uxbVar.f);
-                uxbVar = uxbVar2;
-            }
-            p2.c(uxbVar);
-            Object obj3 = uxbVar.b;
-            obj3.getClass();
-            if (!hashMap.containsKey(obj3)) {
-                hashMap.put(obj3, Integer.valueOf(i8));
-            }
-        }
-        this.f = p2.f();
-        this.i = ns5.b(hashMap);
+    static {
+        ow6 ow6Var = new ow6();
+        ow6Var.a = "androidx.media3.common.Timeline";
+        ow6Var.b = Uri.EMPTY;
+        q = ow6Var.a();
+        r = "1";
+        s = "2";
+        t = "3";
+        u = "4";
+        v = "5";
+        w = "6";
+        x = "7";
+        y = "8";
+        z = "9";
+        A = "a";
+        B = "b";
+        C = "c";
+        D = "d";
+        E = "e";
     }
 
-    @Override // xxb
-    public final int a(boolean z) {
-        if (p()) {
-            return -1;
-        }
-        if (z) {
-            return this.g[0];
-        }
-        return 0;
+    public final boolean a() {
+        return this.i != null;
     }
 
-    @Override // xxb
-    public final int b(Object obj) {
-        Integer num = (Integer) this.i.get(obj);
-        if (num == null) {
-            return -1;
+    public final void b(Object obj, bx6 bx6Var, Object obj2, long j, long j2, long j3, boolean z2, boolean z3, vw6 vw6Var, long j4, long j5, int i, int i2, long j6) {
+        this.a = obj;
+        if (bx6Var == null) {
+            bx6Var = q;
         }
-        return num.intValue();
+        this.b = bx6Var;
+        this.c = obj2;
+        this.d = j;
+        this.e = j2;
+        this.f = j3;
+        this.g = z2;
+        this.h = z3;
+        this.i = vw6Var;
+        this.k = j4;
+        this.l = j5;
+        this.m = i;
+        this.n = i2;
+        this.o = j6;
+        this.j = false;
     }
 
-    @Override // xxb
-    public final int c(boolean z) {
-        if (p()) {
-            return -1;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        te9 te9Var = this.e;
-        if (!z) {
-            return te9Var.d - 1;
+        if (obj == null || !vxb.class.equals(obj.getClass())) {
+            return false;
         }
-        return this.g[te9Var.d - 1];
+        vxb vxbVar = (vxb) obj;
+        return Objects.equals(this.a, vxbVar.a) && Objects.equals(this.b, vxbVar.b) && Objects.equals(this.c, vxbVar.c) && Objects.equals(this.i, vxbVar.i) && this.d == vxbVar.d && this.e == vxbVar.e && this.f == vxbVar.f && this.g == vxbVar.g && this.h == vxbVar.h && this.j == vxbVar.j && this.k == vxbVar.k && this.l == vxbVar.l && this.m == vxbVar.m && this.n == vxbVar.n && this.o == vxbVar.o;
     }
 
-    @Override // xxb
-    public final int e(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == c(z)) {
-            if (i2 == 2) {
-                return a(z);
-            }
-            return -1;
-        }
-        if (!z) {
-            return i + 1;
-        }
-        return this.g[this.h[i] + 1];
-    }
-
-    @Override // xxb
-    public final uxb f(int i, uxb uxbVar, boolean z) {
-        uxb uxbVar2 = (uxb) this.f.get(i);
-        Object obj = uxbVar2.a;
-        Object obj2 = uxbVar2.b;
-        int i2 = uxbVar2.c;
-        long j = uxbVar2.d;
-        long j2 = uxbVar2.e;
-        ea eaVar = ea.c;
-        uxbVar.h(obj, obj2, i2, j, j2, uxbVar2.f);
-        return uxbVar;
-    }
-
-    @Override // xxb
-    public final int h() {
-        return this.f.d;
-    }
-
-    @Override // xxb
-    public final int k(int i, int i2, boolean z) {
-        if (i2 == 1) {
-            return i;
-        }
-        if (i == a(z)) {
-            if (i2 == 2) {
-                return c(z);
-            }
-            return -1;
-        }
-        if (!z) {
-            return i - 1;
-        }
-        return this.g[this.h[i] - 1];
-    }
-
-    @Override // xxb
-    public final Object l(int i) {
-        Object obj = ((uxb) this.f.get(i)).b;
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // xxb
-    public final wxb m(int i, wxb wxbVar, long j) {
-        wxb wxbVar2 = (wxb) this.e.get(i);
-        wxbVar.b(wxbVar2.a, wxbVar2.b, wxbVar2.c, wxbVar2.d, wxbVar2.e, wxbVar2.f, wxbVar2.g, wxbVar2.h, wxbVar2.i, wxbVar2.k, wxbVar2.l, wxbVar2.m, wxbVar2.n, wxbVar2.o);
-        wxbVar.j = wxbVar2.j;
-        return wxbVar;
-    }
-
-    @Override // xxb
-    public final int o() {
-        return this.e.d;
+    public final int hashCode() {
+        int hashCode = (this.b.hashCode() + ((this.a.hashCode() + ds7.t3) * 31)) * 31;
+        Object obj = this.c;
+        int hashCode2 = (hashCode + (obj == null ? 0 : obj.hashCode())) * 31;
+        vw6 vw6Var = this.i;
+        int hashCode3 = (hashCode2 + (vw6Var != null ? vw6Var.hashCode() : 0)) * 31;
+        long j = this.d;
+        int i = (hashCode3 + ((int) (j ^ (j >>> 32)))) * 31;
+        long j2 = this.e;
+        int i2 = (i + ((int) (j2 ^ (j2 >>> 32)))) * 31;
+        long j3 = this.f;
+        int i3 = (((((((i2 + ((int) (j3 ^ (j3 >>> 32)))) * 31) + (this.g ? 1 : 0)) * 31) + (this.h ? 1 : 0)) * 31) + (this.j ? 1 : 0)) * 31;
+        long j4 = this.k;
+        int i4 = (i3 + ((int) (j4 ^ (j4 >>> 32)))) * 31;
+        long j5 = this.l;
+        int i5 = (((((i4 + ((int) (j5 ^ (j5 >>> 32)))) * 31) + this.m) * 31) + this.n) * 31;
+        long j6 = this.o;
+        return i5 + ((int) (j6 ^ (j6 >>> 32)));
     }
 }

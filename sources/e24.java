@@ -9,7 +9,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class e24 extends z24 {
     public final /* synthetic */ e F0;
@@ -17,14 +17,14 @@ public final class e24 extends z24 {
     public final /* synthetic */ r44 H0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public e24(r44 r44Var, Context context, stb stbVar, e eVar, boolean z) {
-        super(r44Var, context, stbVar);
+    public e24(r44 r44Var, Context context, rtb rtbVar, e eVar, boolean z) {
+        super(r44Var, context, rtbVar);
         this.H0 = r44Var;
         this.F0 = eVar;
         this.G0 = z;
     }
 
-    @Override // h0a
+    @Override // g0a
     public final void j() {
         f24 f24Var = this.H0.D0;
         if (f24Var != null) {
@@ -33,7 +33,7 @@ public final class e24 extends z24 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // h0a
+    @Override // g0a
     public final void o(int i, int i2) {
         byte b;
         r44 r44Var = this.H0;
@@ -42,7 +42,7 @@ public final class e24 extends z24 {
         int i4 = i - i3;
         int i5 = i2 - i3;
         int i6 = r44Var.d1;
-        hw6 d0 = hw6.d0(i6);
+        gw6 d0 = gw6.d0(i6);
         ArrayList arrayList = r44Var.e1;
         arrayList.add(i5, (TLRPC.TL_messages_stickerSet) arrayList.remove(i4));
         byte b2 = 0;
@@ -55,8 +55,8 @@ public final class e24 extends z24 {
         r44Var.B();
         ol.r(fw3Var);
         ol.e3(fw3Var, 1500L);
-        hw6 d02 = hw6.d0(i6);
-        d02.Y[0] = hw6.s(d02.H[0]);
+        gw6 d02 = gw6.d0(i6);
+        d02.Y[0] = gw6.s(d02.H[0]);
         TLRPC.TL_messages_reorderStickerSets tL_messages_reorderStickerSets = new TLRPC.TL_messages_reorderStickerSets();
         tL_messages_reorderStickerSets.masks = false;
         tL_messages_reorderStickerSets.emojis = false;
@@ -66,27 +66,27 @@ public final class e24 extends z24 {
             if (i7 >= arrayList.size()) {
                 break;
             } else {
-                i7 = u5f.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order);
+                i7 = t5f.c(i7, 1, ((TLRPC.TL_messages_stickerSet) arrayList.get(i7)).set.id, tL_messages_reorderStickerSets.order);
             }
         }
         ConnectionsManager.getInstance(i6).sendRequest(tL_messages_reorderStickerSets, new ng2(b2));
-        es7.f(i6).k(es7.x0, 0, Boolean.TRUE);
+        ds7.f(i6).k(ds7.x0, 0, Boolean.TRUE);
         r44Var.Y(true);
-        if (mka.V) {
-            mka.N();
+        if (lka.V) {
+            lka.N();
             e eVar = this.F0;
             if (eVar != null) {
-                b41.b0(eVar).L(R.raw.filter_reorder, pf6.M0(2131751294, null), pf6.M0(2131751293, null), pf6.N0("Settings"), new ax1(eVar, b)).j();
+                b41.b0(eVar).L(R.raw.filter_reorder, of6.M0(2131751294, null), of6.M0(2131751293, null), of6.N0("Settings"), new ax1(eVar, b)).j();
                 return;
             }
             FrameLayout frameLayout = r44Var.r;
             if (frameLayout != null) {
-                new b41(frameLayout, r44Var.a2).I(R.raw.filter_reorder, pf6.M0(2131751294, null), pf6.M0(2131751293, null)).j();
+                new b41(frameLayout, r44Var.a2).I(R.raw.filter_reorder, of6.M0(2131751294, null), of6.M0(2131751293, null)).j();
             }
         }
     }
 
-    @Override // h0a
+    @Override // g0a
     public final void p() {
         r44 r44Var = this.H0;
         r44Var.Z();

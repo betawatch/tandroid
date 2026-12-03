@@ -1,41 +1,11 @@
 // default package
 
-import android.R;
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.util.TypedValue;
-import android.view.ViewConfiguration;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class lnc {
-    public static final Method a;
+    public static final /* synthetic */ int a = 0;
 
     static {
-        if (Build.VERSION.SDK_INT == 25) {
-            try {
-                a = ViewConfiguration.class.getDeclaredMethod("getScaledScrollFactor", null);
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
-        }
-    }
-
-    public static float a(ViewConfiguration viewConfiguration, Context context) {
-        Method method;
-        if (Build.VERSION.SDK_INT >= 25 && (method = a) != null) {
-            try {
-                return ((Integer) method.invoke(viewConfiguration, null)).intValue();
-            } catch (Exception unused) {
-                Log.i("ViewConfigCompat", "Could not find method getScaledScrollFactor() on ViewConfiguration");
-            }
-        }
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(R.attr.listPreferredItemHeight, typedValue, true)) {
-            return typedValue.getDimension(context.getResources().getDisplayMetrics());
-        }
-        return 0.0f;
+        d9d.b.g();
     }
 }

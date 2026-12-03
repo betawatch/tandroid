@@ -1,37 +1,29 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class pxa implements Runnable {
+public final /* synthetic */ class pxa implements md {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u2b b;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
+    public final /* synthetic */ p0b b;
 
-    public /* synthetic */ pxa(u2b u2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
+    public /* synthetic */ pxa(p0b p0bVar, byte b) {
         this.a = b;
-        this.b = u2bVar;
-        this.c = tL_starGiftUnique;
+        this.b = p0bVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // md
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
-        u2b u2bVar = this.b;
+        p0b p0bVar = this.b;
         switch (b) {
             case 0:
-                if (u2bVar instanceof pi9) {
-                    ((pi9) u2bVar).q(tL_starGiftUnique);
-                    break;
-                }
+                p0bVar.S1();
+                break;
+            case 1:
+                xwc.O0(p0bVar.a, p0bVar.H0, p0bVar.getContext());
                 break;
             default:
-                if (u2bVar instanceof pi9) {
-                    ((pi9) u2bVar).q(tL_starGiftUnique);
-                    break;
-                }
+                p0bVar.S1();
                 break;
         }
     }

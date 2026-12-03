@@ -1,30 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class w4a {
-    public final long a;
-    public final long b;
+public final class w4a extends x4a {
+    public final long d;
+    public final long e;
 
-    public w4a(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+    public w4a(w79 w79Var, long j, long j2, long j3, long j4) {
+        super(w79Var, j, j2);
+        this.d = j3;
+        this.e = j4;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && w4a.class == obj.getClass()) {
-            w4a w4aVar = (w4a) obj;
-            if (this.a == w4aVar.a && this.b == w4aVar.b) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return (((int) this.a) * 31) + ((int) this.b);
+    @Override // x4a
+    public final x4a a() {
+        return new w4a(this.a, this.b, 0L, this.d, this.e);
     }
 }

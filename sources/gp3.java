@@ -15,7 +15,7 @@ import android.os.Build;
 import android.os.SystemClock;
 import java.util.Random;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gp3 {
     public static float V;
@@ -77,16 +77,16 @@ public final class gp3 {
         this.g = new RectF();
         this.h = true;
         this.i = SystemClock.uptimeMillis();
-        this.j = new float[es7.V1];
-        this.k = new float[es7.V1];
-        this.l = new float[es7.V1];
-        this.m = new float[es7.V1];
-        this.n = new float[es7.V1];
-        this.o = new float[es7.V1];
-        this.p = new float[es7.V1];
-        this.q = new float[es7.V1];
-        this.r = new int[es7.V1];
-        this.s = new boolean[es7.V1];
+        this.j = new float[ds7.V1];
+        this.k = new float[ds7.V1];
+        this.l = new float[ds7.V1];
+        this.m = new float[ds7.V1];
+        this.n = new float[ds7.V1];
+        this.o = new float[ds7.V1];
+        this.p = new float[ds7.V1];
+        this.q = new float[ds7.V1];
+        this.r = new int[ds7.V1];
+        this.s = new boolean[ds7.V1];
         this.t = new Random();
         this.x = new Path();
         this.y = new RectF();
@@ -98,17 +98,17 @@ public final class gp3 {
         this.F = 1.0f;
         this.G = 1.0f;
         this.H = 1.0f;
-        this.J = new float[es7.V1];
-        this.K = new float[es7.V1];
-        this.L = new float[es7.V1];
-        this.M = new float[es7.V1];
-        this.N = new float[es7.V1];
-        this.O = new float[es7.V1];
-        this.P = new float[es7.V1];
-        this.Q = new float[es7.V1];
-        this.R = new int[es7.V1];
-        this.S = new boolean[es7.V1];
-        this.T = new boolean[es7.V1];
+        this.J = new float[ds7.V1];
+        this.K = new float[ds7.V1];
+        this.L = new float[ds7.V1];
+        this.M = new float[ds7.V1];
+        this.N = new float[ds7.V1];
+        this.O = new float[ds7.V1];
+        this.P = new float[ds7.V1];
+        this.Q = new float[ds7.V1];
+        this.R = new int[ds7.V1];
+        this.S = new boolean[ds7.V1];
+        this.T = new boolean[ds7.V1];
         if (Build.VERSION.SDK_INT >= 33) {
             try {
                 dc.c();
@@ -173,7 +173,7 @@ public final class gp3 {
         if (V == 0.0f) {
             return null;
         }
-        int[] iArr = z ? (int[]) f1b.V.clone() : (int[]) f1b.W.clone();
+        int[] iArr = z ? (int[]) e1b.V.clone() : (int[]) e1b.W.clone();
         for (int i = 0; i < iArr.length; i++) {
             iArr[i] = e(iArr[i]);
         }
@@ -223,10 +223,10 @@ public final class gp3 {
         }
         float sin = (((float) Math.sin((0.9f * uptimeMillis) + atan2)) * 0.5f) + 0.5f;
         float sin2 = (((float) Math.sin((1.3f * max) + ((atan2 * 2.0f) - (uptimeMillis * 0.6f)))) * 0.5f) + 0.5f;
-        float A = jg4.A(f10, f9, sin, f9);
-        float A2 = jg4.A(f5, f3, sin, f3);
-        float A3 = jg4.A(f6, f4, sin, f4);
-        int rgb = Color.rgb(Math.round(Math.min(1.0f, jg4.A(f7, A, sin2, A)) * 255.0f), Math.round(Math.min(1.0f, jg4.A(f11, A2, sin2, A2)) * 255.0f), Math.round(Math.min(1.0f, jg4.A(f8, A3, sin2, A3)) * 255.0f));
+        float A = ig4.A(f10, f9, sin, f9);
+        float A2 = ig4.A(f5, f3, sin, f3);
+        float A3 = ig4.A(f6, f4, sin, f4);
+        int rgb = Color.rgb(Math.round(Math.min(1.0f, ig4.A(f7, A, sin2, A)) * 255.0f), Math.round(Math.min(1.0f, ig4.A(f11, A2, sin2, A2)) * 255.0f), Math.round(Math.min(1.0f, ig4.A(f8, A3, sin2, A3)) * 255.0f));
         return this.h ? e(rgb) : rgb;
     }
 
@@ -316,7 +316,7 @@ public final class gp3 {
                 runtimeShader.setFloatUniform("uIntensity", f2);
                 runtimeShader.setFloatUniform("uSweep", f3);
                 runtimeShader.setFloatUniform("uDark", this.h ? 1.0f : 0.0f);
-                float w = ny6.w(rectF.height() - ol.M(52.0f), ol.M(70.0f) - ol.M(52.0f), 1.0f, 0.0f);
+                float w = my6.w(rectF.height() - ol.M(52.0f), ol.M(70.0f) - ol.M(52.0f), 1.0f, 0.0f);
                 runtimeShader.setFloatUniform("uHue", V / 360.0f);
                 runtimeShader.setFloatUniform("uNStroke", this.E);
                 runtimeShader.setFloatUniform("uNGlow", this.F);
@@ -367,10 +367,10 @@ public final class gp3 {
                                 break;
                             }
                             this.v = f36 - f32;
-                            float A = jg4.A(rectF.height(), ol.M(8.0f), random.nextFloat(), rectF.top + ol.M(f5));
+                            float A = ig4.A(rectF.height(), ol.M(8.0f), random.nextFloat(), rectF.top + ol.M(f5));
                             float width = ((((rectF.width() * ((1.7f * f3) - 0.35f)) + rectF.left) - ((A - rectF.centerY()) * f33)) - (random.nextFloat() * ol.M(70.0f))) + ol.M(f11);
                             float M = ol.M((random.nextFloat() * 6.0f) + 2.0f);
-                            j(width, A, (random.nextFloat() - f35) * M, M * (random.nextFloat() - 0.5f), op8.e(random, f30, f34), op8.e(random, f30, 0.32f));
+                            j(width, A, (random.nextFloat() - f35) * M, M * (random.nextFloat() - 0.5f), np8.e(random, f30, f34), np8.e(random, f30, 0.32f));
                             canvas2 = canvas;
                             min = min;
                             f34 = 0.35f;
@@ -399,7 +399,7 @@ public final class gp3 {
                             float max3 = Math.max(rectF.left + ol.M(6.0f), Math.min(rectF.right - ol.M(6.0f), width2));
                             float max4 = Math.max(rectF.top + ol.M(f32), Math.min(rectF.bottom - ol.M(f32), height));
                             float M2 = ol.M((random.nextFloat() * 8.0f) + f5);
-                            j(max3, max4, utb.z(sin, f10, cos * 0.6f, M2), utb.B(cos, f10, sin * 0.6f, M2), op8.e(random, 0.3f, 0.4f), op8.e(random, 0.35f, 0.3f));
+                            j(max3, max4, ttb.z(sin, f10, cos * 0.6f, M2), ttb.B(cos, f10, sin * 0.6f, M2), np8.e(random, 0.3f, 0.4f), np8.e(random, 0.35f, 0.3f));
                         }
                     }
                     f13 = 0.3f;
@@ -439,7 +439,7 @@ public final class gp3 {
                         float max6 = Math.max(rectF.top + ol.M(2.0f), Math.min(rectF.bottom - ol.M(2.0f), f29));
                         float M3 = ol.M((random.nextFloat() * 3.5f) + 1.5f);
                         double nextFloat4 = random.nextFloat() * 3.141592653589793d * 2.0d;
-                        j(max5, max6, ((float) Math.cos(nextFloat4)) * M3, (((float) Math.sin(nextFloat4)) * M3) - ol.M(f32), op8.e(random, 1.1f, f33), op8.e(random, 0.38f, 0.3f));
+                        j(max5, max6, ((float) Math.cos(nextFloat4)) * M3, (((float) Math.sin(nextFloat4)) * M3) - ol.M(f32), np8.e(random, 1.1f, f33), np8.e(random, 0.38f, 0.3f));
                         f10 = f10;
                         f37 = f37;
                     }
@@ -543,12 +543,12 @@ public final class gp3 {
                                             z3 = z2;
                                             f25 = f22;
                                             f26 = f15;
-                                            e = op8.e(random, f11, f26);
+                                            e = np8.e(random, f11, f26);
                                         } else {
                                             float f50 = f7;
                                             f25 = f22;
                                             z3 = z2;
-                                            e = op8.e(random, f5, f50);
+                                            e = np8.e(random, f5, f50);
                                             f26 = f15;
                                         }
                                         float M4 = ol.M(e);
@@ -564,7 +564,7 @@ public final class gp3 {
                                         fArr2[i5] = (f24 * nextFloat6) + (f23 * M4);
                                         f8 = 0.0f;
                                         fArr[i5] = 0.0f;
-                                        fArr8[i5] = op8.e(random, 1.2f, 1.1f);
+                                        fArr8[i5] = np8.e(random, 1.2f, 1.1f);
                                         fArr5[i5] = ol.O((random.nextFloat() * 0.6f) + 0.55f);
                                         fArr4[i5] = random.nextFloat() * 6.28f;
                                         i6 = i8;
@@ -590,7 +590,7 @@ public final class gp3 {
                                 fArr2[i5] = (f24 * nextFloat62) + (f23 * M42);
                                 f8 = 0.0f;
                                 fArr[i5] = 0.0f;
-                                fArr8[i5] = op8.e(random, 1.2f, 1.1f);
+                                fArr8[i5] = np8.e(random, 1.2f, 1.1f);
                                 fArr5[i5] = ol.O((random.nextFloat() * 0.6f) + 0.55f);
                                 fArr4[i5] = random.nextFloat() * 6.28f;
                                 i6 = i8;
@@ -643,7 +643,7 @@ public final class gp3 {
                                     float f56 = f55 - f54;
                                     f17 = f31;
                                     f18 = f45;
-                                    float z4 = utb.z((float) Math.sin((fArr[i13] * 9.0f) + fArr4[i13]), f18, f17, utb.C(min3, f56, f56, f2));
+                                    float z4 = ttb.z((float) Math.sin((fArr[i13] * 9.0f) + fArr4[i13]), f18, f17, ttb.C(min3, f56, f56, f2));
                                     if (z4 > 0.02f) {
                                         paint2.setColor(zArr2[i13] ? lo2.f(f18, iArr[iArr2[i13]], -1) : lo2.f(0.82f, iArr[iArr2[i13]], -1));
                                         paint2.setAlpha((int) (Math.min(1.0f, z4 * (zArr2[i13] ? f44 : 1.0f)) * 255.0f));
@@ -721,7 +721,7 @@ public final class gp3 {
                             fArr15[i2] = fArr15[i2] * f64;
                             fArr17[i2] = fArr17[i2] * f64;
                             float f65 = fArr12[i2] / fArr13[i2];
-                            float sin3 = ((((float) Math.sin((fArr12[i2] * 14.0f) + this.q[i2])) * f14) + 0.6f) * utb.B(f65, f65, 1.0f, Math.min(1.0f, f65 / 0.12f)) * f2;
+                            float sin3 = ((((float) Math.sin((fArr12[i2] * 14.0f) + this.q[i2])) * f14) + 0.6f) * ttb.B(f65, f65, 1.0f, Math.min(1.0f, f65 / 0.12f)) * f2;
                             if (sin3 > f16) {
                                 boolean z5 = this.h;
                                 int[] iArr6 = this.r;
@@ -846,7 +846,7 @@ public final class gp3 {
                     f6 = hp3.d(f12);
                     f3 = hp3.d(f13);
                     c = 1;
-                    f7 = utb.f(f9, 0.16f, 0.95f, f7);
+                    f7 = ttb.f(f9, 0.16f, 0.95f, f7);
                 } else {
                     c = 1;
                     f6 = h2 - 28.0f;

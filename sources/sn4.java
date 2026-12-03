@@ -2,42 +2,41 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class sn4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ un4 b;
+public final class sn4 {
+    public final dp4 a;
+    public boolean b;
+    public boolean c;
+    public boolean d;
+    public boolean e = true;
+    public boolean f;
+    public long g;
 
-    public /* synthetic */ sn4(un4 un4Var, byte b) {
-        this.a = b;
-        this.b = un4Var;
+    public sn4(dp4 dp4Var) {
+        this.a = dp4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        un4 un4Var = this.b;
-        switch (b) {
-            case 0:
-                View view = un4Var.m;
-                if (view.getWindowVisibility() == 0 && view.isShown()) {
-                    tn4 tn4Var = un4Var.s;
-                    tn4Var.getClass();
-                    System.currentTimeMillis();
-                    tn4Var.c = false;
-                    un4Var.s.a();
-                    break;
+    public final void a() {
+        if (this.f) {
+            boolean z = this.b;
+            dp4 dp4Var = this.a;
+            if (z || this.c || this.d || !this.e) {
+                bp4 bp4Var = dp4Var.b;
+                if (bp4Var.e()) {
+                    bp4Var.G = true;
+                    bp4Var.x.start();
+                    bp4Var.D.setEmpty();
+                    return;
                 }
-                break;
-            default:
-                View view2 = un4Var.m;
-                if (view2.getWindowVisibility() == 0 && view2.isShown()) {
-                    tn4 tn4Var2 = un4Var.s;
-                    tn4Var2.b = false;
-                    tn4Var2.a();
-                    break;
-                }
-                break;
+                return;
+            }
+            View view = dp4Var.a;
+            ul0 ul0Var = dp4Var.l;
+            view.removeOnLayoutChangeListener(ul0Var);
+            dp4Var.a.addOnLayoutChangeListener(ul0Var);
+            dp4Var.c();
+            this.g = System.currentTimeMillis();
         }
     }
 }

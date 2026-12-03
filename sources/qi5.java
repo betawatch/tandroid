@@ -1,57 +1,28 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.PorterDuff;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.graphics.Canvas;
+import android.view.View;
 import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qi5 extends FrameLayout {
-    public final int a;
-    public final stb b;
-    public ArrayList c;
-    public final FrameLayout d;
-    public final qfc e;
-    public final lfc f;
-    public qic h;
+public final class qi5 extends TextView {
+    public boolean a;
 
-    public qi5(int i, stb stbVar, Activity activity) {
-        super(activity);
-        this.a = i;
-        this.b = stbVar;
-        qfc qfcVar = new qfc(activity, i, 0, false, new zw4((Object) this, (byte) 11), new pi5(this), new pi5(this), stbVar);
-        this.e = qfcVar;
-        qfcVar.setClipToPadding(false);
-        lfc lfcVar = (lfc) qfcVar.getAdapter();
-        this.f = lfcVar;
-        lfcVar.r = false;
-        addView(qfcVar, -1, -1);
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.d = frameLayout;
-        ImageView imageView = new ImageView(activity);
-        int i2 = xtb.m6;
-        vub.s(imageView, i2, stbVar, PorterDuff.Mode.MULTIPLY);
-        imageView.setScaleType(ImageView.ScaleType.CENTER);
-        imageView.setImageResource(R.drawable.large_hashtags);
-        frameLayout.addView(imageView, tye.e(56, 56, 49));
-        TextView textView = new TextView(activity);
-        vub.X(textView, i2, stbVar);
-        textView.setText(pf6.M0(2131749099, null));
-        textView.setGravity(17);
-        frameLayout.addView(textView, tye.d(-2, -2.0f, 81, 0.0f, 56.0f, 0.0f, 0.0f));
-        addView(frameLayout, tye.e(210, -2, 17));
-        qfcVar.setEmptyView(frameLayout);
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.a) {
+            canvas.drawLine(0.0f, getHeight() - 1, getWidth(), getHeight() - 1, wtb.j0);
+        }
     }
 
-    public void setOnHashtagClickListener(qic qicVar) {
-        this.h = qicVar;
+    @Override // android.widget.TextView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(48.0f) + 1);
     }
 
-    public void setOnScrollListener(fd9 fd9Var) {
-        this.e.j(fd9Var);
+    public void setNeedDivider(boolean z) {
+        this.a = z;
     }
 }

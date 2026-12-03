@@ -4,27 +4,27 @@ import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class vm2 extends FrameLayout {
     public final tw a;
     public rm2 b;
-    public qic c;
+    public pic c;
     public float d;
     public boolean e;
     public ValueAnimator f;
 
-    public vm2(Activity activity, jn4 jn4Var) {
+    public vm2(Activity activity, in4 in4Var) {
         super(activity);
         tw twVar = new tw(this, activity);
         this.a = twVar;
-        twVar.setAdapter(new tm2(this, activity, jn4Var, (byte) 0));
-        twVar.setLayoutManager(new v86(0, false));
+        twVar.setAdapter(new tm2(this, activity, in4Var, (byte) 0));
+        twVar.setLayoutManager(new u86(0, false));
         twVar.setClipToPadding(false);
         twVar.setVisibility(8);
         twVar.setWillNotDraw(false);
         twVar.setOnItemClickListener(new u(this, (byte) 14));
-        addView(twVar, tye.c(56.0f, -1));
+        addView(twVar, sye.c(56.0f, -1));
     }
 
     public final void a(boolean z, boolean z2) {
@@ -53,8 +53,8 @@ public final class vm2 extends FrameLayout {
         this.f.start();
     }
 
-    public void setOnLayoutClick(qic qicVar) {
-        this.c = qicVar;
+    public void setOnLayoutClick(pic picVar) {
+        this.c = picVar;
     }
 
     public void setSelected(rm2 rm2Var) {

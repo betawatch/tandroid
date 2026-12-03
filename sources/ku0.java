@@ -7,7 +7,7 @@ import android.widget.TextView;
 import java.util.Date;
 import org.telegram.ui.Components.RadioButton;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ku0 extends FrameLayout {
     public final String a;
@@ -20,14 +20,14 @@ public final class ku0 extends FrameLayout {
         RadioButton radioButton = new RadioButton(context);
         this.b = radioButton;
         radioButton.setSize(ol.M(20.0f));
-        vub.O(radioButton, xtb.D5, xtb.E5, null);
-        addView(radioButton, tye.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
-        TextView b = u6f.b(context, 16.0f, xtb.G6, true, null);
+        uub.O(radioButton, wtb.D5, wtb.E5, null);
+        addView(radioButton, sye.d(22, 22.0f, 19, 20.0f, 0.0f, 0.0f, 0.0f));
+        TextView b = t6f.b(context, 16.0f, wtb.G6, true, null);
         b.setText(lu0Var.c);
-        addView(b, tye.t(-1, -2, 7, 62, 9, 8, 0));
-        TextView b2 = u6f.b(context, 14.0f, xtb.y6, false, null);
-        b2.setText(pf6.a0(null, null, 2131752966, pf6.a0(null, null, 2131742327, pf6.T(lu0Var.d / 1000), pf6.D0().o0().format(new Date(lu0Var.d / 1000)))));
-        addView(b2, tye.t(-1, -2, 7, 62, 32, 8, 0));
+        addView(b, sye.t(-1, -2, 7, 62, 9, 8, 0));
+        TextView b2 = t6f.b(context, 14.0f, wtb.y6, false, null);
+        b2.setText(of6.a0(null, null, 2131752966, of6.a0(null, null, 2131742327, of6.T(lu0Var.d / 1000), of6.D0().o0().format(new Date(lu0Var.d / 1000)))));
+        addView(b2, sye.t(-1, -2, 7, 62, 32, 8, 0));
         this.c = z;
         setWillNotDraw(!z);
     }
@@ -35,7 +35,7 @@ public final class ku0 extends FrameLayout {
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.c) {
-            canvas.drawLine(ol.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, xtb.j0);
+            canvas.drawLine(ol.M(62.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, wtb.j0);
         }
     }
 }

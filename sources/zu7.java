@@ -1,47 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class zu7 implements d16 {
-    public final d16 a;
-    public final cea b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class zu7 extends c4a {
+    public final /* synthetic */ ev7 d;
 
-    public zu7(d16 d16Var) {
-        d16Var.getClass();
-        this.a = d16Var;
-        this.b = new cea(d16Var.d());
+    public zu7(ev7 ev7Var) {
+        this.d = ev7Var;
     }
 
-    @Override // d16
-    public final void b(z30 z30Var, Object obj) {
-        if (obj != null) {
-            z30Var.j(this.a, obj);
-        } else {
-            z30Var.g();
-        }
+    @Override // c4a
+    public final void c(boolean z) {
+        this.d.a(!z);
     }
 
-    @Override // d16
-    public final Object c(qrf qrfVar) {
-        if (qrfVar.i()) {
-            return qrfVar.l(this.a);
-        }
-        return null;
-    }
-
-    @Override // d16
-    public final bea d() {
-        return this.b;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && zu7.class == obj.getClass() && pv5.a(this.a, ((zu7) obj).a);
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+    @Override // c4a
+    public final CharSequence d() {
+        ev7 ev7Var = this.d;
+        qic qicVar = ev7Var.v0;
+        int i = ev7Var.I;
+        return qicVar != null ? (CharSequence) qicVar.a(Integer.valueOf(i)) : ev7Var.d(i);
     }
 }

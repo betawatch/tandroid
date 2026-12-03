@@ -1,445 +1,606 @@
 // default package
 
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.res.AssetManager;
-import android.os.Build;
-import android.util.Log;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.concurrent.Executor;
+import java.util.BitSet;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class und {
-    public static final kqf a = new kqf(23);
+    public static final byte[] a = {112, 114, 111, 0};
+    public static final byte[] b = {112, 114, 109, 0};
 
-    public static void a(PackageInfo packageInfo, File file) {
-        try {
-            DataOutputStream dataOutputStream = new DataOutputStream(new FileOutputStream(new File(file, "profileinstaller_profileWrittenFor_lastUpdateTime.dat")));
-            try {
-                dataOutputStream.writeLong(packageInfo.lastUpdateTime);
-                dataOutputStream.close();
-            } finally {
+    public static byte[] a(xg3[] xg3VarArr, byte[] bArr) {
+        int i = 0;
+        for (xg3 xg3Var : xg3VarArr) {
+            i += ((((xg3Var.g << 1) + 7) & (-8)) / 8) + b(bArr, xg3Var.a, xg3Var.b).getBytes(StandardCharsets.UTF_8).length + 16 + (xg3Var.e << 1) + xg3Var.f;
+        }
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(i);
+        if (Arrays.equals(bArr, wnd.c)) {
+            for (xg3 xg3Var2 : xg3VarArr) {
+                j(byteArrayOutputStream, xg3Var2, b(bArr, xg3Var2.a, xg3Var2.b));
+                l(byteArrayOutputStream, xg3Var2);
+                int[] iArr = xg3Var2.h;
+                int length = iArr.length;
+                int i2 = 0;
+                int i3 = 0;
+                while (i2 < length) {
+                    int i4 = iArr[i2];
+                    are.f(byteArrayOutputStream, i4 - i3);
+                    i2++;
+                    i3 = i4;
+                }
+                k(byteArrayOutputStream, xg3Var2);
             }
-        } catch (IOException unused) {
+        } else {
+            for (xg3 xg3Var3 : xg3VarArr) {
+                j(byteArrayOutputStream, xg3Var3, b(bArr, xg3Var3.a, xg3Var3.b));
+            }
+            for (xg3 xg3Var4 : xg3VarArr) {
+                l(byteArrayOutputStream, xg3Var4);
+                int[] iArr2 = xg3Var4.h;
+                int length2 = iArr2.length;
+                int i5 = 0;
+                int i6 = 0;
+                while (i5 < length2) {
+                    int i7 = iArr2[i5];
+                    are.f(byteArrayOutputStream, i7 - i6);
+                    i5++;
+                    i6 = i7;
+                }
+                k(byteArrayOutputStream, xg3Var4);
+            }
+        }
+        if (byteArrayOutputStream.size() == i) {
+            return byteArrayOutputStream.toByteArray();
+        }
+        throw new IllegalStateException("The bytes saved do not match expectation. actual=" + byteArrayOutputStream.size() + " expected=" + i);
+    }
+
+    public static String b(byte[] bArr, String str, String str2) {
+        byte[] bArr2 = wnd.e;
+        boolean equals = Arrays.equals(bArr, bArr2);
+        byte[] bArr3 = wnd.d;
+        String str3 = (equals || Arrays.equals(bArr, bArr3)) ? ":" : "!";
+        if (str.length() <= 0) {
+            if ("!".equals(str3)) {
+                return str2.replace(":", "!");
+            }
+            if (":".equals(str3)) {
+                return str2.replace("!", ":");
+            }
+        } else {
+            if (str2.equals("classes.dex")) {
+                return str;
+            }
+            if (str2.contains("!") || str2.contains(":")) {
+                if ("!".equals(str3)) {
+                    return str2.replace(":", "!");
+                }
+                if (":".equals(str3)) {
+                    return str2.replace("!", ":");
+                }
+            } else if (!str2.endsWith(".apk")) {
+                return z00.k(new StringBuilder(str), (Arrays.equals(bArr, bArr2) || Arrays.equals(bArr, bArr3)) ? ":" : "!", str2);
+            }
+        }
+        return str2;
+    }
+
+    public static int[] c(ByteArrayInputStream byteArrayInputStream, int i) {
+        int[] iArr = new int[i];
+        int i2 = 0;
+        for (int i3 = 0; i3 < i; i3++) {
+            i2 += (int) are.d(2, byteArrayInputStream);
+            iArr[i3] = i2;
+        }
+        return iArr;
+    }
+
+    public static xg3[] d(FileInputStream fileInputStream, byte[] bArr, byte[] bArr2, xg3[] xg3VarArr) {
+        byte[] bArr3 = wnd.f;
+        if (!Arrays.equals(bArr, bArr3)) {
+            if (!Arrays.equals(bArr, wnd.g)) {
+                jnb.g("Unsupported meta version");
+                return null;
+            }
+            int d = (int) are.d(2, fileInputStream);
+            byte[] c = are.c(fileInputStream, (int) are.d(4, fileInputStream), (int) are.d(4, fileInputStream));
+            if (fileInputStream.read() > 0) {
+                jnb.g("Content found after the end of file");
+                return null;
+            }
+            ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
+            try {
+                xg3[] f = f(byteArrayInputStream, bArr2, d, xg3VarArr);
+                byteArrayInputStream.close();
+                return f;
+            } catch (Throwable th) {
+                try {
+                    byteArrayInputStream.close();
+                } catch (Throwable th2) {
+                    th.addSuppressed(th2);
+                }
+                throw th;
+            }
+        }
+        if (Arrays.equals(wnd.a, bArr2)) {
+            jnb.g("Requires new Baseline Profile Metadata. Please rebuild the APK with Android Gradle Plugin 7.2 Canary 7 or higher");
+            return null;
+        }
+        if (!Arrays.equals(bArr, bArr3)) {
+            jnb.g("Unsupported meta version");
+            return null;
+        }
+        int d2 = (int) are.d(1, fileInputStream);
+        byte[] c2 = are.c(fileInputStream, (int) are.d(4, fileInputStream), (int) are.d(4, fileInputStream));
+        if (fileInputStream.read() > 0) {
+            jnb.g("Content found after the end of file");
+            return null;
+        }
+        ByteArrayInputStream byteArrayInputStream2 = new ByteArrayInputStream(c2);
+        try {
+            xg3[] e = e(byteArrayInputStream2, d2, xg3VarArr);
+            byteArrayInputStream2.close();
+            return e;
+        } catch (Throwable th3) {
+            try {
+                byteArrayInputStream2.close();
+            } catch (Throwable th4) {
+                th3.addSuppressed(th4);
+            }
+            throw th3;
         }
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:101:0x01bf A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:104:0x0202  */
-    /* JADX WARN: Removed duplicated region for block: B:106:0x01c5 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:10:0x0070  */
-    /* JADX WARN: Removed duplicated region for block: B:131:0x020c  */
-    /* JADX WARN: Removed duplicated region for block: B:133:0x0279  */
-    /* JADX WARN: Removed duplicated region for block: B:134:0x0210  */
-    /* JADX WARN: Removed duplicated region for block: B:197:0x00fa A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x028e A[ADDED_TO_REGION] */
-    /* JADX WARN: Removed duplicated region for block: B:60:0x0147  */
-    /* JADX WARN: Removed duplicated region for block: B:71:0x0191  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x01ad  */
-    /* JADX WARN: Removed duplicated region for block: B:76:0x0163 A[EXC_TOP_SPLITTER, SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r6v11 */
-    /* JADX WARN: Type inference failed for: r6v22 */
-    /* JADX WARN: Type inference failed for: r6v6 */
-    /* JADX WARN: Type inference failed for: r6v7 */
-    /* JADX WARN: Type inference failed for: r6v8 */
-    /* JADX WARN: Type inference failed for: r6v9 */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static void b(Context context, Executor executor, wz8 wz8Var, boolean z) {
-        boolean z2;
-        FileInputStream fileInputStream;
-        byte[] bArr;
-        ?? r6;
-        xg3[] xg3VarArr;
-        xg3[] xg3VarArr2;
-        xg3[] xg3VarArr3;
-        byte[] bArr2;
-        ?? r62;
-        boolean z3;
-        boolean z4;
-        ByteArrayOutputStream byteArrayOutputStream;
-        int i;
-        wg3 wg3Var;
-        FileInputStream a2;
-        boolean z5;
-        Context applicationContext = context.getApplicationContext();
-        String packageName = applicationContext.getPackageName();
-        ApplicationInfo applicationInfo = applicationContext.getApplicationInfo();
-        AssetManager assets = applicationContext.getAssets();
-        String name = new File(applicationInfo.sourceDir).getName();
-        try {
-            PackageInfo packageInfo = context.getPackageManager().getPackageInfo(packageName, 0);
-            File filesDir = context.getFilesDir();
-            if (!z) {
-                File file = new File(filesDir, "profileinstaller_profileWrittenFor_lastUpdateTime.dat");
-                if (file.exists()) {
-                    try {
-                        DataInputStream dataInputStream = new DataInputStream(new FileInputStream(file));
-                        try {
-                            long readLong = dataInputStream.readLong();
-                            dataInputStream.close();
-                            z5 = readLong == packageInfo.lastUpdateTime;
-                            if (z5) {
-                                wz8Var.i(2, null);
-                            }
-                        } finally {
-                        }
-                    } catch (IOException unused) {
-                    }
-                    if (z5) {
-                        Log.d("ProfileInstaller", "Skipping profile installation for " + context.getPackageName());
-                        v09.c(context, false);
-                        return;
-                    }
+    public static xg3[] e(ByteArrayInputStream byteArrayInputStream, int i, xg3[] xg3VarArr) {
+        if (byteArrayInputStream.available() == 0) {
+            return new xg3[0];
+        }
+        if (i != xg3VarArr.length) {
+            jnb.g("Mismatched number of dex files found in metadata");
+            return null;
+        }
+        String[] strArr = new String[i];
+        int[] iArr = new int[i];
+        for (int i2 = 0; i2 < i; i2++) {
+            int d = (int) are.d(2, byteArrayInputStream);
+            iArr[i2] = (int) are.d(2, byteArrayInputStream);
+            strArr[i2] = new String(are.b(d, byteArrayInputStream), StandardCharsets.UTF_8);
+        }
+        for (int i3 = 0; i3 < i; i3++) {
+            xg3 xg3Var = xg3VarArr[i3];
+            if (!xg3Var.b.equals(strArr[i3])) {
+                jnb.g("Order of dexfiles in metadata did not match baseline");
+                return null;
+            }
+            int i4 = iArr[i3];
+            xg3Var.e = i4;
+            xg3Var.h = c(byteArrayInputStream, i4);
+        }
+        return xg3VarArr;
+    }
+
+    public static xg3[] f(ByteArrayInputStream byteArrayInputStream, byte[] bArr, int i, xg3[] xg3VarArr) {
+        xg3 xg3Var;
+        if (byteArrayInputStream.available() == 0) {
+            return new xg3[0];
+        }
+        if (i != xg3VarArr.length) {
+            jnb.g("Mismatched number of dex files found in metadata");
+            return null;
+        }
+        for (int i2 = 0; i2 < i; i2++) {
+            are.d(2, byteArrayInputStream);
+            String str = new String(are.b((int) are.d(2, byteArrayInputStream), byteArrayInputStream), StandardCharsets.UTF_8);
+            long d = are.d(4, byteArrayInputStream);
+            int d2 = (int) are.d(2, byteArrayInputStream);
+            if (xg3VarArr.length > 0) {
+                int indexOf = str.indexOf("!");
+                if (indexOf < 0) {
+                    indexOf = str.indexOf(":");
                 }
-                z5 = false;
-                if (z5) {
+                String substring = indexOf > 0 ? str.substring(indexOf + 1) : str;
+                for (int i3 = 0; i3 < xg3VarArr.length; i3++) {
+                    if (xg3VarArr[i3].b.equals(substring)) {
+                        xg3Var = xg3VarArr[i3];
+                        break;
+                    }
                 }
             }
-            Log.d("ProfileInstaller", "Installing profile for " + context.getPackageName());
-            File file2 = new File(new File("/data/misc/profiles/cur/0", packageName), "primary.prof");
-            wg3 wg3Var2 = new wg3(assets, executor, wz8Var, name, file2);
-            byte[] bArr3 = (byte[]) wg3Var2.d;
-            if (bArr3 == null) {
-                wg3Var2.b(3, Integer.valueOf(Build.VERSION.SDK_INT));
-            } else {
-                if (!file2.exists()) {
-                    try {
-                        file2.createNewFile();
-                    } catch (IOException unused2) {
-                        z2 = true;
-                        wg3Var2.b(4, null);
+            xg3Var = null;
+            if (xg3Var == null) {
+                jnb.g("Missing profile key: ".concat(str));
+                return null;
+            }
+            xg3Var.d = d;
+            int[] c = c(byteArrayInputStream, d2);
+            if (Arrays.equals(bArr, wnd.e)) {
+                xg3Var.e = d2;
+                xg3Var.h = c;
+            }
+        }
+        return xg3VarArr;
+    }
+
+    public static xg3[] g(FileInputStream fileInputStream, byte[] bArr, String str) {
+        if (!Arrays.equals(bArr, wnd.b)) {
+            jnb.g("Unsupported version");
+            return null;
+        }
+        int d = (int) are.d(1, fileInputStream);
+        byte[] c = are.c(fileInputStream, (int) are.d(4, fileInputStream), (int) are.d(4, fileInputStream));
+        if (fileInputStream.read() > 0) {
+            jnb.g("Content found after the end of file");
+            return null;
+        }
+        ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(c);
+        try {
+            xg3[] h = h(byteArrayInputStream, str, d);
+            byteArrayInputStream.close();
+            return h;
+        } catch (Throwable th) {
+            try {
+                byteArrayInputStream.close();
+            } catch (Throwable th2) {
+                th.addSuppressed(th2);
+            }
+            throw th;
+        }
+    }
+
+    public static xg3[] h(ByteArrayInputStream byteArrayInputStream, String str, int i) {
+        int i2 = 0;
+        if (byteArrayInputStream.available() == 0) {
+            return new xg3[0];
+        }
+        xg3[] xg3VarArr = new xg3[i];
+        for (int i3 = 0; i3 < i; i3++) {
+            int d = (int) are.d(2, byteArrayInputStream);
+            int d2 = (int) are.d(2, byteArrayInputStream);
+            xg3VarArr[i3] = new xg3(str, new String(are.b(d, byteArrayInputStream), StandardCharsets.UTF_8), are.d(4, byteArrayInputStream), d2, (int) are.d(4, byteArrayInputStream), (int) are.d(4, byteArrayInputStream), new int[d2], new TreeMap());
+        }
+        int i4 = 0;
+        while (i4 < i) {
+            xg3 xg3Var = xg3VarArr[i4];
+            int available = byteArrayInputStream.available();
+            int i5 = xg3Var.f;
+            int i6 = xg3Var.g;
+            TreeMap treeMap = xg3Var.i;
+            int i7 = available - i5;
+            int i8 = i2;
+            while (byteArrayInputStream.available() > i7) {
+                i8 += (int) are.d(2, byteArrayInputStream);
+                treeMap.put(Integer.valueOf(i8), 1);
+                int d3 = (int) are.d(2, byteArrayInputStream);
+                while (d3 > 0) {
+                    are.d(2, byteArrayInputStream);
+                    int d4 = (int) are.d(1, byteArrayInputStream);
+                    if (d4 != 6 && d4 != 7) {
+                        while (d4 > 0) {
+                            are.d(1, byteArrayInputStream);
+                            int i9 = i2;
+                            int i10 = i4;
+                            for (int d5 = (int) are.d(1, byteArrayInputStream); d5 > 0; d5--) {
+                                are.d(2, byteArrayInputStream);
+                            }
+                            d4--;
+                            i2 = i9;
+                            i4 = i10;
+                        }
                     }
-                } else if (!file2.canWrite()) {
-                    wg3Var2.b(4, null);
+                    d3--;
+                    i2 = i2;
+                    i4 = i4;
                 }
-                wg3Var2.a = true;
+            }
+            int i11 = i2;
+            int i12 = i4;
+            if (byteArrayInputStream.available() != i7) {
+                jnb.g("Read too much data during profile line parse");
+                return null;
+            }
+            xg3Var.h = c(byteArrayInputStream, xg3Var.e);
+            BitSet valueOf = BitSet.valueOf(are.b((((i6 << 1) + 7) & (-8)) / 8, byteArrayInputStream));
+            for (int i13 = i11; i13 < i6; i13++) {
+                int i14 = valueOf.get(i13) ? 2 : i11;
+                if (valueOf.get(i13 + i6)) {
+                    i14 |= 4;
+                }
+                if (i14 != 0) {
+                    Integer num = (Integer) treeMap.get(Integer.valueOf(i13));
+                    if (num == null) {
+                        num = Integer.valueOf(i11);
+                    }
+                    treeMap.put(Integer.valueOf(i13), Integer.valueOf(num.intValue() | i14));
+                }
+            }
+            i4 = i12 + 1;
+            i2 = i11;
+        }
+        return xg3VarArr;
+    }
+
+    public static boolean i(ByteArrayOutputStream byteArrayOutputStream, byte[] bArr, xg3[] xg3VarArr) {
+        int i;
+        ArrayList arrayList;
+        int length;
+        byte[] bArr2 = wnd.a;
+        int i2 = 0;
+        if (!Arrays.equals(bArr, bArr2)) {
+            byte[] bArr3 = wnd.b;
+            if (Arrays.equals(bArr, bArr3)) {
+                byte[] a2 = a(xg3VarArr, bArr3);
+                are.e(byteArrayOutputStream, xg3VarArr.length, 1);
+                are.e(byteArrayOutputStream, a2.length, 4);
+                byte[] a3 = are.a(a2);
+                are.e(byteArrayOutputStream, a3.length, 4);
+                byteArrayOutputStream.write(a3);
+                return true;
+            }
+            byte[] bArr4 = wnd.d;
+            if (Arrays.equals(bArr, bArr4)) {
+                are.e(byteArrayOutputStream, xg3VarArr.length, 1);
+                for (xg3 xg3Var : xg3VarArr) {
+                    int size = xg3Var.i.size() << 2;
+                    String b2 = b(bArr4, xg3Var.a, xg3Var.b);
+                    Charset charset = StandardCharsets.UTF_8;
+                    are.f(byteArrayOutputStream, b2.getBytes(charset).length);
+                    are.f(byteArrayOutputStream, xg3Var.h.length);
+                    are.e(byteArrayOutputStream, size, 4);
+                    are.e(byteArrayOutputStream, xg3Var.c, 4);
+                    byteArrayOutputStream.write(b2.getBytes(charset));
+                    Iterator it = xg3Var.i.keySet().iterator();
+                    while (it.hasNext()) {
+                        are.f(byteArrayOutputStream, ((Integer) it.next()).intValue());
+                        are.f(byteArrayOutputStream, 0);
+                    }
+                    for (int i3 : xg3Var.h) {
+                        are.f(byteArrayOutputStream, i3);
+                    }
+                }
+                return true;
+            }
+            byte[] bArr5 = wnd.c;
+            if (Arrays.equals(bArr, bArr5)) {
+                byte[] a4 = a(xg3VarArr, bArr5);
+                are.e(byteArrayOutputStream, xg3VarArr.length, 1);
+                are.e(byteArrayOutputStream, a4.length, 4);
+                byte[] a5 = are.a(a4);
+                are.e(byteArrayOutputStream, a5.length, 4);
+                byteArrayOutputStream.write(a5);
+                return true;
+            }
+            byte[] bArr6 = wnd.e;
+            if (!Arrays.equals(bArr, bArr6)) {
+                return false;
+            }
+            are.f(byteArrayOutputStream, xg3VarArr.length);
+            for (xg3 xg3Var2 : xg3VarArr) {
+                String str = xg3Var2.a;
+                TreeMap treeMap = xg3Var2.i;
+                String b3 = b(bArr6, str, xg3Var2.b);
+                Charset charset2 = StandardCharsets.UTF_8;
+                are.f(byteArrayOutputStream, b3.getBytes(charset2).length);
+                are.f(byteArrayOutputStream, treeMap.size());
+                are.f(byteArrayOutputStream, xg3Var2.h.length);
+                are.e(byteArrayOutputStream, xg3Var2.c, 4);
+                byteArrayOutputStream.write(b3.getBytes(charset2));
+                Iterator it2 = treeMap.keySet().iterator();
+                while (it2.hasNext()) {
+                    are.f(byteArrayOutputStream, ((Integer) it2.next()).intValue());
+                }
+                for (int i4 : xg3Var2.h) {
+                    are.f(byteArrayOutputStream, i4);
+                }
+            }
+            return true;
+        }
+        ArrayList arrayList2 = new ArrayList(3);
+        ArrayList arrayList3 = new ArrayList(3);
+        ByteArrayOutputStream byteArrayOutputStream2 = new ByteArrayOutputStream();
+        try {
+            are.f(byteArrayOutputStream2, xg3VarArr.length);
+            int i5 = 2;
+            for (xg3 xg3Var3 : xg3VarArr) {
+                are.e(byteArrayOutputStream2, xg3Var3.c, 4);
+                are.e(byteArrayOutputStream2, xg3Var3.d, 4);
+                are.e(byteArrayOutputStream2, xg3Var3.g, 4);
+                String b4 = b(bArr2, xg3Var3.a, xg3Var3.b);
+                Charset charset3 = StandardCharsets.UTF_8;
+                int length2 = b4.getBytes(charset3).length;
+                are.f(byteArrayOutputStream2, length2);
+                i5 = i5 + 14 + length2;
+                byteArrayOutputStream2.write(b4.getBytes(charset3));
+            }
+            byte[] byteArray = byteArrayOutputStream2.toByteArray();
+            if (i5 != byteArray.length) {
+                throw new IllegalStateException("Expected size " + i5 + ", does not match actual size " + byteArray.length);
+            }
+            bad badVar = new bad(1, false, byteArray);
+            byteArrayOutputStream2.close();
+            arrayList2.add(badVar);
+            ByteArrayOutputStream byteArrayOutputStream3 = new ByteArrayOutputStream();
+            int i6 = 0;
+            int i7 = 0;
+            while (i6 < xg3VarArr.length) {
                 try {
-                    try {
-                        fileInputStream = wg3Var2.a(assets, "dexopt/baseline.prof");
-                    } catch (FileNotFoundException e) {
-                        wz8Var.i(6, e);
-                        fileInputStream = null;
-                        bArr = vnd.a;
-                        r6 = 8;
-                        r62 = 8;
-                        if (fileInputStream != null) {
-                        }
-                        xg3VarArr2 = (xg3[]) wg3Var2.h;
-                        if (xg3VarArr2 != null) {
-                        }
-                        wz8 wz8Var2 = (wz8) wg3Var2.c;
-                        xg3VarArr3 = (xg3[]) wg3Var2.h;
-                        byte[] bArr4 = (byte[]) wg3Var2.d;
-                        if (xg3VarArr3 != null) {
-                        }
-                        bArr2 = (byte[]) wg3Var2.e;
-                        if (bArr2 == null) {
-                        }
-                        if (z4) {
-                        }
-                        v09.c(context, (z4 || !z) ? false : z2);
-                    } catch (IOException e2) {
-                        wz8Var.i(7, e2);
-                        fileInputStream = null;
-                        bArr = vnd.a;
-                        r6 = 8;
-                        r62 = 8;
-                        if (fileInputStream != null) {
-                        }
-                        xg3VarArr2 = (xg3[]) wg3Var2.h;
-                        if (xg3VarArr2 != null) {
-                        }
-                        wz8 wz8Var22 = (wz8) wg3Var2.c;
-                        xg3VarArr3 = (xg3[]) wg3Var2.h;
-                        byte[] bArr42 = (byte[]) wg3Var2.d;
-                        if (xg3VarArr3 != null) {
-                        }
-                        bArr2 = (byte[]) wg3Var2.e;
-                        if (bArr2 == null) {
-                        }
-                        if (z4) {
-                        }
-                        v09.c(context, (z4 || !z) ? false : z2);
+                    xg3 xg3Var4 = xg3VarArr[i6];
+                    are.f(byteArrayOutputStream3, i6);
+                    are.f(byteArrayOutputStream3, xg3Var4.e);
+                    i7 = i7 + 4 + (xg3Var4.e << 1);
+                    int[] iArr = xg3Var4.h;
+                    int length3 = iArr.length;
+                    int i8 = i2;
+                    while (i2 < length3) {
+                        int i9 = iArr[i2];
+                        are.f(byteArrayOutputStream3, i9 - i8);
+                        i2++;
+                        i8 = i9;
                     }
-                    if (fileInputStream != null) {
-                        try {
-                        } catch (IOException e3) {
-                            wz8Var.i(7, e3);
-                            try {
-                                fileInputStream.close();
-                            } catch (IOException e4) {
-                                wz8Var.i(7, e4);
-                            }
-                            xg3VarArr = null;
-                            wg3Var2.h = xg3VarArr;
-                            xg3VarArr2 = (xg3[]) wg3Var2.h;
-                            if (xg3VarArr2 != null) {
-                                if (i != 24) {
-                                    switch (i) {
-                                    }
-                                }
-                                try {
-                                    a2 = wg3Var2.a(assets, "dexopt/baseline.profm");
-                                    if (a2 == null) {
-                                    }
-                                } catch (FileNotFoundException e5) {
-                                    wz8Var.i(9, e5);
-                                } catch (IOException e6) {
-                                    wz8Var.i(7, e6);
-                                } catch (IllegalStateException e7) {
-                                    wg3Var2.h = null;
-                                    wz8Var.i(8, e7);
-                                }
-                            }
-                            wz8 wz8Var222 = (wz8) wg3Var2.c;
-                            xg3VarArr3 = (xg3[]) wg3Var2.h;
-                            byte[] bArr422 = (byte[]) wg3Var2.d;
-                            if (xg3VarArr3 != null) {
-                                if (wg3Var2.a) {
-                                }
-                            }
-                            bArr2 = (byte[]) wg3Var2.e;
-                            if (bArr2 == null) {
-                            }
-                            if (z4) {
-                            }
-                            v09.c(context, (z4 || !z) ? false : z2);
-                        } catch (IllegalStateException e8) {
-                            wz8Var.i(8, e8);
-                            fileInputStream.close();
-                            xg3VarArr = null;
-                            wg3Var2.h = xg3VarArr;
-                            xg3VarArr2 = (xg3[]) wg3Var2.h;
-                            if (xg3VarArr2 != null) {
-                            }
-                            wz8 wz8Var2222 = (wz8) wg3Var2.c;
-                            xg3VarArr3 = (xg3[]) wg3Var2.h;
-                            byte[] bArr4222 = (byte[]) wg3Var2.d;
-                            if (xg3VarArr3 != null) {
-                            }
-                            bArr2 = (byte[]) wg3Var2.e;
-                            if (bArr2 == null) {
-                            }
-                            if (z4) {
-                            }
-                            v09.c(context, (z4 || !z) ? false : z2);
-                        }
-                        if (!Arrays.equals(bArr, bre.b(4, fileInputStream))) {
-                            throw new IllegalStateException("Invalid magic");
-                        }
-                        xg3VarArr = vnd.g(fileInputStream, bre.b(4, fileInputStream), (String) wg3Var2.g);
-                        try {
-                            fileInputStream.close();
-                        } catch (IOException e9) {
-                            wz8Var.i(7, e9);
-                        }
-                        wg3Var2.h = xg3VarArr;
-                    }
-                    xg3VarArr2 = (xg3[]) wg3Var2.h;
-                    if (xg3VarArr2 != null && (i = Build.VERSION.SDK_INT) >= 24 && i <= 34) {
-                        if (i != 24 && i != 25) {
-                            switch (i) {
-                            }
-                        }
-                        a2 = wg3Var2.a(assets, "dexopt/baseline.profm");
-                        if (a2 == null) {
-                            try {
-                                if (!Arrays.equals(vnd.b, bre.b(4, a2))) {
-                                    throw new IllegalStateException("Invalid magic");
-                                }
-                                wg3Var2.h = vnd.d(a2, bre.b(4, a2), bArr3, xg3VarArr2);
-                                a2.close();
-                                wg3Var = wg3Var2;
-                                if (wg3Var != null) {
-                                    wg3Var2 = wg3Var;
-                                }
-                            } finally {
-                            }
-                        } else {
-                            if (a2 != null) {
-                                a2.close();
-                            }
-                            wg3Var = null;
-                            if (wg3Var != null) {
-                            }
-                        }
-                    }
-                    wz8 wz8Var22222 = (wz8) wg3Var2.c;
-                    xg3VarArr3 = (xg3[]) wg3Var2.h;
-                    byte[] bArr42222 = (byte[]) wg3Var2.d;
-                    if (xg3VarArr3 != null && bArr42222 != null) {
-                        if (wg3Var2.a) {
-                            knb.g("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
-                            return;
-                        }
-                        try {
-                            byteArrayOutputStream = new ByteArrayOutputStream();
-                            try {
-                                byteArrayOutputStream.write(bArr);
-                                byteArrayOutputStream.write(bArr42222);
-                            } finally {
-                            }
-                        } catch (IOException e10) {
-                            wz8Var22222.i(7, e10);
-                        } catch (IllegalStateException e11) {
-                            wz8Var22222.i(8, e11);
-                        }
-                        if (vnd.i(byteArrayOutputStream, bArr42222, xg3VarArr3)) {
-                            wg3Var2.e = byteArrayOutputStream.toByteArray();
-                            byteArrayOutputStream.close();
-                            wg3Var2.h = null;
-                        } else {
-                            wz8Var22222.i(5, null);
-                            wg3Var2.h = null;
-                            byteArrayOutputStream.close();
-                        }
-                    }
-                    bArr2 = (byte[]) wg3Var2.e;
-                    if (bArr2 == null) {
-                        z4 = false;
-                        z2 = true;
-                    } else {
-                        try {
-                            if (!wg3Var2.a) {
-                                knb.g("This device doesn't support aot. Did you call deviceSupportsAotProfile()?");
-                                return;
-                            }
-                            try {
-                                try {
-                                    ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(bArr2);
-                                    try {
-                                        FileOutputStream fileOutputStream = new FileOutputStream((File) wg3Var2.f);
-                                        try {
-                                            try {
-                                                byte[] bArr5 = new byte[512];
-                                                while (true) {
-                                                    int read = byteArrayInputStream.read(bArr5);
-                                                    if (read > 0) {
-                                                        fileOutputStream.write(bArr5, 0, read);
-                                                    } else {
-                                                        z2 = true;
-                                                        try {
-                                                            wg3Var2.b(1, null);
-                                                            fileOutputStream.close();
-                                                            byteArrayInputStream.close();
-                                                            wg3Var2.e = null;
-                                                            wg3Var2.h = null;
-                                                            z4 = true;
-                                                        } catch (Throwable th) {
-                                                            th = th;
-                                                            Throwable th2 = th;
-                                                            try {
-                                                                fileOutputStream.close();
-                                                                throw th2;
-                                                            } catch (Throwable th3) {
-                                                                th2.addSuppressed(th3);
-                                                                throw th2;
-                                                            }
-                                                        }
-                                                    }
-                                                }
-                                            } catch (Throwable th4) {
-                                                th = th4;
-                                            }
-                                        } catch (Throwable th5) {
-                                            th = th5;
-                                            Throwable th6 = th;
-                                            try {
-                                                byteArrayInputStream.close();
-                                                throw th6;
-                                            } catch (Throwable th7) {
-                                                th6.addSuppressed(th7);
-                                                throw th6;
-                                            }
-                                        }
-                                    } catch (Throwable th8) {
-                                        th = th8;
-                                    }
-                                } catch (FileNotFoundException e12) {
-                                    e = e12;
-                                    wg3Var2.b(6, e);
-                                    z3 = r62;
-                                    wg3Var2.e = null;
-                                    wg3Var2.h = null;
-                                    z4 = false;
-                                    z2 = z3;
-                                    if (z4) {
-                                    }
-                                    v09.c(context, (z4 || !z) ? false : z2);
-                                } catch (IOException e13) {
-                                    e = e13;
-                                    wg3Var2.b(7, e);
-                                    z3 = r6;
-                                    wg3Var2.e = null;
-                                    wg3Var2.h = null;
-                                    z4 = false;
-                                    z2 = z3;
-                                    if (z4) {
-                                    }
-                                    v09.c(context, (z4 || !z) ? false : z2);
-                                }
-                            } catch (FileNotFoundException e14) {
-                                e = e14;
-                                r62 = 1;
-                                wg3Var2.b(6, e);
-                                z3 = r62;
-                                wg3Var2.e = null;
-                                wg3Var2.h = null;
-                                z4 = false;
-                                z2 = z3;
-                                if (z4) {
-                                }
-                                v09.c(context, (z4 || !z) ? false : z2);
-                            } catch (IOException e15) {
-                                e = e15;
-                                r6 = 1;
-                                wg3Var2.b(7, e);
-                                z3 = r6;
-                                wg3Var2.e = null;
-                                wg3Var2.h = null;
-                                z4 = false;
-                                z2 = z3;
-                                if (z4) {
-                                }
-                                v09.c(context, (z4 || !z) ? false : z2);
-                            }
-                        } catch (Throwable th9) {
-                            wg3Var2.e = null;
-                            wg3Var2.h = null;
-                            throw th9;
-                        }
-                    }
-                    if (z4) {
-                        a(packageInfo, filesDir);
-                    }
-                    v09.c(context, (z4 || !z) ? false : z2);
+                    i6++;
+                    i2 = 0;
                 } finally {
                 }
-                bArr = vnd.a;
-                r6 = 8;
-                r62 = 8;
             }
-            z2 = true;
-            z4 = false;
-            v09.c(context, (z4 || !z) ? false : z2);
-        } catch (PackageManager.NameNotFoundException e16) {
-            wz8Var.i(7, e16);
-            v09.c(context, false);
+            int i10 = 2;
+            byte[] byteArray2 = byteArrayOutputStream3.toByteArray();
+            if (i7 != byteArray2.length) {
+                throw new IllegalStateException("Expected size " + i7 + ", does not match actual size " + byteArray2.length);
+            }
+            bad badVar2 = new bad(3, true, byteArray2);
+            byteArrayOutputStream3.close();
+            arrayList2.add(badVar2);
+            byteArrayOutputStream3 = new ByteArrayOutputStream();
+            int i11 = 0;
+            int i12 = 0;
+            while (i11 < xg3VarArr.length) {
+                try {
+                    xg3 xg3Var5 = xg3VarArr[i11];
+                    Iterator it3 = xg3Var5.i.entrySet().iterator();
+                    int i13 = 0;
+                    while (it3.hasNext()) {
+                        i13 |= ((Integer) ((Map.Entry) it3.next()).getValue()).intValue();
+                    }
+                    ByteArrayOutputStream byteArrayOutputStream4 = new ByteArrayOutputStream();
+                    try {
+                        k(byteArrayOutputStream4, xg3Var5);
+                        byte[] byteArray3 = byteArrayOutputStream4.toByteArray();
+                        byteArrayOutputStream4.close();
+                        byteArrayOutputStream4 = new ByteArrayOutputStream();
+                        try {
+                            l(byteArrayOutputStream4, xg3Var5);
+                            byte[] byteArray4 = byteArrayOutputStream4.toByteArray();
+                            byteArrayOutputStream4.close();
+                            are.f(byteArrayOutputStream3, i11);
+                            int length4 = byteArray3.length + 2 + byteArray4.length;
+                            int i14 = i12 + 6;
+                            ArrayList arrayList4 = arrayList3;
+                            are.e(byteArrayOutputStream3, length4, 4);
+                            are.f(byteArrayOutputStream3, i13);
+                            byteArrayOutputStream3.write(byteArray3);
+                            byteArrayOutputStream3.write(byteArray4);
+                            i12 = i14 + length4;
+                            i11++;
+                            arrayList3 = arrayList4;
+                        } finally {
+                        }
+                    } finally {
+                    }
+                } finally {
+                }
+            }
+            ArrayList arrayList5 = arrayList3;
+            byte[] byteArray5 = byteArrayOutputStream3.toByteArray();
+            if (i12 != byteArray5.length) {
+                throw new IllegalStateException("Expected size " + i12 + ", does not match actual size " + byteArray5.length);
+            }
+            bad badVar3 = new bad(4, true, byteArray5);
+            byteArrayOutputStream3.close();
+            arrayList2.add(badVar3);
+            long size2 = 12 + (arrayList2.size() << 4);
+            are.e(byteArrayOutputStream, arrayList2.size(), 4);
+            int i15 = 0;
+            while (i15 < arrayList2.size()) {
+                bad badVar4 = (bad) arrayList2.get(i15);
+                int i16 = badVar4.a;
+                byte[] bArr7 = badVar4.b;
+                if (i16 == 1) {
+                    i = 0;
+                } else if (i16 == i10) {
+                    i = 1;
+                } else if (i16 == 3) {
+                    i = 2;
+                } else if (i16 == 4) {
+                    i = 3;
+                } else {
+                    if (i16 != 5) {
+                        throw null;
+                    }
+                    i = 4;
+                }
+                are.e(byteArrayOutputStream, i, 4);
+                are.e(byteArrayOutputStream, size2, 4);
+                if (badVar4.c) {
+                    long length5 = bArr7.length;
+                    byte[] a6 = are.a(bArr7);
+                    arrayList = arrayList5;
+                    arrayList.add(a6);
+                    are.e(byteArrayOutputStream, a6.length, 4);
+                    are.e(byteArrayOutputStream, length5, 4);
+                    length = a6.length;
+                } else {
+                    arrayList = arrayList5;
+                    arrayList.add(bArr7);
+                    are.e(byteArrayOutputStream, bArr7.length, 4);
+                    are.e(byteArrayOutputStream, 0L, 4);
+                    length = bArr7.length;
+                }
+                size2 += length;
+                i15++;
+                arrayList5 = arrayList;
+                i10 = 2;
+            }
+            ArrayList arrayList6 = arrayList5;
+            for (int i17 = 0; i17 < arrayList6.size(); i17++) {
+                byteArrayOutputStream.write((byte[]) arrayList6.get(i17));
+            }
+            return true;
+        } finally {
+            try {
+                byteArrayOutputStream2.close();
+                throw th;
+            } catch (Throwable th) {
+                th.addSuppressed(th);
+            }
+        }
+    }
+
+    public static void j(ByteArrayOutputStream byteArrayOutputStream, xg3 xg3Var, String str) {
+        Charset charset = StandardCharsets.UTF_8;
+        are.f(byteArrayOutputStream, str.getBytes(charset).length);
+        are.f(byteArrayOutputStream, xg3Var.e);
+        are.e(byteArrayOutputStream, xg3Var.f, 4);
+        are.e(byteArrayOutputStream, xg3Var.c, 4);
+        are.e(byteArrayOutputStream, xg3Var.g, 4);
+        byteArrayOutputStream.write(str.getBytes(charset));
+    }
+
+    public static void k(ByteArrayOutputStream byteArrayOutputStream, xg3 xg3Var) {
+        byte[] bArr = new byte[(((xg3Var.g << 1) + 7) & (-8)) / 8];
+        for (Map.Entry entry : xg3Var.i.entrySet()) {
+            int intValue = ((Integer) entry.getKey()).intValue();
+            int intValue2 = ((Integer) entry.getValue()).intValue();
+            if ((intValue2 & 2) != 0) {
+                int i = intValue / 8;
+                bArr[i] = (byte) (bArr[i] | (1 << (intValue % 8)));
+            }
+            if ((intValue2 & 4) != 0) {
+                int i2 = intValue + xg3Var.g;
+                int i3 = i2 / 8;
+                bArr[i3] = (byte) (bArr[i3] | (1 << (i2 % 8)));
+            }
+        }
+        byteArrayOutputStream.write(bArr);
+    }
+
+    public static void l(ByteArrayOutputStream byteArrayOutputStream, xg3 xg3Var) {
+        int i = 0;
+        for (Map.Entry entry : xg3Var.i.entrySet()) {
+            int intValue = ((Integer) entry.getKey()).intValue();
+            if ((((Integer) entry.getValue()).intValue() & 1) != 0) {
+                are.f(byteArrayOutputStream, intValue - i);
+                are.f(byteArrayOutputStream, 0);
+                i = intValue;
+            }
         }
     }
 }

@@ -1,185 +1,59 @@
 // default package
 
+import android.content.Context;
 import android.graphics.SurfaceTexture;
-import android.opengl.EGL14;
-import android.opengl.EGLConfig;
-import android.opengl.EGLContext;
-import android.opengl.EGLDisplay;
-import android.opengl.EGLSurface;
-import android.opengl.GLES20;
-import android.opengl.GLU;
-import android.os.Handler;
-import android.os.HandlerThread;
-import android.os.Message;
-import java.util.Arrays;
-import java.util.Locale;
+import android.os.Build;
+import android.view.Surface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ik8 extends HandlerThread implements Handler.Callback {
-    public bv3 a;
-    public Handler b;
-    public Error c;
-    public RuntimeException d;
-    public jk8 e;
+public final class ik8 extends Surface {
+    public static int d;
+    public static boolean e;
+    public final boolean a;
+    public final hk8 b;
+    public boolean c;
 
-    public final void a(int i) {
-        EGLSurface eglCreatePbufferSurface;
-        this.a.getClass();
-        bv3 bv3Var = this.a;
-        int[] iArr = bv3Var.b;
-        EGLDisplay eglGetDisplay = EGL14.eglGetDisplay(0);
-        kue.a("eglGetDisplay failed", eglGetDisplay != null);
-        int[] iArr2 = new int[2];
-        kue.a("eglInitialize failed", EGL14.eglInitialize(eglGetDisplay, iArr2, 0, iArr2, 1));
-        bv3Var.c = eglGetDisplay;
-        EGLConfig[] eGLConfigArr = new EGLConfig[1];
-        int[] iArr3 = new int[1];
-        boolean eglChooseConfig = EGL14.eglChooseConfig(eglGetDisplay, bv3.h, 0, eGLConfigArr, 0, 1, iArr3, 0);
-        boolean z = eglChooseConfig && iArr3[0] > 0 && eGLConfigArr[0] != null;
-        Object[] objArr = {Boolean.valueOf(eglChooseConfig), Integer.valueOf(iArr3[0]), eGLConfigArr[0]};
-        String str = hic.a;
-        kue.a(String.format(Locale.US, "eglChooseConfig failed: success=%b, numConfigs[0]=%d, configs[0]=%s", objArr), z);
-        EGLConfig eGLConfig = eGLConfigArr[0];
-        EGLContext eglCreateContext = EGL14.eglCreateContext(bv3Var.c, eGLConfig, EGL14.EGL_NO_CONTEXT, i == 0 ? new int[]{12440, 2, 12344} : new int[]{12440, 2, 12992, 1, 12344}, 0);
-        kue.a("eglCreateContext failed", eglCreateContext != null);
-        bv3Var.d = eglCreateContext;
-        EGLDisplay eGLDisplay = bv3Var.c;
-        if (i == 1) {
-            eglCreatePbufferSurface = EGL14.EGL_NO_SURFACE;
-        } else {
-            eglCreatePbufferSurface = EGL14.eglCreatePbufferSurface(eGLDisplay, eGLConfig, i == 2 ? new int[]{12375, 1, 12374, 1, 12992, 1, 12344} : new int[]{12375, 1, 12374, 1, 12344}, 0);
-            kue.a("eglCreatePbufferSurface failed", eglCreatePbufferSurface != null);
-        }
-        kue.a("eglMakeCurrent failed", EGL14.eglMakeCurrent(eGLDisplay, eglCreatePbufferSurface, eglCreatePbufferSurface, eglCreateContext));
-        bv3Var.e = eglCreatePbufferSurface;
-        GLES20.glGenTextures(1, iArr, 0);
-        StringBuilder sb = new StringBuilder();
-        f3e.b(4, "initialCapacity");
-        Object[] objArr2 = new Object[4];
-        boolean z2 = false;
-        int i2 = 0;
-        while (true) {
-            int glGetError = GLES20.glGetError();
-            if (glGetError == 0) {
-                break;
-            }
-            if (z2) {
-                sb.append('\n');
-            }
-            String gluErrorString = GLU.gluErrorString(glGetError);
-            if (gluErrorString == null) {
-                gluErrorString = "error code: 0x" + Integer.toHexString(glGetError);
-            }
-            sb.append("glError: ");
-            sb.append(gluErrorString);
-            Integer valueOf = Integer.valueOf(glGetError);
-            int i3 = i2 + 1;
-            int b = cs5.b(objArr2.length, i3);
-            if (b > objArr2.length) {
-                objArr2 = Arrays.copyOf(objArr2, b);
-            }
-            objArr2[i2] = valueOf;
-            i2 = i3;
-            z2 = true;
-        }
-        if (z2) {
-            throw new p15(sb.toString(), js5.o(i2, objArr2));
-        }
-        SurfaceTexture surfaceTexture = new SurfaceTexture(iArr[0]);
-        bv3Var.f = surfaceTexture;
-        surfaceTexture.setOnFrameAvailableListener(bv3Var);
-        SurfaceTexture surfaceTexture2 = this.a.f;
-        surfaceTexture2.getClass();
-        this.e = new jk8(this, surfaceTexture2, i != 0);
+    public ik8(hk8 hk8Var, SurfaceTexture surfaceTexture, boolean z) {
+        super(surfaceTexture);
+        this.b = hk8Var;
+        this.a = z;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void b() {
-        this.a.getClass();
-        bv3 bv3Var = this.a;
-        bv3Var.a.removeCallbacks(bv3Var);
+    public static int a(Context context) {
         try {
-            SurfaceTexture surfaceTexture = bv3Var.f;
-            if (surfaceTexture != null) {
-                surfaceTexture.release();
-                GLES20.glDeleteTextures(1, bv3Var.b, 0);
+            int i = Build.VERSION.SDK_INT;
+            if ((i < 24 || (i < 26 && ("samsung".equals(Build.MANUFACTURER) || "XT1650".equals(Build.MODEL) || !context.getPackageManager().hasSystemFeature("android.hardware.vr.high_performance")))) ? false : jue.b("EGL_EXT_protected_content")) {
+                return jue.b("EGL_KHR_surfaceless_context") ? 1 : 2;
             }
-        } finally {
-            EGLDisplay eGLDisplay = bv3Var.c;
-            if (eGLDisplay != null && !eGLDisplay.equals(EGL14.EGL_NO_DISPLAY)) {
-                EGLDisplay eGLDisplay2 = bv3Var.c;
-                EGLSurface eGLSurface = EGL14.EGL_NO_SURFACE;
-                EGL14.eglMakeCurrent(eGLDisplay2, eGLSurface, eGLSurface, EGL14.EGL_NO_CONTEXT);
-            }
-            EGLSurface eGLSurface2 = bv3Var.e;
-            if (eGLSurface2 != null && !eGLSurface2.equals(EGL14.EGL_NO_SURFACE)) {
-                EGL14.eglDestroySurface(bv3Var.c, bv3Var.e);
-            }
-            EGLContext eGLContext = bv3Var.d;
-            if (eGLContext != null) {
-                EGL14.eglDestroyContext(bv3Var.c, eGLContext);
-            }
-            EGL14.eglReleaseThread();
-            EGLDisplay eGLDisplay3 = bv3Var.c;
-            if (eGLDisplay3 != null && !eGLDisplay3.equals(EGL14.EGL_NO_DISPLAY)) {
-                EGL14.eglTerminate(bv3Var.c);
-            }
-            bv3Var.c = null;
-            bv3Var.d = null;
-            bv3Var.e = null;
-            bv3Var.f = null;
+            return 0;
+        } catch (o15 e2) {
+            amd.c("PlaceholderSurface", "Failed to determine secure mode due to GL error: " + e2.getMessage());
+            return 0;
         }
     }
 
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        try {
-            if (i == 1) {
-                try {
-                    try {
-                        a(message.arg1);
-                        synchronized (this) {
-                            notify();
-                        }
-                        return true;
-                    } catch (p15 e) {
-                        bmd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e);
-                        this.d = new IllegalStateException(e);
-                        synchronized (this) {
-                            notify();
-                        }
-                    }
-                } catch (Error e2) {
-                    bmd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e2);
-                    this.c = e2;
-                    synchronized (this) {
-                        notify();
-                    }
-                } catch (RuntimeException e3) {
-                    bmd.d("PlaceholderSurface", "Failed to initialize placeholder surface", e3);
-                    this.d = e3;
-                    synchronized (this) {
-                        notify();
-                    }
-                }
-            } else if (i == 2) {
-                try {
-                    b();
-                } finally {
-                    try {
-                        return true;
-                    } finally {
-                    }
-                }
-                return true;
+    public static synchronized boolean b(Context context) {
+        boolean z;
+        synchronized (ik8.class) {
+            if (!e) {
+                d = a(context);
+                e = true;
             }
-            return true;
-        } catch (Throwable th) {
-            synchronized (this) {
-                notify();
-                throw th;
+            z = d != 0;
+        }
+        return z;
+    }
+
+    @Override // android.view.Surface
+    public final void release() {
+        super.release();
+        synchronized (this.b) {
+            if (!this.c) {
+                hk8 hk8Var = this.b;
+                hk8Var.b.getClass();
+                hk8Var.b.sendEmptyMessage(2);
+                this.c = true;
             }
         }
     }

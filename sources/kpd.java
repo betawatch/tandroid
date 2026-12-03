@@ -1,36 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class kpd extends cpd {
-    public final i39 a;
+public abstract class kpd {
+    public static final ab4 a;
+    public static final ab4 b;
+    public static final ab4[] c;
 
-    public kpd(i39 i39Var) {
-        this.a = i39Var;
-    }
-
-    @Override // cpd
-    public final Object a() {
-        return this.a;
-    }
-
-    @Override // cpd
-    public final boolean b() {
-        return true;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof kpd) {
-            return this.a.equals(((kpd) obj).a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode() + 1502476572;
-    }
-
-    public final String toString() {
-        return jg4.y("Optional.of(", this.a.toString(), ")");
+    static {
+        ab4 ab4Var = new ab4("CLIENT_TELEMETRY", 1L);
+        a = ab4Var;
+        ab4 ab4Var2 = new ab4("CLIENT_NOTIFICATION_TELEMETRY", 1L);
+        b = ab4Var2;
+        c = new ab4[]{ab4Var, ab4Var2};
     }
 }

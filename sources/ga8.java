@@ -1,231 +1,386 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.app.Activity;
-import android.graphics.RectF;
-import android.text.Spannable;
-import android.text.TextPaint;
-import android.view.Menu;
-import android.view.MotionEvent;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.camera.CameraView;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.ChatActivityEnterView;
-import org.telegram.ui.Components.NumberTextView;
+import org.telegram.tgnet.tl.TL_phone;
+import org.telegram.tgnet.tl.TL_stories;
+import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class ga8 extends ChatActivityEnterView {
-    public ValueAnimator Z7;
-    public int a8;
-    public int b8;
-    public int c8;
-    public final /* synthetic */ ob8 d8;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class ga8 implements zz1 {
+    public final /* synthetic */ nb8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ga8(ob8 ob8Var, Activity activity, ob8 ob8Var2, nv0 nv0Var) {
-        super(activity, ob8Var2, null, true, nv0Var);
-        this.d8 = ob8Var;
+    public ga8(nb8 nb8Var) {
+        this.a = nb8Var;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void D2(int i, boolean z) {
-        super.D2(i, z);
-        W2();
+    @Override // zz1
+    public final int D0() {
+        return this.a.getHeight();
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean E1() {
-        long messageMinPrice;
-        int i;
-        if (this.p2.getAlpha() < 0.5f) {
-            o1();
-            return false;
+    @Override // zz1
+    public final void D1() {
+        String str;
+        nb8 nb8Var = this.a;
+        if (nb8Var.y1) {
+            nb8Var.a1();
+            return;
         }
-        ob8 ob8Var = this.d8;
-        if (!ob8Var.I1.f) {
-            return super.E1();
+        if (nb8Var.Q2 == null) {
+            fk5 fk5Var = new fk5(9, nb8Var.v0, nb8Var.getContext(), false);
+            nb8Var.Q2 = fk5Var;
+            fk5Var.setVisibility(8);
+            nb8Var.addView(nb8Var.Q2, sye.d(-2, -2.0f, 51, 10.0f, 0.0f, 10.0f, 0.0f));
         }
-        long j = ob8Var.E3;
-        messageMinPrice = ob8Var.getMessageMinPrice();
-        long max = Math.max(j, messageMinPrice);
-        TLRPC.TL_textWithEntities textWithEntities = getTextWithEntities();
-        CharSequence j0 = t87.j0(textWithEntities, false, false, new TextPaint());
-        int length = j0.length();
-        int[] iArr = zg7.s1(ob8Var.w2).U3;
-        if (length > ((iArr == null || iArr.length <= 2) ? 400 : iArr[2])) {
-            NumberTextView numberTextView = this.c0;
-            if (numberTextView != null) {
-                ol.B3(3.5f, numberTextView, null);
-                try {
-                    this.c0.performHapticFeedback(3, 2);
-                } catch (Exception unused) {
+        long j = nb8Var.v1;
+        int i = nb8Var.w2;
+        if (j >= 0) {
+            str = lhc.k(yg7.s1(i).X1(Long.valueOf(nb8Var.v1)), true);
+        } else {
+            TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(-nb8Var.v1));
+            str = M0 != null ? M0.title : "";
+        }
+        nb8Var.Q2.setText(ol.T2(of6.a0(null, null, nb8Var.V1.d1 ? 2131743235 : 2131743158, str)));
+        nb8Var.Q2.c(nb8Var.V1.getAudioVideoButtonContainer());
+    }
+
+    @Override // zz1
+    public final TL_stories.StoryItem E0() {
+        return this.a.I1.a;
+    }
+
+    @Override // zz1
+    public final boolean F0(long j) {
+        nb8 nb8Var = this.a;
+        mb8 mb8Var = nb8Var.I1;
+        TL_stories.StoryItem storyItem = mb8Var.a;
+        if (storyItem != null && (storyItem.media instanceof TLRPC.TL_messageMediaVideoStream)) {
+            TL_phone.saveDefaultSendAs savedefaultsendas = new TL_phone.saveDefaultSendAs();
+            savedefaultsendas.call = ((TLRPC.TL_messageMediaVideoStream) mb8Var.a.media).call;
+            savedefaultsendas.send_as = yg7.s1(nb8Var.w2).j1(j);
+            ConnectionsManager.getInstance(nb8Var.w2).sendRequest(savedefaultsendas, null);
+            wd6 wd6Var = nb8Var.D0.B0;
+            if (wd6Var != null) {
+                TLRPC.Peer y1 = yg7.s1(nb8Var.w2).y1(j);
+                TLRPC.GroupCall groupCall = wd6Var.s;
+                if (groupCall != null) {
+                    groupCall.flags = TLObject.setFlag(groupCall.flags, TLObject.FLAG_21, true);
+                    wd6Var.s.default_send_as = y1;
                 }
             }
-            return false;
+            nb8Var.j0(true);
+            nb8Var.V1.H2(true);
+            nb8Var.V1.Q(true);
+            nb8Var.e1(false);
         }
-        if (!ob8Var.x0(true)) {
-            if (j0 instanceof Spannable) {
-                Spannable spannable = (Spannable) j0;
-                i = ((om[]) spannable.getSpans(0, j0.length(), om.class)).length + ((px3[]) spannable.getSpans(0, j0.length(), px3.class)).length;
-            } else {
-                i = 0;
-            }
-            int i2 = (int) max;
-            if (i > yj5.b(ob8Var.w2, i2, 2) || j0.length() > yj5.b(ob8Var.w2, i2, 1)) {
-                ob8Var.J0();
-                return false;
-            }
-        }
-        ob8Var.F0.n(textWithEntities, max);
-        this.F0.setText("");
-        ol.u1(this);
-        ob8Var.E3 = 0L;
-        ob8Var.j0(true);
-        Q(true);
         return true;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void F0(Menu menu) {
-        bw1.E6(menu, null, false, !this.d8.I1.f, true, true);
+    @Override // zz1
+    public final boolean H0() {
+        ru9 ru9Var;
+        r rVar = this.a.D2;
+        if (rVar == null || (ru9Var = rVar.S) == null) {
+            return false;
+        }
+        int i = ru9Var.a;
+        return i == 4 || i == 5 || i == 6;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean F1(boolean z, int i, int i2, long j, boolean z2) {
-        ob8 ob8Var = this.d8;
-        if (!zg7.s1(ob8Var.w2).w2()) {
-            return super.F1(z, i, i2, j, z2);
+    @Override // zz1
+    public final void H1(int i, int i2, int i3, long j, long j2, boolean z) {
+        nb8 nb8Var = this.a;
+        boolean z2 = false;
+        if (nb8Var.D2 == null && CameraView.isCameraAllowed()) {
+            nb8Var.D2 = new r(nb8Var.getContext(), new oa8(nb8Var), nb8Var.v0, false);
+            nb8Var.addView(nb8Var.D2, Math.min(nb8Var.indexOfChild(nb8Var.V1.getRecordCircle()), nb8Var.indexOfChild(nb8Var.V1.D2)), sye.e(-1, -1, 51));
         }
-        i5.b(ob8Var.w2);
+        r rVar = nb8Var.D2;
+        if (rVar != null) {
+            if (i == 0) {
+                rVar.v();
+                return;
+            }
+            if (i == 1 || i == 3 || i == 4) {
+                rVar.u(i, i2, i3, j, j2, z);
+                return;
+            }
+            if (i == 2) {
+                z2 = true;
+            } else if (i != 5) {
+                return;
+            }
+            rVar.f(z2);
+        }
+    }
+
+    @Override // zz1
+    public final qv1 J() {
+        return null;
+    }
+
+    @Override // zz1
+    public final void L0(CharSequence charSequence, boolean z, boolean z2) {
+        nb8 nb8Var = this.a;
+        if (nb8Var.X2 == null) {
+            ha8 ha8Var = new ha8(nb8Var, nb8Var.getContext(), nb8Var.v1, nb8Var.D0.f, nb8Var.v0);
+            nb8Var.X2 = ha8Var;
+            ha8Var.p(new ia8(nb8Var));
+            nb8Var.addView(nb8Var.X2, sye.e(-1, -1, 83));
+        }
+        if (nb8Var.X2.getAdapter() != null) {
+            nb8Var.X2.setDialogId(nb8Var.v1);
+            boolean z3 = nb8Var.I1.f;
+            ha8 ha8Var2 = nb8Var.X2;
+            if (z3) {
+                o57 adapter = ha8Var2.getAdapter();
+                if (adapter.k0 == 0 && adapter.v0 == 0 && adapter.u0 == 0 && adapter.F0 == 0) {
+                    adapter.x0 = null;
+                    adapter.G = null;
+                    ArrayList arrayList = adapter.B0;
+                    if (arrayList != null) {
+                        arrayList.clear();
+                    }
+                    ArrayList arrayList2 = adapter.S;
+                    if (arrayList2 != null) {
+                        arrayList2.clear();
+                    }
+                    adapter.U = null;
+                    adapter.V = null;
+                    ArrayList arrayList3 = adapter.y;
+                    if (arrayList3 != null) {
+                        arrayList3.clear();
+                    }
+                    ArrayList arrayList4 = adapter.J;
+                    if (arrayList4 != null) {
+                        arrayList4.clear();
+                    }
+                    ArrayList arrayList5 = adapter.K;
+                    if (arrayList5 != null) {
+                        arrayList5.clear();
+                    }
+                    ArrayList arrayList6 = adapter.N;
+                    if (arrayList6 != null) {
+                        arrayList6.clear();
+                    }
+                    ArrayList arrayList7 = adapter.O;
+                    if (arrayList7 != null) {
+                        arrayList7.clear();
+                    }
+                    adapter.f();
+                }
+            } else {
+                o57 adapter2 = ha8Var2.getAdapter();
+                yg7.s1(nb8Var.w2).X1(Long.valueOf(nb8Var.v1));
+                TLRPC.Chat M0 = yg7.s1(nb8Var.w2).M0(Long.valueOf(-nb8Var.v1));
+                adapter2.getClass();
+                adapter2.m0 = M0;
+                nb8Var.X2.getAdapter().U(charSequence, nb8Var.V1.getCursorPosition(), null, false, false);
+            }
+        }
+        nb8Var.invalidate();
+    }
+
+    @Override // zz1
+    public final void R0() {
+        r rVar = this.a.D2;
+        if (rVar != null) {
+            rVar.y();
+        }
+    }
+
+    @Override // zz1
+    public final boolean S0() {
+        TLRPC.User X1;
+        nb8 nb8Var = this.a;
+        return (nb8Var.v1 < 0 || (X1 = yg7.s1(nb8Var.w2).X1(Long.valueOf(nb8Var.v1))) == null || lhc.D(X1) || X1.bot) ? false : true;
+    }
+
+    @Override // zz1
+    public final void S1() {
+        this.a.L0();
+    }
+
+    @Override // zz1
+    public final void V0() {
+        this.a.J0();
+    }
+
+    @Override // zz1
+    public final void Y0() {
+        this.a.requestLayout();
+    }
+
+    @Override // zz1
+    public final boolean b0() {
+        return true;
+    }
+
+    @Override // zz1
+    public final boolean d1() {
         return false;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void H2(boolean z) {
-        ob8 ob8Var = this.d8;
-        I2(ob8Var.z1 || ob8Var.A1, z);
+    @Override // zz1
+    public final boolean f() {
+        return false;
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void S1(float f, float f2, float f3, boolean z) {
-        LinearLayout linearLayout = this.d8.a2;
-        if (linearLayout != null) {
-            linearLayout.setTranslationX((1.0f - f3) * f);
+    @Override // zz1
+    public final int j() {
+        return 0;
+    }
+
+    @Override // zz1
+    public final TLRPC.Peer k() {
+        wd6 wd6Var;
+        gib gibVar = this.a.D0;
+        if (gibVar == null || (wd6Var = gibVar.B0) == null) {
+            return null;
         }
-        super.S1(f, f2, f3, z);
+        if (wd6Var.s == null ? false : !r0.messages_enabled) {
+            return null;
+        }
+        return wd6Var.l();
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:14:0x002a  */
-    /* JADX WARN: Removed duplicated region for block: B:20:? A[RETURN, SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void W2() {
-        boolean z;
-        tx1 tx1Var;
-        ob8 ob8Var = this.d8;
-        boolean z2 = ob8Var.A2;
-        if (!ob8Var.V1.X0()) {
-            ga8 ga8Var = ob8Var.V1;
-            if ((ga8Var.Z2 || ga8Var.d5 <= 0.0f) && ((tx1Var = this.f1) == null || tx1Var.getVisibility() != 0)) {
-                z = false;
-                ob8Var.A2 = z;
-                if (z2 == z) {
-                    if (ob8Var.E1) {
-                        hib hibVar = ((yhb) ob8Var.K1).d;
-                        hibVar.I0 = z;
-                        hibVar.U();
-                    }
-                    invalidate();
-                    ob8Var.W0.invalidate();
-                    return;
-                }
-                return;
+    @Override // zz1
+    public final void w(CharSequence charSequence, boolean z, int i, int i2, long j) {
+        nb8 nb8Var = this.a;
+        if (nb8Var.A2) {
+            ol.e3(new vt(this, j, (byte) 23), 200L);
+        } else {
+            nb8Var.c0(j <= 0);
+        }
+    }
+
+    @Override // zz1
+    public final TLRPC.TL_channels_sendAsPeers x() {
+        wd6 wd6Var;
+        nb8 nb8Var = this.a;
+        if (!nb8Var.I1.f) {
+            return null;
+        }
+        gib gibVar = nb8Var.D0;
+        if (gibVar != null && (wd6Var = gibVar.B0) != null) {
+            if (wd6Var.s == null ? false : !r0.messages_enabled) {
+                return null;
             }
         }
-        z = true;
-        ob8Var.A2 = z;
-        if (z2 == z) {
+        return nb8Var.H3;
+    }
+
+    @Override // zz1
+    public final void y(float f, int i) {
+        r rVar = this.a.D2;
+        if (rVar != null) {
+            rVar.h(f, i);
         }
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void Y0() {
-        W2();
+    @Override // zz1
+    public final void B() {
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        TextView textView;
-        TextView textView2;
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        RectF rectF = ol.P;
-        float width = getWidth();
-        ob8 ob8Var = this.d8;
-        rectF.set(0.0f, 0.0f, width + (ob8Var.c2 != null ? this.E * 1.5f : 0.0f), getHeight());
-        boolean contains = rectF.contains(motionEvent.getX(), motionEvent.getY());
-        if (motionEvent.getAction() == 0) {
-            if (contains && (textView2 = ob8Var.c2) != null) {
-                textView2.setPressed(true);
-            }
-        } else if (motionEvent.getAction() == 1) {
-            TextView textView3 = ob8Var.c2;
-            if (textView3 != null) {
-                if (contains && textView3.isPressed()) {
-                    ob8Var.a1();
-                }
-                ob8Var.c2.setPressed(false);
-            }
-        } else if (motionEvent.getAction() == 3 && (textView = ob8Var.c2) != null) {
-            textView.setPressed(false);
-        }
-        TextView textView4 = ob8Var.c2;
-        return textView4 != null && textView4.isPressed();
+    @Override // zz1
+    public final void B1() {
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean g2(Runnable runnable) {
-        this.d8.f0(runnable);
-        return true;
+    @Override // zz1
+    public final void C(boolean z) {
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final int getMessagesCount() {
-        if (this.d8.I1.f) {
-            return 1;
-        }
-        return super.getMessagesCount();
+    @Override // zz1
+    public final void C1(int i) {
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final long getStarsPrice() {
-        long messageMinPrice;
-        ob8 ob8Var = this.d8;
-        if (!ob8Var.I1.f) {
-            return super.getStarsPrice();
-        }
-        messageMinPrice = ob8Var.getMessageMinPrice();
-        return Math.max(messageMinPrice, ob8Var.E3);
+    @Override // zz1
+    public final void E1(boolean z) {
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final void h1(int i, int i2) {
-        ob8 ob8Var = this.d8;
-        if (ob8Var.V1 != null) {
-            this.c4 = true;
-            this.b8 = this.F0.getMeasuredHeight();
-            this.c8 = this.F0.getScrollY();
-            invalidate();
-            ob8Var.invalidate();
-            this.a8 = ob8Var.V1.getBackgroundTop();
-        }
+    @Override // zz1
+    public final void I() {
     }
 
-    @Override // org.telegram.ui.Components.ChatActivityEnterView
-    public final boolean v() {
-        return this.d8.x0(true);
+    @Override // zz1
+    public final void O1() {
+    }
+
+    @Override // zz1
+    public final void P1() {
+    }
+
+    @Override // zz1
+    public final void R() {
+    }
+
+    @Override // zz1
+    public final void W0() {
+    }
+
+    @Override // zz1
+    public final void a() {
+    }
+
+    @Override // zz1
+    public final void c1(CharSequence charSequence) {
+    }
+
+    @Override // zz1
+    public final void e() {
+    }
+
+    @Override // zz1
+    public final void e0() {
+    }
+
+    @Override // zz1
+    public final void e1() {
+    }
+
+    @Override // zz1
+    public final void f0() {
+    }
+
+    @Override // zz1
+    public final void m() {
+    }
+
+    @Override // zz1
+    public final void n(float f) {
+    }
+
+    @Override // zz1
+    public final void o(boolean z) {
+    }
+
+    @Override // zz1
+    public final void o1() {
+    }
+
+    @Override // zz1
+    public final void p0() {
+    }
+
+    @Override // zz1
+    public final void q() {
+    }
+
+    @Override // zz1
+    public final void t() {
+    }
+
+    @Override // zz1
+    public final void z0(int i) {
+    }
+
+    @Override // zz1
+    public final void a1(View view, CharSequence charSequence, boolean z) {
     }
 }

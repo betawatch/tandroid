@@ -6,27 +6,27 @@ import android.graphics.Point;
 import android.text.TextPaint;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ri extends LinearLayout {
     public final /* synthetic */ byte a = 0;
     public boolean b;
-    public final /* synthetic */ fv7 c;
+    public final /* synthetic */ ev7 c;
     public final Object d;
-    public final /* synthetic */ fv7 e;
-    public final /* synthetic */ fv7 f;
+    public final /* synthetic */ ev7 e;
+    public final /* synthetic */ ev7 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ri(Context context, nj njVar, fv7 fv7Var, tn0 tn0Var, un0 un0Var) {
+    public ri(Context context, nj njVar, ev7 ev7Var, tn0 tn0Var, un0 un0Var) {
         super(context);
-        this.c = fv7Var;
+        this.c = ev7Var;
         this.e = tn0Var;
         this.f = un0Var;
         this.b = false;
         TextPaint textPaint = new TextPaint(1);
         this.d = textPaint;
         setWillNotDraw(false);
-        dn9.p(textPaint, ol.M(20.0f));
+        cn9.p(textPaint, ol.M(20.0f));
         textPaint.setColor(njVar.a);
     }
 
@@ -47,36 +47,36 @@ public final class ri extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         int i3;
         byte b = this.a;
-        fv7 fv7Var = this.c;
-        fv7 fv7Var2 = this.e;
-        fv7 fv7Var3 = this.f;
+        ev7 ev7Var = this.c;
+        ev7 ev7Var2 = this.e;
+        ev7 ev7Var3 = this.f;
         switch (b) {
             case 0:
-                fv7 fv7Var4 = (fv7) this.d;
+                ev7 ev7Var4 = (ev7) this.d;
                 this.b = true;
                 Point point = ol.q;
                 i3 = point.x > point.y ? 3 : 5;
-                fv7Var.setItemCount(i3);
-                fv7Var4.setItemCount(i3);
-                fv7Var2.setItemCount(i3);
-                fv7Var3.setItemCount(i3);
-                fv7Var.getLayoutParams().height = ol.M(42.0f) * i3;
-                fv7Var4.getLayoutParams().height = ol.M(42.0f) * i3;
-                fv7Var2.getLayoutParams().height = ol.M(42.0f) * i3;
-                fv7Var3.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var.setItemCount(i3);
+                ev7Var4.setItemCount(i3);
+                ev7Var2.setItemCount(i3);
+                ev7Var3.setItemCount(i3);
+                ev7Var.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var4.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var2.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var3.getLayoutParams().height = ol.M(42.0f) * i3;
                 this.b = false;
                 super.onMeasure(i, i2);
                 break;
             default:
-                un0 un0Var = (un0) fv7Var3;
-                tn0 tn0Var = (tn0) fv7Var2;
+                un0 un0Var = (un0) ev7Var3;
+                tn0 tn0Var = (tn0) ev7Var2;
                 this.b = true;
                 Point point2 = ol.q;
                 i3 = point2.x > point2.y ? 3 : 5;
-                fv7Var.setItemCount(i3);
+                ev7Var.setItemCount(i3);
                 tn0Var.setItemCount(i3);
                 un0Var.setItemCount(i3);
-                fv7Var.getLayoutParams().height = ol.M(42.0f) * i3;
+                ev7Var.getLayoutParams().height = ol.M(42.0f) * i3;
                 tn0Var.getLayoutParams().height = ol.M(42.0f) * i3;
                 un0Var.getLayoutParams().height = ol.M(42.0f) * i3;
                 this.b = false;
@@ -104,12 +104,12 @@ public final class ri extends LinearLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ri(Context context, fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, fv7 fv7Var4) {
+    public ri(Context context, ev7 ev7Var, ev7 ev7Var2, ev7 ev7Var3, ev7 ev7Var4) {
         super(context);
-        this.c = fv7Var;
-        this.d = fv7Var2;
-        this.e = fv7Var3;
-        this.f = fv7Var4;
+        this.c = ev7Var;
+        this.d = ev7Var2;
+        this.e = ev7Var3;
+        this.f = ev7Var4;
         this.b = false;
     }
 }

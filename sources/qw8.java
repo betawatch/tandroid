@@ -1,199 +1,330 @@
 // default package
 
-import android.app.Activity;
 import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.Rect;
 import android.graphics.RectF;
-import android.util.SparseArray;
-import android.view.View;
-import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qw8 extends uoa {
-    public boolean x2;
-    public final /* synthetic */ ProfileActivity y2;
+public class qw8 extends af0 implements lsa {
+    public static final cn h0 = new cn("crossfadeProgress", (byte) 11);
+    public boolean H;
+    public float I;
+    public float J;
+    public int K;
+    public int L;
+    public int M;
+    public boolean N;
+    public final Path O;
+    public final RectF P;
+    public final Paint Q;
+    public boolean R;
+    public float S;
+    public float T;
+    public ImageReceiver U;
+    public final ImageReceiver V;
+    public float W;
+    public fr5 a0;
+    public boolean b0;
+    public float c0;
+    public ny8 d0;
+    public boolean e0;
+    public float f0;
+    public Runnable g0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qw8(ProfileActivity profileActivity, Context context, long j, moa moaVar, int i, ArrayList arrayList, TLRPC.ChatFull chatFull, TLRPC.UserFull userFull, int i2, int i3, ProfileActivity profileActivity2, ProfileActivity profileActivity3, stb stbVar, im0 im0Var) {
-        super(context, j, moaVar, i, arrayList, chatFull, userFull, i2, i3, profileActivity2, profileActivity3, 1, stbVar, im0Var);
-        this.y2 = profileActivity;
+    public qw8(Context context) {
+        super(context);
+        this.K = 0;
+        this.L = 0;
+        this.M = 0;
+        this.O = new Path();
+        this.P = new RectF();
+        this.R = true;
+        this.S = 1.0f;
+        this.b0 = true;
+        this.f0 = 1.0f;
+        this.g0 = null;
+        setLayerType(2, null);
+        this.V = new ImageReceiver(this);
+        Paint paint = new Paint(1);
+        this.Q = paint;
+        paint.setColor(-16777216);
     }
 
-    @Override // uoa
-    public final void J0(SparseArray sparseArray) {
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.s1) {
-            int size = sparseArray.size();
-            int selectedTab = getSelectedTab();
-            char c = (uoa.t0(selectedTab) || selectedTab == 8) ? (char) 0 : selectedTab == 9 ? (char) 1 : (char) 65535;
-            if (c >= 0) {
-                if (c == 0) {
-                    profileActivity.K1(size);
-                }
-                profileActivity.C5[c].c(size, true);
-            }
+    @Override // lsa
+    public final void d(Runnable runnable) {
+        this.g0 = runnable;
+    }
+
+    public float getForegroundAlpha() {
+        return this.W;
+    }
+
+    public l02 getPrevFragment() {
+        return null;
+    }
+
+    public int getRoundRadiusForExpand() {
+        return !this.N ? getRoundRadius()[0] : this.L;
+    }
+
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        ny8 ny8Var = this.d0;
+        if (ny8Var != null) {
+            ny8Var.invalidate();
+        }
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
         }
     }
 
-    @Override // uoa
-    public final void K0() {
-        FrameLayout frameLayout;
-        qw8 qw8Var;
-        ProfileActivity profileActivity = this.y2;
-        if (!profileActivity.s1 || (frameLayout = profileActivity.z5[0]) == null || (qw8Var = profileActivity.O) == null) {
-            return;
-        }
-        ProfileActivity.p3(frameLayout, 1.0f - qw8Var.getBottomButtonStoriesVisibility());
-    }
-
-    @Override // uoa
-    public final void N1(boolean z) {
-        int i;
-        int i2;
-        super.N1(z);
-        ProfileActivity profileActivity = this.y2;
-        boolean z2 = profileActivity.t1;
-        rla rlaVar = this.b0;
-        if (z2 && !profileActivity.w1 && this.L0.d(14)) {
-            if (!this.x2 && (i2 = profileActivity.u1) > 0 && rlaVar != null) {
-                this.x2 = true;
-                rlaVar.Q = i2;
-                rlaVar.e();
-            }
-            profileActivity.w1 = true;
-            f1(14);
-            return;
-        }
-        if (!profileActivity.t1 || !profileActivity.w1 || this.x2 || (i = profileActivity.u1) <= 0 || rlaVar == null) {
-            return;
-        }
-        this.x2 = true;
-        rlaVar.Q = i;
-        rlaVar.e();
-    }
-
-    @Override // uoa
-    public final boolean O0(TLRPC.ChatParticipant chatParticipant, boolean z, View view) {
-        return this.y2.g(chatParticipant, z, false, view);
-    }
-
-    @Override // uoa
-    public final void Q0() {
-        RectF rectF = ProfileActivity.Z6;
-        this.y2.X3(true);
-    }
-
-    @Override // uoa
-    public final void R0(boolean z) {
-        int i;
-        ProfileActivity profileActivity = this.y2;
-        Activity parentActivity = profileActivity.getParentActivity();
-        i = ((e) profileActivity).classGuid;
-        ol.z2(parentActivity, i);
-        profileActivity.a.G0();
-        profileActivity.Z.setPivotY((profileActivity.Y.getMeasuredHeight() / 2.0f) + profileActivity.Y.getPivotY());
-        profileActivity.Z.setPivotX(r0.getMeasuredWidth() / 2.0f);
-        ol.U3(profileActivity.Z, !z, 0.95f, true, true);
-        profileActivity.i4(false);
-    }
-
-    @Override // uoa
-    public final void S0() {
-        this.y2.W();
-    }
-
-    @Override // uoa
-    public final void T0(float f) {
-        K0();
-        ProfileActivity profileActivity = this.y2;
-        qw8 qw8Var = profileActivity.O;
-        if (qw8Var == null || !profileActivity.s1) {
-            return;
-        }
-        if (profileActivity.z5[0] != null) {
-            profileActivity.z5[0].setTranslationX(qw8Var.a0(8, true));
-        }
-        if (profileActivity.z5[1] != null) {
-            profileActivity.z5[1].setTranslationX(profileActivity.O.a0(9, false));
-        }
-        profileActivity.K1(profileActivity.L6);
-        profileActivity.J3();
-    }
-
-    @Override // uoa
-    public final int c1(int i) {
-        RectF rectF = ProfileActivity.Z6;
-        return i;
-    }
-
-    @Override // uoa
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override // uoa
-    public final boolean h0() {
-        ProfileActivity profileActivity = this.y2;
-        return profileActivity.i1 == profileActivity.getUserConfig().e() && !profileActivity.h1;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x0031, code lost:
-    
-        if (zg7.s1(r6).j5() != false) goto L15;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:16:0x003e  */
-    /* JADX WARN: Removed duplicated region for block: B:19:0x0049  */
-    /* JADX WARN: Removed duplicated region for block: B:23:0x0042  */
-    @Override // uoa
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void l1(boolean z) {
-        int i;
-        super.l1(z);
-        ProfileActivity profileActivity = this.y2;
-        if (profileActivity.s1) {
-            if (z) {
-                r1(null);
-            }
-            this.P1 = z;
-            int selectedTab = getSelectedTab() - 8;
-            if (selectedTab >= 0) {
-                boolean z2 = true;
-                if (selectedTab <= 1) {
-                    FrameLayout frameLayout = profileActivity.z5[selectedTab];
-                    if (!z) {
-                        if (selectedTab == 0) {
-                            i = ((e) profileActivity).currentAccount;
-                        }
-                        frameLayout.setVisibility(0);
-                        frameLayout.animate().translationY(!z2 ? ProfileActivity.a7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(j63.h).setUpdateListener(new mt7(this, (byte) 20)).withEndAction(new r88((byte) 3, (Object) frameLayout, z2)).start();
-                    }
-                    z2 = false;
-                    frameLayout.setVisibility(0);
-                    frameLayout.animate().translationY(!z2 ? ProfileActivity.a7 : 0.0f).alpha(z2 ? 0.0f : 1.0f).setDuration(320L).setInterpolator(j63.h).setUpdateListener(new mt7(this, (byte) 20)).withEndAction(new r88((byte) 3, (Object) frameLayout, z2)).start();
-                }
-            }
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
+    @Override // af0, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        ol.d3(new rj8(this, (byte) 13));
+        this.V.I();
     }
 
-    @Override // uoa
-    public final boolean r0() {
-        return this.y2.s1;
+    @Override // af0, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.V.K();
+        fr5 fr5Var = this.a0;
+        if (fr5Var != null) {
+            fr5Var.a();
+            this.a0 = null;
+        }
     }
 
-    @Override // uoa
-    public final boolean s0() {
-        return this.y2.s1;
+    @Override // af0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        fy8 fy8Var;
+        boolean z;
+        float f;
+        int i;
+        float f2;
+        float f3;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ny8 ny8Var = this.d0;
+        boolean z2 = ny8Var != null && ny8Var.getVisibility() == 0 && this.N && this.I > 0.0f;
+        if (z2) {
+            fy8 blurDrawer = this.d0.getBlurDrawer();
+            fy8Var = blurDrawer;
+            z2 = blurDrawer != null;
+        } else {
+            fy8Var = null;
+        }
+        float z3 = ig4.z(1.0f, this.W, this.f0, (1.0f - this.c0) * (this.e0 ? (int) ol.O(3.5f) : 0.0f));
+        dm dmVar = this.e;
+        ImageReceiver imageReceiver = dmVar != null ? dmVar.k : this.a;
+        int i2 = this.L;
+        if (i2 > 0) {
+            this.O.rewind();
+            RectF rectF = ol.P;
+            rectF.set(z3, z3, measuredWidth - z3, measuredHeight - z3);
+            float f4 = i2;
+            this.O.addRoundRect(rectF, f4, f4, Path.Direction.CW);
+            canvas.clipPath(this.O);
+        }
+        canvas.save();
+        float f5 = this.S;
+        float f6 = measuredWidth;
+        float f7 = measuredHeight;
+        canvas.scale(f5, f5, f6 / 2.0f, f7 / 2.0f);
+        if (z2) {
+            measuredHeight = this.H ? Math.min(measuredHeight, measuredWidth) : (int) (f7 - ol.S1(0.0f, this.M / this.J, this.I));
+        }
+        ImageReceiver imageReceiver2 = this.U;
+        if (imageReceiver2 != null) {
+            float f8 = this.T;
+            float f9 = (1.0f - f8) * 1.0f;
+            if (f8 > 0.0f) {
+                float f10 = imageReceiver2.L0;
+                float f11 = imageReceiver2.M0;
+                f = 0.0f;
+                float f12 = imageReceiver2.N0;
+                i = 0;
+                float f13 = imageReceiver2.O0;
+                float alpha = imageReceiver2.getAlpha();
+                float f14 = z3 * 2.0f;
+                z = z2;
+                f3 = f9;
+                this.U.i0(z3, z3, f6 - f14, measuredHeight - f14);
+                this.U.setAlpha(f8);
+                this.U.h(canvas, null);
+                this.U.i0(f10, f11, f12, f13);
+                this.U.setAlpha(alpha);
+            } else {
+                z = z2;
+                f = 0.0f;
+                f3 = f9;
+                i = 0;
+            }
+            f2 = f3;
+        } else {
+            z = z2;
+            f = 0.0f;
+            i = 0;
+            f2 = 1.0f;
+        }
+        if (imageReceiver != null && f2 > f && (this.W < 1.0f || !this.b0)) {
+            float f15 = z3 * 2.0f;
+            imageReceiver.i0(z3, z3, f6 - f15, measuredHeight - f15);
+            float alpha2 = imageReceiver.getAlpha();
+            imageReceiver.setAlpha(alpha2 * f2);
+            if (this.R) {
+                int i3 = imageReceiver.X0[i];
+                if (z) {
+                    imageReceiver.q0(i);
+                }
+                imageReceiver.h(canvas, null);
+                if (z) {
+                    imageReceiver.q0(i3);
+                }
+            }
+            imageReceiver.setAlpha(alpha2);
+        }
+        if (this.W > f && this.b0 && f2 > f) {
+            ImageReceiver imageReceiver3 = this.V;
+            if (imageReceiver3.t() != null) {
+                float f16 = z3 * 2.0f;
+                imageReceiver3.i0(z3, z3, f6 - f16, measuredHeight - f16);
+                imageReceiver3.setAlpha(this.W * f2);
+                imageReceiver3.h(canvas, null);
+            } else {
+                RectF rectF2 = this.P;
+                float f17 = f;
+                rectF2.set(f17, f17, f6, measuredHeight);
+                int i4 = (int) (this.W * f2 * 255.0f);
+                Paint paint = this.Q;
+                paint.setAlpha(i4);
+                float f18 = imageReceiver3.X0[0];
+                canvas.drawRoundRect(rectF2, f18, f18, paint);
+            }
+        }
+        if (z) {
+            float f19 = measuredHeight;
+            canvas.translate(z3, z3 + f19);
+            float f20 = z3 * 2.0f;
+            fy8Var.d(canvas, this, f6 - f20, f19 - f20, true, (this.H || fy8Var.a || this.d0.getRealPosition() == 0) ? 1.0f - this.I : 1.0f, f2);
+        }
+        canvas.restore();
+    }
+
+    public void setAnimateFromImageReceiver(ImageReceiver imageReceiver) {
+        this.U = imageReceiver;
+    }
+
+    public void setAvatarsViewPager(ny8 ny8Var) {
+        this.d0 = ny8Var;
+    }
+
+    public void setCrossfadeProgress(float f) {
+        this.T = f;
+        invalidate();
+    }
+
+    public void setForegroundAlpha(float f) {
+        this.W = f;
+        invalidate();
+    }
+
+    public void setForegroundImageDrawable(fr5 fr5Var) {
+        if (fr5Var != null) {
+            this.V.g0(fr5Var.d);
+        }
+        fr5 fr5Var2 = this.a0;
+        if (fr5Var2 != null) {
+            fr5Var2.a();
+            this.a0 = null;
+        }
+        this.a0 = fr5Var;
+    }
+
+    public void setHasStories(boolean z) {
+        if (this.e0 == z) {
+            return;
+        }
+        this.e0 = z;
+        invalidate();
+    }
+
+    public void setProgressToExpand(float f) {
+        if (this.c0 == f) {
+            return;
+        }
+        this.c0 = f;
+        invalidate();
+    }
+
+    public void setProgressToStoriesInsets(float f) {
+        if (f == this.f0) {
+            return;
+        }
+        this.f0 = f;
+        invalidate();
+    }
+
+    @Override // af0
+    public void setRoundRadius(int i) {
+        super.setRoundRadius(i);
+        this.V.q0(i);
+    }
+
+    public void setRoundRadiusCollapse(int i) {
+        int i2 = this.K;
+        this.K = i;
+        if (i2 != i) {
+            super.invalidate();
+        }
+    }
+
+    public void setRoundRadiusForExpand(int i) {
+        if (!this.N) {
+            setRoundRadius(i);
+        } else {
+            this.L = i;
+            setRoundRadius(i);
+        }
+    }
+
+    public final void v(int i) {
+        this.M = i;
+        this.N = true;
+    }
+
+    public final void w(cr5 cr5Var, String str, Drawable drawable) {
+        this.V.c0(cr5Var, str, drawable, 0L, null, null, 0);
+        fr5 fr5Var = this.a0;
+        if (fr5Var != null) {
+            fr5Var.a();
+            this.a0 = null;
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(Rect rect) {
+        super.invalidate(rect);
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
+        }
+    }
+
+    @Override // android.view.View
+    public final void invalidate(int i, int i2, int i3, int i4) {
+        super.invalidate(i, i2, i3, i4);
+        Runnable runnable = this.g0;
+        if (runnable != null) {
+            runnable.run();
+        }
     }
 }

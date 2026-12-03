@@ -19,7 +19,7 @@ import android.os.Build;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class um0 {
     public final qm0 a;
@@ -155,7 +155,7 @@ public final class um0 {
         if (renderNode.hasDisplayList()) {
             Matrix matrix = this.p;
             matrix.postTranslate(-0.0f, -0.0f);
-            this.h.setAlpha(es7.d4);
+            this.h.setAlpha(ds7.d4);
             canvas.saveLayer(null, this.h);
             canvas.concat(matrix);
             if (z) {
@@ -220,10 +220,10 @@ public final class um0 {
         boolean z = this.e;
         Paint paint = z ? this.g : null;
         if (c != null && z) {
-            c.setAlpha((int) jg4.z(1.0f, this.f, 255.0f, 1.0f));
+            c.setAlpha((int) ig4.z(1.0f, this.f, 255.0f, 1.0f));
         }
         if (paint != null) {
-            paint.setAlpha(es7.d4);
+            paint.setAlpha(ds7.d4);
         }
         Paint[] paintArr = this.s;
         if (paintArr == null) {

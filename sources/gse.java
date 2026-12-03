@@ -1,19 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class gse implements xv7 {
-    public static final gse a = new gse();
+public final class gse extends zte {
+    public final int e;
+    public final int f;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)));
+    public gse(byte[] bArr, int i, int i2) {
+        super(bArr);
+        zte.l(i, i + i2, bArr.length);
+        this.e = i;
+        this.f = i2;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // zte
+    public final byte h(int i) {
+        int i2 = this.f;
+        if (((i2 - (i + 1)) | i) >= 0) {
+            return this.b[this.e + i];
         }
-        throw null;
+        if (i < 0) {
+            StringBuilder sb = new StringBuilder(22);
+            sb.append("Index < 0: ");
+            sb.append(i);
+            throw new ArrayIndexOutOfBoundsException(sb.toString());
+        }
+        StringBuilder sb2 = new StringBuilder(40);
+        sb2.append("Index > length: ");
+        sb2.append(i);
+        sb2.append(", ");
+        sb2.append(i2);
+        throw new ArrayIndexOutOfBoundsException(sb2.toString());
+    }
+
+    @Override // zte
+    public final int i() {
+        return this.f;
+    }
+
+    @Override // zte
+    public final byte k(int i) {
+        return this.b[this.e + i];
+    }
+
+    @Override // zte
+    public final int m() {
+        return this.e;
     }
 }

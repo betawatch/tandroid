@@ -1,37 +1,11 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class ag7 extends z71 {
-    public final /* synthetic */ zg7 e;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ag7(zg7 zg7Var) {
-        super(3600000);
-        this.e = zg7Var;
-    }
-
-    @Override // z71
-    public final void e(int i, Object obj, jic jicVar) {
-        pj7.a0(i).a.c(new en3(i, jicVar, (byte) 28));
-    }
-
-    @Override // z71
-    public final void f(int i, Object obj, long j, y71 y71Var) {
-        TL_account.getWebBrowserSettings getwebbrowsersettings = new TL_account.getWebBrowserSettings();
-        getwebbrowsersettings.hash = j;
-        this.e.getConnectionsManager().sendRequestTyped(getwebbrowsersettings, new pc((byte) 0), new zw4((Object) y71Var, (byte) 21));
-    }
-
-    @Override // z71
-    public final void g(int i, Object obj, Object obj2) {
-        pj7.a0(i).a.c(new en3(i, (TL_account.TL_webBrowserSettings) obj2, (byte) 29));
-    }
-
-    @Override // z71
-    public final boolean j(Object obj) {
-        return false;
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class ag7 {
+    public boolean a;
+    public final ArrayList b = new ArrayList();
+    public int c;
 }

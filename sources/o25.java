@@ -1,108 +1,18 @@
 // default package
 
-import android.graphics.RectF;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class o25 {
-    public final ArrayList a = new ArrayList();
-    public int b;
+    public static final o25 c = new o25(false, Float.POSITIVE_INFINITY);
+    public final float a;
+    public final boolean b;
 
-    public final RectF a(float f, float f2, float f3, float f4) {
-        RectF rectF;
-        int i = this.b;
-        ArrayList arrayList = this.a;
-        if (i < arrayList.size()) {
-            rectF = (RectF) arrayList.get(this.b);
-            rectF.set(f, f2, f3, f4);
-        } else {
-            rectF = new RectF(f, f2, f3, f4);
-            arrayList.add(rectF);
+    public o25(boolean z, float f) {
+        if (Float.isNaN(f) || f < 0.0f) {
+            nf6.i("distance must be >= 0");
+            throw null;
         }
-        this.b++;
-        return rectF;
-    }
-
-    public final void b(float f, float f2, float f3) {
-        int i = 0;
-        while (i < this.b) {
-            RectF rectF = (RectF) this.a.get(i);
-            float f4 = rectF.right;
-            if (f4 > 0.0f) {
-                float f5 = rectF.bottom;
-                if (f5 > f) {
-                    float f6 = rectF.left;
-                    if (f6 < f2) {
-                        float f7 = rectF.top;
-                        if (f7 < f3) {
-                            if (f6 < 0.0f) {
-                                rectF.left = 0.0f;
-                            }
-                            if (f7 < f) {
-                                rectF.top = f;
-                            }
-                            if (f4 > f2) {
-                                rectF.right = f2;
-                            }
-                            if (f5 > f3) {
-                                rectF.bottom = f3;
-                            }
-                            i++;
-                        }
-                    }
-                }
-            }
-            d(i);
-        }
-    }
-
-    public final RectF c(int i) {
-        if (i >= 0 && i < this.b) {
-            return (RectF) this.a.get(i);
-        }
-        of6.g(this.b, dn9.m(i, "index=", ", size="));
-        return null;
-    }
-
-    public final void d(int i) {
-        int i2;
-        if (i < 0 || i >= (i2 = this.b)) {
-            of6.g(this.b, dn9.m(i, "index=", ", size="));
-            return;
-        }
-        int i3 = i2 - 1;
-        ArrayList arrayList = this.a;
-        RectF rectF = (RectF) arrayList.get(i);
-        if (i != i3) {
-            arrayList.set(i, (RectF) arrayList.get(i3));
-            arrayList.set(i3, rectF);
-        }
-        this.b = i3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof o25) {
-            o25 o25Var = (o25) obj;
-            if (this.b == o25Var.b) {
-                for (int i = 0; i < this.b; i++) {
-                    if (((RectF) this.a.get(i)).equals(o25Var.a.get(i))) {
-                    }
-                }
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        int i = 1;
-        for (int i2 = 0; i2 < this.b; i2++) {
-            i = (i * 31) + ((RectF) this.a.get(i2)).hashCode();
-        }
-        return i;
+        this.a = f;
+        this.b = z;
     }
 }

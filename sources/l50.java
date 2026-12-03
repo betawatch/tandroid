@@ -4,7 +4,7 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import java.util.Random;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class l50 {
     public float f;
@@ -38,7 +38,7 @@ public final class l50 {
     }
 
     public final void a(float f, float f2, float f3, int i, Canvas canvas) {
-        if (gc6.e(32)) {
+        if (fc6.e(32)) {
             Paint paint = this.h;
             paint.setColor(i);
             paint.setAlpha((int) (this.n * f3));
@@ -50,7 +50,7 @@ public final class l50 {
         float[] fArr;
         float f3;
         int[] iArr;
-        if (gc6.e(32)) {
+        if (fc6.e(32)) {
             int i = 0;
             int i2 = 0;
             while (true) {
@@ -144,22 +144,22 @@ public final class l50 {
             nj2Var4.a(f, f2, canvas, paint);
             canvas.restore();
             canvas.rotate(60.0f, f, f2);
-            float A = jg4.A(1.0f, this.f, 0.04f, 1.0f);
+            float A = ig4.A(1.0f, this.f, 0.04f, 1.0f);
             canvas.scale(A, A, f, f2);
             nj2VarArr[z3 ? 1 : 0].a(f, f2, canvas, paint);
             canvas.restore();
         }
     }
 
-    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, stb stbVar) {
-        if (gc6.e(32)) {
+    public final void c(Canvas canvas, float f, float f2, boolean z, float f3, rtb rtbVar) {
+        if (fc6.e(32)) {
             byte b = this.n;
             Paint paint = this.h;
             if (z) {
-                paint.setColor(xtb.v0(xtb.Ec, stbVar));
+                paint.setColor(wtb.v0(wtb.Ec, rtbVar));
                 paint.setAlpha((int) (b * f3));
             } else {
-                paint.setColor(xtb.v0(xtb.Ze, stbVar));
+                paint.setColor(wtb.v0(wtb.Ze, rtbVar));
                 paint.setAlpha((int) (b * f3));
             }
             b(canvas, f, f2);
@@ -170,7 +170,7 @@ public final class l50 {
         float[] fArr2;
         float[] fArr3;
         float[] fArr4;
-        if (gc6.e(32)) {
+        if (fc6.e(32)) {
             int i = 0;
             boolean z2 = fArr != null && fArr[6] == 0.0f;
             float f = fArr == null ? 0.0f : fArr[6];
@@ -201,7 +201,7 @@ public final class l50 {
                 }
                 float f5 = f4 / 6.0f;
                 if (f5 > 0.52f) {
-                    f3 = ny6.B(f5, 0.4f, f2, f3);
+                    f3 = my6.B(f5, 0.4f, f2, f3);
                 }
             }
             while (true) {

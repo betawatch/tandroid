@@ -5,9 +5,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class rq1 implements dc9 {
+public final class rq1 implements cc9 {
     public final /* synthetic */ bw1 a;
 
     public rq1(bw1 bw1Var) {
@@ -16,7 +16,7 @@ public final class rq1 implements dc9 {
 
     /* JADX WARN: Removed duplicated region for block: B:34:0x008c  */
     /* JADX WARN: Removed duplicated region for block: B:43:0x007b  */
-    @Override // dc9
+    @Override // cc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -34,7 +34,7 @@ public final class rq1 implements dc9 {
                 bw1Var.R4 = true;
                 if (view instanceof em1) {
                     em1 em1Var = (em1) view;
-                    t87 messageObject = em1Var.getMessageObject();
+                    s87 messageObject = em1Var.getMessageObject();
                     if (messageObject != null) {
                         if (!(messageObject.k.action instanceof TLRPC.TL_messageActionSetMessagesTTL) && em1Var.getMessageObject().D != 21 && !em1Var.getMessageObject().W4() && em1Var.getMessageObject().D != 30) {
                             z2 = false;
@@ -73,11 +73,11 @@ public final class rq1 implements dc9 {
         return false;
     }
 
-    @Override // dc9
+    @Override // cc9
     public final void g() {
     }
 
-    @Override // dc9
+    @Override // cc9
     public final void l(float f) {
     }
 }

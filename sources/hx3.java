@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.ViewParent;
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class hx3 extends WebView {
     public final /* synthetic */ byte a;
@@ -29,10 +29,10 @@ public final class hx3 extends WebView {
             case 1:
                 super.draw(canvas);
                 ViewParent parent = getParent();
-                qh8 qh8Var = (qh8) this.c;
-                if (parent != qh8Var && qh8Var.h.getVisibility() == 0) {
+                ph8 ph8Var = (ph8) this.c;
+                if (parent != ph8Var && ph8Var.h.getVisibility() == 0) {
                     canvas.drawColor(-16777216);
-                    qh8Var.j(canvas, getWidth(), getHeight());
+                    ph8Var.j(canvas, getWidth(), getHeight());
                     break;
                 }
                 break;

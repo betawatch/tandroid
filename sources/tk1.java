@@ -2,47 +2,47 @@
 
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tk1 extends rp5 implements sk1 {
+public final class tk1 extends qp5 implements sk1 {
     public final String b;
     public final int c;
     public final int d;
     public final long e;
     public final long f;
-    public final rp5[] g;
+    public final qp5[] g;
 
-    public tk1(String str, int i, int i2, long j, long j2, rp5[] rp5VarArr) {
+    public tk1(String str, int i, int i2, long j, long j2, qp5[] qp5VarArr) {
         super("CHAP");
         String str2;
-        w2f.f(i <= i2);
+        v2f.f(i <= i2);
         this.b = str;
         this.c = i;
         this.d = i2;
-        int length = rp5VarArr.length;
+        int length = qp5VarArr.length;
         int i3 = 0;
         while (true) {
             if (i3 >= length) {
                 str2 = null;
                 break;
             }
-            rp5 rp5Var = rp5VarArr[i3];
-            if (rp5Var instanceof hrb) {
-                hrb hrbVar = (hrb) rp5Var;
-                js5 js5Var = hrbVar.c;
-                if (hrbVar.a.equals("TIT2") && !js5Var.isEmpty()) {
-                    str2 = (String) js5Var.get(0);
+            qp5 qp5Var = qp5VarArr[i3];
+            if (qp5Var instanceof grb) {
+                grb grbVar = (grb) qp5Var;
+                is5 is5Var = grbVar.c;
+                if (grbVar.a.equals("TIT2") && !is5Var.isEmpty()) {
+                    str2 = (String) is5Var.get(0);
                     break;
                 }
             }
             i3++;
         }
         if (str2 != null) {
-            new u26(null, str2);
+            new t26(null, str2);
         }
         this.e = j;
         this.f = j2;
-        this.g = rp5VarArr;
+        this.g = qp5VarArr;
     }
 
     public final boolean equals(Object obj) {

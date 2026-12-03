@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class d74 implements Runnable, Comparable, fr3 {
     private volatile Object _heap;
@@ -11,17 +11,17 @@ public abstract class d74 implements Runnable, Comparable, fr3 {
         this.a = j;
     }
 
-    public final bxb b() {
+    public final axb b() {
         Object obj = this._heap;
-        if (obj instanceof bxb) {
-            return (bxb) obj;
+        if (obj instanceof axb) {
+            return (axb) obj;
         }
         return null;
     }
 
     public final int c(long j, e74 e74Var, f74 f74Var) {
         synchronized (this) {
-            if (this._heap == lkd.a) {
+            if (this._heap == kkd.a) {
                 return 2;
             }
             synchronized (e74Var) {
@@ -64,10 +64,10 @@ public abstract class d74 implements Runnable, Comparable, fr3 {
     }
 
     public final void d(e74 e74Var) {
-        if (this._heap != lkd.a) {
+        if (this._heap != kkd.a) {
             this._heap = e74Var;
         } else {
-            of6.i("Failed requirement.");
+            nf6.i("Failed requirement.");
         }
     }
 
@@ -75,15 +75,15 @@ public abstract class d74 implements Runnable, Comparable, fr3 {
     public final void dispose() {
         synchronized (this) {
             Object obj = this._heap;
-            iu5 iu5Var = lkd.a;
-            if (obj == iu5Var) {
+            hu5 hu5Var = kkd.a;
+            if (obj == hu5Var) {
                 return;
             }
             e74 e74Var = obj instanceof e74 ? (e74) obj : null;
             if (e74Var != null) {
                 e74Var.c(this);
             }
-            this._heap = iu5Var;
+            this._heap = hu5Var;
         }
     }
 

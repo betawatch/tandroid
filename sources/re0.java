@@ -3,28 +3,28 @@
 import android.graphics.Bitmap;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class re0 implements ue0 {
     public final /* synthetic */ ve0 a;
-    public final /* synthetic */ kzd[] b;
+    public final /* synthetic */ jzd[] b;
     public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ gv5[] d;
+    public final /* synthetic */ fv5[] d;
 
-    public /* synthetic */ re0(ve0 ve0Var, kzd[] kzdVarArr, Runnable[] runnableArr, gv5[] gv5VarArr) {
+    public /* synthetic */ re0(ve0 ve0Var, jzd[] jzdVarArr, Runnable[] runnableArr, fv5[] fv5VarArr) {
         this.a = ve0Var;
-        this.b = kzdVarArr;
+        this.b = jzdVarArr;
         this.c = runnableArr;
-        this.d = gv5VarArr;
+        this.d = fv5VarArr;
     }
 
     @Override // ue0
     public final void dispose() {
         ve0 ve0Var = this.a;
-        kzd[] kzdVarArr = this.b;
+        jzd[] jzdVarArr = this.b;
         Runnable[] runnableArr = this.c;
-        gv5[] gv5VarArr = this.d;
-        kzdVarArr[0] = null;
+        fv5[] fv5VarArr = this.d;
+        jzdVarArr[0] = null;
         if (ve0Var.e.contains(runnableArr)) {
             uq3 uq3Var = Utilities.e;
             uq3Var.getClass();
@@ -33,9 +33,9 @@ public final /* synthetic */ class re0 implements ue0 {
             }
             ve0Var.e.remove(runnableArr);
         }
-        for (gv5 gv5Var : gv5VarArr) {
-            Bitmap bitmap = (Bitmap) ve0Var.b.remove(gv5Var);
-            ve0Var.c.remove(gv5Var);
+        for (fv5 fv5Var : fv5VarArr) {
+            Bitmap bitmap = (Bitmap) ve0Var.b.remove(fv5Var);
+            ve0Var.c.remove(fv5Var);
             if (bitmap != null) {
                 bitmap.recycle();
             }

@@ -4,7 +4,7 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class tr1 implements de2 {
     public final /* synthetic */ bw1 a;
@@ -39,7 +39,7 @@ public final class tr1 implements de2 {
         if (bw1Var.c() != 0) {
             bundle.putLong("topic_id", bw1Var.c());
         }
-        bw1Var.presentFragment(new j09(bundle, bw1Var.Da));
+        bw1Var.presentFragment(new i09(bundle, bw1Var.Da));
     }
 
     @Override // de2
@@ -47,10 +47,10 @@ public final class tr1 implements de2 {
         int i;
         bw1 bw1Var = this.a;
         i = ((e) bw1Var).currentAccount;
-        SharedPreferences sharedPreferences = zg7.s1(i).X3;
-        boolean z = sharedPreferences.getBoolean("sound_enabled_" + fu7.p(bw1Var.l6, bw1Var.c(), false), true);
+        SharedPreferences sharedPreferences = yg7.s1(i).X3;
+        boolean z = sharedPreferences.getBoolean("sound_enabled_" + eu7.p(bw1Var.l6, bw1Var.c(), false), true);
         boolean z2 = !z;
-        sharedPreferences.edit().putBoolean("sound_enabled_" + fu7.p(bw1Var.l6, bw1Var.c(), false), z2).apply();
+        sharedPreferences.edit().putBoolean("sound_enabled_" + eu7.p(bw1Var.l6, bw1Var.c(), false), z2).apply();
         if (b41.a(bw1Var)) {
             b41.S(z ? 1 : 0, bw1Var.getResourceProvider(), bw1Var).j();
         }

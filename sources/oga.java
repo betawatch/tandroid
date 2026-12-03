@@ -1,89 +1,80 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import java.util.AbstractSet;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class oga {
-    public final nha a;
-    public final nha b;
+public final class oga extends AbstractSet {
+    public final /* synthetic */ us5 a;
+    public final /* synthetic */ us5 b;
 
-    public oga(nha nhaVar, nha nhaVar2) {
-        nhaVar.getClass();
-        nhaVar2.getClass();
-        this.a = nhaVar;
-        this.b = nhaVar2;
+    public oga(us5 us5Var, us5 us5Var2) {
+        this.a = us5Var;
+        this.b = us5Var2;
     }
 
-    public final double a() {
-        Double d = this.a.d();
-        if (d != null) {
-            double doubleValue = d.doubleValue();
-            if (0.0d <= doubleValue && doubleValue <= 1.0d) {
-                return doubleValue;
-            }
-        }
-        Double d2 = this.b.d();
-        if (d2 != null) {
-            double doubleValue2 = d2.doubleValue();
-            if (0.0d <= doubleValue2 && doubleValue2 <= 1.0d) {
-                return doubleValue2;
-            }
-        }
-        return 1.0d;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean add(Object obj) {
+        throw new UnsupportedOperationException();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x004a, code lost:
-    
-        if (r5.b.a(r0) != r4) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x004c, code lost:
-    
-        return r4;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0040, code lost:
-    
-        if (r5.a.a(r0) != r4) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:20:0x0035  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0022  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object b(xy2 xy2Var) {
-        nga ngaVar;
-        int i;
-        if (xy2Var instanceof nga) {
-            ngaVar = (nga) xy2Var;
-            int i2 = ngaVar.c;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                ngaVar.c = i2 - TLObject.FLAG_31;
-                Object obj = ngaVar.a;
-                i = ngaVar.c;
-                sz2 sz2Var = sz2.a;
-                if (i != 0) {
-                    k4f.b(obj);
-                    ngaVar.c = 1;
-                } else {
-                    if (i != 1) {
-                        if (i == 2) {
-                            k4f.b(obj);
-                            return gfc.a;
-                        }
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
-                        return null;
-                    }
-                    k4f.b(obj);
-                }
-                ngaVar.c = 2;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean addAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        return this.a.contains(obj) && this.b.contains(obj);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean containsAll(Collection collection) {
+        return this.a.containsAll(collection) && this.b.containsAll(collection);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return Collections.disjoint(this.b, this.a);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        return new iy5(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        Iterator it = this.a.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            if (this.b.contains(it.next())) {
+                i++;
             }
         }
-        ngaVar = new nga(this, xy2Var);
-        Object obj2 = ngaVar.a;
-        i = ngaVar.c;
-        sz2 sz2Var2 = sz2.a;
-        if (i != 0) {
-        }
-        ngaVar.c = 2;
+        return i;
     }
 }

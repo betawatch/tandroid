@@ -1,33 +1,38 @@
 // default package
 
-import java.util.Locale;
-import org.telegram.SQLite.SQLiteDatabase;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class cv6 implements Runnable {
-    public final /* synthetic */ hw6 a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ byte c;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ dw6 b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ String d;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ cv6(hw6 hw6Var, long j, int i) {
-        this.a = hw6Var;
-        this.b = j;
-        this.c = i;
+    public /* synthetic */ cv6(dw6 dw6Var, ArrayList arrayList, String str, byte b) {
+        this.a = b;
+        this.b = dw6Var;
+        this.c = arrayList;
+        this.d = str;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        hw6 hw6Var = this.a;
-        long j = this.b;
-        byte b = this.c;
-        try {
-            SQLiteDatabase sQLiteDatabase = hw6Var.getMessagesStorage().b;
-            Locale locale = Locale.US;
-            sQLiteDatabase.executeFast("DELETE FROM chat_hints WHERE did = " + j + " AND type = " + ((int) b)).stepThis().dispose();
-        } catch (Exception e) {
-            ve4.g(e, true);
+        byte b = this.a;
+        String str = this.d;
+        ArrayList arrayList = this.c;
+        dw6 dw6Var = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new cv6(dw6Var, arrayList, str, (byte) 2));
+                break;
+            case 1:
+                dw6Var.b(str, arrayList);
+                break;
+            default:
+                dw6Var.b(str, arrayList);
+                break;
         }
     }
 }

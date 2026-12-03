@@ -9,98 +9,98 @@ import java.util.Iterator;
 import java.util.List;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ie3 implements r37 {
+public final class ie3 implements q37 {
     public final rn2 a;
-    public final n17 b;
-    public mpf c;
+    public final m17 b;
+    public lpf c;
 
     public ie3(Context context, cd3 cd3Var) {
-        n17 n17Var = new n17(context, (byte) 20);
-        mpf mpfVar = new mpf((byte) 17);
-        this.b = n17Var;
-        this.c = mpfVar;
-        rn2 rn2Var = new rn2(cd3Var, mpfVar);
+        m17 m17Var = new m17(context, (byte) 20);
+        lpf lpfVar = new lpf((byte) 17);
+        this.b = m17Var;
+        this.c = lpfVar;
+        rn2 rn2Var = new rn2(cd3Var, lpfVar);
         this.a = rn2Var;
-        if (n17Var != ((n17) rn2Var.e)) {
-            rn2Var.e = n17Var;
+        if (m17Var != ((m17) rn2Var.e)) {
+            rn2Var.e = m17Var;
             ((HashMap) rn2Var.c).clear();
             ((HashMap) rn2Var.d).clear();
         }
     }
 
-    public static r37 e(Class cls, n17 n17Var) {
+    public static q37 e(Class cls, m17 m17Var) {
         try {
-            return (r37) cls.getConstructor(e93.class).newInstance(n17Var);
+            return (q37) cls.getConstructor(e93.class).newInstance(m17Var);
         } catch (Exception e) {
-            cqa.k(e);
+            bqa.k(e);
             return null;
         }
     }
 
-    @Override // r37
-    public final r37 a() {
+    @Override // q37
+    public final q37 a() {
         rn2 rn2Var = this.a;
         synchronized (((cd3) rn2Var.b)) {
         }
         Iterator it = ((HashMap) rn2Var.d).values().iterator();
         while (it.hasNext()) {
-            ((r37) it.next()).a();
+            ((q37) it.next()).a();
         }
         return this;
     }
 
-    @Override // r37
-    public final r37 b() {
+    @Override // q37
+    public final q37 b() {
         synchronized (((cd3) this.a.b)) {
         }
         return this;
     }
 
-    @Override // r37
-    public final r37 c(mpf mpfVar) {
-        this.c = mpfVar;
+    @Override // q37
+    public final q37 c(lpf lpfVar) {
+        this.c = lpfVar;
         rn2 rn2Var = this.a;
-        rn2Var.f = mpfVar;
+        rn2Var.f = lpfVar;
         cd3 cd3Var = (cd3) rn2Var.b;
         synchronized (cd3Var) {
-            cd3Var.b = mpfVar;
+            cd3Var.b = lpfVar;
         }
         Iterator it = ((HashMap) rn2Var.d).values().iterator();
         while (it.hasNext()) {
-            ((r37) it.next()).c(mpfVar);
+            ((q37) it.next()).c(lpfVar);
         }
         return this;
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    @Override // r37
-    public final ph0 d(cx6 cx6Var) {
+    @Override // q37
+    public final ph0 d(bx6 bx6Var) {
         Uri uri;
         boolean z;
         int i;
         long j;
         Uri uri2;
         String str;
-        ow6 ow6Var;
+        nw6 nw6Var;
         String str2;
-        tw6 tw6Var;
-        cx6 cx6Var2 = cx6Var;
-        cx6Var2.b.getClass();
-        String scheme = cx6Var2.b.a.getScheme();
+        sw6 sw6Var;
+        bx6 bx6Var2 = bx6Var;
+        bx6Var2.b.getClass();
+        String scheme = bx6Var2.b.a.getScheme();
         if (scheme != null && scheme.equals("ssai")) {
             throw null;
         }
-        boolean equals = Objects.equals(cx6Var2.b.b, "application/x-image-uri");
-        xw6 xw6Var = cx6Var2.b;
+        boolean equals = Objects.equals(bx6Var2.b.b, "application/x-image-uri");
+        ww6 ww6Var = bx6Var2.b;
         if (equals) {
-            long j2 = xw6Var.h;
-            String str3 = hic.a;
+            long j2 = ww6Var.h;
+            String str3 = gic.a;
             throw null;
         }
-        int M = hic.M(xw6Var.a, xw6Var.b);
-        if (cx6Var2.b.h != -9223372036854775807L) {
+        int M = gic.M(ww6Var.a, ww6Var.b);
+        if (bx6Var2.b.h != -9223372036854775807L) {
             cd3 cd3Var = (cd3) this.a.b;
             synchronized (cd3Var) {
                 cd3Var.c = true;
@@ -110,78 +110,78 @@ public final class ie3 implements r37 {
         try {
             rn2 rn2Var = this.a;
             HashMap hashMap = (HashMap) rn2Var.d;
-            r37 r37Var = (r37) hashMap.get(Integer.valueOf(M));
-            if (r37Var == null) {
-                r37Var = (r37) rn2Var.s(M).get();
-                r37Var.c((mpf) rn2Var.f);
-                r37Var.a();
-                r37Var.b();
-                hashMap.put(Integer.valueOf(M), r37Var);
+            q37 q37Var = (q37) hashMap.get(Integer.valueOf(M));
+            if (q37Var == null) {
+                q37Var = (q37) rn2Var.s(M).get();
+                q37Var.c((lpf) rn2Var.f);
+                q37Var.a();
+                q37Var.b();
+                hashMap.put(Integer.valueOf(M), q37Var);
             }
-            vw6 a = cx6Var2.c.a();
-            ww6 ww6Var = cx6Var2.c;
-            if (ww6Var.a == -9223372036854775807L) {
+            uw6 a = bx6Var2.c.a();
+            vw6 vw6Var = bx6Var2.c;
+            if (vw6Var.a == -9223372036854775807L) {
                 a.a = -9223372036854775807L;
             }
-            if (ww6Var.d == -3.4028235E38f) {
+            if (vw6Var.d == -3.4028235E38f) {
                 a.d = -3.4028235E38f;
             }
-            if (ww6Var.e == -3.4028235E38f) {
+            if (vw6Var.e == -3.4028235E38f) {
                 a.e = -3.4028235E38f;
             }
-            if (ww6Var.b == -9223372036854775807L) {
+            if (vw6Var.b == -9223372036854775807L) {
                 a.b = -9223372036854775807L;
             }
-            if (ww6Var.c == -9223372036854775807L) {
+            if (vw6Var.c == -9223372036854775807L) {
                 a.c = -9223372036854775807L;
             }
-            ww6 ww6Var2 = new ww6(a);
-            if (ww6Var2.equals(cx6Var2.c)) {
+            vw6 vw6Var2 = new vw6(a);
+            if (vw6Var2.equals(bx6Var2.c)) {
                 uri = null;
                 z = true;
                 i = 0;
             } else {
-                tw6 tw6Var2 = new tw6();
+                sw6 sw6Var2 = new sw6();
                 List list = Collections.EMPTY_LIST;
-                hs5 hs5Var = js5.b;
-                js5 js5Var = te9.e;
-                yw6 yw6Var = yw6.d;
-                qw6 a2 = cx6Var2.e.a();
-                String str4 = cx6Var2.a;
-                kx6 kx6Var = cx6Var2.d;
-                cx6Var2.c.a();
-                yw6 yw6Var2 = cx6Var2.f;
-                xw6 xw6Var2 = cx6Var2.b;
-                if (xw6Var2 != null) {
-                    String str5 = xw6Var2.f;
-                    String str6 = xw6Var2.b;
-                    Uri uri3 = xw6Var2.a;
-                    list = xw6Var2.e;
-                    js5Var = xw6Var2.g;
+                gs5 gs5Var = is5.b;
+                is5 is5Var = se9.e;
+                xw6 xw6Var = xw6.d;
+                pw6 a2 = bx6Var2.e.a();
+                String str4 = bx6Var2.a;
+                jx6 jx6Var = bx6Var2.d;
+                bx6Var2.c.a();
+                xw6 xw6Var2 = bx6Var2.f;
+                ww6 ww6Var2 = bx6Var2.b;
+                if (ww6Var2 != null) {
+                    String str5 = ww6Var2.f;
+                    String str6 = ww6Var2.b;
+                    Uri uri3 = ww6Var2.a;
+                    list = ww6Var2.e;
+                    is5Var = ww6Var2.g;
                     uri = null;
-                    uw6 uw6Var = xw6Var2.c;
-                    if (uw6Var != null) {
+                    tw6 tw6Var = ww6Var2.c;
+                    if (tw6Var != null) {
                         i = 0;
-                        tw6 tw6Var3 = new tw6();
+                        sw6 sw6Var3 = new sw6();
                         z = true;
-                        tw6Var3.a = uw6Var.a;
-                        tw6Var3.b = uw6Var.b;
-                        tw6Var3.c = uw6Var.c;
-                        tw6Var3.d = uw6Var.d;
-                        tw6Var3.e = uw6Var.e;
-                        tw6Var3.f = uw6Var.f;
-                        tw6Var3.g = uw6Var.g;
-                        tw6Var3.h = uw6Var.h;
-                        tw6Var = tw6Var3;
+                        sw6Var3.a = tw6Var.a;
+                        sw6Var3.b = tw6Var.b;
+                        sw6Var3.c = tw6Var.c;
+                        sw6Var3.d = tw6Var.d;
+                        sw6Var3.e = tw6Var.e;
+                        sw6Var3.f = tw6Var.f;
+                        sw6Var3.g = tw6Var.g;
+                        sw6Var3.h = tw6Var.h;
+                        sw6Var = sw6Var3;
                     } else {
                         z = true;
                         i = 0;
-                        tw6Var = new tw6();
+                        sw6Var = new sw6();
                     }
-                    ow6 ow6Var2 = xw6Var2.d;
-                    j = xw6Var2.h;
-                    tw6Var2 = tw6Var;
-                    ow6Var = ow6Var2;
+                    nw6 nw6Var2 = ww6Var2.d;
+                    j = ww6Var2.h;
+                    sw6Var2 = sw6Var;
+                    nw6Var = nw6Var2;
                     str = str6;
                     uri2 = uri3;
                     str2 = str5;
@@ -192,87 +192,87 @@ public final class ie3 implements r37 {
                     j = -9223372036854775807L;
                     uri2 = null;
                     str = null;
-                    ow6Var = null;
+                    nw6Var = null;
                     str2 = null;
                 }
                 List list2 = list;
-                js5 js5Var2 = js5Var;
-                vw6 a3 = ww6Var2.a();
-                w2f.p((tw6Var2.b == null || tw6Var2.a != null) ? z : i);
-                xw6 xw6Var3 = uri2 != null ? new xw6(uri2, str, tw6Var2.a != null ? new uw6(tw6Var2) : uri, ow6Var, list2, str2, js5Var2, j) : uri;
+                is5 is5Var2 = is5Var;
+                uw6 a3 = vw6Var2.a();
+                v2f.p((sw6Var2.b == null || sw6Var2.a != null) ? z : i);
+                ww6 ww6Var3 = uri2 != null ? new ww6(uri2, str, sw6Var2.a != null ? new tw6(sw6Var2) : uri, nw6Var, list2, str2, is5Var2, j) : uri;
                 if (str4 == null) {
                     str4 = "";
                 }
                 String str7 = str4;
-                sw6 sw6Var = new sw6(a2);
-                ww6 ww6Var3 = new ww6(a3);
-                if (kx6Var == null) {
-                    kx6Var = kx6.M;
+                rw6 rw6Var = new rw6(a2);
+                vw6 vw6Var3 = new vw6(a3);
+                if (jx6Var == null) {
+                    jx6Var = jx6.M;
                 }
-                cx6Var2 = new cx6(str7, sw6Var, xw6Var3, ww6Var3, kx6Var, yw6Var2);
+                bx6Var2 = new bx6(str7, rw6Var, ww6Var3, vw6Var3, jx6Var, xw6Var2);
             }
-            ph0 d = r37Var.d(cx6Var2);
-            js5 js5Var3 = cx6Var2.b.g;
-            if (!js5Var3.isEmpty()) {
-                ph0[] ph0VarArr = new ph0[js5Var3.size() + 1];
+            ph0 d = q37Var.d(bx6Var2);
+            is5 is5Var3 = bx6Var2.b.g;
+            if (!is5Var3.isEmpty()) {
+                ph0[] ph0VarArr = new ph0[is5Var3.size() + 1];
                 ph0VarArr[i] = d;
-                for (int i2 = i; i2 < js5Var3.size(); i2++) {
-                    cr4 cr4Var = new cr4();
-                    cr4Var.s = jk7.n(((bx6) js5Var3.get(i2)).b);
-                    cr4Var.d = ((bx6) js5Var3.get(i2)).c;
-                    cr4Var.e = ((bx6) js5Var3.get(i2)).d;
-                    cr4Var.f = ((bx6) js5Var3.get(i2)).e;
-                    cr4Var.b = ((bx6) js5Var3.get(i2)).f;
-                    cr4Var.a = ((bx6) js5Var3.get(i2)).g;
-                    dr4 dr4Var = new dr4(cr4Var);
-                    e92 e92Var = new e92((Object) this, (Object) dr4Var, (byte) 22);
-                    n17 n17Var = this.b;
-                    i48 i48Var = new i48(e92Var, (byte) 21);
-                    o17 o17Var = new o17();
-                    rdf rdfVar = new rdf((byte) 17);
-                    if (this.c.k(dr4Var)) {
-                        cr4 a4 = dr4Var.a();
-                        a4.s = jk7.n("application/x-media3-cues");
-                        a4.k = dr4Var.t;
-                        a4.T = this.c.B(dr4Var);
-                        dr4Var = new dr4(a4);
+                for (int i2 = i; i2 < is5Var3.size(); i2++) {
+                    br4 br4Var = new br4();
+                    br4Var.s = ik7.n(((ax6) is5Var3.get(i2)).b);
+                    br4Var.d = ((ax6) is5Var3.get(i2)).c;
+                    br4Var.e = ((ax6) is5Var3.get(i2)).d;
+                    br4Var.f = ((ax6) is5Var3.get(i2)).e;
+                    br4Var.b = ((ax6) is5Var3.get(i2)).f;
+                    br4Var.a = ((ax6) is5Var3.get(i2)).g;
+                    cr4 cr4Var = new cr4(br4Var);
+                    e92 e92Var = new e92((Object) this, (Object) cr4Var, (byte) 22);
+                    m17 m17Var = this.b;
+                    h48 h48Var = new h48(e92Var, (byte) 21);
+                    n17 n17Var = new n17();
+                    qdf qdfVar = new qdf((byte) 17);
+                    if (this.c.k(cr4Var)) {
+                        br4 a4 = cr4Var.a();
+                        a4.s = ik7.n("application/x-media3-cues");
+                        a4.k = cr4Var.t;
+                        a4.T = this.c.B(cr4Var);
+                        cr4Var = new cr4(a4);
                     }
-                    dr4 dr4Var2 = dr4Var;
+                    cr4 cr4Var2 = cr4Var;
                     int i3 = i2 + 1;
-                    String uri4 = ((bx6) js5Var3.get(i2)).a.toString();
-                    qw6 qw6Var = new qw6();
-                    tw6 tw6Var4 = new tw6();
+                    String uri4 = ((ax6) is5Var3.get(i2)).a.toString();
+                    pw6 pw6Var = new pw6();
+                    sw6 sw6Var4 = new sw6();
                     List list3 = Collections.EMPTY_LIST;
-                    hs5 hs5Var2 = js5.b;
-                    te9 te9Var = te9.e;
-                    vw6 vw6Var = new vw6();
-                    yw6 yw6Var3 = yw6.d;
+                    gs5 gs5Var2 = is5.b;
+                    se9 se9Var = se9.e;
+                    uw6 uw6Var = new uw6();
+                    xw6 xw6Var3 = xw6.d;
                     Uri parse = uri4 == null ? uri : Uri.parse(uri4);
-                    w2f.p((tw6Var4.b == null || tw6Var4.a != null) ? z : i);
-                    cx6 cx6Var3 = new cx6("", new sw6(qw6Var), parse != null ? new xw6(parse, null, tw6Var4.a != null ? new uw6(tw6Var4) : uri, null, list3, null, te9Var, -9223372036854775807L) : uri, new ww6(vw6Var), kx6.M, yw6Var3);
-                    cx6Var3.b.getClass();
-                    ph0VarArr[i3] = new o19(cx6Var3, n17Var, i48Var, o17Var.H(cx6Var3), rdfVar, TLObject.FLAG_20, dr4Var2);
+                    v2f.p((sw6Var4.b == null || sw6Var4.a != null) ? z : i);
+                    bx6 bx6Var3 = new bx6("", new rw6(pw6Var), parse != null ? new ww6(parse, null, sw6Var4.a != null ? new tw6(sw6Var4) : uri, null, list3, null, se9Var, -9223372036854775807L) : uri, new vw6(uw6Var), jx6.M, xw6Var3);
+                    bx6Var3.b.getClass();
+                    ph0VarArr[i3] = new n19(bx6Var3, m17Var, h48Var, n17Var.H(bx6Var3), qdfVar, TLObject.FLAG_20, cr4Var2);
                 }
-                d = new g77(ph0VarArr);
+                d = new f77(ph0VarArr);
             }
-            sw6 sw6Var2 = cx6Var2.e;
-            if (sw6Var2.b != 0 || sw6Var2.d != Long.MIN_VALUE || sw6Var2.f) {
+            rw6 rw6Var2 = bx6Var2.e;
+            if (rw6Var2.b != 0 || rw6Var2.d != Long.MIN_VALUE || rw6Var2.f) {
                 dy dyVar = new dy(d);
-                sw6 sw6Var3 = cx6Var2.e;
-                w2f.p(!dyVar.b);
-                dyVar.d = sw6Var3.a();
-                w2f.p(!dyVar.b);
+                rw6 rw6Var3 = bx6Var2.e;
+                v2f.p(!dyVar.b);
+                dyVar.d = rw6Var3.a();
+                v2f.p(!dyVar.b);
                 dyVar.b = z;
                 d = new dl2(dyVar);
             }
-            cx6Var2.b.getClass();
-            if (cx6Var2.b.d == null) {
+            bx6Var2.b.getClass();
+            if (bx6Var2.b.d == null) {
                 return d;
             }
-            bmd.f("DMediaSourceFactory", "Playing media without ads. Configure ad support by calling setAdsLoaderProvider and setAdViewProvider.");
+            amd.f("DMediaSourceFactory", "Playing media without ads. Configure ad support by calling setAdsLoaderProvider and setAdViewProvider.");
             return d;
         } catch (ClassNotFoundException e) {
-            cqa.k(e);
+            bqa.k(e);
             return null;
         }
     }

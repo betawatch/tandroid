@@ -1,7 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class g3f extends mad implements q7f {
-    public static final /* synthetic */ int b = 0;
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class g3f extends c4 {
+    public static final Parcelable.Creator<g3f> CREATOR = new yse((byte) 5);
+    public int a;
+    public boolean b;
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        int i2 = this.a;
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(i2);
+        boolean z = this.b;
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(z ? 1 : 0);
+        v4f.s(parcel, r);
+    }
 }

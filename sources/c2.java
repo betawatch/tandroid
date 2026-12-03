@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class c2 extends pz5 implements wy2, rz2 {
+public abstract class c2 extends oz5 implements wy2, rz2 {
     public final jz2 d;
 
     public c2(jz2 jz2Var, boolean z) {
         super(z);
-        y((bz5) jz2Var.get(kj5.c));
+        y((az5) jz2Var.get(jj5.c));
         this.d = jz2Var.plus(this);
     }
 
-    @Override // pz5
+    @Override // oz5
     public String D() {
         return super.D();
     }
 
-    @Override // pz5
+    @Override // oz5
     public final void G(Object obj) {
         if (!(obj instanceof or2)) {
             Q(obj);
@@ -27,20 +27,20 @@ public abstract class c2 extends pz5 implements wy2, rz2 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public final void R(uz2 uz2Var, c2 c2Var, av4 av4Var) {
+    public final void R(uz2 uz2Var, c2 c2Var, zu4 zu4Var) {
         int ordinal = uz2Var.ordinal();
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         if (ordinal == 0) {
             try {
-                rdc.c(rwe.a(((ng0) av4Var).create(c2Var, this)), gfcVar);
+                qdc.c(qwe.a(((ng0) zu4Var).create(c2Var, this)), ffcVar);
                 return;
             } finally {
-                resumeWith(new rj9(th));
+                resumeWith(new qj9(th));
             }
         }
         if (ordinal != 1) {
             if (ordinal == 2) {
-                rwe.a(((ng0) av4Var).create(c2Var, this)).resumeWith(gfcVar);
+                qwe.a(((ng0) zu4Var).create(c2Var, this)).resumeWith(ffcVar);
                 return;
             }
             if (ordinal != 3) {
@@ -48,15 +48,15 @@ public abstract class c2 extends pz5 implements wy2, rz2 {
             }
             try {
                 jz2 jz2Var = this.d;
-                Object c = xod.c(jz2Var, null);
+                Object c = wod.c(jz2Var, null);
                 try {
-                    rdc.a(2, av4Var);
-                    Object invoke = av4Var.invoke(c2Var, this);
+                    qdc.a(2, zu4Var);
+                    Object invoke = zu4Var.invoke(c2Var, this);
                     if (invoke != sz2.a) {
                         resumeWith(invoke);
                     }
                 } finally {
-                    xod.a(jz2Var, c);
+                    wod.a(jz2Var, c);
                 }
             } catch (Throwable th) {
             }
@@ -73,27 +73,27 @@ public abstract class c2 extends pz5 implements wy2, rz2 {
         return this.d;
     }
 
-    @Override // pz5
+    @Override // oz5
     public final String l() {
         return getClass().getSimpleName().concat(" was cancelled");
     }
 
     @Override // wy2
     public final void resumeWith(Object obj) {
-        Throwable a = sj9.a(obj);
+        Throwable a = rj9.a(obj);
         if (a != null) {
             obj = new or2(a, false);
         }
         Object C = C(obj);
-        if (C == wld.b) {
+        if (C == vld.b) {
             return;
         }
         g(C);
     }
 
-    @Override // pz5
+    @Override // oz5
     public final void x(pr2 pr2Var) {
-        ale.a(this.d, pr2Var);
+        zke.a(this.d, pr2Var);
     }
 
     public void Q(Object obj) {

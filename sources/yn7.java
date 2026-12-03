@@ -1,44 +1,107 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import sun.misc.Unsafe;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class yn7 implements tb1, ruc {
-    public final vb1 a;
-    public final /* synthetic */ zn7 b;
+public final class yn7 extends u9a implements wn7 {
+    public static final /* synthetic */ AtomicReferenceFieldUpdater h = AtomicReferenceFieldUpdater.newUpdater(yn7.class, Object.class, "owner$volatile");
+    public static final /* synthetic */ long i = qx.a.objectFieldOffset(yn7.class.getDeclaredField("owner$volatile"));
+    private volatile /* synthetic */ Object owner$volatile = jmd.a;
 
-    public yn7(zn7 zn7Var, vb1 vb1Var) {
-        this.b = zn7Var;
-        this.a = vb1Var;
+    public final boolean c() {
+        return Math.max(qx.a.getIntVolatile(this, u9a.e), 0) == 0;
     }
 
-    @Override // ruc
-    public final void a(s4a s4aVar, int i) {
-        this.a.a(s4aVar, i);
-    }
-
-    @Override // tb1
-    public final iu5 b(Object obj, cv4 cv4Var) {
-        zn7 zn7Var = this.b;
-        ub1 ub1Var = new ub1(zn7Var, this);
-        iu5 E = this.a.E((gfc) obj, ub1Var);
-        if (E != null) {
-            zn7.h.set(zn7Var, null);
+    public final Object d(wy2 wy2Var) {
+        boolean e = e();
+        ffc ffcVar = ffc.a;
+        if (!e) {
+            vb1 a = a2e.a(qwe.a(wy2Var));
+            try {
+                a(new xn7(this, a));
+                Object q = a.q();
+                sz2 sz2Var = sz2.a;
+                if (q != sz2Var) {
+                    q = ffcVar;
+                }
+                if (q == sz2Var) {
+                    return q;
+                }
+            } catch (Throwable th) {
+                a.z();
+                throw th;
+            }
         }
-        return E;
+        return ffcVar;
     }
 
-    @Override // tb1
-    public final void e(Object obj) {
-        this.a.e(obj);
+    public final boolean e() {
+        yn7 yn7Var;
+        while (true) {
+            Unsafe unsafe = qx.a;
+            long j = u9a.e;
+            int intVolatile = unsafe.getIntVolatile(this, j);
+            if (intVolatile > 1) {
+                while (true) {
+                    Unsafe unsafe2 = qx.a;
+                    long j2 = u9a.e;
+                    int intVolatile2 = unsafe2.getIntVolatile(this, j2);
+                    if (intVolatile2 <= 1) {
+                        yn7Var = this;
+                        break;
+                    }
+                    yn7 yn7Var2 = this;
+                    yn7Var = yn7Var2;
+                    if (!unsafe2.compareAndSwapInt(yn7Var2, j2, intVolatile2, 1)) {
+                        this = yn7Var;
+                    }
+                }
+            } else {
+                yn7Var = this;
+                if (intVolatile <= 0) {
+                    return false;
+                }
+                if (unsafe.compareAndSwapInt(yn7Var, j, intVolatile, intVolatile - 1)) {
+                    unsafe.putObjectVolatile(yn7Var, i, (Object) null);
+                    return true;
+                }
+            }
+            this = yn7Var;
+        }
     }
 
-    @Override // wy2
-    public final jz2 getContext() {
-        return this.a.e;
+    public final void f(Object obj) {
+        while (this.c()) {
+            Unsafe unsafe = qx.a;
+            long j = i;
+            Object objectVolatile = unsafe.getObjectVolatile(this, j);
+            hu5 hu5Var = jmd.a;
+            if (objectVolatile != hu5Var) {
+                if (objectVolatile != obj && obj != null) {
+                    throw new IllegalStateException(("This mutex is locked by " + objectVolatile + ", but " + obj + " is expected").toString());
+                }
+                while (true) {
+                    Unsafe unsafe2 = qx.a;
+                    yn7 yn7Var = this;
+                    if (unsafe2.compareAndSwapObject(yn7Var, i, objectVolatile, hu5Var)) {
+                        yn7Var.b();
+                        return;
+                    } else {
+                        if (unsafe2.getObjectVolatile(yn7Var, j) != objectVolatile) {
+                            this = yn7Var;
+                            break;
+                        }
+                        this = yn7Var;
+                    }
+                }
+            }
+        }
+        jnb.g("This mutex is not locked");
     }
 
-    @Override // wy2
-    public final void resumeWith(Object obj) {
-        this.a.resumeWith(obj);
+    public final String toString() {
+        return "Mutex@" + kb3.a(this) + "[isLocked=" + c() + ",owner=" + qx.a.getObjectVolatile(this, i) + ']';
     }
 }

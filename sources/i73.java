@@ -7,9 +7,9 @@ import android.text.TextPaint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class i73 extends View implements ptb {
+public final class i73 extends View implements otb {
     public final TextPaint a;
     public final TextPaint b;
     public final String c;
@@ -27,8 +27,8 @@ public final class i73 extends View implements ptb {
         this.d = str2;
         textPaint.setTextSize(ol.M(24.0f));
         textPaint2.setTextSize(ol.M(14.0f));
-        textPaint.setColor(xtb.w0(null, xtb.G6, false));
-        textPaint2.setColor(xtb.w0(null, xtb.H6, false));
+        textPaint.setColor(wtb.w0(null, wtb.G6, false));
+        textPaint2.setColor(wtb.w0(null, wtb.H6, false));
     }
 
     @Override // android.view.View
@@ -47,14 +47,14 @@ public final class i73 extends View implements ptb {
         canvas.drawText(str, (getWidth() * 0.7f) - (measureText / 2.0f), (getHeight() / 2.0f) + (rect.height() / 2.0f), textPaint);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
-        this.a.setColor(xtb.w0(null, xtb.G6, false));
-        this.b.setColor(xtb.w0(null, xtb.H6, false));
+        this.a.setColor(wtb.w0(null, wtb.G6, false));
+        this.b.setColor(wtb.w0(null, wtb.H6, false));
         invalidate();
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

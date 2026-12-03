@@ -5,28 +5,28 @@ import android.content.Context;
 import android.content.Intent;
 import android.telephony.TelephonyManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class CallReceiver extends BroadcastReceiver {
     public static final /* synthetic */ int a = 0;
 
     public static void a() {
         String str = null;
-        String string = mka.q().getString("last_call_phone_number", null);
-        if (string != null && System.currentTimeMillis() - mka.q().getLong("last_call_time", 0L) < 54000000) {
+        String string = lka.q().getString("last_call_phone_number", null);
+        if (string != null && System.currentTimeMillis() - lka.q().getLong("last_call_time", 0L) < 54000000) {
             str = string;
         }
         if (str != null) {
-            es7.e().k(es7.k4, str);
+            ds7.e().k(ds7.k4, str);
         }
     }
 
     @Override // android.content.BroadcastReceiver
     public final void onReceive(Context context, Intent intent) {
         if (intent.getAction().equals("android.intent.action.PHONE_STATE") && TelephonyManager.EXTRA_STATE_RINGING.equals(intent.getStringExtra("state"))) {
-            String i = fc8.i(intent.getStringExtra("incoming_number"), false);
-            mka.q().edit().putString("last_call_phone_number", i).putLong("last_call_time", System.currentTimeMillis()).apply();
-            es7.e().k(es7.k4, i);
+            String i = ec8.i(intent.getStringExtra("incoming_number"), false);
+            lka.q().edit().putString("last_call_phone_number", i).putLong("last_call_time", System.currentTimeMillis()).apply();
+            ds7.e().k(ds7.k4, i);
         }
     }
 }

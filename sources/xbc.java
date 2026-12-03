@@ -1,26 +1,41 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.view.MotionEvent;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class xbc implements ValueAnimator.AnimatorUpdateListener {
-    public int a = 0;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ bcc c;
+public abstract class xbc {
+    public String[] a = new String[0];
 
-    public xbc(bcc bccVar, int i) {
-        this.c = bccVar;
-        this.b = i;
+    public boolean a() {
+        return false;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
-        bcc bccVar = this.c;
-        bccVar.O = true;
-        bccVar.n.scrollBy(0, floatValue - this.a);
-        bccVar.O = false;
-        this.a = floatValue;
+    public String[] b() {
+        return this.a;
+    }
+
+    public boolean c() {
+        return false;
+    }
+
+    public boolean d(qbc qbcVar, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public boolean e(qbc qbcVar, c99 c99Var, MotionEvent motionEvent) {
+        return false;
+    }
+
+    public abstract void g(TLRPC.StickerSetCovered stickerSetCovered, boolean z);
+
+    public abstract void h(TLRPC.StickerSetCovered stickerSetCovered);
+
+    public void i(String[] strArr) {
+        this.a = strArr;
+    }
+
+    public void f(int i, Object obj, TLRPC.Document document, boolean z) {
     }
 }

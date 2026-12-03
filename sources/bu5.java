@@ -2,48 +2,19 @@
 
 import android.content.ClipDescription;
 import android.net.Uri;
-import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class bu5 implements cu5 {
-    public final InputContentInfo a;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public interface bu5 {
+    Uri f();
 
-    public bu5(Uri uri, ClipDescription clipDescription, Uri uri2) {
-        this.a = new InputContentInfo(uri, clipDescription, uri2);
-    }
+    ClipDescription getDescription();
 
-    @Override // cu5
-    public final Uri f() {
-        return this.a.getContentUri();
-    }
+    void h();
 
-    @Override // cu5
-    public final ClipDescription getDescription() {
-        return this.a.getDescription();
-    }
+    Uri i();
 
-    @Override // cu5
-    public final void h() {
-        this.a.requestPermission();
-    }
+    Object l();
 
-    @Override // cu5
-    public final Uri i() {
-        return this.a.getLinkUri();
-    }
-
-    @Override // cu5
-    public final Object l() {
-        return this.a;
-    }
-
-    @Override // cu5
-    public final void n() {
-        this.a.releasePermission();
-    }
-
-    public bu5(Object obj) {
-        this.a = (InputContentInfo) obj;
-    }
+    void n();
 }

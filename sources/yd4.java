@@ -1,17 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class yd4 {
-    public long a;
+    public int a;
     public long b;
-
-    public yd4(long j, long j2) {
-        this.a = j;
-        this.b = j2;
-    }
-
-    public final String toString() {
-        return "Range{start=" + this.a + ", end=" + this.b + '}';
-    }
+    public int c;
+    public int d;
+    public long e;
+    public TLRPC.TL_upload_file f;
+    public TLRPC.TL_upload_webFile g;
+    public TLRPC.TL_upload_cdnFile h;
+    public boolean i;
+    public boolean j;
+    public boolean k;
+    public Runnable l;
 }

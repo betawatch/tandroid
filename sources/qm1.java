@@ -8,9 +8,9 @@ import android.graphics.Shader;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class qm1 implements jic {
+public final /* synthetic */ class qm1 implements iic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ bw1 b;
 
@@ -19,15 +19,15 @@ public final /* synthetic */ class qm1 implements jic {
         this.b = bw1Var;
     }
 
-    @Override // jic
+    @Override // iic
     public final void a(Object obj, Object obj2) {
         byte b = this.a;
         bw1 bw1Var = this.b;
         switch (b) {
             case 0:
-                x25 x25Var = bw1Var.R8;
-                x25Var.a((Bitmap) obj2);
-                rl0.d(x25Var, bw1Var.fragmentView);
+                w25 w25Var = bw1Var.R8;
+                w25Var.a((Bitmap) obj2);
+                rl0.d(w25Var, bw1Var.fragmentView);
                 bw1Var.S8.d();
                 break;
             case 1:
@@ -40,9 +40,9 @@ public final /* synthetic */ class qm1 implements jic {
                 bw1Var.U8 = bitmapShader;
                 paint.setShader(bitmapShader);
                 bw1Var.W8 = new Matrix();
-                x25 x25Var2 = bw1Var.R8;
-                x25Var2.a((Bitmap) obj2);
-                rl0.d(x25Var2, bw1Var.fragmentView);
+                w25 w25Var2 = bw1Var.R8;
+                w25Var2.a((Bitmap) obj2);
+                rl0.d(w25Var2, bw1Var.fragmentView);
                 bw1Var.S8.d();
                 break;
             case 2:
@@ -55,7 +55,7 @@ public final /* synthetic */ class qm1 implements jic {
                 }
                 b41 b0 = z ? b41.b0(bw1Var) : b41.Y();
                 if (bool.booleanValue()) {
-                    b0.I(R.raw.contact_check, pf6.M0(2131747837, null), pf6.M0(2131747838, null)).j();
+                    b0.I(R.raw.contact_check, of6.M0(2131747837, null), of6.M0(2131747838, null)).j();
                 } else {
                     b0.Z(tL_error).j();
                 }

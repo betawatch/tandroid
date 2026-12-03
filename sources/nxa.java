@@ -1,38 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nxa implements qic {
+public final /* synthetic */ class nxa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q0b b;
-    public final /* synthetic */ qz4 c;
+    public final /* synthetic */ p0b b;
+    public final /* synthetic */ pz4 c;
 
-    public /* synthetic */ nxa(q0b q0bVar, qz4 qz4Var, byte b) {
+    public /* synthetic */ nxa(p0b p0bVar, pz4 pz4Var, byte b) {
         this.a = b;
-        this.b = q0bVar;
-        this.c = qz4Var;
+        this.b = p0bVar;
+        this.c = pz4Var;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        qz4 qz4Var = this.c;
-        q0b q0bVar = this.b;
-        Boolean bool = (Boolean) obj;
+        pz4 pz4Var = this.c;
+        p0b p0bVar = this.b;
         switch (b) {
             case 0:
-                q0bVar.b2.setLoading(bool.booleanValue());
-                if (qz4Var != null) {
-                    qz4Var.A0(bool.booleanValue());
-                    break;
+                if (pz4Var != null) {
+                    pz4Var.dismiss();
+                    p0bVar.M0 = true;
                 }
+                p0bVar.dismiss();
                 break;
             default:
-                q0bVar.b2.setLoading(bool.booleanValue());
-                if (qz4Var != null) {
-                    qz4Var.A0(bool.booleanValue());
-                    break;
+                if (pz4Var != null) {
+                    pz4Var.dismiss();
+                    p0bVar.M0 = true;
                 }
+                p0bVar.dismiss();
                 break;
         }
     }

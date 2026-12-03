@@ -1,46 +1,46 @@
 // default package
 
-import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zxe extends scf {
-    public final AtomicReferenceFieldUpdater a;
-    public final AtomicReferenceFieldUpdater b;
-    public final AtomicReferenceFieldUpdater c;
-    public final AtomicReferenceFieldUpdater d;
-    public final AtomicReferenceFieldUpdater e;
+public final class zxe extends lad {
+    public final /* synthetic */ byte b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    public zxe(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
-        this.a = atomicReferenceFieldUpdater;
-        this.b = atomicReferenceFieldUpdater2;
-        this.c = atomicReferenceFieldUpdater3;
-        this.d = atomicReferenceFieldUpdater4;
-        this.e = atomicReferenceFieldUpdater5;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ zxe(TaskCompletionSource taskCompletionSource, byte b) {
+        super((byte) 13);
+        this.b = b;
+        this.c = taskCompletionSource;
     }
 
-    @Override // scf
-    public final void a(hbf hbfVar, hbf hbfVar2) {
-        this.b.lazySet(hbfVar, hbfVar2);
+    @Override // lad
+    public final void P(Status status, jt5 jt5Var) {
+        switch (this.b) {
+            case 0:
+                break;
+            default:
+                status.getClass();
+                p6f.a(status, jt5Var, this.c);
+                break;
+        }
     }
 
-    @Override // scf
-    public final void b(hbf hbfVar, Thread thread) {
-        this.a.lazySet(hbfVar, thread);
+    @Override // lad
+    public final void f(Status status, o74 o74Var) {
+        switch (this.b) {
+            case 0:
+                status.getClass();
+                p6f.a(status, o74Var, this.c);
+                break;
+        }
     }
 
-    @Override // scf
-    public final boolean c(hgf hgfVar, one oneVar, one oneVar2) {
-        return bef.a(this.d, hgfVar, oneVar, oneVar2);
+    private final void T(Status status, o74 o74Var) {
     }
 
-    @Override // scf
-    public final boolean d(hgf hgfVar, Object obj, Object obj2) {
-        return bef.a(this.e, hgfVar, obj, obj2);
-    }
-
-    @Override // scf
-    public final boolean e(hgf hgfVar, hbf hbfVar, hbf hbfVar2) {
-        return bef.a(this.c, hgfVar, hbfVar, hbfVar2);
+    private final void U(Status status, jt5 jt5Var) {
     }
 }

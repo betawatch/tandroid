@@ -1,64 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class yf7 implements as7 {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ og7 e;
-    public final /* synthetic */ zg7 f;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public yf7(zg7 zg7Var, int i, int i2, int i3, long j, og7 og7Var) {
-        this.f = zg7Var;
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = j;
-        this.e = og7Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class yf7 extends z71 {
+    public final /* synthetic */ yg7 e;
+
+    public yf7(yg7 yg7Var) {
+        this.e = yg7Var;
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = es7.H;
-        og7 og7Var = this.e;
-        int i4 = this.a;
-        zg7 zg7Var = this.f;
-        int i5 = es7.G;
-        if (i != i5 || ((Integer) objArr[0]).intValue() != i4) {
-            if (i == i3 && ((Integer) objArr[0]).intValue() == i4) {
-                zg7Var.getNotificationCenter().n(this, i5);
-                zg7Var.getNotificationCenter().n(this, i3);
-                if (og7Var != null) {
-                    og7Var.a();
-                    return;
-                }
-                return;
-            }
-            return;
-        }
-        int intValue = ((Integer) objArr[1]).intValue();
-        boolean booleanValue = ((Boolean) objArr[2]).booleanValue();
-        boolean booleanValue2 = ((Boolean) objArr[3]).booleanValue();
-        int intValue2 = ((Integer) objArr[4]).intValue();
-        byte b = this.b;
-        if (intValue >= b / 2 || booleanValue2 || !booleanValue) {
-            zg7Var.getNotificationCenter().n(this, i5);
-            zg7Var.getNotificationCenter().n(this, i3);
-            if (og7Var != null) {
-                og7Var.m(booleanValue);
-                return;
-            }
-            return;
-        }
-        int i6 = this.c;
-        long j = this.d;
-        if (i6 != 0) {
-            zg7Var.g3(j, 0L, false, b, i6, 0, false, 0, this.a, 3, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
-        } else {
-            zg7Var.g3(j, 0L, false, b, i6, 0, false, 0, this.a, 2, intValue2, 0, 0L, -1, 0, 0, 0, false, 0, true, false, false, null, 0L);
-        }
+    @Override // z71
+    public final boolean b(Object obj) {
+        return true;
+    }
+
+    @Override // z71
+    public final void e(int i, Object obj, iic iicVar) {
+        this.e.getMessagesStorage().a.c(new uf7(i, (f) iicVar, (byte) 1));
+    }
+
+    @Override // z71
+    public final void f(int i, Object obj, long j, y71 y71Var) {
+        TLRPC.TL_messages_getAvailableEffects tL_messages_getAvailableEffects = new TLRPC.TL_messages_getAvailableEffects();
+        tL_messages_getAvailableEffects.hash = (int) j;
+        this.e.getConnectionsManager().sendRequest(tL_messages_getAvailableEffects, new vf7(y71Var, (byte) 1));
+    }
+
+    @Override // z71
+    public final void g(int i, Object obj, Object obj2) {
+        oj7.a0(i).a.c(new en3(i, obj2, (byte) 27));
+    }
+
+    @Override // z71
+    public final void h(int i, long j) {
+        this.e.Y3.edit().putLong("effects_last_" + i, j).apply();
     }
 }

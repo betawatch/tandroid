@@ -1,27 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.Build;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class cl7 extends c4 {
-    public static final Parcelable.Creator<cl7> CREATOR = new kcd((byte) 5);
-    public final int a;
-    public final boolean b;
+public final class cl7 {
+    public Method a;
+    public Method b;
+    public Method c;
 
-    public cl7(int i, boolean z) {
-        this.a = i;
-        this.b = z;
+    public cl7(Method method, Method method2, Method method3) {
+        this.a = method;
+        this.b = method2;
+        this.c = method3;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b ? 1 : 0);
-        w4f.s(parcel, r);
+    public static void a() {
+        if (Build.VERSION.SDK_INT >= 29) {
+            throw new UnsupportedClassVersionError("This function can only be used for API Level < 29.");
+        }
     }
 }

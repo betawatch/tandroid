@@ -3,9 +3,9 @@
 import java.io.File;
 import java.util.LinkedHashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class s93 extends x26 implements ku4 {
+public final class s93 extends w26 implements ju4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ na3 c;
 
@@ -16,24 +16,24 @@ public final class s93 extends x26 implements ku4 {
         this.c = na3Var;
     }
 
-    @Override // ku4
+    @Override // ju4
     public final Object invoke() {
         switch (this.b) {
             case 0:
-                return ((xf4) this.c.j.getValue()).c;
+                return ((wf4) this.c.j.getValue()).c;
             default:
-                uf4 uf4Var = this.c.a;
-                File canonicalFile = ((File) uf4Var.c.invoke()).getCanonicalFile();
-                synchronized (uf4.e) {
+                tf4 tf4Var = this.c.a;
+                File canonicalFile = ((File) tf4Var.c.invoke()).getCanonicalFile();
+                synchronized (tf4.e) {
                     String absolutePath = canonicalFile.getAbsolutePath();
-                    LinkedHashSet linkedHashSet = uf4.d;
+                    LinkedHashSet linkedHashSet = tf4.d;
                     if (linkedHashSet.contains(absolutePath)) {
                         throw new IllegalStateException(("There are multiple DataStores active for the same file: " + absolutePath + ". You should either maintain your DataStore as a singleton or confirm that there is no two DataStore's active on the same file (by confirming that the scope is cancelled).").toString());
                     }
                     absolutePath.getClass();
                     linkedHashSet.add(absolutePath);
                 }
-                return new xf4(canonicalFile, uf4Var.a, (iv5) uf4Var.b.invoke(canonicalFile), new tf4(canonicalFile, (byte) 0));
+                return new wf4(canonicalFile, tf4Var.a, (hv5) tf4Var.b.invoke(canonicalFile), new sf4(canonicalFile, (byte) 0));
         }
     }
 }

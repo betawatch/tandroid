@@ -7,9 +7,9 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class te2 extends sc9 {
+public final class te2 extends rc9 {
     public final /* synthetic */ Context c;
     public final /* synthetic */ ue2 d;
 
@@ -18,13 +18,13 @@ public final class te2 extends sc9 {
         this.c = context;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         ue2 ue2Var = this.d;
         return (!ue2Var.d.isEmpty() ? ue2Var.n.size() + 1 : 0) + 2;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         if (i == 0) {
             return 3;
@@ -35,15 +35,15 @@ public final class te2 extends sc9 {
         return i == 2 ? 1 : 2;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
         int i2;
-        View view = pd9Var.a;
+        View view = od9Var.a;
         int d = d(i);
         ue2 ue2Var = this.d;
         if (d != 0) {
             if (d == 1) {
-                ((gj5) view).setText(pf6.M0(2131747536, null));
+                ((fj5) view).setText(of6.M0(2131747536, null));
                 return;
             } else {
                 if (d == 2) {
@@ -56,35 +56,35 @@ public final class te2 extends sc9 {
                 return;
             }
         }
-        grb grbVar = (grb) view;
-        vub.X(grbVar.getTextView(), xtb.B6, null);
+        frb frbVar = (frb) view;
+        uub.X(frbVar.getTextView(), wtb.B6, null);
         int i3 = ue2Var.s;
         if (i3 == 1) {
-            grbVar.setText(pf6.M0(2131751104, null));
+            frbVar.setText(of6.M0(2131751104, null));
         } else if (i3 == 0) {
-            grbVar.setText(pf6.M0(2131751116, null));
+            frbVar.setText(of6.M0(2131751116, null));
         } else if (i3 == 2) {
-            grbVar.setText(pf6.M0(2131751386, null));
+            frbVar.setText(of6.M0(2131751386, null));
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         Context context = this.c;
         if (i == 0) {
-            return new wb9(new grb(context));
+            return new vb9(new frb(context));
         }
         if (i == 1) {
-            return new wb9(new gj5(context, 23));
+            return new vb9(new fj5(context, 23));
         }
         if (i != 3) {
-            return new wb9(new ub0(context, false, false));
+            return new vb9(new ub0(context, false, false));
         }
         FrameLayout frameLayout = new FrameLayout(context);
         ue2 ue2Var = this.d;
         ol.C2(ue2Var.r);
         frameLayout.addView(ue2Var.r);
-        frameLayout.setLayoutParams(new bd9(-1, -2));
-        return new wb9(frameLayout);
+        frameLayout.setLayoutParams(new ad9(-1, -2));
+        return new vb9(frameLayout);
     }
 }

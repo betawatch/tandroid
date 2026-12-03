@@ -1,24 +1,47 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
-import j$.util.Objects;
-import java.util.Map;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ved implements rb8 {
-    public final /* synthetic */ BasePendingResult a;
-    public final /* synthetic */ qib b;
-
-    public ved(qib qibVar, BasePendingResult basePendingResult) {
-        this.a = basePendingResult;
-        Objects.requireNonNull(qibVar);
-        this.b = qibVar;
+public final class ved extends m35 {
+    @Override // fh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.moduleinstall.internal.IModuleInstallService");
+        return queryLocalInterface instanceof ydd ? (ydd) queryLocalInterface : new ydd(iBinder, "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService", (byte) 1);
     }
 
-    @Override // rb8
-    public final void a(Status status) {
-        ((Map) this.b.b).remove(this.a);
+    @Override // fh0
+    public final ab4[] f() {
+        return lpd.b;
+    }
+
+    @Override // fh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.common.moduleinstall.internal.IModuleInstallService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START";
+    }
+
+    @Override // fh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // fh0
+    public final boolean x() {
+        return true;
     }
 }

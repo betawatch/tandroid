@@ -2,20 +2,20 @@
 
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ly1 implements ViewTreeObserver.OnDrawListener {
-    public final /* synthetic */ mra a;
-    public final /* synthetic */ mda b;
+    public final /* synthetic */ lra a;
+    public final /* synthetic */ lda b;
 
-    public ly1(mra mraVar, mda mdaVar) {
-        this.a = mraVar;
-        this.b = mdaVar;
+    public ly1(lra lraVar, lda ldaVar) {
+        this.a = lraVar;
+        this.b = ldaVar;
     }
 
     @Override // android.view.ViewTreeObserver.OnDrawListener
     public final void onDraw() {
-        mra mraVar = this.a;
-        mraVar.post(new po1(this, mraVar, this.b, (byte) 10));
+        lra lraVar = this.a;
+        lraVar.post(new po1(this, lraVar, this.b, (byte) 10));
     }
 }

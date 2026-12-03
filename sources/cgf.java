@@ -1,44 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class cgf {
-    public static void a(int i, int i2) {
-        String a;
-        if (i < 0 || i >= i2) {
-            if (i < 0) {
-                a = fhf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
-            } else {
-                if (i2 < 0) {
-                    of6.i(dn9.k(i2, "negative size: "));
-                    return;
-                }
-                a = fhf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
-            }
-            throw new IndexOutOfBoundsException(a);
-        }
+public final class cgf extends cqf {
+    private static final cgf zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+
+    static {
+        cgf cgfVar = new cgf();
+        zzb = cgfVar;
+        cqf.e(cgf.class, cgfVar);
     }
 
-    public static void b(int i, int i2) {
-        if (i < 0 || i > i2) {
-            xt3.g(d(i, i2, "index"));
-        }
+    public static agf l() {
+        return (agf) zzb.j();
     }
 
-    public static void c(int i, int i2, int i3) {
-        if (i < 0 || i2 < i || i2 > i3) {
-            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? d(i, i3, "start index") : (i2 < 0 || i2 > i3) ? d(i2, i3, "end index") : fhf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
-        }
+    public static /* synthetic */ void m(cgf cgfVar, int i) {
+        cgfVar.zzd |= 2;
+        cgfVar.zzf = i;
     }
 
-    public static String d(int i, int i2, String str) {
-        if (i < 0) {
-            return fhf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+    public static /* synthetic */ void n(cgf cgfVar, int i) {
+        cgfVar.zze = i - 1;
+        cgfVar.zzd |= 1;
+    }
+
+    @Override // cqf
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        if (i2 >= 0) {
-            return fhf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        if (i2 == 2) {
+            return new zrf(zzb, "\u0001\u0002\u0000\u0001\u0001\u0002\u0002\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001", new Object[]{"zzd", "zze", wgf.y, "zzf"});
         }
-        of6.i(dn9.k(i2, "negative size: "));
-        return null;
+        if (i2 == 3) {
+            return new cgf();
+        }
+        if (i2 == 4) {
+            return new agf(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

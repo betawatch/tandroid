@@ -6,9 +6,9 @@ import android.widget.TextView;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class uf1 extends na6 {
+public final class uf1 extends ma6 {
     public final /* synthetic */ byte M;
     public final /* synthetic */ Object N;
 
@@ -19,7 +19,7 @@ public final class uf1 extends na6 {
         this.N = obj;
     }
 
-    @Override // na6
+    @Override // ma6
     public final int a() {
         switch (this.M) {
             case 4:
@@ -29,11 +29,11 @@ public final class uf1 extends na6 {
         }
     }
 
-    @Override // na6
+    @Override // ma6
     public final int c() {
         switch (this.M) {
             case 3:
-                Integer num = ((grb) this.N).d;
+                Integer num = ((frb) this.N).d;
                 if (num == null) {
                     break;
                 } else {
@@ -43,7 +43,7 @@ public final class uf1 extends na6 {
         return super.c();
     }
 
-    @Override // na6, android.widget.TextView, android.view.View
+    @Override // ma6, android.widget.TextView, android.view.View
     public final void onDraw(Canvas canvas) {
         byte b = this.M;
         Object obj = this.N;
@@ -53,10 +53,10 @@ public final class uf1 extends na6 {
                 ((ii2) obj).f();
                 break;
             case 3:
-                grb grbVar = (grb) obj;
-                grbVar.b();
+                frb frbVar = (frb) obj;
+                frbVar.b();
                 super.onDraw(canvas);
-                grbVar.a();
+                frbVar.a();
                 break;
             default:
                 super.onDraw(canvas);
@@ -65,13 +65,13 @@ public final class uf1 extends na6 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, java.lang.Object, na6, uf1] */
+    /* JADX WARN: Type inference failed for: r8v0, types: [android.widget.TextView, java.lang.Object, ma6, uf1] */
     /* JADX WARN: Type inference failed for: r9v0, types: [java.lang.CharSequence] */
     /* JADX WARN: Type inference failed for: r9v1, types: [java.lang.CharSequence] */
     /* JADX WARN: Type inference failed for: r9v3, types: [android.text.SpannableStringBuilder] */
     /* JADX WARN: Type inference failed for: r9v4, types: [java.lang.CharSequence] */
     /* JADX WARN: Type inference failed for: r9v6, types: [android.text.SpannableStringBuilder] */
-    @Override // na6, android.widget.TextView
+    @Override // ma6, android.widget.TextView
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         byte b = this.M;
         Object obj = this.N;
@@ -83,12 +83,12 @@ public final class uf1 extends na6 {
                     int indexOf = charSequence.toString().indexOf(10);
                     if (indexOf >= 0) {
                         charSequence.replace(indexOf, indexOf + 1, " ");
-                        charSequence.setSpan(new ar4(xtb.p7, ((vf1) obj).e.getResourceProvider()), 0, indexOf, 33);
+                        charSequence.setSpan(new zq4(wtb.p7, ((vf1) obj).e.getResourceProvider()), 0, indexOf, 33);
                     }
-                    zdc[] zdcVarArr = (zdc[]) charSequence.getSpans(0, charSequence.length(), zdc.class);
-                    while (i < zdcVarArr.length) {
-                        charSequence.setSpan(new y31(this, (byte) 1), charSequence.getSpanStart(zdcVarArr[i]), charSequence.getSpanEnd(zdcVarArr[i]), 33);
-                        charSequence.removeSpan(zdcVarArr[i]);
+                    ydc[] ydcVarArr = (ydc[]) charSequence.getSpans(0, charSequence.length(), ydc.class);
+                    while (i < ydcVarArr.length) {
+                        charSequence.setSpan(new y31(this, (byte) 1), charSequence.getSpanStart(ydcVarArr[i]), charSequence.getSpanEnd(ydcVarArr[i]), 33);
+                        charSequence.removeSpan(ydcVarArr[i]);
                         i++;
                     }
                 }
@@ -101,14 +101,14 @@ public final class uf1 extends na6 {
                     int indexOf2 = charSequence.toString().indexOf(10);
                     if (indexOf2 >= 0) {
                         charSequence.replace(indexOf2, indexOf2 + 1, " ");
-                        charSequence.setSpan(new ar4(xtb.p7, hj1Var.getResourceProvider()), 0, indexOf2, 33);
+                        charSequence.setSpan(new zq4(wtb.p7, hj1Var.getResourceProvider()), 0, indexOf2, 33);
                     }
-                    zdc[] zdcVarArr2 = (zdc[]) charSequence.getSpans(0, charSequence.length(), zdc.class);
+                    ydc[] ydcVarArr2 = (ydc[]) charSequence.getSpans(0, charSequence.length(), ydc.class);
                     EditTextBoldCursor editTextBoldCursor = hj1Var.y;
                     String obj2 = (editTextBoldCursor == null || editTextBoldCursor.getText() == null) ? "" : hj1Var.y.getText().toString();
-                    while (i < zdcVarArr2.length) {
-                        charSequence.setSpan(new r1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(zdcVarArr2[i]), charSequence.getSpanEnd(zdcVarArr2[i]), 33);
-                        charSequence.removeSpan(zdcVarArr2[i]);
+                    while (i < ydcVarArr2.length) {
+                        charSequence.setSpan(new r1((Object) this, (Object) obj2, (byte) 2), charSequence.getSpanStart(ydcVarArr2[i]), charSequence.getSpanEnd(ydcVarArr2[i]), 33);
+                        charSequence.removeSpan(ydcVarArr2[i]);
                         i++;
                     }
                 }
@@ -124,15 +124,15 @@ public final class uf1 extends na6 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uf1(grb grbVar, Context context, ka6 ka6Var, stb stbVar) {
-        super(context, ka6Var, stbVar);
+    public uf1(frb frbVar, Context context, ja6 ja6Var, rtb rtbVar) {
+        super(context, ja6Var, rtbVar);
         this.M = (byte) 3;
-        this.N = grbVar;
+        this.N = frbVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uf1(UndoView undoView, Context context, stb stbVar) {
-        super(context, stbVar);
+    public uf1(UndoView undoView, Context context, rtb rtbVar) {
+        super(context, rtbVar);
         this.M = (byte) 4;
         this.N = undoView;
     }

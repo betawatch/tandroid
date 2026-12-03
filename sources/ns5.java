@@ -1,198 +1,42 @@
 // default package
 
-import j$.util.Map;
-import java.io.Serializable;
+import j$.util.Objects;
 import java.util.Map;
-import java.util.Set;
-import java.util.SortedMap;
-import java.util.function.BiConsumer;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ns5 implements Map, Serializable, j$.util.Map {
-    public transient vs5 a;
-    public transient vs5 b;
-    public transient ds5 c;
+public final class ns5 extends ufc {
+    public final ufc b;
+    public Object c;
+    public ufc d;
 
-    public static ns5 b(Map map) {
-        if ((map instanceof ns5) && !(map instanceof SortedMap)) {
-            return (ns5) map;
+    public ns5(js5 js5Var) {
+        super((byte) 0);
+        xe9 xe9Var = js5Var.e;
+        us5 us5Var = xe9Var.a;
+        if (us5Var == null) {
+            us5Var = xe9Var.c();
+            xe9Var.a = us5Var;
         }
-        Set entrySet = map.entrySet();
-        wp wpVar = new wp(entrySet != null ? entrySet.size() : 4);
-        wpVar.y(entrySet);
-        return wpVar.e(true);
+        this.b = us5Var.iterator();
+        this.c = null;
+        this.d = ky5.e;
     }
 
-    public abstract ve9 c();
-
-    @Override // java.util.Map
-    public final void clear() {
-        throw new UnsupportedOperationException();
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.d.hasNext() || this.b.hasNext();
     }
 
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object compute(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$compute(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfAbsent(Object obj, Function function) {
-        return Map.-CC.$default$computeIfAbsent(this, obj, function);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object computeIfPresent(Object obj, BiFunction biFunction) {
-        return Map.-CC.$default$computeIfPresent(this, obj, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final boolean containsKey(Object obj) {
-        return get(obj) != null;
-    }
-
-    @Override // java.util.Map
-    public final boolean containsValue(Object obj) {
-        return values().contains(obj);
-    }
-
-    public abstract we9 d();
-
-    public ds5 e() {
-        throw new AssertionError("should never be called");
-    }
-
-    @Override // java.util.Map
-    public final Set entrySet() {
-        vs5 vs5Var = this.a;
-        if (vs5Var != null) {
-            return vs5Var;
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!this.d.hasNext()) {
+            Map.Entry entry = (Map.Entry) this.b.next();
+            this.c = entry.getKey();
+            this.d = ((cs5) entry.getValue()).iterator();
         }
-        ve9 c = c();
-        this.a = c;
-        return c;
-    }
-
-    @Override // java.util.Map
-    public final boolean equals(Object obj) {
-        return uze.b(this, obj);
-    }
-
-    @Override // java.util.Map
-    /* renamed from: f, reason: merged with bridge method [inline-methods] */
-    public ds5 values() {
-        ds5 ds5Var = this.c;
-        if (ds5Var != null) {
-            return ds5Var;
-        }
-        ds5 e = e();
-        this.c = e;
-        return e;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void forEach(BiConsumer biConsumer) {
-        Map.-CC.$default$forEach(this, biConsumer);
-    }
-
-    @Override // java.util.Map
-    public abstract Object get(Object obj);
-
-    @Override // java.util.Map, j$.util.Map
-    public final Object getOrDefault(Object obj, Object obj2) {
-        Object obj3 = get(obj);
-        return obj3 != null ? obj3 : obj2;
-    }
-
-    @Override // java.util.Map
-    public final int hashCode() {
-        vs5 vs5Var = this.a;
-        if (vs5Var == null) {
-            vs5Var = c();
-            this.a = vs5Var;
-        }
-        return m5f.c(vs5Var);
-    }
-
-    @Override // java.util.Map
-    public final boolean isEmpty() {
-        return size() == 0;
-    }
-
-    @Override // java.util.Map
-    public final Set keySet() {
-        vs5 vs5Var = this.b;
-        if (vs5Var != null) {
-            return vs5Var;
-        }
-        we9 d = d();
-        this.b = d;
-        return d;
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object merge(Object obj, Object obj2, BiFunction biFunction) {
-        return Map.-CC.$default$merge(this, obj, obj2, biFunction);
-    }
-
-    @Override // java.util.Map
-    public final Object put(Object obj, Object obj2) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map
-    public final void putAll(java.util.Map map) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object putIfAbsent(Object obj, Object obj2) {
-        return Map.-CC.$default$putIfAbsent(this, obj, obj2);
-    }
-
-    @Override // java.util.Map
-    public final Object remove(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ Object replace(Object obj, Object obj2) {
-        return Map.-CC.$default$replace(this, obj, obj2);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ void replaceAll(BiFunction biFunction) {
-        Map.-CC.$default$replaceAll(this, biFunction);
-    }
-
-    public final String toString() {
-        int size = size();
-        f3e.b(size, "size");
-        StringBuilder sb = new StringBuilder((int) Math.min(size << 3, 1073741824L));
-        sb.append('{');
-        boolean z = true;
-        for (Map.Entry entry : entrySet()) {
-            if (!z) {
-                sb.append(", ");
-            }
-            sb.append(entry.getKey());
-            sb.append('=');
-            sb.append(entry.getValue());
-            z = false;
-        }
-        sb.append('}');
-        return sb.toString();
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ boolean replace(Object obj, Object obj2, Object obj3) {
-        return Map.-CC.$default$replace(this, obj, obj2, obj3);
-    }
-
-    @Override // java.util.Map, j$.util.Map
-    public final /* synthetic */ boolean remove(Object obj, Object obj2) {
-        return Map.-CC.$default$remove(this, obj, obj2);
+        Object obj = this.c;
+        Objects.requireNonNull(obj);
+        return new ds5(obj, this.d.next());
     }
 }

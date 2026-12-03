@@ -4,7 +4,7 @@ import android.os.Bundle;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class yr2 {
     public final /* synthetic */ byte a;
@@ -50,8 +50,8 @@ public final /* synthetic */ class yr2 {
                 }
                 break;
             default:
-                bs4 bs4Var = (bs4) ((cs4) fs2Var).K.b;
-                bs4Var.d.b(bs4Var, bs4Var, null);
+                as4 as4Var = (as4) ((bs4) fs2Var).K.b;
+                as4Var.d.b(as4Var, as4Var, null);
                 break;
         }
     }

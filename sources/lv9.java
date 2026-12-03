@@ -1,28 +1,23 @@
 // default package
 
-import org.telegram.messenger.voip.Instance;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lv9 implements Instance.OnStateUpdatedListener {
-    public final /* synthetic */ nv9 a;
+public final class lv9 implements uw9 {
+    public final /* synthetic */ mv9 a;
 
-    public lv9(nv9 nv9Var) {
-        this.a = nv9Var;
+    public lv9(mv9 mv9Var) {
+        this.a = mv9Var;
     }
 
-    @Override // org.telegram.messenger.voip.Instance.OnStateUpdatedListener
-    public final void onStateUpdated(int i, boolean z) {
-        ve4.b("[LivePlayer] connectionState = " + i);
-        nv9 nv9Var = this.a;
-        boolean z2 = true;
-        if (i != 3 && i != 1 && i != 2) {
-            z2 = false;
-        }
-        if (nv9Var.G == z2) {
-            return;
-        }
-        nv9Var.G = z2;
-        ol.d3(new vd6(nv9Var, (byte) 3));
+    @Override // uw9
+    public final void onRejoinRequested() {
+        ol.d3(new ta9(this, (byte) 23));
+    }
+
+    @Override // uw9
+    public final void onStreamChannels(ArrayList arrayList) {
+        ol.d3(new zo9(this, arrayList, (byte) 13));
     }
 }

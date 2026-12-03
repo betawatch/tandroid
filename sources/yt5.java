@@ -1,31 +1,69 @@
 // default package
 
-import android.os.Build;
+import android.content.ClipDescription;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.ResultReceiver;
+import android.text.TextUtils;
 import android.view.inputmethod.InputConnection;
 import android.view.inputmethod.InputConnectionWrapper;
-import android.view.inputmethod.InputContentInfo;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class yt5 extends InputConnectionWrapper {
-    public final /* synthetic */ au5 a;
+    public final /* synthetic */ zt5 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yt5(InputConnection inputConnection, au5 au5Var) {
+    public yt5(InputConnection inputConnection, zt5 zt5Var) {
         super(inputConnection, false);
-        this.a = au5Var;
+        this.a = zt5Var;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
     @Override // android.view.inputmethod.InputConnectionWrapper, android.view.inputmethod.InputConnection
-    public final boolean commitContent(InputContentInfo inputContentInfo, int i, Bundle bundle) {
-        co4 co4Var = null;
-        if (inputContentInfo != null && Build.VERSION.SDK_INT >= 25) {
-            co4Var = new co4((Object) new bu5(inputContentInfo), (byte) 8);
+    public final boolean performPrivateCommand(String str, Bundle bundle) {
+        Object[] objArr;
+        ResultReceiver resultReceiver;
+        zt5 zt5Var = this.a;
+        boolean z = false;
+        z = false;
+        z = false;
+        z = false;
+        if (bundle != null) {
+            if (TextUtils.equals("androidx.core.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+                objArr = false;
+            } else if (TextUtils.equals("android.support.v13.view.inputmethod.InputConnectionCompat.COMMIT_CONTENT", str)) {
+                objArr = true;
+            }
+            try {
+                resultReceiver = (ResultReceiver) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_RESULT_RECEIVER");
+                try {
+                    Uri uri = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_URI");
+                    ClipDescription clipDescription = (ClipDescription) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_DESCRIPTION");
+                    Uri uri2 = (Uri) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_LINK_URI");
+                    int i = bundle.getInt(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_FLAGS");
+                    Bundle bundle2 = (Bundle) bundle.getParcelable(objArr != false ? "android.support.v13.view.inputmethod.InputConnectionCompat.CONTENT_OPTS" : "androidx.core.view.inputmethod.InputConnectionCompat.CONTENT_OPTS");
+                    if (uri != null && clipDescription != null) {
+                        z = zt5Var.a(new bo4(uri, clipDescription, uri2), i, bundle2);
+                    }
+                    if (resultReceiver != null) {
+                        resultReceiver.send(z ? 1 : 0, null);
+                    }
+                } catch (Throwable th) {
+                    th = th;
+                    if (resultReceiver != null) {
+                        resultReceiver.send(0, null);
+                    }
+                    throw th;
+                }
+            } catch (Throwable th2) {
+                th = th2;
+                resultReceiver = null;
+            }
         }
-        if (this.a.a(co4Var, i, bundle)) {
+        if (z) {
             return true;
         }
-        return super.commitContent(inputContentInfo, i, bundle);
+        return super.performPrivateCommand(str, bundle);
     }
 }

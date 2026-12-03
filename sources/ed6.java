@@ -1,47 +1,84 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Path;
+import android.graphics.Paint;
 import android.graphics.RectF;
-import android.widget.LinearLayout;
+import android.text.style.ReplacementSpan;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ed6 extends LinearLayout {
-    public q5b a;
-    Path b;
-    public final /* synthetic */ id6 c;
+public final class ed6 extends ReplacementSpan {
+    public final /* synthetic */ byte a;
+    public final Object b;
+    public final Paint c;
+    public final mqb d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ed6(id6 id6Var, Context context) {
-        super(context);
-        this.c = id6Var;
-        this.b = new Path();
+    public ed6(byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new mqb(of6.M0(2131748568, null), 9.0f, ol.o());
+                break;
+            default:
+                this.b = new RectF();
+                this.c = new Paint(1);
+                this.d = new mqb(of6.M0(2131748568, null), 8.0f, ol.o());
+                break;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        if (this.c.a) {
-            this.b.rewind();
-            RectF rectF = ol.P;
-            rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-            this.b.addRoundRect(rectF, ol.M(13.0f), ol.M(13.0f), Path.Direction.CW);
-            canvas.save();
-            canvas.clipPath(this.b);
-            q5b q5bVar = this.a;
-            if (q5bVar == null) {
-                q5bVar = new q5b(1, es7.Y3);
-                this.a = q5bVar;
-            }
-            q5bVar.f(0, 0, getWidth(), getHeight());
-            q5b q5bVar2 = this.a;
-            q5bVar2.h = 30.0f;
-            q5bVar2.d();
-            this.a.b(canvas, -1, 0.85f);
-            invalidate();
-            canvas.restore();
+    @Override // android.text.style.ReplacementSpan
+    public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
+        byte b = this.a;
+        mqb mqbVar = this.d;
+        Object obj = this.b;
+        Paint paint2 = this.c;
+        switch (b) {
+            case 0:
+                float M = ((i3 + i5) / 2.0f) + ol.M(0.0f);
+                RectF rectF = (RectF) obj;
+                rectF.set(f, M - ol.M(6.0f), mqbVar.j() + f + ol.M(8.0f), ol.M(6.0f) + M);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF, rectF.height() / 2.0f, rectF.height() / 2.0f, paint2);
+                this.d.c(ol.M(4.0f) + f, M, 1.0f, -1, canvas);
+                break;
+            case 1:
+                float M2 = ((i3 + i5) / 2.0f) + ol.M(1.33f);
+                RectF rectF2 = (RectF) obj;
+                rectF2.set(f, M2 - ol.M(7.0f), mqbVar.j() + f + ol.M(12.0f), ol.M(7.0f) + M2);
+                paint2.setColor(-572850);
+                canvas.drawRoundRect(rectF2, rectF2.height() / 2.0f, rectF2.height() / 2.0f, paint2);
+                this.d.c(ol.M(6.0f) + f, M2, 1.0f, -1, canvas);
+                break;
+            default:
+                float M3 = ((i3 + i5) / 2.0f) + ol.M(1.0f);
+                paint2.setColor(wtb.v0(wtb.Fi, (rtb) obj));
+                RectF rectF3 = ol.P;
+                rectF3.set(f, M3 - ol.M(9.0f), ol.M(16.0f) + f + mqbVar.c, ol.M(9.0f) + M3);
+                canvas.drawRoundRect(rectF3, ol.M(9.0f), ol.M(9.0f), paint2);
+                this.d.c(f + ol.M(8.0f), M3, 1.0f, -1, canvas);
+                break;
         }
-        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.text.style.ReplacementSpan
+    public final int getSize(Paint paint, CharSequence charSequence, int i, int i2, Paint.FontMetricsInt fontMetricsInt) {
+        switch (this.a) {
+            case 0:
+                return (int) (this.d.j() + ol.M(8.0f));
+            case 1:
+                return (int) (this.d.j() + ol.M(12.0f));
+            default:
+                return (int) (ol.M(16.0f) + this.d.c);
+        }
+    }
+
+    public ed6(rtb rtbVar) {
+        this.a = (byte) 2;
+        this.b = rtbVar;
+        this.d = new mqb(of6.M0(2131744880, null), 12.0f, ol.o());
+        this.c = new Paint(1);
     }
 }

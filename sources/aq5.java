@@ -1,96 +1,31 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.util.Log;
-import com.google.android.gms.tasks.Task;
-import java.io.Closeable;
-import java.io.InputStream;
-import java.net.URL;
-import java.net.URLConnection;
-import java.util.ArrayDeque;
-import java.util.concurrent.Future;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class aq5 implements Closeable {
-    public final URL a;
-    public volatile Future b;
-    public Task c;
+public final class aq5 extends c4 {
+    public static final Parcelable.Creator<aq5> CREATOR = new y9e((byte) 21);
+    public final int a;
+    public final int b;
+    public final int c;
 
-    public aq5(URL url) {
-        this.a = url;
+    public aq5(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
     }
 
-    public final Bitmap a() {
-        byte[] a;
-        boolean isLoggable = Log.isLoggable("FirebaseMessaging", 4);
-        URL url = this.a;
-        if (isLoggable) {
-            Log.i("FirebaseMessaging", "Starting download of: " + url);
-        }
-        URLConnection openConnection = url.openConnection();
-        if (openConnection.getContentLength() > 1048576) {
-            xt3.e("Content-Length exceeds max size of 1048576");
-            return null;
-        }
-        InputStream inputStream = openConnection.getInputStream();
-        try {
-            g61 g61Var = new g61(inputStream);
-            ArrayDeque arrayDeque = new ArrayDeque(20);
-            int i = 128;
-            int i2 = 0;
-            loop0: while (true) {
-                if (i2 < 2147483639) {
-                    int min = Math.min(i, 2147483639 - i2);
-                    byte[] bArr = new byte[min];
-                    arrayDeque.add(bArr);
-                    int i3 = 0;
-                    while (i3 < min) {
-                        int read = g61Var.read(bArr, i3, min - i3);
-                        if (read == -1) {
-                            a = r1e.a(arrayDeque, i2);
-                            break loop0;
-                        }
-                        i3 += read;
-                        i2 += read;
-                    }
-                    long j = i * (i < 4096 ? 4 : 2);
-                    i = j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
-                } else {
-                    if (g61Var.read() != -1) {
-                        throw new OutOfMemoryError("input is too large to fit in a byte array");
-                    }
-                    a = r1e.a(arrayDeque, 2147483639);
-                }
-            }
-            if (inputStream != null) {
-                inputStream.close();
-            }
-            if (Log.isLoggable("FirebaseMessaging", 2)) {
-                Log.v("FirebaseMessaging", "Downloaded " + a.length + " bytes from " + url);
-            }
-            if (a.length > 1048576) {
-                xt3.e("Image exceeds max size of 1048576");
-                return null;
-            }
-            Bitmap decodeByteArray = BitmapFactory.decodeByteArray(a, 0, a.length);
-            if (decodeByteArray == null) {
-                ig.f(url, "Failed to decode image: ");
-                return null;
-            }
-            if (Log.isLoggable("FirebaseMessaging", 3)) {
-                Log.d("FirebaseMessaging", "Successfully downloaded image: " + url);
-            }
-            return decodeByteArray;
-        } finally {
-        }
-    }
-
-    @Override // java.io.Closeable, java.lang.AutoCloseable
-    public final void close() {
-        this.b.cancel(true);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        v4f.s(parcel, r);
     }
 }

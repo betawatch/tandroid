@@ -1,147 +1,108 @@
 // default package
 
-import android.widget.SeekBar;
-import j$.util.DesugarCollections;
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ImageView;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+import java.io.IOException;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class iy6 extends b07 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ pp b;
+public final class iy6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
+    public final LayoutInflater a;
+    public final Drawable b;
+    public final Drawable c;
+    public final Drawable d;
+    public final Drawable e;
 
-    public /* synthetic */ iy6(pp ppVar, byte b) {
-        this.a = b;
-        this.b = ppVar;
+    public iy6(Context context, ArrayList arrayList) {
+        super(context, 0, arrayList);
+        this.a = LayoutInflater.from(context);
+        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
+        this.b = vxd.a(context, obtainStyledAttributes.getResourceId(0, 0));
+        this.c = vxd.a(context, obtainStyledAttributes.getResourceId(1, 0));
+        this.d = vxd.a(context, obtainStyledAttributes.getResourceId(2, 0));
+        this.e = vxd.a(context, obtainStyledAttributes.getResourceId(3, 0));
+        obtainStyledAttributes.recycle();
     }
 
-    @Override // b07
-    public final void d(g07 g07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ly6) ppVar).f();
-                break;
-            case 2:
-                ((iz6) ppVar).e();
-                break;
-            case 3:
-                ((tz6) ppVar).n();
-                break;
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean areAllItemsEnabled() {
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
+    
+        if (r0 != null) goto L31;
+     */
+    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final View getView(int i, View view, ViewGroup viewGroup) {
+        Drawable createFromStream;
+        if (view == null) {
+            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
         }
-    }
-
-    @Override // b07
-    public final void e(g07 g07Var) {
-        nz3 b;
-        vz6 vz6Var;
-        byte b2 = this.a;
-        pp ppVar = this.b;
-        switch (b2) {
-            case 0:
-                ((ly6) ppVar).f();
-                break;
-            case 1:
-                ((yy6) ppVar).q(true);
-                break;
-            case 2:
-                ((iz6) ppVar).e();
-                break;
-            default:
-                tz6 tz6Var = (tz6) ppVar;
-                if (g07Var == tz6Var.r && g07.a() != null) {
-                    f07 f07Var = g07Var.a;
-                    i07.b();
-                    for (g07 g07Var2 : DesugarCollections.unmodifiableList(f07Var.b)) {
-                        if (!DesugarCollections.unmodifiableList(tz6Var.r.v).contains(g07Var2) && (b = tz6Var.r.b(g07Var2)) != null && (vz6Var = (vz6) b.b) != null && vz6Var.d && !tz6Var.w.contains(g07Var2)) {
-                            tz6Var.o();
-                            tz6Var.l();
-                            break;
-                        }
-                    }
+        f07 f07Var = (f07) getItem(i);
+        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
+        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
+        textView.setText(f07Var.d);
+        String str = f07Var.e;
+        int i2 = f07Var.i;
+        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
+            textView.setGravity(80);
+            textView2.setVisibility(0);
+            textView2.setText(str);
+        } else {
+            textView.setGravity(16);
+            textView2.setVisibility(8);
+            textView2.setText("");
+        }
+        view.setEnabled(f07Var.g);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        if (imageView != null) {
+            Uri uri = f07Var.f;
+            if (uri != null) {
+                try {
+                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
+                } catch (IOException e) {
+                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
                 }
-                tz6Var.n();
-                break;
+            }
+            int i3 = f07Var.n;
+            createFromStream = i3 != 1 ? i3 != 2 ? f07Var.e() ? this.e : this.b : this.d : this.c;
+            imageView.setImageDrawable(createFromStream);
         }
+        return view;
     }
 
-    @Override // b07
-    public final void f(g07 g07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ly6) ppVar).f();
-                break;
-            case 2:
-                ((iz6) ppVar).e();
-                break;
-            case 3:
-                ((tz6) ppVar).n();
-                break;
-        }
+    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
+    public final boolean isEnabled(int i) {
+        return ((f07) getItem(i)).g;
     }
 
-    @Override // b07
-    public final void g(g07 g07Var) {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 0:
-                ((ly6) ppVar).dismiss();
-                break;
-            case 2:
-                ((iz6) ppVar).dismiss();
-                break;
-            case 3:
-                tz6 tz6Var = (tz6) ppVar;
-                tz6Var.r = g07Var;
-                tz6Var.o();
-                tz6Var.l();
-                break;
+    @Override // android.widget.AdapterView.OnItemClickListener
+    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
+        f07 f07Var = (f07) getItem(i);
+        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
+        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
+        if (imageView != null && progressBar != null) {
+            imageView.setVisibility(8);
+            progressBar.setVisibility(0);
         }
-    }
-
-    @Override // b07
-    public final void i() {
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 1:
-                ((yy6) ppVar).q(false);
-                break;
-            case 3:
-                ((tz6) ppVar).n();
-                break;
-        }
-    }
-
-    @Override // b07
-    public final void k(g07 g07Var) {
-        lz6 lz6Var;
-        byte b = this.a;
-        pp ppVar = this.b;
-        switch (b) {
-            case 1:
-                yy6 yy6Var = (yy6) ppVar;
-                SeekBar seekBar = (SeekBar) yy6Var.i0.get(g07Var);
-                int i = g07Var.p;
-                short s = yy6.G0;
-                if (seekBar != null && yy6Var.d0 != g07Var) {
-                    seekBar.setProgress(i);
-                    break;
-                }
-                break;
-            case 3:
-                int i2 = tz6.k0;
-                tz6 tz6Var = (tz6) ppVar;
-                if (tz6Var.N != g07Var && (lz6Var = (lz6) tz6Var.M.get(g07Var.c)) != null) {
-                    int i3 = lz6Var.v.p;
-                    lz6Var.u(i3 == 0);
-                    lz6Var.x.setProgress(i3);
-                    break;
-                }
-                break;
-        }
+        f07Var.l();
     }
 }

@@ -1,27 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vp4 implements gp4 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zd9 b;
+public final class vp4 extends xy2 {
+    public yd9 a;
+    public up4 b;
+    public /* synthetic */ Object c;
+    public int d;
 
-    public /* synthetic */ vp4(zd9 zd9Var, byte b) {
-        this.a = b;
-        this.b = zd9Var;
-    }
-
-    @Override // gp4
-    public final Object c(Object obj, wy2 wy2Var) {
-        byte b = this.a;
-        zd9 zd9Var = this.b;
-        switch (b) {
-            case 0:
-                zd9Var.a = obj;
-                throw new j1(this);
-            default:
-                zd9Var.a = obj;
-                throw new j1(this);
-        }
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.c = obj;
+        this.d |= TLObject.FLAG_31;
+        return qte.a(null, this);
     }
 }

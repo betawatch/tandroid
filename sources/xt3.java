@@ -15,9 +15,9 @@ import org.webrtc.EglThread;
 import org.webrtc.JniCommon;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class xt3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, jv4, wx4, Vector.TLDeserializer, w8c, js2, zb6, ac6, md, Continuation {
+public final /* synthetic */ class xt3 implements NativeLifecycleLock.NativeDisposer, NativeLifecycleLock.NativePointerCallable, EglThread.ReleaseMonitor, iv4, vx4, Vector.TLDeserializer, v8c, js2, yb6, zb6, md, Continuation {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ xt3(byte b) {
@@ -50,31 +50,31 @@ public final /* synthetic */ class xt3 implements NativeLifecycleLock.NativeDisp
             case 14:
                 return (ScheduledExecutorService) ExecutorsRegistrar.b.get();
             default:
-                f66 f66Var = ExecutorsRegistrar.a;
-                return mec.a;
+                e66 e66Var = ExecutorsRegistrar.a;
+                return lec.a;
         }
     }
 
-    @Override // jv4
+    @Override // iv4
     public final t31 a(b41 b41Var) {
         return b41Var.k(false);
     }
 
-    @Override // w8c
+    @Override // v8c
     public final Object apply(Object obj) {
-        hfa hfaVar = (hfa) obj;
-        String P = ifa.b.P(hfaVar);
+        gfa gfaVar = (gfa) obj;
+        String P = hfa.b.P(gfaVar);
         P.getClass();
-        hfaVar.getClass();
+        gfaVar.getClass();
         Log.d("FirebaseSessions", "Session Event Type: SESSION_START");
         byte[] bytes = P.getBytes(ll1.a);
         bytes.getClass();
         return bytes;
     }
 
-    @Override // ac6
-    public final void b(Object obj, dn4 dn4Var) {
-        ((hl8) obj).c(new gl8(dn4Var));
+    @Override // zb6
+    public final void b(Object obj, cn4 cn4Var) {
+        ((gl8) obj).c(new fl8(cn4Var));
     }
 
     @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
@@ -94,20 +94,20 @@ public final /* synthetic */ class xt3 implements NativeLifecycleLock.NativeDisp
         JniCommon.nativeReleaseRef(j);
     }
 
-    @Override // zb6
+    @Override // yb6
     public final void invoke(Object obj) {
-        hl8 hl8Var = (hl8) obj;
+        gl8 gl8Var = (gl8) obj;
         switch (this.a) {
             case 17:
-                hl8Var.F(new f84(2, new pr2("Player release timed out."), 1003));
+                gl8Var.F(new f84(2, new pr2("Player release timed out."), 1003));
                 break;
             default:
-                hl8Var.onRenderedFirstFrame();
+                gl8Var.onRenderedFirstFrame();
                 break;
         }
     }
 
-    @Override // wx4
+    @Override // vx4
     public final Object j(Object obj) {
         int i = r44.U2;
         return 0;

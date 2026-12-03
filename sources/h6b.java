@@ -1,30 +1,81 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h6b implements RequestDelegate {
+public final /* synthetic */ class h6b implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ p7b b;
+    public final /* synthetic */ o7b b;
+    public final /* synthetic */ ArrayList c;
 
-    public /* synthetic */ h6b(p7b p7bVar, byte b) {
+    public /* synthetic */ h6b(o7b o7bVar, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = p7bVar;
+        this.b = o7bVar;
+        this.c = arrayList;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        boolean z;
         byte b = this.a;
-        p7b p7bVar = this.b;
+        int i = 0;
+        ArrayList arrayList = this.c;
+        o7b o7bVar = this.b;
         switch (b) {
             case 0:
-                p7bVar.i0(tLObject);
+                pbb pbbVar = o7bVar.D0;
+                pbbVar.getClass();
+                int size = arrayList.size();
+                int i2 = 0;
+                while (true) {
+                    if (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        if (!pbbVar.j.containsKey((Integer) obj)) {
+                            z = true;
+                        }
+                    } else {
+                        z = false;
+                    }
+                }
+                if (!pbbVar.q(0, arrayList, z)) {
+                    o7bVar.m0();
+                    o7bVar.r0();
+                    break;
+                }
                 break;
             default:
-                p7bVar.j0(tLObject);
+                ArrayList arrayList2 = o7bVar.w0;
+                ArrayList arrayList3 = o7bVar.v0;
+                o7bVar.A0 = false;
+                if (!arrayList.isEmpty()) {
+                    int size2 = arrayList.size();
+                    for (int i3 = 0; i3 < size2; i3++) {
+                        s87 s87Var = (s87) arrayList.get(i3);
+                        int i4 = o7bVar.t0.get(s87Var.e1(), -1);
+                        if (i4 >= 0 && ((l7b) arrayList3.get(i4)).b() == s87Var.e1()) {
+                            ((l7b) arrayList3.get(i4)).b = s87Var;
+                        }
+                    }
+                    arrayList2.clear();
+                    int size3 = arrayList3.size();
+                    while (true) {
+                        if (i < size3) {
+                            l7b l7bVar = (l7b) arrayList3.get(i);
+                            if (l7bVar.b == null) {
+                                o7bVar.s0 = l7bVar.b();
+                            } else {
+                                arrayList2.add(l7bVar);
+                                i++;
+                            }
+                        }
+                    }
+                    o7bVar.r0();
+                    o7bVar.T.setItemAnimator(null);
+                    o7bVar.C0.e();
+                    break;
+                }
                 break;
         }
     }

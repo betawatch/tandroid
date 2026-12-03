@@ -1,80 +1,57 @@
 // default package
 
-import java.util.ListIterator;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.Message;
+import android.util.Log;
+import org.telegram.messenger.WearAuthListenerService;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class cef extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final oif d;
+public final class cef extends Handler {
+    public boolean a;
+    public final jbf b;
+    public final /* synthetic */ WearAuthListenerService c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public cef(oif oifVar, int i) {
-        super((byte) 3);
-        int size = oifVar.size();
-        if (i < 0 || i > size) {
-            xt3.g(edf.c(i, size, "index"));
-            throw null;
+    public cef(WearAuthListenerService wearAuthListenerService, Looper looper) {
+        super(looper);
+        this.c = wearAuthListenerService;
+        this.b = new jbf();
+    }
+
+    public final synchronized void a(String str) {
+        if (this.a) {
+            if (Log.isLoggable("WearableLS", 2)) {
+                Log.v("WearableLS", "unbindService: " + str + ", " + String.valueOf(this.c.a));
+            }
+            try {
+                this.c.unbindService(this.b);
+            } catch (RuntimeException e) {
+                Log.e("WearableLS", "Exception when unbinding from local service", e);
+            }
+            this.a = false;
         }
-        this.b = size;
-        this.c = i;
-        this.d = oifVar;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
-    }
-
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
-    }
-
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            v95.m();
-            return null;
+    @Override // android.os.Handler
+    public final void dispatchMessage(Message message) {
+        synchronized (this) {
+            if (!this.a) {
+                if (Log.isLoggable("WearableLS", 2)) {
+                    Log.v("WearableLS", "bindService: ".concat(String.valueOf(this.c.a)));
+                }
+                WearAuthListenerService wearAuthListenerService = this.c;
+                wearAuthListenerService.bindService(wearAuthListenerService.d, this.b, 1);
+                this.a = true;
+            }
         }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            v95.m();
-            return null;
+        try {
+            super.dispatchMessage(message);
+        } finally {
+            if (!hasMessages(0)) {
+                a("dispatch");
+            }
         }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
     }
 }

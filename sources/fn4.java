@@ -1,51 +1,138 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Matrix;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.widget.ImageView;
+import org.telegram.ui.Components.Crop.CropAreaView;
+import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class fn4 extends View {
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class fn4 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ jn4 b;
+    public final /* synthetic */ float b;
+    public final /* synthetic */ Runnable c;
+    public final /* synthetic */ Object d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fn4(jn4 jn4Var, Context context, byte b) {
-        super(context);
+    public /* synthetic */ fn4(Object obj, float f, Runnable runnable, byte b) {
         this.a = b;
-        this.b = jn4Var;
+        this.d = obj;
+        this.b = f;
+        this.c = runnable;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        wz7 wz7Var;
+        c1b c1bVar;
         byte b = this.a;
-        jn4 jn4Var = this.b;
+        Runnable runnable = this.c;
+        float f = this.b;
+        Object obj = this.d;
         switch (b) {
             case 0:
-                jn4Var.q.reset();
-                jn4Var.b(canvas, true);
+                in4 in4Var = (in4) obj;
+                in4Var.h = f;
+                in4Var.i();
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 1:
+                pc5 pc5Var = (pc5) obj;
+                pc5Var.h = f;
+                pc5Var.a.invalidate();
+                oc5 oc5Var = (oc5) runnable;
+                if (oc5Var != null) {
+                    oc5Var.run();
+                    break;
+                }
+                break;
+            case 2:
+                yz7 yz7Var = (yz7) obj;
+                yz7Var.n = f;
+                yz7Var.invalidate();
+                if (animator == yz7Var.r && (wz7Var = (wz7) runnable) != null) {
+                    wz7Var.run();
+                    break;
+                }
+                break;
+            case 3:
+                PhotoViewer photoViewer = (PhotoViewer) obj;
+                photoViewer.o6 = null;
+                photoViewer.e6 = 0.0f;
+                photoViewer.a6 = 0.0f;
+                photoViewer.f6 = 0.0f;
+                float z1 = photoViewer.z1(false);
+                photoViewer.d6 = z1;
+                photoViewer.Z5 = z1;
+                photoViewer.f0.invalidate();
+                CropAreaView cropAreaView = photoViewer.D1.b.a;
+                float z12 = photoViewer.z1(false);
+                cropAreaView.o0 = 0.0f;
+                cropAreaView.p0 = z12;
+                cropAreaView.q0 = 0.0f;
+                cropAreaView.r0 = 0.0f;
+                cropAreaView.invalidate();
+                photoViewer.D1.c.setRotated(false);
+                if (Math.abs(f) > 0.0f) {
+                    jd8 jd8Var = photoViewer.D1;
+                    s53 s53Var = jd8Var.c;
+                    if (s53Var != null) {
+                        s53Var.b(0.0f);
+                        s53Var.setRotated(false);
+                    }
+                    boolean m = jd8Var.b.m(f);
+                    ImageView imageView = photoViewer.c1;
+                    if (m) {
+                        uub.s(imageView, wtb.qg, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
+                    } else {
+                        imageView.setColorFilter((ColorFilter) null);
+                    }
+                }
+                cs6 cs6Var = photoViewer.W4.c;
+                if (cs6Var != null) {
+                    cs6Var.b = 0.0f;
+                    cs6Var.a = 0.0f;
+                    cs6Var.f = 1.0f;
+                    cs6Var.e = 1.0f;
+                }
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
+                break;
+            case 4:
+                d1b d1bVar = (d1b) obj;
+                d1bVar.E = f;
+                d1bVar.invalidate();
+                if (animator == d1bVar.F && (c1bVar = (c1b) runnable) != null) {
+                    c1bVar.run();
+                    break;
+                }
                 break;
             default:
-                Matrix matrix = jn4Var.q;
-                matrix.reset();
-                matrix.postTranslate(-getX(), (-getY()) + ol.m);
-                matrix.postScale(1.0f / getScaleX(), 1.0f / getScaleY(), getPivotX(), getPivotY());
-                jn4Var.b(canvas, false);
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                super.onMeasure(i, i2);
-                this.b.g();
-                break;
-            default:
-                super.onMeasure(i, i2);
+                nhb nhbVar = (nhb) obj;
+                nhbVar.M = null;
+                nhbVar.J = f;
+                nhbVar.i();
+                nhbVar.r.invalidate();
+                nhbVar.n.invalidate();
+                runnable.run();
+                nhbVar.Q.e();
+                ds7.e().k(100, 512);
+                ds7.e().o();
+                nhbVar.m();
+                Runnable runnable2 = nhbVar.R;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    nhbVar.R = null;
+                }
+                nhbVar.r.invalidate();
+                nhbVar.i0.invalidate();
                 break;
         }
     }

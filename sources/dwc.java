@@ -1,43 +1,48 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_wallet;
+import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class dwc implements TextWatcher {
-    public final /* synthetic */ String[] a;
-    public final /* synthetic */ jmc b;
-    public final /* synthetic */ Runnable[] c;
-    public final /* synthetic */ ba4 d;
+public final class dwc implements zr7 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ TL_wallet.walletTransaction[] b;
+    public final /* synthetic */ vj5 c;
 
-    public dwc(String[] strArr, jmc jmcVar, Runnable[] runnableArr, ba4 ba4Var) {
-        this.a = strArr;
-        this.b = jmcVar;
-        this.c = runnableArr;
-        this.d = ba4Var;
+    public dwc(int i, TL_wallet.walletTransaction[] wallettransactionArr, vj5 vj5Var) {
+        this.a = i;
+        this.b = wallettransactionArr;
+        this.c = vj5Var;
     }
 
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        this.a[0] = editable.toString();
-        this.b.run();
-        Runnable[] runnableArr = this.c;
-        Runnable runnable = runnableArr[0];
-        if (runnable != null) {
-            runnable.run();
-            runnableArr[0] = null;
+    @Override // zr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TL_wallet.walletTransaction[] wallettransactionArr;
+        TL_wallet.walletTransaction wallettransaction;
+        if (i == ds7.c4 || i == ds7.d4) {
+            ArrayList arrayList = c.D(this.a).H().c;
+            int size = arrayList.size();
+            int i3 = 0;
+            while (true) {
+                wallettransactionArr = this.b;
+                if (i3 >= size) {
+                    wallettransaction = null;
+                    break;
+                }
+                Object obj = arrayList.get(i3);
+                i3++;
+                wallettransaction = (TL_wallet.walletTransaction) obj;
+                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
+                if (wallettransaction == wallettransaction2 || c.z0(wallettransaction2, wallettransaction)) {
+                    break;
+                }
+            }
+            if (wallettransaction != null) {
+                wallettransactionArr[0] = wallettransaction;
+                this.c.a(wallettransaction);
+            }
         }
-        ba4 ba4Var = this.d;
-        ol.r(ba4Var);
-        ol.e3(ba4Var, 1000L);
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

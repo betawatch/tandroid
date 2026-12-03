@@ -1,38 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.nio.ByteBuffer;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dve extends lde {
-    private static final dve zzb;
-
-    static {
-        dve dveVar = new dve();
-        zzb = dveVar;
-        lde.k(dve.class, dveVar);
-    }
-
-    public static dve n() {
-        return zzb;
-    }
-
-    @Override // lde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+public abstract class dve {
+    public static int a(ByteBuffer byteBuffer, int i, int i2) {
+        int i3 = 0;
+        while (i < i2) {
+            int i4 = byteBuffer.get(i) & 255;
+            if (i3 >= 2 && i4 == 1) {
+                return i - 2;
+            }
+            i3 = i4 == 0 ? i3 + 1 : 0;
+            i++;
         }
-        if (i2 == 2) {
-            return new dme(zzb, "\u0004\u0000", null);
-        }
-        if (i2 == 3) {
-            return new dve();
-        }
-        if (i2 == 4) {
-            return new n0e(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return i2;
     }
 }

@@ -1,130 +1,46 @@
 // default package
 
-import java.util.AbstractSet;
-import java.util.Iterator;
-import java.util.Map;
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class xhd extends AbstractSet {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ br2 b;
+public final class xhd extends m35 {
+    public final Context F;
 
-    public /* synthetic */ xhd(br2 br2Var, byte b) {
-        this.a = b;
-        this.b = br2Var;
+    public xhd(yf4 yf4Var, t35 t35Var, u35 u35Var, Context context, Looper looper) {
+        super(45, yf4Var, t35Var, u35Var, context, looper);
+        this.F = context;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final void clear() {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-            case 0:
-                br2Var.clear();
-                break;
-            default:
-                br2Var.clear();
-                break;
+    @Override // fh0
+    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.safetynet.internal.ISafetyNetService");
+        return queryLocalInterface instanceof one ? (one) queryLocalInterface : new one(iBinder);
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = br2Var.m();
-                if (m != null) {
-                    return m.entrySet().contains(obj);
-                }
-                if (obj instanceof Map.Entry) {
-                    Map.Entry entry = (Map.Entry) obj;
-                    int s = br2Var.s(entry.getKey());
-                    if (s != -1) {
-                        Object[] objArr = br2Var.e;
-                        objArr.getClass();
-                        if (zcf.a(objArr[s], entry.getValue())) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            default:
-                return br2Var.containsKey(obj);
-        }
+    @Override // fh0
+    public final int i() {
+        return 12200000;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = br2Var.m();
-                return m != null ? m.entrySet().iterator() : new ehd(br2Var, (byte) 1);
-            default:
-                Map m2 = br2Var.m();
-                return m2 != null ? m2.keySet().iterator() : new ehd(br2Var, (byte) 0);
-        }
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.safetynet.internal.ISafetyNetService";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean remove(Object obj) {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-            case 0:
-                Map m = br2Var.m();
-                if (m == null) {
-                    if (obj instanceof Map.Entry) {
-                        Map.Entry entry = (Map.Entry) obj;
-                        if (!br2Var.p()) {
-                            int q = br2Var.q();
-                            Object key = entry.getKey();
-                            Object value = entry.getValue();
-                            Object obj2 = br2Var.b;
-                            obj2.getClass();
-                            int[] iArr = br2Var.c;
-                            iArr.getClass();
-                            Object[] objArr = br2Var.d;
-                            objArr.getClass();
-                            Object[] objArr2 = br2Var.e;
-                            objArr2.getClass();
-                            int a = yaf.a(key, value, q, obj2, iArr, objArr, objArr2);
-                            if (a != -1) {
-                                br2Var.o(a, q);
-                                br2Var.h--;
-                                br2Var.f += 32;
-                                break;
-                            }
-                        }
-                    }
-                    break;
-                } else {
-                    break;
-                }
-            default:
-                Map m2 = br2Var.m();
-                if (m2 == null) {
-                    if (br2Var.v(obj) == br2.x) {
-                        break;
-                    }
-                } else {
-                    break;
-                }
-                break;
-        }
-        return false;
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.safetynet.service.START";
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        byte b = this.a;
-        br2 br2Var = this.b;
-        switch (b) {
-        }
-        return br2Var.size();
+    @Override // fh0
+    public final boolean x() {
+        return true;
     }
 }

@@ -1,37 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Date;
+import org.json.JSONObject;
+import org.scilab.forge.jlatexmath.TeXSymbolParser;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class d7f {
-    public static boolean a(String str) {
-        if (str == null || str.length() == 0) {
-            return false;
-        }
-        int length = str.length();
-        for (int i = 0; i < length; i++) {
-            char charAt = str.charAt(i);
-            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
-                switch (charAt) {
-                    case es7.u0 /* 58 */:
-                    case es7.v0 /* 59 */:
-                    case es7.w0 /* 60 */:
-                    case es7.x0 /* 61 */:
-                    case es7.y0 /* 62 */:
-                    case es7.z0 /* 63 */:
-                    case '@':
-                        break;
-                    default:
-                        switch (charAt) {
-                            case es7.b1 /* 91 */:
-                            case es7.c1 /* 92 */:
-                            case es7.d1 /* 93 */:
-                                break;
-                            default:
-                        }
-                }
-            }
-            return false;
-        }
-        return true;
+    public static xs9 a(String str) {
+        JSONObject jSONObject = new JSONObject(str);
+        String a = c6f.a(jSONObject.getString("id"));
+        long j = jSONObject.getLong("created");
+        jSONObject.getBoolean("livemode");
+        String str2 = "card".equals(c6f.a(jSONObject.getString(TeXSymbolParser.TYPE_ATTR))) ? "card" : null;
+        Boolean valueOf = Boolean.valueOf(jSONObject.getBoolean("used"));
+        JSONObject jSONObject2 = jSONObject.getJSONObject("card");
+        zd1 zd1Var = new zd1(null, Integer.valueOf(jSONObject2.getInt("exp_month")), Integer.valueOf(jSONObject2.getInt("exp_year")), null, c6f.a(jSONObject2.optString("name")), c6f.a(jSONObject2.optString("address_line1")), c6f.a(jSONObject2.optString("address_line2")), c6f.a(jSONObject2.optString("address_city")), c6f.a(jSONObject2.optString("address_state")), c6f.a(jSONObject2.optString("address_zip")), c6f.a(jSONObject2.optString("address_country")), g6f.a(c6f.a(jSONObject2.optString("brand"))), c6f.a(jSONObject2.optString("last4")), c6f.a(jSONObject2.optString("fingerprint")), g6f.b(c6f.a(jSONObject2.optString("funding"))), c6f.a(jSONObject2.optString("country")), c6f.a(jSONObject2.optString("currency")));
+        new Date(j * 1000);
+        return new xs9(a, valueOf, zd1Var, str2);
     }
 }

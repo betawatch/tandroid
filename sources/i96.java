@@ -1,124 +1,67 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class i96 extends FrameLayout {
-    public final lva a;
-    public final FrameLayout b;
-    public String c;
-    public String d;
-    public final ImageView e;
+public final /* synthetic */ class i96 implements oj, md, qsa {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ s96 b;
 
-    public i96(Context context, stb stbVar) {
-        super(context);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.b = frameLayout;
-        lva lvaVar = new lva(context);
-        this.a = lvaVar;
-        lvaVar.setPadding(ol.M(18.0f), ol.M(13.0f), ol.M(50.0f), ol.M(13.0f));
-        final byte b = 1;
-        lvaVar.setTextSize(1, 16.0f);
-        lvaVar.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-        lvaVar.setSingleLine(true);
-        vub.X(lvaVar, xtb.G6, stbVar);
-        final byte b2 = 0;
-        lvaVar.r = false;
-        frameLayout.addView(lvaVar, tye.e(-2, -2, 17));
-        int M = ol.M(8.0f);
-        int i = xtb.e7;
-        int v0 = xtb.v0(i, stbVar);
-        int i2 = xtb.i6;
-        int o = lo2.o(xtb.v0(i2, stbVar), 76);
-        eg0 i0 = xtb.i0(M, M, M, M, v0, o, o);
-        rub M2 = vub.M(i);
-        rub g = vub.g(i2, 76);
-        frameLayout.setBackground(i0);
-        vub.j(frameLayout, i0, M2, g, stbVar);
-        addView(frameLayout, tye.d(-1, -2.0f, 0, 14.0f, 0.0f, 14.0f, 0.0f));
-        frameLayout.setOnClickListener(new View.OnClickListener(this) { // from class: h96
-            public final /* synthetic */ i96 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b2;
-                i96 i96Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ol.g(i96Var.d);
-                        break;
-                    default:
-                        ol.g(i96Var.d);
-                        break;
-                }
-            }
-        });
-        ImageView imageView = new ImageView(getContext());
-        this.e = imageView;
-        imageView.setImageResource(R.drawable.menu_copy_s);
-        vub.s(imageView, xtb.j5, stbVar, PorterDuff.Mode.SRC_ATOP);
-        imageView.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
-        int M3 = ol.M(20.0f);
-        int o2 = lo2.o(xtb.v0(i2, stbVar), 76);
-        imageView.setBackground(xtb.i0(M3, M3, M3, M3, 0, o2, o2));
-        addView(imageView, tye.d(40, 40.0f, 21, 15.0f, 0.0f, 17.0f, 0.0f));
-        imageView.setOnClickListener(new View.OnClickListener(this) { // from class: h96
-            public final /* synthetic */ i96 b;
-
-            {
-                this.b = this;
-            }
-
-            @Override // android.view.View.OnClickListener
-            public final void onClick(View view) {
-                byte b3 = b;
-                i96 i96Var = this.b;
-                switch (b3) {
-                    case 0:
-                        ol.g(i96Var.d);
-                        break;
-                    default:
-                        ol.g(i96Var.d);
-                        break;
-                }
-            }
-        });
+    public /* synthetic */ i96(s96 s96Var, byte b) {
+        this.a = b;
+        this.b = s96Var;
     }
 
-    public final void a(Runnable runnable) {
-        this.e.setVisibility(4);
-        int M = ol.M(18.0f);
-        int M2 = ol.M(14.0f);
-        int M3 = ol.M(14.0f);
-        int M4 = ol.M(18.0f);
-        lva lvaVar = this.a;
-        lvaVar.setPadding(M, M2, M3, M4);
-        psb psbVar = new psb();
-        psbVar.a |= 256;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("t.me/giftcode/" + this.c);
-        if (this.c == null) {
-            spannableStringBuilder.append((CharSequence) "1234567891011123654897566536223");
+    @Override // qsa
+    public final void k(int i) {
+        byte b = this.a;
+        s96 s96Var = this.b;
+        switch (b) {
+            case 2:
+                if (i >= s96Var.P.size()) {
+                    s96Var.x.setText("");
+                    break;
+                } else {
+                    s96Var.x.setText(of6.s(s96Var.getConnectionsManager().getCurrentTime() + ((Integer) r0.get(i)).intValue(), false));
+                    break;
+                }
+            default:
+                s96Var.G.clearFocus();
+                s96Var.O = true;
+                ArrayList arrayList = s96Var.R;
+                int size = arrayList.size();
+                n96 n96Var = s96Var.G;
+                if (i < size) {
+                    n96Var.setText(((Integer) arrayList.get(i)).toString());
+                } else {
+                    n96Var.setText("");
+                }
+                s96Var.O = false;
+                break;
         }
-        spannableStringBuilder.setSpan(new qsb(psbVar, 0), 0, spannableStringBuilder.length(), 33);
-        lvaVar.setText(spannableStringBuilder);
-        this.b.setOnClickListener(new bn3(runnable, (byte) 4));
     }
 
-    public void setSlug(String str) {
-        this.c = str;
-        this.d = z00.i("https://t.me/giftcode/", str);
-        this.a.setText("t.me/giftcode/" + str);
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        s96 s96Var = this.b;
+        s96Var.T.a(s96Var.e);
+        s96Var.finishFragment();
+    }
+
+    @Override // qsa
+    public final void p() {
+        byte b = this.a;
+    }
+
+    @Override // oj
+    public final void y(int i, int i2, boolean z) {
+        this.b.a0(i);
+    }
+
+    private final void a() {
+    }
+
+    private final void b() {
     }
 }

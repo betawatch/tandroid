@@ -21,9 +21,9 @@ import java.util.Locale;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class nb2 extends LinearLayout implements ptb {
+public abstract class nb2 extends LinearLayout implements otb {
     public static final /* synthetic */ int M = 0;
     public boolean E;
     public boolean F;
@@ -41,17 +41,17 @@ public abstract class nb2 extends LinearLayout implements ptb {
     public final FrameLayout f;
     public af0 h;
     public af0 n;
-    public final stb r;
+    public final rtb r;
     public boolean s;
-    public o79 w;
+    public n79 w;
     public TextView x;
     public kb2 y;
 
-    public nb2(Context context, int i, TLRPC.Document document, stb stbVar) {
+    public nb2(Context context, int i, TLRPC.Document document, rtb rtbVar) {
         super(context);
         setOrientation(1);
         this.e = i;
-        this.r = stbVar;
+        this.r = rtbVar;
         setPadding(0, ol.M(8.0f), 0, 0);
         TextView textView = new TextView(context);
         this.b = textView;
@@ -70,26 +70,26 @@ public abstract class nb2 extends LinearLayout implements ptb {
         af0 af0Var = new af0(context);
         this.h = af0Var;
         af0Var.getImageReceiver().S0 = true;
-        frameLayout.addView(this.h, tye.c(112.0f, es7.w1));
-        e5f.a(this.h);
+        frameLayout.addView(this.h, sye.c(112.0f, ds7.w1));
+        d5f.a(this.h);
         af0 af0Var2 = new af0(context);
         this.n = af0Var2;
         af0Var2.getImageReceiver().S0 = true;
-        frameLayout.addView(this.n, tye.c(112.0f, es7.w1));
+        frameLayout.addView(this.n, sye.c(112.0f, ds7.w1));
         this.n.setVisibility(8);
         this.n.setAlpha(0.0f);
-        e5f.a(this.n);
+        d5f.a(this.n);
         e();
         updateColors();
-        String M0 = pf6.M0(2131747911, null);
-        String M02 = pf6.M0(2131747909, null);
+        String M0 = of6.M0(2131747911, null);
+        String M02 = of6.M0(2131747909, null);
         textView.setText(M0);
         textView2.setText(M02);
-        textView2.setMaxWidth(fk5.a(textView2.getText(), textView2.getPaint()));
+        textView2.setMaxWidth(ek5.a(textView2.getText(), textView2.getPaint()));
         this.h.setContentDescription(textView2.getText());
         this.a = document;
         if (document == null) {
-            hw6 d0 = hw6.d0(i);
+            gw6 d0 = gw6.d0(i);
             TLRPC.Document document2 = d0.z0;
             d0.p1();
             this.a = document2;
@@ -124,7 +124,7 @@ public abstract class nb2 extends LinearLayout implements ptb {
             }
             i3++;
         }
-        if (t87.K2(document, true) && i2 == 0 && i == 0) {
+        if (s87.K2(document, true) && i2 == 0 && i == 0) {
             i2 = 512;
             i = 512;
         }
@@ -144,7 +144,7 @@ public abstract class nb2 extends LinearLayout implements ptb {
         int i6 = (int) (f4 / f5);
         int i7 = (int) (i4 / f5);
         Locale locale = Locale.US;
-        return jg4.m(i6, i7, "_");
+        return ig4.m(i6, i7, "_");
     }
 
     public final void b(boolean z, boolean z2, SpannableStringBuilder spannableStringBuilder, String str, View.OnClickListener onClickListener) {
@@ -155,16 +155,16 @@ public abstract class nb2 extends LinearLayout implements ptb {
         this.F = z2;
         if (z) {
             if (this.w == null) {
-                o79 o79Var = new o79(getContext());
-                this.w = o79Var;
-                o79Var.setScaleType(ImageView.ScaleType.CENTER);
+                n79 n79Var = new n79(getContext());
+                this.w = n79Var;
+                n79Var.setScaleType(ImageView.ScaleType.CENTER);
                 this.w.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
-                this.w.setBackground(xtb.K(ol.M(78.0f), 469762048));
-                o79 o79Var2 = this.w;
+                this.w.setBackground(wtb.K(ol.M(78.0f), 469762048));
+                n79 n79Var2 = this.w;
                 if (z2) {
-                    o79Var2.setImageResource(R.drawable.filled_chatlist2);
+                    n79Var2.setImageResource(R.drawable.filled_chatlist2);
                 } else {
-                    o79Var2.f(R.raw.large_message_lock, 80, 80, null);
+                    n79Var2.f(R.raw.large_message_lock, 80, 80, null);
                     this.w.setOnClickListener(new r91(this, (byte) 13));
                 }
             }
@@ -178,11 +178,11 @@ public abstract class nb2 extends LinearLayout implements ptb {
             }
             this.x.setText(spannableStringBuilder);
             TextView textView2 = this.x;
-            textView2.setMaxWidth(fk5.a(textView2.getText(), this.x.getPaint()));
+            textView2.setMaxWidth(ek5.a(textView2.getText(), this.x.getPaint()));
             TextView textView3 = this.x;
-            int i = xtb.Zc;
-            stb stbVar = this.r;
-            vub.X(textView3, i, stbVar);
+            int i = wtb.Zc;
+            rtb rtbVar = this.r;
+            uub.X(textView3, i, rtbVar);
             this.x.setLineSpacing(ol.M(2.0f), 1.0f);
             if (this.y == null) {
                 kb2 kb2Var = new kb2(getContext());
@@ -194,11 +194,11 @@ public abstract class nb2 extends LinearLayout implements ptb {
                 this.y.setPadding(ol.M(13.0f), ol.M(5.0f), ol.M(13.0f), ol.M(8.0f));
                 kb2 kb2Var2 = this.y;
                 int M2 = ol.M(15.0f);
-                kb2Var2.setBackground(xtb.i0(M2, M2, M2, M2, 503316480, 855638016, 855638016));
-                e5f.a(this.y);
+                kb2Var2.setBackground(wtb.i0(M2, M2, M2, M2, 503316480, 855638016, 855638016));
+                d5f.a(this.y);
             }
             this.y.setText(str);
-            vub.X(this.y, i, stbVar);
+            uub.X(this.y, i, rtbVar);
             this.y.setOnClickListener(onClickListener);
         }
         e();
@@ -207,15 +207,15 @@ public abstract class nb2 extends LinearLayout implements ptb {
     public final void c(CharSequence charSequence, CharSequence charSequence2) {
         this.I = true;
         if (TextUtils.isEmpty(charSequence == null ? null : charSequence.toString().trim())) {
-            charSequence = pf6.M0(2131747911, null);
+            charSequence = of6.M0(2131747911, null);
         }
         this.b.setText(charSequence);
         if (TextUtils.isEmpty(charSequence2 == null ? null : charSequence2.toString().trim())) {
-            charSequence2 = pf6.M0(2131747909, null);
+            charSequence2 = of6.M0(2131747909, null);
         }
         TextView textView = this.c;
         textView.setText(charSequence2);
-        textView.setMaxWidth(textView.getText().length() > 60 ? Math.min((int) (ol.q.x * 0.5f), fk5.a(textView.getText(), textView.getPaint())) : (int) (ol.q.x * 0.5f));
+        textView.setMaxWidth(textView.getText().length() > 60 ? Math.min((int) (ol.q.x * 0.5f), ek5.a(textView.getText(), textView.getPaint())) : (int) (ol.q.x * 0.5f));
     }
 
     public final void d() {
@@ -247,14 +247,14 @@ public abstract class nb2 extends LinearLayout implements ptb {
         if (this.L) {
             canvas2 = canvas;
         } else {
-            stb stbVar = this.r;
-            if (stbVar != null) {
-                stbVar.c(0.0f, this.J + ol.M(4.0f), getMeasuredWidth(), this.K);
+            rtb rtbVar = this.r;
+            if (rtbVar != null) {
+                rtbVar.c(0.0f, this.J + ol.M(4.0f), getMeasuredWidth(), this.K);
             } else {
-                xtb.q(0.0f, this.J + ol.M(4.0f), getMeasuredWidth(), this.K);
+                wtb.q(0.0f, this.J + ol.M(4.0f), getMeasuredWidth(), this.K);
             }
             canvas2 = canvas;
-            canvas2.drawRoundRect(0.0f, 0.0f, getWidth(), getHeight(), ol.M(16.0f), ol.M(16.0f), xtb.U0("paintChatActionBackground", stbVar));
+            canvas2.drawRoundRect(0.0f, 0.0f, getWidth(), getHeight(), ol.M(16.0f), ol.M(16.0f), wtb.U0("paintChatActionBackground", rtbVar));
         }
         if (!this.s) {
             this.s = true;
@@ -266,14 +266,14 @@ public abstract class nb2 extends LinearLayout implements ptb {
     public final void e() {
         removeAllViews();
         if (!this.E) {
-            addView(this.b, tye.t(-2, -2, 1, 20, 6, 20, 6));
-            addView(this.c, tye.t(-2, -2, 1, 20, 6, 20, 6));
-            addView(this.f, tye.t(es7.w1, es7.w1, 1, 16, 10, 16, 16));
+            addView(this.b, sye.t(-2, -2, 1, 20, 6, 20, 6));
+            addView(this.c, sye.t(-2, -2, 1, 20, 6, 20, 6));
+            addView(this.f, sye.t(ds7.w1, ds7.w1, 1, 16, 10, 16, 16));
             return;
         }
-        addView(this.w, tye.t(78, 78, 49, 20, 9, 20, 9));
-        boolean L3 = zg7.s1(this.e).L3();
-        addView(this.x, tye.t(-2, -2, 49, 20, 0, 20, L3 ? 13 : 9));
+        addView(this.w, sye.t(78, 78, 49, 20, 9, 20, 9));
+        boolean L3 = yg7.s1(this.e).L3();
+        addView(this.x, sye.t(-2, -2, 49, 20, 0, 20, L3 ? 13 : 9));
         if (L3) {
             return;
         }
@@ -281,14 +281,14 @@ public abstract class nb2 extends LinearLayout implements ptb {
         if ((kb2Var == null || TextUtils.isEmpty(kb2Var.getText())) && this.F) {
             return;
         }
-        addView(this.y, tye.t(-2, 30, 49, 20, 2, 20, 13));
+        addView(this.y, sye.t(-2, 30, 49, 20, 2, 20, 13));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         if (this.a == null) {
-            hw6 d0 = hw6.d0(this.e);
+            gw6 d0 = gw6.d0(this.e);
             TLRPC.Document document = d0.z0;
             d0.p1();
             this.a = document;
@@ -351,31 +351,31 @@ public abstract class nb2 extends LinearLayout implements ptb {
         }
         this.s = true;
         this.n.b();
-        cmb f = mr3.f(document, xtb.cd, 1.0f, null);
+        bmb f = mr3.f(document, wtb.cd, 1.0f, null);
         if (f != null) {
-            this.h.q(dr5.b(document), a(document), f, document);
+            this.h.q(cr5.b(document), a(document), f, document);
             document2 = document;
         } else {
             document2 = document;
-            this.h.j(dr5.b(document), a(document), dr5.c(qe4.x(document.thumbs, 90, false, null, false), document), null, 0, document2);
+            this.h.j(cr5.b(document), a(document), cr5.c(pe4.x(document.thumbs, 90, false, null, false), document), null, 0, document2);
         }
         this.h.setOnClickListener(new rc1((Object) this, (Object) document2, (byte) 17));
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
-        stb stbVar = this.r;
+        rtb rtbVar = this.r;
         TextView textView = this.b;
         if (textView != null) {
-            textView.setTextColor(xtb.v0(xtb.Zc, stbVar));
+            textView.setTextColor(wtb.v0(wtb.Zc, rtbVar));
         }
         TextView textView2 = this.c;
         if (textView2 != null) {
-            textView2.setTextColor(xtb.v0(xtb.Zc, stbVar));
+            textView2.setTextColor(wtb.v0(wtb.Zc, rtbVar));
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 
@@ -385,6 +385,6 @@ public abstract class nb2 extends LinearLayout implements ptb {
         }
         this.s = true;
         this.n.b();
-        this.h.j(dr5.g(str), "256_256", null, null, 0, null);
+        this.h.j(cr5.g(str), "256_256", null, null, 0, null);
     }
 }

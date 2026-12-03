@@ -3,7 +3,7 @@
 import java.util.Collections;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class gj3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,13 +29,13 @@ public final /* synthetic */ class gj3 implements Runnable {
         switch (b) {
             case 0:
                 rl3 rl3Var2 = this.b;
-                xbb O1 = rl3Var2.getMessagesController().O1();
+                wbb O1 = rl3Var2.getMessagesController().O1();
                 long j2 = this.c;
                 boolean z2 = this.d;
                 O1.l0(j2, z2, false);
-                n17 n17Var = new n17((byte) 10, false);
-                n17Var.b = new gj3(rl3Var2, j2, z2, (byte) 1);
-                n17Var.c = new gj3(rl3Var2, j2, z2, (byte) 2);
+                m17 m17Var = new m17((byte) 10, false);
+                m17Var.b = new gj3(rl3Var2, j2, z2, (byte) 1);
+                m17Var.c = new gj3(rl3Var2, j2, z2, (byte) 2);
                 if (j2 >= 0) {
                     TLRPC.User X1 = rl3Var2.getMessagesController().X1(Long.valueOf(j2));
                     str = ix2.m(15, X1.first_name, null);
@@ -45,7 +45,7 @@ public final /* synthetic */ class gj3 implements Runnable {
                     str = M0.title;
                     chat = M0;
                 }
-                rl3Var2.T = b41.Y().V(Collections.singletonList(chat), rl3Var2.F3() ? ol.T2(pf6.a0("StoriesMovedToDialogs", null, 2131744401, str)) : ol.T2(pf6.a0("StoriesMovedToContacts", null, 2131744402, ix2.m(15, str, null))), null, n17Var).j();
+                rl3Var2.T = b41.Y().V(Collections.singletonList(chat), rl3Var2.F3() ? ol.T2(of6.a0("StoriesMovedToDialogs", null, 2131744401, str)) : ol.T2(of6.a0("StoriesMovedToContacts", null, 2131744402, ix2.m(15, str, null))), null, m17Var).j();
                 break;
             case 1:
                 rl3Var.getMessagesController().O1().l0(j, !z, false);

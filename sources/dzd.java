@@ -1,19 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class dzd implements xv7 {
-    public static final dzd a = new dzd();
+import android.os.Build;
 
-    static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public abstract class dzd {
+    public static int a(gk0 gk0Var, fk0 fk0Var) {
+        byte b = gk0Var.d;
+        if (b != 0) {
+            return b;
+        }
+        if (fk0Var != null) {
+            return 15;
+        }
+        return ds7.d4;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static boolean b(int i) {
+        return (i & 32768) != 0;
+    }
+
+    public static boolean c(int i) {
+        if (i == 15 || i == 255) {
+            return true;
         }
-        throw null;
+        if (i == 32768) {
+            return Build.VERSION.SDK_INT >= 30;
+        }
+        if (i != 32783) {
+            return i == 33023 || i == 0;
+        }
+        int i2 = Build.VERSION.SDK_INT;
+        return i2 < 28 || i2 > 29;
     }
 }

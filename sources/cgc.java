@@ -1,126 +1,174 @@
 // default package
 
 import java.lang.reflect.Field;
+import java.nio.Buffer;
+import java.nio.ByteOrder;
+import java.security.AccessController;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class cgc {
-    public final Unsafe a;
+    public static final Unsafe a;
+    public static final Class b;
+    public static final bgc c;
+    public static final boolean d;
+    public static final boolean e;
+    public static final long f;
+    public static final boolean g;
 
-    public double A(Object obj, long j) {
-        return this.a.getDouble(obj, j);
+    static {
+        Unsafe unsafe;
+        bgc bgcVar = null;
+        try {
+            unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 1));
+        } catch (Throwable unused) {
+            unsafe = null;
+        }
+        a = unsafe;
+        b = ek.a;
+        boolean d2 = d(Long.TYPE);
+        boolean d3 = d(Integer.TYPE);
+        if (unsafe != null) {
+            if (!ek.a()) {
+                bgcVar = new agc(unsafe);
+            } else if (d2) {
+                bgcVar = new zfc(unsafe, (byte) 1);
+            } else if (d3) {
+                bgcVar = new zfc(unsafe, (byte) 0);
+            }
+        }
+        c = bgcVar;
+        d = bgcVar == null ? false : bgcVar.i();
+        e = bgcVar == null ? false : bgcVar.h();
+        f = a(byte[].class);
+        a(boolean[].class);
+        b(boolean[].class);
+        a(int[].class);
+        b(int[].class);
+        a(long[].class);
+        b(long[].class);
+        a(float[].class);
+        b(float[].class);
+        a(double[].class);
+        b(double[].class);
+        a(Object[].class);
+        b(Object[].class);
+        Field c2 = c();
+        if (c2 != null && bgcVar != null) {
+            bgcVar.a.objectFieldOffset(c2);
+        }
+        g = ByteOrder.nativeOrder() == ByteOrder.BIG_ENDIAN;
     }
 
-    public byte B(long j, Object obj) {
-        return this.a.getByte(obj, j);
+    public static int a(Class cls) {
+        if (e) {
+            return c.a.arrayBaseOffset(cls);
+        }
+        return -1;
     }
 
-    public boolean a(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
+    public static void b(Class cls) {
+        if (e) {
+            c.a.arrayIndexScale(cls);
+        }
     }
 
-    public double b(long j, Object obj) {
-        return this.a.getDouble(obj, j);
+    public static Field c() {
+        Field field;
+        Field field2;
+        if (ek.a()) {
+            try {
+                field2 = Buffer.class.getDeclaredField("effectiveDirectAddress");
+            } catch (Throwable unused) {
+                field2 = null;
+            }
+            if (field2 != null) {
+                return field2;
+            }
+        }
+        try {
+            field = Buffer.class.getDeclaredField("address");
+        } catch (Throwable unused2) {
+            field = null;
+        }
+        if (field == null || field.getType() != Long.TYPE) {
+            return null;
+        }
+        return field;
     }
 
-    public float c(long j, Object obj) {
-        return this.a.getFloat(obj, j);
-    }
-
-    public void d(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
-    }
-
-    public void e(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
-    }
-
-    public void f(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
-    }
-
-    public void g(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
-    }
-
-    public boolean h() {
-        Unsafe unsafe = this.a;
-        if (unsafe == null) {
+    /* JADX WARN: Multi-variable type inference failed */
+    public static boolean d(Class cls) {
+        if (!ek.a()) {
             return false;
         }
         try {
-            Class<?> cls = unsafe.getClass();
-            cls.getMethod("objectFieldOffset", Field.class);
-            cls.getMethod("arrayBaseOffset", Class.class);
-            cls.getMethod("arrayIndexScale", Class.class);
-            Class<?> cls2 = Long.TYPE;
-            cls.getMethod("getInt", Object.class, cls2);
-            cls.getMethod("putInt", Object.class, cls2, Integer.TYPE);
-            cls.getMethod("getLong", Object.class, cls2);
-            cls.getMethod("putLong", Object.class, cls2, cls2);
-            cls.getMethod("getObject", Object.class, cls2);
-            cls.getMethod("putObject", Object.class, cls2, Object.class);
+            Class cls2 = b;
+            Class cls3 = Boolean.TYPE;
+            cls2.getMethod("peekLong", cls, cls3);
+            cls2.getMethod("pokeLong", cls, Long.TYPE, cls3);
+            Class cls4 = Integer.TYPE;
+            cls2.getMethod("pokeInt", cls, cls4, cls3);
+            cls2.getMethod("peekInt", cls, cls3);
+            cls2.getMethod("pokeByte", cls, Byte.TYPE);
+            cls2.getMethod("peekByte", cls);
+            cls2.getMethod("pokeByteArray", cls, byte[].class, cls4, cls4);
+            cls2.getMethod("peekByteArray", cls, byte[].class, cls4, cls4);
             return true;
-        } catch (Throwable th) {
-            dgc.i(th);
+        } catch (Throwable unused) {
             return false;
         }
     }
 
-    public abstract boolean i();
-
-    public byte j(long j, Object obj) {
-        return this.a.getByte(obj, j);
+    public static boolean e(long j, Object obj) {
+        return ((byte) ((f((-4) & j, obj) >>> ((int) (((~j) & 3) << 3))) & ds7.d4)) != 0;
     }
 
-    public abstract double k(Object obj, long j);
-
-    public void l(long j, Object obj, byte b) {
-        this.a.putByte(obj, j, b);
+    public static int f(long j, Object obj) {
+        return c.a.getInt(obj, j);
     }
 
-    public void m(Object obj, long j, double d) {
-        this.a.putDouble(obj, j, d);
+    public static long g(long j, Object obj) {
+        return c.a.getLong(obj, j);
     }
 
-    public void n(Object obj, long j, float f) {
-        this.a.putFloat(obj, j, f);
+    public static Object h(long j, Object obj) {
+        return c.a.getObject(obj, j);
     }
 
-    public void o(Object obj, long j, boolean z) {
-        this.a.putBoolean(obj, j, z);
+    public static void i(Throwable th) {
+        Logger.getLogger(cgc.class.getName()).log(Level.WARNING, "platform method missing - proto runtime falling back to safer methods: " + th);
     }
 
-    public abstract float p(Object obj, long j);
-
-    public boolean q(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
+    public static void j(byte[] bArr, long j, byte b2) {
+        c.e(f + j, bArr, b2);
     }
 
-    public float r(long j, Object obj) {
-        return this.a.getFloat(obj, j);
+    public static void k(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int f2 = f(j2, obj);
+        int i = ((~((int) j)) & 3) << 3;
+        m(j2, obj, (f2 & (~(ds7.d4 << i))) | ((b2 & 255) << i));
     }
 
-    public abstract void s(Object obj, long j, boolean z);
-
-    public double t(long j, Object obj) {
-        return this.a.getDouble(obj, j);
+    public static void l(long j, Object obj, byte b2) {
+        long j2 = (-4) & j;
+        int i = (((int) j) & 3) << 3;
+        m(j2, obj, (f(j2, obj) & (~(ds7.d4 << i))) | ((b2 & 255) << i));
     }
 
-    public abstract void u(Object obj, long j, byte b);
-
-    public abstract void v(Object obj, long j, double d);
-
-    public abstract void w(Object obj, long j, float f);
-
-    public abstract boolean x(Object obj, long j);
-
-    public boolean y(long j, Object obj) {
-        return this.a.getBoolean(obj, j);
+    public static void m(long j, Object obj, int i) {
+        c.a.putInt(obj, j, i);
     }
 
-    public float z(long j, Object obj) {
-        return this.a.getFloat(obj, j);
+    public static void n(Object obj, long j, long j2) {
+        c.a.putLong(obj, j, j2);
+    }
+
+    public static void o(long j, Object obj, Object obj2) {
+        c.a.putObject(obj, j, obj2);
     }
 }

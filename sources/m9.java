@@ -7,7 +7,7 @@ import android.os.Handler;
 import java.lang.reflect.Method;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class m9 implements Runnable {
     public final /* synthetic */ byte a;
@@ -37,7 +37,7 @@ public final /* synthetic */ class m9 implements Runnable {
                                     Application application = activity.getApplication();
                                     o9 o9Var = new o9(activity);
                                     application.registerActivityLifecycleCallbacks(o9Var);
-                                    handler.post(new dxd(o9Var, obj2, (byte) 1));
+                                    handler.post(new cxd(o9Var, obj2, (byte) 1));
                                     try {
                                         if (i == 26 || i == 27) {
                                             Boolean bool = Boolean.FALSE;
@@ -45,10 +45,10 @@ public final /* synthetic */ class m9 implements Runnable {
                                         } else {
                                             activity.recreate();
                                         }
-                                        handler.post(new pv4(application, o9Var, (byte) 2));
+                                        handler.post(new ov4(application, o9Var, (byte) 2));
                                         break;
                                     } catch (Throwable th) {
-                                        handler.post(new pv4(application, o9Var, (byte) 2));
+                                        handler.post(new ov4(application, o9Var, (byte) 2));
                                         throw th;
                                     }
                                 }
@@ -77,7 +77,7 @@ public final /* synthetic */ class m9 implements Runnable {
                 k11.u(activity, "https://promote.telegram.org/guidelines");
                 break;
             default:
-                k11.u(activity, pf6.M0(2131744609, null));
+                k11.u(activity, of6.M0(2131744609, null));
                 break;
         }
     }

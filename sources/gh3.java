@@ -2,7 +2,7 @@
 
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gh3 implements Interpolator {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final class gh3 implements Interpolator {
                     return (f / 0.33f) * 0.1f;
                 }
                 float f2 = f - 0.33f;
-                return f2 < 0.33f ? dn9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
+                return f2 < 0.33f ? cn9.x(f2, 0.34f, 0.15f, 0.1f) : (((f2 - 0.34f) / 0.33f) * 0.05f) - 0.05f;
             case 1:
                 return f * f * f * f * f;
             case 2:

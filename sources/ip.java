@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ip implements Window.Callback {
     public final Window.Callback a;
@@ -39,7 +39,7 @@ public final class ip implements Window.Callback {
         if (callback != null) {
             this.a = callback;
         } else {
-            of6.i("Window callback may not be null");
+            nf6.i("Window callback may not be null");
             throw null;
         }
     }
@@ -62,7 +62,7 @@ public final class ip implements Window.Callback {
     }
 
     public final void d(List list, Menu menu, int i) {
-        e8d.a(this.a, list, menu, i);
+        d8d.a(this.a, list, menu, i);
     }
 
     @Override // android.view.Window.Callback
@@ -87,18 +87,18 @@ public final class ip implements Window.Callback {
     */
     public final boolean dispatchKeyShortcutEvent(KeyEvent keyEvent) {
         boolean z;
-        d67 d67Var;
+        c67 c67Var;
         if (!this.a.dispatchKeyShortcutEvent(keyEvent)) {
             int keyCode = keyEvent.getKeyCode();
             np npVar = this.e;
-            i8d p = npVar.p();
+            h8d p = npVar.p();
             if (p != null) {
-                h8d h8dVar = p.i;
-                if (h8dVar == null || (d67Var = h8dVar.d) == null) {
+                g8d g8dVar = p.i;
+                if (g8dVar == null || (c67Var = g8dVar.d) == null) {
                     z = false;
                 } else {
-                    d67Var.setQwertyMode(KeyCharacterMap.load(keyEvent.getDeviceId()).getKeyboardType() != 1);
-                    z = d67Var.performShortcut(keyCode, keyEvent, 0);
+                    c67Var.setQwertyMode(KeyCharacterMap.load(keyEvent.getDeviceId()).getKeyboardType() != 1);
+                    z = c67Var.performShortcut(keyCode, keyEvent, 0);
                 }
             }
             mp mpVar = npVar.W;
@@ -161,7 +161,7 @@ public final class ip implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onCreatePanelMenu(int i, Menu menu) {
-        if (i != 0 || (menu instanceof d67)) {
+        if (i != 0 || (menu instanceof c67)) {
             return this.a.onCreatePanelMenu(i, menu);
         }
         return false;
@@ -184,7 +184,7 @@ public final class ip implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onMenuOpened(int i, Menu menu) {
-        i8d p;
+        h8d p;
         b(i, menu);
         if (i == 108 && (p = this.e.p()) != null) {
             ArrayList arrayList = p.m;
@@ -192,7 +192,7 @@ public final class ip implements Window.Callback {
                 p.l = true;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    rkc.c();
+                    qkc.c();
                     return false;
                 }
             }
@@ -219,14 +219,14 @@ public final class ip implements Window.Callback {
             }
             return;
         }
-        i8d p = npVar.p();
+        h8d p = npVar.p();
         if (p != null) {
             ArrayList arrayList = p.m;
             if (p.l) {
                 p.l = false;
                 if (arrayList.size() > 0) {
                     arrayList.get(0).getClass();
-                    rkc.c();
+                    qkc.c();
                 }
             }
         }
@@ -234,30 +234,30 @@ public final class ip implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final void onPointerCaptureChanged(boolean z) {
-        f8d.a(this.a, z);
+        e8d.a(this.a, z);
     }
 
     @Override // android.view.Window.Callback
     public final boolean onPreparePanel(int i, View view, Menu menu) {
-        d67 d67Var = menu instanceof d67 ? (d67) menu : null;
-        if (i == 0 && d67Var == null) {
+        c67 c67Var = menu instanceof c67 ? (c67) menu : null;
+        if (i == 0 && c67Var == null) {
             return false;
         }
-        if (d67Var != null) {
-            d67Var.x = true;
+        if (c67Var != null) {
+            c67Var.x = true;
         }
         boolean onPreparePanel = this.a.onPreparePanel(i, view, menu);
-        if (d67Var != null) {
-            d67Var.x = false;
+        if (c67Var != null) {
+            c67Var.x = false;
         }
         return onPreparePanel;
     }
 
     @Override // android.view.Window.Callback
     public final void onProvideKeyboardShortcuts(List list, Menu menu, int i) {
-        d67 d67Var = this.e.o(0).h;
-        if (d67Var != null) {
-            d(list, d67Var, i);
+        c67 c67Var = this.e.o(0).h;
+        if (c67Var != null) {
+            d(list, c67Var, i);
         } else {
             d(list, menu, i);
         }
@@ -265,7 +265,7 @@ public final class ip implements Window.Callback {
 
     @Override // android.view.Window.Callback
     public final boolean onSearchRequested(SearchEvent searchEvent) {
-        return d8d.a(this.a, searchEvent);
+        return c8d.a(this.a, searchEvent);
     }
 
     @Override // android.view.Window.Callback
@@ -291,49 +291,49 @@ public final class ip implements Window.Callback {
         np npVar = this.e;
         Context context = npVar.e;
         if (!npVar.I || i != 0) {
-            return d8d.b(this.a, callback, i);
+            return c8d.b(this.a, callback, i);
         }
-        hea heaVar = new hea();
-        heaVar.b = context;
-        heaVar.a = callback;
-        heaVar.c = new ArrayList();
+        gea geaVar = new gea();
+        geaVar.b = context;
+        geaVar.a = callback;
+        geaVar.c = new ArrayList();
         boolean z2 = false;
-        heaVar.d = new lra(0);
+        geaVar.d = new kra(0);
         f9 f9Var = npVar.y;
         if (f9Var != null) {
             f9Var.b();
         }
-        aj2 aj2Var = new aj2(npVar, heaVar, z2, (byte) 5);
-        i8d p = npVar.p();
+        aj2 aj2Var = new aj2(npVar, geaVar, z2, (byte) 5);
+        h8d p = npVar.p();
         byte b = 1;
         if (p != null) {
-            h8d h8dVar = p.i;
-            if (h8dVar != null) {
-                h8dVar.b();
+            g8d g8dVar = p.i;
+            if (g8dVar != null) {
+                g8dVar.b();
             }
             p.c.setHideOnContentScrollEnabled(false);
             p.f.e();
-            h8d h8dVar2 = new h8d(p, p.f.getContext(), aj2Var);
-            d67 d67Var = h8dVar2.d;
-            d67Var.w();
+            g8d g8dVar2 = new g8d(p, p.f.getContext(), aj2Var);
+            c67 c67Var = g8dVar2.d;
+            c67Var.w();
             try {
-                if (((hea) h8dVar2.e.b).A(h8dVar2, d67Var)) {
-                    p.i = h8dVar2;
-                    h8dVar2.h();
-                    p.f.c(h8dVar2);
+                if (((gea) g8dVar2.e.b).A(g8dVar2, c67Var)) {
+                    p.i = g8dVar2;
+                    g8dVar2.h();
+                    p.f.c(g8dVar2);
                     p.a(true);
                 } else {
-                    h8dVar2 = null;
+                    g8dVar2 = null;
                 }
-                npVar.y = h8dVar2;
+                npVar.y = g8dVar2;
             } finally {
-                d67Var.v();
+                c67Var.v();
             }
         }
         if (npVar.y == null) {
-            bpc bpcVar = npVar.H;
-            if (bpcVar != null) {
-                bpcVar.b();
+            apc apcVar = npVar.H;
+            if (apcVar != null) {
+                apcVar.b();
             }
             f9 f9Var2 = npVar.y;
             if (f9Var2 != null) {
@@ -371,27 +371,27 @@ public final class ip implements Window.Callback {
                 }
             }
             if (npVar.E != null) {
-                bpc bpcVar2 = npVar.H;
-                if (bpcVar2 != null) {
-                    bpcVar2.b();
+                apc apcVar2 = npVar.H;
+                if (apcVar2 != null) {
+                    apcVar2.b();
                 }
                 npVar.E.e();
                 Context context2 = npVar.E.getContext();
                 ActionBarContextView actionBarContextView = npVar.E;
-                lwa lwaVar = new lwa();
-                lwaVar.c = context2;
-                lwaVar.d = actionBarContextView;
-                lwaVar.e = aj2Var;
-                d67 d67Var2 = new d67(actionBarContextView.getContext());
-                d67Var2.l = true;
-                lwaVar.n = d67Var2;
-                d67Var2.e = lwaVar;
-                if (heaVar.A(lwaVar, d67Var2)) {
-                    lwaVar.h();
-                    npVar.E.c(lwaVar);
-                    npVar.y = lwaVar;
+                kwa kwaVar = new kwa();
+                kwaVar.c = context2;
+                kwaVar.d = actionBarContextView;
+                kwaVar.e = aj2Var;
+                c67 c67Var2 = new c67(actionBarContextView.getContext());
+                c67Var2.l = true;
+                kwaVar.n = c67Var2;
+                c67Var2.e = kwaVar;
+                if (geaVar.A(kwaVar, c67Var2)) {
+                    kwaVar.h();
+                    npVar.E.c(kwaVar);
+                    npVar.y = kwaVar;
                     if (npVar.J && (viewGroup = npVar.K) != null) {
-                        WeakHashMap weakHashMap = knc.a;
+                        WeakHashMap weakHashMap = jnc.a;
                         if (viewGroup.isLaidOut()) {
                             z = true;
                             ActionBarContextView actionBarContextView2 = npVar.E;
@@ -400,12 +400,12 @@ public final class ip implements Window.Callback {
                                 npVar.E.setVisibility(0);
                                 if (npVar.E.getParent() instanceof View) {
                                     View view = (View) npVar.E.getParent();
-                                    WeakHashMap weakHashMap2 = knc.a;
-                                    anc.c(view);
+                                    WeakHashMap weakHashMap2 = jnc.a;
+                                    zmc.c(view);
                                 }
                             } else {
                                 actionBarContextView2.setAlpha(0.0f);
-                                bpc a = knc.a(npVar.E);
+                                apc a = jnc.a(npVar.E);
                                 a.a(1.0f);
                                 npVar.H = a;
                                 a.d(new dp(npVar, b));
@@ -431,7 +431,7 @@ public final class ip implements Window.Callback {
         npVar.w();
         f9 f9Var3 = npVar.y;
         if (f9Var3 != null) {
-            return heaVar.o(f9Var3);
+            return geaVar.o(f9Var3);
         }
         return null;
     }

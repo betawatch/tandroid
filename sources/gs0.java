@@ -4,12 +4,12 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gs0 extends lz0 {
     public final int O1;
     public final String P1;
-    public lfc Q1;
+    public kfc Q1;
 
     public gs0(e eVar, String str, jg2 jg2Var) {
         super(eVar, true, false, eVar.getResourceProvider());
@@ -23,18 +23,18 @@ public final class gs0 extends lz0 {
         this.u1 = true;
         F();
         O0();
-        mc9 mc9Var = this.j1;
+        lc9 lc9Var = this.j1;
         int i = this.s0;
-        mc9Var.setPadding(i, 0, i, 0);
+        lc9Var.setPadding(i, 0, i, 0);
         this.j1.setOnItemClickListener(new l0(this, jg2Var, (byte) 3));
     }
 
     @Override // lz0
-    public final lc9 B0(mc9 mc9Var) {
-        lfc lfcVar = new lfc(mc9Var, getContext(), this.O1, 0, false, new mq0(this, (byte) 1), this.H0);
-        this.Q1 = lfcVar;
-        lfcVar.r = false;
-        return lfcVar;
+    public final kc9 B0(lc9 lc9Var) {
+        kfc kfcVar = new kfc(lc9Var, getContext(), this.O1, 0, false, new mq0(this, (byte) 1), this.H0);
+        this.Q1 = kfcVar;
+        kfcVar.r = false;
+        return kfcVar;
     }
 
     @Override // lz0

@@ -1,35 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class yre {
-    public static yc4 a(long j, int i, long j2, float f, float f2, float f3, float f4, xc4 xc4Var) {
-        float f5 = f4 - f3;
-        float max = Math.max(f, f3);
-        float min = Math.min(f2, f4);
-        if (f5 <= 0.0f || max >= min) {
-            return null;
-        }
-        float f6 = f2 - f;
-        if (min - max >= Math.min(f6, f5) / 2.0f) {
-            return new yc4(j, i, j2, max - f, min - f, f6, f5, xc4Var);
-        }
-        return null;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class yre implements wv7 {
+    public static final yre a = new yre();
+
+    static {
+        ttb.y(ttb.q(tvd.class, new lud(1)));
     }
 
-    public static String b(String str, boolean z) {
-        if (str == null) {
-            return null;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String lowerCase = str.indexOf(58) > 0 ? str.substring(0, str.indexOf(58)).toLowerCase() : "";
-        String lowerCase2 = str.toLowerCase();
-        if (str.startsWith("@") || lowerCase.equals("tg")) {
-            return "in_app";
-        }
-        if (!lowerCase.equals("http") && !lowerCase.equals("https") && !lowerCase.equals("tonsite")) {
-            return null;
-        }
-        String str2 = lowerCase2.substring(lowerCase.length() + 1).replaceFirst("^//", "").split("[/?#:]", 2)[0];
-        return (str2.equals("telegra.ph") || str2.equals("te.legra.ph") || str2.equals("graph.org")) ? "iv" : (str2.equals("telegram.org") && lowerCase2.matches(".*telegram\\.org/(faq|privacy|blog).*")) ? "iv" : !z ? "external" : "in_app";
+        throw null;
     }
 }

@@ -4,16 +4,16 @@ import android.text.TextUtils;
 import android.view.View;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class uy1 implements ac9 {
+public final class uy1 implements zb9 {
     public final /* synthetic */ ChatActivityEnterView a;
 
     public uy1(ChatActivityEnterView chatActivityEnterView) {
         this.a = chatActivityEnterView;
     }
 
-    @Override // ac9
+    @Override // zb9
     public final void c(int i, View view) {
         if (view instanceof zp0) {
             String command = ((zp0) view).getCommand();

@@ -1,37 +1,18 @@
 // default package
 
+import android.os.Build;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class o8d {
-    public final int a;
-    public float b;
-    public final Interpolator c;
-    public final short d;
+public final class o8d {
+    public n8d a;
 
-    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
     public o8d(int i, Interpolator interpolator, long j) {
-        this.a = i;
-        this.c = interpolator;
-        this.d = (int) j;
-    }
-
-    public long a() {
-        return this.d;
-    }
-
-    public float b() {
-        float f = this.b;
-        Interpolator interpolator = this.c;
-        return interpolator != null ? interpolator.getInterpolation(f) : f;
-    }
-
-    public int c() {
-        return this.a;
-    }
-
-    public void d(float f) {
-        this.b = f;
+        if (Build.VERSION.SDK_INT >= 30) {
+            this.a = new m8d(te3.b(i, interpolator, j));
+        } else {
+            this.a = new k8d(i, interpolator, j);
+        }
     }
 }

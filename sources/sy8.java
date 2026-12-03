@@ -1,31 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.ProfileActivity;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sy8 implements ta4, kic {
-    public final /* synthetic */ rla a;
+public final /* synthetic */ class sy8 implements pic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nz8 b;
 
-    public /* synthetic */ sy8(rla rlaVar) {
-        this.a = rlaVar;
+    public /* synthetic */ sy8(nz8 nz8Var, byte b) {
+        this.a = b;
+        this.b = nz8Var;
     }
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        this.a.l();
-    }
-
-    @Override // kic
-    public final Object g(Integer num, Object obj) {
-        rla rlaVar = this.a;
-        rlaVar.i();
-        if (num.intValue() != -1) {
-            return Boolean.FALSE;
+    @Override // pic
+    public final void a(Object obj) {
+        byte b = this.a;
+        nz8 nz8Var = this.b;
+        switch (b) {
+            case 0:
+                nz8Var.f(true);
+                uoc uocVar = nz8Var.n;
+                int i = ((TL_stars.TL_starGiftCollection) obj).collection_id;
+                uocVar.e(i, nz8Var.e.f(i) + 1);
+                e eVar = nz8Var.a;
+                if (eVar instanceof ProfileActivity) {
+                    ((ProfileActivity) eVar).k3(true);
+                }
+                nz8Var.o();
+                break;
+            default:
+                nz8Var.e.b(new sy8(nz8Var, (byte) 0), (String) obj);
+                break;
         }
-        rlaVar.h(new ty8(rlaVar, (byte) 1), null);
-        return Boolean.TRUE;
-    }
-
-    @Override // ta4
-    public final void G(float f, int i) {
     }
 }

@@ -11,22 +11,22 @@ import android.util.AttributeSet;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class vp extends ImageButton {
-    public final jx4 a;
+    public final ix4 a;
     public final wp b;
     public boolean c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public vp(Context context, AttributeSet attributeSet, int i) {
         super(context, attributeSet, i);
-        wyb.a(context);
+        vyb.a(context);
         this.c = false;
-        zwb.a(getContext(), this);
-        jx4 jx4Var = new jx4(this);
-        this.a = jx4Var;
-        jx4Var.h(attributeSet, i);
+        ywb.a(getContext(), this);
+        ix4 ix4Var = new ix4(this);
+        this.a = ix4Var;
+        ix4Var.h(attributeSet, i);
         wp wpVar = new wp(this);
         this.b = wpVar;
         wpVar.t(attributeSet, i);
@@ -35,9 +35,9 @@ public class vp extends ImageButton {
     @Override // android.widget.ImageView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.b();
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.b();
         }
         wp wpVar = this.b;
         if (wpVar != null) {
@@ -46,17 +46,17 @@ public class vp extends ImageButton {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            return jx4Var.f();
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            return ix4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            return jx4Var.g();
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            return ix4Var.g();
         }
         return null;
     }
@@ -87,18 +87,18 @@ public class vp extends ImageButton {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.i();
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.j(i);
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.j(i);
         }
     }
 
@@ -141,7 +141,7 @@ public class vp extends ImageButton {
         wp wpVar = this.b;
         ImageView imageView = (ImageView) wpVar.c;
         if (i != 0) {
-            Drawable a = wxd.a(imageView.getContext(), i);
+            Drawable a = vxd.a(imageView.getContext(), i);
             if (a != null) {
                 dt3.a(a);
             }
@@ -162,16 +162,16 @@ public class vp extends ImageButton {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.p(colorStateList);
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.q(mode);
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.q(mode);
         }
     }
 

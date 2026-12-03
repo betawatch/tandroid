@@ -20,7 +20,7 @@ import org.telegram.ui.Components.f;
 import org.telegram.ui.Components.l;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class fz1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -38,13 +38,13 @@ public final /* synthetic */ class fz1 implements Runnable {
         byte b = 1;
         switch (this.a) {
             case 0:
-                ((qtc) this.b).a((zn3) this.c);
+                ((ptc) this.b).a((zn3) this.c);
                 break;
             case 1:
                 c cVar = (c) this.b;
-                xtc xtcVar = (xtc) this.c;
+                wtc wtcVar = (wtc) this.c;
                 cVar.getClass();
-                ol.C2(xtcVar);
+                ol.C2(wtcVar);
                 ChatActivityEnterView chatActivityEnterView = cVar.a;
                 chatActivityEnterView.t1 = false;
                 ChatActivityEnterView.RecordCircle recordCircle = chatActivityEnterView.C2;
@@ -88,17 +88,17 @@ public final /* synthetic */ class fz1 implements Runnable {
                             }
                         }
                     }
-                    op8.q(audioRightMs, op8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
+                    np8.q(audioRightMs, np8.o(audioLeftMs, "AudioRecorderV2 trim rejected: ", ".."));
                     ol.d3(ap1Var);
                 } else if (y.k1 == null) {
                     ol.d3(ap1Var);
                     break;
                 } else {
-                    y.N1.c(new qy4((Object) y, (Serializable) new ur6(qe4.A(1), System.currentTimeMillis() + "_" + qe4.s(null, y.g1), (byte) 0), audioLeftMs, audioRightMs, (Object) ap1Var, (byte) 5));
+                    y.N1.c(new py4((Object) y, (Serializable) new tr6(pe4.A(1), System.currentTimeMillis() + "_" + pe4.s(null, y.g1), (byte) 0), audioLeftMs, audioRightMs, (Object) ap1Var, (byte) 5));
                     break;
                 }
             case 4:
-                ((w22) this.b).d.removeView((fk5) this.c);
+                ((w22) this.b).d.removeView((ek5) this.c);
                 break;
             case 5:
                 w22 w22Var = (w22) this.b;
@@ -123,17 +123,17 @@ public final /* synthetic */ class fz1 implements Runnable {
                 tL_attachMenuBot.side_menu_disclaimer_needed = false;
                 tL_attachMenuBot.inactive = false;
                 w22Var3.a1(tL_attachMenuBot.bot_id, null, false, true);
-                hw6 d0 = hw6.d0(w22Var3.N2);
+                gw6 d0 = gw6.d0(w22Var3.N2);
                 TLRPC.TL_attachMenuBots tL_attachMenuBots = d0.b;
                 if (tL_attachMenuBots != null) {
-                    d0.getMessagesStorage().a.c(new ub7((Object) d0, (Object) tL_attachMenuBots, d0.a, d0.e, (byte) 7));
+                    d0.getMessagesStorage().a.c(new tb7((Object) d0, (Object) tL_attachMenuBots, d0.a, d0.e, (byte) 7));
                     break;
                 }
                 break;
             case 8:
                 w22 w22Var4 = (w22) this.b;
                 TLRPC.TL_attachMenuBot tL_attachMenuBot2 = (TLRPC.TL_attachMenuBot) this.c;
-                hw6.d0(w22Var4.N2).H0(false, true, null);
+                gw6.d0(w22Var4.N2).H0(false, true, null);
                 if (w22Var4.H1 == w22Var4.G1.get(tL_attachMenuBot2.bot_id)) {
                     w22Var4.d1(w22Var4.p1);
                     break;
@@ -188,7 +188,7 @@ public final /* synthetic */ class fz1 implements Runnable {
                 boolean z = c52Var.n0;
                 q42 q42Var = c52Var.K;
                 if (z) {
-                    sc9 adapter = q42Var.getAdapter();
+                    rc9 adapter = q42Var.getAdapter();
                     b52 b52Var3 = c52Var.P;
                     if (adapter != b52Var3) {
                         q42Var.setAdapter(b52Var3);
@@ -205,7 +205,7 @@ public final /* synthetic */ class fz1 implements Runnable {
                 w22Var5.k1.presentFragment(bw1.ga(user.id));
                 break;
             case 17:
-                wt2.v(null, 2131742838, new b41((p52) this.b, (stb) this.c), R.raw.copy, 36);
+                wt2.v(null, 2131742838, new b41((p52) this.b, (rtb) this.c), R.raw.copy, 36);
                 break;
             case 18:
                 c62 c62Var = (c62) this.b;
@@ -254,12 +254,12 @@ public final /* synthetic */ class fz1 implements Runnable {
                 if (ha2Var2.X == null || !tL_error2.text.equals("BOOSTS_REQUIRED")) {
                     String str2 = tL_error2.text;
                     if (str2.equals("REACTIONS_TOO_MANY")) {
-                        str2 = pf6.G(ha2Var2.O, "ReactionMaxCountError", new Object[0]);
+                        str2 = of6.G(ha2Var2.O, "ReactionMaxCountError", new Object[0]);
                     }
                     b41.b0(ha2Var2).t(str2, null).j();
                     break;
                 } else {
-                    ia9.f(-ha2Var2.T, ha2Var2.Y, ha2Var2.X);
+                    ha9.f(-ha2Var2.T, ha2Var2.Y, ha2Var2.X);
                     break;
                 }
             case 23:
@@ -287,7 +287,7 @@ public final /* synthetic */ class fz1 implements Runnable {
                 ua2 ua2Var = (ua2) this.b;
                 TLRPC.Chat chat = (TLRPC.Chat) this.c;
                 ua2Var.getClass();
-                ua2Var.presentFragment(p7b.e0(chat, true));
+                ua2Var.presentFragment(o7b.e0(chat, true));
                 break;
             case 25:
                 jb2 jb2Var = (jb2) this.b;

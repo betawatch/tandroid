@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wg implements bv7 {
+public final /* synthetic */ class wg implements av7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ int[] b;
 
@@ -11,17 +11,17 @@ public final /* synthetic */ class wg implements bv7 {
         this.b = iArr;
     }
 
-    @Override // bv7
+    @Override // av7
     public final String c(int i) {
         byte b = this.a;
         int[] iArr = this.b;
         switch (b) {
             case 0:
                 int i2 = iArr[i];
-                return i2 == 0 ? pf6.M0(2131753834, null) : i2 < 10080 ? pf6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? pf6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? pf6.G(i2 / 44640, "Months", new Object[0]) : pf6.G(i2 / 525600, "Years", new Object[0]);
+                return i2 == 0 ? of6.M0(2131753834, null) : i2 < 10080 ? of6.G(i2 / 1440, "Days", new Object[0]) : i2 < 44640 ? of6.G(i2 / 10080, "Weeks", new Object[0]) : i2 < 525600 ? of6.G(i2 / 44640, "Months", new Object[0]) : of6.G(i2 / 525600, "Years", new Object[0]);
             default:
                 int i3 = iArr[i];
-                return i3 == 0 ? pf6.M0(2131748050, null) : i3 < 60 ? pf6.G(i3, "Minutes", new Object[0]) : i3 < 1440 ? pf6.G(i3 / 60, "Hours", new Object[0]) : i3 < 10080 ? pf6.G(i3 / 1440, "Days", new Object[0]) : i3 < 44640 ? pf6.G(i3 / 10080, "Weeks", new Object[0]) : i3 < 525600 ? pf6.G(i3 / 44640, "Months", new Object[0]) : pf6.G(i3 / 525600, "Years", new Object[0]);
+                return i3 == 0 ? of6.M0(2131748050, null) : i3 < 60 ? of6.G(i3, "Minutes", new Object[0]) : i3 < 1440 ? of6.G(i3 / 60, "Hours", new Object[0]) : i3 < 10080 ? of6.G(i3 / 1440, "Days", new Object[0]) : i3 < 44640 ? of6.G(i3 / 10080, "Weeks", new Object[0]) : i3 < 525600 ? of6.G(i3 / 44640, "Months", new Object[0]) : of6.G(i3 / 525600, "Years", new Object[0]);
         }
     }
 }

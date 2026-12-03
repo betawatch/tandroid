@@ -1,41 +1,45 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.RemoteException;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class oad extends bcd {
-    public final /* synthetic */ IBinder h;
-    public final /* synthetic */ gea n;
+public final class oad extends acd {
+    public final /* synthetic */ byte h;
+    public final /* synthetic */ Object n;
 
-    public oad(gea geaVar, IBinder iBinder) {
-        this.h = iBinder;
-        this.n = geaVar;
+    public /* synthetic */ oad(Object obj, byte b) {
+        this.h = b;
+        this.n = obj;
     }
 
-    @Override // bcd
+    @Override // acd
     public final void b() {
-        qad qadVar = (qad) this.n.b;
-        qadVar.n = (IInterface) qadVar.i.a(this.h);
-        zbd zbdVar = qadVar.b;
-        int i = 0;
-        zbdVar.b("linkToDeath", new Object[0]);
-        try {
-            qadVar.n.asBinder().linkToDeath(qadVar.k, 0);
-        } catch (RemoteException e) {
-            zbdVar.a(e, "linkToDeath failed", new Object[0]);
+        switch (this.h) {
+            case 0:
+                pad padVar = (pad) ((fea) this.n).b;
+                padVar.b.b("unlinkToDeath", new Object[0]);
+                padVar.n.asBinder().unlinkToDeath(padVar.k, 0);
+                padVar.n = null;
+                padVar.g = false;
+                return;
+            default:
+                synchronized (((pad) this.n).f) {
+                    if (((pad) this.n).l.get() > 0 && ((pad) this.n).l.decrementAndGet() > 0) {
+                        ((pad) this.n).b.b("Leaving the connection open for other ongoing calls.", new Object[0]);
+                        return;
+                    }
+                    pad padVar2 = (pad) this.n;
+                    if (padVar2.n != null) {
+                        padVar2.b.b("Unbind from service.", new Object[0]);
+                        pad padVar3 = (pad) this.n;
+                        padVar3.a.unbindService(padVar3.m);
+                        padVar2 = (pad) this.n;
+                        padVar2.g = false;
+                        padVar2.n = null;
+                        padVar2.m = null;
+                    }
+                    padVar2.e();
+                    return;
+                }
         }
-        qadVar.g = false;
-        ArrayList arrayList = qadVar.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((Runnable) obj).run();
-        }
-        qadVar.d.clear();
     }
 }

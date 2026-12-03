@@ -1,15 +1,11 @@
 // default package
 
-import android.location.Address;
-import android.location.Geocoder;
-import java.util.List;
-import java.util.Locale;
-import org.telegram.messenger.a;
+import android.content.Intent;
 import org.telegram.ui.ThemeActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fub implements Runnable {
+public final /* synthetic */ class fub implements wb9, md {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ThemeActivity b;
 
@@ -18,26 +14,29 @@ public final /* synthetic */ class fub implements Runnable {
         this.b = themeActivity;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // md
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        byte b2 = 0;
         ThemeActivity themeActivity = this.b;
         switch (b) {
-            case 0:
-                themeActivity.b.j1(new gub(themeActivity, b2));
+            case 1:
+                qj.T(themeActivity, 0, null, null);
                 break;
             default:
-                String str = null;
-                try {
-                    List<Address> fromLocation = new Geocoder(a.b, Locale.getDefault()).getFromLocation(xtb.x, xtb.y, 1);
-                    if (fromLocation.size() > 0) {
-                        str = fromLocation.get(0).getLocality();
+                if (themeActivity.getParentActivity() != null) {
+                    try {
+                        themeActivity.getParentActivity().startActivity(new Intent("android.settings.LOCATION_SOURCE_SETTINGS"));
+                        break;
+                    } catch (Exception unused) {
+                        return;
                     }
-                } catch (Exception unused) {
                 }
-                ol.d3(new ieb(themeActivity, str, (byte) 11));
                 break;
         }
+    }
+
+    @Override // wb9
+    public final int run() {
+        return this.b.A0();
     }
 }

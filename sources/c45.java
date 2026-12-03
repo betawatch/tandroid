@@ -1,30 +1,30 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.a;
+import com.google.android.gms.location.LocationRequest;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class c45 implements u35 {
-    public final /* synthetic */ in5 a;
+public final class c45 implements kn5 {
+    public LocationRequest a;
 
-    public c45(in5 in5Var) {
-        this.a = in5Var;
+    public final void a() {
+        this.a.c = 1000L;
     }
 
-    @Override // u35
-    public final void onConnected(Bundle bundle) {
-        jh6 jh6Var = (jh6) this.a;
-        jh6Var.M = true;
-        try {
-            ((no3) a.i()).checkLocationSettings(jh6Var.O, new ch6(jh6Var, (byte) 1));
-        } catch (Throwable th) {
-            ve4.g(th, true);
+    public final void b() {
+        LocationRequest locationRequest = this.a;
+        long j = locationRequest.c;
+        long j2 = locationRequest.b;
+        if (j == j2 / 6) {
+            locationRequest.c = 166L;
         }
+        if (locationRequest.r == j2) {
+            locationRequest.r = 1000L;
+        }
+        locationRequest.b = 1000L;
     }
 
-    @Override // u35
-    public final void onConnectionSuspended(int i) {
-        this.a.getClass();
+    public final void c() {
+        this.a.a = 100;
     }
 }

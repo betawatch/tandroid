@@ -17,7 +17,7 @@ import com.google.android.gms.identitycredentials.GetCredentialRequest;
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class e41 implements Parcelable.Creator {
     public static final e41 b = new e41(1);
@@ -51,19 +51,19 @@ public final class e41 implements Parcelable.Creator {
                     parcel.setDataPosition(dataPosition - 4);
                     return uo.d;
                 }
-                int z = v4f.z(parcel);
+                int z = u4f.z(parcel);
                 while (parcel.dataPosition() < z) {
                     int readInt = parcel.readInt();
                     char c = (char) readInt;
                     if (c == 1) {
-                        sr2Var = (sr2) v4f.g(parcel, readInt, sr2.CREATOR);
+                        sr2Var = (sr2) u4f.g(parcel, readInt, sr2.CREATOR);
                     } else if (c != 2) {
-                        v4f.y(parcel, readInt);
+                        u4f.y(parcel, readInt);
                     } else {
-                        r1 = v4f.n(parcel, readInt);
+                        r1 = u4f.n(parcel, readInt);
                     }
                 }
-                v4f.m(parcel, z);
+                u4f.m(parcel, z);
                 return new uo(sr2Var, r1);
             case 2:
                 return new q9(parcel);
@@ -76,66 +76,66 @@ public final class e41 implements Parcelable.Creator {
             case 5:
                 return new je0(parcel);
             case 6:
-                int z2 = v4f.z(parcel);
+                int z2 = u4f.z(parcel);
                 while (parcel.dataPosition() < z2) {
                     int readInt2 = parcel.readInt();
                     if (((char) readInt2) != 1) {
-                        v4f.y(parcel, readInt2);
+                        u4f.y(parcel, readInt2);
                     } else {
-                        r1 = v4f.n(parcel, readInt2);
+                        r1 = u4f.n(parcel, readInt2);
                     }
                 }
-                v4f.m(parcel, z2);
+                u4f.m(parcel, z2);
                 return new fk2(r1);
             case 7:
-                int z3 = v4f.z(parcel);
+                int z3 = u4f.z(parcel);
                 while (parcel.dataPosition() < z3) {
-                    v4f.y(parcel, parcel.readInt());
+                    u4f.y(parcel, parcel.readInt());
                 }
-                v4f.m(parcel, z3);
+                u4f.m(parcel, z3);
                 return new ik2();
             case 8:
-                int z4 = v4f.z(parcel);
+                int z4 = u4f.z(parcel);
                 while (parcel.dataPosition() < z4) {
                     int readInt3 = parcel.readInt();
                     if (((char) readInt3) != 1) {
-                        v4f.y(parcel, readInt3);
+                        u4f.y(parcel, readInt3);
                     } else {
-                        r1 = v4f.n(parcel, readInt3);
+                        r1 = u4f.n(parcel, readInt3);
                     }
                 }
-                v4f.m(parcel, z4);
+                u4f.m(parcel, z4);
                 return new jk2(r1);
             case 9:
-                int z5 = v4f.z(parcel);
+                int z5 = u4f.z(parcel);
                 while (parcel.dataPosition() < z5) {
                     int readInt4 = parcel.readInt();
                     if (((char) readInt4) != 1) {
-                        v4f.y(parcel, readInt4);
+                        u4f.y(parcel, readInt4);
                     } else {
-                        r1 = v4f.n(parcel, readInt4);
+                        r1 = u4f.n(parcel, readInt4);
                     }
                 }
-                v4f.m(parcel, z5);
+                u4f.m(parcel, z5);
                 return new pk2(r1);
             case 10:
-                int z6 = v4f.z(parcel);
+                int z6 = u4f.z(parcel);
                 z23 z23Var = null;
                 while (parcel.dataPosition() < z6) {
                     int readInt5 = parcel.readInt();
                     char c2 = (char) readInt5;
                     if (c2 == 1) {
-                        pendingIntent = (PendingIntent) v4f.g(parcel, readInt5, PendingIntent.CREATOR);
+                        pendingIntent = (PendingIntent) u4f.g(parcel, readInt5, PendingIntent.CREATOR);
                     } else if (c2 != 2) {
-                        v4f.y(parcel, readInt5);
+                        u4f.y(parcel, readInt5);
                     } else {
-                        z23Var = (z23) v4f.g(parcel, readInt5, z23.CREATOR);
+                        z23Var = (z23) u4f.g(parcel, readInt5, z23.CREATOR);
                     }
                 }
-                v4f.m(parcel, z6);
+                u4f.m(parcel, z6);
                 return new t23(pendingIntent, z23Var);
             case 11:
-                int z7 = v4f.z(parcel);
+                int z7 = u4f.z(parcel);
                 String str2 = null;
                 Bundle bundle6 = null;
                 Bundle bundle7 = null;
@@ -146,48 +146,48 @@ public final class e41 implements Parcelable.Creator {
                     int readInt6 = parcel.readInt();
                     switch ((char) readInt6) {
                         case 1:
-                            str2 = v4f.h(parcel, readInt6);
+                            str2 = u4f.h(parcel, readInt6);
                             break;
                         case 2:
-                            bundle6 = v4f.a(parcel, readInt6);
+                            bundle6 = u4f.a(parcel, readInt6);
                             break;
                         case 3:
-                            bundle7 = v4f.a(parcel, readInt6);
+                            bundle7 = u4f.a(parcel, readInt6);
                             break;
                         case 4:
-                            str3 = v4f.h(parcel, readInt6);
+                            str3 = u4f.h(parcel, readInt6);
                             break;
                         case 5:
-                            str4 = v4f.h(parcel, readInt6);
+                            str4 = u4f.h(parcel, readInt6);
                             break;
                         case 6:
-                            resultReceiver = (ResultReceiver) v4f.g(parcel, readInt6, ResultReceiver.CREATOR);
+                            resultReceiver = (ResultReceiver) u4f.g(parcel, readInt6, ResultReceiver.CREATOR);
                             break;
                         default:
-                            v4f.y(parcel, readInt6);
+                            u4f.y(parcel, readInt6);
                             break;
                     }
                 }
-                v4f.m(parcel, z7);
+                u4f.m(parcel, z7);
                 return new x23(str2, bundle6, bundle7, str3, str4, resultReceiver);
             case 12:
-                int z8 = v4f.z(parcel);
+                int z8 = u4f.z(parcel);
                 Bundle bundle8 = null;
                 while (parcel.dataPosition() < z8) {
                     int readInt7 = parcel.readInt();
                     char c3 = (char) readInt7;
                     if (c3 == 1) {
-                        str = v4f.h(parcel, readInt7);
+                        str = u4f.h(parcel, readInt7);
                     } else if (c3 != 2) {
-                        v4f.y(parcel, readInt7);
+                        u4f.y(parcel, readInt7);
                     } else {
-                        bundle8 = v4f.a(parcel, readInt7);
+                        bundle8 = u4f.a(parcel, readInt7);
                     }
                 }
-                v4f.m(parcel, z8);
+                u4f.m(parcel, z8);
                 return new z23(str, bundle8);
             case 13:
-                int z9 = v4f.z(parcel);
+                int z9 = u4f.z(parcel);
                 String str5 = "";
                 String str6 = str5;
                 String str7 = str6;
@@ -198,81 +198,81 @@ public final class e41 implements Parcelable.Creator {
                     int readInt8 = parcel.readInt();
                     switch ((char) readInt8) {
                         case 1:
-                            str5 = v4f.h(parcel, readInt8);
+                            str5 = u4f.h(parcel, readInt8);
                             break;
                         case 2:
-                            bundle9 = v4f.a(parcel, readInt8);
+                            bundle9 = u4f.a(parcel, readInt8);
                             break;
                         case 3:
-                            bundle10 = v4f.a(parcel, readInt8);
+                            bundle10 = u4f.a(parcel, readInt8);
                             break;
                         case 4:
-                            str8 = v4f.h(parcel, readInt8);
+                            str8 = u4f.h(parcel, readInt8);
                             break;
                         case 5:
-                            str6 = v4f.h(parcel, readInt8);
+                            str6 = u4f.h(parcel, readInt8);
                             break;
                         case 6:
-                            str7 = v4f.h(parcel, readInt8);
+                            str7 = u4f.h(parcel, readInt8);
                             break;
                         default:
-                            v4f.y(parcel, readInt8);
+                            u4f.y(parcel, readInt8);
                             break;
                     }
                 }
-                v4f.m(parcel, z9);
+                u4f.m(parcel, z9);
                 return new g43(str5, bundle9, bundle10, str8, str6, str7);
             case 14:
-                int z10 = v4f.z(parcel);
+                int z10 = u4f.z(parcel);
                 while (parcel.dataPosition() < z10) {
                     int readInt9 = parcel.readInt();
                     if (((char) readInt9) != 1) {
-                        v4f.y(parcel, readInt9);
+                        u4f.y(parcel, readInt9);
                     } else {
-                        bundle5 = v4f.a(parcel, readInt9);
+                        bundle5 = u4f.a(parcel, readInt9);
                     }
                 }
-                v4f.m(parcel, z10);
+                u4f.m(parcel, z10);
                 return new d53(bundle5);
             case 15:
                 return new it3(parcel);
             case 16:
                 return new ht3(parcel);
             case 17:
-                int z11 = v4f.z(parcel);
+                int z11 = u4f.z(parcel);
                 while (parcel.dataPosition() < z11) {
                     int readInt10 = parcel.readInt();
                     if (((char) readInt10) != 1) {
-                        v4f.y(parcel, readInt10);
+                        u4f.y(parcel, readInt10);
                     } else {
-                        bundle4 = v4f.a(parcel, readInt10);
+                        bundle4 = u4f.a(parcel, readInt10);
                     }
                 }
-                v4f.m(parcel, z11);
+                u4f.m(parcel, z11);
                 return new o94(bundle4);
             case 18:
-                ys4 ys4Var = new ys4();
-                ys4Var.a = parcel.readString();
-                ys4Var.b = parcel.readInt();
-                return ys4Var;
+                xs4 xs4Var = new xs4();
+                xs4Var.a = parcel.readString();
+                xs4Var.b = parcel.readInt();
+                return xs4Var;
             case 19:
-                et4 et4Var = new et4();
-                et4Var.e = null;
-                et4Var.f = new ArrayList();
-                et4Var.h = new ArrayList();
-                et4Var.a = parcel.createStringArrayList();
-                et4Var.b = parcel.createStringArrayList();
-                et4Var.c = (ie0[]) parcel.createTypedArray(ie0.CREATOR);
-                et4Var.d = parcel.readInt();
-                et4Var.e = parcel.readString();
-                et4Var.f = parcel.createStringArrayList();
-                et4Var.h = parcel.createTypedArrayList(je0.CREATOR);
-                et4Var.n = parcel.createTypedArrayList(ys4.CREATOR);
-                return et4Var;
+                dt4 dt4Var = new dt4();
+                dt4Var.e = null;
+                dt4Var.f = new ArrayList();
+                dt4Var.h = new ArrayList();
+                dt4Var.a = parcel.createStringArrayList();
+                dt4Var.b = parcel.createStringArrayList();
+                dt4Var.c = (ie0[]) parcel.createTypedArray(ie0.CREATOR);
+                dt4Var.d = parcel.readInt();
+                dt4Var.e = parcel.readString();
+                dt4Var.f = parcel.createStringArrayList();
+                dt4Var.h = parcel.createTypedArrayList(je0.CREATOR);
+                dt4Var.n = parcel.createTypedArrayList(xs4.CREATOR);
+                return dt4Var;
             case 20:
-                return new ot4(parcel);
+                return new nt4(parcel);
             case 21:
-                int z12 = v4f.z(parcel);
+                int z12 = u4f.z(parcel);
                 Bundle bundle11 = null;
                 String str9 = null;
                 ResultReceiver resultReceiver2 = null;
@@ -280,42 +280,42 @@ public final class e41 implements Parcelable.Creator {
                     int readInt11 = parcel.readInt();
                     char c4 = (char) readInt11;
                     if (c4 == 1) {
-                        arrayList = v4f.l(parcel, readInt11, g43.CREATOR);
+                        arrayList = u4f.l(parcel, readInt11, g43.CREATOR);
                     } else if (c4 == 2) {
-                        bundle11 = v4f.a(parcel, readInt11);
+                        bundle11 = u4f.a(parcel, readInt11);
                     } else if (c4 == 3) {
-                        str9 = v4f.h(parcel, readInt11);
+                        str9 = u4f.h(parcel, readInt11);
                     } else if (c4 != 4) {
-                        v4f.y(parcel, readInt11);
+                        u4f.y(parcel, readInt11);
                     } else {
-                        resultReceiver2 = (ResultReceiver) v4f.g(parcel, readInt11, ResultReceiver.CREATOR);
+                        resultReceiver2 = (ResultReceiver) u4f.g(parcel, readInt11, ResultReceiver.CREATOR);
                     }
                 }
-                v4f.m(parcel, z12);
+                u4f.m(parcel, z12);
                 return new GetCredentialRequest(arrayList, bundle11, str9, resultReceiver2);
             case 22:
-                int z13 = v4f.z(parcel);
+                int z13 = u4f.z(parcel);
                 while (parcel.dataPosition() < z13) {
                     int readInt12 = parcel.readInt();
                     if (((char) readInt12) != 1) {
-                        v4f.y(parcel, readInt12);
+                        u4f.y(parcel, readInt12);
                     } else {
-                        bundle3 = v4f.a(parcel, readInt12);
+                        bundle3 = u4f.a(parcel, readInt12);
                     }
                 }
-                v4f.m(parcel, z13);
-                return new ws5(bundle3);
+                u4f.m(parcel, z13);
+                return new vs5(bundle3);
             case 23:
                 parcel.getClass();
                 Parcelable readParcelable = parcel.readParcelable(IntentSender.class.getClassLoader());
                 readParcelable.getClass();
-                return new hv5((IntentSender) readParcelable, (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
+                return new gv5((IntentSender) readParcelable, (Intent) parcel.readParcelable(Intent.class.getClassLoader()), parcel.readInt(), parcel.readInt());
             case 24:
-                u86 u86Var = new u86();
-                u86Var.a = parcel.readInt();
-                u86Var.b = parcel.readInt();
-                u86Var.c = parcel.readInt() == 1;
-                return u86Var;
+                t86 t86Var = new t86();
+                t86Var.a = parcel.readInt();
+                t86Var.b = parcel.readInt();
+                t86Var.c = parcel.readInt() == 1;
+                return t86Var;
             case 25:
                 return new Parcelable(parcel) { // from class: android.support.v4.media.MediaBrowserCompat$MediaItem
                     public static final Parcelable.Creator<MediaBrowserCompat$MediaItem> CREATOR = new e41(25);
@@ -350,7 +350,7 @@ public final class e41 implements Parcelable.Creator {
                 CharSequence description = mediaDescription.getDescription();
                 Bitmap iconBitmap = mediaDescription.getIconBitmap();
                 Uri iconUri = mediaDescription.getIconUri();
-                Bundle o = hic.o(mediaDescription.getExtras());
+                Bundle o = gic.o(mediaDescription.getExtras());
                 if (o != null) {
                     try {
                         Bundle bundle12 = new Bundle(o);
@@ -367,7 +367,7 @@ public final class e41 implements Parcelable.Creator {
                         bundle = bundle2;
                         uri = uri2;
                     } catch (RuntimeException e) {
-                        bmd.g("MediaDescriptionCompat", "Failed to parse extras", e);
+                        amd.g("MediaDescriptionCompat", "Failed to parse extras", e);
                         bundle = null;
                     }
                 } else {
@@ -376,13 +376,13 @@ public final class e41 implements Parcelable.Creator {
                 if (uri == null) {
                     uri = mediaDescription.getMediaUri();
                 }
-                kw6 kw6Var = new kw6(mediaId, title, subtitle, description, iconBitmap, iconUri, bundle, uri);
-                kw6Var.s = mediaDescription;
-                return kw6Var;
+                jw6 jw6Var = new jw6(mediaId, title, subtitle, description, iconBitmap, iconUri, bundle, uri);
+                jw6Var.s = mediaDescription;
+                return jw6Var;
             case 27:
                 return MediaDescriptionCompat.a(MediaDescription.CREATOR.createFromParcel(parcel));
             case 28:
-                return new mx6(parcel);
+                return new lx6(parcel);
             default:
                 return new MediaMetadataCompat(parcel);
         }
@@ -428,27 +428,27 @@ public final class e41 implements Parcelable.Creator {
             case 17:
                 return new o94[i];
             case 18:
-                return new ys4[i];
+                return new xs4[i];
             case 19:
-                return new et4[i];
+                return new dt4[i];
             case 20:
-                return new ot4[i];
+                return new nt4[i];
             case 21:
                 return new GetCredentialRequest[i];
             case 22:
-                return new ws5[i];
+                return new vs5[i];
             case 23:
-                return new hv5[i];
+                return new gv5[i];
             case 24:
-                return new u86[i];
+                return new t86[i];
             case 25:
                 return new MediaBrowserCompat$MediaItem[i];
             case 26:
-                return new kw6[i];
+                return new jw6[i];
             case 27:
                 return new MediaDescriptionCompat[i];
             case 28:
-                return new mx6[i];
+                return new lx6[i];
             default:
                 return new MediaMetadataCompat[i];
         }

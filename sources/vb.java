@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class vb extends x0b {
+public final class vb extends w0b {
     public final /* synthetic */ byte r;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,87 +13,87 @@ public final class vb extends x0b {
         this.r = b;
     }
 
-    @Override // x0b
+    @Override // w0b
     public final void a() {
         switch (this.r) {
             case 0:
                 super.a();
-                w0b w0bVar = this.a;
-                w0bVar.q = true;
-                w0bVar.J = false;
-                w0bVar.K = true;
-                w0bVar.H = true;
-                w0bVar.c();
+                v0b v0bVar = this.a;
+                v0bVar.q = true;
+                v0bVar.J = false;
+                v0bVar.K = true;
+                v0bVar.H = true;
+                v0bVar.c();
                 break;
             case 1:
                 super.a();
-                w0b w0bVar2 = this.a;
-                w0bVar2.q = true;
-                w0bVar2.J = false;
-                w0bVar2.K = true;
-                w0bVar2.H = true;
-                w0bVar2.c();
+                v0b v0bVar2 = this.a;
+                v0bVar2.q = true;
+                v0bVar2.J = false;
+                v0bVar2.K = true;
+                v0bVar2.H = true;
+                v0bVar2.c();
                 break;
             case 2:
-                w0b w0bVar3 = this.a;
-                w0bVar3.q = true;
-                w0bVar3.J = false;
-                w0bVar3.H = true;
-                w0bVar3.I = true;
-                w0bVar3.k = ol.M(-14.0f);
-                w0b w0bVar4 = this.a;
-                w0bVar4.x = (short) 2000;
-                w0bVar4.y = (short) 3000;
-                w0bVar4.r = (byte) 16;
-                w0bVar4.G = false;
-                w0bVar4.N = 28;
-                w0bVar4.P = xtb.Dk;
-                w0bVar4.c();
+                v0b v0bVar3 = this.a;
+                v0bVar3.q = true;
+                v0bVar3.J = false;
+                v0bVar3.H = true;
+                v0bVar3.I = true;
+                v0bVar3.k = ol.M(-14.0f);
+                v0b v0bVar4 = this.a;
+                v0bVar4.x = (short) 2000;
+                v0bVar4.y = (short) 3000;
+                v0bVar4.r = (byte) 16;
+                v0bVar4.G = false;
+                v0bVar4.N = 28;
+                v0bVar4.P = wtb.Dk;
+                v0bVar4.c();
                 break;
             case 3:
-                u45 u45Var = new u45(50);
-                this.a = u45Var;
-                u45Var.N = 100;
-                u45Var.L = false;
-                u45Var.G = false;
-                u45Var.J = true;
-                u45Var.H = true;
-                u45Var.I = false;
-                u45Var.r = (byte) 4;
-                u45Var.w = 0.98f;
-                u45Var.v = 0.98f;
-                u45Var.u = 0.98f;
-                u45Var.c();
+                t45 t45Var = new t45(50);
+                this.a = t45Var;
+                t45Var.N = 100;
+                t45Var.L = false;
+                t45Var.G = false;
+                t45Var.J = true;
+                t45Var.H = true;
+                t45Var.I = false;
+                t45Var.r = (byte) 4;
+                t45Var.w = 0.98f;
+                t45Var.v = 0.98f;
+                t45Var.u = 0.98f;
+                t45Var.c();
                 break;
             case 4:
-                w0b w0bVar5 = this.a;
-                w0bVar5.q = true;
-                w0bVar5.J = false;
-                w0bVar5.H = true;
-                w0bVar5.I = true;
-                w0bVar5.k = ol.M(-14.0f);
-                w0b w0bVar6 = this.a;
-                w0bVar6.x = (short) 2000;
-                w0bVar6.y = (short) 3000;
-                w0bVar6.r = (byte) 16;
-                w0bVar6.G = false;
-                w0bVar6.N = 28;
-                w0bVar6.P = xtb.Dk;
-                w0bVar6.c();
+                v0b v0bVar5 = this.a;
+                v0bVar5.q = true;
+                v0bVar5.J = false;
+                v0bVar5.H = true;
+                v0bVar5.I = true;
+                v0bVar5.k = ol.M(-14.0f);
+                v0b v0bVar6 = this.a;
+                v0bVar6.x = (short) 2000;
+                v0bVar6.y = (short) 3000;
+                v0bVar6.r = (byte) 16;
+                v0bVar6.G = false;
+                v0bVar6.N = 28;
+                v0bVar6.P = wtb.Dk;
+                v0bVar6.c();
                 break;
             default:
                 super.a();
-                w0b w0bVar7 = this.a;
-                w0bVar7.q = true;
-                w0bVar7.J = false;
-                w0bVar7.K = true;
-                w0bVar7.H = true;
-                w0bVar7.c();
+                v0b v0bVar7 = this.a;
+                v0bVar7.q = true;
+                v0bVar7.J = false;
+                v0bVar7.K = true;
+                v0bVar7.H = true;
+                v0bVar7.c();
                 break;
         }
     }
 
-    @Override // x0b
+    @Override // w0b
     public final int getStarsRectWidth() {
         switch (this.r) {
             case 0:
@@ -108,7 +108,7 @@ public final class vb extends x0b {
         }
     }
 
-    @Override // x0b, android.view.View
+    @Override // w0b, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.r) {
             case 2:

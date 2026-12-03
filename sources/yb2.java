@@ -3,9 +3,9 @@
 import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class yb2 extends k06 {
+public final class yb2 extends j06 {
     public final /* synthetic */ TLRPC.Chat x;
     public final /* synthetic */ zb2 y;
 
@@ -16,25 +16,25 @@ public final class yb2 extends k06 {
         this.x = chat2;
     }
 
-    @Override // k06
-    public final boolean a(boolean z, i06 i06Var) {
+    @Override // j06
+    public final boolean a(boolean z, h06 h06Var) {
         cc2 cc2Var = this.y.d;
         if (cc2Var.Q) {
             return false;
         }
         cc2Var.Q = true;
-        e(new xb2(this, i06Var, (byte) 2), new sg(this, this.x, z, (Runnable) i06Var, (byte) 11));
+        e(new xb2(this, h06Var, (byte) 2), new sg(this, this.x, z, (Runnable) h06Var, (byte) 11));
         return true;
     }
 
-    @Override // k06
-    public final boolean b(boolean z, j06 j06Var) {
+    @Override // j06
+    public final boolean b(boolean z, i06 i06Var) {
         cc2 cc2Var = this.y.d;
         if (cc2Var.P) {
             return false;
         }
         cc2Var.P = true;
-        e(new xb2(this, j06Var, (byte) 2), new sg(this, this.x, z, (Runnable) j06Var, (byte) 10));
+        e(new xb2(this, i06Var, (byte) 2), new sg(this, this.x, z, (Runnable) i06Var, (byte) 10));
         return true;
     }
 

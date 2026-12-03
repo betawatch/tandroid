@@ -1,52 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jce extends vye {
-    private static final c0f zzd = new kgd((byte) 2);
-    private static final jce zze;
-    private static volatile l7f zzf;
-    private h0f zzc = vye.i();
+public final class jce extends uye {
+    private static final jce zzg;
+    private static volatile k7f zzh;
+    private int zzc;
+    private int zzd;
+    private int zze;
+    private String zzf = "";
 
-    /* JADX WARN: Type inference failed for: r0v0, types: [c0f, kgd] */
     static {
         jce jceVar = new jce();
-        zze = jceVar;
-        vye.g(jce.class, jceVar);
+        zzg = jceVar;
+        uye.g(jce.class, jceVar);
     }
 
-    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, l7f] */
-    @Override // vye
+    /* JADX WARN: Type inference failed for: r2v12, types: [java.lang.Object, k7f] */
+    @Override // uye
     public final Object d(int i) {
-        l7f l7fVar;
-        switch (ude.a[i - 1]) {
+        k7f k7fVar;
+        switch (tde.a[i - 1]) {
             case 1:
                 return new jce();
             case 2:
-                return new ice(zze);
+                return new hce(zzg);
             case 3:
-                return new a8f(zze, "\u0001\u0001\u0000\u0000\u0001\u0001\u0001\u0000\u0001\u0000\u0001\u001e", new Object[]{"zzc", kee.h});
+                return new z7f(zzg, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001ဌ\u0000\u0002ဌ\u0001\u0003ဈ\u0002", new Object[]{"zzc", "zzd", jee.h, "zze", jee.i, "zzf"});
             case 4:
-                return zze;
+                return zzg;
             case 5:
-                l7f l7fVar2 = zzf;
-                if (l7fVar2 != null) {
-                    return l7fVar2;
+                k7f k7fVar2 = zzh;
+                if (k7fVar2 != null) {
+                    return k7fVar2;
                 }
                 synchronized (jce.class) {
-                    l7f l7fVar3 = zzf;
-                    l7fVar = l7fVar3;
-                    if (l7fVar3 == null) {
-                        ?? qyeVar = new qye();
-                        zzf = qyeVar;
-                        l7fVar = qyeVar;
+                    k7f k7fVar3 = zzh;
+                    k7fVar = k7fVar3;
+                    if (k7fVar3 == null) {
+                        ?? pyeVar = new pye();
+                        zzh = pyeVar;
+                        k7fVar = pyeVar;
                     }
                 }
-                return l7fVar;
+                return k7fVar;
             case 6:
                 return (byte) 1;
             default:
-                h7d.b();
+                g7d.b();
             case 7:
                 return null;
         }

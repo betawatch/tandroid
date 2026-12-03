@@ -1,48 +1,115 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jm8 extends fm8 {
-    public final ls6 b;
-    public final cda c;
+public final class jm8 extends em8 implements Drawable.Callback, sa4 {
+    public final String b;
+    public final Drawable d;
+    public final sj2 f;
+    public dm8 h;
+    public TLRPC.WebPage n;
+    public final cn0 r;
+    public final cn0 s;
+    public final wp c = new wp((byte) 11, false);
+    public final Paint e = new Paint(1);
 
-    public jm8(cda cdaVar) {
-        dr5 dr5Var;
-        this.c = cdaVar;
-        ls6 ls6Var = cdaVar.y;
-        this.b = ls6Var;
+    public jm8(String str) {
+        sj2 sj2Var = new sj2(-1);
+        this.f = sj2Var;
+        j63 j63Var = j63.h;
+        this.r = new cn0(0, this, j63Var, 320L, false);
+        this.s = new cn0(0, this, j63Var, 320L, false);
+        this.b = str;
         this.a.q0(ol.M(7.0f));
+        this.d = z00.e(a.b, R.drawable.media_link_24);
+        sj2Var.setCallback(this);
+        sj2Var.b(wtb.w0(null, wtb.o7, false));
+        sj2Var.a = ol.M(15.0f);
+    }
+
+    @Override // sa4
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
+        dm8 dm8Var = this.h;
+        if (dm8Var != null) {
+            dm8Var.invalidate();
+        }
+    }
+
+    @Override // em8
+    public final void a(View view) {
+        super.a(view);
+        this.h = (dm8) view;
+    }
+
+    @Override // em8
+    public final void b() {
+        super.b();
+        this.h = null;
+    }
+
+    @Override // em8
+    public final void c(Canvas canvas, int i, int i2) {
+        float f = i;
+        float f2 = i2;
         ImageReceiver imageReceiver = this.a;
-        imageReceiver.o0(0, 0, true);
-        String str = ls6Var.g;
-        int i = ls6Var.C;
-        if (str != null) {
-            dr5Var = dr5.g(str);
-        } else {
-            String str2 = ls6Var.c;
-            if (str2 != null) {
-                dr5Var = dr5.g(str2);
-            } else if (ls6Var.I == null) {
-                imageReceiver.f();
-                dr5Var = null;
-            } else if (!ls6Var.b || ls6Var.d()) {
-                StringBuilder m = dn9.m(i, "thumb://", ":");
-                m.append(ls6Var.I);
-                dr5Var = dr5.g(m.toString());
-                imageReceiver.o0(ls6Var.J, ls6Var.K, true);
-            } else {
-                StringBuilder m2 = dn9.m(i, "vthumb://", ":");
-                m2.append(ls6Var.I);
-                dr5Var = dr5.g(m2.toString());
-            }
+        imageReceiver.i0(0.0f, 0.0f, f, f2);
+        imageReceiver.h(canvas, null);
+        sj2 sj2Var = this.f;
+        sj2Var.setBounds(0, 0, i, i2);
+        int w0 = wtb.w0(null, wtb.a7, false);
+        cn0 cn0Var = this.s;
+        int f3 = lo2.f(cn0Var.e, w0, TLObject.FLAG_30);
+        Paint paint = this.e;
+        paint.setColor(f3);
+        canvas.drawRoundRect(0.0f, 0.0f, f, f2, ol.M(7.0f), ol.M(7.0f), paint);
+        int f4 = lo2.f(cn0Var.e, wtb.w0(null, wtb.o7, false), -1);
+        PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
+        wp wpVar = this.c;
+        wpVar.getClass();
+        PorterDuffColorFilter porterDuffColorFilter = (PorterDuffColorFilter) wpVar.c;
+        if (porterDuffColorFilter == null || wpVar.b != f4 || ((PorterDuff.Mode) wpVar.d) != mode) {
+            porterDuffColorFilter = new PorterDuffColorFilter(f4, mode);
+            wpVar.c = porterDuffColorFilter;
+            wpVar.b = f4;
+            wpVar.d = mode;
         }
-        dr5 dr5Var2 = dr5Var;
-        if (dr5Var2 != null) {
-            imageReceiver.d0(dr5Var2, null, null, null, null, 0);
-        } else {
-            imageReceiver.f();
+        Drawable drawable = this.d;
+        drawable.setColorFilter(porterDuffColorFilter);
+        ct3.e(this.d, f / 2.0f, f2 / 2.0f, ol.M(24.0f), ol.M(24.0f), 17);
+        cn0 cn0Var2 = this.r;
+        ct3.b(canvas, drawable, 1.0f - cn0Var2.e);
+        ct3.b(canvas, sj2Var, cn0Var2.e);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        dm8 dm8Var = this.h;
+        if (dm8Var != null) {
+            dm8Var.invalidate();
         }
+    }
+
+    @Override // sa4
+    public final void G(float f, int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

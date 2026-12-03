@@ -1,18 +1,99 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class swe implements xv7 {
-    public static final swe a = new swe();
+public final class swe extends kde {
+    private static final swe zzb;
+    private int zzd;
+    private String zze = "";
+    private String zzf = "";
+    private String zzg = "";
+    private int zzh;
+    private long zzi;
+    private long zzj;
+    private boolean zzk;
+    private int zzl;
+    private int zzm;
+    private long zzn;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+        swe sweVar = new swe();
+        zzb = sweVar;
+        kde.k(swe.class, sweVar);
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static /* synthetic */ void n(swe sweVar, int i) {
+        sweVar.zzd |= 128;
+        sweVar.zzl = i;
+    }
+
+    public static /* synthetic */ void o(swe sweVar, int i) {
+        sweVar.zzd |= 256;
+        sweVar.zzm = i;
+    }
+
+    public static /* synthetic */ void p(swe sweVar, int i) {
+        sweVar.zzd |= 8;
+        sweVar.zzh = i;
+    }
+
+    public static /* synthetic */ void q(swe sweVar, long j) {
+        sweVar.zzd |= 16;
+        sweVar.zzi = j;
+    }
+
+    public static /* synthetic */ void r(swe sweVar, long j) {
+        sweVar.zzd |= 32;
+        sweVar.zzj = j;
+    }
+
+    public static /* synthetic */ void s(swe sweVar) {
+        sweVar.zzd |= 512;
+        sweVar.zzn = 772604006L;
+    }
+
+    public static /* synthetic */ void t(swe sweVar, String str) {
+        str.getClass();
+        sweVar.zzd |= 4;
+        sweVar.zzg = str;
+    }
+
+    public static /* synthetic */ void u(swe sweVar) {
+        sweVar.zzd |= 64;
+        sweVar.zzk = false;
+    }
+
+    public static /* synthetic */ void v(swe sweVar) {
+        sweVar.zzd |= 1;
+        sweVar.zze = "8.0.0";
+    }
+
+    public static /* synthetic */ void w(swe sweVar, String str) {
+        sweVar.zzd |= 2;
+        sweVar.zzf = str;
+    }
+
+    public static hwe x() {
+        return (hwe) zzb.f();
+    }
+
+    @Override // kde
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new cme(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+        }
+        if (i2 == 3) {
+            return new swe();
+        }
+        if (i2 == 4) {
+            return new hwe(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

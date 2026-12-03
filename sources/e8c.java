@@ -1,21 +1,11 @@
 // default package
 
-import android.graphics.LinearGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.ShapeDrawable;
+import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class e8c extends ShapeDrawable.ShaderFactory {
-    public final /* synthetic */ jp5 a;
-
-    public e8c(jp5 jp5Var) {
-        this.a = jp5Var;
-    }
-
-    @Override // android.graphics.drawable.ShapeDrawable.ShaderFactory
-    public final Shader resize(int i, int i2) {
-        jp5 jp5Var = this.a;
-        return new LinearGradient(0.0f, 0.0f, 0.0f, i2, jp5Var.a, jp5Var.b, Shader.TileMode.CLAMP);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class e8c extends TL_wallet.walletTransactionPeerAddress {
+    public e8c(String str) {
+        this.address = str;
     }
 }

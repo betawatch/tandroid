@@ -2,9 +2,9 @@
 
 import android.app.Activity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class n20 extends mc9 {
+public final class n20 extends lc9 {
     public boolean f3;
     public final /* synthetic */ f30 g3;
 
@@ -14,13 +14,13 @@ public final class n20 extends mc9 {
         this.g3 = f30Var;
     }
 
-    @Override // mc9
+    @Override // lc9
     public final boolean I0(float f) {
         f30 f30Var = this.g3;
         return f < f30Var.t1.getY() - ((float) f30Var.n1.getTop());
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         f30 f30Var = this.g3;
@@ -43,7 +43,7 @@ public final class n20 extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.f3) {
             return;

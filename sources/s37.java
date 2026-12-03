@@ -1,67 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class s37 {
-    public final Object a;
-    public final int b;
-    public final int c;
-    public final long d;
-    public final int e;
-
-    public s37(Object obj, int i, int i2, long j, int i3) {
-        this.a = obj;
-        this.b = i;
-        this.c = i2;
-        this.d = j;
-        this.e = i3;
-    }
-
-    public final s37 a(Object obj) {
-        if (this.a.equals(obj)) {
-            return this;
-        }
-        return new s37(obj, this.b, this.c, this.d, this.e);
-    }
-
-    public final boolean b(s37 s37Var) {
-        if (s37Var == null) {
-            return false;
-        }
-        if (this == s37Var) {
-            return true;
-        }
-        return this.a.equals(s37Var.a) && this.b == s37Var.b && this.c == s37Var.c && this.d == s37Var.d;
-    }
-
-    public final boolean c() {
-        return this.b != -1;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof s37)) {
-            return false;
-        }
-        s37 s37Var = (s37) obj;
-        return b(s37Var) && this.e == s37Var.e;
-    }
-
-    public final int hashCode() {
-        return ((((((((this.a.hashCode() + 527) * 31) + this.b) * 31) + this.c) * 31) + ((int) this.d)) * 31) + this.e;
-    }
-
-    public s37(long j, Object obj) {
-        this(obj, -1, -1, j, -1);
-    }
-
-    public s37(Object obj, long j, int i) {
-        this(obj, -1, -1, j, i);
-    }
-
-    public s37(Object obj) {
-        this(-1L, obj);
-    }
+public interface s37 {
+    void a(ph0 ph0Var, wxb wxbVar);
 }

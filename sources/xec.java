@@ -1,127 +1,62 @@
 // default package
 
-import android.app.Activity;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.Space;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class xec extends sz9 {
+    public final ThreadLocal f;
+    private volatile boolean threadLocalIsSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class xec extends FrameLayout implements ptb {
-    public final LinearLayout a;
-    public final TextView b;
-    public final TextView c;
-    public final wec d;
-    public final wec e;
-    public int f;
-    public int h;
-
-    public xec(Activity activity) {
-        super(activity);
-        setClickable(true);
-        LinearLayout linearLayout = new LinearLayout(activity);
-        this.a = linearLayout;
-        linearLayout.setOrientation(1);
-        TextView textView = new TextView(activity);
-        this.b = textView;
-        textView.setGravity(17);
-        textView.setTextSize(1, 14.0f);
-        textView.setTypeface(ol.o());
-        textView.setText(pf6.M0(2131743532, null));
-        linearLayout.addView(textView, tye.q(-1, -2, 0.0f, 55, 28, 8, 28, 0));
-        TextView textView2 = new TextView(activity);
-        this.c = textView2;
-        textView2.setGravity(17);
-        textView2.setTextSize(1, 13.0f);
-        textView2.setLineSpacing(ol.O(2.0f), 1.0f);
-        linearLayout.addView(textView2, tye.q(-1, -2, 0.0f, 55, 28, 2, 28, 0));
-        LinearLayout linearLayout2 = new LinearLayout(activity);
-        linearLayout2.setOrientation(0);
-        linearLayout2.setGravity(17);
-        linearLayout2.addView(new Space(activity), tye.p(-2, 1, 17.0f, 1));
-        wec wecVar = new wec(activity);
-        this.d = wecVar;
-        wecVar.setPadding(ol.M(10.0f), ol.M(5.0f), ol.M(10.0f), ol.M(7.0f));
-        wecVar.setTypeface(ol.o());
-        wecVar.setTextSize(1, 14.22f);
-        wecVar.setText(pf6.M0(2131743551, null));
-        linearLayout2.addView(wecVar, tye.o(-2, 30));
-        linearLayout2.addView(new Space(activity), tye.p(-2, 1, 17.0f, 1));
-        wec wecVar2 = new wec(activity);
-        this.e = wecVar2;
-        wecVar2.setPadding(ol.M(10.0f), ol.M(5.0f), ol.M(10.0f), ol.M(7.0f));
-        wecVar2.setTypeface(ol.o());
-        wecVar2.setTextSize(1, 14.22f);
-        wecVar2.setText(pf6.M0(2131743541, null));
-        linearLayout2.addView(wecVar2, tye.o(-2, 30));
-        linearLayout2.addView(new Space(activity), tye.p(-2, 1, 17.0f, 1));
-        linearLayout.addView(linearLayout2, tye.k(28.0f, 4.0f, 28.0f, 8.0f, -1, -2));
-        addView(linearLayout, tye.e(-1, -1, es7.D1));
-        updateColors();
-    }
-
-    public static String a(uec uecVar) {
-        if (uecVar == null) {
-            return "";
-        }
-        String str = uecVar.f;
-        String valueOf = String.valueOf(uecVar.e);
-        if (!TextUtils.isEmpty(str) && !valueOf.isEmpty()) {
-            valueOf = valueOf.concat(", ");
-        }
-        return z00.i(valueOf, str);
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (size <= 0) {
-            size = ol.q.x;
-        }
-        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec((size - getPaddingLeft()) - getPaddingRight(), TLObject.FLAG_30);
-        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(ol.q.y, TLObject.FLAG_31);
-        LinearLayout linearLayout = this.a;
-        linearLayout.measure(makeMeasureSpec, makeMeasureSpec2);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + linearLayout.getMeasuredHeight() + 1, TLObject.FLAG_30));
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        TextView textView;
-        wec wecVar;
-        wec wecVar2;
-        TextView textView2 = this.b;
-        if (textView2 == null || (textView = this.c) == null || (wecVar = this.d) == null || (wecVar2 = this.e) == null) {
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public xec(wy2 wy2Var, jz2 jz2Var) {
+        super(wy2Var, jz2Var.get(r0) == null ? jz2Var.plus(r0) : jz2Var);
+        yec yecVar = yec.a;
+        this.f = new ThreadLocal();
+        if (wy2Var.getContext().get(gl2.b) instanceof mz2) {
             return;
         }
-        textView2.setTextColor(xtb.w0(null, xtb.G6, false));
-        textView.setTextColor(xtb.w0(null, xtb.y6, false));
-        int i = xtb.I6;
-        wecVar.setTextColor(xtb.w0(null, i, false));
-        int p1 = xtb.p1(xtb.I.o() ? 0.3f : 0.15f, xtb.w0(null, i, false));
-        if (wecVar.getBackground() == null) {
-            wecVar.setBackground(xtb.f0(p1, 7, ol.M(8.0f)));
-        } else if (p1 != this.f) {
-            xtb.F1(wecVar.getBackground(), p1, true);
-        }
-        int i2 = xtb.q7;
-        wecVar2.setTextColor(xtb.w0(null, i2, false));
-        int p12 = xtb.p1(xtb.I.o() ? 0.3f : 0.15f, xtb.w0(null, i2, false));
-        if (wecVar2.getBackground() == null) {
-            wecVar2.setBackground(xtb.f0(p12, 7, ol.M(8.0f)));
-        } else if (p12 != this.h) {
-            xtb.F1(wecVar2.getBackground(), p12, true);
-        }
-        this.f = p1;
-        this.h = p12;
+        Object c = wod.c(jz2Var, null);
+        wod.a(jz2Var, c);
+        T(jz2Var, c);
     }
 
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    public final boolean S() {
+        boolean z = this.threadLocalIsSet && this.f.get() == null;
+        this.f.remove();
+        return !z;
+    }
+
+    public final void T(jz2 jz2Var, Object obj) {
+        this.threadLocalIsSet = true;
+        this.f.set(new p28(jz2Var, obj));
+    }
+
+    @Override // sz9, oz5
+    public final void g(Object obj) {
+        if (this.threadLocalIsSet) {
+            p28 p28Var = (p28) this.f.get();
+            if (p28Var != null) {
+                wod.a((jz2) p28Var.a, p28Var.b);
+            }
+            this.f.remove();
+        }
+        Object a = l5e.a(obj);
+        wy2 wy2Var = this.e;
+        jz2 context = wy2Var.getContext();
+        Object c = wod.c(context, null);
+        xec c2 = c != wod.a ? oke.c(wy2Var, context, c) : null;
+        try {
+            this.e.resumeWith(a);
+            if (c2 == null || c2.S()) {
+                wod.a(context, c);
+            }
+        } catch (Throwable th) {
+            if (c2 == null || c2.S()) {
+                wod.a(context, c);
+            }
+            throw th;
+        }
     }
 }

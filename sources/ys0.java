@@ -19,7 +19,7 @@ import org.telegram.ui.TwoStepVerificationActivity;
 import org.telegram.ui.Wallet.c;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ys0 implements Runnable {
     public final /* synthetic */ byte a = 2;
@@ -48,7 +48,7 @@ public final /* synthetic */ class ys0 implements Runnable {
     
         if (r0.equals("AVAILABLE_BALANCE_TOO_SMALL") == false) goto L123;
      */
-    /* JADX WARN: Type inference failed for: r3v10, types: [java.lang.String, stb] */
+    /* JADX WARN: Type inference failed for: r3v10, types: [java.lang.String, rtb] */
     /* JADX WARN: Type inference failed for: r3v12 */
     /* JADX WARN: Type inference failed for: r3v17 */
     /* JADX WARN: Type inference failed for: r3v9 */
@@ -68,7 +68,7 @@ public final /* synthetic */ class ys0 implements Runnable {
         rl3 rl3Var;
         byte b = this.a;
         char c = 6;
-        boolean[] zArr = j55.a;
+        boolean[] zArr = i55.a;
         int i4 = this.d;
         Object obj = this.r;
         Object obj2 = this.n;
@@ -81,7 +81,7 @@ public final /* synthetic */ class ys0 implements Runnable {
                 TLObject tLObject = (TLObject) obj5;
                 pd pdVar = (pd) obj6;
                 Context context = (Context) obj4;
-                stb stbVar = (stb) obj3;
+                rtb rtbVar = (rtb) obj3;
                 zu0 zu0Var = (zu0) obj2;
                 p pVar = (p) obj;
                 if (tLObject instanceof TLRPC.TL_messages_preparedInlineMessage) {
@@ -94,27 +94,27 @@ public final /* synthetic */ class ys0 implements Runnable {
                         TLRPC.TL_botInlineMessageMediaWebPage tL_botInlineMessageMediaWebPage = (TLRPC.TL_botInlineMessageMediaWebPage) botInlineMessage;
                         if (!TextUtils.isEmpty(tL_botInlineMessageMediaWebPage.url)) {
                             String str2 = tL_botInlineMessageMediaWebPage.url;
-                            zs0 zs0Var = new zs0(pdVar, context, i5, j, tL_messages_preparedInlineMessage, stbVar, zu0Var, pVar);
+                            zs0 zs0Var = new zs0(pdVar, context, i5, j, tL_messages_preparedInlineMessage, rtbVar, zu0Var, pVar);
                             int[] iArr = new int[1];
-                            as7[] as7VarArr = new as7[1];
+                            zr7[] zr7VarArr = new zr7[1];
                             TL_account.getWebPagePreview getwebpagepreview = new TL_account.getWebPagePreview();
                             getwebpagepreview.message = str2;
-                            iArr[0] = ConnectionsManager.getInstance(i5).sendRequestTyped(getwebpagepreview, new pc((byte) 0), new f(iArr, zs0Var, as7VarArr, i5, (byte) 3));
-                            pdVar.setOnCancelListener(new at0(new fj7(iArr, i5, as7VarArr, (byte) 7), (byte) 0));
+                            iArr[0] = ConnectionsManager.getInstance(i5).sendRequestTyped(getwebpagepreview, new pc((byte) 0), new f(iArr, zs0Var, zr7VarArr, i5, (byte) 3));
+                            pdVar.setOnCancelListener(new at0(new ej7(iArr, i5, zr7VarArr, (byte) 7), (byte) 0));
                             break;
                         }
                     }
                     File[] fileArr = new File[1];
-                    bt0 bt0Var = new bt0(pdVar, context, i5, j, tL_messages_preparedInlineMessage, fileArr, stbVar, zu0Var, pVar);
+                    bt0 bt0Var = new bt0(pdVar, context, i5, j, tL_messages_preparedInlineMessage, fileArr, rtbVar, zu0Var, pVar);
                     TLRPC.WebDocument webDocument = tL_messages_preparedInlineMessage.result.content;
                     if (webDocument != null && !TextUtils.isEmpty(webDocument.url)) {
                         TLRPC.BotInlineResult botInlineResult = tL_messages_preparedInlineMessage.result;
                         TLRPC.BotInlineMessage botInlineMessage2 = botInlineResult.send_message;
                         if ((botInlineMessage2 instanceof TLRPC.TL_botInlineMessageMediaAuto) || (botInlineMessage2 instanceof TLRPC.TL_botInlineMessageMediaWebPage)) {
                             String str3 = botInlineResult.content.url;
-                            String x = cr5.x(str3, null);
-                            String D = TextUtils.isEmpty(x) ? qe4.D(tL_messages_preparedInlineMessage.result.content.mime_type) : z00.i(".", x);
-                            File file = new File(qe4.A(4), Utilities.a(str3) + D);
+                            String x = br5.x(str3, null);
+                            String D = TextUtils.isEmpty(x) ? pe4.D(tL_messages_preparedInlineMessage.result.content.mime_type) : z00.i(".", x);
+                            File file = new File(pe4.A(4), Utilities.a(str3) + D);
                             if (file.exists()) {
                                 bt0Var.run();
                                 break;
@@ -146,7 +146,7 @@ public final /* synthetic */ class ys0 implements Runnable {
                     TL_account.Password password = (TL_account.Password) tLObject2;
                     twoStepVerificationActivity.J = password;
                     TwoStepVerificationActivity.f0(password);
-                    j55.b(eVar, this.c, twoStepVerificationActivity.e0(), twoStepVerificationActivity, ot0Var, uzVar);
+                    i55.b(eVar, this.c, twoStepVerificationActivity.e0(), twoStepVerificationActivity, ot0Var, uzVar);
                     break;
                 } else {
                     zArr[i4] = false;
@@ -164,7 +164,7 @@ public final /* synthetic */ class ys0 implements Runnable {
                 zArr[i4] = false;
                 if (tL_error2 == null || ((!"API_WITHDRAWAL_FEATURE_DISABLED".equals(tL_error2.text) && !"FEATURE_DISABLED".equals(tL_error2.text)) || ot0Var2 == null)) {
                     twoStepVerificationActivity2.t0();
-                    if (!j55.h(tL_error2, twoStepVerificationActivity2)) {
+                    if (!i55.h(tL_error2, twoStepVerificationActivity2)) {
                         twoStepVerificationActivity2.finishFragment();
                         if (tL_error2 != null) {
                             String str4 = tL_error2.text;
@@ -269,18 +269,18 @@ public final /* synthetic */ class ys0 implements Runnable {
                                 z = true;
                             } else {
                                 int currentAccount = eVar2.getCurrentAccount();
-                                i55 i55Var = new i55(currentAccount, this.c, eVar2);
-                                j55.b[currentAccount] = i55Var;
-                                es7.f(currentAccount).k(es7.A3, new Object[0]);
-                                ol.e3(new e55(i55Var, (byte) 0), 1000L);
+                                h55 h55Var = new h55(currentAccount, this.c, eVar2);
+                                i55.b[currentAccount] = h55Var;
+                                ds7.f(currentAccount).k(ds7.A3, new Object[0]);
+                                ol.e3(new d55(h55Var, (byte) 0), 1000L);
                                 z = true;
                                 if (ot0Var2 != null) {
-                                    c3b.v(i4, true).Q(true);
+                                    b3b.v(i4, true).Q(true);
                                 }
                             }
-                            c3b.v(i4, z).L();
-                            iu0.g(i4).l(ygc.h(i4).e());
-                            iu0.g(i4).j(ygc.h(i4).e(), z);
+                            b3b.v(i4, z).L();
+                            iu0.g(i4).l(xgc.h(i4).e());
+                            iu0.g(i4).j(xgc.h(i4).e(), z);
                             c.D(i4).M();
                             break;
                         }
@@ -291,11 +291,11 @@ public final /* synthetic */ class ys0 implements Runnable {
                 }
                 break;
             case 3:
-                mq5 mq5Var = (mq5) obj5;
+                lq5 lq5Var = (lq5) obj5;
                 String str7 = (String) obj6;
-                mq5Var.getClass();
+                lq5Var.getClass();
                 ol.d3(new xe(this.d, str7, (TLRPC.InputFile) obj4, (TLRPC.InputEncryptedFile) obj3, (byte[]) obj2, (byte[]) obj, this.c));
-                mq5Var.b.u.remove(str7);
+                lq5Var.b.u.remove(str7);
                 break;
             default:
                 LaunchActivity launchActivity = (LaunchActivity) obj6;
@@ -311,7 +311,7 @@ public final /* synthetic */ class ys0 implements Runnable {
                 if (tLObject3 instanceof TLRPC.TL_attachMenuBotsBot) {
                     TLRPC.TL_attachMenuBotsBot tL_attachMenuBotsBot = (TLRPC.TL_attachMenuBotsBot) tLObject3;
                     int i6 = this.d;
-                    zg7.s1(i6).i4(tL_attachMenuBotsBot.users, false);
+                    yg7.s1(i6).i4(tL_attachMenuBotsBot.users, false);
                     TLRPC.TL_attachMenuBot tL_attachMenuBot = tL_attachMenuBotsBot.bot;
                     if (str8 != null) {
                         LaunchActivity.G0(launchActivity, launchActivity.P, tL_attachMenuBot, str8, false);
@@ -329,7 +329,7 @@ public final /* synthetic */ class ys0 implements Runnable {
                             while (i7 < length) {
                                 int i8 = i7;
                                 String str12 = split[i8];
-                                Pattern pattern = hw6.U1;
+                                Pattern pattern = gw6.U1;
                                 String[] strArr = split;
                                 ArrayList<TLRPC.AttachMenuPeerType> arrayList5 = tL_attachMenuBot.peer_types;
                                 int i9 = length;
@@ -368,14 +368,14 @@ public final /* synthetic */ class ys0 implements Runnable {
                             bundle.putBoolean("allowChannels", arrayList4.contains("channels"));
                             bundle.putBoolean("allowBots", arrayList4.contains("bots"));
                             rl3Var = new rl3(bundle);
-                            rl3Var.E2 = new v36(launchActivity, user, str10, i6);
+                            rl3Var.E2 = new u36(launchActivity, user, str10, i6);
                         }
                         if (tL_attachMenuBot.inactive) {
                             ky kyVar = new ky(launchActivity);
-                            kyVar.setColor(xtb.w0(null, xtb.ia, false));
-                            vub.h(xtb.L5, null, kyVar);
+                            kyVar.setColor(wtb.w0(null, wtb.ia, false));
+                            uub.h(wtb.L5, null, kyVar);
                             kyVar.setAttachBot(tL_attachMenuBot);
-                            w3d.a(launchActivity, new se(launchActivity, i6, this.c, rl3Var, eVar3, user, str10), null);
+                            v3d.a(launchActivity, new se(launchActivity, i6, this.c, rl3Var, eVar3, user, str10), null);
                             break;
                         } else if (rl3Var != null) {
                             if (eVar3 != null) {
@@ -393,7 +393,7 @@ public final /* synthetic */ class ys0 implements Runnable {
                             i3 = 2131753125;
                             if (eVar3 instanceof bw1) {
                                 bw1 bw1Var = (bw1) eVar3;
-                                if (hw6.v(tL_attachMenuBot, bw1Var.i() != null ? bw1Var.i() : bw1Var.e)) {
+                                if (gw6.v(tL_attachMenuBot, bw1Var.i() != null ? bw1Var.i() : bw1Var.e)) {
                                     bw1Var.la(user.id, str10, false);
                                     break;
                                 } else {
@@ -411,13 +411,13 @@ public final /* synthetic */ class ys0 implements Runnable {
                     b0 = b41.b0((e) z00.g(1, arrayList2));
                     i3 = 2131753094;
                 }
-                utb.x(r3, i3, b0, r3);
+                ttb.x(r3, i3, b0, r3);
                 break;
         }
     }
 
-    public /* synthetic */ ys0(mq5 mq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
-        this.b = mq5Var;
+    public /* synthetic */ ys0(lq5 lq5Var, int i, String str, TLRPC.InputFile inputFile, TLRPC.InputEncryptedFile inputEncryptedFile, byte[] bArr, byte[] bArr2, long j) {
+        this.b = lq5Var;
         this.d = i;
         this.e = str;
         this.f = inputFile;
@@ -427,13 +427,13 @@ public final /* synthetic */ class ys0 implements Runnable {
         this.c = j;
     }
 
-    public /* synthetic */ ys0(TLObject tLObject, int i, pd pdVar, Context context, long j, stb stbVar, zu0 zu0Var, p pVar) {
+    public /* synthetic */ ys0(TLObject tLObject, int i, pd pdVar, Context context, long j, rtb rtbVar, zu0 zu0Var, p pVar) {
         this.b = tLObject;
         this.d = i;
         this.e = pdVar;
         this.f = context;
         this.c = j;
-        this.h = stbVar;
+        this.h = rtbVar;
         this.n = zu0Var;
         this.r = pVar;
     }

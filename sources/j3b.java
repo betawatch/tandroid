@@ -1,103 +1,87 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j3b implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ky0[] b;
-    public final /* synthetic */ TL_stars.StarsTransaction c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ j3b(ky0[] ky0VarArr, long j, TL_stars.StarsTransaction starsTransaction) {
-        this.a = (byte) 3;
+    public /* synthetic */ j3b(ky0[] ky0VarArr, long j, byte b) {
+        this.a = b;
         this.b = ky0VarArr;
-        this.d = j;
-        this.c = starsTransaction;
+        this.c = j;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        long j = this.d;
-        TL_stars.StarsTransaction starsTransaction = this.c;
+        long j = this.c;
         ky0[] ky0VarArr = this.b;
         switch (b) {
             case 0:
                 ky0VarArr[0].dismiss();
                 e S = LaunchActivity.S();
                 if (S != null) {
-                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
-                        S.presentFragment(bw1.ga(j));
-                        break;
-                    } else {
-                        S.presentFragment(bw1.fa(starsTransaction.giveaway_post_id, j));
-                        break;
-                    }
+                    S.presentFragment(bw1.ga(j));
+                    break;
                 }
                 break;
             case 1:
                 ky0VarArr[0].dismiss();
                 e S2 = LaunchActivity.S();
                 if (S2 != null) {
-                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
-                        S2.presentFragment(bw1.ga(j));
-                        break;
-                    } else {
-                        S2.presentFragment(bw1.fa(starsTransaction.giveaway_post_id, j));
-                        break;
-                    }
+                    S2.presentFragment(new cc(j));
+                    break;
                 }
                 break;
             case 2:
                 ky0VarArr[0].dismiss();
                 e S3 = LaunchActivity.S();
                 if (S3 != null) {
-                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
-                        S3.presentFragment(bw1.ga(j));
-                        break;
-                    } else {
-                        S3.presentFragment(bw1.fa(starsTransaction.giveaway_post_id, j));
-                        break;
-                    }
+                    S3.presentFragment(ProfileActivity.Q2(j));
+                    break;
                 }
                 break;
             case 3:
                 ky0VarArr[0].dismiss();
                 e S4 = LaunchActivity.S();
                 if (S4 != null) {
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", -j);
-                    bundle.putInt("message_id", starsTransaction.msg_id);
-                    S4.presentFragment(new bw1(bundle));
+                    S4.presentFragment(ProfileActivity.Q2(j));
+                    break;
+                }
+                break;
+            case 4:
+                ky0VarArr[0].dismiss();
+                e S5 = LaunchActivity.S();
+                if (S5 != null) {
+                    S5.presentFragment(ProfileActivity.Q2(j));
+                    break;
+                }
+                break;
+            case 5:
+                ky0VarArr[0].dismiss();
+                e S6 = LaunchActivity.S();
+                if (S6 != null) {
+                    S6.presentFragment(bw1.ga(j));
                     break;
                 }
                 break;
             default:
-                ky0VarArr[0].dismiss();
-                e S5 = LaunchActivity.S();
-                if (S5 != null) {
-                    if ((starsTransaction.flags & TLObject.FLAG_13) == 0) {
-                        S5.presentFragment(bw1.ga(j));
-                        break;
-                    } else {
-                        S5.presentFragment(bw1.fa(starsTransaction.giveaway_post_id, j));
-                        break;
-                    }
+                ky0 ky0Var = ky0VarArr[0];
+                if (ky0Var != null) {
+                    ky0Var.dismiss();
+                }
+                e S7 = LaunchActivity.S();
+                if (S7 != null) {
+                    S7.presentFragment(bw1.ga(j));
+                    break;
                 }
                 break;
         }
-    }
-
-    public /* synthetic */ j3b(ky0[] ky0VarArr, TL_stars.StarsTransaction starsTransaction, long j, byte b) {
-        this.a = b;
-        this.b = ky0VarArr;
-        this.c = starsTransaction;
-        this.d = j;
     }
 }

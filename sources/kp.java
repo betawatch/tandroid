@@ -5,7 +5,7 @@ import android.content.IntentFilter;
 import android.util.SparseIntArray;
 import android.view.MenuItem;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class kp {
     public Object a;
@@ -32,22 +32,22 @@ public abstract class kp {
     public abstract int e();
 
     public final MenuItem f(MenuItem menuItem) {
-        if (!(menuItem instanceof qlb)) {
+        if (!(menuItem instanceof plb)) {
             return menuItem;
         }
-        qlb qlbVar = (qlb) menuItem;
-        lra lraVar = (lra) this.b;
-        if (lraVar == null) {
-            lraVar = new lra(0);
-            this.b = lraVar;
+        plb plbVar = (plb) menuItem;
+        kra kraVar = (kra) this.b;
+        if (kraVar == null) {
+            kraVar = new kra(0);
+            this.b = kraVar;
         }
-        MenuItem menuItem2 = (MenuItem) lraVar.get(qlbVar);
+        MenuItem menuItem2 = (MenuItem) kraVar.get(plbVar);
         if (menuItem2 != null) {
             return menuItem2;
         }
-        l67 l67Var = new l67((Context) this.a, qlbVar);
-        ((lra) this.b).put(qlbVar, l67Var);
-        return l67Var;
+        k67 k67Var = new k67((Context) this.a, plbVar);
+        ((kra) this.b).put(plbVar, k67Var);
+        return k67Var;
     }
 
     public final int g(int i, int i2) {

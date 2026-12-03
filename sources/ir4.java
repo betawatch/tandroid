@@ -1,54 +1,60 @@
 // default package
 
-import android.os.Bundle;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ir4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r5c b;
+public final class ir4 extends Drawable {
+    public Drawable a;
+    public float b;
+    public int c;
 
-    public /* synthetic */ ir4(r5c r5cVar, byte b) {
-        this.a = b;
-        this.b = r5cVar;
+    public final void a(int i) {
+        if (this.c != i) {
+            this.c = i;
+            setColorFilter(new PorterDuffColorFilter(i, PorterDuff.Mode.MULTIPLY));
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        r5c r5cVar = this.b;
-        switch (b) {
-            case 0:
-                if (r5cVar.getParentLayout() != null) {
-                    r5cVar.I = true;
-                    Bundle bundle = new Bundle();
-                    bundle.putLong("chat_id", r5cVar.a);
-                    bw1 bw1Var = new bw1(bundle);
-                    bw1Var.Ia = true;
-                    r5cVar.presentFragment(bw1Var);
-                    break;
-                }
-                break;
-            case 1:
-                r5cVar.y0();
-                r5cVar.C0();
-                break;
-            case 2:
-                r5cVar.y0();
-                break;
-            case 3:
-                r5cVar.S0(true);
-                break;
-            case 4:
-                r5cVar.B0 = null;
-                r5cVar.Z0(true, false);
-                break;
-            case 5:
-                r5cVar.finishPreviewFragment();
-                break;
-            default:
-                r5cVar.O.postOnAnimation(new ir4(r5cVar, (byte) 2));
-                break;
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Rect bounds = getBounds();
+        float f = this.b;
+        Drawable drawable = this.a;
+        if (f == 1.0f) {
+            drawable.setBounds(bounds);
+        } else {
+            drawable.setBounds((int) cn9.x(bounds.width(), 2.0f, f, bounds.centerX()), (int) cn9.x(bounds.height(), 2.0f, f, bounds.centerY()), (int) z00.B(bounds.width(), 2.0f, f, bounds.centerX()), (int) z00.B(bounds.height(), 2.0f, f, bounds.centerY()));
         }
+        drawable.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final ColorFilter getColorFilter() {
+        Drawable drawable = this.a;
+        if (drawable != null) {
+            return drawable.getColorFilter();
+        }
+        return null;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.a.setAlpha(i);
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.a.setColorFilter(colorFilter);
     }
 }

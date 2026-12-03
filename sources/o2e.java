@@ -1,80 +1,49 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class o2e extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final w2e d;
+public final class o2e extends v2e {
+    public final transient int c;
+    public final transient int d;
+    public final /* synthetic */ v2e e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o2e(w2e w2eVar, int i) {
-        super((byte) 11);
-        int size = w2eVar.size();
-        if (i < 0 || i > size) {
-            xt3.g(wcf.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
+    public o2e(v2e v2eVar, int i, int i2) {
+        this.e = v2eVar;
         this.c = i;
-        this.d = w2eVar;
+        this.d = i2;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // java.util.List
+    public final Object get(int i) {
+        vcf.a(i, this.d);
+        return this.e.get(i + this.c);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // i2e
+    public final int i() {
+        return this.e.j() + this.c + this.d;
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    @Override // i2e
+    public final int j() {
+        return this.e.j() + this.c;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
+    @Override // i2e
+    public final Object[] l() {
+        return this.e.l();
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            v95.m();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+    @Override // v2e, java.util.List
+    /* renamed from: m, reason: merged with bridge method [inline-methods] */
+    public final v2e subList(int i, int i2) {
+        vcf.b(i, i2, this.d);
+        int i3 = this.c;
+        return this.e.subList(i + i3, i2 + i3);
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            v95.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.d;
     }
 }

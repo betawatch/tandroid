@@ -1,17 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class c6f implements xv7 {
-    public static final c6f a = new c6f();
-    public static final ld4 b = new ld4("errorCode", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("subjectSegmenterOptions", z00.n(utb.p(qtd.class, new lrd(2))));
-
-    @Override // o54
-    public final void a(Object obj, Object obj2) {
-        gmf gmfVar = (gmf) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, gmfVar.a);
-        yv7Var.a(c, gmfVar.b);
+public abstract class c6f {
+    public static String a(String str) {
+        if ("null".equals(str) || "".equals(str)) {
+            return null;
+        }
+        return str;
     }
 }

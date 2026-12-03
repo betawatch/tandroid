@@ -1,44 +1,13 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class lkb extends tb3 implements ekb {
-    public ekb a;
-    public long b;
+public interface lkb {
+    public static final jqf B = new jqf(26);
 
-    @Override // ekb
-    public final int a(long j) {
-        ekb ekbVar = this.a;
-        ekbVar.getClass();
-        return ekbVar.a(j - this.b);
-    }
+    int B(cr4 cr4Var);
 
-    @Override // tb3, u11
-    public final void clear() {
-        super.clear();
-        this.a = null;
-    }
+    boolean k(cr4 cr4Var);
 
-    @Override // ekb
-    public final long d(int i) {
-        ekb ekbVar = this.a;
-        ekbVar.getClass();
-        return ekbVar.d(i) + this.b;
-    }
-
-    @Override // ekb
-    public final List f(long j) {
-        ekb ekbVar = this.a;
-        ekbVar.getClass();
-        return ekbVar.f(j - this.b);
-    }
-
-    @Override // ekb
-    public final int g() {
-        ekb ekbVar = this.a;
-        ekbVar.getClass();
-        return ekbVar.g();
-    }
+    nkb w(cr4 cr4Var);
 }

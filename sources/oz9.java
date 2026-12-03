@@ -1,30 +1,23 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class oz9 {
-    public static final oz9 a;
-    public static final oz9 b;
-    public static final oz9 c;
-    public static final /* synthetic */ oz9[] d;
+public interface oz9 {
+    rx4 a();
 
-    static {
-        oz9 oz9Var = new oz9("NETWORK_UNMETERED", 0);
-        a = oz9Var;
-        oz9 oz9Var2 = new oz9("DEVICE_IDLE", 1);
-        b = oz9Var2;
-        oz9 oz9Var3 = new oz9("DEVICE_CHARGING", 2);
-        c = oz9Var3;
-        d = new oz9[]{oz9Var, oz9Var2, oz9Var3};
-    }
+    void b(Object obj, Object obj2);
 
-    public static oz9 valueOf(String str) {
-        return (oz9) Enum.valueOf(oz9.class, str);
-    }
+    void c(Object obj);
 
-    public static oz9[] values() {
-        return (oz9[]) d.clone();
-    }
+    boolean d(Object obj);
+
+    boolean e(rx4 rx4Var, rx4 rx4Var2);
+
+    int f(rx4 rx4Var);
+
+    int g(rx4 rx4Var);
+
+    void h(Object obj, zf0 zf0Var, w94 w94Var);
+
+    void i(Object obj, uu2 uu2Var);
 }

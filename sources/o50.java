@@ -9,7 +9,7 @@ import java.security.Signature;
 import javax.crypto.Cipher;
 import javax.crypto.Mac;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class o50 extends BiometricPrompt$AuthenticationCallback {
     public final /* synthetic */ r50 a;
@@ -28,12 +28,12 @@ public final class o50 extends BiometricPrompt$AuthenticationCallback {
             return;
         }
         kk0 kk0Var = (kk0) weakReference.get();
-        sn7 sn7Var = kk0Var.s;
-        if (sn7Var == null) {
-            sn7Var = new sn7();
-            kk0Var.s = sn7Var;
+        rn7 rn7Var = kk0Var.s;
+        if (rn7Var == null) {
+            rn7Var = new rn7();
+            kk0Var.s = rn7Var;
         }
-        kk0.f(sn7Var, Boolean.TRUE);
+        kk0.f(rn7Var, Boolean.TRUE);
     }
 
     public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult authenticationResult) {

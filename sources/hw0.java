@@ -23,7 +23,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class hw0 extends WebChromeClient {
     public pd a;
@@ -69,7 +69,7 @@ public final class hw0 extends WebChromeClient {
         kw0 kw0Var = this.e;
         kw0Var.b(str);
         String url = kw0Var.getUrl();
-        if (!zg7.s1(ygc.t0).R2()) {
+        if (!yg7.s1(xgc.t0).R2()) {
             WebView webView2 = new WebView(webView.getContext());
             webView2.setWebViewClient(new gw0(this, webView2));
             ((WebView.WebViewTransport) message.obj).setWebView(webView2);
@@ -144,9 +144,9 @@ public final class hw0 extends WebChromeClient {
         }
         kw0Var.b("onGeolocationPermissionsShowPrompt " + str);
         boolean z = this.c;
-        String r = z ? mhc.r(kw0Var.R.V) : ol.K0(kw0Var.getUrl(), false);
+        String r = z ? lhc.r(kw0Var.R.V) : ol.K0(kw0Var.getUrl(), false);
         ow0 ow0Var2 = kw0Var.R;
-        pd W = qj.W(ow0Var2.a0, ow0Var2.e, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, R.raw.permission_request_location, pf6.a0(null, null, z ? 2131752876 : 2131742450, r), pf6.a0(null, null, z ? 2131752875 : 2131742449, r), new bw0(this, callback, str, b));
+        pd W = qj.W(ow0Var2.a0, ow0Var2.e, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, R.raw.permission_request_location, of6.a0(null, null, z ? 2131752876 : 2131742450, r), of6.a0(null, null, z ? 2131752875 : 2131742449, r), new bw0(this, callback, str, b));
         this.a = W;
         W.show();
     }
@@ -156,11 +156,11 @@ public final class hw0 extends WebChromeClient {
         boolean[] zArr = {false};
         ow0 ow0Var = this.e.R;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ow0Var == null ? null : ow0Var.e, this.b);
-        String k = this.c ? uh3.k(ygc.t0, this.d) : pf6.a0(null, null, 2131742446, str);
+        String k = this.c ? uh3.k(xgc.t0, this.d) : of6.a0(null, null, 2131742446, str);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = k;
         pdVar.U = str2;
-        alertDialog$Builder.j(pf6.M0(2131747545, null), new dw0(zArr, jsResult, (byte) 2));
+        alertDialog$Builder.j(of6.M0(2131747545, null), new dw0(zArr, jsResult, (byte) 2));
         pdVar.setOnDismissListener(new ew0(zArr, jsResult, (byte) 1));
         alertDialog$Builder.o();
         return true;
@@ -173,12 +173,12 @@ public final class hw0 extends WebChromeClient {
         boolean[] zArr = {false};
         ow0 ow0Var = this.e.R;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, ow0Var == null ? null : ow0Var.e, this.b);
-        String k = this.c ? uh3.k(ygc.t0, this.d) : pf6.a0(null, null, 2131742446, str);
+        String k = this.c ? uh3.k(xgc.t0, this.d) : of6.a0(null, null, 2131742446, str);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = k;
         pdVar.U = str2;
-        alertDialog$Builder.g(pf6.M0(2131752562, null), new dw0(zArr, jsResult, b2));
-        alertDialog$Builder.j(pf6.M0(2131747545, null), new dw0(zArr, jsResult, b));
+        alertDialog$Builder.g(of6.M0(2131752562, null), new dw0(zArr, jsResult, b2));
+        alertDialog$Builder.j(of6.M0(2131747545, null), new dw0(zArr, jsResult, b));
         pdVar.setOnDismissListener(new ew0(zArr, jsResult, (byte) 0));
         alertDialog$Builder.o();
         return true;
@@ -187,35 +187,35 @@ public final class hw0 extends WebChromeClient {
     @Override // android.webkit.WebChromeClient
     public final boolean onJsPrompt(WebView webView, String str, String str2, String str3, JsPromptResult jsPromptResult) {
         ow0 ow0Var = this.e.R;
-        stb stbVar = ow0Var == null ? null : ow0Var.e;
+        rtb rtbVar = ow0Var == null ? null : ow0Var.e;
         byte b = 0;
         boolean[] zArr = {false};
         Context context = this.b;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String k = this.c ? uh3.k(ygc.t0, this.d) : pf6.a0(null, null, 2131742446, str);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rtbVar, context);
+        String k = this.c ? uh3.k(xgc.t0, this.d) : of6.a0(null, null, 2131742446, str);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = k;
         pdVar.U = str2;
-        zv3 zv3Var = new zv3(context, stbVar);
+        zv3 zv3Var = new zv3(context, rtbVar);
         zv3Var.s0 = true;
         zv3Var.setTextSize(1, 18.0f);
-        vub.X(zv3Var, xtb.j5, stbVar);
-        vub.l(zv3Var, 34, xtb.Oi, stbVar);
+        uub.X(zv3Var, wtb.j5, rtbVar);
+        uub.l(zv3Var, 34, wtb.Oi, rtbVar);
         zv3Var.setFocusable(true);
         zv3Var.setInputType(147457);
-        vub.F(zv3Var, xtb.k6, xtb.l6, xtb.p7, stbVar);
+        uub.F(zv3Var, wtb.k6, wtb.l6, wtb.p7, rtbVar);
         zv3Var.setImeOptions(6);
         zv3Var.setBackgroundDrawable(null);
         zv3Var.setPadding(0, ol.M(6.0f), 0, ol.M(6.0f));
         zv3Var.setText(str3);
         LinearLayout linearLayout = new LinearLayout(context);
         linearLayout.setOrientation(1);
-        linearLayout.addView(zv3Var, tye.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
+        linearLayout.addView(zv3Var, sye.k(24.0f, 0.0f, 24.0f, 10.0f, -1, -2));
         alertDialog$Builder.b();
         alertDialog$Builder.n(linearLayout);
         pdVar.a = ol.M(292.0f);
-        alertDialog$Builder.g(pf6.M0(2131752562, null), new o(zArr, jsPromptResult, (byte) 26));
-        alertDialog$Builder.j(pf6.M0(2131747545, null), new pe(zArr, (Object) jsPromptResult, (Object) zv3Var, (byte) 6));
+        alertDialog$Builder.g(of6.M0(2131752562, null), new o(zArr, jsPromptResult, (byte) 26));
+        alertDialog$Builder.j(of6.M0(2131747545, null), new pe(zArr, (Object) jsPromptResult, (Object) zv3Var, (byte) 6));
         alertDialog$Builder.i(new of(zArr, jsPromptResult, (byte) 8));
         pdVar.P = new cw0(zv3Var, b);
         zv3Var.setOnEditorActionListener(new fw0(zArr, jsPromptResult, zv3Var, alertDialog$Builder.o(), (byte) 0));
@@ -239,7 +239,7 @@ public final class hw0 extends WebChromeClient {
         kw0Var.b("onPermissionRequest " + permissionRequest);
         byte b = 0;
         boolean z = this.c;
-        String r = z ? mhc.r(kw0Var.R.V) : ol.K0(kw0Var.getUrl(), false);
+        String r = z ? lhc.r(kw0Var.R.V) : ol.K0(kw0Var.getUrl(), false);
         String[] resources = permissionRequest.getResources();
         byte b2 = 1;
         if (resources.length != 1) {
@@ -247,7 +247,7 @@ public final class hw0 extends WebChromeClient {
                 if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[0]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[0])) {
                     if ("android.webkit.resource.AUDIO_CAPTURE".equals(resources[1]) || "android.webkit.resource.VIDEO_CAPTURE".equals(resources[1])) {
                         ow0 ow0Var = kw0Var.R;
-                        pd W = qj.W(ow0Var.a0, ow0Var.e, new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, R.raw.permission_request_camera, pf6.a0(null, null, z ? 2131752881 : 2131742454, r), pf6.a0(null, null, z ? 2131752880 : 2131742453, r), new aw0(this, permissionRequest, resources, b));
+                        pd W = qj.W(ow0Var.a0, ow0Var.e, new String[]{"android.permission.CAMERA", "android.permission.RECORD_AUDIO"}, R.raw.permission_request_camera, of6.a0(null, null, z ? 2131752881 : 2131742454, r), of6.a0(null, null, z ? 2131752880 : 2131742453, r), new aw0(this, permissionRequest, resources, b));
                         this.a = W;
                         W.show();
                         return;
@@ -271,14 +271,14 @@ public final class hw0 extends WebChromeClient {
         str.getClass();
         if (str.equals("android.webkit.resource.VIDEO_CAPTURE")) {
             ow0 ow0Var3 = kw0Var.R;
-            pd W2 = qj.W(ow0Var3.a0, ow0Var3.e, new String[]{"android.permission.CAMERA"}, R.raw.permission_request_camera, pf6.a0(null, null, z ? 2131752879 : 2131742452, r), pf6.a0(null, null, z ? 2131752878 : 2131742451, r), new zv0(this, permissionRequest, str, b2));
+            pd W2 = qj.W(ow0Var3.a0, ow0Var3.e, new String[]{"android.permission.CAMERA"}, R.raw.permission_request_camera, of6.a0(null, null, z ? 2131752879 : 2131742452, r), of6.a0(null, null, z ? 2131752878 : 2131742451, r), new zv0(this, permissionRequest, str, b2));
             this.a = W2;
             W2.show();
             return;
         }
         if (str.equals("android.webkit.resource.AUDIO_CAPTURE")) {
             ow0 ow0Var4 = kw0Var.R;
-            pd W3 = qj.W(ow0Var4.a0, ow0Var4.e, new String[]{"android.permission.RECORD_AUDIO"}, R.raw.permission_request_microphone, pf6.a0(null, null, z ? 2131752874 : 2131742448, r), pf6.a0(null, null, z ? 2131752873 : 2131742447, r), new zv0(this, permissionRequest, str, b));
+            pd W3 = qj.W(ow0Var4.a0, ow0Var4.e, new String[]{"android.permission.RECORD_AUDIO"}, R.raw.permission_request_microphone, of6.a0(null, null, z ? 2131752874 : 2131742448, r), of6.a0(null, null, z ? 2131752873 : 2131742447, r), new zv0(this, permissionRequest, str, b));
             this.a = W3;
             W3.show();
         }

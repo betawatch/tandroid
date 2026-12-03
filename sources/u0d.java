@@ -1,30 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class u0d extends FrameLayout {
-    public final /* synthetic */ w0d a;
+public final class u0d extends AnimatorListenerAdapter {
+    public final /* synthetic */ w22 a;
+    public final /* synthetic */ eyc b;
+    public final /* synthetic */ v0d c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public u0d(w0d w0dVar, Context context) {
-        super(context);
-        this.a = w0dVar;
+    public u0d(v0d v0dVar, w22 w22Var, eyc eycVar) {
+        this.c = v0dVar;
+        this.a = w22Var;
+        this.b = eycVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.translate(-getLeft(), -getTop());
-        m0d m0dVar = this.a.j;
-        m0dVar.c(canvas);
-        canvas.restore();
-        super.dispatchDraw(canvas);
-        if (m0dVar.d()) {
-            postInvalidateOnAnimation();
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.c.b();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.b();
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            ol.u1(this.b);
         }
     }
 }

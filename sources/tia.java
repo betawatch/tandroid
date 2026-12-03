@@ -1,71 +1,40 @@
 // default package
 
-import android.os.Build;
-import android.view.KeyEvent;
-import android.view.View;
-import android.view.WindowInsets;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class tia implements a25, lw7, k8, b25 {
+public final /* synthetic */ class tia implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zja b;
+    public final /* synthetic */ yja b;
 
-    public /* synthetic */ tia(zja zjaVar, byte b) {
+    public /* synthetic */ tia(yja yjaVar, byte b) {
         this.a = b;
-        this.b = zjaVar;
+        this.b = yjaVar;
     }
 
-    @Override // b25
-    public final int g() {
-        return xtb.v0(xtb.d6, this.b.H0);
-    }
-
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        m8 m8Var;
-        m8 m8Var2;
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        zja zjaVar = this.b;
+        yja yjaVar = this.b;
         switch (b) {
-            case 2:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = zjaVar.A2) != null && m8Var.isShowing()) {
-                    zjaVar.A2.d(true);
-                    break;
-                }
+            case 0:
+                yjaVar.r2 = true;
+                it4 it4Var = yjaVar.p2;
+                it4Var.r.setText("");
+                ol.F3(it4Var.r);
                 break;
             default:
-                if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var2 = zjaVar.A2) != null && m8Var2.isShowing()) {
-                    zjaVar.A2.d(true);
+                qk6 qk6Var = new qk6((byte) 24);
+                if (!yjaVar.d) {
+                    qk6Var.run();
+                    break;
+                } else {
+                    it4 it4Var2 = yjaVar.p2;
+                    if (it4Var2 != null) {
+                        ol.u1(it4Var2.r);
+                    }
+                    ol.e3(qk6Var, 300L);
                     break;
                 }
-                break;
         }
-    }
-
-    @Override // a25
-    public final void o(int i) {
-        zja zjaVar = this.b;
-        us3 us3Var = zjaVar.F2;
-        if (Build.VERSION.SDK_INT < 31 || us3Var == null) {
-            return;
-        }
-        if (b0e.a(i, 4)) {
-            us3Var.h(zjaVar.V0.e());
-        }
-        us3Var.e(zjaVar.K2, zjaVar.b.getWidth(), zjaVar.b.getHeight());
-    }
-
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
-        WindowInsets g = e9dVar.g();
-        zja zjaVar = this.b;
-        zjaVar.m0(g);
-        fu5 f = e9dVar.a.f(519);
-        if (!zjaVar.x2.equals(f)) {
-            zjaVar.x2 = f;
-            zjaVar.c.requestLayout();
-        }
-        return e9d.b;
     }
 }

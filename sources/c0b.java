@@ -1,83 +1,44 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.tl.TL_stars;
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class c0b {
-    public final m0b a;
-    public h0b b;
-    public h0b c;
-    public h0b d;
-    public yza h;
-    public yza i;
-    public yza j;
-    public yza k;
-    public TL_stars.TL_starGiftUnique l;
-    public long m;
-    public bxa r;
-    public bxa s;
-    public float t;
-    public boolean u;
-    public boolean v;
-    public final ArrayList e = new ArrayList();
-    public final ArrayList f = new ArrayList();
-    public final ArrayList g = new ArrayList();
-    public float n = 0.0f;
-    public boolean o = false;
-    public boolean p = false;
-    public boolean q = false;
+public final class c0b extends Drawable {
+    public final float a;
+    public final Paint b;
 
-    public c0b(m0b m0bVar) {
-        this.a = m0bVar;
-        m0bVar.c.addOnAttachStateChangeListener(new ed(this, (byte) 21));
+    public c0b(float f, int i) {
+        Paint paint = new Paint(1);
+        this.b = paint;
+        this.a = f;
+        paint.setColor(i);
     }
 
-    public final void a() {
-        this.o = false;
-        this.a.c.c();
-        yza yzaVar = this.h;
-        if (yzaVar != null) {
-            yzaVar.a();
-        }
-        yza yzaVar2 = this.i;
-        if (yzaVar2 != null) {
-            yzaVar2.a();
-        }
-        yza yzaVar3 = this.j;
-        if (yzaVar3 != null) {
-            yzaVar3.a();
-        }
-        yza yzaVar4 = this.k;
-        if (yzaVar4 != null) {
-            yzaVar4.a();
-        }
-        c();
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        RectF rectF = ol.P;
+        rectF.set(getBounds());
+        Paint paint = this.b;
+        float f = this.a;
+        canvas.drawRoundRect(rectF, f, f, paint);
+        ol.Q(canvas, rectF, f);
     }
 
-    public final void b() {
-        if (!this.o || this.v) {
-            return;
-        }
-        this.v = true;
-        ol.d3(new wza(this, (byte) 1));
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    public final void c() {
-        if (this.o) {
-            return;
-        }
-        ArrayList arrayList = this.e;
-        int size = arrayList.size();
-        int i = 0;
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            ((a0b) obj).a();
-        }
-        arrayList.clear();
-        this.f.clear();
-        this.g.clear();
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

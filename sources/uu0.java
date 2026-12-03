@@ -7,12 +7,12 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class uu0 implements as7, xg0, bz0 {
+public abstract class uu0 implements zr7, xg0, bz0 {
     public static void l(int i, long j) {
         TL_bots.BotInfo botInfo;
-        TLRPC.UserFull Y1 = zg7.s1(i).Y1(j);
+        TLRPC.UserFull Y1 = yg7.s1(i).Y1(j);
         if (Y1 == null || (botInfo = Y1.bot_info) == null) {
             return;
         }
@@ -23,7 +23,7 @@ public abstract class uu0 implements as7, xg0, bz0 {
             int i2 = 0;
             while (true) {
                 if (i2 >= size) {
-                    str = pf6.M0(2131753083, null);
+                    str = of6.M0(2131753083, null);
                     break;
                 }
                 TLRPC.BotCommand botCommand = arrayList.get(i2);

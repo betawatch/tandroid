@@ -8,10 +8,10 @@ import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ww1 implements Runnable {
-    public final /* synthetic */ byte a = 2;
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ long b;
     public final /* synthetic */ boolean c;
     public final /* synthetic */ int d;
@@ -19,8 +19,8 @@ public final /* synthetic */ class ww1 implements Runnable {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ ww1(pj7 pj7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
-        this.f = pj7Var;
+    public /* synthetic */ ww1(oj7 oj7Var, long j, ArrayList arrayList, boolean z, int i, int i2) {
+        this.f = oj7Var;
         this.b = j;
         this.h = arrayList;
         this.c = z;
@@ -52,7 +52,7 @@ public final /* synthetic */ class ww1 implements Runnable {
                 }
                 break;
             case 1:
-                ((pj7) obj2).Q0(this.d, this.e, this.b, (ArrayList) obj, this.c);
+                ((oj7) obj2).Q0(this.d, this.e, this.b, (ArrayList) obj, this.c);
                 break;
             default:
                 TLObject tLObject = (TLObject) obj2;
@@ -61,8 +61,8 @@ public final /* synthetic */ class ww1 implements Runnable {
                 int i2 = this.d;
                 if (z) {
                     TL_stars.TL_payments_uniqueStarGift tL_payments_uniqueStarGift = (TL_stars.TL_payments_uniqueStarGift) tLObject;
-                    zg7.s1(i2).i4(tL_payments_uniqueStarGift.users, false);
-                    zg7.s1(i2).b4(tL_payments_uniqueStarGift.chats, false);
+                    yg7.s1(i2).i4(tL_payments_uniqueStarGift.users, false);
+                    yg7.s1(i2).b4(tL_payments_uniqueStarGift.chats, false);
                     TL_stars.StarGift starGift = tL_payments_uniqueStarGift.gift;
                     if (starGift instanceof TL_stars.TL_starGiftUnique) {
                         tL_starGiftUnique = (TL_stars.TL_starGiftUnique) starGift;
@@ -70,19 +70,19 @@ public final /* synthetic */ class ww1 implements Runnable {
                 }
                 boolean z2 = this.c;
                 long j = this.b;
-                if (tL_starGiftUnique == null || gy7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(wj.b).b != j)) {
+                if (tL_starGiftUnique == null || fy7.n(tL_starGiftUnique) != z2 || (z2 && j != 0 && tL_starGiftUnique.getResellAmount(wj.b).b != j)) {
                     int i3 = this.e + 1;
-                    if (i3 < gy7.b.length) {
+                    if (i3 < fy7.b.length) {
                         ol.e3(new vw1(i2, i3, j, str, z2), r0[i3]);
                         break;
                     }
                 }
                 if (tL_starGiftUnique != null) {
                     c.D(i2).B().i(tL_starGiftUnique);
-                    c3b.v(i2, false).b0(tL_starGiftUnique);
-                    ArrayList arrayList = yi9.c0;
+                    b3b.v(i2, false).b0(tL_starGiftUnique);
+                    ArrayList arrayList = xi9.c0;
                     if (!TextUtils.isEmpty(tL_starGiftUnique.slug)) {
-                        boolean n = gy7.n(tL_starGiftUnique);
+                        boolean n = fy7.n(tL_starGiftUnique);
                         ArrayList arrayList2 = new ArrayList(arrayList);
                         int size = arrayList2.size();
                         int i4 = 0;
@@ -90,28 +90,28 @@ public final /* synthetic */ class ww1 implements Runnable {
                             Object obj3 = arrayList2.get(i4);
                             i4++;
                             WeakReference weakReference = (WeakReference) obj3;
-                            pi9 pi9Var = (pi9) weakReference.get();
-                            if (pi9Var == null) {
+                            oi9 oi9Var = (oi9) weakReference.get();
+                            if (oi9Var == null) {
                                 arrayList.remove(weakReference);
                             } else {
-                                ArrayList arrayList3 = pi9Var.e;
-                                if (pi9Var.a == i2) {
-                                    if (pi9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
+                                ArrayList arrayList3 = oi9Var.e;
+                                if (oi9Var.a == i2) {
+                                    if (oi9Var.b.contains(Long.valueOf(tL_starGiftUnique.gift_id))) {
                                         int i5 = 0;
                                         while (true) {
                                             if (i5 < arrayList3.size()) {
                                                 TL_stars.TL_starGiftUnique tL_starGiftUnique2 = (TL_stars.TL_starGiftUnique) arrayList3.get(i5);
                                                 if (!tL_starGiftUnique.slug.equals(tL_starGiftUnique2.slug)) {
                                                     i5++;
-                                                } else if (gy7.n(tL_starGiftUnique2)) {
+                                                } else if (fy7.n(tL_starGiftUnique2)) {
                                                     if (n) {
                                                         arrayList3.set(i5, tL_starGiftUnique);
-                                                        qic qicVar = pi9Var.d;
-                                                        if (qicVar != null) {
-                                                            qicVar.a(Boolean.FALSE);
+                                                        pic picVar = oi9Var.d;
+                                                        if (picVar != null) {
+                                                            picVar.a(Boolean.FALSE);
                                                         }
                                                     } else {
-                                                        pi9Var.q(tL_starGiftUnique2);
+                                                        oi9Var.q(tL_starGiftUnique2);
                                                     }
                                                 }
                                             }

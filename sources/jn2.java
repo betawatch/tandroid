@@ -12,7 +12,7 @@ import java.util.Set;
 
 /* loaded from: classes.dex */
 public abstract class jn2 extends pn2 {
-    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, mu4 mu4Var) {
+    public static final void e(Iterable iterable, StringBuilder sb, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, CharSequence charSequence4, lu4 lu4Var) {
         iterable.getClass();
         sb.append(charSequence2);
         int i = 0;
@@ -21,12 +21,12 @@ public abstract class jn2 extends pn2 {
             if (i > 1) {
                 sb.append(charSequence);
             }
-            bjb.a(sb, obj, mu4Var);
+            ajb.a(sb, obj, lu4Var);
         }
         sb.append(charSequence3);
     }
 
-    public static String f(Iterable iterable, String str, String str2, String str3, mu4 mu4Var, int i) {
+    public static String f(Iterable iterable, String str, String str2, String str3, lu4 lu4Var, int i) {
         if ((i & 1) != 0) {
             str = ", ";
         }
@@ -34,11 +34,11 @@ public abstract class jn2 extends pn2 {
         String str5 = (i & 2) != 0 ? "" : str2;
         String str6 = (i & 4) != 0 ? "" : str3;
         if ((i & 32) != 0) {
-            mu4Var = null;
+            lu4Var = null;
         }
         iterable.getClass();
         StringBuilder sb = new StringBuilder();
-        e(iterable, sb, str4, str5, str6, "...", mu4Var);
+        e(iterable, sb, str4, str5, str6, "...", lu4Var);
         return sb.toString();
     }
 
@@ -46,7 +46,7 @@ public abstract class jn2 extends pn2 {
         Object next;
         iterable.getClass();
         if (i < 0) {
-            cqa.h(jg4.n(i, "Requested element count ", " is less than zero."));
+            bqa.h(ig4.n(i, "Requested element count ", " is less than zero."));
             return null;
         }
         a54 a54Var = a54.a;
@@ -169,7 +169,7 @@ public abstract class jn2 extends pn2 {
             int size = collection.size();
             if (size != 0) {
                 if (size != 1) {
-                    LinkedHashSet linkedHashSet = new LinkedHashSet(uo6.b(collection.size()));
+                    LinkedHashSet linkedHashSet = new LinkedHashSet(to6.b(collection.size()));
                     i(iterable, linkedHashSet);
                     return linkedHashSet;
                 }

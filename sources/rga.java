@@ -1,57 +1,66 @@
 // default package
 
-import java.util.Comparator;
+import java.util.AbstractSet;
+import java.util.Collection;
 import java.util.Iterator;
-import java.util.SortedSet;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class rga extends qga implements SortedSet {
-    @Override // java.util.SortedSet
-    public final Comparator comparator() {
-        return ((SortedSet) this.a).comparator();
-    }
+public abstract class rga extends AbstractSet {
+    public final /* synthetic */ byte a;
 
-    @Override // java.util.SortedSet
-    public final Object first() {
-        Iterator it = this.a.iterator();
-        it.getClass();
-        vo8 vo8Var = this.b;
-        vo8Var.getClass();
-        while (it.hasNext()) {
-            Object next = it.next();
-            if (vo8Var.apply(next)) {
-                return next;
-            }
+    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean removeAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                byte b = 1;
+                if (collection instanceof ss5) {
+                    ye9 ye9Var = (ye9) ((ss5) collection);
+                    rs5 rs5Var = ye9Var.h;
+                    if (rs5Var == null) {
+                        rs5Var = new rs5(ye9Var, b);
+                        ye9Var.h = rs5Var;
+                    }
+                    collection = rs5Var;
+                }
+                boolean z = false;
+                if (!(collection instanceof Set) || collection.size() <= size()) {
+                    Iterator it = collection.iterator();
+                    while (it.hasNext()) {
+                        z |= remove(it.next());
+                    }
+                } else {
+                    Iterator<E> it2 = iterator();
+                    while (it2.hasNext()) {
+                        if (collection.contains(it2.next())) {
+                            it2.remove();
+                            z = true;
+                        }
+                    }
+                }
+                return z;
+            case 1:
+                return bcf.a(this, collection);
+            default:
+                return gcf.a(this, collection);
         }
-        v95.m();
-        return null;
     }
 
-    @Override // java.util.SortedSet
-    public final SortedSet headSet(Object obj) {
-        return new rga(((SortedSet) this.a).headSet(obj), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final Object last() {
-        SortedSet sortedSet = (SortedSet) this.a;
-        while (true) {
-            Object last = sortedSet.last();
-            if (this.b.apply(last)) {
-                return last;
-            }
-            sortedSet = sortedSet.headSet(last);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public boolean retainAll(Collection collection) {
+        switch (this.a) {
+            case 0:
+                collection.getClass();
+                break;
+            case 1:
+                collection.getClass();
+                break;
+            default:
+                collection.getClass();
+                break;
         }
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet subSet(Object obj, Object obj2) {
-        return new rga(((SortedSet) this.a).subSet(obj, obj2), this.b);
-    }
-
-    @Override // java.util.SortedSet
-    public final SortedSet tailSet(Object obj) {
-        return new rga(((SortedSet) this.a).tailSet(obj), this.b);
+        return super.retainAll(collection);
     }
 }

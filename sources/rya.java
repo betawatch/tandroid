@@ -1,113 +1,40 @@
 // default package
 
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rya implements RequestDelegate {
+public final /* synthetic */ class rya implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q0b b;
+    public final /* synthetic */ p0b b;
 
-    public /* synthetic */ rya(q0b q0bVar, byte b) {
+    public /* synthetic */ rya(p0b p0bVar, byte b) {
         this.a = b;
-        this.b = q0bVar;
+        this.b = p0bVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, final TLRPC.TL_error tL_error) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        final q0b q0bVar = this.b;
+        p0b p0bVar = this.b;
         switch (b) {
             case 0:
-                q0bVar.getClass();
-                final byte b2 = 1;
-                ol.d3(new Runnable() { // from class: ixa
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        q0b q0bVar2 = q0bVar;
-                        switch (b3) {
-                            case 0:
-                                bxa bxaVar = q0bVar2.o3;
-                                q0bVar2.l3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    t31 Z = q0bVar2.j().Z(tL_error2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    zg7.s1(q0bVar2.a).i4(paymentForm.users, false);
-                                    q0bVar2.m3 = paymentForm;
-                                    ol.r(bxaVar);
-                                    ol.d3(bxaVar);
-                                    break;
-                                }
-                            default:
-                                q0bVar2.l3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    t31 Z2 = q0bVar2.j().Z(tL_error2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    zg7.s1(q0bVar2.a).i4(paymentForm2.users, false);
-                                    q0bVar2.m3 = paymentForm2;
-                                    q0bVar2.Z1();
-                                    break;
-                                }
-                        }
-                    }
-                });
+                p0bVar.Y1();
+                break;
+            case 1:
+                p0bVar.onBackPressed();
+                break;
+            case 2:
+                p0bVar.O1(false);
+                break;
+            case 3:
+                p0bVar.a2();
+                break;
+            case 4:
+                p0bVar.onBackPressed();
                 break;
             default:
-                final byte b3 = 0;
-                ol.d3(new Runnable() { // from class: ixa
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        TLRPC.TL_error tL_error2 = tL_error;
-                        TLObject tLObject2 = tLObject;
-                        q0b q0bVar2 = q0bVar;
-                        switch (b32) {
-                            case 0:
-                                bxa bxaVar = q0bVar2.o3;
-                                q0bVar2.l3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    t31 Z = q0bVar2.j().Z(tL_error2);
-                                    Z.u = true;
-                                    Z.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm = (TLRPC.PaymentForm) tLObject2;
-                                    zg7.s1(q0bVar2.a).i4(paymentForm.users, false);
-                                    q0bVar2.m3 = paymentForm;
-                                    ol.r(bxaVar);
-                                    ol.d3(bxaVar);
-                                    break;
-                                }
-                            default:
-                                q0bVar2.l3 = false;
-                                if (!(tLObject2 instanceof TLRPC.PaymentForm)) {
-                                    t31 Z2 = q0bVar2.j().Z(tL_error2);
-                                    Z2.u = true;
-                                    Z2.j();
-                                    break;
-                                } else {
-                                    TLRPC.PaymentForm paymentForm2 = (TLRPC.PaymentForm) tLObject2;
-                                    zg7.s1(q0bVar2.a).i4(paymentForm2.users, false);
-                                    q0bVar2.m3 = paymentForm2;
-                                    q0bVar2.Z1();
-                                    break;
-                                }
-                        }
-                    }
-                });
+                p0bVar.S1();
                 break;
         }
     }

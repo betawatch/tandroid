@@ -16,7 +16,7 @@ import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.Components.Switch;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class d02 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -32,28 +32,28 @@ public final class d02 extends FrameLayout {
         ImageView imageView = new ImageView(activity);
         this.c = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        addView(imageView, tye.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
+        addView(imageView, sye.d(32, 32.0f, 0, 12.0f, 4.0f, 0.0f, 0.0f));
         LinearLayout linearLayout = new LinearLayout(activity);
         linearLayout.setOrientation(1);
-        addView(linearLayout, tye.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
+        addView(linearLayout, sye.d(-1, -2.0f, 0, 64.0f, 4.0f, 0.0f, 4.0f));
         TextView textView = new TextView(activity);
         this.d = textView;
         textView.setTextSize(2, 16.0f);
         textView.setGravity(3);
-        vub.X(textView, xtb.G6, null);
-        linearLayout.addView(textView, tye.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
+        uub.X(textView, wtb.G6, null);
+        linearLayout.addView(textView, sye.t(-1, -2, 0, 0, 0, z ? 64 : 0, 0));
         TextView textView2 = new TextView(activity);
         this.e = textView2;
         textView2.setTextSize(2, 13.0f);
         textView2.setGravity(3);
-        vub.X(textView2, xtb.y6, null);
-        linearLayout.addView(textView2, tye.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
+        uub.X(textView2, wtb.y6, null);
+        linearLayout.addView(textView2, sye.t(-1, -2, 0, 0, 4, z ? 64 : 0, 0));
         setPadding(0, ol.M(4.0f), 0, ol.M(4.0f));
         if (z) {
             Switch r3 = new Switch(activity, null);
             this.f = r3;
             r3.setDrawIconType(1);
-            addView(r3, tye.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
+            addView(r3, sye.d(37, 40.0f, 21, 21.0f, 0.0f, 21.0f, 0.0f));
         }
     }
 
@@ -63,7 +63,7 @@ public final class d02 extends FrameLayout {
             case 1:
                 super.dispatchDraw(canvas);
                 if (this.b) {
-                    canvas.drawRect(ol.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), xtb.j0);
+                    canvas.drawRect(ol.M(64.0f), getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight(), wtb.j0);
                     break;
                 }
                 break;
@@ -77,17 +77,17 @@ public final class d02 extends FrameLayout {
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.a) {
             case 0:
-                if (!(view instanceof ura) || !this.b) {
+                if (!(view instanceof tra) || !this.b) {
                     return super.drawChild(canvas, view, j);
                 }
-                ura uraVar = (ura) view;
+                tra traVar = (tra) view;
                 canvas.save();
                 canvas.scale(0.8f, 0.8f);
                 canvas.translate(-ol.M(12.0f), ol.M(6.0f));
-                int color = uraVar.getTextPaint().getColor();
-                uraVar.getTextPaint().setColor(-1);
+                int color = traVar.getTextPaint().getColor();
+                traVar.getTextPaint().setColor(-1);
                 boolean drawChild = super.drawChild(canvas, view, j);
-                uraVar.getTextPaint().setColor(color);
+                traVar.getTextPaint().setColor(color);
                 canvas.restore();
                 return drawChild;
             default:
@@ -136,7 +136,7 @@ public final class d02 extends FrameLayout {
                     sb.append("\n");
                     sb.append((Object) ((TextView) this.e).getText());
                     sb.append("\n");
-                    sb.append(pf6.M0(r0.h ? 2131747606 : 2131747608, null));
+                    sb.append(of6.M0(r0.h ? 2131747606 : 2131747608, null));
                     accessibilityNodeInfo.setText(sb.toString());
                     break;
                 }
@@ -165,15 +165,15 @@ public final class d02 extends FrameLayout {
         this.d = new RectF();
         this.e = new Paint(1);
         this.b = false;
-        ura uraVar = new ura(activity);
-        this.c = uraVar;
-        addView(uraVar, tye.c(-1.0f, -1));
+        tra traVar = new tra(activity);
+        this.c = traVar;
+        addView(traVar, sye.c(-1.0f, -1));
         setWillNotDraw(false);
         Drawable drawable = activity.getDrawable(R.drawable.msg_mini_close_tooltip);
         this.f = drawable;
         drawable.setBounds(0, 0, drawable.getIntrinsicWidth(), drawable.getIntrinsicHeight());
         setClipToPadding(false);
         setClipChildren(false);
-        e5f.a(this);
+        d5f.a(this);
     }
 }

@@ -16,9 +16,9 @@ import android.view.ViewConfiguration;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class e34 extends mc9 {
+public final class e34 extends lc9 {
     public boolean f3;
     public final SparseArray g3;
     public final ArrayList h3;
@@ -80,7 +80,7 @@ public final class e34 extends mc9 {
         r44Var.e2 = om.update(i, this, omVarArr, (LongSparseArray<dm>) r44Var.e2);
     }
 
-    @Override // mc9
+    @Override // lc9
     public final void N0(Canvas canvas, RectF rectF, long j) {
         SparseArray sparseArray;
         ArrayList arrayList;
@@ -123,14 +123,14 @@ public final class e34 extends mc9 {
                     int top = childAt.getTop() + ((int) childAt.getTranslationY());
                     ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
                     if (arrayList4 == null) {
-                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) jg4.l(i4, arrayList) : new ArrayList();
+                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) ig4.l(i4, arrayList) : new ArrayList();
                         sparseArray.put(top, arrayList4);
                     }
                     arrayList4.add((a44) childAt);
                 }
                 if (z2 && childAt != null && RecyclerView.S(childAt) == r44Var.t2 - i4) {
                     z = z2;
-                    float interpolation = j63.g.getInterpolation(zze.a((SystemClock.elapsedRealtime() - r44Var.v2) / 140.0f, f, 1.0f));
+                    float interpolation = j63.g.getInterpolation(yze.a((SystemClock.elapsedRealtime() - r44Var.v2) / 140.0f, f, 1.0f));
                     if (interpolation >= 1.0f || (Build.VERSION.SDK_INT >= 30 && canvas2.quickReject(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom()))) {
                         i = i5;
                     } else {
@@ -183,7 +183,7 @@ public final class e34 extends mc9 {
                 i8++;
             }
             if (c34Var == null) {
-                c34Var = !arrayList2.isEmpty() ? (c34) jg4.l(1, arrayList2) : new c34(this);
+                c34Var = !arrayList2.isEmpty() ? (c34) ig4.l(1, arrayList2) : new c34(this);
                 c34Var.N = i7;
                 c34Var.e();
             }
@@ -216,7 +216,7 @@ public final class e34 extends mc9 {
         canvas.restore();
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         SparseArray sparseArray;
         ArrayList arrayList;
@@ -252,13 +252,13 @@ public final class e34 extends mc9 {
                     int top = childAt.getTop() + ((int) childAt.getTranslationY());
                     ArrayList arrayList4 = (ArrayList) sparseArray.get(top);
                     if (arrayList4 == null) {
-                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) jg4.l(1, arrayList) : new ArrayList();
+                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) ig4.l(1, arrayList) : new ArrayList();
                         sparseArray.put(top, arrayList4);
                     }
                     arrayList4.add((a44) childAt);
                 }
                 if (z && childAt != null && RecyclerView.S(childAt) == r44Var.t2 - 1) {
-                    float interpolation = j63.g.getInterpolation(zze.a((SystemClock.elapsedRealtime() - r44Var.v2) / 140.0f, 0.0f, 1.0f));
+                    float interpolation = j63.g.getInterpolation(yze.a((SystemClock.elapsedRealtime() - r44Var.v2) / 140.0f, 0.0f, 1.0f));
                     if (interpolation < 1.0f) {
                         float f = 1.0f - interpolation;
                         canvas.saveLayerAlpha(childAt.getLeft(), childAt.getTop(), childAt.getRight(), childAt.getBottom(), (int) (255.0f * f), 31);
@@ -302,7 +302,7 @@ public final class e34 extends mc9 {
                 i6++;
             }
             if (c34Var == null) {
-                c34Var = !arrayList2.isEmpty() ? (c34) jg4.l(1, arrayList2) : new c34(this);
+                c34Var = !arrayList2.isEmpty() ? (c34) ig4.l(1, arrayList2) : new c34(this);
                 c34Var.N = i5;
                 c34Var.e();
             }
@@ -334,7 +334,7 @@ public final class e34 extends mc9 {
         arrayList5.clear();
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         boolean z = motionEvent.getActionMasked() == 5 || motionEvent.getActionMasked() == 0;
         boolean z2 = motionEvent.getActionMasked() == 6 || motionEvent.getActionMasked() == 1;
@@ -410,13 +410,13 @@ public final class e34 extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         I1();
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         ArrayList arrayList;
         super.onDetachedFromWindow();
@@ -444,7 +444,7 @@ public final class e34 extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         r44 r44Var = this.o3;
         if (r44Var.f) {
@@ -453,7 +453,7 @@ public final class e34 extends mc9 {
         return super.onInterceptTouchEvent(motionEvent) || oy2.e().h(motionEvent, this, r44Var.h2, this.o2);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         r44 r44Var = this.o3;
         if (r44Var.e0 && r44Var.d0) {
@@ -467,7 +467,7 @@ public final class e34 extends mc9 {
         I1();
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         this.f3 = true;
         int size = View.MeasureSpec.getSize(i);
@@ -482,7 +482,7 @@ public final class e34 extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         r44 r44Var = this.o3;
         int[] iArr = r44Var.E1;
@@ -558,7 +558,7 @@ public final class e34 extends mc9 {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.f3) {
             return;

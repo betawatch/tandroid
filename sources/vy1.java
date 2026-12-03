@@ -16,7 +16,7 @@ import java.util.HashMap;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class vy1 extends yz1 {
     public boolean h2;
@@ -26,8 +26,8 @@ public final class vy1 extends yz1 {
     public final /* synthetic */ ChatActivityEnterView l2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vy1(ChatActivityEnterView chatActivityEnterView, Context context, stb stbVar) {
-        super(chatActivityEnterView, context, stbVar);
+    public vy1(ChatActivityEnterView chatActivityEnterView, Context context, rtb rtbVar) {
+        super(chatActivityEnterView, context, rtbVar);
         this.l2 = chatActivityEnterView;
         this.h2 = true;
     }
@@ -110,7 +110,7 @@ public final class vy1 extends yz1 {
                     Paint paint = sp3Var.q;
                     LinearGradient linearGradient3 = sp3Var.t;
                     Paint paint2 = sp3Var.p;
-                    f1b f1bVar = sp3Var.c;
+                    e1b e1bVar = sp3Var.c;
                     int i5 = i;
                     if (sp3Var.I) {
                         i2 = width2;
@@ -142,7 +142,7 @@ public final class vy1 extends yz1 {
                         sp3Var.e(linearGradient3, d3, Math.max(d3 + 1.0f, sp3Var.d(uptimeMillis - 0.12f)));
                         f2 = M2;
                         float f10 = uptimeMillis - (sp3Var.a / 1000.0f);
-                        paint.setAlpha(f10 <= 0.0f ? es7.d4 : (int) (Math.max(0.0f, 1.0f - (f10 / 0.18f)) * 255.0f));
+                        paint.setAlpha(f10 <= 0.0f ? ds7.d4 : (int) (Math.max(0.0f, 1.0f - (f10 / 0.18f)) * 255.0f));
                     } else {
                         f = M;
                         f2 = M2;
@@ -165,7 +165,7 @@ public final class vy1 extends yz1 {
                     canvas.restore();
                     canvas.restoreToCount(i5);
                     vy1Var.getLocationInWindow(iArr);
-                    sp3Var.z = sp3Var.y - ((op8.A(vy1Var) ? vy1Var.getOffsetY() : 0.0f) + ((vy1Var.getTotalPaddingTop() + iArr[1]) - vy1Var.getScrollY()));
+                    sp3Var.z = sp3Var.y - ((np8.A(vy1Var) ? vy1Var.getOffsetY() : 0.0f) + ((vy1Var.getTotalPaddingTop() + iArr[1]) - vy1Var.getScrollY()));
                     canvas.save();
                     canvas.translate(totalPaddingLeft, offsetY + sp3Var.z);
                     if (sp3Var.h != null) {
@@ -196,10 +196,10 @@ public final class vy1 extends yz1 {
                                 }
                                 sp3Var.m = i3 + 1;
                                 if (!sp3Var.C) {
-                                    f1bVar.h(fArr[i6], fArr[i6 + 1], ((f1bVar.d() * 34.0f) + 10.0f) * f15, (-((f1bVar.d() * 20.0f) + 6.0f)) * f15, Math.min(max, (f1bVar.d() * 0.3f) + 0.26f), 0.0f);
-                                } else if (f1bVar.d() >= 0.45f) {
+                                    e1bVar.h(fArr[i6], fArr[i6 + 1], ((e1bVar.d() * 34.0f) + 10.0f) * f15, (-((e1bVar.d() * 20.0f) + 6.0f)) * f15, Math.min(max, (e1bVar.d() * 0.3f) + 0.26f), 0.0f);
+                                } else if (e1bVar.d() >= 0.45f) {
                                     float[] fArr2 = sp3Var.i;
-                                    f1bVar.h(fArr2[i6], fArr2[i6 + 1], ((f1bVar.d() * 60.0f) + 26.0f) * f15, (-((f1bVar.d() * 44.0f) + 10.0f)) * f15, Math.min(max, (f1bVar.d() * 0.14f) + 0.12f), 0.0f);
+                                    e1bVar.h(fArr2[i6], fArr2[i6 + 1], ((e1bVar.d() * 60.0f) + 26.0f) * f15, (-((e1bVar.d() * 44.0f) + 10.0f)) * f15, Math.min(max, (e1bVar.d() * 0.14f) + 0.12f), 0.0f);
                                 }
                             }
                             while (true) {
@@ -218,10 +218,10 @@ public final class vy1 extends yz1 {
                                 sp3Var.n = i4 + 1;
                                 float scrollY = vy1Var.getScrollY();
                                 if (sp3Var.j[i8] >= scrollY - ol.M(2.0f) && sp3Var.j[i8] <= scrollY + sp3Var.x + ol.M(2.0f)) {
-                                    f1bVar.i((((f1bVar.d() * 16.0f) + 6.0f) * f15) + f16, ((f1bVar.d() - 0.5f) * 14.0f * f15) + f17, f16, f17, Math.min(max, (f1bVar.d() * 0.08f) + sp3Var.F + 0.04f));
+                                    e1bVar.i((((e1bVar.d() * 16.0f) + 6.0f) * f15) + f16, ((e1bVar.d() - 0.5f) * 14.0f * f15) + f17, f16, f17, Math.min(max, (e1bVar.d() * 0.08f) + sp3Var.F + 0.04f));
                                 }
                             }
-                            f1bVar.b(canvas, f3);
+                            e1bVar.b(canvas, f3);
                             canvas.restore();
                             f5 = uptimeMillis * 1000.0f;
                             f6 = sp3Var.a;
@@ -248,7 +248,7 @@ public final class vy1 extends yz1 {
                         if (i4 < sp3Var.l) {
                         }
                     }
-                    f1bVar.b(canvas, f3);
+                    e1bVar.b(canvas, f3);
                     canvas.restore();
                     f5 = uptimeMillis * 1000.0f;
                     f6 = sp3Var.a;
@@ -306,17 +306,17 @@ public final class vy1 extends yz1 {
                         String htmlText = primaryClip.getItemAt(0).getHtmlText();
                         if (!TextUtils.isEmpty(htmlText)) {
                             HashMap hashMap = new HashMap();
-                            ArrayList z = fo9.z(htmlText, hashMap);
+                            ArrayList z = eo9.z(htmlText, hashMap);
                             if (!z.isEmpty()) {
-                                if (ep9.d(z, hashMap)) {
-                                    zg7.s1(chatActivityEnterView.R);
+                                if (dp9.d(z, hashMap)) {
+                                    yg7.s1(chatActivityEnterView.R);
                                     boolean z2 = d21.a;
                                     int max = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                     int min = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
                                     chatActivityEnterView.r1(chatActivityEnterView.F0.getText().subSequence(0, Math.min(max, min)), chatActivityEnterView.F0.getText().subSequence(Math.max(max, min), chatActivityEnterView.F0.getText().length()), htmlText);
                                     return true;
                                 }
-                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(ep9.f(z, false));
+                                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(dp9.f(z, false));
                                 sx3.m(spannableStringBuilder, chatActivityEnterView.F0.getPaint().getFontMetricsInt(), false, null, 0);
                                 om[] omVarArr = (om[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), om.class);
                                 if (omVarArr != null) {
@@ -326,14 +326,14 @@ public final class vy1 extends yz1 {
                                 }
                                 int max2 = Math.max(0, chatActivityEnterView.F0.getSelectionStart());
                                 int min2 = Math.min(chatActivityEnterView.F0.getText().length(), chatActivityEnterView.F0.getSelectionEnd());
-                                a79[] a79VarArr = (a79[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, a79.class);
-                                if (a79VarArr == null || a79VarArr.length <= 0) {
-                                    b79.c(spannableStringBuilder);
+                                z69[] z69VarArr = (z69[]) chatActivityEnterView.F0.getText().getSpans(max2, min2, z69.class);
+                                if (z69VarArr == null || z69VarArr.length <= 0) {
+                                    a79.c(spannableStringBuilder);
                                 } else {
-                                    a79[] a79VarArr2 = (a79[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), a79.class);
-                                    for (int i3 = 0; i3 < a79VarArr2.length; i3++) {
-                                        spannableStringBuilder.removeSpan(a79VarArr2[i3]);
-                                        spannableStringBuilder.removeSpan(a79VarArr2[i3].a);
+                                    z69[] z69VarArr2 = (z69[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), z69.class);
+                                    for (int i3 = 0; i3 < z69VarArr2.length; i3++) {
+                                        spannableStringBuilder.removeSpan(z69VarArr2[i3]);
+                                        spannableStringBuilder.removeSpan(z69VarArr2[i3].a);
                                     }
                                 }
                                 vy1 vy1Var = chatActivityEnterView.F0;
@@ -344,7 +344,7 @@ public final class vy1 extends yz1 {
                         }
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         }
@@ -356,7 +356,7 @@ public final class vy1 extends yz1 {
         ChatActivityEnterView chatActivityEnterView = this.l2;
         if (!chatActivityEnterView.z()) {
             if (motionEvent.getAction() == 0 && chatActivityEnterView.O3 != null) {
-                vub.l(this, 36, xtb.mg, chatActivityEnterView.K4);
+                uub.l(this, 36, wtb.mg, chatActivityEnterView.K4);
                 chatActivityEnterView.O3.W0();
             }
             return super.onTouchEvent(motionEvent);
@@ -371,7 +371,7 @@ public final class vy1 extends yz1 {
             }
         } else if (this.k2) {
             if (chatActivityEnterView.O3 != null) {
-                vub.l(this, 36, xtb.mg, chatActivityEnterView.K4);
+                uub.l(this, 36, wtb.mg, chatActivityEnterView.K4);
                 chatActivityEnterView.O3.W0();
             }
             vy1 vy1Var = chatActivityEnterView.F0;

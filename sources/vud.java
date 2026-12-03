@@ -1,14 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vud {
-    public static final vud b = new vud(new uud("Failure occurred while trying to finish a future.", (byte) 0));
-    public static final vud c = new vud(new uud("Failure.exception is unexpectedly null.", (byte) 1));
-    public final Throwable a;
+    public static final vud d = new vud();
+    public final Runnable a;
+    public final Executor b;
+    public vud c;
 
-    public vud(Throwable th) {
-        th.getClass();
-        this.a = th;
+    public vud() {
+        this.a = null;
+        this.b = null;
+    }
+
+    public vud(Runnable runnable, Executor executor) {
+        this.a = runnable;
+        this.b = executor;
     }
 }

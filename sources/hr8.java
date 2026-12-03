@@ -1,45 +1,139 @@
 // default package
 
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hr8 extends lc9 {
-    public final /* synthetic */ xp8 c;
+public final class hr8 extends View {
+    public final /* synthetic */ ir8 a;
 
-    public hr8(xp8 xp8Var) {
-        this.c = xp8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public hr8(ir8 ir8Var, Context context) {
+        super(context);
+        this.a = ir8Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return false;
-    }
-
-    @Override // sc9
-    public final int b() {
-        return ConnectionsManager.DEFAULT_DATACENTER_ID;
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        ArrayList arrayList = this.c.f3;
-        if (arrayList.isEmpty()) {
-            return;
+    /* JADX WARN: Removed duplicated region for block: B:25:0x00a6  */
+    /* JADX WARN: Removed duplicated region for block: B:30:0x00ca  */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00ed  */
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0148  */
+    /* JADX WARN: Removed duplicated region for block: B:43:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:44:0x00f8  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d5  */
+    /* JADX WARN: Removed duplicated region for block: B:50:0x00b4  */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0095  */
+    /* JADX WARN: Removed duplicated region for block: B:8:0x0051  */
+    @Override // android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        ImageReceiver imageReceiver;
+        boolean z;
+        boolean z2;
+        super.draw(canvas);
+        ir8 ir8Var = this.a;
+        wp8 wp8Var = ir8Var.w;
+        ImageReceiver imageReceiver2 = ir8Var.c;
+        ImageReceiver imageReceiver3 = ir8Var.d;
+        if (ir8Var.s) {
+            imageReceiver2.d0(cr5.b(ir8Var.r), null, mr3.f(ir8Var.r, wtb.a7, 0.5f, null), "webp", null, 1);
+            if (s87.W3(ir8Var.r)) {
+                imageReceiver = imageReceiver3;
+                imageReceiver.b0(cr5.d(s87.F1(ir8Var.r), ir8Var.r), "140_140", null, null, "tgs", null, 1);
+                if (!ir8Var.e) {
+                    if (ir8Var.h == 0.0f) {
+                        ir8Var.h = 1.0f;
+                        if (imageReceiver.y() != null) {
+                            imageReceiver.y().J(0, false, false);
+                        }
+                    }
+                    if (imageReceiver.y() != null) {
+                        imageReceiver.y().start();
+                    }
+                    if (imageReceiver.y() != null && imageReceiver.y().w() && wp8Var.v3) {
+                        ol.r(wp8Var.m3);
+                        ol.e3(wp8Var.m3, 0L);
+                    }
+                } else if (imageReceiver.y() != null) {
+                    imageReceiver.y().stop();
+                }
+                if (ir8Var.f) {
+                    if (imageReceiver2.y() != null) {
+                        imageReceiver2.y().stop();
+                    }
+                } else if (imageReceiver2.y() != null) {
+                    imageReceiver2.y().start();
+                }
+                z = ir8Var.f;
+                float f = ir8Var.n;
+                if (z) {
+                    if (f != 0.0f) {
+                        ir8Var.n = f - 0.10666667f;
+                        invalidate();
+                    }
+                } else if (f != 1.0f) {
+                    ir8Var.n = f + 0.10666667f;
+                    invalidate();
+                }
+                ir8Var.n = Utilities.i(ir8Var.n, 1.0f, 0.0f);
+                z2 = ir8Var.e;
+                float f2 = ir8Var.h;
+                if (z2) {
+                    if (f2 != 0.0f) {
+                        ir8Var.h = f2 - 0.10666667f;
+                        invalidate();
+                    }
+                } else if (f2 != 1.0f) {
+                    ir8Var.h = f2 + 0.10666667f;
+                    invalidate();
+                }
+                ir8Var.h = Utilities.i(ir8Var.h, 1.0f, 0.0f);
+                float f3 = wp8Var.s3 * 0.45f;
+                float f4 = 1.499267f * f3;
+                float measuredWidth = getMeasuredWidth() - f4;
+                float measuredHeight = (getMeasuredHeight() - f4) / 2.0f;
+                float f5 = f4 - f3;
+                imageReceiver2.i0((f5 - (0.02f * f4)) + measuredWidth, (f5 / 2.0f) + measuredHeight, f3, f3);
+                imageReceiver2.setAlpha((ir8Var.n * 0.7f) + 0.3f);
+                imageReceiver2.h(canvas, null);
+                if (ir8Var.h == 0.0f) {
+                    imageReceiver.i0(measuredWidth, measuredHeight, f4, f4);
+                    imageReceiver.setAlpha(ir8Var.h);
+                    imageReceiver.h(canvas, null);
+                    return;
+                }
+                return;
+            }
         }
-        jr8 jr8Var = (jr8) pd9Var.a;
-        jr8Var.r = (TLRPC.Document) arrayList.get(i % arrayList.size());
-        jr8Var.s = true;
-        jr8Var.a(!r2.k3, false, false);
-    }
-
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        jr8 jr8Var = new jr8(this.c, viewGroup.getContext());
-        jr8Var.setLayoutParams(new bd9(-1, -2));
-        return new wb9(jr8Var);
+        imageReceiver = imageReceiver3;
+        if (!ir8Var.e) {
+        }
+        if (ir8Var.f) {
+        }
+        z = ir8Var.f;
+        float f6 = ir8Var.n;
+        if (z) {
+        }
+        ir8Var.n = Utilities.i(ir8Var.n, 1.0f, 0.0f);
+        z2 = ir8Var.e;
+        float f22 = ir8Var.h;
+        if (z2) {
+        }
+        ir8Var.h = Utilities.i(ir8Var.h, 1.0f, 0.0f);
+        float f32 = wp8Var.s3 * 0.45f;
+        float f42 = 1.499267f * f32;
+        float measuredWidth2 = getMeasuredWidth() - f42;
+        float measuredHeight2 = (getMeasuredHeight() - f42) / 2.0f;
+        float f52 = f42 - f32;
+        imageReceiver2.i0((f52 - (0.02f * f42)) + measuredWidth2, (f52 / 2.0f) + measuredHeight2, f32, f32);
+        imageReceiver2.setAlpha((ir8Var.n * 0.7f) + 0.3f);
+        imageReceiver2.h(canvas, null);
+        if (ir8Var.h == 0.0f) {
+        }
     }
 }

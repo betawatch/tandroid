@@ -1,23 +1,67 @@
 // default package
 
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
+import android.app.Application;
+import java.lang.reflect.InvocationTargetException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qnc {
-    public final kj5 a = new kj5(27);
-    public final LinkedHashMap b = new LinkedHashMap();
-    public final LinkedHashSet c = new LinkedHashSet();
-    public volatile boolean d;
+public final class qnc extends jj5 {
+    public static qnc H;
+    public static final gl2 I = new gl2(29);
+    public final Application G;
 
-    public static void a(AutoCloseable autoCloseable) {
-        if (autoCloseable != null) {
-            try {
-                utb.w(autoCloseable);
-            } catch (Exception e) {
-                knb.h(e);
-            }
+    public qnc(Application application) {
+        super((byte) 29);
+        this.G = application;
+    }
+
+    @Override // jj5, rnc
+    public final onc c(Class cls, b43 b43Var) {
+        b43Var.getClass();
+        if (this.G != null) {
+            return j(cls);
+        }
+        Application application = (Application) b43Var.b(I);
+        if (application != null) {
+            return k(cls, application);
+        }
+        if (!pl.class.isAssignableFrom(cls)) {
+            return nxe.a(cls);
+        }
+        nf6.i("CreationExtras must have an application by `APPLICATION_KEY`");
+        return null;
+    }
+
+    @Override // jj5
+    public final onc j(Class cls) {
+        Application application = this.G;
+        if (application != null) {
+            return k(cls, application);
+        }
+        qkc.e("AndroidViewModelFactory constructed with empty constructor works only with create(modelClass: Class<T>, extras: CreationExtras).");
+        return null;
+    }
+
+    public final onc k(Class cls, Application application) {
+        if (!pl.class.isAssignableFrom(cls)) {
+            return nxe.a(cls);
+        }
+        try {
+            onc oncVar = (onc) cls.getConstructor(Application.class).newInstance(application);
+            oncVar.getClass();
+            return oncVar;
+        } catch (IllegalAccessException e) {
+            cx9.f("Cannot create an instance of ", cls, e);
+            return null;
+        } catch (InstantiationException e2) {
+            cx9.f("Cannot create an instance of ", cls, e2);
+            return null;
+        } catch (NoSuchMethodException e3) {
+            cx9.f("Cannot create an instance of ", cls, e3);
+            return null;
+        } catch (InvocationTargetException e4) {
+            cx9.f("Cannot create an instance of ", cls, e4);
+            return null;
         }
     }
 }

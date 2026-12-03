@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import org.xmlpull.v1.XmlPullParser;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class yn extends hr2 implements Animatable {
     public final Context d;
@@ -158,15 +158,15 @@ public final class yn extends hr2 implements Animatable {
                 String name = xmlPullParser.getName();
                 XmlResourceParser xmlResourceParser = null;
                 if ("animated-vector".equals(name)) {
-                    TypedArray d = l8f.d(resources, theme, attributeSet, oe0.f);
+                    TypedArray d = k8f.d(resources, theme, attributeSet, oe0.f);
                     int resourceId = d.getResourceId(0, 0);
                     if (resourceId != 0) {
-                        sjc c = sjc.c(resources, resourceId, theme);
+                        rjc c = rjc.c(resources, resourceId, theme);
                         c.h = false;
                         c.setCallback(this.e);
-                        sjc sjcVar = wnVar.a;
-                        if (sjcVar != null) {
-                            sjcVar.setCallback(null);
+                        rjc rjcVar = wnVar.a;
+                        if (rjcVar != null) {
+                            rjcVar.setCallback(null);
                         }
                         wnVar.a = c;
                     }
@@ -179,7 +179,7 @@ public final class yn extends hr2 implements Animatable {
                         Context context = this.d;
                         if (context == null) {
                             obtainAttributes.recycle();
-                            knb.g("Context can't be null when inflating animators");
+                            jnb.g("Context can't be null when inflating animators");
                             return;
                         }
                         if (Build.VERSION.SDK_INT >= 24) {
@@ -194,7 +194,7 @@ public final class yn extends hr2 implements Animatable {
                                     th = th;
                                 }
                                 try {
-                                    a = mxd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
+                                    a = lxd.a(context, resources2, theme2, animation, Xml.asAttributeSet(animation), null, 0);
                                     animation.close();
                                 } catch (IOException e) {
                                     e = e;

@@ -2,7 +2,7 @@
 
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fg2 implements Executor {
     public final /* synthetic */ byte a;
@@ -22,22 +22,22 @@ public final /* synthetic */ class fg2 implements Executor {
                 ((uq3) obj).c(runnable);
                 break;
             case 1:
-                ((tmb) obj).e(runnable);
+                ((smb) obj).e(runnable);
                 break;
             case 2:
-                ((h35) obj).post(runnable);
+                ((g35) obj).post(runnable);
                 break;
             case 3:
-                hic.X(((v17) obj).l, runnable);
+                gic.X(((u17) obj).l, runnable);
                 break;
             case 4:
-                ((n27) obj).m0(runnable);
+                ((m27) obj).m0(runnable);
                 break;
             case 5:
-                ((p37) obj).R(runnable);
+                ((o37) obj).R(runnable);
                 break;
             case 6:
-                ((bx9) obj).b.post(runnable);
+                ((ax9) obj).b.post(runnable);
                 break;
             default:
                 ((vq3) obj).postRunnable(runnable);

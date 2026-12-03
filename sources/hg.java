@@ -19,24 +19,24 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class hg implements md, jj7, if3, yn3, lg7, hbc {
+public final /* synthetic */ class hg implements md, ij7, if3, yn3, kg7, gbc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ boolean b;
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ hg(qab qabVar, jic jicVar, Context context, boolean z) {
+    public /* synthetic */ hg(pab pabVar, iic iicVar, Context context, boolean z) {
         this.a = (byte) 8;
-        this.d = qabVar;
-        this.e = jicVar;
+        this.d = pabVar;
+        this.e = iicVar;
         this.c = context;
         this.b = z;
     }
 
-    @Override // lg7
+    @Override // kg7
     public final boolean b(TLRPC.TL_error tL_error) {
         ProfileActivity profileActivity = (ProfileActivity) this.c;
         boolean[] zArr = (boolean[]) this.d;
@@ -70,9 +70,9 @@ public final /* synthetic */ class hg implements md, jj7, if3, yn3, lg7, hbc {
         cp3.K(tL_error);
     }
 
-    @Override // hbc
+    @Override // gbc
     public final void d(Exception exc) {
-        ch9 ch9Var = (ch9) this.c;
+        bh9 bh9Var = (bh9) this.c;
         TaskCompletionSource taskCompletionSource = (TaskCompletionSource) this.d;
         a90 a90Var = (a90) this.e;
         if (exc != null) {
@@ -82,8 +82,8 @@ public final /* synthetic */ class hg implements md, jj7, if3, yn3, lg7, hbc {
         if (this.b) {
             boolean z = true;
             CountDownLatch countDownLatch = new CountDownLatch(1);
-            new Thread(new s49(ch9Var, countDownLatch, (byte) 20)).start();
-            ExecutorService executorService = vic.a;
+            new Thread(new r49(bh9Var, countDownLatch, (byte) 20)).start();
+            ExecutorService executorService = uic.a;
             boolean z2 = false;
             try {
                 long j = 2000000000;
@@ -117,16 +117,16 @@ public final /* synthetic */ class hg implements md, jj7, if3, yn3, lg7, hbc {
     }
 
     @Override // if3
-    public final te9 l(int i, r7c r7cVar, int[] iArr) {
+    public final se9 l(int i, q7c q7cVar, int[] iArr) {
         lf3 lf3Var = (lf3) this.c;
         gf3 gf3Var = (gf3) this.d;
         int[] iArr2 = (int[]) this.e;
         lf3Var.getClass();
         af3 af3Var = new af3(lf3Var, gf3Var);
         int i2 = iArr2[i];
-        gs5 p = js5.p();
-        for (int i3 = 0; i3 < r7cVar.a; i3++) {
-            p.c(new cf3(i, r7cVar, i3, gf3Var, iArr[i3], this.b, af3Var, i2));
+        fs5 p = is5.p();
+        for (int i3 = 0; i3 < q7cVar.a; i3++) {
+            p.c(new cf3(i, q7cVar, i3, gf3Var, iArr[i3], this.b, af3Var, i2));
         }
         return p.f();
     }
@@ -150,72 +150,72 @@ public final /* synthetic */ class hg implements md, jj7, if3, yn3, lg7, hbc {
                         context.startActivity(intent);
                         break;
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         return;
                     }
                 }
             case 1:
                 bw1 bw1Var = (bw1) this.c;
-                zg7 zg7Var = (zg7) this.d;
+                yg7 yg7Var = (yg7) this.d;
                 CharSequence charSequence = (CharSequence) this.e;
                 boolean z2 = this.b;
                 bw1Var.getClass();
-                zg7Var.z2 = 1;
-                zg7.e1().edit().putInt("secretWebpage2", bw1Var.getMessagesController().z2).commit();
+                yg7Var.z2 = 1;
+                yg7.e1().edit().putInt("secretWebpage2", bw1Var.getMessagesController().z2).commit();
                 bw1Var.Z5 = null;
                 bw1Var.ub(charSequence, z2);
                 break;
             case 7:
                 boolean z3 = this.b;
-                qf7 qf7Var = (qf7) this.c;
+                pf7 pf7Var = (pf7) this.c;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) this.d;
-                vn9 vn9Var = (vn9) this.e;
-                int i2 = vn9Var.b;
+                un9 un9Var = (un9) this.e;
+                int i2 = un9Var.b;
                 if (!z3) {
-                    qf7Var.run();
+                    pf7Var.run();
                     break;
                 } else {
                     String trim = editTextBoldCursor.getText().toString().trim();
                     if (!TextUtils.isEmpty(trim)) {
-                        TL_iv.pageBlockButtonRow d = vn9Var.d();
+                        TL_iv.pageBlockButtonRow d = un9Var.d();
                         TL_keyboard.PageButton pageButton = (d == null || i2 < 0 || i2 >= d.buttons.size()) ? null : d.buttons.get(i2);
                         TL_keyboard.InlineButtonType inlineButtonType = pageButton == null ? null : pageButton.type;
                         if ((inlineButtonType instanceof TL_keyboard.TL_inlineButtonTypeUserProfile ? ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType).user_id : 0L) > 0) {
                             TL_keyboard.TL_inlineButtonTypeUserProfile tL_inlineButtonTypeUserProfile = new TL_keyboard.TL_inlineButtonTypeUserProfile();
-                            TL_iv.pageBlockButtonRow d2 = vn9Var.d();
+                            TL_iv.pageBlockButtonRow d2 = un9Var.d();
                             TL_keyboard.PageButton pageButton2 = (d2 == null || i2 < 0 || i2 >= d2.buttons.size()) ? null : d2.buttons.get(i2);
                             TL_keyboard.InlineButtonType inlineButtonType2 = pageButton2 != null ? pageButton2.type : null;
                             tL_inlineButtonTypeUserProfile.user_id = inlineButtonType2 instanceof TL_keyboard.TL_inlineButtonTypeUserProfile ? ((TL_keyboard.TL_inlineButtonTypeUserProfile) inlineButtonType2).user_id : 0L;
-                            vn9Var.a(trim, tL_inlineButtonTypeUserProfile);
+                            un9Var.a(trim, tL_inlineButtonTypeUserProfile);
                             break;
                         }
                     }
                 }
                 break;
             default:
-                qab qabVar = (qab) this.d;
-                jic jicVar = (jic) this.e;
+                pab pabVar = (pab) this.d;
+                iic iicVar = (iic) this.e;
                 Context context2 = (Context) this.c;
                 boolean z4 = this.b;
-                String trim2 = qabVar.getText().toString().trim();
+                String trim2 = pabVar.getText().toString().trim();
                 if (!TextUtils.isEmpty(trim2) && !TextUtils.isEmpty(ol.J3(trim2.toString()))) {
-                    ol.u1(qabVar);
+                    ol.u1(pabVar);
                     pd pdVar2 = new pd(3, z4 ? null : new w73(), context2);
                     pdVar2.q(250L);
-                    jicVar.a(trim2, new cr7((Object) pdVar2, (Object) pdVar, (Object) qabVar, (byte) 12));
+                    iicVar.a(trim2, new br7((Object) pdVar2, (Object) pdVar, (Object) pabVar, (byte) 12));
                     break;
                 } else {
-                    qabVar.setErrorText(".");
-                    ol.B3(-6.0f, qabVar, null);
+                    pabVar.setErrorText(".");
+                    ol.B3(-6.0f, pabVar, null);
                     vx0.E.a();
-                    ol.F3(qabVar);
+                    ol.F3(pabVar);
                     break;
                 }
                 break;
         }
     }
 
-    @Override // jj7
+    @Override // ij7
     public final void run(long j) {
         gp2 gp2Var = (gp2) this.c;
         pd pdVar = (pd) this.d;
@@ -237,10 +237,10 @@ public final /* synthetic */ class hg implements md, jj7, if3, yn3, lg7, hbc {
         this.e = obj3;
     }
 
-    public /* synthetic */ hg(e eVar, as7 as7Var, CharSequence charSequence, boolean z, byte b) {
+    public /* synthetic */ hg(e eVar, zr7 zr7Var, CharSequence charSequence, boolean z, byte b) {
         this.a = b;
         this.c = eVar;
-        this.d = as7Var;
+        this.d = zr7Var;
         this.e = charSequence;
         this.b = z;
     }

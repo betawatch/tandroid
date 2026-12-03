@@ -1,61 +1,41 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
+import android.content.Context;
+import j$.util.DesugarCollections;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class oid extends c4 {
-    public static final Parcelable.Creator<oid> CREATOR = new egd((byte) 19);
-    public final yle a;
-    public final yle b;
-    public final yle c;
-    public final int d;
+public final class oid {
+    public final Context a;
+    public final String b;
+    public final bhd c;
+    public final le1 d;
+    public final aod e;
 
-    public oid(yle yleVar, yle yleVar2, yle yleVar3, int i) {
-        this.a = yleVar;
-        this.b = yleVar2;
-        this.c = yleVar3;
-        this.d = i;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof oid)) {
-            return false;
+    public oid(Context context, le1 le1Var, aod aodVar) {
+        String f;
+        boolean isEmpty = DesugarCollections.unmodifiableList(le1Var.b).isEmpty();
+        String str = le1Var.a;
+        if (isEmpty) {
+            f = b2e.a(str);
+        } else {
+            List unmodifiableList = DesugarCollections.unmodifiableList(le1Var.b);
+            if (str == null) {
+                nf6.i("applicationId cannot be null");
+                throw null;
+            }
+            if (unmodifiableList == null) {
+                nf6.i("namespaces cannot be null");
+                throw null;
+            }
+            f = ipb.f(new ipb(str, unmodifiableList));
         }
-        oid oidVar = (oid) obj;
-        return q1f.a(this.a, oidVar.a) && q1f.a(this.b, oidVar.b) && q1f.a(this.c, oidVar.c) && this.d == oidVar.d;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c, Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        yle yleVar = this.a;
-        String b = lzd.b(yleVar == null ? null : yleVar.p());
-        yle yleVar2 = this.b;
-        String b2 = lzd.b(yleVar2 == null ? null : yleVar2.p());
-        yle yleVar3 = this.c;
-        String b3 = lzd.b(yleVar3 != null ? yleVar3.p() : null);
-        StringBuilder l = utb.l("HmacSecretExtension{coseKeyAgreement=", b, ", saltEnc=", b2, ", saltAuth=");
-        l.append(b3);
-        l.append(", getPinUvAuthProtocol=");
-        return dn9.l(l, this.d, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        yle yleVar = this.a;
-        w4f.c(parcel, 1, yleVar == null ? null : yleVar.p());
-        yle yleVar2 = this.b;
-        w4f.c(parcel, 2, yleVar2 == null ? null : yleVar2.p());
-        yle yleVar3 = this.c;
-        w4f.c(parcel, 3, yleVar3 != null ? yleVar3.p() : null);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        w4f.s(parcel, r);
+        this.c = new bhd(this);
+        this.a = context.getApplicationContext();
+        u2f.f(f);
+        this.b = f;
+        this.d = le1Var;
+        this.e = aodVar;
     }
 }

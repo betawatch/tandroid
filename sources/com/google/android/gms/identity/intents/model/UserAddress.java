@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import com.google.android.gms.common.internal.ReflectedParcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class UserAddress extends c4 implements ReflectedParcelable {
-    public static final Parcelable.Creator<UserAddress> CREATOR = new vkd(11);
+    public static final Parcelable.Creator<UserAddress> CREATOR = new ukd(11);
     public String E;
     public String F;
     public String a;
@@ -26,24 +26,24 @@ public final class UserAddress extends c4 implements ReflectedParcelable {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 2, this.a);
-        w4f.l(parcel, 3, this.b);
-        w4f.l(parcel, 4, this.c);
-        w4f.l(parcel, 5, this.d);
-        w4f.l(parcel, 6, this.e);
-        w4f.l(parcel, 7, this.f);
-        w4f.l(parcel, 8, this.h);
-        w4f.l(parcel, 9, this.n);
-        w4f.l(parcel, 10, this.r);
-        w4f.l(parcel, 11, this.s);
-        w4f.l(parcel, 12, this.w);
-        w4f.l(parcel, 13, this.x);
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.l(parcel, 3, this.b);
+        v4f.l(parcel, 4, this.c);
+        v4f.l(parcel, 5, this.d);
+        v4f.l(parcel, 6, this.e);
+        v4f.l(parcel, 7, this.f);
+        v4f.l(parcel, 8, this.h);
+        v4f.l(parcel, 9, this.n);
+        v4f.l(parcel, 10, this.r);
+        v4f.l(parcel, 11, this.s);
+        v4f.l(parcel, 12, this.w);
+        v4f.l(parcel, 13, this.x);
         boolean z = this.y;
-        w4f.q(parcel, 14, 4);
+        v4f.q(parcel, 14, 4);
         parcel.writeInt(z ? 1 : 0);
-        w4f.l(parcel, 15, this.E);
-        w4f.l(parcel, 16, this.F);
-        w4f.s(parcel, r);
+        v4f.l(parcel, 15, this.E);
+        v4f.l(parcel, 16, this.F);
+        v4f.s(parcel, r);
     }
 }

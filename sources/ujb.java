@@ -1,48 +1,50 @@
 // default package
 
-import android.os.SystemClock;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ujb {
-    public final int a;
-    public int b;
-    public boolean c;
-    public long d;
-    public final /* synthetic */ na0 e;
+public final class ujb extends IllegalStateException {
+    public final byte a;
+    public final int b;
 
-    public ujb(na0 na0Var, int i) {
-        this.e = na0Var;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /* JADX WARN: Multi-variable type inference failed */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public ujb(int i, int i2) {
+        super(r0);
+        String n;
+        if (i == 0) {
+            n = ig4.n(i2, "Player stuck buffering and not loading for ", " ms");
+        } else if (i == 1) {
+            n = ig4.n(i2, "Player stuck buffering with no progress for ", " ms");
+        } else if (i == 2) {
+            n = ig4.n(i2, "Player stuck playing with no progress for ", " ms");
+        } else if (i == 3) {
+            n = ig4.n(i2, "Player stuck playing without ending for ", " ms");
+        } else {
+            if (i != 4) {
+                jnb.c();
+                throw null;
+            }
+            n = ig4.n(i2, "Player stuck suppressed for ", " ms");
+        }
         this.a = i;
+        this.b = i2;
     }
 
-    public final void a() {
-        na0 na0Var = this.e;
-        tmb tmbVar = (tmb) na0Var.f;
-        t84 t84Var = (t84) na0Var.a;
-        int v0 = t84Var.v0();
-        if (!t84Var.s() || t84Var.h() == 1 || t84Var.h() == 4 || v0 == 0 || v0 == 1) {
-            if (this.c) {
-                tmbVar.g(4);
-            }
-            this.c = false;
-            return;
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        ((rmb) na0Var.d).getClass();
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.c;
-        int i = this.a;
-        if (z && this.b == v0) {
-            if (elapsedRealtime - this.d >= i) {
-                ((o84) na0Var.c).a.t1(new f84(2, new vjb(4, i), 1003));
-                return;
-            }
-            return;
+        if (obj == null || ujb.class != obj.getClass()) {
+            return false;
         }
-        this.c = true;
-        this.d = elapsedRealtime;
-        this.b = v0;
-        tmbVar.g(4);
-        tmbVar.a.sendEmptyMessageDelayed(4, i);
+        ujb ujbVar = (ujb) obj;
+        return this.a == ujbVar.a && this.b == ujbVar.b;
+    }
+
+    public final int hashCode() {
+        return ((527 + this.a) * 31) + this.b;
     }
 }

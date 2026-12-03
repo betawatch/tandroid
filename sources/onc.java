@@ -1,15 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class onc {
-    public static final ld d = new ld(20, (byte) 11);
-    public int a;
-    public w59 b;
-    public w59 c;
+import java.util.Iterator;
 
-    public static onc a() {
-        onc oncVar = (onc) d.W();
-        return oncVar == null ? new onc() : oncVar;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class onc {
+    public final pnc a = new pnc();
+
+    public final void a() {
+        pnc pncVar = this.a;
+        if (!pncVar.d) {
+            pncVar.d = true;
+            synchronized (pncVar.a) {
+                Iterator it = pncVar.b.values().iterator();
+                while (it.hasNext()) {
+                    pnc.a((AutoCloseable) it.next());
+                }
+                Iterator it2 = pncVar.c.iterator();
+                while (it2.hasNext()) {
+                    pnc.a((AutoCloseable) it2.next());
+                }
+                pncVar.c.clear();
+            }
+        }
+        b();
+    }
+
+    public void b() {
     }
 }

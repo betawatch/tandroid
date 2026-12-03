@@ -6,18 +6,18 @@ import android.view.View;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class z21 extends na6 {
+public final class z21 extends ma6 {
     public final /* synthetic */ byte M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ z21(Context context, stb stbVar, byte b) {
-        super(context, stbVar);
+    public /* synthetic */ z21(Context context, rtb rtbVar, byte b) {
+        super(context, rtbVar);
         this.M = b;
     }
 
-    @Override // na6
+    @Override // ma6
     public final int a() {
         switch (this.M) {
             case 5:
@@ -51,7 +51,7 @@ public final class z21 extends na6 {
         }
     }
 
-    @Override // na6, android.widget.TextView, android.view.View
+    @Override // ma6, android.widget.TextView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.M) {
             case 7:
@@ -63,7 +63,7 @@ public final class z21 extends na6 {
         }
     }
 
-    @Override // na6, android.widget.TextView
+    @Override // ma6, android.widget.TextView
     public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
         switch (this.M) {
             case 0:

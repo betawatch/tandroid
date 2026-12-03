@@ -10,15 +10,15 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class m23 implements Runnable {
     public final /* synthetic */ boolean[] E;
-    public final /* synthetic */ qic F;
+    public final /* synthetic */ pic F;
     public final /* synthetic */ ky0 G;
     public final /* synthetic */ ge H;
-    public final /* synthetic */ stb I;
-    public final /* synthetic */ grb J;
+    public final /* synthetic */ rtb I;
+    public final /* synthetic */ frb J;
     public final /* synthetic */ Context K;
     public final /* synthetic */ boolean[] a;
     public final /* synthetic */ int[] b;
@@ -28,13 +28,13 @@ public final /* synthetic */ class m23 implements Runnable {
     public final /* synthetic */ l23 f;
     public final /* synthetic */ bw3 h;
     public final /* synthetic */ int[] n;
-    public final /* synthetic */ et6 r;
+    public final /* synthetic */ dt6 r;
     public final /* synthetic */ a61 s;
     public final /* synthetic */ boolean w;
     public final /* synthetic */ int x;
     public final /* synthetic */ TLRPC.User y;
 
-    public /* synthetic */ m23(boolean[] zArr, int[] iArr, bw3 bw3Var, TreeSet treeSet, String[] strArr, l23 l23Var, bw3 bw3Var2, int[] iArr2, et6 et6Var, a61 a61Var, boolean z, int i, TLRPC.User user, boolean[] zArr2, qic qicVar, ky0 ky0Var, ge geVar, stb stbVar, grb grbVar, Context context) {
+    public /* synthetic */ m23(boolean[] zArr, int[] iArr, bw3 bw3Var, TreeSet treeSet, String[] strArr, l23 l23Var, bw3 bw3Var2, int[] iArr2, dt6 dt6Var, a61 a61Var, boolean z, int i, TLRPC.User user, boolean[] zArr2, pic picVar, ky0 ky0Var, ge geVar, rtb rtbVar, frb frbVar, Context context) {
         this.a = zArr;
         this.b = iArr;
         this.c = bw3Var;
@@ -43,17 +43,17 @@ public final /* synthetic */ class m23 implements Runnable {
         this.f = l23Var;
         this.h = bw3Var2;
         this.n = iArr2;
-        this.r = et6Var;
+        this.r = dt6Var;
         this.s = a61Var;
         this.w = z;
         this.x = i;
         this.y = user;
         this.E = zArr2;
-        this.F = qicVar;
+        this.F = picVar;
         this.G = ky0Var;
         this.H = geVar;
-        this.I = stbVar;
-        this.J = grbVar;
+        this.I = rtbVar;
+        this.J = frbVar;
         this.K = context;
     }
 
@@ -69,7 +69,7 @@ public final /* synthetic */ class m23 implements Runnable {
         if (iArr[0] < 0) {
             final bw3 bw3Var2 = this.c;
             String charSequence = bw3Var2.getText().toString();
-            StringBuilder r = jg4.r(charSequence);
+            StringBuilder r = ig4.r(charSequence);
             boolean a = p23.a(charSequence, "bot");
             final TreeSet treeSet = this.d;
             r.append((a || p23.c(charSequence, treeSet) != null) ? "" : "bot");
@@ -99,20 +99,20 @@ public final /* synthetic */ class m23 implements Runnable {
             createbot.username = strArr[0];
             createbot.name = trim;
             final int i2 = this.x;
-            zg7 s1 = zg7.s1(i2);
+            yg7 s1 = yg7.s1(i2);
             final TLRPC.User user = this.y;
             createbot.manager_id = s1.q1(user);
             ConnectionsManager connectionsManager = ConnectionsManager.getInstance(i2);
             pc pcVar = new pc((byte) 0);
             final boolean[] zArr2 = this.E;
-            final qic qicVar = this.F;
+            final pic picVar = this.F;
             final ky0 ky0Var = this.G;
             final ge geVar = this.H;
-            final stb stbVar = this.I;
-            final grb grbVar = this.J;
+            final rtb rtbVar = this.I;
+            final frb frbVar = this.J;
             final Context context = this.K;
-            iArr[0] = connectionsManager.sendRequestTyped(createbot, pcVar, new jic() { // from class: i23
-                @Override // jic
+            iArr[0] = connectionsManager.sendRequestTyped(createbot, pcVar, new iic() { // from class: i23
+                @Override // iic
                 public final void a(Object obj, Object obj2) {
                     String r2;
                     TLRPC.User user2 = (TLRPC.User) obj;
@@ -130,11 +130,11 @@ public final /* synthetic */ class m23 implements Runnable {
                     ky0 ky0Var2 = ky0Var;
                     if (user2 != null) {
                         zArr2[0] = true;
-                        zg7.s1(i3).h4(user2, false, false);
+                        yg7.s1(i3).h4(user2, false, false);
                         ArrayList arrayList = new ArrayList();
                         arrayList.add(user2);
-                        pj7.a0(i3).n1(arrayList, null, false, false);
-                        qicVar.a(user2);
+                        oj7.a0(i3).n1(arrayList, null, false, false);
+                        picVar.a(user2);
                         ky0Var2.dismiss();
                         return;
                     }
@@ -143,28 +143,28 @@ public final /* synthetic */ class m23 implements Runnable {
                         String str2 = tL_error.text;
                         TreeSet treeSet2 = treeSet;
                         ge geVar2 = geVar;
-                        stb stbVar2 = stbVar;
-                        CharSequence d = p23.d(i3, str, treeSet2, str2, geVar2, stbVar2);
+                        rtb rtbVar2 = rtbVar;
+                        CharSequence d = p23.d(i3, str, treeSet2, str2, geVar2, rtbVar2);
                         if (d != null) {
                             strArr[0] = null;
                             a61Var2.setEnabled(false);
-                            grb grbVar2 = grbVar;
-                            grbVar2.setText(d);
-                            vub.X(grbVar2.getTextView(), xtb.q7, stbVar2);
+                            frb frbVar2 = frbVar;
+                            frbVar2.setText(d);
+                            uub.X(frbVar2.getTextView(), wtb.q7, rtbVar2);
                             int[] iArr3 = iArr2;
                             int i4 = -iArr3[0];
                             iArr3[0] = i4;
-                            ol.B3(i4, grbVar2, null);
+                            ol.B3(i4, frbVar2, null);
                         } else if ("BOT_CREATE_LIMIT_EXCEEDED".equalsIgnoreCase(tL_error.text)) {
-                            sr srVar = zg7.s1(i3).l4;
-                            boolean p = ygc.h(i3).p();
-                            b41 b41Var = new b41(ky0Var2.E, stbVar2);
-                            String M0 = pf6.M0(2131751692, null);
-                            SpannableStringBuilder L2 = ol.L2(p ? pf6.a0(null, null, 2131751695, Integer.valueOf(srVar.X.f())) : pf6.a0(null, null, 2131751694, Integer.valueOf(srVar.X.f()), Integer.valueOf(srVar.W.f())), xtb.v0(xtb.xj, stbVar2), new xx0(ky0Var2, (byte) 3));
+                            sr srVar = yg7.s1(i3).l4;
+                            boolean p = xgc.h(i3).p();
+                            b41 b41Var = new b41(ky0Var2.E, rtbVar2);
+                            String M0 = of6.M0(2131751692, null);
+                            SpannableStringBuilder L2 = ol.L2(p ? of6.a0(null, null, 2131751695, Integer.valueOf(srVar.Y.f())) : of6.a0(null, null, 2131751694, Integer.valueOf(srVar.Y.f()), Integer.valueOf(srVar.X.f())), wtb.v0(wtb.xj, rtbVar2), new xx0(ky0Var2, (byte) 3));
                             yw2 yw2Var = new yw2(ky0Var2, context, (byte) 7);
                             int t = ol.t(L2, "@BotFather");
                             if (t >= 0) {
-                                L2.setSpan(new r1((Object) stbVar2, (Runnable) yw2Var, (byte) 6), t, t + 10, 33);
+                                L2.setSpan(new r1((Object) rtbVar2, (Runnable) yw2Var, (byte) 6), t, t + 10, 33);
                             }
                             t31 I = b41Var.I(R.raw.error, M0, L2);
                             I.j = 8000;
@@ -172,17 +172,17 @@ public final /* synthetic */ class m23 implements Runnable {
                         } else {
                             String str3 = tL_error.text;
                             if (str3 != null && str3.startsWith("FLOOD_WAIT_")) {
-                                new b41(ky0Var2.E, stbVar2).I(R.raw.error, pf6.M0(2131751692, null), pf6.a0(null, null, 2131751693, pf6.z(Integer.parseInt(tL_error.text.substring(11))))).j();
+                                new b41(ky0Var2.E, rtbVar2).I(R.raw.error, of6.M0(2131751692, null), of6.a0(null, null, 2131751693, of6.z(Integer.parseInt(tL_error.text.substring(11))))).j();
                             } else if ("MANAGER_PERMISSION_MISSING".equalsIgnoreCase(tL_error.text)) {
                                 TLRPC.User user3 = user;
-                                if (TextUtils.isEmpty(mhc.p(user3))) {
-                                    r2 = mhc.r(user3);
+                                if (TextUtils.isEmpty(lhc.p(user3))) {
+                                    r2 = lhc.r(user3);
                                 } else {
-                                    r2 = "@" + mhc.p(user3);
+                                    r2 = "@" + lhc.p(user3);
                                 }
-                                new b41(ky0Var2.E, stbVar2).Q(R.raw.error, 36, ol.M2(xtb.v0(xtb.xj, stbVar2), pf6.a0(null, null, 2131751687, r2))).j();
+                                new b41(ky0Var2.E, rtbVar2).Q(R.raw.error, 36, ol.M2(wtb.v0(wtb.xj, rtbVar2), of6.a0(null, null, 2131751687, r2))).j();
                             } else {
-                                op8.u(ky0Var2.E, stbVar2, tL_error, false);
+                                np8.u(ky0Var2.E, rtbVar2, tL_error, false);
                             }
                         }
                         ol.u1(ky0Var2.getCurrentFocus());

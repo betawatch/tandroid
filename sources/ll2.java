@@ -4,10 +4,10 @@ import android.content.Intent;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ll2 extends c4 {
-    public static final Parcelable.Creator<ll2> CREATOR = new egd((byte) 1);
+    public static final Parcelable.Creator<ll2> CREATOR = new dgd((byte) 1);
     public final Intent a;
 
     public ll2(Intent intent) {
@@ -16,8 +16,8 @@ public final class ll2 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 1, this.a, i);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 1, this.a, i);
+        v4f.s(parcel, r);
     }
 }

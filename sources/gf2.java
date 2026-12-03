@@ -29,9 +29,9 @@ import org.telegram.ui.Components.Switch;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class gf2 extends e implements as7 {
+public class gf2 extends e implements zr7 {
     public int A0;
     public boolean B0;
     public int C0;
@@ -96,7 +96,7 @@ public class gf2 extends e implements as7 {
     public un f;
     public int f0;
     public int g0;
-    public era h;
+    public dra h;
     public int h0;
     public int i0;
     public int j0;
@@ -139,7 +139,7 @@ public class gf2 extends e implements as7 {
         this.S = "";
         this.a1 = z2;
         this.s = j2;
-        TLRPC.User X1 = zg7.s1(this.currentAccount).X1(Long.valueOf(j));
+        TLRPC.User X1 = yg7.s1(this.currentAccount).X1(Long.valueOf(j));
         this.w = X1;
         this.E = i;
         this.J = z;
@@ -518,31 +518,31 @@ public class gf2 extends e implements as7 {
     @Override // org.telegram.ui.ActionBar.e
     public final void addThemeColorKeys(HashSet hashSet) {
         super.addThemeColorKeys(hashSet);
-        hashSet.add(Integer.valueOf(xtb.E5));
-        hashSet.add(Integer.valueOf(xtb.D5));
-        hashSet.add(Integer.valueOf(xtb.U7));
-        hashSet.add(Integer.valueOf(xtb.T7));
-        hashSet.add(Integer.valueOf(xtb.S7));
-        hashSet.add(Integer.valueOf(xtb.R7));
-        hashSet.add(Integer.valueOf(xtb.Q7));
-        hashSet.add(Integer.valueOf(xtb.P7));
-        hashSet.add(Integer.valueOf(xtb.O7));
-        hashSet.add(Integer.valueOf(xtb.J7));
-        hashSet.add(Integer.valueOf(xtb.G6));
-        hashSet.add(Integer.valueOf(xtb.H6));
-        hashSet.add(Integer.valueOf(xtb.A6));
-        hashSet.add(Integer.valueOf(xtb.L6));
-        hashSet.add(Integer.valueOf(xtb.z6));
-        hashSet.add(Integer.valueOf(xtb.m6));
-        hashSet.add(Integer.valueOf(xtb.I6));
-        hashSet.add(Integer.valueOf(xtb.p7));
-        hashSet.add(Integer.valueOf(xtb.B6));
-        hashSet.add(Integer.valueOf(xtb.d7));
-        hashSet.add(Integer.valueOf(xtb.i6));
-        hashSet.add(Integer.valueOf(xtb.t8));
-        hashSet.add(Integer.valueOf(xtb.A8));
-        hashSet.add(Integer.valueOf(xtb.s8));
-        hashSet.add(Integer.valueOf(xtb.d6));
+        hashSet.add(Integer.valueOf(wtb.E5));
+        hashSet.add(Integer.valueOf(wtb.D5));
+        hashSet.add(Integer.valueOf(wtb.U7));
+        hashSet.add(Integer.valueOf(wtb.T7));
+        hashSet.add(Integer.valueOf(wtb.S7));
+        hashSet.add(Integer.valueOf(wtb.R7));
+        hashSet.add(Integer.valueOf(wtb.Q7));
+        hashSet.add(Integer.valueOf(wtb.P7));
+        hashSet.add(Integer.valueOf(wtb.O7));
+        hashSet.add(Integer.valueOf(wtb.J7));
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.H6));
+        hashSet.add(Integer.valueOf(wtb.A6));
+        hashSet.add(Integer.valueOf(wtb.L6));
+        hashSet.add(Integer.valueOf(wtb.z6));
+        hashSet.add(Integer.valueOf(wtb.m6));
+        hashSet.add(Integer.valueOf(wtb.I6));
+        hashSet.add(Integer.valueOf(wtb.p7));
+        hashSet.add(Integer.valueOf(wtb.B6));
+        hashSet.add(Integer.valueOf(wtb.d7));
+        hashSet.add(Integer.valueOf(wtb.i6));
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.s8));
+        hashSet.add(Integer.valueOf(wtb.d6));
     }
 
     public final boolean b0() {
@@ -557,12 +557,12 @@ public class gf2 extends e implements as7 {
                 byte b = 0;
                 if (z) {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                    String M0 = pf6.M0(2131743367, null);
+                    String M0 = of6.M0(2131743367, null);
                     pd pdVar = alertDialog$Builder.a;
                     pdVar.S = M0;
-                    pdVar.U = ol.T2(pf6.a0("UserRestrictionsApplyChangesText", null, 2131743366, zg7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
-                    alertDialog$Builder.j(pf6.M0(2131754201, null), new xe2(this, b));
-                    alertDialog$Builder.g(pf6.M0(2131747294, null), new xe2(this, (byte) 4));
+                    pdVar.U = ol.T2(of6.a0("UserRestrictionsApplyChangesText", null, 2131743366, yg7.s1(this.currentAccount).M0(Long.valueOf(this.s)).title));
+                    alertDialog$Builder.j(of6.M0(2131754201, null), new xe2(this, b));
+                    alertDialog$Builder.g(of6.M0(2131747294, null), new xe2(this, (byte) 4));
                     showDialog(pdVar);
                 }
                 return false;
@@ -576,18 +576,18 @@ public class gf2 extends e implements as7 {
         int i = 1;
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        bra braVar = this.simpleActionBar;
+        ara araVar = this.simpleActionBar;
         int i2 = this.E;
         if (i2 == 0) {
-            braVar.setTitle(pf6.M0(2131751289, null));
+            araVar.setTitle(of6.M0(2131751289, null));
         } else if (i2 == 2) {
-            braVar.setTitle(pf6.M0(2131754456, null));
+            araVar.setTitle(of6.M0(2131754456, null));
         } else {
-            braVar.setTitle(pf6.M0(2131743368, null));
+            araVar.setTitle(of6.M0(2131743368, null));
         }
         this.simpleActionBar.setActionBarMenuOnItemClick(new r8(this, (byte) 27));
-        if (this.J || (!this.F && this.x.creator && mhc.D(this.w))) {
-            this.h = this.simpleActionBar.B(1, pf6.M0(2131745661, null), null, null);
+        if (this.J || (!this.F && this.x.creator && lhc.D(this.w))) {
+            this.h = this.simpleActionBar.B(1, of6.M0(2131745661, null), null, null);
         }
         x81 x81Var = new x81(this, context, (byte) 1);
         this.fragmentView = x81Var;
@@ -613,8 +613,8 @@ public class gf2 extends e implements as7 {
         yd3Var.o(j63.h);
         yd3Var.n(350L);
         this.b.setItemAnimator(yd3Var);
-        this.b.setVerticalScrollbarPosition(pf6.a0 ? 1 : 2);
-        x81Var.addView(this.b, tye.c(-1.0f, -1));
+        this.b.setVerticalScrollbarPosition(of6.a0 ? 1 : 2);
+        x81Var.addView(this.b, sye.c(-1.0f, -1));
         this.b.y1();
         this.b.setOnScrollListener(new y(this, (byte) 25));
         this.b.setSectionsDrawBackground(true);
@@ -627,8 +627,8 @@ public class gf2 extends e implements as7 {
         TLRPC.User user;
         int i = this.l0;
         if (i >= 0) {
-            tqb tqbVar = (tqb) this.c.m(i);
-            if (tqbVar == null) {
+            sqb sqbVar = (sqb) this.c.m(i);
+            if (sqbVar == null) {
                 this.a.g(this.l0);
                 return;
             }
@@ -636,17 +636,17 @@ public class gf2 extends e implements as7 {
             if (chatFull != null && (user = this.w) != null) {
                 if ((this.r ? this.n : chatFull.guard_bot_id) == user.id) {
                     z = true;
-                    tqbVar.setChecked(z);
+                    sqbVar.setChecked(z);
                 }
             }
             z = false;
-            tqbVar.setChecked(z);
+            sqbVar.setChecked(z);
         }
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.T) {
+        if (i == ds7.T) {
             TLRPC.ChatFull chatFull = (TLRPC.ChatFull) objArr[0];
             TLRPC.Chat chat = this.x;
             if (chat == null || chatFull.id != chat.id) {
@@ -656,10 +656,10 @@ public class gf2 extends e implements as7 {
             d0();
             return;
         }
-        if (i == es7.y1) {
+        if (i == ds7.y1) {
             if ((-this.s) == ((Long) objArr[0]).longValue()) {
-                ro5 ro5Var = this.parentLayout;
-                if (ro5Var == null || ro5Var.getLastFragment() != this) {
+                qo5 qo5Var = this.parentLayout;
+                if (qo5Var == null || qo5Var.getLastFragment() != this) {
                     removeSelfFromStack();
                 } else {
                     finishFragment();
@@ -673,7 +673,7 @@ public class gf2 extends e implements as7 {
             return;
         }
         if (tL_inputCheckPasswordSRP != null && !ne2.T(this.x)) {
-            zg7.s1(this.currentAccount).R(getParentActivity(), this.s, this, new pe((Object) this, (Object) tL_inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (byte) 29), null);
+            yg7.s1(this.currentAccount).R(getParentActivity(), this.s, this, new pe((Object) this, (Object) tL_inputCheckPasswordSRP, (Object) twoStepVerificationActivity, (byte) 29), null);
             return;
         }
         TLRPC.TL_channels_editCreator tL_channels_editCreator = new TLRPC.TL_channels_editCreator();
@@ -705,7 +705,7 @@ public class gf2 extends e implements as7 {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.b;
     }
 
@@ -713,16 +713,16 @@ public class gf2 extends e implements as7 {
     public final ArrayList getThemeDescriptions() {
         ArrayList arrayList = new ArrayList();
         sb2 sb2Var = new sb2(this, (byte) 1);
-        arrayList.add(new xub(this.b, 0, new Class[]{tqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.U6));
-        arrayList.add(new xub(this.b, 0, new Class[]{tqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (wub) null, xtb.V6));
-        arrayList.add(new xub(this.b, 262144, new Class[]{gj5.class}, new String[]{"textView2"}, (Drawable[]) null, (wub) null, xtb.p7));
-        arrayList.add(new xub(this.b, 0, new Class[]{ugc.class}, new String[]{"statusColor"}, (Drawable[]) null, sb2Var, xtb.y6));
-        arrayList.add(new xub(this.b, 0, new Class[]{ugc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, sb2Var, xtb.n6));
-        arrayList.add(new xub((View) null, 0, new Class[]{ai3.class}, new String[]{"textView"}, (Drawable[]) null, (wub) null, xtb.q5));
+        arrayList.add(new wub(this.b, 0, new Class[]{sqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.U6));
+        arrayList.add(new wub(this.b, 0, new Class[]{sqb.class}, new String[]{"checkBox"}, (Drawable[]) null, (vub) null, wtb.V6));
+        arrayList.add(new wub(this.b, 262144, new Class[]{fj5.class}, new String[]{"textView2"}, (Drawable[]) null, (vub) null, wtb.p7));
+        arrayList.add(new wub(this.b, 0, new Class[]{tgc.class}, new String[]{"statusColor"}, (Drawable[]) null, sb2Var, wtb.y6));
+        arrayList.add(new wub(this.b, 0, new Class[]{tgc.class}, new String[]{"statusOnlineColor"}, (Drawable[]) null, sb2Var, wtb.n6));
+        arrayList.add(new wub((View) null, 0, new Class[]{ai3.class}, new String[]{"textView"}, (Drawable[]) null, (vub) null, wtb.q5));
         return arrayList;
     }
 
-    public final void h0(sfd sfdVar, View view) {
+    public final void h0(rfd rfdVar, View view) {
         int intValue = ((Integer) view.getTag()).intValue();
         if (intValue == 0) {
             this.P.until_date = 0;
@@ -756,11 +756,11 @@ public class gf2 extends e implements as7 {
                                         gf2Var2.a.g(gf2Var2.N0);
                                     }
                                 }, 0, 0, true);
-                                timePickerDialog.setButton(-1, pf6.M0(2131745265, null), timePickerDialog);
-                                timePickerDialog.setButton(-2, pf6.M0(2131752562, null), new bf2());
+                                timePickerDialog.setButton(-1, of6.M0(2131745265, null), timePickerDialog);
+                                timePickerDialog.setButton(-2, of6.M0(2131752562, null), new bf2());
                                 gf2Var.showDialog(timePickerDialog);
                             } catch (Exception e) {
-                                ve4.g(e, true);
+                                ue4.g(e, true);
                             }
                         }
                     }, calendar.get(1), calendar.get(2), calendar.get(5));
@@ -778,19 +778,19 @@ public class gf2 extends e implements as7 {
                     calendar2.set(13, calendar2.getMaximum(13));
                     calendar2.set(14, calendar2.getMaximum(14));
                     datePicker.setMaxDate(calendar2.getTimeInMillis());
-                    datePickerDialog.setButton(-1, pf6.M0(2131745265, null), datePickerDialog);
-                    datePickerDialog.setButton(-2, pf6.M0(2131752562, null), new bf2());
+                    datePickerDialog.setButton(-1, of6.M0(2131745265, null), datePickerDialog);
+                    datePickerDialog.setButton(-2, of6.M0(2131752562, null), new bf2());
                     datePickerDialog.setOnShowListener(new pg(datePicker, b));
                     showDialog(datePickerDialog);
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
         } else {
             this.P.until_date = ConnectionsManager.getInstance(this.currentAccount).getCurrentTime() + 2592000;
             this.a.g(this.N0);
         }
-        ((ky0) sfdVar.a).w0.run();
+        ((ky0) rfdVar.a).w0.run();
     }
 
     public final void i0(long j) {
@@ -798,7 +798,7 @@ public class gf2 extends e implements as7 {
         long j2 = chatFull != null ? chatFull.guard_bot_id : 0L;
         TLRPC.User X1 = j2 != 0 ? getMessagesController().X1(Long.valueOf(j2)) : null;
         if (X1 != null && j != 0 && X1.id != j) {
-            new rh5(getParentActivity(), this.resourceProvider, X1, this.w, new ye2(this, j, (byte) 0)).show();
+            new qh5(getParentActivity(), this.resourceProvider, X1, this.w, new ye2(this, j, (byte) 0)).show();
             return;
         }
         this.n = j;
@@ -842,7 +842,7 @@ public class gf2 extends e implements as7 {
         int i2 = this.E;
         if (z8 || (this.x.creator && i2 == 0 && i == this.f0)) {
             if (i == this.A0) {
-                if (!(view instanceof tqb) || ((tqb) view).isEnabled()) {
+                if (!(view instanceof sqb) || ((sqb) view).isEnabled()) {
                     this.B0 = !this.B0;
                     s0(false);
                     this.a.g(this.A0);
@@ -861,7 +861,7 @@ public class gf2 extends e implements as7 {
             }
             int i4 = this.O0;
             if (i == i4) {
-                if (!(view instanceof tqb) || ((tqb) view).isEnabled()) {
+                if (!(view instanceof sqb) || ((sqb) view).isEnabled()) {
                     this.P0 = !this.P0;
                     s0(false);
                     this.a.g(this.O0);
@@ -880,7 +880,7 @@ public class gf2 extends e implements as7 {
             }
             int i6 = this.T0;
             if (i == i6) {
-                if (!(view instanceof tqb) || ((tqb) view).isEnabled()) {
+                if (!(view instanceof sqb) || ((sqb) view).isEnabled()) {
                     this.U0 = !this.U0;
                     s0(false);
                     this.a.g(this.T0);
@@ -908,7 +908,7 @@ public class gf2 extends e implements as7 {
             TLRPC.TL_chatAdminRights tL_chatAdminRights = this.N;
             if (i == i8) {
                 if (i2 == 0) {
-                    zg7.s1(this.currentAccount).c5(this.s, this.w, new TLRPC.TL_chatAdminRights(), this.T, this.F, getFragmentForAlert(0), this.a1, false, null, null, null);
+                    yg7.s1(this.currentAccount).c5(this.s, this.w, new TLRPC.TL_chatAdminRights(), this.T, this.F, getFragmentForAlert(0), this.a1, false, null, null, null);
                     df2 df2Var = this.Y0;
                     if (df2Var != null) {
                         df2Var.b(0, tL_chatAdminRights, this.P, this.T);
@@ -947,17 +947,17 @@ public class gf2 extends e implements as7 {
             }
             if (i == this.N0) {
                 if (getParentActivity() != null) {
-                    sfd sfdVar = new sfd(context, null);
-                    ((ky0) sfdVar.a).t0 = false;
-                    LinearLayout j = dn9.j(context, 1);
-                    gj5 gj5Var = new gj5(context, xtb.n5, 23, 15, false, null);
-                    gj5Var.setHeight(47);
-                    gj5Var.setText(pf6.M0(2131743355, null));
-                    j.addView(gj5Var);
+                    rfd rfdVar = new rfd(context, null);
+                    ((ky0) rfdVar.a).t0 = false;
+                    LinearLayout j = cn9.j(context, 1);
+                    fj5 fj5Var = new fj5(context, wtb.n5, 23, 15, false, null);
+                    fj5Var.setHeight(47);
+                    fj5Var.setText(of6.M0(2131743355, null));
+                    j.addView(fj5Var);
                     LinearLayout linearLayout = new LinearLayout(context);
                     linearLayout.setOrientation(1);
                     int i9 = -2;
-                    j.addView(linearLayout, tye.o(-1, -2));
+                    j.addView(linearLayout, sye.o(-1, -2));
                     ey0[] ey0VarArr = new ey0[5];
                     int i10 = 0;
                     for (int i11 = 5; i10 < i11; i11 = 5) {
@@ -965,14 +965,14 @@ public class gf2 extends e implements as7 {
                         ey0VarArr[i10] = ey0Var;
                         ey0Var.setPadding(ol.M(7.0f), 0, ol.M(7.0f), 0);
                         ey0VarArr[i10].setTag(Integer.valueOf(i10));
-                        ey0VarArr[i10].setBackgroundDrawable(xtb.L0(false));
-                        ey0VarArr[i10].a(i10 != 0 ? i10 != 1 ? i10 != 2 ? i10 != 3 ? pf6.M0(2131743356, null) : pf6.G(1, "Months", new Object[0]) : pf6.G(1, "Weeks", new Object[0]) : pf6.G(1, "Days", new Object[0]) : pf6.M0(2131743325, null), 0, null, false);
-                        linearLayout.addView(ey0VarArr[i10], tye.o(-1, i9));
-                        ey0VarArr[i10].setOnClickListener(new rc1((Object) this, (Object) sfdVar, (byte) 19));
+                        ey0VarArr[i10].setBackgroundDrawable(wtb.L0(false));
+                        ey0VarArr[i10].a(i10 != 0 ? i10 != 1 ? i10 != 2 ? i10 != 3 ? of6.M0(2131743356, null) : of6.G(1, "Months", new Object[0]) : of6.G(1, "Weeks", new Object[0]) : of6.G(1, "Days", new Object[0]) : of6.M0(2131743325, null), 0, null, false);
+                        linearLayout.addView(ey0VarArr[i10], sye.o(-1, i9));
+                        ey0VarArr[i10].setOnClickListener(new rc1((Object) this, (Object) rfdVar, (byte) 19));
                         i10++;
                         i9 = -2;
                     }
-                    ky0 ky0Var = (ky0) sfdVar.a;
+                    ky0 ky0Var = (ky0) rfdVar.a;
                     ky0Var.N = j;
                     showDialog(ky0Var);
                     return;
@@ -1022,11 +1022,11 @@ public class gf2 extends e implements as7 {
                 if (ii2Var.r.b != null) {
                     if (i2 != 2) {
                         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
-                        String M0 = pf6.M0(2131743360, null);
+                        String M0 = of6.M0(2131743360, null);
                         pd pdVar = alertDialog$Builder.a;
                         pdVar.S = M0;
-                        pdVar.U = pf6.M0(2131743359, null);
-                        alertDialog$Builder.j(pf6.M0(2131747545, null), null);
+                        pdVar.U = of6.M0(2131743359, null);
+                        alertDialog$Builder.j(of6.M0(2131747545, null), null);
                         pdVar.show();
                         return;
                     }
@@ -1088,40 +1088,40 @@ public class gf2 extends e implements as7 {
                 ii2Var.c(!z7, true);
                 return;
             }
-            if (view instanceof tqb) {
-                tqb tqbVar = (tqb) view;
-                Switch r1 = tqbVar.d;
+            if (view instanceof sqb) {
+                sqb sqbVar = (sqb) view;
+                Switch r1 = sqbVar.d;
                 if (r1.G != null) {
                     if (i2 != 2) {
                         AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-                        String M02 = pf6.M0(2131743360, null);
+                        String M02 = of6.M0(2131743360, null);
                         pd pdVar2 = alertDialog$Builder2.a;
                         pdVar2.S = M02;
-                        pdVar2.U = pf6.M0(2131743359, null);
-                        alertDialog$Builder2.j(pf6.M0(2131747545, null), null);
+                        pdVar2.U = of6.M0(2131743359, null);
+                        alertDialog$Builder2.j(of6.M0(2131747545, null), null);
                         pdVar2.show();
                         return;
                     }
                     return;
                 }
-                if (!tqbVar.isEnabled()) {
+                if (!sqbVar.isEnabled()) {
                     if (i2 == 2 || i2 == 0) {
                         if ((i != this.Y || tL_chatBannedRights3 == null || tL_chatBannedRights3.change_info) && ((i != this.i0 || tL_chatBannedRights3 == null || tL_chatBannedRights3.pin_messages) && (i != this.j0 || tL_chatBannedRights3 == null || tL_chatBannedRights3.edit_rank))) {
                             return;
                         }
                         AlertDialog$Builder alertDialog$Builder3 = new AlertDialog$Builder(getParentActivity());
-                        String M03 = pf6.M0(2131743360, null);
+                        String M03 = of6.M0(2131743360, null);
                         pd pdVar3 = alertDialog$Builder3.a;
                         pdVar3.S = M03;
-                        pdVar3.U = pf6.M0(2131743358, null);
-                        alertDialog$Builder3.j(pf6.M0(2131747545, null), null);
+                        pdVar3.U = of6.M0(2131743358, null);
+                        alertDialog$Builder3.j(of6.M0(2131747545, null), null);
                         pdVar3.show();
                         return;
                     }
                     return;
                 }
                 if (i2 != 2 && i != this.l0) {
-                    tqbVar.setChecked(!r1.h);
+                    sqbVar.setChecked(!r1.h);
                 }
                 boolean z13 = r1.h;
                 if (i == this.X) {
@@ -1136,7 +1136,7 @@ public class gf2 extends e implements as7 {
                         View childAt = this.b.getChildAt(i14);
                         this.b.getClass();
                         int S = RecyclerView.S(childAt);
-                        if (childAt instanceof tqb) {
+                        if (childAt instanceof sqb) {
                             boolean z14 = this.L;
                             if (z14) {
                                 int i15 = this.X;
@@ -1204,26 +1204,26 @@ public class gf2 extends e implements as7 {
                                     }
                                     z4 = false;
                                 }
-                                tqb tqbVar2 = (tqb) childAt;
-                                tqbVar2.setChecked(z3);
-                                tqbVar2.b(z4, true);
+                                sqb sqbVar2 = (sqb) childAt;
+                                sqbVar2.setChecked(z3);
+                                sqbVar2.b(z4, true);
                             } else if ((S != this.Y || tL_chatBannedRights3.change_info) && ((S != this.i0 || tL_chatBannedRights3.pin_messages) && (S != this.j0 || tL_chatBannedRights3.edit_rank))) {
-                                tqb tqbVar3 = (tqb) childAt;
-                                tqbVar3.setChecked(false);
-                                tqbVar3.b(S == this.X, true);
+                                sqb sqbVar3 = (sqb) childAt;
+                                sqbVar3.setChecked(false);
+                                sqbVar3.b(S == this.X, true);
                             } else {
-                                tqb tqbVar4 = (tqb) childAt;
-                                tqbVar4.setChecked(true);
-                                tqbVar4.b(false, false);
+                                sqb sqbVar4 = (sqb) childAt;
+                                sqbVar4.setChecked(true);
+                                sqbVar4.b(false, false);
                             }
                         }
                     }
                     this.a.f();
                     un unVar = this.f;
                     if (unVar != null) {
-                        StringBuilder sb = new StringBuilder(pf6.M0(2131754452, null));
+                        StringBuilder sb = new StringBuilder(of6.M0(2131754452, null));
                         sb.append(" ");
-                        sb.append(pf6.M0(this.L ? 2131754451 : 2131754450, null));
+                        sb.append(of6.M0(this.L ? 2131754451 : 2131754450, null));
                         unVar.c(sb.toString(), true, this.L);
                     }
                     ValueAnimator valueAnimator = this.c1;
@@ -1250,10 +1250,10 @@ public class gf2 extends e implements as7 {
                     tL_chatAdminRights.post_messages = z13;
                 } else if (i == this.l0) {
                     String t = uh3.t(user);
-                    String M04 = pf6.M0(2131754167, null);
-                    String M05 = pf6.M0(!z13 ? 2131754176 : 2131754185, null);
+                    String M04 = of6.M0(2131754167, null);
+                    String M05 = of6.M0(!z13 ? 2131754176 : 2131754185, null);
                     boolean z15 = this.F;
-                    qj.s0(this, M04, ol.T2(pf6.a0(null, null, z13 ? z15 ? 2131754178 : 2131754177 : z15 ? 2131754169 : 2131754168, t)), M05, false, new ye2(this, !z13 ? user.id : 0L, (byte) 1));
+                    qj.s0(this, M04, ol.T2(of6.a0(null, null, z13 ? z15 ? 2131754178 : 2131754177 : z15 ? 2131754169 : 2131754168, t)), M05, false, new ye2(this, !z13 ? user.id : 0L, (byte) 1));
                 } else if (i == this.b0) {
                     z13 = !tL_chatAdminRights.manage_welcome_messages;
                     tL_chatAdminRights.manage_welcome_messages = z13;
@@ -1346,7 +1346,7 @@ public class gf2 extends e implements as7 {
                     }
                     z13 = z;
                     if (i2 == 2) {
-                        tqbVar.setChecked((this.L && z13) ? true : z2);
+                        sqbVar.setChecked((this.L && z13) ? true : z2);
                     }
                     s0(true);
                 }
@@ -1361,7 +1361,7 @@ public class gf2 extends e implements as7 {
     public final /* synthetic */ void k0(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP, TwoStepVerificationActivity twoStepVerificationActivity, long j) {
         if (j != 0) {
             this.s = j;
-            this.x = zg7.s1(this.currentAccount).M0(Long.valueOf(j));
+            this.x = yg7.s1(this.currentAccount).M0(Long.valueOf(j));
             f0(tL_inputCheckPasswordSRP, twoStepVerificationActivity);
         }
     }
@@ -1388,13 +1388,13 @@ public class gf2 extends e implements as7 {
                     AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getParentActivity());
                     pd pdVar = alertDialog$Builder.a;
                     if (z) {
-                        pdVar.S = pf6.M0(2131751279, null);
+                        pdVar.S = of6.M0(2131751279, null);
                     } else {
-                        pdVar.S = pf6.M0(2131751272, null);
+                        pdVar.S = of6.M0(2131751272, null);
                     }
-                    pdVar.U = ol.T2(pf6.a0(null, null, 2131751250, this.x.title, mhc.k(user, true)));
-                    alertDialog$Builder.j(pf6.M0(2131751253, null), new xe2(this, b));
-                    alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                    pdVar.U = ol.T2(of6.a0(null, null, 2131751250, this.x.title, lhc.k(user, true)));
+                    alertDialog$Builder.j(of6.M0(2131751253, null), new xe2(this, b));
+                    alertDialog$Builder.g(of6.M0(2131752562, null), null);
                     showDialog(pdVar);
                     return;
                 }
@@ -1413,11 +1413,11 @@ public class gf2 extends e implements as7 {
                     qj.e0(tL_error, this, z, this.G, tL_channels_editCreator);
                     return;
                 }
-                if (getParentActivity() == null || ygc.h(k5.a(this.currentAccount).a).p()) {
-                    presentFragment(new a3c(1));
+                if (getParentActivity() == null || xgc.h(k5.a(this.currentAccount).a).p()) {
+                    presentFragment(new z2c(1));
                     return;
                 } else {
-                    showDialog(new j86(5, this.currentAccount, null, getParentActivity(), this));
+                    showDialog(new i86(5, this.currentAccount, null, getParentActivity(), this));
                     return;
                 }
             }
@@ -1425,7 +1425,7 @@ public class gf2 extends e implements as7 {
                 twoStepVerificationActivity.t0();
             }
             AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(getParentActivity());
-            String M0 = pf6.M0(2131751254, null);
+            String M0 = of6.M0(2131751254, null);
             pd pdVar2 = alertDialog$Builder2.a;
             pdVar2.S = M0;
             LinearLayout linearLayout = new LinearLayout(getParentActivity());
@@ -1433,67 +1433,67 @@ public class gf2 extends e implements as7 {
             linearLayout.setOrientation(1);
             alertDialog$Builder2.n(linearLayout);
             TextView textView = new TextView(getParentActivity());
-            int i2 = xtb.j5;
-            vub.X(textView, i2, null);
+            int i2 = wtb.j5;
+            uub.X(textView, i2, null);
             textView.setTextSize(1, 16.0f);
-            textView.setGravity((pf6.a0 ? 5 : 3) | 48);
+            textView.setGravity((of6.a0 ? 5 : 3) | 48);
             if (z) {
-                dn9.r("EditChannelAdminTransferAlertText", null, 2131751240, new Object[]{mhc.k(user, true)}, textView);
+                cn9.r("EditChannelAdminTransferAlertText", null, 2131751240, new Object[]{lhc.k(user, true)}, textView);
             } else {
-                dn9.r("EditAdminTransferAlertText", null, 2131751258, new Object[]{mhc.k(user, true)}, textView);
+                cn9.r("EditAdminTransferAlertText", null, 2131751258, new Object[]{lhc.k(user, true)}, textView);
             }
-            linearLayout.addView(textView, tye.o(-1, -2));
+            linearLayout.addView(textView, sye.o(-1, -2));
             LinearLayout linearLayout2 = new LinearLayout(getParentActivity());
             linearLayout2.setOrientation(0);
-            linearLayout.addView(linearLayout2, tye.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(linearLayout2, sye.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
             ImageView imageView = new ImageView(getParentActivity());
             imageView.setImageResource(R.drawable.list_circle);
-            imageView.setPadding(pf6.a0 ? ol.M(11.0f) : 0, ol.M(9.0f), pf6.a0 ? 0 : ol.M(11.0f), 0);
+            imageView.setPadding(of6.a0 ? ol.M(11.0f) : 0, ol.M(9.0f), of6.a0 ? 0 : ol.M(11.0f), 0);
             PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            vub.s(imageView, i2, null, mode);
+            uub.s(imageView, i2, null, mode);
             TextView textView2 = new TextView(getParentActivity());
-            vub.X(textView2, i2, null);
+            uub.X(textView2, i2, null);
             textView2.setTextSize(1, 16.0f);
-            textView2.setGravity((pf6.a0 ? 5 : 3) | 48);
-            textView2.setText(ol.T2(pf6.M0(2131751257, null)));
-            if (pf6.a0) {
-                linearLayout2.addView(textView2, tye.o(-1, -2));
-                linearLayout2.addView(imageView, tye.r(-2, -2, 5));
+            textView2.setGravity((of6.a0 ? 5 : 3) | 48);
+            textView2.setText(ol.T2(of6.M0(2131751257, null)));
+            if (of6.a0) {
+                linearLayout2.addView(textView2, sye.o(-1, -2));
+                linearLayout2.addView(imageView, sye.r(-2, -2, 5));
             } else {
-                linearLayout2.addView(imageView, tye.o(-2, -2));
-                linearLayout2.addView(textView2, tye.o(-1, -2));
+                linearLayout2.addView(imageView, sye.o(-2, -2));
+                linearLayout2.addView(textView2, sye.o(-1, -2));
             }
             LinearLayout linearLayout3 = new LinearLayout(getParentActivity());
             linearLayout3.setOrientation(0);
-            linearLayout.addView(linearLayout3, tye.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+            linearLayout.addView(linearLayout3, sye.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
             ImageView imageView2 = new ImageView(getParentActivity());
             imageView2.setImageResource(R.drawable.list_circle);
-            imageView2.setPadding(pf6.a0 ? ol.M(11.0f) : 0, ol.M(9.0f), pf6.a0 ? 0 : ol.M(11.0f), 0);
-            vub.s(imageView2, i2, null, mode);
+            imageView2.setPadding(of6.a0 ? ol.M(11.0f) : 0, ol.M(9.0f), of6.a0 ? 0 : ol.M(11.0f), 0);
+            uub.s(imageView2, i2, null, mode);
             TextView textView3 = new TextView(getParentActivity());
-            vub.X(textView3, i2, null);
+            uub.X(textView3, i2, null);
             textView3.setTextSize(1, 16.0f);
-            textView3.setGravity((pf6.a0 ? 5 : 3) | 48);
-            textView3.setText(ol.T2(pf6.M0(2131751256, null)));
-            if (pf6.a0) {
-                linearLayout3.addView(textView3, tye.o(-1, -2));
+            textView3.setGravity((of6.a0 ? 5 : 3) | 48);
+            textView3.setText(ol.T2(of6.M0(2131751256, null)));
+            if (of6.a0) {
+                linearLayout3.addView(textView3, sye.o(-1, -2));
                 i = 5;
-                linearLayout3.addView(imageView2, tye.r(-2, -2, 5));
+                linearLayout3.addView(imageView2, sye.r(-2, -2, 5));
             } else {
                 i = 5;
-                linearLayout3.addView(imageView2, tye.o(-2, -2));
-                linearLayout3.addView(textView3, tye.o(-1, -2));
+                linearLayout3.addView(imageView2, sye.o(-2, -2));
+                linearLayout3.addView(textView3, sye.o(-1, -2));
             }
             if ("PASSWORD_MISSING".equals(tL_error.text)) {
-                alertDialog$Builder2.j(pf6.M0(2131751248, null), new xe2(this, (byte) 6));
-                alertDialog$Builder2.g(pf6.M0(2131752562, null), null);
+                alertDialog$Builder2.j(of6.M0(2131751248, null), new xe2(this, (byte) 6));
+                alertDialog$Builder2.g(of6.M0(2131752562, null), null);
             } else {
                 TextView textView4 = new TextView(getParentActivity());
-                vub.X(textView4, i2, null);
+                uub.X(textView4, i2, null);
                 textView4.setTextSize(1, 16.0f);
-                dn9.q(textView4, (pf6.a0 ? i : 3) | 48, null, 2131751255);
-                linearLayout.addView(textView4, tye.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
-                alertDialog$Builder2.g(pf6.M0(2131747545, null), null);
+                cn9.q(textView4, (of6.a0 ? i : 3) | 48, null, 2131751255);
+                linearLayout.addView(textView4, sye.k(0.0f, 11.0f, 0.0f, 0.0f, -1, -2));
+                alertDialog$Builder2.g(of6.M0(2131747545, null), null);
             }
             showDialog(pdVar2);
         }
@@ -1502,7 +1502,7 @@ public class gf2 extends e implements as7 {
     public final void m0(long j) {
         if (j != 0) {
             this.s = j;
-            this.x = zg7.s1(this.currentAccount).M0(Long.valueOf(j));
+            this.x = yg7.s1(this.currentAccount).M0(Long.valueOf(j));
             o0(true);
         }
     }
@@ -1513,11 +1513,11 @@ public class gf2 extends e implements as7 {
             return true;
         }
         if (!ne2.T(this.x)) {
-            j86 j86Var = new j86(11, this.currentAccount, getResourceProvider(), getParentActivity(), this);
+            i86 i86Var = new i86(11, this.currentAccount, getResourceProvider(), getParentActivity(), this);
             ArrayList arrayList = new ArrayList();
             arrayList.add(this.w);
-            j86Var.o1(this.x, arrayList, null, null, null);
-            j86Var.show();
+            i86Var.o1(this.x, arrayList, null, null, null);
+            i86Var.show();
         }
         return false;
     }
@@ -1557,14 +1557,14 @@ public class gf2 extends e implements as7 {
                     }
                 }
             }
-            zg7.s1(gf2Var.currentAccount).R(gf2Var.getParentActivity(), gf2Var.s, gf2Var, new xe2(gf2Var, (byte) 7), null);
+            yg7.s1(gf2Var.currentAccount).R(gf2Var.getParentActivity(), gf2Var.s, gf2Var, new xe2(gf2Var, (byte) 7), null);
             return;
         }
         boolean z2 = gf2Var.G;
         TLRPC.User user = gf2Var.w;
         TLRPC.TL_chatAdminRights tL_chatAdminRights = gf2Var.N;
         if (z && z2 && !gf2Var.M && tL_chatAdminRights.manage_linked_peers && tL_chatAdminRights.change_info) {
-            qj.s0(gf2Var, pf6.M0(2131751876, null), ol.T2(pf6.a0(null, null, 2131751878, uh3.t(user))), pf6.M0(2131751877, null), false, new ze2(gf2Var, r6));
+            qj.s0(gf2Var, of6.M0(2131751876, null), ol.T2(of6.a0(null, null, 2131751878, uh3.t(user))), of6.M0(2131751877, null), false, new ze2(gf2Var, r6));
             return;
         }
         if (gf2Var.w0 != -1 && (str = gf2Var.T) != null && str.codePointCount(0, str.length()) > 16) {
@@ -1573,7 +1573,7 @@ public class gf2 extends e implements as7 {
             if (vibrator != null) {
                 vibrator.vibrate(200L);
             }
-            pd9 L = gf2Var.b.L(gf2Var.w0);
+            od9 L = gf2Var.b.L(gf2Var.w0);
             if (L != null) {
                 ol.A3(L.a);
                 return;
@@ -1598,20 +1598,20 @@ public class gf2 extends e implements as7 {
         if (i == 0) {
             byte b2 = gf2Var.Y0 == null ? (byte) 1 : (byte) 0;
             gf2Var.q0(true);
-            zg7.s1(gf2Var.currentAccount).c5(gf2Var.s, gf2Var.w, gf2Var.N, gf2Var.T, gf2Var.F, gf2Var, (!gf2Var.a1 || z2) ? (byte) 0 : (byte) 1, false, null, new ze2(gf2Var, b), new xe2(gf2Var, (byte) 8));
+            yg7.s1(gf2Var.currentAccount).c5(gf2Var.s, gf2Var.w, gf2Var.N, gf2Var.T, gf2Var.F, gf2Var, (!gf2Var.a1 || z2) ? (byte) 0 : (byte) 1, false, null, new ze2(gf2Var, b), new xe2(gf2Var, (byte) 8));
             gf2Var = gf2Var;
             r6 = b2;
         } else {
             if (i == 1) {
                 if (gf2Var.w0 >= 0) {
                     TLRPC.TL_messages_editChatParticipantRank tL_messages_editChatParticipantRank = new TLRPC.TL_messages_editChatParticipantRank();
-                    tL_messages_editChatParticipantRank.peer = zg7.l1(gf2Var.x);
-                    tL_messages_editChatParticipantRank.participant = zg7.n1(user);
+                    tL_messages_editChatParticipantRank.peer = yg7.l1(gf2Var.x);
+                    tL_messages_editChatParticipantRank.participant = yg7.n1(user);
                     String str3 = gf2Var.T;
                     tL_messages_editChatParticipantRank.rank = str3 != null ? str3 : "";
                     ConnectionsManager.getInstance(gf2Var.currentAccount).sendRequest(tL_messages_editChatParticipantRank, null);
                 }
-                zg7.s1(gf2Var.currentAccount).Z4(gf2Var.s, gf2Var.w, null, gf2Var.P, gf2Var.F, gf2Var.getFragmentForAlert(1), null);
+                yg7.s1(gf2Var.currentAccount).Z4(gf2Var.s, gf2Var.w, null, gf2Var.P, gf2Var.F, gf2Var.getFragmentForAlert(1), null);
                 TLRPC.TL_chatBannedRights tL_chatBannedRights = gf2Var.P;
                 if (tL_chatBannedRights.send_messages || tL_chatBannedRights.send_stickers || tL_chatBannedRights.embed_links || tL_chatBannedRights.send_media || tL_chatBannedRights.send_gifs || tL_chatBannedRights.send_games || tL_chatBannedRights.send_inline) {
                     b = 1;
@@ -1624,15 +1624,15 @@ public class gf2 extends e implements as7 {
                 }
             } else if (i == 2) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(gf2Var.getParentActivity());
-                String M0 = gf2Var.L ? pf6.M0(2131754455, null) : pf6.M0(2131754456, null);
+                String M0 = gf2Var.L ? of6.M0(2131754455, null) : of6.M0(2131754456, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M0;
                 boolean z4 = ne2.T(gf2Var.x) && !gf2Var.x.megagroup;
                 TLRPC.Chat chat = gf2Var.x;
                 String str4 = chat != null ? chat.title : "";
-                pdVar.U = ol.T2(gf2Var.L ? z4 ? pf6.a0(null, null, 2131754449, str4) : pf6.a0(null, null, 2131754448, str4) : pf6.a0(null, null, 2131754392, mhc.r(user), str4));
-                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
-                alertDialog$Builder.j(gf2Var.L ? pf6.M0(2131754459, null) : pf6.M0(2131754456, null), new xe2(gf2Var, r6));
+                pdVar.U = ol.T2(gf2Var.L ? z4 ? of6.a0(null, null, 2131754449, str4) : of6.a0(null, null, 2131754448, str4) : of6.a0(null, null, 2131754392, lhc.r(user), str4));
+                alertDialog$Builder.g(of6.M0(2131752562, null), null);
+                alertDialog$Builder.j(gf2Var.L ? of6.M0(2131754459, null) : of6.M0(2131754456, null), new xe2(gf2Var, r6));
                 gf2Var.showDialog(pdVar);
                 r6 = 0;
             }
@@ -1649,15 +1649,15 @@ public class gf2 extends e implements as7 {
 
     @Override // org.telegram.ui.ActionBar.e
     public final boolean onFragmentCreate() {
-        getNotificationCenter().b(this, es7.y1);
-        getNotificationCenter().b(this, es7.T);
+        getNotificationCenter().b(this, ds7.y1);
+        getNotificationCenter().b(this, ds7.T);
         return super.onFragmentCreate();
     }
 
     @Override // org.telegram.ui.ActionBar.e
     public final void onFragmentDestroy() {
-        getNotificationCenter().n(this, es7.y1);
-        getNotificationCenter().n(this, es7.T);
+        getNotificationCenter().n(this, ds7.y1);
+        getNotificationCenter().n(this, ds7.T);
         super.onFragmentDestroy();
     }
 
@@ -1676,32 +1676,32 @@ public class gf2 extends e implements as7 {
         try {
             super.onThemeColorsChanged();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
     public final void q0(boolean z) {
         this.I = z;
         this.simpleActionBar.getBackButton().setEnabled(!this.I);
-        era eraVar = this.h;
-        if (eraVar != null) {
-            eraVar.b(this.I);
+        dra draVar = this.h;
+        if (draVar != null) {
+            draVar.b(this.I);
         }
     }
 
     public final void r0(View view) {
-        if (view instanceof gj5) {
-            gj5 gj5Var = (gj5) view;
+        if (view instanceof fj5) {
+            fj5 fj5Var = (fj5) view;
             String str = this.T;
             int codePointCount = 16 - (str != null ? str.codePointCount(0, str.length()) : 0);
             if (codePointCount > 4.8f) {
-                gj5Var.setText2("");
+                fj5Var.setText2("");
                 return;
             }
-            gj5Var.setText2(String.format("%d", Integer.valueOf(codePointCount)));
-            ura textView2 = gj5Var.getTextView2();
-            int i = codePointCount < 0 ? xtb.p7 : xtb.A6;
-            vub.W(textView2, i, null);
+            fj5Var.setText2(String.format("%d", Integer.valueOf(codePointCount)));
+            tra textView2 = fj5Var.getTextView2();
+            int i = codePointCount < 0 ? wtb.p7 : wtb.A6;
+            uub.W(textView2, i, null);
             textView2.setTag(Integer.valueOf(i));
         }
     }
@@ -1951,7 +1951,7 @@ public class gf2 extends e implements as7 {
                 i = i3 + 1;
                 this.W = i;
                 this.p0 = i3;
-            } else if (z3 || (this.T.isEmpty() && !(this.x.creator && mhc.D(user)))) {
+            } else if (z3 || (this.T.isEmpty() && !(this.x.creator && lhc.D(user)))) {
                 int i25 = this.W;
                 i = i25 + 1;
                 this.W = i;
@@ -1961,7 +1961,7 @@ public class gf2 extends e implements as7 {
                 this.p0 = i26;
                 this.W = i26 + 2;
                 this.w0 = i26 + 1;
-                if (this.x.creator && mhc.D(user)) {
+                if (this.x.creator && lhc.D(user)) {
                     int i27 = this.W;
                     i = i27 + 1;
                     this.W = i;

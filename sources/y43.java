@@ -1,16 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class y43 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e43 b;
-    public final /* synthetic */ hy4 c;
+    public final /* synthetic */ gy4 c;
 
-    public /* synthetic */ y43(e43 e43Var, hy4 hy4Var, byte b) {
+    public /* synthetic */ y43(e43 e43Var, gy4 gy4Var, byte b) {
         this.a = b;
         this.b = e43Var;
-        this.c = hy4Var;
+        this.c = gy4Var;
     }
 
     @Override // java.lang.Runnable
@@ -24,7 +24,7 @@ public final /* synthetic */ class y43 implements Runnable {
                 break;
             case 1:
                 if (obj == null) {
-                    obj = new gy4("No provider data returned", (byte) 2);
+                    obj = new fy4("No provider data returned", (byte) 2);
                 }
                 e43Var.a(obj);
                 break;

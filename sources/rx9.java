@@ -1,12 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class rx9 extends mv4 implements cv4 {
-    public static final rx9 a = new rx9(3, gp4.class, "emit", "emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;", 0);
+public abstract class rx9 {
+    public static final bv4 a;
 
-    @Override // cv4
-    public final Object a(Object obj, Object obj2, Object obj3) {
-        return ((gp4) obj).c(obj2, (wy2) obj3);
+    static {
+        qx9 qx9Var = qx9.a;
+        qdc.a(3, qx9Var);
+        a = qx9Var;
     }
 }

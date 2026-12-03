@@ -1,82 +1,78 @@
 // default package
 
-import android.view.Window;
-import java.lang.ref.WeakReference;
-import org.telegram.ui.LaunchActivity;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import java.util.Arrays;
+import java.util.Locale;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class b66 {
-    public final /* synthetic */ byte a = 1;
-    public boolean b;
-    public boolean c;
-    public final Object d;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class b66 extends c4 {
+    public static final Parcelable.Creator<b66> CREATOR = new ukd((byte) 26);
+    public final boolean a;
+    public final String b;
+    public final boolean c;
+    public final e53 d;
 
-    public b66(LaunchActivity launchActivity, boolean z) {
-        this.d = new WeakReference(launchActivity);
-    }
-
-    public final void a() {
-        switch (this.a) {
-            case 0:
-                b(false);
-                this.c = true;
-                break;
-            default:
-                b(false);
-                this.c = true;
-                break;
+    /* JADX WARN: Illegal instructions before constructor call */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public b66() {
+        this(false, r1.toString(), false, null);
+        Locale locale = Locale.getDefault();
+        Pattern pattern = qe1.a;
+        StringBuilder sb = new StringBuilder(20);
+        sb.append(locale.getLanguage());
+        String country = locale.getCountry();
+        if (!TextUtils.isEmpty(country)) {
+            sb.append('-');
+            sb.append(country);
+        }
+        String variant = locale.getVariant();
+        if (!TextUtils.isEmpty(variant)) {
+            sb.append('-');
+            sb.append(variant);
         }
     }
 
-    public final void b(boolean z) {
-        int i;
-        byte b = this.a;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    LaunchActivity launchActivity = (LaunchActivity) ((WeakReference) obj).get();
-                    if (launchActivity != null) {
-                        String str = LaunchActivity.C1;
-                        int i2 = launchActivity.B1 + (z ? 1 : -1);
-                        launchActivity.B1 = i2;
-                        a66 a66Var = launchActivity.v0;
-                        if (a66Var != null) {
-                            a66Var.setVisibility(i2 <= 0 ? 0 : 8);
-                        }
-                        launchActivity.getWindow();
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (this.b != z && !this.c) {
-                    this.b = z;
-                    djc djcVar = (djc) obj;
-                    if (z) {
-                        i = djcVar.b + 1;
-                        djcVar.b = i;
-                    } else {
-                        i = djcVar.b - 1;
-                        djcVar.b = i;
-                    }
-                    boolean z2 = i > 0;
-                    if (djcVar.a != z2) {
-                        djcVar.a = z2;
-                        Window window = (Window) ((WeakReference) ((ezb) djcVar.c).b).get();
-                        if (window != null) {
-                            window.getDecorView().setVisibility(z2 ? 8 : 0);
-                            break;
-                        }
-                    }
-                }
-                break;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
+        if (!(obj instanceof b66)) {
+            return false;
+        }
+        b66 b66Var = (b66) obj;
+        return this.a == b66Var.a && qe1.d(this.b, b66Var.b) && this.c == b66Var.c && qe1.d(this.d, b66Var.d);
     }
 
-    public b66(djc djcVar) {
-        this.d = djcVar;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), this.b, Boolean.valueOf(this.c), this.d});
+    }
+
+    public final String toString() {
+        return "LaunchOptions(relaunchIfRunning=" + this.a + ", language=" + this.b + ", androidReceiverCompatible: " + this.c + ")";
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.l(parcel, 3, this.b);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        v4f.k(parcel, 5, this.d, i);
+        v4f.s(parcel, r);
+    }
+
+    public b66(boolean z, String str, boolean z2, e53 e53Var) {
+        this.a = z;
+        this.b = str;
+        this.c = z2;
+        this.d = e53Var;
     }
 }

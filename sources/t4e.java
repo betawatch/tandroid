@@ -1,22 +1,19 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class t4e extends b43 {
-    public final pk7 b;
+    public final ok7 b;
 
-    public t4e(pk7 pk7Var) {
+    public t4e(ok7 ok7Var) {
         super((byte) 4);
-        this.b = pk7Var;
+        this.b = ok7Var;
     }
 
     @Override // b43
     public final Object a(Object obj) {
-        fq5 fq5Var = (fq5) obj;
-        Context b = this.b.b();
-        t35.b.getClass();
-        return new sne(fq5Var, m45.a(b) >= 204700000 ? new uuc(b, fq5Var) : new o41(b, fq5Var), ugf.c());
+        zpf b = hqf.b();
+        ok7 ok7Var = this.b;
+        return new cye(ok7Var, (zjb) obj, b, new pib(ok7Var.b()));
     }
 }

@@ -1,32 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class mi6 implements md {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ sl6 b;
+import android.os.Bundle;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.play.core.integrity.IntegrityTokenResponse;
+import org.telegram.tgnet.TLRPC;
 
-    public /* synthetic */ mi6(sl6 sl6Var, byte b) {
-        this.a = b;
-        this.b = sl6Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mi6 implements OnSuccessListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ rl6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ TLRPC.auth_SentCode d;
+    public final /* synthetic */ Bundle e;
+    public final /* synthetic */ boolean f;
+
+    public /* synthetic */ mi6(rl6 rl6Var, Bundle bundle, TLRPC.auth_SentCode auth_sentcode, String str, boolean z) {
+        this.b = rl6Var;
+        this.e = bundle;
+        this.d = auth_sentcode;
+        this.c = str;
+        this.f = z;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
-        byte b = this.a;
-        sl6 sl6Var = this.b;
-        switch (b) {
+    @Override // com.google.android.gms.tasks.OnSuccessListener
+    public final void onSuccess(Object obj) {
+        switch (this.a) {
             case 0:
-                sl6Var.b[sl6Var.a].e();
-                sl6Var.y1(true, true);
+                this.b.t1(this.e, this.d, this.c, this.f, (IntegrityTokenResponse) obj);
                 break;
             default:
-                sl6Var.m0 = true;
-                if (sl6Var.a != 0) {
-                    sl6Var.J1(0, true, null, true);
-                    break;
-                }
+                this.b.u1(this.c, this.d, this.e, this.f, (cy9) obj);
                 break;
         }
+    }
+
+    public /* synthetic */ mi6(rl6 rl6Var, String str, TLRPC.auth_SentCode auth_sentcode, Bundle bundle, boolean z) {
+        this.b = rl6Var;
+        this.c = str;
+        this.d = auth_sentcode;
+        this.e = bundle;
+        this.f = z;
     }
 }

@@ -2,14 +2,14 @@
 
 import android.content.ComponentName;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vi2 implements Comparable {
-    public final xpa a;
+    public final wpa a;
     public final ComponentName b;
 
-    public vi2(xpa xpaVar, ComponentName componentName) {
-        this.a = xpaVar;
+    public vi2(wpa wpaVar, ComponentName componentName) {
+        this.a = wpaVar;
         this.b = componentName;
     }
 

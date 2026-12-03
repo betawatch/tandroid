@@ -1,24 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class rra extends nn4 {
-    public final pra a;
-    public final qra b;
-    public float c = 1.0f;
+import java.util.ArrayList;
 
-    public rra(pra praVar, qra qraVar) {
-        this.a = praVar;
-        this.b = qraVar;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class rra extends wc9 {
+    public boolean m;
+    public boolean n;
+
+    public rra() {
+        this.a = null;
+        this.b = new ArrayList();
+        this.c = (short) 120;
+        this.d = (short) 120;
+        this.e = (short) 250;
+        this.f = (short) 250;
+        this.g = (short) 250;
+        this.l = (short) 0;
+        this.m = true;
     }
 
-    @Override // nn4
-    public final float a(Object obj) {
-        return this.a.get(obj) * this.c;
+    @Override // wc9
+    public boolean a(od9 od9Var, v59 v59Var, v59 v59Var2) {
+        int i;
+        int i2;
+        if (v59Var != null && ((i = v59Var.b) != (i2 = v59Var2.b) || v59Var.c != v59Var2.c || this.n)) {
+            return r(od9Var, v59Var, i, v59Var.c, i2, v59Var2.c);
+        }
+        p(od9Var);
+        return true;
     }
 
-    @Override // nn4
-    public final void b(Object obj, float f) {
-        this.b.d(obj, f / this.c);
+    public abstract void p(od9 od9Var);
+
+    public abstract boolean q(od9 od9Var, od9 od9Var2, v59 v59Var, int i, int i2, int i3, int i4);
+
+    public abstract boolean r(od9 od9Var, v59 v59Var, int i, int i2, int i3, int i4);
+
+    public abstract void s(od9 od9Var, v59 v59Var);
+
+    public boolean t(od9 od9Var) {
+        return !this.m || od9Var.h();
+    }
+
+    public final void u(od9 od9Var) {
+        w(od9Var);
+        d(od9Var);
+    }
+
+    public final void v(od9 od9Var) {
+        x(od9Var);
+        d(od9Var);
+    }
+
+    public abstract void y();
+
+    public void w(od9 od9Var) {
+    }
+
+    public void x(od9 od9Var) {
     }
 }

@@ -17,7 +17,7 @@ import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gb implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
@@ -179,62 +179,62 @@ public final class gb implements ViewTreeObserver.OnPreDrawListener {
                 ((y81) this.b).invalidate();
                 break;
             case 4:
-                me5 me5Var = (me5) this.b;
-                qe5 qe5Var = me5Var.f;
-                x81 x81Var = me5Var.e;
+                le5 le5Var = (le5) this.b;
+                pe5 pe5Var = le5Var.f;
+                x81 x81Var = le5Var.e;
                 x81Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                x81Var.getLocationOnScreen(me5Var.I);
-                float f4 = me5Var.s.x + me5Var.S;
-                se5 se5Var = me5Var.W;
-                float measuredWidth = ((se5Var.getMeasuredWidth() / 2.0f) + f4) - r0[0];
-                float measuredWidth2 = ((se5Var.getMeasuredWidth() / 2.0f) + (me5Var.s.y + me5Var.T)) - r0[1];
+                x81Var.getLocationOnScreen(le5Var.I);
+                float f4 = le5Var.s.x + le5Var.S;
+                re5 re5Var = le5Var.W;
+                float measuredWidth = ((re5Var.getMeasuredWidth() / 2.0f) + f4) - r0[0];
+                float measuredWidth2 = ((re5Var.getMeasuredWidth() / 2.0f) + (le5Var.s.y + le5Var.T)) - r0[1];
                 Object[] objArr3 = measuredWidth2 - ((float) ol.M(61.0f)) > 0.0f && ((float) ol.M(61.0f)) + measuredWidth2 < ((float) x81Var.getMeasuredHeight());
-                if (ol.M(61.0f) + measuredWidth + qe5Var.getMeasuredWidth() >= x81Var.getMeasuredWidth() - ol.M(16.0f) || objArr3 != true) {
-                    if ((measuredWidth - ol.M(61.0f)) - qe5Var.getMeasuredWidth() <= ol.M(16.0f) || objArr3 != true) {
+                if (ol.M(61.0f) + measuredWidth + pe5Var.getMeasuredWidth() >= x81Var.getMeasuredWidth() - ol.M(16.0f) || objArr3 != true) {
+                    if ((measuredWidth - ol.M(61.0f)) - pe5Var.getMeasuredWidth() <= ol.M(16.0f) || objArr3 != true) {
                         if (measuredWidth2 > x81Var.getMeasuredHeight() * 0.3f) {
                             float measuredWidth3 = measuredWidth / x81Var.getMeasuredWidth();
-                            float M = ol.M(40.0f) / qe5Var.getMeasuredWidth();
-                            qe5Var.setTranslationX((int) (measuredWidth - (qe5Var.getMeasuredWidth() * Math.max(M, Math.min(measuredWidth3, 1.0f - M)))));
-                            qe5Var.setTranslationY((int) ((measuredWidth2 - qe5Var.getMeasuredHeight()) - ol.M(61.0f)));
-                            qe5Var.a(measuredWidth, measuredWidth2, 3);
+                            float M = ol.M(40.0f) / pe5Var.getMeasuredWidth();
+                            pe5Var.setTranslationX((int) (measuredWidth - (pe5Var.getMeasuredWidth() * Math.max(M, Math.min(measuredWidth3, 1.0f - M)))));
+                            pe5Var.setTranslationY((int) ((measuredWidth2 - pe5Var.getMeasuredHeight()) - ol.M(61.0f)));
+                            pe5Var.a(measuredWidth, measuredWidth2, 3);
                             break;
                         } else {
                             float measuredWidth4 = measuredWidth / x81Var.getMeasuredWidth();
-                            float M2 = ol.M(40.0f) / qe5Var.getMeasuredWidth();
-                            qe5Var.setTranslationX((int) (measuredWidth - (qe5Var.getMeasuredWidth() * Math.max(M2, Math.min(measuredWidth4, 1.0f - M2)))));
-                            qe5Var.setTranslationY((int) (ol.M(61.0f) + measuredWidth2));
-                            qe5Var.a(measuredWidth, measuredWidth2, 2);
+                            float M2 = ol.M(40.0f) / pe5Var.getMeasuredWidth();
+                            pe5Var.setTranslationX((int) (measuredWidth - (pe5Var.getMeasuredWidth() * Math.max(M2, Math.min(measuredWidth4, 1.0f - M2)))));
+                            pe5Var.setTranslationY((int) (ol.M(61.0f) + measuredWidth2));
+                            pe5Var.a(measuredWidth, measuredWidth2, 2);
                             break;
                         }
                     } else {
-                        float M3 = ol.M(40.0f) / qe5Var.getMeasuredHeight();
+                        float M3 = ol.M(40.0f) / pe5Var.getMeasuredHeight();
                         float max2 = Math.max(M3, Math.min(measuredWidth2 / x81Var.getMeasuredHeight(), 1.0f - M3));
-                        qe5Var.setTranslationX((int) ((measuredWidth - ol.M(61.0f)) - qe5Var.getMeasuredWidth()));
-                        qe5Var.setTranslationY((int) (measuredWidth2 - (qe5Var.getMeasuredHeight() * max2)));
-                        qe5Var.a(measuredWidth, measuredWidth2, 1);
+                        pe5Var.setTranslationX((int) ((measuredWidth - ol.M(61.0f)) - pe5Var.getMeasuredWidth()));
+                        pe5Var.setTranslationY((int) (measuredWidth2 - (pe5Var.getMeasuredHeight() * max2)));
+                        pe5Var.a(measuredWidth, measuredWidth2, 1);
                         break;
                     }
                 } else {
-                    qe5Var.setTranslationX(ol.M(61.0f) + measuredWidth);
+                    pe5Var.setTranslationX(ol.M(61.0f) + measuredWidth);
                     float measuredHeight = measuredWidth2 / x81Var.getMeasuredHeight();
-                    float M4 = ol.M(40.0f) / qe5Var.getMeasuredHeight();
-                    qe5Var.setTranslationY((int) (measuredWidth2 - (qe5Var.getMeasuredHeight() * Math.max(M4, Math.min(measuredHeight, 1.0f - M4)))));
-                    qe5Var.a(measuredWidth, measuredWidth2, 0);
+                    float M4 = ol.M(40.0f) / pe5Var.getMeasuredHeight();
+                    pe5Var.setTranslationY((int) (measuredWidth2 - (pe5Var.getMeasuredHeight() * Math.max(M4, Math.min(measuredHeight, 1.0f - M4)))));
+                    pe5Var.a(measuredWidth, measuredWidth2, 0);
                     break;
                 }
                 break;
             case 5:
-                View view2 = ((up5) this.b).fragmentView;
+                View view2 = ((tp5) this.b).fragmentView;
                 if (view2 != null) {
                     view2.getViewTreeObserver().removeOnPreDrawListener(this);
                     int rotation = ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
                     if (rotation == 3 || rotation == 1) {
-                        ((up5) this.b).f.setOrientation(0);
+                        ((tp5) this.b).f.setOrientation(0);
                     } else {
-                        ((up5) this.b).f.setOrientation(1);
+                        ((tp5) this.b).f.setOrientation(1);
                     }
-                    View view3 = ((up5) this.b).fragmentView;
-                    view3.setPadding(view3.getPaddingLeft(), 0, ((up5) this.b).fragmentView.getPaddingRight(), ((up5) this.b).fragmentView.getPaddingBottom());
+                    View view3 = ((tp5) this.b).fragmentView;
+                    view3.setPadding(view3.getPaddingLeft(), 0, ((tp5) this.b).fragmentView.getPaddingRight(), ((tp5) this.b).fragmentView.getPaddingBottom());
                     break;
                 }
                 break;
@@ -242,13 +242,13 @@ public final class gb implements ViewTreeObserver.OnPreDrawListener {
                 ((y81) this.b).invalidate();
                 break;
             case 7:
-                tq7 tq7Var = (tq7) this.b;
-                tq7Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                sq7 sq7Var = (sq7) this.b;
+                sq7Var.getViewTreeObserver().removeOnPreDrawListener(this);
                 ArrayList arrayList2 = new ArrayList();
-                for (int i5 = 0; i5 < tq7Var.getChildCount(); i5++) {
-                    arrayList2.add(tq7Var.getChildAt(i5));
+                for (int i5 = 0; i5 < sq7Var.getChildCount(); i5++) {
+                    arrayList2.add(sq7Var.getChildAt(i5));
                 }
-                Collections.sort(arrayList2, new pq7(objArr == true ? 1 : 0));
+                Collections.sort(arrayList2, new oq7(objArr == true ? 1 : 0));
                 for (int i6 = 0; i6 < arrayList2.size(); i6++) {
                     View view4 = (View) arrayList2.get(i6);
                     view4.animate().cancel();
@@ -258,18 +258,18 @@ public final class gb implements ViewTreeObserver.OnPreDrawListener {
                 }
                 break;
             case 8:
-                wc8 wc8Var = (wc8) this.b;
-                if (wc8Var.getParentActivity() != null) {
+                vc8 vc8Var = (vc8) this.b;
+                if (vc8Var.getParentActivity() != null) {
                     int rotation2 = ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRotation();
-                    wc8Var.n = (byte) 2;
+                    vc8Var.n = (byte) 2;
                     if (!ol.P1() && (rotation2 == 3 || rotation2 == 1)) {
-                        wc8Var.n = (byte) 4;
+                        vc8Var.n = (byte) 4;
                     }
-                    wc8Var.s.f();
+                    vc8Var.s.f();
                 }
-                mc9 mc9Var = ((wc8) this.b).r;
-                if (mc9Var != null) {
-                    mc9Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                lc9 lc9Var = ((vc8) this.b).r;
+                if (lc9Var != null) {
+                    lc9Var.getViewTreeObserver().removeOnPreDrawListener(this);
                     break;
                 }
                 break;
@@ -280,7 +280,7 @@ public final class gb implements ViewTreeObserver.OnPreDrawListener {
                 if (imageView != null) {
                     if (photoViewer.J3) {
                         final Object[] objArr4 = objArr2 == true ? 1 : 0;
-                        ol.e3(new Runnable(this) { // from class: rh8
+                        ol.e3(new Runnable(this) { // from class: qh8
                             public final /* synthetic */ gb b;
 
                             {
@@ -323,7 +323,7 @@ public final class gb implements ViewTreeObserver.OnPreDrawListener {
                         }
                     }
                 }
-                ol.d3(new Runnable(this) { // from class: rh8
+                ol.d3(new Runnable(this) { // from class: qh8
                     public final /* synthetic */ gb b;
 
                     {
@@ -369,15 +369,15 @@ public final class gb implements ViewTreeObserver.OnPreDrawListener {
                 }
                 break;
             case 11:
-                pwb pwbVar = (pwb) ((vn3) this.b).b;
-                pwbVar.getViewTreeObserver().removeOnPreDrawListener(this);
-                pwbVar.getTransitionParams().e();
-                pwbVar.getTransitionParams().a();
-                pwbVar.getTransitionParams().h = true;
-                pwbVar.getTransitionParams().L1 = 0.0f;
+                owb owbVar = (owb) ((vn3) this.b).b;
+                owbVar.getViewTreeObserver().removeOnPreDrawListener(this);
+                owbVar.getTransitionParams().e();
+                owbVar.getTransitionParams().a();
+                owbVar.getTransitionParams().h = true;
+                owbVar.getTransitionParams().L1 = 0.0f;
                 ValueAnimator ofFloat3 = ValueAnimator.ofFloat(0.0f, 1.0f);
-                ofFloat3.addUpdateListener(new dja(this, (byte) 28));
-                ofFloat3.addListener(new kfb(this, (byte) 4));
+                ofFloat3.addUpdateListener(new cja(this, (byte) 28));
+                ofFloat3.addListener(new jfb(this, (byte) 4));
                 ofFloat3.start();
                 break;
             case 12:
@@ -393,27 +393,27 @@ public final class gb implements ViewTreeObserver.OnPreDrawListener {
                     }
                     wallpapersListActivity.H0();
                 }
-                mc9 mc9Var2 = ((WallpapersListActivity) this.b).G;
-                if (mc9Var2 != null) {
-                    mc9Var2.getViewTreeObserver().removeOnPreDrawListener(this);
+                lc9 lc9Var2 = ((WallpapersListActivity) this.b).G;
+                if (lc9Var2 != null) {
+                    lc9Var2.getViewTreeObserver().removeOnPreDrawListener(this);
                     break;
                 }
                 break;
             default:
-                z4d z4dVar = (z4d) ((rv5) this.b).b;
-                z4dVar.n.getViewTreeObserver().removeOnPreDrawListener(this);
-                ImageView imageView2 = z4dVar.e;
+                y4d y4dVar = (y4d) ((qv5) this.b).b;
+                y4dVar.n.getViewTreeObserver().removeOnPreDrawListener(this);
+                ImageView imageView2 = y4dVar.e;
                 if (imageView2 != null) {
                     imageView2.setVisibility(4);
-                    z4dVar.e.setImageDrawable(null);
-                    Bitmap bitmap2 = z4dVar.h;
+                    y4dVar.e.setImageDrawable(null);
+                    Bitmap bitmap2 = y4dVar.h;
                     if (bitmap2 != null) {
                         bitmap2.recycle();
-                        z4dVar.h = null;
+                        y4dVar.h = null;
                     }
                 }
-                ol.d3(new iqc(this, (byte) 26));
-                z4dVar.r = (byte) 0;
+                ol.d3(new hqc(this, (byte) 26));
+                y4dVar.r = (byte) 0;
                 break;
         }
         return true;

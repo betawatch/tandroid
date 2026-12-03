@@ -8,7 +8,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class zz3 implements my2 {
     public final /* synthetic */ o04 a;
@@ -24,7 +24,7 @@ public final class zz3 implements my2 {
 
     @Override // my2
     public final boolean B(TLRPC.Document document) {
-        return ygc.h(ygc.t0).p() && t87.H2(document);
+        return xgc.h(xgc.t0).p() && s87.H2(document);
     }
 
     @Override // my2
@@ -34,11 +34,11 @@ public final class zz3 implements my2 {
 
     @Override // my2
     public final void G(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(t87.U(document));
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(s87.U(document));
         valueOf.setSpan(new om(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
         if (ol.g(valueOf)) {
             o04 o04Var = this.a;
-            new b41((FrameLayout) o04Var.b, o04Var.H0).i(pf6.M0(2131751141, null)).j();
+            new b41((FrameLayout) o04Var.b, o04Var.H0).i(of6.M0(2131751141, null)).j();
         }
     }
 
@@ -48,7 +48,7 @@ public final class zz3 implements my2 {
     }
 
     @Override // my2
-    public final cy5 J(ViewGroup viewGroup) {
+    public final by5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -65,10 +65,10 @@ public final class zz3 implements my2 {
     @Override // my2
     public final Boolean T(TLRPC.Document document) {
         TLRPC.User f;
-        if (!ygc.h(ygc.t0).p() || !t87.H2(document) || (f = ygc.h(ygc.t0).f()) == null) {
+        if (!xgc.h(xgc.t0).p() || !s87.H2(document) || (f = xgc.h(xgc.t0).f()) == null) {
             return null;
         }
-        Long i = mhc.i(f);
+        Long i = lhc.i(f);
         return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
     }
 
@@ -132,10 +132,10 @@ public final class zz3 implements my2 {
         if (!(eVar instanceof bw1) || !((bw1) eVar).N4()) {
             return false;
         }
-        if (ygc.h(ygc.t0).p()) {
+        if (xgc.h(xgc.t0).p()) {
             return true;
         }
-        return ((bw1) eVar).i() != null && mhc.D(((bw1) eVar).i());
+        return ((bw1) eVar).i() != null && lhc.D(((bw1) eVar).i());
     }
 
     @Override // my2
@@ -153,17 +153,17 @@ public final class zz3 implements my2 {
             tL_emojiStatus.document_id = document.id;
             emojiStatus = tL_emojiStatus;
         }
-        TLRPC.User f = ygc.h(ygc.t0).f();
+        TLRPC.User f = xgc.h(xgc.t0).f();
         Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
         o04 o04Var = this.a;
-        zg7.s1(o04Var.a).u5(emojiStatus, null);
+        yg7.s1(o04Var.a).u5(emojiStatus, null);
         ui3 ui3Var = new ui3(this, tL_emojiStatusEmpty, (byte) 29);
         if (document != null) {
-            new b41((FrameLayout) o04Var.b, o04Var.H0).r(document, pf6.M0(2131745260, null), pf6.M0(2131743526, null), ui3Var).j();
+            new b41((FrameLayout) o04Var.b, o04Var.H0).r(document, of6.M0(2131745260, null), of6.M0(2131743526, null), ui3Var).j();
             return;
         }
         l31 l31Var = new l31(o04Var.getContext(), o04Var.H0);
-        l31Var.b.setText(pf6.M0(2131746001, null));
+        l31Var.b.setText(of6.M0(2131746001, null));
         l31Var.a.setImageResource(R.drawable.msg_settings_premium);
         r31 r31Var = new r31(o04Var.H0, o04Var.getContext(), true);
         r31Var.b = ui3Var;
@@ -177,7 +177,7 @@ public final class zz3 implements my2 {
     }
 
     @Override // my2
-    public final t87 x() {
+    public final s87 x() {
         return null;
     }
 
@@ -202,7 +202,7 @@ public final class zz3 implements my2 {
     }
 
     @Override // my2
-    public final void K(wca wcaVar) {
+    public final void K(vca vcaVar) {
     }
 
     @Override // my2

@@ -1,58 +1,12 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ghd extends c4 {
-    public static final Parcelable.Creator<ghd> CREATOR = new egd(12);
-    public final int a;
-    public final int b;
-    public final long c;
-    public final long d;
+public final class ghd {
+    public static final ii6 b = new ii6("DiscoveryManager", null);
+    public final akd a;
 
-    public ghd(int i, int i2, long j, long j2) {
-        this.a = i;
-        this.b = i2;
-        this.c = j;
-        this.d = j2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ghd) {
-            ghd ghdVar = (ghd) obj;
-            if (this.a == ghdVar.a && this.b == ghdVar.b && this.c == ghdVar.c && this.d == ghdVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(this.b), Integer.valueOf(this.a), Long.valueOf(this.d), Long.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        StringBuilder p = wt2.p("NetworkLocationStatus: Wifi status: ", this.a, " Cell status: ", this.b, " elapsed time NS: ");
-        p.append(this.d);
-        p.append(" system time ms: ");
-        p.append(this.c);
-        return p.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        w4f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        w4f.q(parcel, 4, 8);
-        parcel.writeLong(this.d);
-        w4f.s(parcel, r);
+    public ghd(akd akdVar) {
+        this.a = akdVar;
     }
 }

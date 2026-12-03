@@ -1,53 +1,43 @@
 // default package
 
-import android.view.View;
-import java.lang.ref.WeakReference;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class bpc {
-    public final WeakReference a;
+public final class bpc extends epc {
+    public boolean a = false;
+    public int b = 0;
+    public final /* synthetic */ cpc c;
 
-    public bpc(View view) {
-        this.a = new WeakReference(view);
+    public bpc(cpc cpcVar) {
+        this.c = cpcVar;
     }
 
-    public final void a(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().alpha(f);
-        }
-    }
-
+    @Override // epc, dpc
     public final void b() {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().cancel();
+        if (this.a) {
+            return;
+        }
+        this.a = true;
+        epc epcVar = (epc) this.c.e;
+        if (epcVar != null) {
+            epcVar.b();
         }
     }
 
-    public final void c(long j) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().setDuration(j);
-        }
-    }
-
-    public final void d(epc epcVar) {
-        View view = (View) this.a.get();
-        if (view != null) {
+    @Override // dpc
+    public final void c() {
+        int i = this.b + 1;
+        this.b = i;
+        cpc cpcVar = this.c;
+        if (i == ((ArrayList) cpcVar.c).size()) {
+            epc epcVar = (epc) cpcVar.e;
             if (epcVar != null) {
-                view.animate().setListener(new aj8((Object) epcVar, view, (byte) 21));
-            } else {
-                view.animate().setListener(null);
+                epcVar.c();
             }
-        }
-    }
-
-    public final void e(float f) {
-        View view = (View) this.a.get();
-        if (view != null) {
-            view.animate().translationY(f);
+            this.b = 0;
+            this.a = false;
+            cpcVar.b = false;
         }
     }
 }

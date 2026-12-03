@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class pl1 {
     public long[] a;
@@ -86,7 +86,7 @@ public class pl1 {
                 Matcher matcher = compile.matcher(optJSONObject.getString(ol1Var2.c));
                 if (matcher.matches()) {
                     if (!TextUtils.isEmpty(matcher.group(1))) {
-                        ol1Var2.g = z6f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
+                        ol1Var2.g = y6f.d("statisticChartLine_" + matcher.group(1).toLowerCase());
                     }
                     int parseColor = Color.parseColor(matcher.group(2));
                     ol1Var2.h = parseColor;
@@ -203,7 +203,7 @@ public class pl1 {
             if (((ol1) this.d.get(i2)).f < this.f) {
                 this.f = ((ol1) this.d.get(i2)).f;
             }
-            ((ol1) this.d.get(i2)).b = new em4(((ol1) this.d.get(i2)).a);
+            ((ol1) this.d.get(i2)).b = new dm4(((ol1) this.d.get(i2)).a);
         }
         long j3 = this.k;
         this.c = new String[((int) ((j2 - j) / j3)) + 10];

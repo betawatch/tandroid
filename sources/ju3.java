@@ -2,7 +2,7 @@
 
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ju3 {
     public final int a;
@@ -24,7 +24,7 @@ public final class ju3 {
     /* JADX WARN: Can't fix incorrect switch cases order, some code will duplicate */
     public static ju3 a(String str) {
         char c;
-        w2f.f(str.startsWith("Format:"));
+        v2f.f(str.startsWith("Format:"));
         String[] split = TextUtils.split(str.substring(7), ",");
         int i = -1;
         int i2 = -1;
@@ -32,7 +32,7 @@ public final class ju3 {
         int i4 = -1;
         int i5 = -1;
         for (int i6 = 0; i6 < split.length; i6++) {
-            String c2 = hyd.c(split[i6].trim());
+            String c2 = gyd.c(split[i6].trim());
             c2.getClass();
             switch (c2.hashCode()) {
                 case 100571:

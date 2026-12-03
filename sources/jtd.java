@@ -1,19 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jtd implements xv7 {
-    public static final jtd a = new jtd();
+public final class jtd {
+    public static final jtd a;
+    public static final /* synthetic */ jtd[] b;
 
     static {
-        utb.y(utb.n(rid.class, utb.r(utb.n(rid.class, utb.r(utb.n(rid.class, new ohd(1)), 2)), 3)));
+        jtd jtdVar = new jtd("DEFAULT", 0);
+        a = jtdVar;
+        b = new jtd[]{jtdVar, new jtd("SIGNED", 1), new jtd("FIXED", 2)};
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static jtd[] values() {
+        return (jtd[]) b.clone();
     }
 }

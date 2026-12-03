@@ -6,10 +6,10 @@ import android.graphics.Paint;
 import android.graphics.Picture;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class rl extends ia6 implements ta4 {
-    public final ua4 Q0;
+public abstract class rl extends ha6 implements sa4 {
+    public final ta4 Q0;
     public Picture R0;
     public float S0;
     public int T0;
@@ -17,11 +17,11 @@ public abstract class rl extends ia6 implements ta4 {
 
     public rl(Context context) {
         super(context);
-        this.Q0 = new ua4(0, this, j63.h, 320L, 1.0f);
+        this.Q0 = new ta4(0, this, j63.h, 320L, 1.0f);
         this.T0 = 0;
     }
 
-    @Override // ta4
+    @Override // sa4
     public final void G(float f, int i) {
         if (f == 1.0f) {
             if (this.R0 != null) {
@@ -55,9 +55,9 @@ public abstract class rl extends ia6 implements ta4 {
         if (TextUtils.equals(text, charSequence)) {
             return l(charSequence, false);
         }
-        ua4 ua4Var = this.Q0;
+        ta4 ta4Var = this.Q0;
         if (!z || !isAttachedToWindow() || !isLaidOut() || getVisibility() != 0 || getAlpha() <= 0.0f || getWidth() <= 0 || getHeight() <= 0 || TextUtils.isEmpty(text)) {
-            ua4Var.c(1.0f);
+            ta4Var.c(1.0f);
             if (this.R0 != null) {
                 this.R0 = null;
                 super.setLayerType(this.T0, this.U0);
@@ -67,17 +67,17 @@ public abstract class rl extends ia6 implements ta4 {
             Picture picture = new Picture();
             n(picture.beginRecording(getWidth(), getHeight()), 1.0f, 0.0f);
             picture.endRecording();
-            ua4Var.c(0.0f);
+            ta4Var.c(0.0f);
             this.R0 = picture;
             this.S0 = getTranslationX();
             super.setLayerType(0, null);
-            ua4Var.a(1.0f);
+            ta4Var.a(1.0f);
         }
         invalidate();
         return l(charSequence, false);
     }
 
-    @Override // ia6, ura, android.view.View
+    @Override // ha6, tra, android.view.View
     public final void onDraw(Canvas canvas) {
         if (this.R0 == null) {
             super.onDraw(canvas);

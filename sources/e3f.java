@@ -1,19 +1,28 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class e3f implements xv7 {
-    public static final e3f a = new e3f();
-
-    static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+public final class e3f extends g2f {
+    @Override // g2f
+    public final void a(uye uyeVar, uye uyeVar2, long j) {
+        r0f r0fVar = (r0f) rbf.l(uyeVar, j);
+        r0f r0fVar2 = (r0f) rbf.l(uyeVar2, j);
+        int size = r0fVar.size();
+        int size2 = r0fVar2.size();
+        if (size > 0 && size2 > 0) {
+            if (!r0fVar.zza()) {
+                r0fVar = r0fVar.zza(size2 + size);
+            }
+            r0fVar.addAll(r0fVar2);
+        }
+        if (size > 0) {
+            r0fVar2 = r0fVar;
+        }
+        rbf.d(j, uyeVar, r0fVar2);
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    @Override // g2f
+    public final void b(long j, Object obj) {
+        ((r0f) rbf.l(obj, j)).zzb();
     }
 }

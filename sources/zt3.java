@@ -4,19 +4,19 @@ import j$.util.Objects;
 import java.math.RoundingMode;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zt3 implements dx3 {
-    public final d38 a;
+    public final c38 a;
     public final String c;
     public final int d;
     public String e;
-    public v7c f;
+    public u7c f;
     public int h;
     public int i;
     public int j;
     public long k;
-    public dr4 l;
+    public cr4 l;
     public int m;
     public int n;
     public int o;
@@ -31,21 +31,21 @@ public final class zt3 implements dx3 {
     public int q = -1;
 
     public zt3(String str, int i, int i2) {
-        this.a = new d38(new byte[i2]);
+        this.a = new c38(new byte[i2]);
         this.c = str;
         this.d = i;
     }
 
-    public final boolean a(d38 d38Var, byte[] bArr, int i) {
-        int min = Math.min(d38Var.a(), i - this.h);
-        d38Var.k(this.h, min, bArr);
+    public final boolean a(c38 c38Var, byte[] bArr, int i) {
+        int min = Math.min(c38Var.a(), i - this.h);
+        c38Var.k(this.h, min, bArr);
         int i2 = this.h + min;
         this.h = i2;
         return i2 == i;
     }
 
     @Override // dx3
-    public final void b(d38 d38Var) {
+    public final void b(c38 c38Var) {
         char c;
         char c2;
         int i;
@@ -57,19 +57,19 @@ public final class zt3 implements dx3 {
         int i4;
         int i5;
         this.f.getClass();
-        while (d38Var.a() > 0) {
+        while (c38Var.a() > 0) {
             byte b3 = this.g;
             long j2 = -9223372036854775807L;
-            d38 d38Var2 = this.a;
+            c38 c38Var2 = this.a;
             switch (b3) {
                 case 0:
                     while (true) {
-                        if (d38Var.a() > 0) {
+                        if (c38Var.a() > 0) {
                             int i6 = this.j << 8;
                             this.j = i6;
-                            int A = i6 | d38Var.A();
+                            int A = i6 | c38Var.A();
                             this.j = A;
-                            int b4 = kad.b(A);
+                            int b4 = jad.b(A);
                             this.o = b4;
                             if (b4 != 0) {
                                 c(this.j);
@@ -100,40 +100,40 @@ public final class zt3 implements dx3 {
                     }
                     break;
                 case 1:
-                    if (!a(d38Var, d38Var2.a, 18)) {
+                    if (!a(c38Var, c38Var2.a, 18)) {
                         break;
                     } else {
                         this.u = true;
-                        byte[] bArr = d38Var2.a;
+                        byte[] bArr = c38Var2.a;
                         if (this.l == null) {
                             String str = this.e;
-                            ze1 c3 = kad.c(bArr);
+                            ze1 c3 = jad.c(bArr);
                             c3.n(60);
-                            int i8 = kad.a[c3.f(6)];
-                            int i9 = kad.b[c3.f(4)];
+                            int i8 = jad.a[c3.f(6)];
+                            int i9 = jad.b[c3.f(4)];
                             c2 = 7;
                             int f = c3.f(5);
                             c = 5;
-                            int i10 = f >= 29 ? -1 : (kad.c[f] * 1000) / 2;
+                            int i10 = f >= 29 ? -1 : (jad.c[f] * 1000) / 2;
                             c3.n(10);
                             int i11 = i8 + (c3.f(2) > 0 ? 1 : 0);
-                            cr4 cr4Var = new cr4();
-                            cr4Var.a = str;
-                            cr4Var.r = jk7.n("video/mp2t");
-                            cr4Var.s = jk7.n("audio/vnd.dts");
-                            cr4Var.i = i10;
-                            cr4Var.M = i11;
-                            cr4Var.O = i9;
-                            cr4Var.w = null;
-                            cr4Var.d = this.c;
-                            cr4Var.f = this.d;
-                            this.l = new dr4(cr4Var);
+                            br4 br4Var = new br4();
+                            br4Var.a = str;
+                            br4Var.r = ik7.n("video/mp2t");
+                            br4Var.s = ik7.n("audio/vnd.dts");
+                            br4Var.i = i10;
+                            br4Var.M = i11;
+                            br4Var.O = i9;
+                            br4Var.w = null;
+                            br4Var.d = this.c;
+                            br4Var.f = this.d;
+                            this.l = new cr4(br4Var);
                             this.r = true;
                         } else {
                             c = 5;
                             c2 = 7;
                         }
-                        this.m = kad.a(bArr);
+                        this.m = jad.a(bArr);
                         byte b5 = bArr[0];
                         if (b5 != -2) {
                             if (b5 == -1) {
@@ -147,9 +147,9 @@ public final class zt3 implements dx3 {
                                 b2 = bArr[6];
                             }
                             i2 = b2 & 60;
-                            this.k = uwe.b(hic.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
-                            d38Var2.N(0);
-                            this.f.e(18, d38Var2);
+                            this.k = twe.b(gic.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
+                            c38Var2.N(0);
+                            this.f.e(18, c38Var2);
                             this.g = (byte) 6;
                             break;
                         } else {
@@ -157,14 +157,14 @@ public final class zt3 implements dx3 {
                             b = bArr[4];
                         }
                         i2 = b & 252;
-                        this.k = uwe.b(hic.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
-                        d38Var2.N(0);
-                        this.f.e(18, d38Var2);
+                        this.k = twe.b(gic.Z(this.l.P, ((i | (i2 >> 2)) + 1) << 5));
+                        c38Var2.N(0);
+                        this.f.e(18, c38Var2);
                         this.g = (byte) 6;
                     }
                 case 2:
-                    if (a(d38Var, d38Var2.a, 7)) {
-                        ze1 c4 = kad.c(d38Var2.a);
+                    if (a(c38Var, c38Var2.a, 7)) {
+                        ze1 c4 = jad.c(c38Var2.a);
                         c4.n(42);
                         this.p = c4.f(c4.e() ? 12 : 8) + 1;
                         this.g = (byte) 3;
@@ -173,32 +173,32 @@ public final class zt3 implements dx3 {
                         break;
                     }
                 case 3:
-                    if (a(d38Var, d38Var2.a, this.p)) {
-                        au3 f2 = kad.f(d38Var2.a);
+                    if (a(c38Var, c38Var2.a, this.p)) {
+                        au3 f2 = jad.f(c38Var2.a);
                         i(f2);
                         this.m = f2.d;
                         long j3 = f2.e;
                         if (j3 != -9223372036854775807L) {
                             this.k = j3;
                         }
-                        d38Var2.N(0);
-                        this.f.e(this.p, d38Var2);
+                        c38Var2.N(0);
+                        this.f.e(this.p, c38Var2);
                         this.g = (byte) 6;
                         break;
                     } else {
                         break;
                     }
                 case 4:
-                    if (a(d38Var, d38Var2.a, 6)) {
-                        ze1 c5 = kad.c(d38Var2.a);
+                    if (a(c38Var, c38Var2.a, 6)) {
+                        ze1 c5 = jad.c(c38Var2.a);
                         c5.n(32);
-                        int g = kad.g(c5, kad.i) + 1;
+                        int g = jad.g(c5, jad.i) + 1;
                         this.q = g;
                         int i12 = this.h;
                         if (i12 > g) {
                             int i13 = i12 - g;
                             this.h = i12 - i13;
-                            d38Var.N(d38Var.b - i13);
+                            c38Var.N(c38Var.b - i13);
                         }
                         this.g = (byte) 5;
                         break;
@@ -206,33 +206,33 @@ public final class zt3 implements dx3 {
                         break;
                     }
                 case 5:
-                    if (a(d38Var, d38Var2.a, this.q)) {
-                        byte[] bArr2 = d38Var2.a;
-                        ze1 c6 = kad.c(bArr2);
+                    if (a(c38Var, c38Var2.a, this.q)) {
+                        byte[] bArr2 = c38Var2.a;
+                        ze1 c6 = jad.c(bArr2);
                         int i14 = c6.f(32) == 1078008818 ? 1 : 0;
-                        int g2 = kad.g(c6, kad.e);
+                        int g2 = jad.g(c6, jad.e);
                         int i15 = g2 + 1;
                         if (i14 == 0) {
                             j = -9223372036854775807L;
                             i3 = -2147483647;
                         } else {
                             if (!c6.e()) {
-                                throw g38.d("Only supports full channel mask-based audio presentation");
+                                throw f38.d("Only supports full channel mask-based audio presentation");
                             }
                             j = -9223372036854775807L;
                             int i16 = g2 - 1;
                             int i17 = ((bArr2[i16] << 8) & 65535) | (bArr2[g2] & 255);
-                            String str2 = hic.a;
+                            String str2 = gic.a;
                             int i18 = 65535;
                             for (int i19 = 0; i19 < i16; i19++) {
                                 byte b6 = bArr2[i19];
-                                int i20 = (((i18 >> 12) & es7.d4) ^ ((b6 & 255) >> 4)) & es7.d4;
-                                int[] iArr = hic.k;
+                                int i20 = (((i18 >> 12) & ds7.d4) ^ ((b6 & 255) >> 4)) & ds7.d4;
+                                int[] iArr = gic.k;
                                 int i21 = (((i18 << 4) & 65535) ^ iArr[i20]) & 65535;
-                                i18 = (((i21 << 4) & 65535) ^ iArr[(((i21 >> 12) & es7.d4) ^ (b6 & 15)) & es7.d4]) & 65535;
+                                i18 = (((i21 << 4) & 65535) ^ iArr[(((i21 >> 12) & ds7.d4) ^ (b6 & 15)) & ds7.d4]) & 65535;
                             }
                             if (i17 != i18) {
-                                throw g38.a("CRC check failed", null);
+                                throw f38.a("CRC check failed", null);
                             }
                             int f3 = c6.f(2);
                             if (f3 == 0) {
@@ -241,7 +241,7 @@ public final class zt3 implements dx3 {
                                 i4 = 480;
                             } else {
                                 if (f3 != 2) {
-                                    throw g38.a("Unsupported base duration index in DTS UHD header: " + f3, null);
+                                    throw f38.a("Unsupported base duration index in DTS UHD header: " + f3, null);
                                 }
                                 i4 = 384;
                             }
@@ -253,7 +253,7 @@ public final class zt3 implements dx3 {
                                 i5 = 44100;
                             } else {
                                 if (f5 != 2) {
-                                    throw g38.a("Unsupported clock rate index in DTS UHD header: " + f5, null);
+                                    throw f38.a("Unsupported clock rate index in DTS UHD header: " + f5, null);
                                 }
                                 i5 = 48000;
                             }
@@ -261,18 +261,18 @@ public final class zt3 implements dx3 {
                                 c6.n(36);
                             }
                             i3 = (1 << c6.f(2)) * i5;
-                            j2 = hic.b0(f4, 1000000L, i5, RoundingMode.DOWN);
+                            j2 = gic.b0(f4, 1000000L, i5, RoundingMode.DOWN);
                         }
                         int i22 = i3;
                         int i23 = 0;
                         for (int i24 = 0; i24 < i14; i24++) {
-                            i23 += kad.g(c6, kad.f);
+                            i23 += jad.g(c6, jad.f);
                         }
                         AtomicInteger atomicInteger = this.b;
                         if (i14 != 0) {
-                            atomicInteger.set(kad.g(c6, kad.g));
+                            atomicInteger.set(jad.g(c6, jad.g));
                         }
-                        int g3 = i23 + (atomicInteger.get() != 0 ? kad.g(c6, kad.h) : 0) + i15;
+                        int g3 = i23 + (atomicInteger.get() != 0 ? jad.g(c6, jad.h) : 0) + i15;
                         au3 au3Var = new au3("audio/vnd.dts.uhd;profile=p2", 2, i22, g3, j2);
                         if (this.o == 3) {
                             i(au3Var);
@@ -282,16 +282,16 @@ public final class zt3 implements dx3 {
                             j2 = 0;
                         }
                         this.k = j2;
-                        d38Var2.N(0);
-                        this.f.e(this.q, d38Var2);
+                        c38Var2.N(0);
+                        this.f.e(this.q, c38Var2);
                         this.g = (byte) 6;
                         break;
                     } else {
                         continue;
                     }
                 case 6:
-                    int min = Math.min(d38Var.a(), this.m - this.h);
-                    this.f.e(min, d38Var);
+                    int min = Math.min(c38Var.a(), this.m - this.h);
+                    this.f.e(min, c38Var);
                     int i25 = this.h + min;
                     this.h = i25;
                     int i26 = this.m;
@@ -304,7 +304,7 @@ public final class zt3 implements dx3 {
                         this.g = (byte) 7;
                         break;
                     } else {
-                        w2f.p(this.s != -9223372036854775807L);
+                        v2f.p(this.s != -9223372036854775807L);
                         int i27 = this.m;
                         int i28 = this.o;
                         int i29 = i27 + (i28 == 2 ? this.n : 0);
@@ -323,15 +323,15 @@ public final class zt3 implements dx3 {
                         break;
                     }
                 case 7:
-                    while (d38Var.a() > 0 && this.h < 4) {
+                    while (c38Var.a() > 0 && this.h < 4) {
                         int i30 = this.i << 8;
                         this.i = i30;
-                        this.i = i30 | d38Var.A();
+                        this.i = i30 | c38Var.A();
                         this.h++;
                     }
                     if (this.h != 4) {
                         break;
-                    } else if (kad.b(this.i) == 2) {
+                    } else if (jad.b(this.i) == 2) {
                         c(this.i);
                         this.o = 2;
                         this.i = 0;
@@ -339,13 +339,13 @@ public final class zt3 implements dx3 {
                         break;
                     } else {
                         if (this.r) {
-                            v7c v7cVar = this.f;
-                            dr4 dr4Var = this.l;
-                            dr4Var.getClass();
-                            v7cVar.g(dr4Var);
+                            u7c u7cVar = this.f;
+                            cr4 cr4Var = this.l;
+                            cr4Var.getClass();
+                            u7cVar.g(cr4Var);
                             this.r = false;
                         }
-                        w2f.p(this.s != -9223372036854775807L);
+                        v2f.p(this.s != -9223372036854775807L);
                         long j6 = this.s;
                         this.f.a(j6, 1, this.n, 0, null);
                         this.s += this.k;
@@ -360,7 +360,7 @@ public final class zt3 implements dx3 {
                         int i31 = this.i;
                         this.j = i31;
                         this.i = 0;
-                        int b7 = kad.b(i31);
+                        int b7 = jad.b(i31);
                         this.o = b7;
                         if (b7 != 3 && b7 != 4) {
                             if (b7 == 1) {
@@ -381,7 +381,7 @@ public final class zt3 implements dx3 {
                         }
                     }
                 default:
-                    knb.c();
+                    jnb.c();
                     return;
             }
         }
@@ -389,10 +389,10 @@ public final class zt3 implements dx3 {
 
     public final void c(int i) {
         byte[] bArr = this.a.a;
-        bArr[0] = (byte) ((i >> 24) & es7.d4);
-        bArr[1] = (byte) ((i >> 16) & es7.d4);
-        bArr[2] = (byte) ((i >> 8) & es7.d4);
-        bArr[3] = (byte) (i & es7.d4);
+        bArr[0] = (byte) ((i >> 24) & ds7.d4);
+        bArr[1] = (byte) ((i >> 16) & ds7.d4);
+        bArr[2] = (byte) ((i >> 8) & ds7.d4);
+        bArr[3] = (byte) (i & ds7.d4);
         this.h = 4;
     }
 
@@ -415,10 +415,10 @@ public final class zt3 implements dx3 {
         if (this.g == 7) {
             this.f.getClass();
             if (this.r) {
-                v7c v7cVar = this.f;
-                dr4 dr4Var = this.l;
-                dr4Var.getClass();
-                v7cVar.g(dr4Var);
+                u7c u7cVar = this.f;
+                cr4 cr4Var = this.l;
+                cr4Var.getClass();
+                u7cVar.g(cr4Var);
                 this.r = false;
             }
             long j = this.s;
@@ -447,12 +447,12 @@ public final class zt3 implements dx3 {
     }
 
     @Override // dx3
-    public final void h(ha4 ha4Var, jcc jccVar) {
-        jccVar.a();
-        jccVar.b();
-        this.e = jccVar.e;
-        jccVar.b();
-        this.f = ha4Var.e0(jccVar.d, 1);
+    public final void h(ga4 ga4Var, icc iccVar) {
+        iccVar.a();
+        iccVar.b();
+        this.e = iccVar.e;
+        iccVar.b();
+        this.f = ga4Var.e0(iccVar.d, 1);
     }
 
     public final void i(au3 au3Var) {
@@ -463,25 +463,25 @@ public final class zt3 implements dx3 {
         }
         String str = au3Var.a;
         if (str == null) {
-            dr4 dr4Var = this.l;
-            str = dr4Var != null ? dr4Var.t : null;
+            cr4 cr4Var = this.l;
+            str = cr4Var != null ? cr4Var.t : null;
         }
-        dr4 dr4Var2 = this.l;
-        if (dr4Var2 != null && !this.r && i2 == dr4Var2.N && i == dr4Var2.P && Objects.equals(str, dr4Var2.t)) {
+        cr4 cr4Var2 = this.l;
+        if (cr4Var2 != null && !this.r && i2 == cr4Var2.N && i == cr4Var2.P && Objects.equals(str, cr4Var2.t)) {
             return;
         }
-        dr4 dr4Var3 = this.l;
-        cr4 cr4Var = dr4Var3 == null ? new cr4() : dr4Var3.a();
-        cr4Var.a = this.e;
-        cr4Var.r = jk7.n("video/mp2t");
-        cr4Var.s = jk7.n(str);
-        cr4Var.M = i2;
-        cr4Var.O = i;
-        cr4Var.d = this.c;
-        cr4Var.f = this.d;
-        dr4 dr4Var4 = new dr4(cr4Var);
-        this.l = dr4Var4;
-        this.f.g(dr4Var4);
+        cr4 cr4Var3 = this.l;
+        br4 br4Var = cr4Var3 == null ? new br4() : cr4Var3.a();
+        br4Var.a = this.e;
+        br4Var.r = ik7.n("video/mp2t");
+        br4Var.s = ik7.n(str);
+        br4Var.M = i2;
+        br4Var.O = i;
+        br4Var.d = this.c;
+        br4Var.f = this.d;
+        cr4 cr4Var4 = new cr4(br4Var);
+        this.l = cr4Var4;
+        this.f.g(cr4Var4);
         this.r = false;
     }
 

@@ -8,9 +8,9 @@ import android.view.ViewTreeObserver;
 import android.widget.ListAdapter;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class oq extends qb6 implements qq {
+public final class oq extends pb6 implements qq {
     public CharSequence T;
     public lq U;
     public final Rect V;
@@ -75,7 +75,7 @@ public final class oq extends qb6 implements qq {
         zpVar.setOnDismissListener(new nq(this, gqVar, b2));
     }
 
-    @Override // qb6, qq
+    @Override // pb6, qq
     public final void p(ListAdapter listAdapter) {
         super.p(listAdapter);
         this.U = (lq) listAdapter;
@@ -89,7 +89,7 @@ public final class oq extends qb6 implements qq {
         Rect rect = rqVar.n;
         if (background != null) {
             background.getPadding(rect);
-            i = hpc.a(rqVar) ? rect.right : -rect.left;
+            i = gpc.a(rqVar) ? rect.right : -rect.left;
         } else {
             i = 0;
             rect.right = 0;
@@ -111,6 +111,6 @@ public final class oq extends qb6 implements qq {
         } else {
             r(i2);
         }
-        this.f = hpc.a(rqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
+        this.f = gpc.a(rqVar) ? (((width - paddingRight) - this.e) - this.W) + i : paddingLeft + this.W + i;
     }
 }

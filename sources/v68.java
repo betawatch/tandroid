@@ -1,48 +1,70 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class v68 extends c4 {
-    public static final Parcelable.Creator<v68> CREATOR = new egd((byte) 9);
-    public boolean a;
-    public boolean b;
-    public ce1 c;
-    public boolean d;
-    public upa e;
-    public ArrayList f;
-    public d88 h;
-    public k8c n;
-    public boolean r;
-    public String s;
-    public Bundle w;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class v68 implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p b;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        boolean z = this.a;
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(z ? 1 : 0);
-        boolean z2 = this.b;
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(z2 ? 1 : 0);
-        w4f.k(parcel, 3, this.c, i);
-        boolean z3 = this.d;
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(z3 ? 1 : 0);
-        w4f.k(parcel, 5, this.e, i);
-        w4f.h(parcel, 6, this.f);
-        w4f.k(parcel, 7, this.h, i);
-        w4f.k(parcel, 8, this.n, i);
-        boolean z4 = this.r;
-        w4f.q(parcel, 9, 4);
-        parcel.writeInt(z4 ? 1 : 0);
-        w4f.l(parcel, 10, this.s);
-        w4f.b(parcel, 11, this.w);
-        w4f.s(parcel, r);
+    public /* synthetic */ v68(p pVar, byte b) {
+        this.a = b;
+        this.b = pVar;
+    }
+
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        final byte b2 = 0;
+        final p pVar = this.b;
+        switch (b) {
+            case 0:
+                ol.d3(new Runnable() { // from class: d78
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b3 = b2;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b3) {
+                            case 0:
+                                pVar2.q0(tLObject2);
+                                break;
+                            default:
+                                pVar2.s0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
+            case 1:
+                ol.d3(new b78(pVar, tL_error, tLObject, b2));
+                break;
+            case 2:
+                ol.d3(new c78(pVar, tL_error, b2));
+                break;
+            default:
+                final byte b3 = 1;
+                ol.d3(new Runnable() { // from class: d78
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        byte b32 = b3;
+                        TLObject tLObject2 = tLObject;
+                        p pVar2 = pVar;
+                        switch (b32) {
+                            case 0:
+                                pVar2.q0(tLObject2);
+                                break;
+                            default:
+                                pVar2.s0(tLObject2);
+                                break;
+                        }
+                    }
+                });
+                break;
+        }
     }
 }

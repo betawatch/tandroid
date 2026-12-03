@@ -7,7 +7,7 @@ import org.telegram.messenger.MediaController;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class fs extends BroadcastReceiver {
     public final /* synthetic */ byte a;
@@ -27,11 +27,11 @@ public final class fs extends BroadcastReceiver {
                 boolean p = a.p();
                 for (int i = 0; i < 4; i++) {
                     ConnectionsManager.getInstance(i).checkConnection();
-                    qe4.K.c(new xgc((byte) 17, qe4.H(i), p));
+                    pe4.K.c(new wgc((byte) 17, pe4.H(i), p));
                 }
                 break;
             case 1:
-                gc6.h(intent);
+                fc6.h(intent);
                 break;
             case 2:
                 if ("android.media.AUDIO_BECOMING_NOISY".equals(intent.getAction())) {
@@ -42,18 +42,18 @@ public final class fs extends BroadcastReceiver {
             default:
                 if (intent.getAction().equals("android.intent.action.SCREEN_OFF")) {
                     if (d21.a) {
-                        ve4.b("screen off");
+                        ue4.b("screen off");
                     }
-                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(true, true);
+                    ConnectionsManager.getInstance(xgc.t0).setAppPaused(true, true);
                     a.w = false;
                 } else if (intent.getAction().equals("android.intent.action.SCREEN_ON")) {
                     if (d21.a) {
-                        ve4.b("screen on");
+                        ue4.b("screen on");
                     }
-                    ConnectionsManager.getInstance(ygc.t0).setAppPaused(false, true);
+                    ConnectionsManager.getInstance(xgc.t0).setAppPaused(false, true);
                     a.w = true;
                 }
-                es7.e().k(es7.N4, new Object[0]);
+                ds7.e().k(ds7.N4, new Object[0]);
                 break;
         }
     }

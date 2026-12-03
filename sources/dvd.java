@@ -1,90 +1,13 @@
 // default package
 
-import java.security.AccessController;
-import java.security.PrivilegedActionException;
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dvd extends lcf {
-    public static final Unsafe a;
-    public static final long b;
-    public static final long c;
-    public static final long d;
-    public static final long e;
-    public static final long f;
+public final class dvd {
+    public static final dvd c = new dvd();
+    public volatile Thread a;
+    public volatile dvd b;
 
-    static {
-        Unsafe unsafe;
-        try {
-            try {
-                unsafe = Unsafe.getUnsafe();
-            } catch (SecurityException unused) {
-                unsafe = (Unsafe) AccessController.doPrivileged(new r2((byte) 2));
-            }
-            try {
-                c = unsafe.objectFieldOffset(kvd.class.getDeclaredField("c"));
-                b = unsafe.objectFieldOffset(kvd.class.getDeclaredField("b"));
-                d = unsafe.objectFieldOffset(kvd.class.getDeclaredField("a"));
-                e = unsafe.objectFieldOffset(evd.class.getDeclaredField("a"));
-                f = unsafe.objectFieldOffset(evd.class.getDeclaredField("b"));
-                a = unsafe;
-            } catch (NoSuchFieldException e2) {
-                knb.h(e2);
-            }
-        } catch (PrivilegedActionException e3) {
-            rkc.f("Could not initialize intrinsics", e3.getCause());
-        }
-    }
-
-    @Override // lcf
-    public final wud a(c0e c0eVar) {
-        wud wudVar;
-        wud wudVar2 = wud.d;
-        do {
-            wudVar = c0eVar.b;
-            if (wudVar2 == wudVar) {
-                break;
-            }
-        } while (!e(c0eVar, wudVar, wudVar2));
-        return wudVar;
-    }
-
-    @Override // lcf
-    public final evd b(c0e c0eVar) {
-        evd evdVar;
-        evd evdVar2 = evd.c;
-        do {
-            evdVar = c0eVar.c;
-            if (evdVar2 == evdVar) {
-                break;
-            }
-        } while (!g(c0eVar, evdVar, evdVar2));
-        return evdVar;
-    }
-
-    @Override // lcf
-    public final void c(evd evdVar, evd evdVar2) {
-        a.putObject(evdVar, f, evdVar2);
-    }
-
-    @Override // lcf
-    public final void d(evd evdVar, Thread thread) {
-        a.putObject(evdVar, e, thread);
-    }
-
-    @Override // lcf
-    public final boolean e(c0e c0eVar, wud wudVar, wud wudVar2) {
-        return pcf.a(a, c0eVar, b, wudVar, wudVar2);
-    }
-
-    @Override // lcf
-    public final boolean f(kvd kvdVar, Object obj, Object obj2) {
-        return pcf.a(a, kvdVar, d, obj, obj2);
-    }
-
-    @Override // lcf
-    public final boolean g(kvd kvdVar, evd evdVar, evd evdVar2) {
-        return pcf.a(a, kvdVar, c, evdVar, evdVar2);
+    public dvd() {
+        jvd.h.d(this, Thread.currentThread());
     }
 }

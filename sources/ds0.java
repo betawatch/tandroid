@@ -11,13 +11,13 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ds0 extends FrameLayout {
-    public final t8b E;
+    public final s8b E;
     public final t8 F;
     public final a61 G;
-    public final iy5 H;
+    public final hy5 H;
     public boolean I;
     public boolean J;
     public final as0 K;
@@ -33,36 +33,36 @@ public final class ds0 extends FrameLayout {
     public int U;
     public int V;
     public final Rect W;
-    public kbb a;
-    public final /* synthetic */ qla a0;
+    public jbb a;
+    public final /* synthetic */ pla a0;
     public boolean b;
     public float c;
     public int d;
     public int e;
     public final vr0 f;
-    public final ofc h;
+    public final nfc h;
     public final yd3 n;
-    public final nna r;
+    public final mna r;
     public final xr0 s;
     public final yr0 w;
     public final cs0 x;
     public final zr0 y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ds0(qla qlaVar, Context context) {
+    public ds0(pla plaVar, Context context) {
         super(context);
-        this.a0 = qlaVar;
-        this.d = Utilities.j(mka.p1, 6, 2);
-        this.e = Utilities.j(mka.p1, 6, 2);
+        this.a0 = plaVar;
+        this.d = Utilities.j(lka.p1, 6, 2);
+        this.e = Utilities.j(lka.p1, 6, 2);
         byte b = 0;
         this.I = false;
         this.J = false;
         this.W = new Rect();
-        ofc ofcVar = new ofc();
-        this.h = ofcVar;
+        nfc nfcVar = new nfc();
+        this.h = nfcVar;
         byte b2 = 1;
-        ofcVar.O = new ur0(this, b2);
-        ofcVar.x1(this.d);
+        nfcVar.O = new ur0(this, b2);
+        nfcVar.x1(this.d);
         yd3 yd3Var = new yd3();
         this.n = yd3Var;
         yd3Var.n(280L);
@@ -76,83 +76,83 @@ public final class ds0 extends FrameLayout {
         vr0Var.setItemAnimator(null);
         vr0Var.setClipToPadding(false);
         vr0Var.setSectionsType(2);
-        vr0Var.setLayoutManager(ofcVar);
-        addView(vr0Var, tye.c(-1.0f, -1));
+        vr0Var.setLayoutManager(nfcVar);
+        addView(vr0Var, sye.c(-1.0f, -1));
         vr0Var.i(new wr0(this, b));
         vr0Var.setOnItemClickListener(new u(this, (byte) 7));
         vr0Var.setOnItemLongClickListener(new ah0(this, (byte) 11));
-        nna nnaVar = new nna(context, null);
-        this.r = nnaVar;
+        mna mnaVar = new mna(context, null);
+        this.r = mnaVar;
         xr0 xr0Var = new xr0(this, b);
         this.s = xr0Var;
-        nnaVar.setLayoutManager(xr0Var);
-        nnaVar.i(new wr0(this, b2));
+        mnaVar.setLayoutManager(xr0Var);
+        mnaVar.i(new wr0(this, b2));
         xr0Var.x1(this.e);
-        nnaVar.setVisibility(8);
-        addView(nnaVar, tye.c(-1.0f, -1));
+        mnaVar.setVisibility(8);
+        addView(mnaVar, sye.c(-1.0f, -1));
         yr0 yr0Var = new yr0(this, context);
         this.w = yr0Var;
         vr0Var.setAdapter(yr0Var);
         cs0 cs0Var = new cs0(this, getContext());
         yr0Var.f = cs0Var;
         this.x = cs0Var;
-        nnaVar.setAdapter(cs0Var);
+        mnaVar.setAdapter(cs0Var);
         zr0 zr0Var = new zr0(this, context);
         this.y = zr0Var;
         zr0Var.x = false;
-        t8b t8bVar = new t8b(context, zr0Var, 1, null);
-        this.E = t8bVar;
-        t8bVar.setVisibility(8);
-        t8bVar.setAnimateLayoutChange(true);
-        addView(t8bVar, tye.c(-1.0f, -1));
-        t8bVar.setOnTouchListener(new p8((byte) 18));
-        t8bVar.e(true, false);
-        t8bVar.b.setVisibility(8);
-        t8bVar.d.setText(pf6.M0(2131746412, null));
-        t8bVar.e.setText(pf6.G(zg7.s1(qlaVar.b).l4.B2.f(), "ProfileBotPreviewEmptyText", new Object[0]));
-        String M0 = pf6.M0(2131746416, null);
-        a61 a61Var = t8bVar.f;
+        s8b s8bVar = new s8b(context, zr0Var, 1, null);
+        this.E = s8bVar;
+        s8bVar.setVisibility(8);
+        s8bVar.setAnimateLayoutChange(true);
+        addView(s8bVar, sye.c(-1.0f, -1));
+        s8bVar.setOnTouchListener(new p8((byte) 18));
+        s8bVar.e(true, false);
+        s8bVar.b.setVisibility(8);
+        s8bVar.d.setText(of6.M0(2131746412, null));
+        s8bVar.e.setText(of6.G(yg7.s1(plaVar.b).l4.C2.f(), "ProfileBotPreviewEmptyText", new Object[0]));
+        String M0 = of6.M0(2131746416, null);
+        a61 a61Var = s8bVar.f;
         a61Var.i(M0, false, true);
         a61Var.setVisibility(0);
         a61Var.setOnClickListener(new tr0(this, b));
         t8 t8Var = new t8(this, context);
         this.F = t8Var;
-        int i = xtb.y6;
-        stb stbVar = qlaVar.c;
-        vub.X(t8Var, i, stbVar);
-        t8Var.setText(pf6.M0(2131746417, null));
+        int i = wtb.y6;
+        rtb rtbVar = plaVar.c;
+        uub.X(t8Var, i, rtbVar);
+        t8Var.setText(of6.M0(2131746417, null));
         t8Var.setTextSize(1, 14.0f);
         t8Var.setTextAlignment(4);
         t8Var.setGravity(17);
         t8Var.setTypeface(ol.o());
-        LinearLayout.LayoutParams t = tye.t(es7.u2, -2, 17, 0, 17, 0, 12);
-        lub lubVar = t8bVar.a;
-        lubVar.addView(t8Var, t);
-        a61 a61Var2 = new a61(stbVar, context, false);
+        LinearLayout.LayoutParams t = sye.t(ds7.u2, -2, 17, 0, 17, 0, 12);
+        kub kubVar = s8bVar.a;
+        kubVar.addView(t8Var, t);
+        a61 a61Var2 = new a61(rtbVar, context, false);
         this.G = a61Var2;
         a61Var2.setMinWidth(ol.M(200.0f));
-        lubVar.addView(a61Var2, tye.r(-2, 44, 17));
-        t8bVar.addView(zr0Var, 0, tye.c(-1.0f, -1));
-        vr0Var.setEmptyView(t8bVar);
+        kubVar.addView(a61Var2, sye.r(-2, 44, 17));
+        s8bVar.addView(zr0Var, 0, sye.c(-1.0f, -1));
+        vr0Var.setEmptyView(s8bVar);
         vr0Var.X1 = true;
         vr0Var.Y1 = false;
-        iy5 iy5Var = new iy5(new p20(this, b2));
-        this.H = iy5Var;
-        iy5Var.h(vr0Var);
-        as0 as0Var = new as0(context, stbVar);
+        hy5 hy5Var = new hy5(new p20(this, b2));
+        this.H = hy5Var;
+        hy5Var.h(vr0Var);
+        as0 as0Var = new as0(context, rtbVar);
         this.K = as0Var;
-        addView(as0Var, tye.e(-1, -2, 48));
+        addView(as0Var, sye.e(-1, -2, 48));
     }
 
     public final void a() {
         if (this.b) {
             float f = this.c;
-            nna nnaVar = this.r;
+            mna mnaVar = this.r;
             vr0 vr0Var = this.f;
             if (f != 1.0f) {
                 if (f == 0.0f) {
                     this.b = false;
-                    nnaVar.setVisibility(8);
+                    mnaVar.setVisibility(8);
                     vr0Var.invalidate();
                     return;
                 }
@@ -170,13 +170,13 @@ public final class ds0 extends FrameLayout {
             int i = this.e;
             this.d = i;
             this.a0.E = i;
-            mka.E(i);
+            lka.E(i);
             yr0 yr0Var = this.w;
             int b2 = yr0Var.b();
-            nnaVar.setVisibility(8);
+            mnaVar.setVisibility(8);
             int i2 = this.d;
-            ofc ofcVar = this.h;
-            ofcVar.x1(i2);
+            nfc nfcVar = this.h;
+            nfcVar.x1(i2);
             vr0Var.c0();
             vr0Var.invalidate();
             if (yr0Var.b() == b2) {
@@ -190,7 +190,7 @@ public final class ds0 extends FrameLayout {
                 if (m != null) {
                     this.U = m.getTop();
                 }
-                ofcVar.g1(this.T, (-vr0Var.getPaddingTop()) + this.U);
+                nfcVar.g1(this.T, (-vr0Var.getPaddingTop()) + this.U);
             }
         }
     }
@@ -208,20 +208,20 @@ public final class ds0 extends FrameLayout {
         if (j == this.d || this.I) {
             return;
         }
-        nna nnaVar = this.r;
-        nnaVar.setVisibility(0);
-        nnaVar.setAdapter(this.x);
-        nnaVar.setPadding(nnaVar.getPaddingLeft(), 0, nnaVar.getPaddingRight(), this.K.getMeasuredHeight() + ol.M(42.0f));
+        mna mnaVar = this.r;
+        mnaVar.setVisibility(0);
+        mnaVar.setAdapter(this.x);
+        mnaVar.setPadding(mnaVar.getPaddingLeft(), 0, mnaVar.getPaddingRight(), this.K.getMeasuredHeight() + ol.M(42.0f));
         xr0 xr0Var = this.s;
         xr0Var.x1(j);
-        nnaVar.c0();
+        mnaVar.c0();
         xr0Var.O = new ur0(this, (byte) 0);
         ol.W3(this.f);
         this.b = true;
         this.c = 0.0f;
         int i2 = this.T;
         if (i2 >= 0) {
-            xr0Var.g1(i2, this.U - nnaVar.getPaddingTop());
+            xr0Var.g1(i2, this.U - mnaVar.getPaddingTop());
         }
     }
 
@@ -237,23 +237,23 @@ public final class ds0 extends FrameLayout {
         int i;
         String M0;
         int i2 = this.a0.b;
-        kbb kbbVar = this.a;
-        int size = kbbVar == null ? 0 : kbbVar.i.size();
-        kbb kbbVar2 = this.a;
+        jbb jbbVar = this.a;
+        int size = jbbVar == null ? 0 : jbbVar.i.size();
+        jbb jbbVar2 = this.a;
         byte b = 1;
-        boolean z = kbbVar2 == null || TextUtils.isEmpty(kbbVar2.E);
+        boolean z = jbbVar2 == null || TextUtils.isEmpty(jbbVar2.E);
         int i3 = size > 0 ? 0 : 8;
         as0 as0Var = this.K;
         as0Var.setVisibility(i3);
-        String M02 = z ? pf6.M0(2131746409, null) : pf6.a0(null, null, 2131746408, p9c.E0(this.a.E, null, null));
-        String M03 = pf6.M0(2131746431, null);
+        String M02 = z ? of6.M0(2131746409, null) : of6.a0(null, null, 2131746408, o9c.E0(this.a.E, null, null));
+        String M03 = of6.M0(2131746431, null);
         e00 e00Var = new e00(this, (byte) 25);
         if (z) {
             i = 2131746411;
         } else {
             if (size > 0) {
                 M0 = null;
-                xgc xgcVar = (!z || size <= 0) ? new xgc((byte) 4, this, z) : null;
+                wgc wgcVar = (!z || size <= 0) ? new wgc((byte) 4, this, z) : null;
                 a61 a61Var = (a61) as0Var.e;
                 ((TextView) as0Var.b).setText(M02);
                 ub ubVar = (ub) as0Var.c;
@@ -267,32 +267,32 @@ public final class ds0 extends FrameLayout {
                     t8Var.setVisibility(0);
                     a61Var.setVisibility(0);
                     a61Var.i(M0, false, true);
-                    a61Var.setOnClickListener(new k1(xgcVar, (byte) 20));
+                    a61Var.setOnClickListener(new k1(wgcVar, (byte) 20));
                 }
                 t8 t8Var2 = this.F;
                 a61 a61Var2 = this.G;
-                t8b t8bVar = this.E;
+                s8b s8bVar = this.E;
                 if (z) {
-                    t8bVar.d.setVisibility(8);
-                    t8bVar.e.setText(pf6.a0(null, null, 2131746408, p9c.E0(this.a.E, null, null)));
-                    t8bVar.f.i(pf6.M0(2131746416, null), false, true);
+                    s8bVar.d.setVisibility(8);
+                    s8bVar.e.setText(of6.a0(null, null, 2131746408, o9c.E0(this.a.E, null, null)));
+                    s8bVar.f.i(of6.M0(2131746416, null), false, true);
                     t8Var2.setVisibility(0);
                     a61Var2.setVisibility(0);
-                    a61Var2.i(pf6.M0(2131746410, null), false, true);
+                    a61Var2.i(of6.M0(2131746410, null), false, true);
                     a61Var2.setOnClickListener(new tr0(this, b));
                 } else {
-                    t8bVar.d.setVisibility(0);
-                    t8bVar.d.setText(pf6.M0(2131746412, null));
-                    t8bVar.e.setText(pf6.G(zg7.s1(i2).l4.B2.f(), "ProfileBotPreviewEmptyText", new Object[0]));
-                    t8bVar.f.i(pf6.M0(2131746416, null), false, true);
+                    s8bVar.d.setVisibility(0);
+                    s8bVar.d.setText(of6.M0(2131746412, null));
+                    s8bVar.e.setText(of6.G(yg7.s1(i2).l4.C2.f(), "ProfileBotPreviewEmptyText", new Object[0]));
+                    s8bVar.f.i(of6.M0(2131746416, null), false, true);
                     t8Var2.setVisibility(8);
                     a61Var2.setVisibility(8);
                 }
-                t8bVar.f.setVisibility(this.w.b() >= zg7.s1(i2).l4.B2.f() ? 8 : 0);
+                s8bVar.f.setVisibility(this.w.b() >= yg7.s1(i2).l4.C2.f() ? 8 : 0);
             }
             i = 2131746410;
         }
-        M0 = pf6.M0(i, null);
+        M0 = of6.M0(i, null);
         if (z) {
         }
         a61 a61Var3 = (a61) as0Var.e;
@@ -305,10 +305,10 @@ public final class ds0 extends FrameLayout {
         }
         t8 t8Var22 = this.F;
         a61 a61Var22 = this.G;
-        t8b t8bVar2 = this.E;
+        s8b s8bVar2 = this.E;
         if (z) {
         }
-        t8bVar2.f.setVisibility(this.w.b() >= zg7.s1(i2).l4.B2.f() ? 8 : 0);
+        s8bVar2.f.setVisibility(this.w.b() >= yg7.s1(i2).l4.C2.f() ? 8 : 0);
     }
 
     @Override // android.view.ViewGroup
@@ -326,21 +326,21 @@ public final class ds0 extends FrameLayout {
         vr0Var.setPadding(vr0Var.getPaddingLeft(), vr0Var.f3, vr0Var.getPaddingRight(), this.K.getMeasuredHeight() + ol.M(42.0f));
     }
 
-    public void setList(kbb kbbVar) {
-        if (this.a != kbbVar) {
+    public void setList(jbb jbbVar) {
+        if (this.a != jbbVar) {
             this.I = false;
             this.J = false;
             this.d = this.a0.E;
         }
-        this.a = kbbVar;
+        this.a = jbbVar;
         yr0 yr0Var = this.w;
-        yr0Var.e = kbbVar;
+        yr0Var.e = jbbVar;
         if (yr0Var != yr0Var.s.x) {
             yr0Var.M();
         }
         yr0Var.f();
         cs0 cs0Var = this.x;
-        cs0Var.e = kbbVar;
+        cs0Var.e = jbbVar;
         if (cs0Var != cs0Var.s.x) {
             cs0Var.M();
         }

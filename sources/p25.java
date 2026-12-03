@@ -1,18 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class p25 {
-    public static final p25 c = new p25(false, Float.POSITIVE_INFINITY);
-    public final float a;
-    public final boolean b;
+    public final o25 a;
+    public final o25 b;
+    public float c;
+    public float d;
 
-    public p25(boolean z, float f) {
-        if (Float.isNaN(f) || f < 0.0f) {
-            of6.i("distance must be >= 0");
-            throw null;
-        }
-        this.a = f;
-        this.b = z;
+    static {
+        o25 o25Var = o25.c;
+    }
+
+    public p25(o25 o25Var, o25 o25Var2) {
+        this.a = o25Var;
+        this.b = o25Var2;
     }
 }

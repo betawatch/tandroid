@@ -1,19 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class due implements xv7 {
-    public static final due a = new due();
+import java.util.concurrent.Future;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class due {
+    public static Object a(Future future) {
+        Object obj;
+        boolean z = false;
+        if (!future.isDone()) {
+            jnb.g(a6f.a("Future was expected to be done: %s", future));
+            return null;
+        }
+        while (true) {
+            try {
+                obj = future.get();
+                break;
+            } catch (InterruptedException unused) {
+                z = true;
+            } catch (Throwable th) {
+                if (z) {
+                    Thread.currentThread().interrupt();
+                }
+                throw th;
+            }
+        }
+        if (z) {
+            Thread.currentThread().interrupt();
+        }
+        return obj;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public static vr5 b(RuntimeException runtimeException) {
+        vr5 vr5Var = new vr5();
+        vr5Var.m(runtimeException);
+        return vr5Var;
+    }
+
+    public static wr5 c(Object obj) {
+        return obj == null ? wr5.b : new wr5(obj);
     }
 }

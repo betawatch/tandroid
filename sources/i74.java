@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class i74 implements ky9 {
-    public final dr4 a;
+public final class i74 implements jy9 {
+    public final cr4 a;
     public long[] c;
     public boolean d;
     public j74 e;
@@ -12,14 +12,14 @@ public final class i74 implements ky9 {
     public final aj2 b = new aj2((byte) 27);
     public long n = -9223372036854775807L;
 
-    public i74(j74 j74Var, dr4 dr4Var, boolean z) {
-        this.a = dr4Var;
+    public i74(j74 j74Var, cr4 cr4Var, boolean z) {
+        this.a = cr4Var;
         this.e = j74Var;
         this.c = j74Var.b;
         b(j74Var, z);
     }
 
-    @Override // ky9
+    @Override // jy9
     public final int a() {
         return 0;
     }
@@ -35,10 +35,10 @@ public final class i74 implements ky9 {
         long j3 = this.n;
         if (j3 == -9223372036854775807L) {
             if (j2 != -9223372036854775807L) {
-                this.h = hic.b(jArr, j2, false);
+                this.h = gic.b(jArr, j2, false);
             }
         } else {
-            int b = hic.b(jArr, j3, true);
+            int b = gic.b(jArr, j3, true);
             this.h = b;
             if (this.d && b == this.c.length) {
                 j = j3;
@@ -47,21 +47,21 @@ public final class i74 implements ky9 {
         }
     }
 
-    @Override // ky9
+    @Override // jy9
     public final boolean i() {
         return true;
     }
 
-    @Override // ky9
+    @Override // jy9
     public final int m(long j) {
-        int max = Math.max(this.h, hic.b(this.c, j, true));
+        int max = Math.max(this.h, gic.b(this.c, j, true));
         int i = max - this.h;
         this.h = max;
         return i;
     }
 
-    @Override // ky9
-    public final int p(em4 em4Var, rb3 rb3Var, int i) {
+    @Override // jy9
+    public final int p(dm4 dm4Var, rb3 rb3Var, int i) {
         int i2 = this.h;
         boolean z = i2 == this.c.length;
         if (z && !this.d) {
@@ -69,7 +69,7 @@ public final class i74 implements ky9 {
             return -4;
         }
         if ((i & 2) != 0 || !this.f) {
-            em4Var.c = this.a;
+            dm4Var.c = this.a;
             this.f = true;
             return -5;
         }
@@ -89,7 +89,7 @@ public final class i74 implements ky9 {
         return -4;
     }
 
-    @Override // ky9
+    @Override // jy9
     public final void g() {
     }
 }

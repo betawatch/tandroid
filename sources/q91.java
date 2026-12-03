@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.WallpapersListActivity;
 import org.telegram.ui.p;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class q91 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -50,13 +50,13 @@ public final /* synthetic */ class q91 implements RequestDelegate {
                 }
                 break;
             case 1:
-                ol.d3(new de7(obj, (Object) tLObject, z, (byte) 10));
+                ol.d3(new ce7(obj, (Object) tLObject, z, (byte) 10));
                 break;
             case 2:
                 ua2 ua2Var = (ua2) obj;
                 if (tLObject instanceof TLRPC.Updates) {
                     ua2Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    ol.d3(new xgc(b2, ua2Var, z));
+                    ol.d3(new wgc(b2, ua2Var, z));
                     break;
                 } else {
                     ol.d3(new pa2(ua2Var, (byte) 3));
@@ -66,55 +66,55 @@ public final /* synthetic */ class q91 implements RequestDelegate {
                 ol.d3(new sg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 4:
-                ol.d3(new de7(obj, (Object) tLObject, z, (byte) 21));
+                ol.d3(new ce7(obj, (Object) tLObject, z, (byte) 21));
                 break;
             case 5:
                 ol.d3(new sg(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 21));
                 break;
             case 6:
-                zg7 zg7Var = (zg7) obj;
+                yg7 yg7Var = (yg7) obj;
                 if (tL_error == null) {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     if (z) {
                         for (int i = 0; i < updates.updates.size(); i++) {
                             TLRPC.Update update = updates.updates.get(i);
                             if ((update instanceof TL_update.TL_updateMessagePoll) && (poll = ((TL_update.TL_updateMessagePoll) update).poll) != null && !poll.closed) {
-                                zg7Var.D0 = System.currentTimeMillis() - 4000;
+                                yg7Var.D0 = System.currentTimeMillis() - 4000;
                             }
                         }
                     }
-                    zg7Var.X3(updates, false);
+                    yg7Var.X3(updates, false);
                     break;
                 }
                 break;
             case 7:
-                ol.d3(new qf7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 7));
+                ol.d3(new pf7(obj, (Object) tL_error, (Object) tLObject, this.b, (byte) 7));
                 break;
             case 8:
                 p pVar = (p) obj;
                 pVar.getClass();
-                ol.d3(new qf7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
+                ol.d3(new pf7((Object) pVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 9));
                 break;
             case 9:
-                ol.d3(new bb8((wb8) obj, tL_error, tLObject, z));
+                ol.d3(new ab8((vb8) obj, tL_error, tLObject, z));
                 break;
             case 10:
-                ke8 ke8Var = (ke8) obj;
+                je8 je8Var = (je8) obj;
                 if (tLObject != null) {
-                    ol.d3(new sv6(ke8Var, tLObject, z, b2));
+                    ol.d3(new rv6(je8Var, tLObject, z, b2));
                     break;
                 }
                 break;
             case 11:
-                pdc pdcVar = (pdc) obj;
-                pdcVar.getClass();
-                ol.d3(new qf7((Object) pdcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
+                odc odcVar = (odc) obj;
+                odcVar.getClass();
+                ol.d3(new pf7((Object) odcVar, (Object) tL_error, (Object) tLObject, this.b, (byte) 19));
                 break;
             case 12:
                 ((VoIPService) obj).lambda$acknowledgeCall$13(z, tLObject, tL_error);
                 break;
             default:
-                ol.d3(new i2d((WallpapersListActivity) obj, tLObject, z, b3));
+                ol.d3(new h2d((WallpapersListActivity) obj, tLObject, z, b3));
                 break;
         }
     }

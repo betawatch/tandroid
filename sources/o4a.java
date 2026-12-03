@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class o4a extends nd0 implements p4a {
-    @Override // p4a
-    public final long a() {
-        return -1L;
-    }
+public interface o4a extends j4a {
+    long a();
 
-    @Override // p4a
-    public final long b() {
-        return 0L;
-    }
+    long b();
 
-    @Override // p4a
-    public final long f(long j) {
-        return 0L;
-    }
+    long f(long j);
 
-    @Override // p4a
-    public final int g() {
-        return -2147483647;
-    }
+    int g();
 }

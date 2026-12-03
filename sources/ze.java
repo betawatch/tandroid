@@ -12,7 +12,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ze implements Runnable {
     public final /* synthetic */ byte a;
@@ -75,7 +75,7 @@ public final /* synthetic */ class ze implements Runnable {
                         wq3Var.g++;
                         wq3Var.c.add(vq3Var);
                         wq3Var.b.put(vq3Var.index, wq3Var.b.get(vq3Var.index, 0) + 1);
-                        if (mm5.b) {
+                        if (lm5.b) {
                             vq3Var.setPriority(1);
                         } else if (vq3Var.getPriority() != 10) {
                             vq3Var.setPriority(10);
@@ -97,12 +97,12 @@ public final /* synthetic */ class ze implements Runnable {
                 }
                 return;
             case 7:
-                es7.e().k(es7.h4, arrayList);
+                ds7.e().k(ds7.h4, arrayList);
                 return;
             case 8:
-                u08.h = arrayList;
-                u08.i = false;
-                es7.e().k(es7.F5, new Object[0]);
+                t08.h = arrayList;
+                t08.i = false;
+                ds7.e().k(ds7.F5, new Object[0]);
                 return;
             default:
                 for (int i3 = 0; i3 < arrayList.size(); i3++) {
@@ -121,7 +121,7 @@ public final /* synthetic */ class ze implements Runnable {
                 try {
                     bitmap.recycle();
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
             i++;

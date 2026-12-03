@@ -2,7 +2,7 @@
 
 import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class hq1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a = 0;
@@ -10,8 +10,8 @@ public final class hq1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public hq1(ed5 ed5Var, me2 me2Var, boolean z) {
-        this.d = ed5Var;
+    public hq1(dd5 dd5Var, me2 me2Var, boolean z) {
+        this.d = dd5Var;
         this.c = me2Var;
         this.b = z;
     }
@@ -38,23 +38,23 @@ public final class hq1 implements ViewTreeObserver.OnPreDrawListener {
                 this.b = true;
                 return bw1Var.O6();
             default:
-                ed5 ed5Var = (ed5) obj2;
-                mc5 mc5Var = ed5Var.F1;
-                mc5Var.getViewTreeObserver().removeOnPreDrawListener(this);
-                ed5Var.e4 = null;
+                dd5 dd5Var = (dd5) obj2;
+                lc5 lc5Var = dd5Var.F1;
+                lc5Var.getViewTreeObserver().removeOnPreDrawListener(this);
+                dd5Var.e4 = null;
                 me2 me2Var = (me2) obj;
-                ed5Var.P3.h(me2Var);
-                if (ed5Var.h2) {
-                    ed5Var.h2 = false;
-                    ed5Var.y0(true);
+                dd5Var.P3.h(me2Var);
+                if (dd5Var.h2) {
+                    dd5Var.h2 = false;
+                    dd5Var.y0(true);
                     if (this.b && me2Var != null) {
-                        mc5Var.z0(0);
+                        lc5Var.z0(0);
                     }
-                    ed5Var.h2 = true;
+                    dd5Var.h2 = true;
                 } else {
-                    ed5Var.y0(true);
+                    dd5Var.y0(true);
                 }
-                ed5Var.b.requestLayout();
+                dd5Var.b.requestLayout();
                 return false;
         }
     }

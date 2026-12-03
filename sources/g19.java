@@ -1,35 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class g19 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m19 b;
+public final class g19 extends or4 {
+    public final /* synthetic */ l19 b;
 
-    public /* synthetic */ g19(m19 m19Var, byte b) {
-        this.a = b;
-        this.b = m19Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public g19(l19 l19Var, j4a j4aVar) {
+        super(j4aVar);
+        this.b = l19Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        m19 m19Var = this.b;
-        switch (b) {
-            case 0:
-                m19Var.e0 = true;
-                break;
-            case 1:
-                m19Var.t();
-                break;
-            default:
-                if (!m19Var.k0) {
-                    tx6 tx6Var = m19Var.J;
-                    tx6Var.getClass();
-                    tx6Var.t(m19Var);
-                    break;
-                }
-                break;
-        }
+    @Override // or4, j4a
+    public final long h() {
+        return this.b.U;
     }
 }

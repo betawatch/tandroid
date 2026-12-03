@@ -10,7 +10,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class y31 extends ClickableSpan {
     public final /* synthetic */ byte a;
@@ -44,13 +44,13 @@ public final class y31 extends ClickableSpan {
                 break;
             case 4:
                 p52 p52Var = (p52) obj;
-                ywc.O0(p52Var.J, p52Var.c, p52Var.getContext());
+                xwc.O0(p52Var.J, p52Var.c, p52Var.getContext());
                 break;
             case 5:
-                qd5 qd5Var = (qd5) obj;
-                nd5 nd5Var = qd5Var.J;
-                if (nd5Var != null && (groupCallMessage = qd5Var.I) != null) {
-                    ((hb5) nd5Var).a(groupCallMessage);
+                pd5 pd5Var = (pd5) obj;
+                md5 md5Var = pd5Var.J;
+                if (md5Var != null && (groupCallMessage = pd5Var.I) != null) {
+                    ((gb5) md5Var).a(groupCallMessage);
                     break;
                 }
                 break;
@@ -58,28 +58,28 @@ public final class y31 extends ClickableSpan {
                 ((ActionBarLayout) ((LaunchActivity) obj).N()).S(new PremiumPreviewFragment(0, "gift"));
                 break;
             case 7:
-                j86 j86Var = ((b86) obj).c;
-                ao0.y0(j86Var.n1, j86Var.H0, j86Var.R1, null);
+                i86 i86Var = ((a86) obj).c;
+                ao0.y0(i86Var.n1, i86Var.H0, i86Var.R1, null);
                 break;
             case 8:
-                ((ek6) obj).p(false);
+                ((dk6) obj).p(false);
                 break;
             case 9:
                 break;
             case 10:
-                ((ehb) obj).S1.T();
+                ((dhb) obj).S1.T();
                 break;
             case 11:
-                k0d k0dVar = (k0d) obj;
-                Activity parentActivity = k0dVar.getParentActivity();
-                i = ((e) k0dVar).currentAccount;
-                ywc.O0(i, k0dVar.getResourceProvider(), parentActivity);
+                j0d j0dVar = (j0d) obj;
+                Activity parentActivity = j0dVar.getParentActivity();
+                i = ((e) j0dVar).currentAccount;
+                xwc.O0(i, j0dVar.getResourceProvider(), parentActivity);
                 break;
             default:
-                z0d z0dVar = (z0d) obj;
-                Activity parentActivity2 = z0dVar.getParentActivity();
-                i2 = ((e) z0dVar).currentAccount;
-                ywc.O0(i2, z0dVar.getResourceProvider(), parentActivity2);
+                y0d y0dVar = (y0d) obj;
+                Activity parentActivity2 = y0dVar.getParentActivity();
+                i2 = ((e) y0dVar).currentAccount;
+                xwc.O0(i2, y0dVar.getResourceProvider(), parentActivity2);
                 break;
         }
     }
@@ -106,7 +106,7 @@ public final class y31 extends ClickableSpan {
                 textPaint.setUnderlineText(false);
                 break;
             case 4:
-                textPaint.setColor(xtb.v0(xtb.Fi, ((p52) obj).c));
+                textPaint.setColor(wtb.v0(wtb.Fi, ((p52) obj).c));
                 textPaint.setUnderlineText(false);
                 break;
             case 5:
@@ -118,10 +118,10 @@ public final class y31 extends ClickableSpan {
             case 7:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                int i = xtb.Xc;
-                j86 j86Var = ((b86) obj).c;
-                int i2 = j86.N2;
-                textPaint.setColor(xtb.v0(i, j86Var.H0));
+                int i = wtb.Xc;
+                i86 i86Var = ((a86) obj).c;
+                int i2 = i86.N2;
+                textPaint.setColor(wtb.v0(i, i86Var.H0));
                 break;
             case 8:
                 super.updateDrawState(textPaint);
@@ -130,7 +130,7 @@ public final class y31 extends ClickableSpan {
             case 9:
                 super.updateDrawState(textPaint);
                 textPaint.setUnderlineText(false);
-                Integer num = ((qq8) obj).l2;
+                Integer num = ((pq8) obj).l2;
                 if (num != null) {
                     textPaint.setColor(num.intValue());
                     break;
@@ -140,11 +140,11 @@ public final class y31 extends ClickableSpan {
                 textPaint.setUnderlineText(false);
                 break;
             case 11:
-                textPaint.setColor(((k0d) obj).getThemedColor(xtb.Fi));
+                textPaint.setColor(((j0d) obj).getThemedColor(wtb.Fi));
                 textPaint.setUnderlineText(false);
                 break;
             default:
-                textPaint.setColor(((z0d) obj).getThemedColor(xtb.Fi));
+                textPaint.setColor(((y0d) obj).getThemedColor(wtb.Fi));
                 textPaint.setUnderlineText(false);
                 break;
         }

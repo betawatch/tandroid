@@ -1,35 +1,52 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class u88 extends fd9 {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ a98 b;
+public final class u88 extends pwb {
+    public final /* synthetic */ byte I = 1;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public u88(a98 a98Var, int i) {
-        this.b = a98Var;
-        this.a = i;
+    public /* synthetic */ u88(Context context, qo5 qo5Var, int i) {
+        super(context, qo5Var, i);
     }
 
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        a98 a98Var = this.b;
-        a98Var.h();
-        if (a98Var.L != null) {
-            if (a98Var.K == null || !a98Var.b()) {
-                return;
-            }
-            a98Var.K.o(false);
-            return;
+    public final /* synthetic */ void b(Canvas canvas) {
+        super.draw(canvas);
+    }
+
+    @Override // android.view.View
+    public final void draw(Canvas canvas) {
+        switch (this.I) {
+            case 0:
+                if (!canvas.isHardwareAccelerated()) {
+                    znc.a(canvas, this, new km7(this, (byte) 11));
+                    break;
+                } else {
+                    super.draw(canvas);
+                    break;
+                }
+            default:
+                super.draw(canvas);
+                break;
         }
-        h98 h98Var = a98Var.q0;
-        t2b t2bVar = this.a ? h98Var.c : h98Var.b;
-        if (t2bVar == null || !a98Var.b()) {
-            return;
+    }
+
+    @Override // pwb, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.I) {
+            case 1:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
         }
-        t2bVar.a();
+        return super.onInterceptTouchEvent(motionEvent);
+    }
+
+    public /* synthetic */ u88(Context context, qo5 qo5Var, int i, long j, rtb rtbVar) {
+        super(context, qo5Var, i, j, rtbVar);
     }
 }

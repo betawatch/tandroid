@@ -13,18 +13,18 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class j54 extends LinearLayout implements ptb {
-    public final stb a;
+public final class j54 extends LinearLayout implements otb {
+    public final rtb a;
     public final FrameLayout[] b;
     public final af0[] c;
     public final FrameLayout[] d;
     public final FrameLayout[] e;
     public final float[] f;
     public final int[] h;
-    public qic n;
-    public cec r;
+    public pic n;
+    public bec r;
     public int s;
     public ValueAnimator w;
     public int x;
@@ -35,7 +35,7 @@ public final class j54 extends LinearLayout implements ptb {
     /* JADX WARN: Type inference failed for: r5v0 */
     /* JADX WARN: Type inference failed for: r5v1, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r5v5 */
-    public j54(Context context, stb stbVar) {
+    public j54(Context context, rtb rtbVar) {
         super(context);
         int i = 3;
         this.b = new FrameLayout[3];
@@ -46,7 +46,7 @@ public final class j54 extends LinearLayout implements ptb {
         this.h = new int[3];
         int i2 = -1;
         this.s = -1;
-        this.a = stbVar;
+        this.a = rtbVar;
         ?? r5 = 0;
         setOrientation(0);
         setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
@@ -55,35 +55,35 @@ public final class j54 extends LinearLayout implements ptb {
         while (i3 < i) {
             FrameLayout frameLayout = new FrameLayout(context);
             frameLayout.setClipChildren(r5);
-            e5f.b(frameLayout, 0.05f, 1.25f);
+            d5f.b(frameLayout, 0.05f, 1.25f);
             frameLayout.setOnClickListener(new w0(this, i3, (byte) 6));
-            addView(frameLayout, tye.p(r5, i2, 1.0f, es7.D1));
+            addView(frameLayout, sye.p(r5, i2, 1.0f, ds7.D1));
             this.b[i3] = frameLayout;
             af0 af0Var = new af0(context);
-            af0Var.setImageDrawable(new l79(y[i3], ol.M(160.0f), ol.M(160.0f)));
-            frameLayout.addView(af0Var, tye.d(es7.p2, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
+            af0Var.setImageDrawable(new k79(y[i3], ol.M(160.0f), ol.M(160.0f)));
+            frameLayout.addView(af0Var, sye.d(ds7.p2, 160.0f, 49, 0.0f, 12.0f, 0.0f, 0.0f));
             this.c[i3] = af0Var;
             FrameLayout frameLayout2 = new FrameLayout(context);
-            TextView b = u6f.b(context, 14.0f, xtb.z6, true, null);
+            TextView b = t6f.b(context, 14.0f, wtb.z6, true, null);
             int[] iArr = E;
-            b.setText(pf6.M0(iArr[i3], null));
+            b.setText(of6.M0(iArr[i3], null));
             b.setSingleLine();
             b.setPadding(ol.M(10.0f), r5, ol.M(10.0f), r5);
-            frameLayout2.addView(b, tye.e(-2, -2, 17));
+            frameLayout2.addView(b, sye.e(-2, -2, 17));
             FrameLayout frameLayout3 = new FrameLayout(context);
             frameLayout3.setPadding(ol.M(10.0f), r5, ol.M(10.0f), r5);
             int M = ol.M(13.0f);
-            int i4 = xtb.Fi;
-            ShapeDrawable b0 = xtb.b0(M, xtb.v0(i4, stbVar));
-            rub M2 = vub.M(i4);
+            int i4 = wtb.Fi;
+            ShapeDrawable b0 = wtb.b0(M, wtb.v0(i4, rtbVar));
+            qub M2 = uub.M(i4);
             frameLayout3.setBackground(b0);
-            vub.j(frameLayout3, b0, M2, null, stbVar);
-            frameLayout2.addView(frameLayout3, tye.e(-2, 26, 17));
-            TextView b2 = u6f.b(context, 14.0f, xtb.g6, true, null);
-            b2.setText(pf6.M0(iArr[i3], null));
+            uub.j(frameLayout3, b0, M2, null, rtbVar);
+            frameLayout2.addView(frameLayout3, sye.e(-2, 26, 17));
+            TextView b2 = t6f.b(context, 14.0f, wtb.g6, true, null);
+            b2.setText(of6.M0(iArr[i3], null));
             b2.setSingleLine();
-            frameLayout3.addView(b2, tye.e(-2, -2, 17));
-            frameLayout.addView(frameLayout2, tye.e(-2, 26, 49));
+            frameLayout3.addView(b2, sye.e(-2, -2, 17));
+            frameLayout.addView(frameLayout2, sye.e(-2, 26, 49));
             this.d[i3] = frameLayout2;
             this.e[i3] = frameLayout3;
             i3++;
@@ -97,9 +97,9 @@ public final class j54 extends LinearLayout implements ptb {
 
     public final void a() {
         for (int i = 0; i < 3; i++) {
-            int i2 = xtb.C6;
-            stb stbVar = this.a;
-            int f = lo2.f(this.f[i], xtb.v0(i2, stbVar), xtb.v0(xtb.Fi, stbVar));
+            int i2 = wtb.C6;
+            rtb rtbVar = this.a;
+            int f = lo2.f(this.f[i], wtb.v0(i2, rtbVar), wtb.v0(wtb.Fi, rtbVar));
             int[] iArr = this.h;
             if (f != iArr[i]) {
                 iArr[i] = f;
@@ -110,9 +110,9 @@ public final class j54 extends LinearLayout implements ptb {
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.C6));
+        hashSet.add(Integer.valueOf(wtb.C6));
     }
 
     /* JADX WARN: Type inference failed for: r9v6, types: [float[], java.io.Serializable] */
@@ -133,7 +133,7 @@ public final class j54 extends LinearLayout implements ptb {
                 float f = i2 != i ? 0.0f : 1.0f;
                 FrameLayout[] frameLayoutArr = this.e;
                 if (z) {
-                    op8.t(frameLayoutArr[i2].animate().scaleX(f).scaleY(f).alpha(f), j63.h, 320L);
+                    np8.t(frameLayoutArr[i2].animate().scaleX(f).scaleY(f).alpha(f), j63.h, 320L);
                 } else {
                     frameLayoutArr[i2].animate().cancel();
                     frameLayoutArr[i2].setScaleX(f);
@@ -160,12 +160,12 @@ public final class j54 extends LinearLayout implements ptb {
                 }
                 a();
             }
-            l79 y2 = this.c[i].getImageReceiver().y();
+            k79 y2 = this.c[i].getImageReceiver().y();
             if (y2 != null) {
-                if (y2.o() > 0.8f) {
-                    y2.O(false, 0.0f);
+                if (y2.p() > 0.8f) {
+                    y2.P(false, 0.0f);
                 }
-                y2.C(true);
+                y2.D(true);
             }
         }
     }
@@ -186,7 +186,7 @@ public final class j54 extends LinearLayout implements ptb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(66.0f) + max, TLObject.FLAG_30));
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         try {
             ValueAnimator valueAnimator = this.w;
@@ -194,7 +194,7 @@ public final class j54 extends LinearLayout implements ptb {
                 a();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 }

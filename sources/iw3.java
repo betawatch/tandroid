@@ -20,9 +20,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ExternalActionActivity;
 import org.telegram.ui.FiltersSetupActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb3, WriteToSocketDelegate, k8, xb9, OnTokenCanceledListener, kj0, dg9, cc9, OnSuccessListener, lw7, b25 {
+public final /* synthetic */ class iw3 implements md, ob9, m7, nic, yb6, b48, sb3, WriteToSocketDelegate, k8, wb9, OnTokenCanceledListener, kj0, cg9, bc9, OnSuccessListener, kw7, a25 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -31,11 +31,11 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
         this.b = obj;
     }
 
-    @Override // c48
-    public final void a(e48 e48Var) {
+    @Override // b48
+    public final void a(d48 d48Var) {
         ExternalActionActivity externalActionActivity = (ExternalActionActivity) this.b;
         ArrayList arrayList = ExternalActionActivity.y;
-        mka.A = false;
+        lka.A = false;
         Intent intent = externalActionActivity.h;
         if (intent != null) {
             externalActionActivity.d(intent, externalActionActivity.n, externalActionActivity.w, true, externalActionActivity.r, externalActionActivity.s ? 1 : 0);
@@ -45,7 +45,7 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
         if (ol.P1()) {
             externalActionActivity.d.e0();
         }
-        es7.e().k(es7.o0, e48Var);
+        ds7.e().k(ds7.o0, d48Var);
     }
 
     @Override // sb3
@@ -53,61 +53,61 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
         ((FfmpegAudioDecoder) this.b).o((SimpleDecoderOutputBuffer) tb3Var);
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
-        sw4 sw4Var = (sw4) this.b;
-        ArrayList arrayList = sw4Var.c0;
-        ArrayList arrayList2 = sw4Var.k0;
-        if (i < 2 || sw4Var.a0 == null || !(view instanceof ow4)) {
+        rw4 rw4Var = (rw4) this.b;
+        ArrayList arrayList = rw4Var.c0;
+        ArrayList arrayList2 = rw4Var.k0;
+        if (i < 2 || rw4Var.a0 == null || !(view instanceof nw4)) {
             return false;
         }
         int i2 = i - 2;
-        if (sw4Var.d0) {
+        if (rw4Var.d0) {
             if (i2 == 0) {
                 return false;
             }
             i2 = i - 3;
-        } else if (sw4Var.e0) {
+        } else if (rw4Var.e0) {
             if (i2 >= 0 && i2 < arrayList.size()) {
                 return false;
             }
             i2 -= arrayList.size();
         }
-        if (i2 < 0 || i2 >= sw4Var.g0.size()) {
+        if (i2 < 0 || i2 >= rw4Var.g0.size()) {
             return false;
         }
-        ls6 ls6Var = (ls6) sw4Var.g0.get(i2);
-        if (!arrayList2.isEmpty() || sw4Var.R) {
+        ks6 ks6Var = (ks6) rw4Var.g0.get(i2);
+        if (!arrayList2.isEmpty() || rw4Var.R) {
             return false;
         }
-        if (arrayList2.contains(ls6Var)) {
-            arrayList2.remove(ls6Var);
+        if (arrayList2.contains(ks6Var)) {
+            arrayList2.remove(ks6Var);
         } else {
-            if (arrayList2.size() + 1 > sw4Var.S) {
-                int i3 = -sw4Var.O;
-                sw4Var.O = i3;
+            if (arrayList2.size() + 1 > rw4Var.S) {
+                int i3 = -rw4Var.O;
+                rw4Var.O = i3;
                 ol.B3(i3, view, null);
                 vx0.E.a();
                 return true;
             }
-            arrayList2.add(ls6Var);
+            arrayList2.add(ks6Var);
         }
-        ol.W3(sw4Var.d);
-        sw4Var.k();
+        ol.W3(rw4Var.d);
+        rw4Var.k();
         return true;
     }
 
     @Override // kj0
     public final long d(long j) {
-        return hic.j((j * r8.e) / 1000000, 0L, ((zm4) this.b).j - 1);
+        return gic.j((j * r8.e) / 1000000, 0L, ((ym4) this.b).j - 1);
     }
 
-    @Override // pb9
+    @Override // ob9
     public final void e() {
         ((hy3) this.b).invalidate();
     }
 
-    @Override // oic
+    @Override // nic
     public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         TLRPC.StickerSet stickerSet;
         float f;
@@ -117,14 +117,14 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
         switch (b) {
             case 4:
                 r34 r34Var = (r34) obj3;
-                cec cecVar = (cec) obj;
+                bec becVar = (bec) obj;
                 View view = (View) obj2;
                 m34 m34Var = r34Var.c;
                 r44 r44Var = r34Var.G;
                 cn0 cn0Var = r44Var.b;
-                Object obj4 = cecVar.H;
+                Object obj4 = becVar.H;
                 if (obj4 instanceof TLRPC.StickerSetCovered) {
-                    k34 k34Var = (k34) cecVar.I;
+                    k34 k34Var = (k34) becVar.I;
                     long j = r34Var.d;
                     TLRPC.StickerSet stickerSet3 = ((TLRPC.StickerSetCovered) obj4).set;
                     long j2 = stickerSet3.id;
@@ -156,13 +156,13 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
                 }
                 int childCount = m34Var.getChildCount();
                 for (int i = 0; i < childCount; i++) {
-                    tr4 tr4Var = (tr4) m34Var.getChildAt(i);
-                    if (tr4Var != view) {
-                        tr4Var.a(false, true);
+                    sr4 sr4Var = (sr4) m34Var.getChildAt(i);
+                    if (sr4Var != view) {
+                        sr4Var.a(false, true);
                     }
                 }
                 if (r34Var.d != 0 && r34Var.f.size() < r34Var.e.count) {
-                    hw6 d0 = hw6.d0(r44Var.d1);
+                    gw6 d0 = gw6.d0(r44Var.d1);
                     TLRPC.StickerSet stickerSet5 = r34Var.e;
                     TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                     tL_inputStickerSetID.id = stickerSet5.id;
@@ -172,11 +172,11 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
                         r34Var.f = n0.documents;
                     }
                 }
-                TLObject tLObject = (TLObject) cecVar.H;
-                sr4 sr4Var = r44Var.M;
+                TLObject tLObject = (TLObject) becVar.H;
+                rr4 rr4Var = r44Var.M;
                 ArrayList arrayList = r34Var.f;
-                r44Var.J(sr4Var, tLObject, stickerSet, (arrayList == null || arrayList.isEmpty()) ? null : (TLRPC.Document) r34Var.f.get(0), true, cn0Var.e > 0.0f);
-                ((tr4) view).a(r34Var.d != 0, true);
+                r44Var.J(rr4Var, tLObject, stickerSet, (arrayList == null || arrayList.isEmpty()) ? null : (TLRPC.Document) r34Var.f.get(0), true, cn0Var.e > 0.0f);
+                ((sr4) view).a(r34Var.d != 0, true);
                 cn0Var.a(r34Var.d != 0, true);
                 r34Var.f();
                 r44Var.W.a();
@@ -189,28 +189,28 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
             default:
                 k54 k54Var = (k54) obj3;
                 View view2 = (View) obj2;
-                if (((cec) obj).d == 1 && k54Var.b != null) {
+                if (((bec) obj).d == 1 && k54Var.b != null) {
                     boolean z = !k54Var.c;
                     k54Var.c = z;
                     np0 np0Var = k54Var.h;
                     if (np0Var != null) {
                         np0Var.a(Boolean.valueOf(z), Boolean.valueOf(k54Var.d), Boolean.valueOf(k54Var.e));
                     }
-                    ((uqb) view2).setChecked(k54Var.c);
+                    ((tqb) view2).setChecked(k54Var.c);
                     k54Var.f.g3.O(true);
                     break;
                 }
                 break;
             case 6:
                 m44 m44Var = (m44) obj3;
-                cec cecVar2 = (cec) obj;
+                bec becVar2 = (bec) obj;
                 View view3 = (View) obj2;
                 m34 m34Var2 = m44Var.c;
                 r44 r44Var2 = m44Var.R;
                 cn0 cn0Var2 = r44Var2.a;
-                Object obj5 = cecVar2.H;
+                Object obj5 = becVar2.H;
                 if (obj5 instanceof TLRPC.StickerSetCovered) {
-                    k34 k34Var2 = (k34) cecVar2.I;
+                    k34 k34Var2 = (k34) becVar2.I;
                     long j5 = m44Var.d;
                     TLRPC.StickerSet stickerSet6 = ((TLRPC.StickerSetCovered) obj5).set;
                     f = 0.0f;
@@ -243,13 +243,13 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
                 }
                 int childCount2 = m34Var2.getChildCount();
                 for (int i2 = 0; i2 < childCount2; i2++) {
-                    tr4 tr4Var2 = (tr4) m34Var2.getChildAt(i2);
-                    if (tr4Var2 != view3) {
-                        tr4Var2.a(false, true);
+                    sr4 sr4Var2 = (sr4) m34Var2.getChildAt(i2);
+                    if (sr4Var2 != view3) {
+                        sr4Var2.a(false, true);
                     }
                 }
                 if (m44Var.d != 0 && m44Var.f.size() < m44Var.e.count) {
-                    hw6 d02 = hw6.d0(r44Var2.d1);
+                    gw6 d02 = gw6.d0(r44Var2.d1);
                     TLRPC.StickerSet stickerSet7 = m44Var.e;
                     TLRPC.TL_inputStickerSetID tL_inputStickerSetID2 = new TLRPC.TL_inputStickerSetID();
                     tL_inputStickerSetID2.id = stickerSet7.id;
@@ -259,11 +259,11 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
                         m44Var.f = n02.documents;
                     }
                 }
-                TLObject tLObject2 = (TLObject) cecVar2.H;
-                sr4 sr4Var2 = r44Var2.O;
+                TLObject tLObject2 = (TLObject) becVar2.H;
+                rr4 rr4Var2 = r44Var2.O;
                 ArrayList arrayList2 = m44Var.f;
-                r44Var2.J(sr4Var2, tLObject2, stickerSet2, (arrayList2 == null || arrayList2.isEmpty()) ? null : (TLRPC.Document) m44Var.f.get(0), false, cn0Var2.e > f);
-                ((tr4) view3).a(m44Var.d != 0, true);
+                r44Var2.J(rr4Var2, tLObject2, stickerSet2, (arrayList2 == null || arrayList2.isEmpty()) ? null : (TLRPC.Document) m44Var.f.get(0), false, cn0Var2.e > f);
+                ((sr4) view3).a(m44Var.d != 0, true);
                 cn0Var2.a(m44Var.d != 0, true);
                 m44Var.f();
                 r44Var2.H0.a();
@@ -275,45 +275,45 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
         }
     }
 
-    @Override // b25
+    @Override // a25
     public final int g() {
-        return xtb.v0(xtb.a7, ((k05) this.b).H0);
+        return wtb.v0(wtb.a7, ((j05) this.b).H0);
     }
 
-    @Override // zb6
+    @Override // yb6
     public final void invoke(Object obj) {
         byte b = this.a;
         Object obj2 = this.b;
         switch (b) {
             case 8:
-                ((hl8) obj).B((kx6) obj2);
+                ((gl8) obj).B((jx6) obj2);
                 break;
             case 9:
-                ((hl8) obj).l((n00) obj2);
+                ((gl8) obj).l((n00) obj2);
                 break;
             case 10:
-                ((hl8) obj).m((a8c) obj2);
+                ((gl8) obj).m((z7c) obj2);
                 break;
             case 11:
-                ((hl8) obj).x((m63) obj2);
+                ((gl8) obj).x((m63) obj2);
                 break;
             case 12:
-                ((hl8) obj).B(((o84) obj2).a.Q);
+                ((gl8) obj).B(((o84) obj2).a.Q);
                 break;
             case 13:
-                ((hl8) obj).L((ak7) obj2);
+                ((gl8) obj).L((zj7) obj2);
                 break;
             default:
-                ((hl8) obj).G((te9) obj2);
+                ((gl8) obj).G((se9) obj2);
                 break;
         }
     }
 
     @Override // k8
     public final void j(KeyEvent keyEvent) {
-        bh4 bh4Var = (bh4) this.b;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && bh4Var.y.isShowing()) {
-            bh4Var.y.d(true);
+        ah4 ah4Var = (ah4) this.b;
+        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && ah4Var.y.isShowing()) {
+            ah4Var.y.d(true);
         }
     }
 
@@ -331,9 +331,9 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) a04Var.b.get(0);
         TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
         if (stickerSet == null || !stickerSet.emojis) {
-            str = "https://" + zg7.s1(o04Var.a).N2 + "/addstickers/" + tL_messages_stickerSet.set.short_name;
+            str = "https://" + yg7.s1(o04Var.a).N2 + "/addstickers/" + tL_messages_stickerSet.set.short_name;
         } else {
-            str = "https://" + zg7.s1(o04Var.a).N2 + "/addemoji/" + tL_messages_stickerSet.set.short_name;
+            str = "https://" + yg7.s1(o04Var.a).N2 + "/addemoji/" + tL_messages_stickerSet.set.short_name;
         }
         String str2 = str;
         if (i != 1) {
@@ -343,7 +343,7 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
                     new b41((FrameLayout) o04Var.b, o04Var.H0).k(false).j();
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             }
@@ -370,14 +370,14 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
                 ((kw3) obj).a.d.p();
                 break;
             case 5:
-                hw6 d0 = hw6.d0(((j44) obj).w.d1);
-                d0.getConnectionsManager().sendRequest(new TLRPC.TL_messages_clearRecentStickers(), new dt6(d0, (byte) 2));
+                gw6 d0 = gw6.d0(((j44) obj).w.d1);
+                d0.getConnectionsManager().sendRequest(new TLRPC.TL_messages_clearRecentStickers(), new ct6(d0, (byte) 2));
                 break;
             case 23:
-                ((fj7) obj).run();
+                ((ej7) obj).run();
                 break;
             default:
-                ((k15) obj).z0();
+                ((j15) obj).z0();
                 break;
         }
     }
@@ -395,23 +395,23 @@ public final /* synthetic */ class iw3 implements md, pb9, m7, oic, zb6, c48, sb
         ((j33) this.b).invoke(obj);
     }
 
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
-        ((qz4) this.b).m1.j(e9dVar);
-        return e9d.b;
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
+        ((pz4) this.b).m1.j(d9dVar);
+        return d9d.b;
     }
 
-    @Override // dg9
-    public final void q(long j, d38 d38Var) {
-        g2e.a(j, d38Var, ((zt4) this.b).K);
+    @Override // cg9
+    public final void q(long j, c38 c38Var) {
+        f2e.a(j, c38Var, ((yt4) this.b).K);
     }
 
     @Override // org.telegram.tgnet.WriteToSocketDelegate
     public final void run() {
-        Utilities.d.c(new cg4((gg4) this.b, (byte) 3));
+        Utilities.d.c(new bg4((fg4) this.b, (byte) 3));
     }
 
-    @Override // xb9
+    @Override // wb9
     public final int run() {
         return ((FiltersSetupActivity) this.b).x;
     }

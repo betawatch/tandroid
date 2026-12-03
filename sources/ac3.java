@@ -2,30 +2,30 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ac3 implements zb6, cc9 {
+public final /* synthetic */ class ac3 implements yb6, bc9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ac3(bk bkVar, int i, il8 il8Var, il8 il8Var2) {
+    public /* synthetic */ ac3(bk bkVar, int i, hl8 hl8Var, hl8 hl8Var2) {
         this.b = bkVar;
         this.a = i;
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
-        q99 q99Var;
-        r99 r99Var = (r99) this.b;
-        if (this.a == 5 || (q99Var = r99Var.h0) == null || !(view instanceof p99)) {
+        p99 p99Var;
+        q99 q99Var = (q99) this.b;
+        if (this.a == 5 || (p99Var = q99Var.h0) == null || !(view instanceof o99)) {
             return false;
         }
-        q99Var.k(r99Var, ((p99) view).e, true, false);
+        p99Var.k(q99Var, ((o99) view).e, true, false);
         return true;
     }
 
-    @Override // zb6
+    @Override // yb6
     public final void invoke(Object obj) {
         bk bkVar = (bk) this.b;
         ck ckVar = (ck) obj;
@@ -34,8 +34,8 @@ public final /* synthetic */ class ac3 implements zb6, cc9 {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ ac3(r99 r99Var, int i) {
-        this.b = r99Var;
+    public /* synthetic */ ac3(q99 q99Var, int i) {
+        this.b = q99Var;
         this.a = i;
     }
 }

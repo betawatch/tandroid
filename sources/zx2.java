@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zx2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,9 +21,9 @@ public final /* synthetic */ class zx2 implements Runnable {
                 break;
             case 1:
                 oy2Var.A.g0(null);
-                p28 p28Var = oy2Var.C;
-                if (p28Var != null) {
-                    p28Var.a();
+                o28 o28Var = oy2Var.C;
+                if (o28Var != null) {
+                    o28Var.a();
                     oy2Var.z.removeView(oy2Var.C);
                     oy2Var.C = null;
                     break;

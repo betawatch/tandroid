@@ -3,7 +3,7 @@
 import org.telegram.ui.o;
 import org.telegram.ui.web.HttpGetFileTask;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ut implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,31 +36,31 @@ public final /* synthetic */ class ut implements Runnable {
                 ((HttpGetFileTask) obj).lambda$doInBackground$0(f);
                 break;
             case 3:
-                kt8 kt8Var = (kt8) obj;
-                kqc kqcVar = kt8Var.c;
-                int i = kqcVar.x;
+                jt8 jt8Var = (jt8) obj;
+                jqc jqcVar = jt8Var.c;
+                int i = jqcVar.x;
                 if (f > 0.0f) {
                     if (i < 2) {
-                        kqcVar.c(i + 1, true);
+                        jqcVar.c(i + 1, true);
                     }
                 } else if (i > 0) {
-                    kqcVar.c(i - 1, true);
+                    jqcVar.c(i - 1, true);
                 }
-                kt8Var.b = false;
+                jt8Var.b = false;
                 break;
             case 4:
-                ow9 ow9Var = ((dw9) obj).a;
-                if (ow9Var.t0 != f) {
-                    ow9Var.t0 = f;
-                    ow9Var.r();
-                    ow9Var.f.requestLayout();
+                nw9 nw9Var = ((cw9) obj).a;
+                if (nw9Var.t0 != f) {
+                    nw9Var.t0 = f;
+                    nw9Var.r();
+                    nw9Var.f.requestLayout();
                     break;
                 }
                 break;
             default:
-                bx9 bx9Var = (bx9) obj;
-                bx9Var.i = f;
-                t84 t84Var = bx9Var.f;
+                ax9 ax9Var = (ax9) obj;
+                ax9Var.i = f;
+                t84 t84Var = ax9Var.f;
                 if (t84Var != null) {
                     t84Var.R(f);
                     break;

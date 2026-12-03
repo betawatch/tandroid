@@ -1,82 +1,20 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
+import java.util.ArrayList;
+import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.ui.Components.Premium.LimitPreviewView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class n0b extends hr2 {
-    public final a61 c;
-    public final Paint d;
-    private final Path e;
-    public final long f;
-    public float h;
+public final class n0b extends ny0 {
+    public ArrayList R1;
+    public LimitPreviewView S1;
 
-    public n0b(a61 a61Var, int i) {
-        super(a61Var);
-        Paint paint = new Paint(1);
-        this.d = paint;
-        Path path = new Path();
-        this.e = path;
-        this.f = System.currentTimeMillis();
-        this.h = 1.0f;
-        this.c = a61Var;
-        ((Paint) this.b).setColor(-1);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setColor(i);
-        path.rewind();
-        path.moveTo(-ol.O(2.91f), ol.O(1.08f));
-        path.lineTo(0.0f, -ol.O(1.08f));
-        path.lineTo(ol.O(2.91f), ol.O(1.08f));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Paint paint = (Paint) this.b;
-        paint.setAlpha((int) (this.h * 255.0f));
-        canvas.drawCircle(getBounds().centerX(), getBounds().centerY(), getBounds().width() / 2.0f, paint);
-        float currentTimeMillis = ((System.currentTimeMillis() - this.f) % 400) / 400.0f;
-        Paint paint2 = this.d;
-        int alpha = paint2.getAlpha();
-        paint2.setAlpha((int) (alpha * this.h));
-        paint2.setStrokeWidth(ol.O(1.33f));
-        canvas.save();
-        dn9.n(cq1.e(1.166f, 2.0f, ol.O(2.16f) * 3.0f), 2.0f, getBounds().centerY(), getBounds().centerX(), canvas);
-        int i = 0;
-        while (i < 4) {
-            float f = i == 0 ? 1.0f - currentTimeMillis : i == 3 ? currentTimeMillis : 1.0f;
-            paint2.setAlpha((int) (f * 255.0f * this.h));
-            canvas.save();
-            float S1 = ol.S1(0.5f, 1.0f, f);
-            canvas.scale(S1, S1);
-            canvas.drawPath(this.e, paint2);
-            canvas.restore();
-            canvas.translate(0.0f, ol.O(3.3260002f) * f);
-            i++;
+    public final void T0(long j) {
+        ArrayList arrayList = this.R1;
+        if (arrayList == null || arrayList.isEmpty()) {
+            return;
         }
-        canvas.restore();
-        paint2.setAlpha(alpha);
-        a61 a61Var = this.c;
-        if (a61Var != null) {
-            a61Var.invalidate();
-        }
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ol.M(18.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ol.M(18.0f);
-    }
-
-    @Override // hr2, android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h = i / 255.0f;
+        this.S1.k((TL_stars.StarGiftUpgradePrice) arrayList.get(0), j, (TL_stars.StarGiftUpgradePrice) z00.g(1, arrayList));
     }
 }

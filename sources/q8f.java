@@ -1,19 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class q8f implements xv7 {
-    public static final q8f a = new q8f();
+import java.util.concurrent.Callable;
 
-    static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final /* synthetic */ class q8f implements Callable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zoa b;
+
+    public /* synthetic */ q8f(zoa zoaVar, byte b) {
+        this.a = b;
+        this.b = zoaVar;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // java.util.concurrent.Callable
+    public final Object call() {
+        switch (this.a) {
         }
-        throw null;
+        return this.b.a();
     }
 }

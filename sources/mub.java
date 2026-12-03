@@ -1,89 +1,162 @@
 // default package
 
 import android.content.Context;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Cells.f;
-import org.telegram.ui.ThemeActivity;
-import org.telegram.ui.f0;
+import android.graphics.Rect;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewParent;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class mub extends f {
-    public final /* synthetic */ byte r3 = 1;
-    public final /* synthetic */ Object s3;
+public final class mub extends lc9 {
+    public final /* synthetic */ byte f3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mub(f0 f0Var, Context context, e eVar, int i, ArrayList arrayList, ArrayList arrayList2) {
-        super(context, eVar, i, arrayList, arrayList2);
-        this.s3 = f0Var;
+    public /* synthetic */ mub(Context context) {
+        super(context);
+        this.f3 = (byte) 12;
     }
 
-    @Override // org.telegram.ui.Cells.f
-    public final void J1(wtb wtbVar) {
-        CharSequence[] charSequenceArr;
-        boolean z;
-        int[] iArr;
-        switch (this.r3) {
+    @Override // lc9
+    public final Integer a1(int i) {
+        switch (this.f3) {
+            case 1:
+                return 0;
+            case 2:
+                return 0;
+            case 5:
+                return 0;
+            case 8:
+                return 0;
+            case 13:
+                return 0;
+            default:
+                return super.a1(i);
+        }
+    }
+
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
             case 0:
-                f0 f0Var = ((f0) this.s3).e.a;
-                ThemeActivity themeActivity = f0Var.e;
-                if (themeActivity.getParentActivity() != null) {
-                    if ((wtbVar.G == null || wtbVar.V) && themeActivity.f != 1) {
-                        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(themeActivity.getParentActivity());
-                        if (wtbVar.b == null) {
-                            charSequenceArr = new CharSequence[]{null, pf6.M0(2131750815, "ExportTheme")};
-                            iArr = new int[]{0, R.drawable.msg_shareout};
-                            z = false;
-                        } else {
-                            TLRPC.TL_theme tL_theme = wtbVar.G;
-                            boolean z2 = tL_theme == null || !tL_theme.isDefault;
-                            String M0 = pf6.M0(2131745174, "ShareFile");
-                            String M02 = pf6.M0(2131750815, "ExportTheme");
-                            TLRPC.TL_theme tL_theme2 = wtbVar.G;
-                            String M03 = (tL_theme2 == null || (!tL_theme2.isDefault && tL_theme2.creator)) ? pf6.M0(2131751292, "Edit") : null;
-                            TLRPC.TL_theme tL_theme3 = wtbVar.G;
-                            boolean z3 = z2;
-                            charSequenceArr = new CharSequence[]{M0, M02, M03, (tL_theme3 == null || !tL_theme3.creator) ? null : pf6.M0(2131743784, "ThemeSetUrl"), z2 ? pf6.M0(2131751555, "Delete") : null};
-                            z = z3;
-                            iArr = new int[]{R.drawable.msg_share, R.drawable.msg_shareout, R.drawable.msg_edit, R.drawable.msg_link, R.drawable.msg_delete};
-                        }
-                        vh vhVar = new vh((Object) f0Var, (Object) wtbVar, (byte) 14);
-                        pd pdVar = alertDialog$Builder.a;
-                        pdVar.Q = charSequenceArr;
-                        pdVar.R = iArr;
-                        pdVar.N = vhVar;
-                        themeActivity.showDialog(pdVar);
-                        if (z) {
-                            pdVar.l(pdVar.O0.size() - 1, xtb.w0(null, xtb.q7, false), xtb.w0(null, xtb.p7, false));
-                            break;
-                        }
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
+                }
+                break;
+            case 6:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent = getParent().getParent();
+                    boolean z = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z = false;
                     }
+                    parent.requestDisallowInterceptTouchEvent(z);
+                }
+                break;
+            case 11:
+                if (getParent() != null && getParent().getParent() != null) {
+                    ViewParent parent2 = getParent().getParent();
+                    boolean z2 = true;
+                    if (!canScrollHorizontally(-1) && !canScrollHorizontally(1)) {
+                        z2 = false;
+                    }
+                    parent2.requestDisallowInterceptTouchEvent(z2);
+                }
+                break;
+            case 14:
+                if (getParent() != null && getParent().getParent() != null) {
+                    getParent().getParent().requestDisallowInterceptTouchEvent(canScrollHorizontally(-1));
                 }
                 break;
         }
+        return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // org.telegram.ui.Cells.f
-    public final void K1() {
-        byte b = this.r3;
-        Object obj = this.s3;
-        switch (b) {
-            case 0:
-                ((f0) obj).e.F0(false);
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final void onMeasure(int i, int i2) {
+        switch (this.f3) {
+            case 4:
+                int size = View.MeasureSpec.getSize(i2);
+                int b = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
+                if (b <= size) {
+                    size = b;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30));
+                break;
+            case 9:
+                int size2 = View.MeasureSpec.getSize(i2);
+                int b2 = (getAdapter().b() * ol.M(50.0f)) + ol.M(4.0f);
+                if (b2 <= size2) {
+                    size2 = b2;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
                 break;
             default:
-                ((ky0) ((sfd) obj).a).w0.run();
+                super.onMeasure(i, i2);
+                break;
+        }
+    }
+
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        switch (this.f3) {
+            case 12:
+                if (motionEvent.getAction() == 0) {
+                    getParent().requestDisallowInterceptTouchEvent(true);
+                }
+                break;
+        }
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.ViewParent
+    public final boolean requestChildRectangleOnScreen(View view, Rect rect, boolean z) {
+        switch (this.f3) {
+            case 3:
+                rect.bottom = ol.M(60.0f) + rect.bottom;
+                break;
+            case 10:
+                rect.bottom = ol.M(60.0f) + rect.bottom;
+                break;
+        }
+        return super.requestChildRectangleOnScreen(view, rect, z);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final boolean requestFocus(int i, Rect rect) {
+        switch (this.f3) {
+            case 7:
+                return false;
+            default:
+                return super.requestFocus(i, rect);
+        }
+    }
+
+    @Override // androidx.recyclerview.widget.RecyclerView
+    public final void v0(View view, View view2) {
+        switch (this.f3) {
+            case 3:
+                if (view instanceof en8) {
+                    super.v0(view, view2);
+                    break;
+                }
+                break;
+            case 10:
+                if (view instanceof en8) {
+                    super.v0(view, view2);
+                    break;
+                }
+                break;
+            default:
+                super.v0(view, view2);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mub(Context context, e eVar, ArrayList arrayList, ArrayList arrayList2, sfd sfdVar) {
-        super(context, eVar, 2, arrayList, arrayList2);
-        this.s3 = sfdVar;
+    public /* synthetic */ mub(Context context, rtb rtbVar, byte b) {
+        super(context, rtbVar);
+        this.f3 = b;
     }
 }

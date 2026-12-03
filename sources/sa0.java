@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class sa0 extends ea4 {
+public final class sa0 extends da4 {
     public final ra0 a;
 
     public sa0(ra0 ra0Var) {
@@ -13,10 +13,10 @@ public final class sa0 extends ea4 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof ea4)) {
+        if (!(obj instanceof da4)) {
             return false;
         }
-        return this.a.equals(((sa0) ((ea4) obj)).a);
+        return this.a.equals(((sa0) ((da4) obj)).a);
     }
 
     public final int hashCode() {

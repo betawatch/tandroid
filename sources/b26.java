@@ -1,64 +1,44 @@
 // default package
 
-import android.widget.FrameLayout;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b26 implements ru3 {
+public final /* synthetic */ class b26 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ FrameLayout b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ psa c;
+    public final /* synthetic */ Object d;
 
-    public /* synthetic */ b26(FrameLayout frameLayout, boolean z, byte b) {
+    public /* synthetic */ b26(psa psaVar, Object obj, int i, byte b) {
         this.a = b;
-        this.b = frameLayout;
-        this.c = z;
+        this.c = psaVar;
+        this.d = obj;
+        this.b = i;
     }
 
-    @Override // ru3
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        boolean z2 = this.c;
-        FrameLayout frameLayout = this.b;
+        int i = this.b;
+        Object obj = this.d;
+        psa psaVar = this.c;
         switch (b) {
             case 0:
-                t26 t26Var = (t26) frameLayout;
-                w08 w08Var = t26Var.p1;
-                if (nvaVar == t26Var.z1) {
-                    t26Var.z1 = null;
-                    if (!z2) {
-                        w08Var.setVisibility(8);
-                    }
-                    w08Var.setMaskProvider(null);
-                    break;
+                s26 s26Var = (s26) psaVar;
+                if (s26Var.U1 == ((g26) obj)) {
+                    s26Var.U1 = null;
                 }
-                break;
-            case 1:
-                t26 t26Var2 = (t26) frameLayout;
-                o26 o26Var = t26Var2.A1;
-                if (nvaVar == t26Var2.G1) {
-                    t26Var2.G1 = null;
-                    if (!z2) {
-                        o26Var.setVisibility(8);
-                        ac8.e(t26Var2.J1).g();
-                        o26Var.getAdapter().f();
-                        break;
-                    }
-                }
+                s26Var.s0(false);
+                s26Var.G0(i);
                 break;
             default:
-                z57 z57Var = (z57) frameLayout;
-                if (!z) {
-                    z57Var.M = null;
-                    z57Var.setVisibility(z2 ? 8 : 0);
-                    if (z57Var.P && z2) {
-                        z57Var.P = false;
-                        z57Var.b.setLayoutManager(z57Var.getNeededLayoutManager());
-                        z57Var.K = true;
-                        z57Var.o(true);
-                        break;
-                    }
+                b28 b28Var = (b28) psaVar;
+                b28Var.i2 = null;
+                if (((boolean[]) obj)[0]) {
+                    b28Var.A0(false);
                 }
+                b28Var.S0(i);
                 break;
         }
     }

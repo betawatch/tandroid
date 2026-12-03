@@ -5,17 +5,17 @@ import android.app.Activity;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ht1 extends r99 {
+public final class ht1 extends q99 {
     public final int[] n1;
     public ValueAnimator o1;
     public boolean p1;
     public final /* synthetic */ bw1 q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ht1(bw1 bw1Var, bw1 bw1Var2, Activity activity, int i, stb stbVar) {
-        super(3, i, stbVar, activity, bw1Var2);
+    public ht1(bw1 bw1Var, bw1 bw1Var2, Activity activity, int i, rtb rtbVar) {
+        super(3, i, rtbVar, activity, bw1Var2);
         this.q1 = bw1Var;
         this.n1 = new int[2];
         this.p1 = true;
@@ -35,7 +35,7 @@ public final class ht1 extends r99 {
             j.getLocationInWindow(iArr);
             float width2 = (j.getWidth() / 2.0f) + iArr[0];
             int M = ol.M(20.0f);
-            boolean z2 = pf6.a0;
+            boolean z2 = of6.a0;
             float f = width2 + (M * (z2 ? -1 : 1));
             boolean z3 = this.p1;
             if (z2) {

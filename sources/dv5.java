@@ -1,57 +1,23 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dv5 implements Iterable {
-    public static final dv5 d = new dv5(1, 0, 1);
-    public final int a;
-    public final int b;
-    public final int c;
+public final class dv5 implements c16 {
+    public static final dv5 a = new dv5();
+    public static final ur8 b = new ur8("kotlin.Int", tr8.d);
 
-    public dv5(int i, int i2, int i3) {
-        if (i3 == 0) {
-            of6.i("Step must be non-zero.");
-            throw null;
-        }
-        if (i3 == Integer.MIN_VALUE) {
-            of6.i("Step must be greater than Int.MIN_VALUE to avoid overflow on negation.");
-            throw null;
-        }
-        this.a = i;
-        this.b = c3f.a(i, i2, i3);
-        this.c = i3;
+    @Override // c16
+    public final void b(z30 z30Var, Object obj) {
+        z30Var.d(((Number) obj).intValue());
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof dv5)) {
-            return false;
-        }
-        if (isEmpty() && ((dv5) obj).isEmpty()) {
-            return true;
-        }
-        dv5 dv5Var = (dv5) obj;
-        return this.a == dv5Var.a && this.b == dv5Var.b;
+    @Override // c16
+    public final Object c(prf prfVar) {
+        return Integer.valueOf(prfVar.c());
     }
 
-    public final int hashCode() {
-        if (isEmpty()) {
-            return -1;
-        }
-        return (this.a * 31) + this.b;
-    }
-
-    public final boolean isEmpty() {
-        return this.a > this.b;
-    }
-
-    @Override // java.lang.Iterable
-    public final Iterator iterator() {
-        return new cv5(this.a, this.b, this.c);
-    }
-
-    public final String toString() {
-        return this.a + ".." + this.b;
+    @Override // c16
+    public final aea d() {
+        return b;
     }
 }

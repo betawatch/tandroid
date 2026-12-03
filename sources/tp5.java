@@ -1,143 +1,212 @@
 // default package
 
+import android.animation.AnimatorSet;
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.Log;
-import com.google.android.gms.tasks.Tasks;
-import j$.util.Objects;
-import java.util.Locale;
-import java.util.UUID;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Pattern;
+import android.content.res.Configuration;
+import android.graphics.Typeface;
+import android.text.SpannableStringBuilder;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class tp5 {
-    public static final Pattern g = Pattern.compile("[^\\p{Alnum}]");
-    public static final String h = "\\Q/\\E";
-    public final iu5 a;
-    public final Context b;
-    public final String c;
-    public final ll4 d;
-    public final o83 e;
-    public ua0 f;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class tp5 extends e implements zr7 {
+    public TextView a;
+    public TextView b;
+    public TextView c;
+    public gd d;
+    public LinearLayout e;
+    public LinearLayout f;
+    public int h;
+    public AnimatorSet n;
+    public String r;
 
-    public tp5(Context context, String str, ll4 ll4Var, o83 o83Var) {
-        if (context == null) {
-            of6.i("appContext must not be null");
-            throw null;
-        }
-        if (str == null) {
-            of6.i("appIdentifier must not be null");
-            throw null;
-        }
-        this.b = context;
-        this.c = str;
-        this.d = ll4Var;
-        this.e = o83Var;
-        this.a = new iu5();
+    @Override // org.telegram.ui.ActionBar.e
+    public final void addThemeColorKeys(HashSet hashSet) {
+        super.addThemeColorKeys(hashSet);
+        hashSet.add(Integer.valueOf(wtb.t8));
+        hashSet.add(Integer.valueOf(wtb.A8));
+        hashSet.add(Integer.valueOf(wtb.v8));
+        hashSet.add(Integer.valueOf(wtb.s8));
     }
 
-    public final synchronized String a(String str, SharedPreferences sharedPreferences) {
-        String lowerCase;
-        lowerCase = g.matcher(UUID.randomUUID().toString()).replaceAll("").toLowerCase(Locale.US);
-        String str2 = "Created new Crashlytics installation ID: " + lowerCase + " for FID: " + str;
-        if (Log.isLoggable("FirebaseCrashlytics", 2)) {
-            Log.v("FirebaseCrashlytics", str2, null);
-        }
-        sharedPreferences.edit().putString("crashlytics.installation.id", lowerCase).putString("firebase.installation.id", str).apply();
-        return lowerCase;
-    }
-
-    /* JADX WARN: Can't wrap try/catch for region: R(11:0|1|(2:3|(1:5))|6|(7:18|19|9|10|11|12|13)|8|9|10|11|12|13) */
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0072, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0073, code lost:
-    
-        android.util.Log.w("FirebaseCrashlytics", "Error getting Firebase installation id.", r0);
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final hl4 b(boolean z) {
-        String str;
-        String str2 = null;
-        if (!((Boolean) new f23(0, o17.s, g23.class, "isNotMainThread", "isNotMainThread()Z", 0, (byte) 2).invoke()).booleanValue()) {
-            String str3 = "Must not be called on a main thread, was called on " + Thread.currentThread().getName() + '.';
-            if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-                Log.d("FirebaseCrashlytics", str3, null);
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.actionBar.setAllowOverlayTitle(true);
+        this.actionBar.setTitle(of6.M0(2131751089, null));
+        this.actionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 29));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.fragmentView = frameLayout;
+        uub.h(wtb.a7, null, frameLayout);
+        this.fragmentView.setOnTouchListener(new d12((byte) 12));
+        LinearLayout linearLayout = new LinearLayout(context);
+        this.f = linearLayout;
+        linearLayout.setOrientation(1);
+        this.f.setWeightSum(100.0f);
+        frameLayout.addView(this.f, sye.c(-1.0f, -1));
+        FrameLayout frameLayout2 = new FrameLayout(context);
+        frameLayout2.setPadding(ol.M(20.0f), ol.M(20.0f), ol.M(20.0f), ol.M(20.0f));
+        this.f.addView(frameLayout2, sye.l(50.0f, -1, -1));
+        ImageView imageView = new ImageView(context);
+        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
+        frameLayout2.addView(imageView, sye.c(-1.0f, -1));
+        gd gdVar = new gd((byte) 27, context, this);
+        this.d = gdVar;
+        uub.h(wtb.d6, null, gdVar);
+        this.f.addView(this.d, sye.l(50.0f, -1, -1));
+        LinearLayout linearLayout2 = new LinearLayout(context);
+        this.e = linearLayout2;
+        linearLayout2.setOrientation(1);
+        this.e.setPadding(ol.M(10.0f), 0, ol.M(10.0f), 0);
+        this.d.addView(this.e, sye.e(-2, -2, 17));
+        TextView textView = new TextView(context);
+        this.b = textView;
+        int i = wtb.B6;
+        uub.X(textView, i, null);
+        this.b.setGravity(17);
+        this.b.setTypeface(Typeface.MONOSPACE);
+        this.b.setTextSize(1, 16.0f);
+        this.e.addView(this.b, sye.r(-2, -2, 1));
+        TextView textView2 = new TextView(context);
+        this.a = textView2;
+        uub.X(textView2, i, null);
+        uub.G(this.a, wtb.J6, null);
+        this.a.setTextSize(1, 16.0f);
+        this.a.setLinksClickable(true);
+        this.a.setClickable(true);
+        this.a.setGravity(17);
+        this.a.setMovementMethod(new kl((byte) 2));
+        this.e.addView(this.a, sye.e(-2, -2, 1));
+        TextView textView3 = new TextView(context);
+        this.c = textView3;
+        uub.X(textView3, i, null);
+        this.c.setGravity(17);
+        this.c.setTextSize(1, 32.0f);
+        this.d.addView(this.c, sye.c(-2.0f, -2));
+        TLRPC.EncryptedChat a1 = yg7.s1(this.currentAccount).a1(Integer.valueOf(this.h));
+        if (a1 != null) {
+            up5 up5Var = new up5();
+            imageView.setImageDrawable(up5Var);
+            byte[] bArr = a1.key_hash;
+            up5Var.a = bArr;
+            if (bArr == null) {
+                byte[] bArr2 = new byte[16];
+                System.arraycopy(Utilities.n(a1.auth_key), 0, bArr2, 0, 16);
+                up5Var.a = bArr2;
+                a1.key_hash = bArr2;
             }
-        }
-        TimeUnit timeUnit = TimeUnit.MILLISECONDS;
-        ll4 ll4Var = this.d;
-        if (z) {
-            try {
-                str = ((wa0) Tasks.await(((kl4) ll4Var).f(), 10000L, timeUnit)).a;
-            } catch (Exception e) {
-                Log.w("FirebaseCrashlytics", "Error getting Firebase authentication token.", e);
-            }
-            str2 = (String) Tasks.await(((kl4) ll4Var).e(), 10000L, timeUnit);
-            return new hl4(str2, str);
-        }
-        str = null;
-        str2 = (String) Tasks.await(((kl4) ll4Var).e(), 10000L, timeUnit);
-        return new hl4(str2, str);
-    }
-
-    public final synchronized ua0 c() {
-        String str;
-        ua0 ua0Var = this.f;
-        if (ua0Var != null && (ua0Var.b != null || !this.e.a())) {
-            return this.f;
-        }
-        lhe lheVar = lhe.b;
-        lheVar.k("Determining Crashlytics installation ID...");
-        SharedPreferences sharedPreferences = this.b.getSharedPreferences("com.google.firebase.crashlytics", 0);
-        String string = sharedPreferences.getString("firebase.installation.id", null);
-        lheVar.k("Cached Firebase Installation ID: " + string);
-        if (this.e.a()) {
-            hl4 b = b(false);
-            lheVar.k("Fetched Firebase Installation ID: " + b.a);
-            if (b.a == null) {
-                if (string == null) {
-                    str = "SYN_" + UUID.randomUUID().toString();
-                } else {
-                    str = string;
+            up5Var.invalidateSelf();
+            TLRPC.User X1 = yg7.s1(this.currentAccount).X1(Long.valueOf(a1.user_id));
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            StringBuilder sb = new StringBuilder();
+            byte[] bArr3 = a1.key_hash;
+            if (bArr3.length > 16) {
+                String f = Utilities.f(bArr3);
+                for (int i2 = 0; i2 < 32; i2++) {
+                    if (i2 != 0) {
+                        if (i2 % 8 == 0) {
+                            spannableStringBuilder.append('\n');
+                        } else if (i2 % 4 == 0) {
+                            spannableStringBuilder.append(' ');
+                        }
+                    }
+                    int i3 = i2 << 1;
+                    spannableStringBuilder.append((CharSequence) f.substring(i3, i3 + 2));
+                    spannableStringBuilder.append(' ');
                 }
-                b = new hl4(str, null);
+                spannableStringBuilder.append((CharSequence) "\n");
+                for (int i4 = 0; i4 < 5; i4++) {
+                    byte[] bArr4 = a1.key_hash;
+                    int i5 = i4 << 2;
+                    int i6 = ((bArr4[i5 + 16] & Byte.MAX_VALUE) << 24) | ((bArr4[i5 + 17] & 255) << 16) | ((bArr4[i5 + 18] & 255) << 8) | (bArr4[i5 + 19] & 255);
+                    if (i4 != 0) {
+                        sb.append(" ");
+                    }
+                    sb.append(mz3.c[i6 % ds7.D5]);
+                }
+                this.r = sb.toString();
             }
-            if (Objects.equals(b.a, string)) {
-                this.f = new ua0(sharedPreferences.getString("crashlytics.installation.id", null), b.a, b.b);
-            } else {
-                this.f = new ua0(a(b.a, sharedPreferences), b.a, b.b);
+            this.b.setText(spannableStringBuilder.toString());
+            spannableStringBuilder.clear();
+            String str = X1.first_name;
+            spannableStringBuilder.append((CharSequence) ol.T2(of6.a0("EncryptionKeyDescription", null, 2131751088, str, str)));
+            int indexOf = spannableStringBuilder.toString().indexOf("telegram.org");
+            if (indexOf != -1) {
+                spannableStringBuilder.setSpan(new hec(of6.M0(2131751087, null), null), indexOf, indexOf + 12, 33);
             }
-        } else if (string == null || !string.startsWith("SYN_")) {
-            this.f = new ua0(a("SYN_" + UUID.randomUUID().toString(), sharedPreferences), null, null);
-        } else {
-            this.f = new ua0(sharedPreferences.getString("crashlytics.installation.id", null), null, null);
+            this.a.setText(spannableStringBuilder);
         }
-        lheVar.k("Install IDs: " + this.f);
-        return this.f;
+        AnimatorSet animatorSet = this.n;
+        if (animatorSet != null) {
+            animatorSet.cancel();
+            this.n = null;
+        }
+        this.c.setAlpha(0.0f);
+        this.b.setAlpha(1.0f);
+        this.c.setScaleX(0.0f);
+        this.c.setScaleY(0.0f);
+        this.b.setScaleX(1.0f);
+        this.b.setScaleY(1.0f);
+        this.c.setTag(Integer.valueOf(wtb.Ef));
+        return this.fragmentView;
     }
 
-    public final String d() {
-        String str;
-        iu5 iu5Var = this.a;
-        Context context = this.b;
-        synchronized (iu5Var) {
-            String str2 = iu5Var.b;
-            if (str2 == null) {
-                String installerPackageName = context.getPackageManager().getInstallerPackageName(context.getPackageName());
-                if (installerPackageName == null) {
-                    installerPackageName = "";
-                }
-                str2 = installerPackageName;
-                iu5Var.b = str2;
-            }
-            str = "".equals(str2) ? null : iu5Var.b;
+    @Override // zr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        TextView textView;
+        if (i != ds7.l4 || (textView = this.c) == null) {
+            return;
         }
-        return str;
+        textView.invalidate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return new ArrayList();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onConfigurationChanged(Configuration configuration) {
+        super.onConfigurationChanged(configuration);
+        this.fragmentView.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 5));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        this.h = getArguments().getInt("chat_id");
+        ds7.e().b(this, ds7.l4);
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        ds7.e().n(this, ds7.l4);
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.fragmentView.getViewTreeObserver().addOnPreDrawListener(new gb(this, (byte) 5));
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        String str;
+        if (!z || z2 || (str = this.r) == null) {
+            return;
+        }
+        TextView textView = this.c;
+        textView.setText(sx3.m(str, textView.getPaint().getFontMetricsInt(), false, null, 0));
     }
 }

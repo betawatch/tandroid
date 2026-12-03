@@ -1,109 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class wb4 extends ViewGroup implements as7 {
-    public static final /* synthetic */ int e = 0;
-    public final stb a;
-    public final TextView b;
-    public final int c;
-    public ArrayList d;
+public final /* synthetic */ class wb4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gc4 b;
 
-    public wb4(int i, stb stbVar, Context context) {
-        super(context);
-        this.a = stbVar;
-        this.c = i;
-        setWillNotDraw(false);
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setText(pf6.M0(2131747978, null));
-        textView.setTextSize(13.0f);
-        textView.setTypeface(ol.o());
-        textView.setIncludeFontPadding(false);
-        textView.setGravity(1);
-        vub.X(textView, xtb.G6, stbVar);
-        addView(textView);
+    public /* synthetic */ wb4(gc4 gc4Var, byte b) {
+        this.a = b;
+        this.b = gc4Var;
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        for (int i3 = 1; i3 < getChildCount(); i3++) {
-            getChildAt(i3).invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        gc4 gc4Var = this.b;
+        switch (b) {
+            case 0:
+                gc4Var.v();
+                break;
+            default:
+                gc4Var.requestLayout();
+                break;
         }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        es7.e().b(this, es7.l4);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        es7.e().n(this, es7.l4);
-        super.onDetachedFromWindow();
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(ol.M(14.0f), getHeight() - 1, getWidth() - ol.M(14.0f), getHeight() - 1, xtb.j0);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int i5;
-        this.b.layout(ol.M(14.0f), ol.M(11.0f), getWidth() - ol.M(14.0f), ol.M(31.0f));
-        int width = getWidth() - ol.M(28.0f);
-        int childCount = getChildCount();
-        int M = ol.M(36.0f);
-        for (int i6 = 1; i6 < childCount; i6 = i5) {
-            int i7 = 0;
-            i5 = i6;
-            while (i5 < childCount) {
-                int measuredWidth = getChildAt(i5).getMeasuredWidth();
-                if (i7 != 0) {
-                    measuredWidth = dn9.w(5.0f, i7, measuredWidth);
-                }
-                if (i7 > 0 && measuredWidth > width) {
-                    break;
-                }
-                i5++;
-                i7 = measuredWidth;
-            }
-            int width2 = (getWidth() - i7) / 2;
-            for (int i8 = i6; i8 < i5; i8++) {
-                View childAt = getChildAt(pf6.a0 ? ((i6 + i5) - 1) - i8 : i8);
-                childAt.layout(width2, M, childAt.getMeasuredWidth() + width2, ol.M(28.0f) + M);
-                width2 = dn9.w(5.0f, childAt.getMeasuredWidth(), width2);
-            }
-            M += ol.M(34.0f);
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - ol.M(28.0f);
-        this.b.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(20.0f), TLObject.FLAG_30));
-        int M2 = ol.M(36.0f);
-        int i3 = 0;
-        for (int i4 = 1; i4 < getChildCount(); i4++) {
-            View childAt = getChildAt(i4);
-            childAt.measure(View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(28.0f), TLObject.FLAG_30));
-            if (i3 > 0 && childAt.getMeasuredWidth() + i3 > M) {
-                M2 = ol.M(34.0f) + M2;
-                i3 = 0;
-            }
-            i3 = dn9.w(5.0f, childAt.getMeasuredWidth(), i3);
-        }
-        setMeasuredDimension(size, ol.M(13.0f) + M2 + (getChildCount() > 1 ? ol.M(28.0f) : 0));
     }
 }

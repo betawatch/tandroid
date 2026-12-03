@@ -1,129 +1,84 @@
 // default package
 
-import android.app.Activity;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import java.io.File;
-import org.telegram.messenger.ApplicationLoaderImpl;
-import org.telegram.messenger.a;
-import org.telegram.ui.Components.RadialProgress2;
-import org.telegram.ui.IUpdateLayout;
+import java.util.WeakHashMap;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class kgc extends IUpdateLayout {
-    public FrameLayout a;
-    public RadialProgress2 b;
-    public gi2 c;
-    public final Activity d;
-    public final ViewGroup e;
+public final class kgc extends ViewGroup {
+    public final Paint a;
+    public View b;
+    public boolean c;
 
-    public kgc(Activity activity, ViewGroup viewGroup) {
-        super(activity, viewGroup);
-        this.d = activity;
-        this.e = viewGroup;
+    public kgc(Context context) {
+        super(context);
+        this.a = new Paint(1);
+        setClipToPadding(false);
     }
 
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void createUpdateUI(int i) {
-        ViewGroup viewGroup = this.e;
-        if (viewGroup == null || this.a != null) {
-            return;
-        }
-        Activity activity = this.d;
-        FrameLayout frameLayout = new FrameLayout(activity);
-        this.a = frameLayout;
-        frameLayout.setVisibility(4);
-        this.a.setTranslationY(ol.M(44.0f));
-        this.a.setBackground(xtb.f0(1090519039, 2, -1));
-        viewGroup.addView(this.a, tye.e(-1, 44, 83));
-        this.a.setOnClickListener(new w0(this, i, (byte) 28));
-        gi2 gi2Var = new gi2(this, activity);
-        this.c = gi2Var;
-        gi2Var.setTextSize(ol.M(15.0f));
-        this.c.setTypeface(ol.o());
-        this.c.setTextColor(-1);
-        this.c.setGravity(17);
-        this.a.addView(this.c, tye.g());
-        this.c.c(pf6.M0(2131754214, null), false, true);
-        RadialProgress2 radialProgress2 = new RadialProgress2(this.c, null);
-        this.b = radialProgress2;
-        int i2 = xtb.Fi;
-        radialProgress2.setColors(-1, -1, xtb.w0(null, i2, false), xtb.w0(null, i2, false));
-        this.b.p(0, 0, ol.M(22.0f), ol.M(22.0f));
-        this.b.setCircleRadius(ol.M(11.0f));
-        this.b.setAsMini();
+    public final boolean a() {
+        View view = this.b;
+        return view != null && view.getVisibility() == 0;
     }
 
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void updateAppUpdateViews(int i, boolean z) {
-        int i2;
-        if (this.e != null) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            mi0 e = mi0.e();
-            String str = e.a;
-            if (((str == null || (i2 = e.b) == 0) ? null : new ji0(str, i2, e.c)) == null) {
-                FrameLayout frameLayout = this.a;
-                if (frameLayout == null || frameLayout.getTag() == null) {
-                    return;
-                }
-                this.a.setTag(null);
-                FrameLayout frameLayout2 = this.a;
-                if (z) {
-                    frameLayout2.animate().translationY(ol.M(44.0f)).setInterpolator(j63.g).setListener(new kfb(this, (byte) 14)).setDuration(180L).start();
-                    return;
-                } else {
-                    frameLayout2.setTranslationY(ol.M(44.0f));
-                    this.a.setVisibility(4);
-                    return;
-                }
-            }
-            createUpdateUI(i);
-            File g = a.a.g();
-            if (g == null || !g.exists()) {
-                ((ApplicationLoaderImpl) a.a).getClass();
-                boolean z2 = mi0.e().j;
-                RadialProgress2 radialProgress2 = this.b;
-                if (z2) {
-                    radialProgress2.setIcon(3, true, z);
-                    RadialProgress2 radialProgress22 = this.b;
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    radialProgress22.o(true, mi0.e().k);
-                    ((ApplicationLoaderImpl) a.a).getClass();
-                    this.c.c(pf6.a0(null, null, 2131754211, Integer.valueOf((int) (mi0.e().k * 100.0f))), z, true);
-                } else {
-                    radialProgress2.setIcon(2, true, z);
-                    this.c.c(pf6.M0(2131754214, null), z, true);
-                }
-            } else {
-                this.b.setIcon(15, true, z);
-                this.c.c(pf6.M0(2131754210, null), z, true);
-            }
-            if (this.a.getTag() == null) {
-                this.a.setVisibility(0);
-                this.a.setTag(1);
-                FrameLayout frameLayout3 = this.a;
-                if (z) {
-                    frameLayout3.animate().translationY(0.0f).setInterpolator(j63.g).setListener(null).setDuration(180L).start();
-                } else {
-                    frameLayout3.setTranslationY(0.0f);
-                }
-            }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float S1 = ol.S1(0.1f, 0.75f, ol.R0(getPaddingBottom()));
+        int w0 = wtb.w0(null, wtb.Fi, false);
+        int k = lo2.k(wtb.p1(S1, wtb.w0(null, wtb.d6, false)), w0);
+        Paint paint = this.a;
+        paint.setColor(w0);
+        canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight() - r0, paint);
+        paint.setColor(k);
+        canvas.drawRect(0.0f, getMeasuredHeight() - r0, getMeasuredWidth(), getMeasuredHeight(), paint);
+        super.dispatchDraw(canvas);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            View childAt = getChildAt(i5);
+            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
         }
     }
 
-    @Override // org.telegram.ui.IUpdateLayout
-    public final void updateFileProgress(Object[] objArr) {
-        if (this.a == null || this.c == null) {
-            return;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        boolean a = a();
+        int size = View.MeasureSpec.getSize(i);
+        int paddingBottom = a ? getPaddingBottom() + ol.M(44.0f) : 0;
+        setMeasuredDimension(size, paddingBottom);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30);
+        int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(paddingBottom, TLObject.FLAG_30);
+        int childCount = getChildCount();
+        for (int i3 = 0; i3 < childCount; i3++) {
+            getChildAt(i3).measure(makeMeasureSpec, makeMeasureSpec2);
         }
-        ((ApplicationLoaderImpl) a.a).getClass();
-        if (mi0.e().j) {
-            ((ApplicationLoaderImpl) a.a).getClass();
-            float f = mi0.e().k;
-            this.b.o(true, f);
-            this.c.setText(pf6.a0(null, null, 2131754211, Integer.valueOf((int) (f * 100.0f))));
-            this.a.invalidate();
+        if (this.c != a) {
+            this.c = a;
+            WeakHashMap weakHashMap = jnc.a;
+            zmc.c(this);
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final void onViewAdded(View view) {
+        super.onViewAdded(view);
+        this.b = view;
+    }
+
+    @Override // android.view.View
+    public final void setPadding(int i, int i2, int i3, int i4) {
+        super.setPadding(i, i2, i3, i4);
+        int childCount = getChildCount();
+        for (int i5 = 0; i5 < childCount; i5++) {
+            getChildAt(i5).setPadding(i, i2, i3, i4);
         }
     }
 }

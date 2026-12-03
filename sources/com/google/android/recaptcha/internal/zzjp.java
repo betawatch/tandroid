@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.lang.reflect.Proxy;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zzjp implements zzjt {
     public static final zzjp zza = new zzjp();
@@ -14,7 +14,7 @@ public final class zzjp implements zzjt {
     public final void zza(int i, zziz zzizVar, zzzt... zzztVarArr) {
         int length = zzztVarArr.length;
         if (length != 4 && length != 5) {
-            h7d.e(4, 3, null);
+            g7d.e(4, 3, null);
             return;
         }
         Object zza2 = zzizVar.zzc().zza(zzztVarArr[0]);
@@ -23,7 +23,7 @@ public final class zzjp implements zzjt {
         }
         Integer num = (Integer) zza2;
         if (num == null) {
-            h7d.e(4, 5, null);
+            g7d.e(4, 5, null);
             return;
         }
         int intValue = num.intValue();
@@ -33,7 +33,7 @@ public final class zzjp implements zzjt {
         }
         Integer num2 = (Integer) zza3;
         if (num2 == null) {
-            h7d.e(4, 5, null);
+            g7d.e(4, 5, null);
             return;
         }
         int intValue2 = num2.intValue();
@@ -43,7 +43,7 @@ public final class zzjp implements zzjt {
         }
         String str = (String) zza4;
         if (str == null) {
-            h7d.e(4, 5, null);
+            g7d.e(4, 5, null);
             return;
         }
         String zza5 = zzizVar.zzh().zza(str);
@@ -53,7 +53,7 @@ public final class zzjp implements zzjt {
         }
         String str2 = (String) zza6;
         if (str2 == null) {
-            h7d.e(4, 5, null);
+            g7d.e(4, 5, null);
             return;
         }
         String zza7 = zzizVar.zzh().zza(str2);
@@ -64,7 +64,7 @@ public final class zzjp implements zzjt {
             zzizVar.zzc().zze(intValue, Proxy.newProxyInstance(zza9.getClassLoader(), new Class[]{zza9}, new zziw(zzivVar, zza7, zza8)));
             zzizVar.zzc().zze(i, zzivVar);
         } catch (Exception e) {
-            h7d.e(6, 20, e);
+            g7d.e(6, 20, e);
         }
     }
 }

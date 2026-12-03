@@ -138,7 +138,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class ol {
     public static final byte C;
@@ -223,7 +223,7 @@ public abstract class ol {
             W = Pattern.compile("([\\u0300-\\u036f]{1,2})[\\u0300-\\u036f]+");
             S = Pattern.compile("((?:(http|https|Http|Https|ton|tg|tonsite):\\/\\/(?:(?:[a-zA-Z0-9\\$\\-\\_\\.\\+\\!\\*\\'\\(\\)\\,\\;\\?\\&\\=]|(?:\\%[a-fA-F0-9]{2})){1,64}(?:\\:(?:[a-zA-Z0-9\\$\\-\\_\\.\\+\\!\\*\\'\\(\\)\\,\\;\\?\\&\\=]|(?:\\%[a-fA-F0-9]{2})){1,25})?\\@)?)?(?:" + Pattern.compile("(([a-zA-Z0-9 -\ud7ff豈-﷏ﷰ-\uffef]([a-zA-Z0-9 -\ud7ff豈-﷏ﷰ-\uffef\\-]{0,61}[a-zA-Z0-9 -\ud7ff豈-﷏ﷰ-\uffef]){0,1}\\.)+[a-zA-Z -\ud7ff豈-﷏ﷰ-\uffef]{2,63}|" + Pattern.compile("((25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9])\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9]|0)\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[1-9]|0)\\.(25[0-5]|2[0-4][0-9]|[0-1][0-9]{2}|[1-9][0-9]|[0-9]))") + ")") + ")(?:\\:\\d{1,5})?)(\\/(?:(?:[a-zA-Z0-9 -\ud7ff豈-﷏ﷰ-\uffef\\;\\/\\?\\:\\@\\&\\=\\#\\~\\-\\.\\+\\!\\*\\'\\(\\)\\,\\_])|(?:\\%[a-fA-F0-9]{2}))*)?(?:\\b|$)");
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
         C = P1() ? (byte) 80 : (byte) 72;
         v(a.b, null);
@@ -325,7 +325,7 @@ public abstract class ol {
         }
         int M2 = M(f2);
         if (view.getTag(R.id.spring_tag) != null) {
-            ((nva) view.getTag(R.id.spring_tag)).d();
+            ((mva) view.getTag(R.id.spring_tag)).d();
         }
         Float f3 = (Float) view.getTag(R.id.spring_was_translation_x_tag);
         if (f3 != null) {
@@ -333,14 +333,14 @@ public abstract class ol {
         }
         view.setTag(R.id.spring_was_translation_x_tag, Float.valueOf(view.getTranslationX()));
         float translationX = view.getTranslationX();
-        nva nvaVar = new nva(view, nva.o, translationX);
-        ova ovaVar = new ova(translationX);
-        ovaVar.b(600.0f);
-        nvaVar.m = ovaVar;
-        nvaVar.a = (-M2) * 100;
-        nvaVar.a(new rk(translationX, view, runnable));
-        view.setTag(R.id.spring_tag, nvaVar);
-        nvaVar.h();
+        mva mvaVar = new mva(view, mva.o, translationX);
+        nva nvaVar = new nva(translationX);
+        nvaVar.b(600.0f);
+        mvaVar.m = nvaVar;
+        mvaVar.a = (-M2) * 100;
+        mvaVar.a(new rk(translationX, view, runnable));
+        view.setTag(R.id.spring_tag, mvaVar);
+        mvaVar.h();
     }
 
     public static CharSequence C(CharSequence... charSequenceArr) {
@@ -381,7 +381,7 @@ public abstract class ol {
             try {
                 E0.mkdirs();
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
                 return null;
             }
         }
@@ -399,7 +399,7 @@ public abstract class ol {
             } finally {
             }
         } catch (Exception e3) {
-            ve4.g(e3, true);
+            ue4.g(e3, true);
             return null;
         }
     }
@@ -447,9 +447,9 @@ public abstract class ol {
                 str = "universal " + Build.CPU_ABI + " " + Build.CPU_ABI2;
             }
             Locale locale = Locale.US;
-            return pf6.a0("TelegramVersion", null, 2131743849, "v" + packageInfo.versionName + " (" + i3 + ") " + str);
+            return of6.a0("TelegramVersion", null, 2131743849, "v" + packageInfo.versionName + " (" + i3 + ") " + str);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return null;
         }
     }
@@ -483,14 +483,14 @@ public abstract class ol {
 
     /* JADX WARN: Code restructure failed: missing block: B:9:0x001a, code lost:
     
-        if ((!u1f.a() ? 0 : u1f.b) != 40000) goto L12;
+        if ((!t1f.a() ? 0 : t1f.b) != 40000) goto L12;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public static boolean D3() {
         int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 && u1f.a()) {
+        if (i2 >= 31 && t1f.a()) {
         }
         return i2 < 32;
     }
@@ -516,7 +516,7 @@ public abstract class ol {
             } finally {
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return false;
         }
     }
@@ -526,20 +526,20 @@ public abstract class ol {
         try {
             str = Environment.getExternalStorageState();
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             str = null;
         }
         if (str == null || str.startsWith("mounted")) {
-            ve4.b("external dir mounted");
+            ue4.b("external dir mounted");
             try {
                 File[] externalCacheDirs = a.b.getExternalCacheDirs();
                 int i2 = 0;
                 File file = externalCacheDirs[0];
-                if (!TextUtils.isEmpty(mka.d0)) {
+                if (!TextUtils.isEmpty(lka.d0)) {
                     while (true) {
                         if (i2 < externalCacheDirs.length) {
                             File file2 = externalCacheDirs[i2];
-                            if (file2 != null && file2.getAbsolutePath().startsWith(mka.d0)) {
+                            if (file2 != null && file2.getAbsolutePath().startsWith(lka.d0)) {
                                 file = externalCacheDirs[i2];
                                 break;
                             }
@@ -553,15 +553,15 @@ public abstract class ol {
                 sb.append("check dir ");
                 sb.append(file != null ? file.getPath() : null);
                 sb.append(" ");
-                ve4.b(sb.toString());
+                ue4.b(sb.toString());
                 if (file != null && ((file.exists() || file.mkdirs()) && file.canWrite())) {
                     return file;
                 }
                 if (file != null) {
-                    ve4.b("check dir file exist " + file.exists() + " can write " + file.canWrite());
+                    ue4.b("check dir file exist " + file.exists() + " can write " + file.canWrite());
                 }
             } catch (Exception e3) {
-                ve4.g(e3, true);
+                ue4.g(e3, true);
             }
         }
         try {
@@ -570,7 +570,7 @@ public abstract class ol {
                 return cacheDir;
             }
         } catch (Exception e4) {
-            ve4.g(e4, true);
+            ue4.g(e4, true);
         }
         try {
             File filesDir = a.b.getFilesDir();
@@ -603,7 +603,7 @@ public abstract class ol {
         try {
             return w(Uri.parse(str).getHost());
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return false;
         }
     }
@@ -612,7 +612,7 @@ public abstract class ol {
         try {
             E(file, file2);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
@@ -646,7 +646,7 @@ public abstract class ol {
         try {
             return ((InputMethodManager) view.getContext().getSystemService("input_method")).showSoftInput(view, 1);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return false;
         }
     }
@@ -675,7 +675,7 @@ public abstract class ol {
         try {
             activity.startActivity(putExtra);
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ue4.g(th, true);
         }
     }
 
@@ -702,14 +702,14 @@ public abstract class ol {
             if (!TextUtils.isEmpty(str)) {
                 return new String[]{str.replace('_', '-')};
             }
-            String Q0 = pf6.Q0();
-            mf6 mf6Var = pf6.D0().B;
-            String str3 = mf6Var.e;
+            String Q0 = of6.Q0();
+            lf6 lf6Var = of6.D0().B;
+            String str3 = lf6Var.e;
             String replace = str3 == null ? "" : str3.replace("_", "-");
             boolean isEmpty = TextUtils.isEmpty(replace);
             String str4 = replace;
             if (isEmpty) {
-                str4 = mf6Var.c();
+                str4 = lf6Var.c();
             }
             if (!Q0.contains(str4) && !str4.contains(Q0)) {
                 str2 = str4;
@@ -758,58 +758,58 @@ public abstract class ol {
         return J2(J22, spannableString3, "<");
     }
 
-    public static void G3(LaunchActivity launchActivity, t29 t29Var) {
-        if (t29Var.g()) {
-            String str = t29Var.b;
-            int i2 = t29Var.c;
-            String str2 = t29Var.d;
-            String str3 = t29Var.e;
-            String str4 = t29Var.f;
-            ky0 ky0Var = new ky0(1, (stb) null, (Context) launchActivity, false);
+    public static void G3(LaunchActivity launchActivity, s29 s29Var) {
+        if (s29Var.g()) {
+            String str = s29Var.b;
+            int i2 = s29Var.c;
+            String str2 = s29Var.d;
+            String str3 = s29Var.e;
+            String str4 = s29Var.f;
+            ky0 ky0Var = new ky0(1, (rtb) null, (Context) launchActivity, false);
             ky0Var.F();
             ky0Var.t0 = false;
             ky0Var.u0 = false;
             LinearLayout linearLayout = new LinearLayout(launchActivity);
             linearLayout.setOrientation(1);
             ky0Var.N = linearLayout;
-            TextView b2 = u6f.b(launchActivity, 20.0f, xtb.j5, true, null);
-            b2.setText(pf6.M0(2131743416, null));
-            linearLayout.addView(b2, tye.t(-1, -2, 55, 22, 18, 22, 0));
-            epb epbVar = new epb(launchActivity, null);
-            linearLayout.addView(epbVar, tye.t(-1, -2, 55, 14, 18, 14, 0));
+            TextView b2 = t6f.b(launchActivity, 20.0f, wtb.j5, true, null);
+            b2.setText(of6.M0(2131743416, null));
+            linearLayout.addView(b2, sye.t(-1, -2, 55, 22, 18, 22, 0));
+            dpb dpbVar = new dpb(launchActivity, null);
+            linearLayout.addView(dpbVar, sye.t(-1, -2, 55, 14, 18, 14, 0));
             if (!TextUtils.isEmpty(str)) {
-                epbVar.g(pf6.M0(2131743432, null), str, null, null);
+                dpbVar.g(of6.M0(2131743432, null), str, null, null);
             }
             if (i2 != 0) {
-                epbVar.g(pf6.M0(2131743427, null), Integer.toString(i2), null, null);
+                dpbVar.g(of6.M0(2131743427, null), Integer.toString(i2), null, null);
             }
             if (!TextUtils.isEmpty(str4)) {
-                epbVar.g(pf6.M0(2131743425, null), str4, null, null);
+                dpbVar.g(of6.M0(2131743425, null), str4, null, null);
             }
             if (!TextUtils.isEmpty(str2)) {
-                epbVar.g(pf6.M0(2131743415, null), str2, null, null);
+                dpbVar.g(of6.M0(2131743415, null), str2, null, null);
             }
             if (!TextUtils.isEmpty(str3)) {
-                epbVar.g(pf6.M0(2131743428, null), str3, null, null);
+                dpbVar.g(of6.M0(2131743428, null), str3, null, null);
             }
             w51[] w51VarArr = new w51[1];
-            epbVar.g(pf6.M0(2131746314, null), "", null, w51VarArr);
+            dpbVar.g(of6.M0(2131746314, null), "", null, w51VarArr);
             ((View) w51VarArr[0].getParent()).setPadding(0, 0, 0, 0);
             w51VarArr[0].setDisablePaddingsOffsetY(true);
             w51VarArr[0].setPadding(M(12.66f), M(9.33f), M(12.66f), M(9.33f));
-            w51VarArr[0].setText(L2(pf6.M0(2131746323, null), xtb.w0(null, xtb.Xc, false), new rd7(new boolean[1], w51VarArr, t29Var, launchActivity, (byte) 8)));
+            w51VarArr[0].setText(L2(of6.M0(2131746323, null), wtb.w0(null, wtb.Xc, false), new qd7(new boolean[1], w51VarArr, s29Var, launchActivity, (byte) 8)));
             if (!TextUtils.isEmpty(str4)) {
-                cpb b3 = epbVar.b(pf6.M0(2131743417, null));
+                bpb b3 = dpbVar.b(of6.M0(2131743417, null));
                 b3.setFilled(true);
-                lva lvaVar = (lva) b3.getChildAt(0);
-                lvaVar.setTextSize(1, 11.0f);
-                lvaVar.setGravity(17);
+                kva kvaVar = (kva) b3.getChildAt(0);
+                kvaVar.setTextSize(1, 11.0f);
+                kvaVar.setGravity(17);
             }
             a61 a61Var = new a61(null, launchActivity, true);
             a61Var.setRoundRadius(24);
-            a61Var.setText(pf6.M0(2131751765, null));
-            a61Var.setOnClickListener(new c0(t29Var, launchActivity, ky0Var.w0, (byte) 5));
-            linearLayout.addView(a61Var, tye.t(-1, 48, 55, 14, 18, 14, 14));
+            a61Var.setText(of6.M0(2131751765, null));
+            a61Var.setOnClickListener(new c0(s29Var, launchActivity, ky0Var.w0, (byte) 5));
+            linearLayout.addView(a61Var, sye.t(-1, 48, 55, 14, 18, 14, 14));
             ky0Var.show();
         }
     }
@@ -823,7 +823,7 @@ public abstract class ol {
             fileWriter.flush();
             fileWriter.close();
         } catch (Throwable th) {
-            ve4.g(th, false);
+            ue4.g(th, false);
         }
     }
 
@@ -959,7 +959,7 @@ public abstract class ol {
                     i2 += 2;
                     byteArrayOutputStream.write((char) ((digit << 4) + Character.digit((char) bArr[i2], 16)));
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return null;
                 }
             } else {
@@ -972,16 +972,16 @@ public abstract class ol {
             byteArrayOutputStream.close();
             return byteArray;
         } catch (Exception e3) {
-            ve4.g(e3, true);
+            ue4.g(e3, true);
             return byteArray;
         }
     }
 
-    public static fu5 I0(e9d e9dVar, boolean z2) {
-        fu5 g2 = e9dVar.a.g(647);
-        b9d b9dVar = e9dVar.a;
-        fu5 a2 = fu5.a(g2, b9dVar.f(647));
-        return z2 ? fu5.a(a2, b9dVar.f(8)) : a2;
+    public static eu5 I0(d9d d9dVar, boolean z2) {
+        eu5 g2 = d9dVar.a.g(647);
+        a9d a9dVar = d9dVar.a;
+        eu5 a2 = eu5.a(g2, a9dVar.f(647));
+        return z2 ? eu5.a(a2, a9dVar.f(8)) : a2;
     }
 
     public static boolean I1(e eVar) {
@@ -997,15 +997,15 @@ public abstract class ol {
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(eVar.getParentActivity());
             a.j();
-            alertDialog$Builder.a.U = pf6.M0(2131748942, null);
-            alertDialog$Builder.j(pf6.M0(2131747545, null), new gf(b2, str, eVar));
-            alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+            alertDialog$Builder.a.U = of6.M0(2131748942, null);
+            alertDialog$Builder.j(of6.M0(2131747545, null), new gf(b2, str, eVar));
+            alertDialog$Builder.g(of6.M0(2131752562, null), null);
             eVar.showDialog(alertDialog$Builder.a);
             return false;
         }
     }
 
-    public static SpannableStringBuilder I2(String str, stb stbVar, ui0 ui0Var) {
+    public static SpannableStringBuilder I2(String str, rtb rtbVar, ui0 ui0Var) {
         if (e0 == null) {
             e0 = Pattern.compile("\\[(.+?)\\]\\((.+?)\\)");
         }
@@ -1018,7 +1018,7 @@ public abstract class ol {
             String group = matcher.group(1);
             String group2 = matcher.group(2);
             spannableStringBuilder.append((CharSequence) group);
-            spannableStringBuilder.setSpan(new bl(ui0Var, group2, stbVar, b2), spannableStringBuilder.length() - group.length(), spannableStringBuilder.length(), 33);
+            spannableStringBuilder.setSpan(new bl(ui0Var, group2, rtbVar, b2), spannableStringBuilder.length() - group.length(), spannableStringBuilder.length(), 33);
             i2 = matcher.end();
         }
         spannableStringBuilder.append((CharSequence) str, i2, str.length());
@@ -1065,7 +1065,7 @@ public abstract class ol {
         if (i2 == 0) {
             return 0;
         }
-        return Color.argb(es7.d4, i3 / i2, i4 / i2, i5 / i2);
+        return Color.argb(ds7.d4, i3 / i2, i4 / i2, i5 / i2);
     }
 
     public static boolean J1(char c2) {
@@ -1102,15 +1102,15 @@ public abstract class ol {
                 return "";
             }
         }
-        String S0 = pf6.D0().S0(str, true, false);
+        String S0 = of6.D0().S0(str, true, false);
         return S0 == null ? "" : S0;
     }
 
-    public static void K(mc9 mc9Var, Runnable runnable) {
-        if (mc9Var == null) {
+    public static void K(lc9 lc9Var, Runnable runnable) {
+        if (lc9Var == null) {
             runnable.run();
         } else {
-            mc9Var.addOnLayoutChangeListener(new al(mc9Var, runnable));
+            lc9Var.addOnLayoutChangeListener(new al(lc9Var, runnable));
         }
     }
 
@@ -1241,7 +1241,7 @@ public abstract class ol {
                     i4 = 1;
                     break;
                 case 3:
-                    i2 = es7.J2;
+                    i2 = ds7.J2;
                     i4 = 0;
                     i3 = i2;
                     break;
@@ -1269,7 +1269,7 @@ public abstract class ol {
             }
             return new Pair(Integer.valueOf(i3), Integer.valueOf(i4));
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return new Pair(0, 0);
         }
     }
@@ -1319,7 +1319,7 @@ public abstract class ol {
                     f = -10;
                 }
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
         }
     }
@@ -1335,7 +1335,7 @@ public abstract class ol {
         try {
             return L0(new z74(file));
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return new Pair(0, 0);
         }
     }
@@ -1381,7 +1381,7 @@ public abstract class ol {
         try {
             return L0(new z74(inputStream));
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return new Pair(0, 0);
         }
     }
@@ -1396,7 +1396,7 @@ public abstract class ol {
         return bool.booleanValue();
     }
 
-    public static SpannableStringBuilder N2(String str, int i2, stb stbVar, Runnable runnable, boolean z2) {
+    public static SpannableStringBuilder N2(String str, int i2, rtb rtbVar, Runnable runnable, boolean z2) {
         int i3;
         int i4;
         int indexOf = str.indexOf("**");
@@ -1411,10 +1411,10 @@ public abstract class ol {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(replace);
         if (indexOf >= 0) {
             if (runnable != null) {
-                spannableStringBuilder.setSpan(new il(z2, i2, stbVar, runnable), indexOf, i3 + indexOf, 0);
+                spannableStringBuilder.setSpan(new il(z2, i2, rtbVar, runnable), indexOf, i3 + indexOf, 0);
                 return spannableStringBuilder;
             }
-            spannableStringBuilder.setSpan(new jl(z2, i2, stbVar), indexOf, i3 + indexOf, 0);
+            spannableStringBuilder.setSpan(new jl(z2, i2, rtbVar), indexOf, i3 + indexOf, 0);
         }
         return spannableStringBuilder;
     }
@@ -1448,7 +1448,7 @@ public abstract class ol {
         return ((float) Math.min(point.x, point.y)) / p <= 690.0f;
     }
 
-    public static SpannableStringBuilder O2(String str, int i2, int i3, Runnable runnable, stb stbVar) {
+    public static SpannableStringBuilder O2(String str, int i2, int i3, Runnable runnable, rtb rtbVar) {
         int i4;
         int i5;
         int indexOf = str.indexOf("**");
@@ -1468,23 +1468,23 @@ public abstract class ol {
                 spannableStringBuilder.replace(indexOf, i6, (CharSequence) J2(spannableStringBuilder.subSequence(indexOf, i6), " ", " "));
             }
             if (i3 != 0 && i3 != 3 && i3 != 2 && i3 != 4) {
-                spannableStringBuilder.setSpan(new gl(stbVar, b2), indexOf, i4 + indexOf, 0);
+                spannableStringBuilder.setSpan(new gl(rtbVar, b2), indexOf, i4 + indexOf, 0);
                 return spannableStringBuilder;
             }
-            spannableStringBuilder.setSpan(new fl(i3, i2, stbVar, runnable), indexOf, i4 + indexOf, 0);
+            spannableStringBuilder.setSpan(new fl(i3, i2, rtbVar, runnable), indexOf, i4 + indexOf, 0);
         }
         return spannableStringBuilder;
     }
 
-    public static void O3(WindowManager windowManager, qvb qvbVar, WindowManager.LayoutParams layoutParams) {
-        if (windowManager == null || qvbVar == null || qvbVar.getParent() == null) {
+    public static void O3(WindowManager windowManager, pvb pvbVar, WindowManager.LayoutParams layoutParams) {
+        if (windowManager == null || pvbVar == null || pvbVar.getParent() == null) {
             return;
         }
-        windowManager.updateViewLayout(qvbVar, layoutParams);
+        windowManager.updateViewLayout(pvbVar, layoutParams);
     }
 
     public static void P(Canvas canvas, FrameLayout frameLayout, int i2, int i3, float f2) {
-        int p1 = xtb.p1(S1(0.0f, 0.75f, R0(i3)) * f2, i2);
+        int p1 = wtb.p1(S1(0.0f, 0.75f, R0(i3)) * f2, i2);
         Paint paint = o0;
         paint.setColor(p1);
         canvas.drawRect(0.0f, (frameLayout.getY() + frameLayout.getMeasuredHeight()) - i3, frameLayout.getMeasuredWidth(), frameLayout.getY() + frameLayout.getMeasuredHeight(), paint);
@@ -1516,7 +1516,7 @@ public abstract class ol {
     }
 
     public static boolean P1() {
-        return Q1() && !mka.U;
+        return Q1() && !lka.U;
     }
 
     public static SpannableStringBuilder P2(String str, int i2, ho1 ho1Var) {
@@ -1540,7 +1540,7 @@ public abstract class ol {
                 return;
             }
             if (!z2) {
-                ViewPropertyAnimator withEndAction = view.animate().alpha(0.0f).scaleY(z3 ? 0.5f : 1.0f).scaleX(z3 ? 0.5f : 1.0f).setListener(new ai4(view)).setInterpolator(j63.h).setDuration(340L).withEndAction(null);
+                ViewPropertyAnimator withEndAction = view.animate().alpha(0.0f).scaleY(z3 ? 0.5f : 1.0f).scaleX(z3 ? 0.5f : 1.0f).setListener(new zh4(view)).setInterpolator(j63.h).setDuration(340L).withEndAction(null);
                 if (f2 != 0.0f) {
                     withEndAction.translationY(M(-16.0f) * f2);
                 }
@@ -1573,11 +1573,11 @@ public abstract class ol {
         Paint paint = Y;
         paint.setStyle(style);
         paint.setStrokeWidth(O2);
-        paint.setColor(xtb.p1(1.0f, 570425343));
+        paint.setColor(wtb.p1(1.0f, 570425343));
         canvas.save();
         float f4 = rectF.left - f3;
         float f5 = rectF.top;
-        if (canvas.clipRect(f4, f5, rectF.right + f3, zze.a(f5 + max, f5, rectF.bottom))) {
+        if (canvas.clipRect(f4, f5, rectF.right + f3, yze.a(f5 + max, f5, rectF.bottom))) {
             canvas.drawRoundRect(rectF.left, rectF.top + f3, rectF.right, f3 + rectF.bottom, max, max, paint);
         }
         canvas.restore();
@@ -1587,11 +1587,11 @@ public abstract class ol {
         Paint paint2 = Z;
         paint2.setStyle(style);
         paint2.setStrokeWidth(O3);
-        paint2.setColor(xtb.p1(1.0f, 385875967));
+        paint2.setColor(wtb.p1(1.0f, 385875967));
         canvas.save();
         float f7 = rectF.left - f6;
         float f8 = rectF.bottom;
-        if (canvas.clipRect(f7, zze.a(f8 - max2, rectF.top, f8), rectF.right + f6, rectF.bottom)) {
+        if (canvas.clipRect(f7, yze.a(f8 - max2, rectF.top, f8), rectF.right + f6, rectF.bottom)) {
             canvas.drawRoundRect(rectF.left, rectF.top - f6, rectF.right, rectF.bottom - f6, max2, max2, paint2);
         }
         canvas.restore();
@@ -1643,7 +1643,7 @@ public abstract class ol {
                 } catch (Exception e2) {
                     e = e2;
                     charSequence2 = subSequence2;
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return charSequence2;
                 }
             } else {
@@ -1706,7 +1706,7 @@ public abstract class ol {
             return charSequence2;
         } catch (Exception e4) {
             e = e4;
-            ve4.g(e, true);
+            ue4.g(e, true);
             return charSequence2;
         }
     }
@@ -1738,11 +1738,11 @@ public abstract class ol {
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(spannableStringBuilder);
             for (int i2 = 0; i2 < arrayList.size() / 2; i2++) {
                 int i3 = i2 << 1;
-                spannableStringBuilder2.setSpan(new zdc(o()), ((Integer) arrayList.get(i3)).intValue(), ((Integer) arrayList.get(i3 + 1)).intValue(), 33);
+                spannableStringBuilder2.setSpan(new ydc(o()), ((Integer) arrayList.get(i3)).intValue(), ((Integer) arrayList.get(i3 + 1)).intValue(), 33);
             }
             return spannableStringBuilder2;
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return spannableStringBuilder;
         }
     }
@@ -1763,11 +1763,11 @@ public abstract class ol {
         int red2 = Color.red(i2);
         int green2 = Color.green(i2);
         int blue2 = Color.blue(i2);
-        return Color.argb((int) utb.z(alpha - r9, f2, Color.alpha(i2), f3), (int) (((red - red2) * f2) + red2), (int) (((green - green2) * f2) + green2), (int) (((blue - blue2) * f2) + blue2));
+        return Color.argb((int) ttb.z(alpha - r9, f2, Color.alpha(i2), f3), (int) (((red - red2) * f2) + red2), (int) (((green - green2) * f2) + green2), (int) (((blue - blue2) * f2) + blue2));
     }
 
     public static float S1(float f2, float f3, float f4) {
-        return jg4.A(f3, f2, f4, f2);
+        return ig4.A(f3, f2, f4, f2);
     }
 
     public static SpannableStringBuilder S2(CharSequence charSequence) {
@@ -1781,7 +1781,7 @@ public abstract class ol {
     public static void T(Window window) {
         Objects.requireNonNull(window);
         window.getDecorView();
-        w9f.a(window);
+        v9f.a(window);
         window.setStatusBarColor(0);
         window.setNavigationBarColor(0);
         int i2 = Build.VERSION.SDK_INT;
@@ -1845,7 +1845,7 @@ public abstract class ol {
             }
             return null;
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return null;
         }
     }
@@ -1915,11 +1915,11 @@ public abstract class ol {
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(sb);
             for (int i2 = 0; i2 < arrayList.size() / 2; i2++) {
                 int i3 = i2 << 1;
-                spannableStringBuilder.setSpan(new zdc(o()), ((Integer) arrayList.get(i3)).intValue(), ((Integer) arrayList.get(i3 + 1)).intValue(), 33);
+                spannableStringBuilder.setSpan(new ydc(o()), ((Integer) arrayList.get(i3)).intValue(), ((Integer) arrayList.get(i3 + 1)).intValue(), 33);
             }
             return spannableStringBuilder;
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return new SpannableStringBuilder(str);
         }
     }
@@ -1941,7 +1941,7 @@ public abstract class ol {
             if (!z2) {
                 if (view.getTag() != null) {
                     view.animate().setListener(null).cancel();
-                    view.animate().alpha(0.0f).scaleY(f2).scaleX(f2).setListener(new ai4(view, z3)).setDuration(150L).setUpdateListener(animatorUpdateListener).start();
+                    view.animate().alpha(0.0f).scaleY(f2).scaleX(f2).setListener(new zh4(view, z3)).setDuration(150L).setUpdateListener(animatorUpdateListener).start();
                     view.setTag(null);
                     return;
                 }
@@ -1974,7 +1974,7 @@ public abstract class ol {
             }
             throw null;
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ue4.g(th, true);
         }
     }
 
@@ -1983,7 +1983,7 @@ public abstract class ol {
     }
 
     public static float U1(boolean z2, boolean z3, float f2) {
-        return jg4.A(z3 ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, f2, z2 ? 1.0f : 0.0f);
+        return ig4.A(z3 ? 1.0f : 0.0f, z2 ? 1.0f : 0.0f, f2, z2 ? 1.0f : 0.0f);
     }
 
     public static CharSequence U2(CharSequence charSequence) {
@@ -2096,16 +2096,16 @@ public abstract class ol {
         N = i2;
     }
 
-    public static void V3(int i2, mc9 mc9Var) {
-        sc9 adapter;
-        pd9 U2;
-        if (mc9Var == null || (adapter = mc9Var.getAdapter()) == null) {
+    public static void V3(int i2, lc9 lc9Var) {
+        rc9 adapter;
+        od9 U2;
+        if (lc9Var == null || (adapter = lc9Var.getAdapter()) == null) {
             return;
         }
-        for (int i3 = 0; i3 < mc9Var.getChildCount(); i3++) {
-            View childAt = mc9Var.getChildAt(i3);
+        for (int i3 = 0; i3 < lc9Var.getChildCount(); i3++) {
+            View childAt = lc9Var.getChildAt(i3);
             int S2 = RecyclerView.S(childAt);
-            if (S2 >= 0 && (U2 = mc9Var.U(childAt)) != null && !U2.r() && U2.b() == i2) {
+            if (S2 >= 0 && (U2 = lc9Var.U(childAt)) != null && !U2.r() && U2.b() == i2) {
                 adapter.t(U2, S2);
             }
         }
@@ -2152,16 +2152,16 @@ public abstract class ol {
         N = i2;
     }
 
-    public static void W3(mc9 mc9Var) {
-        sc9 adapter;
-        pd9 U2;
-        if (mc9Var == null || (adapter = mc9Var.getAdapter()) == null) {
+    public static void W3(lc9 lc9Var) {
+        rc9 adapter;
+        od9 U2;
+        if (lc9Var == null || (adapter = lc9Var.getAdapter()) == null) {
             return;
         }
-        for (int i2 = 0; i2 < mc9Var.getChildCount(); i2++) {
-            View childAt = mc9Var.getChildAt(i2);
+        for (int i2 = 0; i2 < lc9Var.getChildCount(); i2++) {
+            View childAt = lc9Var.getChildAt(i2);
             int S2 = RecyclerView.S(childAt);
-            if (S2 >= 0 && (U2 = mc9Var.U(childAt)) != null && !U2.r()) {
+            if (S2 >= 0 && (U2 = lc9Var.U(childAt)) != null && !U2.r()) {
                 adapter.t(U2, S2);
             }
         }
@@ -2251,7 +2251,7 @@ public abstract class ol {
     }
 
     public static SpannableStringBuilder Y3(CharSequence charSequence, Runnable runnable) {
-        SpannableString spannableString = new SpannableString(pf6.M0(2131748752, null));
+        SpannableString spannableString = new SpannableString(of6.M0(2131748752, null));
         spannableString.setSpan(new dl(runnable, (byte) 0), 0, spannableString.length(), 33);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
         spannableStringBuilder.append((CharSequence) " ");
@@ -2259,20 +2259,20 @@ public abstract class ol {
         return E2(spannableStringBuilder, true);
     }
 
-    public static boolean Z(ViewGroup viewGroup, float f2, float f3, ob8 ob8Var) {
+    public static boolean Z(ViewGroup viewGroup, float f2, float f3, nb8 nb8Var) {
         int i2;
         Rect rect;
         int i3 = 0;
         while (i3 < viewGroup.getChildCount()) {
             View childAt = viewGroup.getChildAt(i3);
-            if (childAt.getVisibility() == 0 && (!(childAt instanceof ob8) || childAt == ob8Var)) {
-                if (childAt instanceof neb) {
-                    peb pebVar = (peb) viewGroup;
-                    if (pebVar.b == null || (f2 >= M(60.0f) && f2 <= viewGroup.getWidth() - M(60.0f))) {
+            if (childAt.getVisibility() == 0 && (!(childAt instanceof nb8) || childAt == nb8Var)) {
+                if (childAt instanceof meb) {
+                    oeb oebVar = (oeb) viewGroup;
+                    if (oebVar.b == null || (f2 >= M(60.0f) && f2 <= viewGroup.getWidth() - M(60.0f))) {
                         int i4 = 0;
-                        while (i4 < pebVar.getChildCount()) {
-                            View childAt2 = pebVar.getChildAt(i4);
-                            if (childAt2 instanceof wfb) {
+                        while (i4 < oebVar.getChildCount()) {
+                            View childAt2 = oebVar.getChildAt(i4);
+                            if (childAt2 instanceof vfb) {
                                 float translationX = childAt2.getTranslationX();
                                 float translationY = childAt2.getTranslationY();
                                 float measuredWidth = childAt2.getMeasuredWidth();
@@ -2282,14 +2282,14 @@ public abstract class ol {
                                 i2 = i3;
                                 double d3 = f3 - translationY;
                                 float cos = (float) ((Math.cos(radians) * d2) - (Math.sin(radians) * d3));
-                                float d4 = (float) op8.d(radians, d3, Math.sin(radians) * d2);
+                                float d4 = (float) np8.d(radians, d3, Math.sin(radians) * d2);
                                 if (cos >= (-measuredWidth) / 2.0f && cos <= measuredWidth / 2.0f && d4 >= (-measuredHeight) / 2.0f && d4 <= measuredHeight / 2.0f) {
                                     rect = Q;
                                     childAt.getHitRect(rect);
                                     if (!rect.contains((int) f2, (int) f3) && childAt.isClickable()) {
                                         return true;
                                     }
-                                    if ((childAt instanceof ViewGroup) && Z((ViewGroup) childAt, f2 - childAt.getX(), f3 - childAt.getY(), ob8Var)) {
+                                    if ((childAt instanceof ViewGroup) && Z((ViewGroup) childAt, f2 - childAt.getX(), f3 - childAt.getY(), nb8Var)) {
                                         return true;
                                     }
                                     i3 = i2 + 1;
@@ -2356,11 +2356,11 @@ public abstract class ol {
             L = Boolean.valueOf(Q1());
         }
         K = null;
-        if (mka.S0) {
+        if (lka.S0) {
             SharedPreferences sharedPreferences = a.b.getSharedPreferences("mainconfig", 0);
             int i2 = sharedPreferences.getInt("fons_size", (!P1() || (a.b != null && a.b.getPackageManager().hasSystemFeature("android.hardware.sensor.hinge_angle"))) ? 16 : 18);
-            mka.R0 = i2;
-            mka.U0 = sharedPreferences.getInt("iv_font_size", i2);
+            lka.R0 = i2;
+            lka.U0 = sharedPreferences.getInt("iv_font_size", i2);
         }
     }
 
@@ -2372,7 +2372,7 @@ public abstract class ol {
             float floor = (f2 - ((float) Math.floor(f2))) * 6.0f;
             float floor2 = floor - ((float) Math.floor(floor));
             float f5 = (1.0f - f3) * f4;
-            float B2 = utb.B(f3, floor2, 1.0f, f4);
+            float B2 = ttb.B(f3, floor2, 1.0f, f4);
             float f6 = (1.0f - ((1.0f - floor2) * f3)) * f4;
             int i5 = (int) floor;
             if (i5 == 0) {
@@ -2400,18 +2400,18 @@ public abstract class ol {
                         i3 = (int) ((f4 * 255.0f) + 0.5f);
                         i4 = (int) ((f6 * 255.0f) + 0.5f);
                     }
-                    return ((i2 & es7.d4) << 16) | (-16777216) | ((i3 & es7.d4) << 8) | (i4 & es7.d4);
+                    return ((i2 & ds7.d4) << 16) | (-16777216) | ((i3 & ds7.d4) << 8) | (i4 & ds7.d4);
                 }
                 i2 = (int) ((B2 * 255.0f) + 0.5f);
                 i3 = (int) ((f4 * 255.0f) + 0.5f);
             }
             i4 = (int) ((f5 * 255.0f) + 0.5f);
-            return ((i2 & es7.d4) << 16) | (-16777216) | ((i3 & es7.d4) << 8) | (i4 & es7.d4);
+            return ((i2 & ds7.d4) << 16) | (-16777216) | ((i3 & ds7.d4) << 8) | (i4 & ds7.d4);
         }
         i2 = (int) ((f4 * 255.0f) + 0.5f);
         i3 = i2;
         i4 = i3;
-        return ((i2 & es7.d4) << 16) | (-16777216) | ((i3 & es7.d4) << 8) | (i4 & es7.d4);
+        return ((i2 & ds7.d4) << 16) | (-16777216) | ((i3 & ds7.d4) << 8) | (i4 & ds7.d4);
     }
 
     public static TLRPC.Document a0(long j2, List list) {
@@ -2520,7 +2520,7 @@ public abstract class ol {
 
     public static void b3(float[] fArr, int[] iArr) {
         if (fArr == null) {
-            h7d.j("percents or output is null");
+            g7d.j("percents or output is null");
             return;
         }
         if (iArr == null) {
@@ -2577,7 +2577,7 @@ public abstract class ol {
                     try {
                         future = newSingleThreadExecutor.submit(new tk(ykVar, 0 == true ? 1 : 0));
                     } catch (Exception e2) {
-                        ve4.g(e2, true);
+                        ue4.g(e2, true);
                         newSingleThreadExecutor.shutdownNow();
                         z4 = false;
                         if (z4) {
@@ -2623,7 +2623,7 @@ public abstract class ol {
             ((WindowManager) a.b.getSystemService("window")).getDefaultDisplay().getRealSize(point);
             return point;
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return point;
         }
     }
@@ -2650,19 +2650,19 @@ public abstract class ol {
             intent.setData(fromFile);
             a.b.sendBroadcast(intent);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
-    public static void d0(View view, qic qicVar) {
+    public static void d0(View view, pic picVar) {
         if (!(view instanceof ViewGroup)) {
-            qicVar.a(view);
+            picVar.a(view);
             return;
         }
         ViewGroup viewGroup = (ViewGroup) view;
         for (int i2 = 0; i2 < viewGroup.getChildCount(); i2++) {
-            qicVar.a(view);
-            d0(viewGroup.getChildAt(i2), qicVar);
+            picVar.a(view);
+            d0(viewGroup.getChildAt(i2), picVar);
         }
     }
 
@@ -2706,7 +2706,7 @@ public abstract class ol {
      */
     /* JADX WARN: Code restructure failed: missing block: B:194:0x02b8, code lost:
     
-        ve4.g(r0, r16);
+        ue4.g(r0, r16);
      */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r16v0, types: [boolean] */
@@ -2897,7 +2897,7 @@ public abstract class ol {
             i3 = r16;
             arrayList2 = null;
             r1 = i3;
-            ve4.g(th, r1);
+            ue4.g(th, r1);
             return arrayList2;
         }
         InputStream inputStream2 = createInputStream;
@@ -2964,19 +2964,19 @@ public abstract class ol {
         d(new File(str));
     }
 
-    public static void e0(RecyclerView recyclerView, qic qicVar) {
+    public static void e0(RecyclerView recyclerView, pic picVar) {
         if (recyclerView != null) {
             for (int i2 = 0; i2 < recyclerView.getChildCount(); i2++) {
-                qicVar.a(recyclerView.getChildAt(i2));
+                picVar.a(recyclerView.getChildAt(i2));
             }
             for (int i3 = 0; i3 < recyclerView.getCachedChildCount(); i3++) {
-                qicVar.a(recyclerView.Q(i3));
+                picVar.a(recyclerView.Q(i3));
             }
             for (int i4 = 0; i4 < recyclerView.getHiddenChildCount(); i4++) {
-                qicVar.a(recyclerView.X(i4));
+                picVar.a(recyclerView.X(i4));
             }
             for (int i5 = 0; i5 < recyclerView.getAttachedScrapChildCount(); i5++) {
-                qicVar.a(recyclerView.P(i5));
+                picVar.a(recyclerView.P(i5));
             }
         }
     }
@@ -3003,7 +3003,7 @@ public abstract class ol {
                     } catch (Throwable th) {
                         th = th;
                         try {
-                            ve4.g(th, true);
+                            ue4.g(th, true);
                             if (fileInputStream != null) {
                                 fileInputStream.close();
                             }
@@ -3013,7 +3013,7 @@ public abstract class ol {
                                 try {
                                     fileInputStream.close();
                                 } catch (Exception e2) {
-                                    ve4.g(e2, true);
+                                    ue4.g(e2, true);
                                 }
                             }
                         }
@@ -3021,7 +3021,7 @@ public abstract class ol {
                 }
                 i3 = options.outWidth;
             } catch (Exception e3) {
-                ve4.g(e3, true);
+                ue4.g(e3, true);
             }
         } catch (Throwable th2) {
             th = th2;
@@ -3111,7 +3111,7 @@ public abstract class ol {
                 activity.setRequestedOrientation(9);
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
@@ -3134,25 +3134,25 @@ public abstract class ol {
         try {
             ((ClipboardManager) a.b.getSystemService("clipboard")).setPrimaryClip(ClipData.newHtmlText("label", charSequence, str));
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
     public static String f0(int i2, double d2, double d3, int i3, int i4, boolean z2, int i5, int i6) {
         int i7 = 2;
         int min = Math.min(2, (int) Math.ceil(p));
-        int i8 = i6 == -1 ? zg7.s1(i2).f3 : i6;
+        int i8 = i6 == -1 ? yg7.s1(i2).f3 : i6;
         if (i8 != 1 && i8 != 3) {
-            String str = zg7.s1(i2).i3;
+            String str = yg7.s1(i2).i3;
             return !TextUtils.isEmpty(str) ? z2 ? String.format(Locale.US, "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d&markers=color:red%%7Csize:mid%%7C%.6f,%.6f&sensor=false&key=%s", Double.valueOf(d2), Double.valueOf(d3), Integer.valueOf(i5), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(min), Double.valueOf(d2), Double.valueOf(d3), str) : String.format(Locale.US, "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d&key=%s", Double.valueOf(d2), Double.valueOf(d3), Integer.valueOf(i5), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(min), str) : z2 ? String.format(Locale.US, "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d&markers=color:red%%7Csize:mid%%7C%.6f,%.6f&sensor=false", Double.valueOf(d2), Double.valueOf(d3), Integer.valueOf(i5), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(min), Double.valueOf(d2), Double.valueOf(d3)) : String.format(Locale.US, "https://maps.googleapis.com/maps/api/staticmap?center=%.6f,%.6f&zoom=%d&size=%dx%d&maptype=roadmap&scale=%d", Double.valueOf(d2), Double.valueOf(d3), Integer.valueOf(i5), Integer.valueOf(i3), Integer.valueOf(i4), Integer.valueOf(min));
         }
         String[] strArr = {"ru_RU", "tr_TR"};
-        mf6 mf6Var = pf6.D0().B;
+        lf6 lf6Var = of6.D0().B;
         String str2 = null;
         int i9 = 0;
         while (i9 < i7) {
             int i10 = i7;
-            if (strArr[i9].toLowerCase().contains(mf6Var.c)) {
+            if (strArr[i9].toLowerCase().contains(lf6Var.c)) {
                 str2 = strArr[i9];
             }
             i9++;
@@ -3222,7 +3222,7 @@ public abstract class ol {
             i = null;
             activity.setRequestedOrientation(1);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
@@ -3242,7 +3242,7 @@ public abstract class ol {
             clipboardManager.setPrimaryClip(ClipData.newPlainText("label", charSequence));
             return true;
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return false;
         }
     }
@@ -3272,23 +3272,23 @@ public abstract class ol {
     }
 
     public static File g1() {
-        return new File(qe4.A(4), "sharing/");
+        return new File(pe4.A(4), "sharing/");
     }
 
     public static void g2() {
-        ve4.b("[FLAG_SECURE]");
+        ue4.b("[FLAG_SECURE]");
     }
 
-    public static void g3(ro5 ro5Var, String str) {
-        if (ro5Var == null || str == null) {
+    public static void g3(qo5 qo5Var, String str) {
+        if (qo5Var == null || str == null) {
             return;
         }
-        e eVar = (e) ro5Var.getFragmentStack().get(ro5Var.getFragmentStack().size() - 1);
+        e eVar = (e) qo5Var.getFragmentStack().get(qo5Var.getFragmentStack().size() - 1);
         try {
             Field declaredField = eVar.getClass().getDeclaredField("listView");
             declaredField.setAccessible(true);
-            mc9 mc9Var = (mc9) declaredField.get(eVar);
-            mc9Var.j1(new pe((Object) eVar, (Object) str, (Object) mc9Var, (byte) 3));
+            lc9 lc9Var = (lc9) declaredField.get(eVar);
+            lc9Var.j1(new pe((Object) eVar, (Object) str, (Object) lc9Var, (byte) 3));
             declaredField.setAccessible(false);
         } catch (Throwable unused) {
         }
@@ -3374,9 +3374,9 @@ public abstract class ol {
         Canvas canvas = new Canvas(createBitmap);
         float f3 = 1.0f / f2;
         canvas.scale(f3, f3);
-        canvas.drawColor(xtb.w0(null, xtb.d6, false));
+        canvas.drawColor(wtb.w0(null, wtb.d6, false));
         view.draw(canvas);
-        Utilities.stackBlurBitmap(createBitmap, Math.max(i2, Math.max(width, height) / es7.J2));
+        Utilities.stackBlurBitmap(createBitmap, Math.max(i2, Math.max(width, height) / ds7.J2));
         return createBitmap;
     }
 
@@ -3404,7 +3404,7 @@ public abstract class ol {
             }
             return arrayList;
         } catch (Exception e2) {
-            ve4.e("allGlobalViews()", e2);
+            ue4.e("allGlobalViews()", e2);
             return null;
         }
     }
@@ -3515,7 +3515,7 @@ public abstract class ol {
         float f5 = (array[3] * f4) + (array[2] * blue) + (array[1] * f3) + (array[0] * f2) + array[4];
         float f6 = (array[8] * f4) + (array[7] * blue) + (array[6] * f3) + (array[5] * f2) + array[9];
         float f7 = (array[13] * f4) + (array[12] * blue) + (array[11] * f3) + (array[10] * f2) + array[14];
-        return Color.argb(zze.b(Math.round((array[18] * f4) + (array[17] * blue) + (array[16] * f3) + (array[15] * f2) + array[19]), 0, es7.d4), zze.b(Math.round(f5), 0, es7.d4), zze.b(Math.round(f6), 0, es7.d4), zze.b(Math.round(f7), 0, es7.d4));
+        return Color.argb(yze.b(Math.round((array[18] * f4) + (array[17] * blue) + (array[16] * f3) + (array[15] * f2) + array[19]), 0, ds7.d4), yze.b(Math.round(f5), 0, ds7.d4), yze.b(Math.round(f6), 0, ds7.d4), yze.b(Math.round(f7), 0, ds7.d4));
     }
 
     public static String k0(int i2) {
@@ -3533,14 +3533,14 @@ public abstract class ol {
         }
     }
 
-    public static void k2(qic qicVar, float f2) {
-        l2(qicVar, f2, (int) f2, null);
+    public static void k2(pic picVar, float f2) {
+        l2(picVar, f2, (int) f2, null);
     }
 
     public static void k3(View view, boolean z2) {
         int systemUiVisibility;
         int b2;
-        if (view == null || Build.VERSION.SDK_INT < 26 || systemUiVisibility == (b2 = b0e.b((systemUiVisibility = view.getSystemUiVisibility()), 16, z2))) {
+        if (view == null || Build.VERSION.SDK_INT < 26 || systemUiVisibility == (b2 = a0e.b((systemUiVisibility = view.getSystemUiVisibility()), 16, z2))) {
             return;
         }
         view.setSystemUiVisibility(b2);
@@ -3569,10 +3569,10 @@ public abstract class ol {
         return Math.max(M(320.0f), (((i2 - i3) - i4) * 35) / 100) + i3;
     }
 
-    public static void l2(qic qicVar, float f2, int i2, ArrayList arrayList) {
+    public static void l2(pic picVar, float f2, int i2, ArrayList arrayList) {
         List j2 = j();
         if (j2 == null) {
-            qicVar.a(null);
+            picVar.a(null);
             return;
         }
         m0 = true;
@@ -3586,10 +3586,10 @@ public abstract class ol {
                 Canvas canvas = new Canvas(createBitmap);
                 float f3 = 1.0f / f2;
                 canvas.scale(f3, f3);
-                canvas.drawColor(xtb.w0(null, xtb.d6, false));
+                canvas.drawColor(wtb.w0(null, wtb.d6, false));
                 for (int i5 = 0; i5 < j2.size(); i5++) {
                     View view = (View) j2.get(i5);
-                    if (!(view instanceof po4) && (arrayList == null || !arrayList.contains(view))) {
+                    if (!(view instanceof oo4) && (arrayList == null || !arrayList.contains(view))) {
                         ViewGroup.LayoutParams layoutParams = view.getLayoutParams();
                         if (layoutParams instanceof WindowManager.LayoutParams) {
                             WindowManager.LayoutParams layoutParams2 = (WindowManager.LayoutParams) layoutParams;
@@ -3603,16 +3603,16 @@ public abstract class ol {
                         try {
                             view.draw(canvas);
                         } catch (Exception e2) {
-                            ve4.g(e2, true);
+                            ue4.g(e2, true);
                         }
                         canvas.restore();
                     }
                 }
-                Utilities.stackBlurBitmap(createBitmap, Math.max(i2, Math.max(i3, i4) / es7.J2));
-                qicVar.a(createBitmap);
+                Utilities.stackBlurBitmap(createBitmap, Math.max(i2, Math.max(i3, i4) / ds7.J2));
+                picVar.a(createBitmap);
             } catch (Exception e3) {
-                ve4.g(e3, true);
-                qicVar.a(null);
+                ue4.g(e3, true);
+                picVar.a(null);
             }
         } finally {
             m0 = false;
@@ -3632,11 +3632,11 @@ public abstract class ol {
         }
     }
 
-    public static SpannableStringBuilder m0(CharSequence charSequence, wx4 wx4Var, CharSequence... charSequenceArr) {
+    public static SpannableStringBuilder m0(CharSequence charSequence, vx4 vx4Var, CharSequence... charSequenceArr) {
         String charSequence2 = charSequence.toString();
         SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(charSequence);
         for (int i2 = 0; i2 < charSequenceArr.length; i2++) {
-            String str = (String) wx4Var.j(Integer.valueOf(i2));
+            String str = (String) vx4Var.j(Integer.valueOf(i2));
             int indexOf = charSequence2.indexOf(str);
             if (indexOf != -1) {
                 valueOf.replace(indexOf, str.length() + indexOf, charSequenceArr[i2]);
@@ -3712,7 +3712,7 @@ public abstract class ol {
     public static void n3(View view, boolean z2) {
         int systemUiVisibility;
         int b2;
-        if (view == null || Build.VERSION.SDK_INT < 26 || systemUiVisibility == (b2 = b0e.b((systemUiVisibility = view.getSystemUiVisibility()), TLObject.FLAG_13, z2))) {
+        if (view == null || Build.VERSION.SDK_INT < 26 || systemUiVisibility == (b2 = a0e.b((systemUiVisibility = view.getSystemUiVisibility()), TLObject.FLAG_13, z2))) {
             return;
         }
         view.setSystemUiVisibility(b2);
@@ -3723,7 +3723,7 @@ public abstract class ol {
         if (typeface != null) {
             return typeface;
         }
-        if (!mka.Q0 || Build.VERSION.SDK_INT < 28) {
+        if (!lka.Q0 || Build.VERSION.SDK_INT < 28) {
             Typeface o1 = o1("fonts/rmedium.ttf");
             a = o1;
             return o1;
@@ -3776,7 +3776,7 @@ public abstract class ol {
                     hashtable.put(str, createFromAsset);
                 } catch (Exception e2) {
                     if (d21.a) {
-                        ve4.d("Could not get typeface '" + str + "' because " + e2.getMessage());
+                        ue4.d("Could not get typeface '" + str + "' because " + e2.getMessage());
                     }
                     return null;
                 }
@@ -3799,14 +3799,14 @@ public abstract class ol {
             gs.f.b = false;
         }
         int elapsedRealtime = (int) (SystemClock.elapsedRealtime() / 1000);
-        if (d21.a && z2 && mka.q.length() > 0) {
-            ve4.b("wasInBackground = " + z3 + " appLocked = " + mka.v + " autoLockIn = " + mka.w + " lastPauseTime = " + mka.z + " uptime = " + elapsedRealtime);
+        if (d21.a && z2 && lka.q.length() > 0) {
+            ue4.b("wasInBackground = " + z3 + " appLocked = " + lka.v + " autoLockIn = " + lka.w + " lastPauseTime = " + lka.z + " uptime = " + elapsedRealtime);
         }
-        if (mka.q.length() > 0 && z3) {
-            if (mka.v) {
+        if (lka.q.length() > 0 && z3) {
+            if (lka.v) {
                 return true;
             }
-            if ((mka.w != 0 && mka.z != 0 && !mka.v && mka.z + mka.w <= elapsedRealtime) || elapsedRealtime + 5 < mka.z) {
+            if ((lka.w != 0 && lka.z != 0 && !lka.v && lka.z + lka.w <= elapsedRealtime) || elapsedRealtime + 5 < lka.z) {
                 return true;
             }
         }
@@ -3816,7 +3816,7 @@ public abstract class ol {
     public static void o3(Window window, boolean z2) {
         View decorView = window.getDecorView();
         int systemUiVisibility = decorView.getSystemUiVisibility();
-        int b2 = b0e.b(systemUiVisibility, TLObject.FLAG_13, z2);
+        int b2 = a0e.b(systemUiVisibility, TLObject.FLAG_13, z2);
         if (systemUiVisibility != b2) {
             decorView.setSystemUiVisibility(b2);
         }
@@ -3838,7 +3838,7 @@ public abstract class ol {
                     return pixel;
                 }
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
                 return 0;
             }
         }
@@ -3876,7 +3876,7 @@ public abstract class ol {
             return String.format(Locale.ENGLISH, "%.1f%s", Float.valueOf(f4 / 10.0f), strArr[i4]);
         }
         Locale locale = Locale.ENGLISH;
-        return jg4.o(g0((int) f2), strArr[i4]);
+        return ig4.o(g0((int) f2), strArr[i4]);
     }
 
     public static int p1(View view) {
@@ -3890,7 +3890,7 @@ public abstract class ol {
                         return rootWindowInsets.getStableInsetBottom();
                     }
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                 }
             }
         }
@@ -3932,7 +3932,7 @@ public abstract class ol {
                         i2 = iArr2[0];
                     }
                 }
-            } else if (drawable instanceof nl7) {
+            } else if (drawable instanceof ml7) {
                 iArr[2] = 754974720;
                 iArr[0] = 754974720;
                 iArr[3] = 1023410176;
@@ -3940,17 +3940,17 @@ public abstract class ol {
                 return iArr;
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
-        double[] a3 = a3((i2 >> 16) & es7.d4, (i2 >> 8) & es7.d4, i2 & es7.d4);
+        double[] a3 = a3((i2 >> 16) & ds7.d4, (i2 >> 8) & ds7.d4, i2 & ds7.d4);
         double d2 = a3[1];
         a3[1] = Math.min(1.0d, ((1.0d - d2) * 0.1d) + 0.05d + d2);
         int[] x1 = x1(a3[0], a3[1], Math.max(0.0d, a3[2] * 0.65d));
-        iArr[0] = Color.argb(es7.m1, x1[0], x1[1], x1[2]);
-        iArr[1] = Color.argb(es7.R1, x1[0], x1[1], x1[2]);
+        iArr[0] = Color.argb(ds7.m1, x1[0], x1[1], x1[2]);
+        iArr[1] = Color.argb(ds7.R1, x1[0], x1[1], x1[2]);
         int[] x12 = x1(a3[0], a3[1], Math.max(0.0d, a3[2] * 0.72d));
-        iArr[2] = Color.argb(es7.m1, x12[0], x12[1], x12[2]);
-        iArr[3] = Color.argb(es7.R1, x12[0], x12[1], x12[2]);
+        iArr[2] = Color.argb(ds7.m1, x12[0], x12[1], x12[2]);
+        iArr[3] = Color.argb(ds7.R1, x12[0], x12[1], x12[2]);
         return iArr;
     }
 
@@ -3959,9 +3959,9 @@ public abstract class ol {
         date.setTime(System.currentTimeMillis() + Utilities.b.nextInt(1000) + 1);
         String format = new SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(date);
         if (i2 != 0) {
-            return jg4.y("VID_", format, ".mp4");
+            return ig4.y("VID_", format, ".mp4");
         }
-        StringBuilder p2 = op8.p("IMG_", format, ".");
+        StringBuilder p2 = np8.p("IMG_", format, ".");
         if (TextUtils.isEmpty(str)) {
             str = "jpg";
         }
@@ -3976,7 +3976,7 @@ public abstract class ol {
             return;
         }
         while (view != viewGroup) {
-            if (!(view.getParent() instanceof goc)) {
+            if (!(view.getParent() instanceof foc)) {
                 fArr[0] = view.getX() + fArr[0];
                 fArr[1] = view.getY() + fArr[1];
             }
@@ -3984,14 +3984,14 @@ public abstract class ol {
         }
     }
 
-    public static void q2(yla ylaVar) {
-        if (ylaVar == null || ylaVar.getAdapter() == null) {
+    public static void q2(xla xlaVar) {
+        if (xlaVar == null || xlaVar.getAdapter() == null) {
             return;
         }
-        if (ylaVar.e0()) {
-            ylaVar.post(new c1(ylaVar, (byte) 12));
+        if (xlaVar.e0()) {
+            xlaVar.post(new c1(xlaVar, (byte) 12));
         } else {
-            ylaVar.getAdapter().f();
+            xlaVar.getAdapter().f();
         }
     }
 
@@ -4039,16 +4039,16 @@ public abstract class ol {
 
     public static File r0(String str, boolean z2) {
         try {
-            File A2 = qe4.A(100);
+            File A2 = pe4.A(100);
             return (z2 || A2 == null) ? new File(a.b.getExternalFilesDir(Environment.DIRECTORY_PICTURES), q0(0, str)) : new File(A2, q0(0, str));
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return null;
         }
     }
 
     public static int r1(int i2, boolean z2) {
-        int i3 = z2 ? i2 + es7.J2 : i2 - 180;
+        int i3 = z2 ? i2 + ds7.J2 : i2 - 180;
         while (i3 >= 360) {
             i3 -= 360;
         }
@@ -4058,39 +4058,39 @@ public abstract class ol {
         return i3;
     }
 
-    public static void r2(t87 t87Var, Activity activity, e eVar) {
+    public static void r2(s87 s87Var, Activity activity, e eVar) {
         TLRPC.Document F0;
         char c2;
         String str;
-        if (t87Var == null || (F0 = t87Var.F0()) == null) {
+        if (s87Var == null || (F0 = s87Var.F0()) == null) {
             return;
         }
-        String s2 = t87Var.k.media != null ? qe4.s(null, F0) : "";
-        String str2 = t87Var.k.attachPath;
-        File file = (str2 == null || str2.length() == 0) ? null : new File(t87Var.k.attachPath);
+        String s2 = s87Var.k.media != null ? pe4.s(null, F0) : "";
+        String str2 = s87Var.k.attachPath;
+        File file = (str2 == null || str2.length() == 0) ? null : new File(s87Var.k.attachPath);
         if (file == null || !file.exists()) {
-            qe4.H(ygc.t0);
-            file = qe4.O(t87Var.k, false, true);
+            pe4.H(xgc.t0);
+            file = pe4.O(s87Var.k, false, true);
         }
         if (file == null || !file.exists()) {
             return;
         }
         if (eVar != null && file.getName().toLowerCase().endsWith("attheme")) {
-            wtb u2 = xtb.u(file, t87Var.I0(), null, true);
+            vtb u2 = wtb.u(file, s87Var.I0(), null, true);
             if (u2 != null) {
-                eVar.presentFragment(new nwb(u2));
+                eVar.presentFragment(new mwb(u2));
                 return;
             }
             AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(activity);
             HashMap hashMap = new HashMap();
-            int i2 = xtb.L5;
+            int i2 = wtb.L5;
             hashMap.put("info1", Integer.valueOf(eVar.getThemedColor(i2)));
             hashMap.put("info2", Integer.valueOf(eVar.getThemedColor(i2)));
             alertDialog$Builder.l(R.raw.not_available, 52, eVar.getThemedColor(i2), hashMap);
             pd pdVar = alertDialog$Builder.a;
             pdVar.X = true;
-            pdVar.U = pf6.M0(2131748946, null);
-            alertDialog$Builder.j(pf6.M0(2131747545, null), null);
+            pdVar.U = of6.M0(2131748946, null);
+            alertDialog$Builder.j(of6.M0(2131747545, null), null);
             eVar.showDialog(pdVar);
             return;
         }
@@ -4129,16 +4129,16 @@ public abstract class ol {
                 if (activity != null) {
                     AlertDialog$Builder alertDialog$Builder2 = new AlertDialog$Builder(activity);
                     HashMap hashMap2 = new HashMap();
-                    int i3 = xtb.L5;
+                    int i3 = wtb.L5;
                     hashMap2.put("info1", Integer.valueOf(eVar.getThemedColor(i3)));
                     hashMap2.put("info2", Integer.valueOf(eVar.getThemedColor(i3)));
                     alertDialog$Builder2.l(R.raw.not_available, 52, eVar.getThemedColor(i3), hashMap2);
                     pd pdVar2 = alertDialog$Builder2.a;
                     pdVar2.X = true;
-                    alertDialog$Builder2.j(pf6.M0(2131747545, null), null);
+                    alertDialog$Builder2.j(of6.M0(2131747545, null), null);
                     Object[] objArr = new Object[1];
-                    objArr[c2] = t87Var.F0().mime_type;
-                    pdVar2.U = pf6.a0("NoHandleAppInstalled", null, 2131747923, objArr);
+                    objArr[c2] = s87Var.F0().mime_type;
+                    pdVar2.U = of6.a0("NoHandleAppInstalled", null, 2131747923, objArr);
                     eVar.showDialog(pdVar2);
                 }
             }
@@ -4158,7 +4158,7 @@ public abstract class ol {
         try {
             launchActivity.setPictureInPictureParams(pictureInPictureParams);
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ue4.g(th, true);
         }
     }
 
@@ -4167,7 +4167,7 @@ public abstract class ol {
             return f2;
         }
         float min = Math.min(f5, f4) * (1.0f / f4);
-        return zze.a((f2 - ((1.0f - min) * (f3 / f4))) / min, 0.0f, 1.0f);
+        return yze.a((f2 - ((1.0f - min) * (f3 / f4))) / min, 0.0f, 1.0f);
     }
 
     public static CharSequence s0(String str, String str2, String str3) {
@@ -4178,7 +4178,7 @@ public abstract class ol {
         if (str == null || str.length() == 0) {
             str = str2;
         } else if (str2 != null && str2.length() != 0) {
-            str = jg4.y(str, " ", str2);
+            str = ig4.y(str, " ", str2);
         }
         if (str == null) {
             return "";
@@ -4207,7 +4207,7 @@ public abstract class ol {
             String trim2 = substring.trim();
             int length2 = spannableStringBuilder.length();
             spannableStringBuilder.append((CharSequence) trim2);
-            spannableStringBuilder.setSpan(new ar4(xtb.q6, null), length2, trim2.length() + length2, 33);
+            spannableStringBuilder.setSpan(new zq4(wtb.q6, null), length2, trim2.length() + length2, 33);
             i2 = length;
         }
         if (i2 != -1 && i2 < trim.length()) {
@@ -4218,12 +4218,12 @@ public abstract class ol {
 
     public static boolean s1(LaunchActivity launchActivity, Intent intent) {
         Uri data;
-        t29 d2;
+        s29 d2;
         if (intent == null) {
             return false;
         }
         try {
-            if ((intent.getFlags() & TLObject.FLAG_20) != 0 || (data = intent.getData()) == null || (d2 = t29.d(data)) == null || !d2.g()) {
+            if ((intent.getFlags() & TLObject.FLAG_20) != 0 || (data = intent.getData()) == null || (d2 = s29.d(data)) == null || !d2.g()) {
                 return false;
             }
             G3(launchActivity, d2);
@@ -4233,16 +4233,16 @@ public abstract class ol {
         }
     }
 
-    public static boolean s2(t87 t87Var, Activity activity, stb stbVar, boolean z2) {
-        String str = t87Var.k.attachPath;
-        File file = (str == null || str.length() == 0) ? null : new File(t87Var.k.attachPath);
+    public static boolean s2(s87 s87Var, Activity activity, rtb rtbVar, boolean z2) {
+        String str = s87Var.k.attachPath;
+        File file = (str == null || str.length() == 0) ? null : new File(s87Var.k.attachPath);
         if (file == null || !file.exists()) {
-            qe4.H(t87Var.K1);
-            file = qe4.O(t87Var.k, false, true);
+            pe4.H(s87Var.K1);
+            file = pe4.O(s87Var.k, false, true);
         }
         File file2 = file;
-        int i2 = t87Var.D;
-        return t2(file2, t87Var.S0(), (i2 == 9 || i2 == 0) ? t87Var.t1() : null, activity, stbVar, z2);
+        int i2 = s87Var.D;
+        return t2(file2, s87Var.S0(), (i2 == 9 || i2 == 0) ? s87Var.t1() : null, activity, rtbVar, z2);
     }
 
     public static void s3(Window window) {
@@ -4256,7 +4256,7 @@ public abstract class ol {
         try {
             windowManager.updateViewLayout(window.getDecorView(), attributes);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
@@ -4295,7 +4295,7 @@ public abstract class ol {
             }
             return new File(w0, "VID_" + simpleDateFormat.format(date) + ".mp4");
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return null;
         }
     }
@@ -4323,7 +4323,7 @@ public abstract class ol {
                         continue;
                     }
                 }
-                if (!(view instanceof kd) && !(view instanceof po4)) {
+                if (!(view instanceof kd) && !(view instanceof oo4)) {
                     break;
                 }
             }
@@ -4350,7 +4350,7 @@ public abstract class ol {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static boolean t2(File file, String str, String str2, Activity activity, stb stbVar, boolean z2) {
+    public static boolean t2(File file, String str, String str2, Activity activity, rtb rtbVar, boolean z2) {
         if (file == null || !file.exists()) {
             return false;
         }
@@ -4527,7 +4527,7 @@ public abstract class ol {
             if (str2 != null && str2.equals("application/vnd.android.package-archive")) {
                 if (!z2) {
                     if (Build.VERSION.SDK_INT >= 26 && !a.b.getPackageManager().canRequestPackageInstalls()) {
-                        qj.j(activity, stbVar).show();
+                        qj.j(activity, rtbVar).show();
                         return true;
                     }
                 }
@@ -4578,7 +4578,7 @@ public abstract class ol {
             try {
                 windowManager.updateViewLayout(view, layoutParams);
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
         }
     }
@@ -4587,19 +4587,19 @@ public abstract class ol {
         if (context == null) {
             return;
         }
-        context.setTheme((xtb.I.o() && z2) ? R.style.Theme_TMessages_Dark : R.style.Theme_TMessages);
+        context.setTheme((wtb.I.o() && z2) ? R.style.Theme_TMessages_Dark : R.style.Theme_TMessages);
     }
 
     public static int u0() {
-        if (ygc.h(ygc.t0).o() && !ConnectionsManager.getInstance(ygc.t0).isTestBackend()) {
-            return ygc.t0;
+        if (xgc.h(xgc.t0).o() && !ConnectionsManager.getInstance(xgc.t0).isTestBackend()) {
+            return xgc.t0;
         }
         for (int i2 = 0; i2 < 4; i2++) {
-            if (ygc.h(i2).o() && !ConnectionsManager.getInstance(i2).isTestBackend()) {
+            if (xgc.h(i2).o() && !ConnectionsManager.getInstance(i2).isTestBackend()) {
                 return i2;
             }
         }
-        return ygc.t0;
+        return xgc.t0;
     }
 
     public static void u1(View view) {
@@ -4610,7 +4610,7 @@ public abstract class ol {
                     inputMethodManager.hideSoftInputFromWindow(view.getWindowToken(), 0);
                 }
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
         }
     }
@@ -4627,9 +4627,9 @@ public abstract class ol {
             return false;
         }
         String str = null;
-        String s2 = qe4.s(null, tLObject);
-        qe4.H(ygc.t0);
-        File L2 = qe4.L(tLObject, null, true, true);
+        String s2 = pe4.s(null, tLObject);
+        pe4.H(xgc.t0);
+        File L2 = pe4.L(tLObject, null, true, true);
         if (L2 == null || !L2.exists()) {
             return false;
         }
@@ -4692,7 +4692,7 @@ public abstract class ol {
                 edgeEffect2.setColor(i2);
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
@@ -4702,17 +4702,17 @@ public abstract class ol {
             float f2 = p;
             p = context.getResources().getDisplayMetrics().density;
             if (o && Math.abs(f2 - r3) > 0.001d) {
-                if (xtb.m3 != null) {
-                    xtb.m3 = null;
-                    xtb.J(context, false);
+                if (wtb.m3 != null) {
+                    wtb.m3 = null;
+                    wtb.J(context, false);
                 }
-                if (xtb.A0 != null) {
-                    xtb.A0 = null;
-                    xtb.S(context);
+                if (wtb.A0 != null) {
+                    wtb.A0 = null;
+                    wtb.S(context);
                 }
-                if (xtb.Q1 != null) {
-                    xtb.Q1 = null;
-                    xtb.X(context);
+                if (wtb.Q1 != null) {
+                    wtb.Q1 = null;
+                    wtb.X(context);
                 }
             }
             o = true;
@@ -4764,12 +4764,12 @@ public abstract class ol {
                 x = M(2.0f);
             }
             if (d21.a) {
-                ve4.d("density = " + p + " display size = " + point.x + " " + point.y + " " + displayMetrics.xdpi + "x" + displayMetrics.ydpi + ", screen layout: " + configuration.screenLayout + ", statusbar height: " + m + ", navbar height: " + n);
+                ue4.d("density = " + p + " display size = " + point.x + " " + point.y + " " + displayMetrics.xdpi + "x" + displayMetrics.ydpi + ", screen layout: " + configuration.screenLayout + ", statusbar height: " + m + ", navbar height: " + n);
             }
             e = ViewConfiguration.get(context).getScaledTouchSlop();
             M = null;
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
@@ -4781,7 +4781,7 @@ public abstract class ol {
         return (X2 == null || X2.isFinishing()) ? X(a.b) : X2;
     }
 
-    public static SpannableStringBuilder v1(CharSequence charSequence, String str, stb stbVar) {
+    public static SpannableStringBuilder v1(CharSequence charSequence, String str, rtb rtbVar) {
         if (TextUtils.isEmpty(str) || TextUtils.isEmpty(charSequence)) {
             return null;
         }
@@ -4790,9 +4790,9 @@ public abstract class ol {
         int indexOf = lowerCase.indexOf(str);
         while (indexOf >= 0) {
             try {
-                valueOf.setSpan(new ar4(xtb.q6, stbVar), indexOf, Math.min(str.length() + indexOf, charSequence.length()), 0);
+                valueOf.setSpan(new zq4(wtb.q6, rtbVar), indexOf, Math.min(str.length() + indexOf, charSequence.length()), 0);
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
             indexOf = lowerCase.indexOf(str, indexOf + 1);
         }
@@ -4851,7 +4851,7 @@ public abstract class ol {
                     }
                 } catch (Exception e2) {
                     e = e2;
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return !z2 ? false : false;
                 }
             }
@@ -4868,7 +4868,7 @@ public abstract class ol {
     public static File w0(boolean z2) {
         int i2;
         if (z2 || !d21.b || (((i2 = Build.VERSION.SDK_INT) >= 33 && a.b.checkSelfPermission("android.permission.READ_MEDIA_IMAGES") != 0) || (i2 <= 33 && a.b.checkSelfPermission("android.permission.READ_EXTERNAL_STORAGE") != 0))) {
-            return qe4.A(0);
+            return pe4.A(0);
         }
         if ("mounted".equals(Environment.getExternalStorageState())) {
             File file = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "Telegram");
@@ -4876,20 +4876,20 @@ public abstract class ol {
                 return file;
             }
             if (d21.a) {
-                ve4.b("failed to create directory");
+                ue4.b("failed to create directory");
                 return null;
             }
         } else if (d21.a) {
-            ve4.b("External storage is not mounted READ/WRITE.");
+            ue4.b("External storage is not mounted READ/WRITE.");
         }
         return null;
     }
 
-    public static CharSequence w1(CharSequence charSequence, ArrayList arrayList, stb stbVar) {
+    public static CharSequence w1(CharSequence charSequence, ArrayList arrayList, rtb rtbVar) {
         if (arrayList != null) {
             int i2 = 0;
             for (int i3 = 0; i3 < arrayList.size(); i3++) {
-                SpannableStringBuilder v1 = v1(charSequence, (String) arrayList.get(i3), stbVar);
+                SpannableStringBuilder v1 = v1(charSequence, (String) arrayList.get(i3), rtbVar);
                 if (v1 != null) {
                     charSequence = v1;
                 } else {
@@ -4978,7 +4978,7 @@ public abstract class ol {
     public static boolean x(String str, String str2) {
         if (!TextUtils.isEmpty(str) && !str.equals("*")) {
             String[] split = str.split("\\*");
-            String i2 = fc8.i(str2, false);
+            String i2 = ec8.i(str2, false);
             int i3 = 0;
             for (String str3 : split) {
                 if (!TextUtils.isEmpty(str3)) {
@@ -4999,7 +4999,7 @@ public abstract class ol {
         int green = Color.green(i2);
         int green2 = Color.green(i3);
         int blue = Color.blue(i2);
-        return Color.argb(es7.d4, (red2 / 2) + (red / 2), (green2 / 2) + (green / 2), (Color.blue(i3) / 2) + (blue / 2));
+        return Color.argb(ds7.d4, (red2 / 2) + (red / 2), (green2 / 2) + (green / 2), (Color.blue(i3) / 2) + (blue / 2));
     }
 
     public static int[] x1(double d2, double d3, double d4) {
@@ -5045,17 +5045,17 @@ public abstract class ol {
         y2(Collections.singletonList(bitmap));
     }
 
-    public static void x3(goc gocVar, int i2) {
+    public static void x3(foc focVar, int i2) {
         try {
-            Field declaredField = goc.class.getDeclaredField("g0");
+            Field declaredField = foc.class.getDeclaredField("g0");
             declaredField.setAccessible(true);
-            EdgeEffect edgeEffect = (EdgeEffect) declaredField.get(gocVar);
+            EdgeEffect edgeEffect = (EdgeEffect) declaredField.get(focVar);
             if (edgeEffect != null) {
                 edgeEffect.setColor(i2);
             }
-            Field declaredField2 = goc.class.getDeclaredField("h0");
+            Field declaredField2 = foc.class.getDeclaredField("h0");
             declaredField2.setAccessible(true);
-            EdgeEffect edgeEffect2 = (EdgeEffect) declaredField2.get(gocVar);
+            EdgeEffect edgeEffect2 = (EdgeEffect) declaredField2.get(focVar);
             if (edgeEffect2 != null) {
                 edgeEffect2.setColor(i2);
             }
@@ -5197,14 +5197,14 @@ public abstract class ol {
             j = z2;
             if (z2) {
                 try {
-                    jd4 jd4Var = new jd4(a.b, jd4.q, jo.g, q35.c);
-                    tpb b2 = upb.b();
-                    b2.a = new snd();
-                    b2.c = new bb4[]{spd.a};
+                    id4 id4Var = new id4(a.b, id4.q, jo.g, p35.c);
+                    spb b2 = tpb.b();
+                    b2.a = new rnd();
+                    b2.c = new ab4[]{rpd.a};
                     b2.d = (char) 1567;
-                    jd4Var.e(1, b2.a()).addOnSuccessListener(new ig((byte) 23));
+                    id4Var.e(1, b2.a()).addOnSuccessListener(new ig((byte) 23));
                 } catch (Throwable th) {
-                    ve4.g(th, true);
+                    ue4.g(th, true);
                 }
             }
         }

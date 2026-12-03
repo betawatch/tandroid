@@ -5,9 +5,9 @@ import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.RectF;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class wi2 extends w7b {
+public final class wi2 extends v7b {
     public final /* synthetic */ byte a;
     public boolean b;
     public long c;
@@ -23,7 +23,7 @@ public final class wi2 extends w7b {
         this.c = 0L;
         this.d = false;
         this.h = new RectF();
-        this.f = es7.d4;
+        this.f = ds7.d4;
         if (z) {
             Paint paint = new Paint(1);
             this.g = paint;
@@ -33,7 +33,7 @@ public final class wi2 extends w7b {
         }
     }
 
-    @Override // w7b
+    @Override // v7b
     public final void b(int i) {
         byte b = this.a;
         Paint paint = this.g;
@@ -54,7 +54,7 @@ public final class wi2 extends w7b {
         }
     }
 
-    @Override // w7b
+    @Override // v7b
     public final void c(boolean z) {
         switch (this.a) {
             case 0:
@@ -65,7 +65,7 @@ public final class wi2 extends w7b {
         }
     }
 
-    @Override // w7b
+    @Override // v7b
     public final void d() {
         switch (this.a) {
             case 0:
@@ -95,7 +95,7 @@ public final class wi2 extends w7b {
                 j63 j63Var = j63.g;
                 float interpolation2 = j63Var.getInterpolation(min < 0.3f ? 0.0f : (min - 0.3f) / 0.7f);
                 if (this.d) {
-                    M = jg4.A(1.0f, interpolation, ol.M(7.0f) - ol.M(2.1f), ol.M(2.1f) * interpolation);
+                    M = ig4.A(1.0f, interpolation, ol.M(7.0f) - ol.M(2.1f), ol.M(2.1f) * interpolation);
                     O = (1.0f - j63Var.getInterpolation(this.e / 2.0f)) * ol.O(1.5f);
                 } else {
                     M = ((ol.M(7.0f) - ol.M(2.1f)) * interpolation) + ((1.0f - interpolation) * ol.M(2.1f));
@@ -105,11 +105,11 @@ public final class wi2 extends w7b {
                 float O2 = ol.O(2.0f);
                 float O3 = (ol.O(0.5f) * interpolation) - (ol.O(0.5f) * interpolation2);
                 if (paint == null) {
-                    paint = xtb.d2;
+                    paint = wtb.d2;
                 }
                 Paint paint2 = (Paint) obj;
                 if (paint2 == null) {
-                    paint2 = xtb.c2;
+                    paint2 = wtb.c2;
                 }
                 if (paint.getStrokeWidth() != ol.M(0.8f)) {
                     paint.setStrokeWidth(ol.M(0.8f));
@@ -142,7 +142,7 @@ public final class wi2 extends w7b {
             default:
                 RectF rectF2 = (RectF) obj;
                 if (paint == null) {
-                    paint = xtb.d2;
+                    paint = wtb.d2;
                 }
                 if (paint.getStrokeWidth() != ol.M(2.0f)) {
                     paint.setStrokeWidth(ol.M(2.0f));
@@ -183,7 +183,7 @@ public final class wi2 extends w7b {
         }
     }
 
-    @Override // w7b
+    @Override // v7b
     public final void e() {
         switch (this.a) {
             case 0:

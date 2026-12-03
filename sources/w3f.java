@@ -1,13 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.AbstractCollection;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class w3f {
-    public static dv5 a(int i, int i2) {
-        if (i2 > Integer.MIN_VALUE) {
-            return new dv5(i, i2 - 1, 1);
-        }
-        dv5 dv5Var = dv5.d;
-        return dv5.d;
-    }
+public final class w3f {
+    public String a;
+    public String b;
+    public String c;
+    public String d;
+    public String e;
+    public Boolean f;
+    public Boolean g;
+    public Boolean h;
+    public Integer i;
+    public Integer j;
+    public AbstractCollection k;
 }

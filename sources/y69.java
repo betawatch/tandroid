@@ -1,84 +1,12 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class y69 extends Drawable {
-    public final View a;
-    public final Paint b;
-    private final Path c;
-    public int d;
-    public boolean e;
-    public final tm f;
-
-    public y69(View view) {
-        Paint paint = new Paint(1);
-        this.b = paint;
-        Path path = new Path();
-        this.c = path;
-        this.d = es7.d4;
-        this.a = view;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint.setStrokeWidth(ol.M(1.0f));
-        this.f = new tm(view, 0L, 350L, j63.h);
-        float O = ol.O(4.66f);
-        float O2 = ol.O(2.16f);
-        path.rewind();
-        path.moveTo(O / 2.0f, 0.0f);
-        float f = (-O) / 2.0f;
-        path.lineTo(f, 0.0f);
-        float f2 = f + O2;
-        path.lineTo(f2, -O2);
-        path.moveTo(f, 0.0f);
-        path.lineTo(f2, O2);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int centerX = getBounds().centerX();
-        int centerY = getBounds().centerY();
-        float d = this.f.d(this.e);
-        float O = ol.O(2.51f);
-        canvas.save();
-        canvas.translate(centerX, centerY);
-        canvas.save();
-        canvas.translate(O, O);
-        canvas.rotate(45.0f);
-        canvas.scale(ol.S1(-1.0f, 1.0f, d), 1.0f);
-        Path path = this.c;
-        Paint paint = this.b;
-        canvas.drawPath(path, paint);
-        canvas.restore();
-        canvas.save();
-        float f = -O;
-        canvas.translate(f, f);
-        canvas.rotate(225.0f);
-        canvas.scale(ol.S1(-1.0f, 1.0f, d), 1.0f);
-        canvas.drawPath(this.c, paint);
-        canvas.restore();
-        canvas.restore();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.d = i;
-        this.b.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+public final class y69 extends CharacterStyle {
+    @Override // android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
     }
 }

@@ -3,7 +3,7 @@
 import java.io.InputStream;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class y74 extends u74 {
     public y74(InputStream inputStream) {
@@ -11,7 +11,7 @@ public final class y74 extends u74 {
         if (inputStream.markSupported()) {
             this.a.mark(ConnectionsManager.DEFAULT_DATACENTER_ID);
         } else {
-            of6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
+            nf6.i("Cannot create SeekableByteOrderedDataInputStream with stream that does not support mark/reset");
             throw null;
         }
     }

@@ -1,21 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.graphics.Bitmap;
+import android.graphics.Paint;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.drawable.Drawable;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class m59 {
-    public final long[] a = new long[TLObject.FLAG_12];
-    public final boolean[] b = new boolean[TLObject.FLAG_12];
-    public final float[] c = new float[TLObject.FLAG_12];
-    public final float[] d = new float[TLObject.FLAG_12];
-    public final float[] e = new float[TLObject.FLAG_12];
-    public final float[] f = new float[TLObject.FLAG_12];
-    public final float[] g = new float[TLObject.FLAG_12];
-    public final float[] h = new float[TLObject.FLAG_12];
-    public final float[] i = new float[TLObject.FLAG_12];
-    public final float[] j = new float[TLObject.FLAG_12];
-    public final int[] k = new int[TLObject.FLAG_12];
-    public final int[] l = new int[TLObject.FLAG_12];
-    public int m;
+    public TLRPC.Document A;
+    public TL_stars.TL_starGiftUnique B;
+    public long C;
+    public Bitmap D;
+    public long E;
+    public m49 F;
+    public boolean G;
+    public byte a;
+    public Drawable[] b;
+    public dm c;
+    public dm d;
+    public Bitmap e;
+    public Bitmap f;
+    public long g;
+    public boolean h;
+    public int j;
+    public Bitmap k;
+    public Bitmap l;
+    public Bitmap m;
+    public Bitmap n;
+    public int o;
+    public int p;
+    public int r;
+    public PorterDuffColorFilter u;
+    public long[] w;
+    public boolean[] x;
+    public long[] y;
+    public TLRPC.Document z;
+    public final Paint i = new Paint(2);
+    public int q = -1;
+    public int s = -1;
+    public int t = -1;
+    public final Paint v = new Paint(2);
 }

@@ -12,7 +12,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class r63 {
     public final int a;
@@ -28,7 +28,7 @@ public final class r63 {
         try {
             this.f = a.b.getSharedPreferences("gram_wallet", 0).getString("currency", g());
         } catch (Exception e) {
-            ve4.e("[gram-wallet] failed to load currency prefs", e);
+            ue4.e("[gram-wallet] failed to load currency prefs", e);
         }
         if (TextUtils.equals(g(), "USD")) {
             return;
@@ -94,7 +94,7 @@ public final class r63 {
         TL_wallet.currencyRate currencyrate = new TL_wallet.currencyRate();
         currencyrate.currency = "USD";
         currencyrate.rate = 1.0d;
-        currencyrate.title = pf6.M0(2131742784, null);
+        currencyrate.title = of6.M0(2131742784, null);
         currencyrate.symbol = "$";
         currencyrate.thousandsSeparator = ",";
         currencyrate.decimalSeparator = ".";
@@ -109,7 +109,7 @@ public final class r63 {
     public final TL_wallet.currencyRates f() {
         Object[] objArr = 0;
         if (this.d != null) {
-            Locale locale = pf6.D0().y;
+            Locale locale = of6.D0().y;
             String language = (locale == null || TextUtils.isEmpty(locale.getLanguage())) ? "en" : locale.getLanguage();
             if (!TextUtils.equals(this.e, language)) {
                 boolean equals = TextUtils.equals(language, "en");

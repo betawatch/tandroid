@@ -18,9 +18,9 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ku1 extends ob9 {
+public final class ku1 extends nb9 {
     public int E;
     public int F;
     public int G;
@@ -65,14 +65,14 @@ public final class ku1 extends ob9 {
         C(true);
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
         return false;
     }
 
     public final void F(boolean z) {
         bw1 bw1Var = this.R;
-        if (mhc.w(bw1Var.f)) {
+        if (lhc.w(bw1Var.f)) {
             if (z) {
                 bw1Var.md = true;
             }
@@ -88,14 +88,14 @@ public final class ku1 extends ob9 {
         return this.M ? this.N : this.O ? this.Q : this.R.M6;
     }
 
-    public final void H(t87 t87Var) {
+    public final void H(s87 s87Var) {
         bw1 bw1Var = this.R;
         int childCount = bw1Var.A0.getChildCount();
         for (int i = 0; i < childCount; i++) {
             View childAt = bw1Var.A0.getChildAt(i);
             if (childAt instanceof ld2) {
                 ld2 ld2Var = (ld2) childAt;
-                if (ld2Var.getMessageObject() == t87Var) {
+                if (ld2Var.getMessageObject() == s87Var) {
                     ld2Var.invalidate();
                     return;
                 }
@@ -105,7 +105,7 @@ public final class ku1 extends ob9 {
 
     public final boolean I() {
         bw1 bw1Var = this.R;
-        return mhc.x(bw1Var.f) && bw1Var.c() == 0 && !bw1Var.md && bw1Var.g4 == 0;
+        return lhc.x(bw1Var.f) && bw1Var.c() == 0 && !bw1Var.md && bw1Var.g4 == 0;
     }
 
     public final void J(boolean z) {
@@ -114,10 +114,10 @@ public final class ku1 extends ob9 {
         bw1 bw1Var = this.R;
         ArrayList arrayList = bw1Var.M6;
         if (d21.a) {
-            ve4.b("notify data set changed fragmentOpened=" + bw1Var.g6);
+            ue4.b("notify data set changed fragmentOpened=" + bw1Var.g6);
         }
         if (z && bw1Var.g6) {
-            xc9 itemAnimator = bw1Var.A0.getItemAnimator();
+            wc9 itemAnimator = bw1Var.A0.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -129,18 +129,18 @@ public final class ku1 extends ob9 {
         try {
             super.f();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         int size = arrayList.size() - 1;
         while (true) {
             if (size < 0) {
                 break;
             }
-            t87 t87Var = (t87) arrayList.get(size);
-            if (t87Var.l0) {
+            s87 s87Var = (s87) arrayList.get(size);
+            if (s87Var.l0) {
                 size--;
             } else {
-                TLRPC.Message message = t87Var.k;
+                TLRPC.Message message = s87Var.k;
                 if (message != null) {
                     TLRPC.MessageAction messageAction = message.action;
                     if ((messageAction instanceof TLRPC.TL_messageActionTopicCreate) || (messageAction instanceof TLRPC.TL_messageActionChannelCreate)) {
@@ -159,17 +159,17 @@ public final class ku1 extends ob9 {
 
     public final void K(int i, boolean z) {
         boolean z2;
-        t87 messageObject;
+        s87 messageObject;
         if (d21.a) {
             StringBuilder sb = new StringBuilder("notify item removed ");
             sb.append(i);
-            dn9.s(z ? " with thanos effect" : "", sb);
+            cn9.s(z ? " with thanos effect" : "", sb);
         }
         bw1 bw1Var = this.R;
         z2 = ((e) bw1Var).fragmentBeginToShow;
         wr1 wr1Var = bw1Var.A0;
         if (z2) {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -178,10 +178,10 @@ public final class ku1 extends ob9 {
             wr1Var.setItemAnimator(null);
         }
         if (z && bw1Var.B0 != null) {
-            xc9 itemAnimator2 = bw1Var.A0.getItemAnimator();
+            wc9 itemAnimator2 = bw1Var.A0.getItemAnimator();
             yr1 yr1Var2 = bw1Var.B0;
             if (itemAnimator2 == yr1Var2) {
-                pd9 L = bw1Var.A0.L(i);
+                od9 L = bw1Var.A0.L(i);
                 if (L == null) {
                     yr1Var2.getClass();
                 } else {
@@ -197,7 +197,7 @@ public final class ku1 extends ob9 {
         try {
             super.s(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -218,10 +218,10 @@ public final class ku1 extends ob9 {
                 }
                 View childAt = bw1Var.A0.getChildAt(i4);
                 if (childAt instanceof ld2) {
-                    t87 messageObject = ((ld2) childAt).getMessageObject();
-                    t87 t87Var = bw1Var.c8;
-                    if (messageObject == t87Var) {
-                        if (arrayList.indexOf(t87Var) >= 0) {
+                    s87 messageObject = ((ld2) childAt).getMessageObject();
+                    s87 s87Var = bw1Var.c8;
+                    if (messageObject == s87Var) {
+                        if (arrayList.indexOf(s87Var) >= 0) {
                             i2 = arrayList.indexOf(bw1Var.c8) + this.K;
                             i3 = bw1Var.h7(childAt);
                         }
@@ -237,7 +237,7 @@ public final class ku1 extends ob9 {
         }
     }
 
-    public final ld2 M(t87 t87Var, boolean z, boolean z2) {
+    public final ld2 M(s87 s87Var, boolean z, boolean z2) {
         bw1 bw1Var = this.R;
         if (z) {
             int childCount = bw1Var.A0.getChildCount();
@@ -246,17 +246,17 @@ public final class ku1 extends ob9 {
                 View childAt = bw1Var.A0.getChildAt(i);
                 if (childAt instanceof ld2) {
                     ld2 ld2Var = (ld2) childAt;
-                    if (ld2Var.getMessageObject() == t87Var && TextUtils.equals(ld2Var.C5, ld2Var.T5.k.post_author)) {
-                        ld2Var.z3(t87Var, ld2Var.getCurrentMessagesGroup(), ld2Var.K2(), ld2Var.L2(), ld2Var.C2(), ld2Var.G2());
+                    if (ld2Var.getMessageObject() == s87Var && TextUtils.equals(ld2Var.C5, ld2Var.T5.k.post_author)) {
+                        ld2Var.z3(s87Var, ld2Var.getCurrentMessagesGroup(), ld2Var.K2(), ld2Var.L2(), ld2Var.C2(), ld2Var.G2());
                         return ld2Var;
                     }
                 }
                 i++;
-                t87Var = t87Var;
+                s87Var = s87Var;
             }
         }
-        t87 t87Var2 = t87Var;
-        int indexOf = (this.M ? this.N : this.O ? this.Q : bw1Var.M6).indexOf(t87Var2);
+        s87 s87Var2 = s87Var;
+        int indexOf = (this.M ? this.N : this.O ? this.Q : bw1Var.M6).indexOf(s87Var2);
         if (indexOf == -1) {
             return null;
         }
@@ -266,7 +266,7 @@ public final class ku1 extends ob9 {
         }
         int i2 = bw1.Gd;
         bw1.Gd = i2 + 1;
-        t87Var2.m1 = i2;
+        s87Var2.m1 = i2;
         J(true);
         return null;
     }
@@ -315,17 +315,17 @@ public final class ku1 extends ob9 {
             this.K = 0;
             this.L = 0;
             TLRPC.User user4 = bw1Var.f;
-            if (user4 != null && !mhc.v(user4) && !mhc.B(bw1Var.f)) {
+            if (user4 != null && !lhc.v(user4) && !lhc.B(bw1Var.f)) {
                 TLRPC.PeerSettings B13 = bw1Var.getMessagesController().B1(bw1Var.f.id);
-                int i4 = ghc.Q;
-                if (B13 != null && ((B13.phone_country != null || B13.registration_month != null) && !zg7.J2(bw1Var.f) && bw1Var.g4 == 0)) {
+                int i4 = fhc.Q;
+                if (B13 != null && ((B13.phone_country != null || B13.registration_month != null) && !yg7.J2(bw1Var.f) && bw1Var.g4 == 0)) {
                     int i5 = this.r;
                     this.r = i5 + 1;
                     this.E = i5;
                     return;
                 }
             }
-            if (mhc.B(bw1Var.f) || ((user = bw1Var.f) != null && user.bot && !zg7.J2(user) && bw1Var.g4 == 0)) {
+            if (lhc.B(bw1Var.f) || ((user = bw1Var.f) != null && user.bot && !yg7.J2(user) && bw1Var.g4 == 0)) {
                 int i6 = this.r;
                 this.r = i6 + 1;
                 this.x = i6;
@@ -345,10 +345,10 @@ public final class ku1 extends ob9 {
                 this.r = size;
                 this.L = size;
                 user2 = bw1Var.f;
-                if (user2 != null && !mhc.v(user2) && !mhc.B(bw1Var.f)) {
+                if (user2 != null && !lhc.v(user2) && !lhc.B(bw1Var.f)) {
                     B1 = bw1Var.getMessagesController().B1(bw1Var.f.id);
-                    int i9 = ghc.Q;
-                    if (B1 != null && ((B1.phone_country != null || B1.registration_month != null) && !zg7.J2(bw1Var.f) && bw1Var.g4 == 0 && zArr[0])) {
+                    int i9 = fhc.Q;
+                    if (B1 != null && ((B1.phone_country != null || B1.registration_month != null) && !yg7.J2(bw1Var.f) && bw1Var.g4 == 0 && zArr[0])) {
                         B12 = bw1Var.getMessagesController().B1(bw1Var.f.id);
                         i2 = B12.name_change_date;
                         if (i2 != 0) {
@@ -375,7 +375,7 @@ public final class ku1 extends ob9 {
                                     this.r = i14 + 2;
                                     this.w = i14 + 1;
                                 }
-                                if (i == 5 && !l69.g(bw1Var.f4)) {
+                                if (i == 5 && !k69.g(bw1Var.f4)) {
                                     int i15 = this.r;
                                     this.r = i15 + 1;
                                     this.s = i15;
@@ -421,7 +421,7 @@ public final class ku1 extends ob9 {
                         }
                     }
                 }
-                if ((!mhc.B(bw1Var.f) || ((user3 = bw1Var.f) != null && user3.bot && !zg7.J2(user3) && bw1Var.g4 == 0)) && zArr[0]) {
+                if ((!lhc.B(bw1Var.f) || ((user3 = bw1Var.f) != null && user3.bot && !yg7.J2(user3) && bw1Var.g4 == 0)) && zArr[0]) {
                     int i18 = this.r;
                     this.r = i18 + 1;
                     this.x = i18;
@@ -444,7 +444,7 @@ public final class ku1 extends ob9 {
         user2 = bw1Var.f;
         if (user2 != null) {
             B1 = bw1Var.getMessagesController().B1(bw1Var.f.id);
-            int i92 = ghc.Q;
+            int i92 = fhc.Q;
             if (B1 != null) {
                 B12 = bw1Var.getMessagesController().B1(bw1Var.f.id);
                 i2 = B12.name_change_date;
@@ -464,7 +464,7 @@ public final class ku1 extends ob9 {
                 }
             }
         }
-        if (!mhc.B(bw1Var.f)) {
+        if (!lhc.B(bw1Var.f)) {
         }
         int i182 = this.r;
         this.r = i182 + 1;
@@ -498,23 +498,23 @@ public final class ku1 extends ob9 {
         J(false);
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         this.y = -5;
         bw1 bw1Var = this.R;
-        am6 am6Var = bw1Var.w8;
+        zl6 zl6Var = bw1Var.w8;
         if (bw1Var.e6.get(bw1Var.s4, 0) == 0) {
             return this.r;
         }
         TLRPC.User user = bw1Var.f;
-        if (user == null || !user.bot || bw1Var.g4 != 0 || ((am6Var.m() <= 0 || (((TL_bots.BotInfo) am6Var.f(bw1Var.f.id)).description == null && ((TL_bots.BotInfo) am6Var.f(bw1Var.f.id)).description_photo == null && ((TL_bots.BotInfo) am6Var.f(bw1Var.f.id)).description_document == null)) && !mhc.B(bw1Var.f) && !mhc.w(bw1Var.f))) {
+        if (user == null || !user.bot || bw1Var.g4 != 0 || ((zl6Var.m() <= 0 || (((TL_bots.BotInfo) zl6Var.f(bw1Var.f.id)).description == null && ((TL_bots.BotInfo) zl6Var.f(bw1Var.f.id)).description_photo == null && ((TL_bots.BotInfo) zl6Var.f(bw1Var.f.id)).description_document == null)) && !lhc.B(bw1Var.f) && !lhc.w(bw1Var.f))) {
             return 0;
         }
         this.y = 0;
         return 1;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final long c(int i) {
         bw1 bw1Var = this.R;
         if (bw1Var.e6.get(bw1Var.s4, 0) != 0 && i == this.y) {
@@ -522,7 +522,7 @@ public final class ku1 extends ob9 {
         }
         ArrayList arrayList = this.M ? this.N : this.O ? this.Q : bw1Var.M6;
         if (i >= this.K && i < this.L) {
-            return ((t87) arrayList.get(i - r1)).m1;
+            return ((s87) arrayList.get(i - r1)).m1;
         }
         if (i == this.x || i == this.y) {
             return 1L;
@@ -551,7 +551,7 @@ public final class ku1 extends ob9 {
         return i == this.w ? 10L : 5L;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         bw1 bw1Var = this.R;
         if (bw1Var.e6.get(bw1Var.s4, 0) != 0 && i == this.y) {
@@ -562,7 +562,7 @@ public final class ku1 extends ob9 {
         }
         int i2 = this.K;
         if (i >= i2 && i < this.L) {
-            return ((t87) (this.M ? this.N : this.O ? this.Q : bw1Var.M6).get(i - i2)).U;
+            return ((s87) (this.M ? this.N : this.O ? this.Q : bw1Var.M6).get(i - i2)).U;
         }
         if (i == this.x) {
             return 3;
@@ -576,23 +576,23 @@ public final class ku1 extends ob9 {
         return i == this.J ? 8 : 4;
     }
 
-    @Override // ob9, sc9
+    @Override // nb9, rc9
     public final void f() {
         J(false);
     }
 
-    @Override // ob9, sc9
+    @Override // nb9, rc9
     public final void g(int i) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item changed " + i);
+            ue4.b("notify item changed " + i);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
         if (!z || bw1Var.c1) {
             bw1Var.A0.setItemAnimator(null);
         } else {
-            xc9 itemAnimator = bw1Var.A0.getItemAnimator();
+            wc9 itemAnimator = bw1Var.A0.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -602,21 +602,21 @@ public final class ku1 extends ob9 {
         try {
             super.g(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ob9, sc9
+    @Override // nb9, rc9
     public final void i(int i) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item inserted " + i);
+            ue4.b("notify item inserted " + i);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
         wr1 wr1Var = bw1Var.A0;
         if (z) {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -628,21 +628,21 @@ public final class ku1 extends ob9 {
         try {
             super.i(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void j(int i, int i2) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item moved" + i + ":" + i2);
+            ue4.b("notify item moved" + i + ":" + i2);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
         wr1 wr1Var = bw1Var.A0;
         if (z) {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -654,21 +654,21 @@ public final class ku1 extends ob9 {
         try {
             super.j(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ob9, sc9
+    @Override // nb9, rc9
     public final void m(int i, int i2) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item range changed " + i + ":" + i2);
+            ue4.b("notify item range changed " + i + ":" + i2);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
         wr1 wr1Var = bw1Var.A0;
         if (z) {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -680,11 +680,11 @@ public final class ku1 extends ob9 {
         try {
             super.m(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ob9, sc9
+    @Override // nb9, rc9
     public final void p(int i, int i2) {
         boolean z;
         int i3;
@@ -692,12 +692,12 @@ public final class ku1 extends ob9 {
         bw1 bw1Var = this.R;
         ArrayList arrayList = bw1Var.M6;
         if (d21.a) {
-            ve4.b("notify item range inserted " + i + ":" + i2);
+            ue4.b("notify item range inserted " + i + ":" + i2);
         }
         z = ((e) bw1Var).fragmentBeginToShow;
         wr1 wr1Var = bw1Var.A0;
         if (z) {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -707,30 +707,30 @@ public final class ku1 extends ob9 {
         }
         N();
         if (i == 1 && i2 > 0 && (i3 = i + i2) >= (i4 = this.K) && i3 < this.L) {
-            t87 t87Var = (t87) arrayList.get(i3 - i4);
-            t87 t87Var2 = (t87) arrayList.get((i3 - this.K) - 1);
-            if ((bw1Var.e != null && t87Var.Z0() == t87Var2.Z0()) || (bw1Var.f != null && t87Var.O3() == t87Var2.O3())) {
+            s87 s87Var = (s87) arrayList.get(i3 - i4);
+            s87 s87Var2 = (s87) arrayList.get((i3 - this.K) - 1);
+            if ((bw1Var.e != null && s87Var.Z0() == s87Var2.Z0()) || (bw1Var.f != null && s87Var.O3() == s87Var2.O3())) {
                 g(i);
             }
         }
         try {
             super.p(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ob9, sc9
+    @Override // nb9, rc9
     public final void q(int i, int i2) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item range removed" + i + ":" + i2);
+            ue4.b("notify item range removed" + i + ":" + i2);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
         wr1 wr1Var = bw1Var.A0;
         if (z) {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -742,21 +742,21 @@ public final class ku1 extends ob9 {
         try {
             super.q(i, i2);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ob9, sc9
+    @Override // nb9, rc9
     public final void s(int i) {
         boolean z;
         if (d21.a) {
-            ve4.b("notify item removed " + i);
+            ue4.b("notify item removed " + i);
         }
         bw1 bw1Var = this.R;
         z = ((e) bw1Var).fragmentBeginToShow;
         wr1 wr1Var = bw1Var.A0;
         if (z) {
-            xc9 itemAnimator = wr1Var.getItemAnimator();
+            wc9 itemAnimator = wr1Var.getItemAnimator();
             yr1 yr1Var = bw1Var.B0;
             if (itemAnimator != yr1Var) {
                 bw1Var.A0.setItemAnimator(yr1Var);
@@ -768,13 +768,13 @@ public final class ku1 extends ob9 {
         try {
             super.s(i);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:125:0x024a, code lost:
     
-        if (r4.X4.containsKey(java.lang.Integer.valueOf(((t87) r8.get(0)).e1())) != false) goto L138;
+        if (r4.X4.containsKey(java.lang.Integer.valueOf(((s87) r8.get(0)).e1())) != false) goto L138;
      */
     /* JADX WARN: Code restructure failed: missing block: B:238:0x05a4, code lost:
     
@@ -786,7 +786,7 @@ public final class ku1 extends ob9 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:424:0x05d5, code lost:
     
-        if (t87.B1(r5.k.peer_id) == t87.B1(r2.k.peer_id)) goto L374;
+        if (s87.B1(r5.k.peer_id) == s87.B1(r2.k.peer_id)) goto L374;
      */
     /* JADX WARN: Code restructure failed: missing block: B:425:0x064a, code lost:
     
@@ -798,11 +798,11 @@ public final class ku1 extends ob9 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:449:0x0648, code lost:
     
-        if (t87.B1(r8) == t87.B1(r5.k.fwd_from.from_id)) goto L374;
+        if (s87.B1(r8) == s87.B1(r5.k.fwd_from.from_id)) goto L374;
      */
     /* JADX WARN: Code restructure failed: missing block: B:482:0x0405, code lost:
     
-        if (t87.B1(r5.k.peer_id) == t87.B1(r10.k.peer_id)) goto L257;
+        if (s87.B1(r5.k.peer_id) == s87.B1(r10.k.peer_id)) goto L257;
      */
     /* JADX WARN: Code restructure failed: missing block: B:483:0x047a, code lost:
     
@@ -814,7 +814,7 @@ public final class ku1 extends ob9 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:506:0x0478, code lost:
     
-        if (t87.B1(r11) == t87.B1(r5.k.fwd_from.from_id)) goto L257;
+        if (s87.B1(r11) == s87.B1(r5.k.fwd_from.from_id)) goto L257;
      */
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:119:0x021c  */
@@ -852,11 +852,11 @@ public final class ku1 extends ob9 {
     /* JADX WARN: Type inference failed for: r15v16 */
     /* JADX WARN: Type inference failed for: r15v17, types: [boolean, int] */
     /* JADX WARN: Type inference failed for: r15v18 */
-    @Override // sc9
+    @Override // rc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         TLRPC.UserFull userFull;
         TLObject tLObject;
         String str;
@@ -864,7 +864,7 @@ public final class ku1 extends ob9 {
         int i2;
         int i3;
         int i4;
-        t87 t87Var;
+        s87 s87Var;
         boolean z;
         boolean z2;
         boolean z3;
@@ -882,7 +882,7 @@ public final class ku1 extends ob9 {
         int i8;
         int i9;
         boolean z8;
-        o87 o87Var;
+        n87 n87Var;
         boolean z9;
         boolean z10;
         boolean z11;
@@ -890,7 +890,7 @@ public final class ku1 extends ob9 {
         int indexOf;
         ?? r15;
         yr1 yr1Var;
-        p87 p87Var;
+        o87 o87Var;
         ns1 ns1Var;
         a aVar;
         int i10;
@@ -914,21 +914,21 @@ public final class ku1 extends ob9 {
         boolean z15;
         int i14;
         TLRPC.ChatFull chatFull;
-        View view = pd9Var.a;
+        View view = od9Var.a;
         bw1 bw1Var = this.R;
-        am6 am6Var = bw1Var.w8;
+        zl6 zl6Var = bw1Var.w8;
         ArrayList arrayList3 = bw1Var.K4;
         HashMap hashMap = bw1Var.L4;
         if (i == this.x || i == this.y) {
             br0 br0Var2 = (br0) view;
-            if (mhc.B(bw1Var.f)) {
+            if (lhc.B(bw1Var.f)) {
                 br0Var = br0Var2;
-                br0Var.b(false, 0L, pf6.M0(2131745981, null), null, null, null);
+                br0Var.b(false, 0L, of6.M0(2131745981, null), null, null, null);
             } else {
                 TLRPC.User user = bw1Var.f;
                 if (user == null || user.id != 489000) {
-                    TL_bots.BotInfo botInfo = am6Var.m() != 0 ? (TL_bots.BotInfo) am6Var.f(bw1Var.f.id) : null;
-                    boolean z16 = (botInfo == null || (TextUtils.isEmpty(botInfo.description) && botInfo.description_photo == null && botInfo.description_document == null)) && mhc.v(bw1Var.f) && (userFull = bw1Var.t8) != null && userFull.bot_manager_id != 0 && bw1Var.f.bot_can_edit;
+                    TL_bots.BotInfo botInfo = zl6Var.m() != 0 ? (TL_bots.BotInfo) zl6Var.f(bw1Var.f.id) : null;
+                    boolean z16 = (botInfo == null || (TextUtils.isEmpty(botInfo.description) && botInfo.description_photo == null && botInfo.description_document == null)) && lhc.v(bw1Var.f) && (userFull = bw1Var.t8) != null && userFull.bot_manager_id != 0 && bw1Var.f.bot_can_edit;
                     TLRPC.User user2 = bw1Var.f;
                     long j4 = user2 == null ? 0L : user2.id;
                     String str5 = botInfo != null ? botInfo.description : null;
@@ -951,7 +951,7 @@ public final class ku1 extends ob9 {
                     br0Var.b(true, j4, str5, tLObject, botInfo, str);
                 } else {
                     br0Var = br0Var2;
-                    br0Var.b(false, 0L, pf6.M0(2131743258, null), null, null, null);
+                    br0Var.b(false, 0L, of6.M0(2131743258, null), null, null, null);
                 }
             }
             bw1Var.Nc(br0Var);
@@ -962,10 +962,10 @@ public final class ku1 extends ob9 {
             return;
         }
         if (i == this.E) {
-            ghc ghcVar = (ghc) view;
+            fhc fhcVar = (fhc) view;
             TLRPC.EncryptedChat encryptedChat = bw1Var.h;
             long a = encryptedChat != null ? encryptedChat.user_id : bw1Var.a();
-            ghcVar.b(a, bw1Var.getMessagesController().B1(a));
+            fhcVar.b(a, bw1Var.getMessagesController().B1(a));
             return;
         }
         if (i == this.G || i == this.F) {
@@ -974,14 +974,14 @@ public final class ku1 extends ob9 {
         }
         if (i == this.I) {
             if (bw1Var.getMessagesController().B1(bw1Var.a()) != null) {
-                ((em1) view).setCustomText(pf6.a0(null, null, 2131751751, pf6.N(bw1Var.getConnectionsManager().getCurrentTime() - r0.name_change_date)));
+                ((em1) view).setCustomText(of6.a0(null, null, 2131751751, of6.N(bw1Var.getConnectionsManager().getCurrentTime() - r0.name_change_date)));
                 return;
             }
             return;
         }
         if (i == this.H) {
             if (bw1Var.getMessagesController().B1(bw1Var.a()) != null) {
-                ((em1) view).setCustomText(pf6.a0(null, null, 2131751750, pf6.N(bw1Var.getConnectionsManager().getCurrentTime() - r0.photo_change_date)));
+                ((em1) view).setCustomText(of6.a0(null, null, 2131751750, of6.N(bw1Var.getConnectionsManager().getCurrentTime() - r0.photo_change_date)));
                 return;
             }
             return;
@@ -992,11 +992,11 @@ public final class ku1 extends ob9 {
             em1Var.setMessageObject(bw1Var.X3);
             int i15 = bw1Var.g4;
             if (i15 == 3) {
-                em1Var.setCustomText(pf6.M0(2131745609, null));
+                em1Var.setCustomText(of6.M0(2131745609, null));
             } else if (i15 == 5) {
-                em1Var.setCustomText(pf6.M0(2131752644, null));
+                em1Var.setCustomText(of6.M0(2131752644, null));
             } else if (i15 == 9) {
-                em1Var.setCustomText(pf6.M0(2131742437, null));
+                em1Var.setCustomText(of6.M0(2131742437, null));
             }
             em1Var.setAlpha(1.0f);
             em1Var.setSpoilersSuppressed(bw1Var.A0.getScrollState() != 0);
@@ -1006,7 +1006,7 @@ public final class ku1 extends ob9 {
             em1 em1Var2 = (em1) view;
             bw1Var.X5();
             em1Var2.setMessageObject(bw1Var.Y3);
-            em1Var2.setCustomText(pf6.M0(2131742438, null));
+            em1Var2.setCustomText(of6.M0(2131742438, null));
             em1Var2.setAlpha(1.0f);
             em1Var2.setSpoilersSuppressed(bw1Var.A0.getScrollState() != 0);
             return;
@@ -1016,13 +1016,13 @@ public final class ku1 extends ob9 {
             return;
         }
         ArrayList arrayList4 = this.M ? this.N : this.O ? this.Q : bw1Var.M6;
-        t87 t87Var2 = (t87) arrayList4.get(i - i16);
+        s87 s87Var2 = (s87) arrayList4.get(i - i16);
         if (!(view instanceof ld2)) {
             ArrayList arrayList5 = arrayList4;
             if (!(view instanceof em1)) {
                 if (view instanceof rg2) {
                     rg2 rg2Var = (rg2) view;
-                    rg2Var.setText(pf6.M0(2131743479, null));
+                    rg2Var.setText(of6.M0(2131743479, null));
                     rg2Var.getTextView().setTranslationX(bw1Var.n7() / 2.0f);
                     if (bw1Var.W7 != 0) {
                         bw1Var.W7 = 0;
@@ -1032,16 +1032,16 @@ public final class ku1 extends ob9 {
                 }
                 return;
             }
-            if ((t87Var2 == null || !t87Var2.l0) && (i4 = (i3 = i + 1) - this.K) >= 0 && i4 < arrayList5.size()) {
-                t87 t87Var3 = (t87) arrayList5.get(i3 - this.K);
-                if (t87Var3 == null || !t87Var3.l0) {
-                    t87Var = t87Var3;
+            if ((s87Var2 == null || !s87Var2.l0) && (i4 = (i3 = i + 1) - this.K) >= 0 && i4 < arrayList5.size()) {
+                s87 s87Var3 = (s87) arrayList5.get(i3 - this.K);
+                if (s87Var3 == null || !s87Var3.l0) {
+                    s87Var = s87Var3;
                 } else {
                     int i17 = i + 2;
                     int i18 = i17 - this.K;
-                    t87Var = (i18 < 0 || i18 >= arrayList5.size()) ? null : (t87) arrayList5.get(i17 - this.K);
+                    s87Var = (i18 < 0 || i18 >= arrayList5.size()) ? null : (s87) arrayList5.get(i17 - this.K);
                 }
-                z = t87Var == null || !(t87Var2 == null || t87Var.Y1() == t87Var2.Y1());
+                z = s87Var == null || !(s87Var2 == null || s87Var.Y1() == s87Var2.Y1());
             } else {
                 z = false;
             }
@@ -1053,20 +1053,20 @@ public final class ku1 extends ob9 {
             em1Var3.k0 = bw1Var.n7();
             em1Var3.g0 = ne2.c0(bw1Var.e);
             em1Var3.h0 = ne2.p0(bw1Var.e);
-            em1Var3.i0 = mhc.w(bw1Var.f);
+            em1Var3.i0 = lhc.w(bw1Var.f);
             boolean z17 = em1Var3.l0 != z;
             em1Var3.l0 = z;
-            em1Var3.j0(t87Var2, z17);
+            em1Var3.j0(s87Var2, z17);
             em1Var3.setAlpha(1.0f);
             em1Var3.setShowTopic(true);
             em1Var3.setSpoilersSuppressed(bw1Var.A0.getScrollState() != 0);
             return;
         }
         ld2 ld2Var = (ld2) view;
-        o87 u7 = bw1Var.u7(t87Var2);
-        ld2Var.i6 = bw1Var.e != null || mhc.D(bw1Var.f) || mhc.B(bw1Var.f) || bw1Var.g4 == 7;
+        n87 u7 = bw1Var.u7(s87Var2);
+        ld2Var.i6 = bw1Var.e != null || lhc.D(bw1Var.f) || lhc.B(bw1Var.f) || bw1Var.g4 == 7;
         ld2Var.E.a(false, false);
-        ld2Var.j6 = mhc.w(bw1Var.f);
+        ld2Var.j6 = lhc.w(bw1Var.f);
         ld2Var.v6 = bw1Var.b8();
         int i19 = bw1Var.g4;
         ld2Var.k6 = i19 == 3;
@@ -1085,7 +1085,7 @@ public final class ku1 extends ob9 {
                 z2 = true;
                 ld2Var.s6 = z2;
                 if (bw1Var.g4 == 0) {
-                    if (!bw1Var.X4.containsKey(Integer.valueOf(t87Var2.e1()))) {
+                    if (!bw1Var.X4.containsKey(Integer.valueOf(s87Var2.e1()))) {
                         if (u7 != null) {
                             ArrayList arrayList6 = u7.d;
                             if (!arrayList6.isEmpty()) {
@@ -1104,9 +1104,9 @@ public final class ku1 extends ob9 {
                     }
                     ld2Var.w6 = j;
                     if (i5 == 7 || bw1Var.d4 != 1) {
-                        ld2Var.x6 = mhc.B(bw1Var.f);
+                        ld2Var.x6 = lhc.B(bw1Var.f);
                     } else {
-                        ld2Var.x6 = mhc.A(t87.B0(t87Var2.k));
+                        ld2Var.x6 = lhc.A(s87.B0(s87Var2.k));
                     }
                     ld2Var.y6 = bw1Var.g4 == 2;
                     ld2Var.Z6 = bw1Var.R7();
@@ -1114,13 +1114,13 @@ public final class ku1 extends ob9 {
                     ld2Var.b7 = bw1Var.d8();
                     ld2Var.c7 = bw1Var.m7();
                     ld2Var.d7 = bw1Var.n7();
-                    if (t87Var2.q4()) {
+                    if (s87Var2.q4()) {
                         ol.L(ld2Var, new rc((byte) 10));
                     }
                     int i21 = i + 2;
                     if (u7 != null) {
                         ArrayList arrayList7 = u7.e;
-                        l87 d2 = u7.d(t87Var2);
+                        k87 d2 = u7.d(s87Var2);
                         int i22 = -100;
                         if (d2 == null) {
                             z4 = false;
@@ -1169,10 +1169,10 @@ public final class ku1 extends ob9 {
                     int d3 = d(i6);
                     d = d(i7);
                     d(i21);
-                    if ((t87Var2.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d3 == pd9Var.f) {
+                    if ((s87Var2.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && d3 == od9Var.f) {
                         arrayList2 = arrayList;
-                        t87 t87Var4 = (t87) arrayList2.get(i6 - this.K);
-                        if (t87Var4.O3() != t87Var2.O3() || (Math.abs(t87Var4.k.date - t87Var2.k.date) > 300 && bw1Var.g4 != 9)) {
+                        s87 s87Var4 = (s87) arrayList2.get(i6 - this.K);
+                        if (s87Var4.O3() != s87Var2.O3() || (Math.abs(s87Var4.k.date - s87Var2.k.date) > 300 && bw1Var.g4 != 9)) {
                             i13 = i7;
                             z5 = false;
                         } else {
@@ -1180,50 +1180,50 @@ public final class ku1 extends ob9 {
                             z5 = true;
                         }
                         if (z5) {
-                            TLRPC.Message message2 = t87Var4.k;
+                            TLRPC.Message message2 = s87Var4.k;
                             boolean z18 = z5;
                             i8 = i13;
                             if (message2 == null || message2.paid_message_stars <= 0) {
-                                if (!t87Var2.y3() && !t87Var4.y3()) {
+                                if (!s87Var2.y3() && !s87Var4.y3()) {
                                     if (bw1Var.e != null) {
-                                        long Z0 = t87Var4.Z0();
-                                        z18 = Z0 == t87Var2.Z0();
+                                        long Z0 = s87Var4.Z0();
+                                        z18 = Z0 == s87Var2.Z0();
                                         if (!z4 && z18 && Z0 < 0 && bw1Var.e.megagroup && bw1Var.g4 != 9) {
                                             z18 = false;
                                         }
                                     } else {
-                                        if (mhc.D(bw1Var.f) || mhc.B(bw1Var.f)) {
-                                            if (!t87Var2.X3()) {
-                                                if (!t87Var4.X3()) {
+                                        if (lhc.D(bw1Var.f) || lhc.B(bw1Var.f)) {
+                                            if (!s87Var2.X3()) {
+                                                if (!s87Var4.X3()) {
                                                 }
                                             }
                                         } else if (bw1Var.g4 == 7) {
                                         }
-                                        if (uh3.n(t87Var4.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                        if (uh3.n(s87Var4.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                         }
                                     }
                                     z5 = z18;
-                                    if (uh3.n(t87Var4.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                    if (uh3.n(s87Var4.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                     }
-                                } else if (t87Var2.y3() && t87Var4.y3() && Math.abs(t87Var4.k.fwd_from.date - t87Var2.k.fwd_from.date) <= 300) {
-                                    TLRPC.MessageFwdHeader messageFwdHeader2 = t87Var4.k.fwd_from;
+                                } else if (s87Var2.y3() && s87Var4.y3() && Math.abs(s87Var4.k.fwd_from.date - s87Var2.k.fwd_from.date) <= 300) {
+                                    TLRPC.MessageFwdHeader messageFwdHeader2 = s87Var4.k.fwd_from;
                                     String str6 = messageFwdHeader2.from_name;
-                                    if (str6 == null || (str4 = t87Var2.k.fwd_from.from_name) == null) {
+                                    if (str6 == null || (str4 = s87Var2.k.fwd_from.from_name) == null) {
                                         TLRPC.Peer peer = messageFwdHeader2.from_id;
                                         if (peer != null) {
-                                            if (t87Var2.k.fwd_from.from_id != null) {
+                                            if (s87Var2.k.fwd_from.from_id != null) {
                                             }
                                         }
                                     } else {
                                         z5 = str6.equals(str4);
-                                        if (uh3.n(t87Var4.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                        if (uh3.n(s87Var4.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                             z5 = false;
                                         }
                                     }
                                 }
                             }
                             z5 = false;
-                            if (uh3.n(t87Var4.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                            if (uh3.n(s87Var4.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                             }
                         } else {
                             i8 = i13;
@@ -1236,96 +1236,96 @@ public final class ku1 extends ob9 {
                     if (i9 >= 0 || i9 >= arrayList2.size()) {
                         z8 = true;
                     } else {
-                        t87 t87Var5 = (t87) arrayList2.get(i8 - this.K);
-                        if (t87Var5 != null && t87Var5.l0) {
+                        s87 s87Var5 = (s87) arrayList2.get(i8 - this.K);
+                        if (s87Var5 != null && s87Var5.l0) {
                             int i24 = i8 + 1;
                             int i25 = i24 - this.K;
-                            t87Var5 = (i25 < 0 || i25 >= arrayList2.size()) ? null : (t87) arrayList2.get(i24 - this.K);
+                            s87Var5 = (i25 < 0 || i25 >= arrayList2.size()) ? null : (s87) arrayList2.get(i24 - this.K);
                         }
-                        z8 = t87Var5 == null || t87Var5.Y1() != t87Var2.Y1();
+                        z8 = s87Var5 == null || s87Var5.Y1() != s87Var2.Y1();
                     }
                     int i26 = this.K;
                     boolean z19 = i == i26;
-                    if (d == pd9Var.f) {
-                        t87 t87Var6 = (t87) arrayList2.get(i8 - i26);
-                        z7 = !(t87Var6.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && t87Var6.O3() == t87Var2.O3() && (Math.abs(t87Var6.k.date - t87Var2.k.date) <= 300 || bw1Var.g4 == 9);
+                    if (d == od9Var.f) {
+                        s87 s87Var6 = (s87) arrayList2.get(i8 - i26);
+                        z7 = !(s87Var6.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) && s87Var6.O3() == s87Var2.O3() && (Math.abs(s87Var6.k.date - s87Var2.k.date) <= 300 || bw1Var.g4 == 9);
                         if (z7) {
-                            if (t87Var2.y3() || t87Var6.y3()) {
-                                o87Var = u7;
-                                if (t87Var2.y3() && t87Var6.y3() && Math.abs(t87Var2.k.fwd_from.date - t87Var6.k.fwd_from.date) <= 300) {
-                                    TLRPC.MessageFwdHeader messageFwdHeader3 = t87Var6.k.fwd_from;
+                            if (s87Var2.y3() || s87Var6.y3()) {
+                                n87Var = u7;
+                                if (s87Var2.y3() && s87Var6.y3() && Math.abs(s87Var2.k.fwd_from.date - s87Var6.k.fwd_from.date) <= 300) {
+                                    TLRPC.MessageFwdHeader messageFwdHeader3 = s87Var6.k.fwd_from;
                                     String str7 = messageFwdHeader3.from_name;
-                                    if (str7 == null || (str3 = t87Var2.k.fwd_from.from_name) == null) {
+                                    if (str7 == null || (str3 = s87Var2.k.fwd_from.from_name) == null) {
                                         TLRPC.Peer peer2 = messageFwdHeader3.from_id;
-                                        if (peer2 != null && t87Var2.k.fwd_from.from_id != null) {
+                                        if (peer2 != null && s87Var2.k.fwd_from.from_id != null) {
                                         }
                                     } else {
                                         equals = str7.equals(str3);
                                         z7 = equals;
-                                        if (uh3.n(t87Var6.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                        if (uh3.n(s87Var6.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                             z7 = false;
                                         }
                                     }
                                 }
                                 z7 = false;
-                                if (uh3.n(t87Var6.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                if (uh3.n(s87Var6.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                 }
                             } else {
                                 if (bw1Var.e != null) {
-                                    long Z02 = t87Var6.Z0();
-                                    equals = (Z02 != t87Var2.Z0() || t87Var2.y3() || t87Var6.y3()) ? false : true;
+                                    long Z02 = s87Var6.Z0();
+                                    equals = (Z02 != s87Var2.Z0() || s87Var2.y3() || s87Var6.y3()) ? false : true;
                                     if (!z6 && equals && Z02 < 0 && bw1Var.e.megagroup && bw1Var.g4 != 9) {
                                         equals = false;
                                     }
                                     if (equals && bw1Var.U7()) {
-                                        TLRPC.TL_forumTopic tL_forumTopic = t87Var2.j1;
+                                        TLRPC.TL_forumTopic tL_forumTopic = s87Var2.j1;
                                         if (tL_forumTopic == null) {
                                             i12 = ((e) bw1Var).currentAccount;
                                             z14 = false;
-                                            j2 = t87.b2(i12, t87Var2.k, true, false);
-                                            o87Var = u7;
+                                            j2 = s87.b2(i12, s87Var2.k, true, false);
+                                            n87Var = u7;
                                         } else {
                                             z14 = false;
-                                            o87Var = u7;
+                                            n87Var = u7;
                                             j2 = tL_forumTopic.id;
                                         }
-                                        TLRPC.TL_forumTopic tL_forumTopic2 = t87Var6.j1;
+                                        TLRPC.TL_forumTopic tL_forumTopic2 = s87Var6.j1;
                                         if (tL_forumTopic2 == null) {
                                             i11 = ((e) bw1Var).currentAccount;
-                                            j3 = t87.b2(i11, t87Var6.k, true, z14);
+                                            j3 = s87.b2(i11, s87Var6.k, true, z14);
                                         } else {
                                             j3 = tL_forumTopic2.id;
                                         }
                                     } else {
-                                        o87Var = u7;
+                                        n87Var = u7;
                                     }
                                     z7 = equals;
-                                    if (uh3.n(t87Var6.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                    if (uh3.n(s87Var6.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                     }
                                 } else {
-                                    o87Var = u7;
-                                    if (mhc.D(bw1Var.f) || mhc.B(bw1Var.f)) {
-                                        if (!t87Var2.X3() && !t87Var6.X3()) {
+                                    n87Var = u7;
+                                    if (lhc.D(bw1Var.f) || lhc.B(bw1Var.f)) {
+                                        if (!s87Var2.X3() && !s87Var6.X3()) {
                                         }
                                         z7 = false;
-                                        if (uh3.n(t87Var6.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                        if (uh3.n(s87Var6.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                         }
                                     } else {
                                         if (bw1Var.g4 == 7) {
                                         }
-                                        if (uh3.n(t87Var6.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                        if (uh3.n(s87Var6.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                         }
                                     }
                                     z7 = equals;
-                                    if (uh3.n(t87Var6.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                    if (uh3.n(s87Var6.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                     }
                                 }
                                 equals = false;
                                 z7 = equals;
-                                if (uh3.n(t87Var6.k.guestchat_via_from) != uh3.n(t87Var2.k.guestchat_via_from)) {
+                                if (uh3.n(s87Var6.k.guestchat_via_from) != uh3.n(s87Var2.k.guestchat_via_from)) {
                                 }
                             }
-                            if (ne2.T(bw1Var.e) && bw1Var.e.megagroup && t87Var2.Z0() <= 0 && (messageFwdHeader = t87Var2.k.fwd_from) != null && (messageFwdHeader.saved_from_peer instanceof TLRPC.TL_peerChannel)) {
+                            if (ne2.T(bw1Var.e) && bw1Var.e.megagroup && s87Var2.Z0() <= 0 && (messageFwdHeader = s87Var2.k.fwd_from) != null && (messageFwdHeader.saved_from_peer instanceof TLRPC.TL_peerChannel)) {
                                 if (!z6) {
                                     z7 = false;
                                 }
@@ -1333,17 +1333,17 @@ public final class ku1 extends ob9 {
                                     z5 = false;
                                 }
                             }
-                            if (!z6 && (message = t87Var2.k) != null && message.paid_message_stars > 0) {
+                            if (!z6 && (message = s87Var2.k) != null && message.paid_message_stars > 0) {
                                 z7 = false;
                             }
                             boolean z20 = false;
-                            t87Var2.g6(false);
-                            o87 o87Var2 = o87Var;
-                            if (o87Var != null) {
-                                ArrayList arrayList8 = o87Var2.d;
+                            s87Var2.g6(false);
+                            n87 n87Var2 = n87Var;
+                            if (n87Var != null) {
+                                ArrayList arrayList8 = n87Var2.d;
                                 int i27 = 0;
                                 while (i27 < arrayList8.size()) {
-                                    ((t87) arrayList8.get(i27)).g6(z20);
+                                    ((s87) arrayList8.get(i27)).g6(z20);
                                     i27++;
                                     z20 = false;
                                 }
@@ -1352,14 +1352,14 @@ public final class ku1 extends ob9 {
                                 z9 = z5;
                                 z10 = z7;
                             } else {
-                                if (o87Var2 != null) {
+                                if (n87Var2 != null) {
                                     z11 = true;
                                     z9 = false;
                                     z10 = false;
                                     ld2Var.setShowTopic(z11);
-                                    ld2Var.z3(t87Var2, o87Var2, z9, z10, z8, z19);
+                                    ld2Var.z3(s87Var2, n87Var2, z9, z10, z8, z19);
                                     ld2Var.setSpoilersSuppressed(bw1Var.A0.getScrollState() != 0);
-                                    ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && t87Var2.e1() == bw1Var.e8);
+                                    ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && s87Var2.e1() == bw1Var.e8);
                                     if (ld2Var.A6) {
                                         if (bw1Var.i8 != null) {
                                             long currentTimeMillis = System.currentTimeMillis();
@@ -1382,17 +1382,17 @@ public final class ku1 extends ob9 {
                                         if (bw1Var.e8 != Integer.MAX_VALUE) {
                                             bw1Var.Ec();
                                         }
-                                        indexOf = arrayList3.indexOf(t87Var2);
+                                        indexOf = arrayList3.indexOf(s87Var2);
                                         if (indexOf != -1) {
-                                            if (t87Var2.D == 5 && (rVar = bw1Var.q3) != null && rVar.getTextureView() != null) {
+                                            if (s87Var2.D == 5 && (rVar = bw1Var.q3) != null && rVar.getTextureView() != null) {
                                                 in1 in1Var = bw1Var.I7;
                                                 if (in1Var != null) {
                                                     ol.r(in1Var);
                                                     bw1Var.I7 = null;
                                                 }
                                                 ld2Var.getViewTreeObserver().addOnPreDrawListener(new iu1(this, ld2Var, (byte) 0));
-                                            } else if ((t87Var2.M2() && !t87Var2.I2()) || ((p87Var = t87Var2.N1) != null && p87Var.h)) {
-                                                if (!t87Var2.N1.h || (ns1Var = bw1Var.a0) == null || ns1Var.M0 == null) {
+                                            } else if ((s87Var2.M2() && !s87Var2.I2()) || ((o87Var = s87Var2.N1) != null && o87Var.h)) {
+                                                if (!s87Var2.N1.h || (ns1Var = bw1Var.a0) == null || ns1Var.M0 == null) {
                                                     ld2Var.getViewTreeObserver().addOnPreDrawListener(new iu1(this, ld2Var, (byte) 1));
                                                 } else {
                                                     aVar = ((e) bw1Var).actionBar;
@@ -1412,26 +1412,26 @@ public final class ku1 extends ob9 {
                                                     }
                                                     float f = i10 + bw1Var.S9;
                                                     float height = bw1Var.fragmentView == null ? 0.0f : r8.getHeight();
-                                                    ta7 ta7Var = bw1Var.a0.M0;
-                                                    Rect rect = ta7Var.y0;
-                                                    if (!ta7Var.u0) {
-                                                        ta7Var.r = true;
-                                                        ta7Var.u0 = true;
-                                                        ka7 ka7Var = ta7Var.X;
-                                                        if (ka7Var != null) {
-                                                            ka7Var.invalidate();
+                                                    sa7 sa7Var = bw1Var.a0.M0;
+                                                    Rect rect = sa7Var.y0;
+                                                    if (!sa7Var.u0) {
+                                                        sa7Var.r = true;
+                                                        sa7Var.u0 = true;
+                                                        ja7 ja7Var = sa7Var.X;
+                                                        if (ja7Var != null) {
+                                                            ja7Var.invalidate();
                                                         }
-                                                        c02 c02Var = ta7Var.W;
+                                                        c02 c02Var = sa7Var.W;
                                                         if (c02Var != null) {
                                                             c02Var.invalidate();
                                                         }
-                                                        if (ta7Var.Q != null) {
-                                                            ta7Var.v0 = ld2Var;
+                                                        if (sa7Var.Q != null) {
+                                                            sa7Var.v0 = ld2Var;
                                                             ld2Var.setVisibility(4);
-                                                            ta7Var.w0 = f;
-                                                            ta7Var.x0 = height;
-                                                            ld2 ld2Var2 = ta7Var.Q;
-                                                            ld2 ld2Var3 = ta7Var.v0;
+                                                            sa7Var.w0 = f;
+                                                            sa7Var.x0 = height;
+                                                            ld2 ld2Var2 = sa7Var.Q;
+                                                            ld2 ld2Var3 = sa7Var.v0;
                                                             ld2Var2.i6 = ld2Var3.i6;
                                                             ld2Var2.r6 = ld2Var3.r6;
                                                             ld2Var2.k6 = ld2Var3.k6;
@@ -1439,32 +1439,32 @@ public final class ku1 extends ob9 {
                                                             ld2Var2.o6 = ld2Var3.o6;
                                                             ld2Var2.q6 = ld2Var3.q6;
                                                             ld2Var2.z3(ld2Var.getMessageObject(), null, ld2Var.K2(), ld2Var.L2(), ld2Var.C2(), false);
-                                                            sd2 transitionParams = ta7Var.Q.getTransitionParams();
-                                                            transitionParams.h = ta7Var.Q.getTransitionParams().a();
+                                                            sd2 transitionParams = sa7Var.Q.getTransitionParams();
+                                                            transitionParams.h = sa7Var.Q.getTransitionParams().a();
                                                             Rect rect2 = transitionParams.E0;
                                                             transitionParams.L1 = 0.0f;
-                                                            if (ta7Var.Q.getTransitionParams().E0.left == ta7Var.Q.getBackgroundDrawableLeft() && rect2.top == ta7Var.Q.getBackgroundDrawableTop() && rect2.bottom == ta7Var.Q.getBackgroundDrawableBottom()) {
+                                                            if (sa7Var.Q.getTransitionParams().E0.left == sa7Var.Q.getBackgroundDrawableLeft() && rect2.top == sa7Var.Q.getBackgroundDrawableTop() && rect2.bottom == sa7Var.Q.getBackgroundDrawableBottom()) {
                                                                 b = 1;
                                                             } else {
-                                                                rect.bottom = -(ta7Var.Q.getBackgroundDrawableBottom() - rect2.bottom);
-                                                                rect.top = -(ta7Var.Q.getBackgroundDrawableTop() - rect2.top);
+                                                                rect.bottom = -(sa7Var.Q.getBackgroundDrawableBottom() - rect2.bottom);
+                                                                rect.top = -(sa7Var.Q.getBackgroundDrawableTop() - rect2.top);
                                                                 if (ld2Var.getMessageObject().O3()) {
-                                                                    rect.left = -(ta7Var.Q.getBackgroundDrawableLeft() - rect2.left);
+                                                                    rect.left = -(sa7Var.Q.getBackgroundDrawableLeft() - rect2.left);
                                                                     rect.right = 0;
                                                                 } else {
                                                                     rect.left = 0;
-                                                                    rect.right = ta7Var.Q.getBackgroundDrawableRight() - rect2.right;
+                                                                    rect.right = sa7Var.Q.getBackgroundDrawableRight() - rect2.right;
                                                                 }
                                                                 b = 1;
                                                                 transitionParams.x0 = true;
                                                             }
-                                                            int i28 = ta7Var.Q.Gc;
+                                                            int i28 = sa7Var.Q.Gc;
                                                         } else {
                                                             b = 1;
                                                         }
-                                                        ta7Var.c(new ea7(ta7Var, b), false);
-                                                        ta7Var.F.invalidate();
-                                                        es7.f(ta7Var.c).n(ta7Var, es7.v3);
+                                                        sa7Var.c(new da7(sa7Var, b), false);
+                                                        sa7Var.F.invalidate();
+                                                        ds7.f(sa7Var.c).n(sa7Var, ds7.v3);
                                                     }
                                                     bw1Var.a0.M0 = null;
                                                 }
@@ -1483,12 +1483,12 @@ public final class ku1 extends ob9 {
                                             }
                                             bw1Var.a0.R0(z13);
                                         }
-                                        if (!hashMap.isEmpty() && hashMap.containsKey(t87Var2.F0())) {
-                                            hashMap.remove(t87Var2.F0());
+                                        if (!hashMap.isEmpty() && hashMap.containsKey(s87Var2.F0())) {
+                                            hashMap.remove(s87Var2.F0());
                                             yr1Var = bw1Var.B0;
                                             if (yr1Var != null) {
                                                 nb2 nb2Var = bw1Var.h1;
-                                                yr1Var.O = pd9Var;
+                                                yr1Var.O = od9Var;
                                                 yr1Var.P = nb2Var;
                                                 r15 = 0;
                                                 yr1Var.N = false;
@@ -1509,11 +1509,11 @@ public final class ku1 extends ob9 {
                                     }
                                     if (bw1Var.e8 != Integer.MAX_VALUE) {
                                     }
-                                    indexOf = arrayList3.indexOf(t87Var2);
+                                    indexOf = arrayList3.indexOf(s87Var2);
                                     if (indexOf != -1) {
                                     }
                                     if (!hashMap.isEmpty()) {
-                                        hashMap.remove(t87Var2.F0());
+                                        hashMap.remove(s87Var2.F0());
                                         yr1Var = bw1Var.B0;
                                         if (yr1Var != null) {
                                         }
@@ -1528,9 +1528,9 @@ public final class ku1 extends ob9 {
                             }
                             z11 = true;
                             ld2Var.setShowTopic(z11);
-                            ld2Var.z3(t87Var2, o87Var2, z9, z10, z8, z19);
+                            ld2Var.z3(s87Var2, n87Var2, z9, z10, z8, z19);
                             ld2Var.setSpoilersSuppressed(bw1Var.A0.getScrollState() != 0);
-                            ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && t87Var2.e1() == bw1Var.e8);
+                            ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && s87Var2.e1() == bw1Var.e8);
                             if (ld2Var.A6) {
                             }
                             if (bw1Var.g4 == 7) {
@@ -1538,7 +1538,7 @@ public final class ku1 extends ob9 {
                             }
                             if (bw1Var.e8 != Integer.MAX_VALUE) {
                             }
-                            indexOf = arrayList3.indexOf(t87Var2);
+                            indexOf = arrayList3.indexOf(s87Var2);
                             if (indexOf != -1) {
                             }
                             if (!hashMap.isEmpty()) {
@@ -1549,7 +1549,7 @@ public final class ku1 extends ob9 {
                             bw1Var.Vb(ld2Var);
                         }
                     }
-                    o87Var = u7;
+                    n87Var = u7;
                     if (ne2.T(bw1Var.e)) {
                         if (!z6) {
                         }
@@ -1560,24 +1560,24 @@ public final class ku1 extends ob9 {
                         z7 = false;
                     }
                     boolean z202 = false;
-                    t87Var2.g6(false);
-                    o87 o87Var22 = o87Var;
-                    if (o87Var != null) {
+                    s87Var2.g6(false);
+                    n87 n87Var22 = n87Var;
+                    if (n87Var != null) {
                     }
                     if (bw1Var.pb) {
                     }
                     z11 = true;
                     ld2Var.setShowTopic(z11);
-                    ld2Var.z3(t87Var2, o87Var22, z9, z10, z8, z19);
+                    ld2Var.z3(s87Var2, n87Var22, z9, z10, z8, z19);
                     ld2Var.setSpoilersSuppressed(bw1Var.A0.getScrollState() != 0);
-                    ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && t87Var2.e1() == bw1Var.e8);
+                    ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && s87Var2.e1() == bw1Var.e8);
                     if (ld2Var.A6) {
                     }
                     if (bw1Var.g4 == 7) {
                     }
                     if (bw1Var.e8 != Integer.MAX_VALUE) {
                     }
-                    indexOf = arrayList3.indexOf(t87Var2);
+                    indexOf = arrayList3.indexOf(s87Var2);
                     if (indexOf != -1) {
                     }
                     if (!hashMap.isEmpty()) {
@@ -1597,14 +1597,14 @@ public final class ku1 extends ob9 {
                 ld2Var.w6 = j;
                 if (i5 == 7) {
                 }
-                ld2Var.x6 = mhc.B(bw1Var.f);
+                ld2Var.x6 = lhc.B(bw1Var.f);
                 ld2Var.y6 = bw1Var.g4 == 2;
                 ld2Var.Z6 = bw1Var.R7();
                 ld2Var.a7 = bw1Var.e8();
                 ld2Var.b7 = bw1Var.d8();
                 ld2Var.c7 = bw1Var.m7();
                 ld2Var.d7 = bw1Var.n7();
-                if (t87Var2.q4()) {
+                if (s87Var2.q4()) {
                 }
                 int i212 = i + 2;
                 if (u7 != null) {
@@ -1612,7 +1612,7 @@ public final class ku1 extends ob9 {
                 int d32 = d(i6);
                 d = d(i7);
                 d(i212);
-                if (t87Var2.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) {
+                if (s87Var2.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) {
                 }
                 arrayList2 = arrayList;
                 i8 = i7;
@@ -1623,32 +1623,32 @@ public final class ku1 extends ob9 {
                 int i262 = this.K;
                 if (i == i262) {
                 }
-                if (d == pd9Var.f) {
+                if (d == od9Var.f) {
                 }
-                o87Var = u7;
+                n87Var = u7;
                 if (ne2.T(bw1Var.e)) {
                 }
                 if (!z6) {
                 }
                 boolean z2022 = false;
-                t87Var2.g6(false);
-                o87 o87Var222 = o87Var;
-                if (o87Var != null) {
+                s87Var2.g6(false);
+                n87 n87Var222 = n87Var;
+                if (n87Var != null) {
                 }
                 if (bw1Var.pb) {
                 }
                 z11 = true;
                 ld2Var.setShowTopic(z11);
-                ld2Var.z3(t87Var2, o87Var222, z9, z10, z8, z19);
+                ld2Var.z3(s87Var2, n87Var222, z9, z10, z8, z19);
                 ld2Var.setSpoilersSuppressed(bw1Var.A0.getScrollState() != 0);
-                ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && t87Var2.e1() == bw1Var.e8);
+                ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && s87Var2.e1() == bw1Var.e8);
                 if (ld2Var.A6) {
                 }
                 if (bw1Var.g4 == 7) {
                 }
                 if (bw1Var.e8 != Integer.MAX_VALUE) {
                 }
-                indexOf = arrayList3.indexOf(t87Var2);
+                indexOf = arrayList3.indexOf(s87Var2);
                 if (indexOf != -1) {
                 }
                 if (!hashMap.isEmpty()) {
@@ -1673,14 +1673,14 @@ public final class ku1 extends ob9 {
         ld2Var.w6 = j;
         if (i5 == 7) {
         }
-        ld2Var.x6 = mhc.B(bw1Var.f);
+        ld2Var.x6 = lhc.B(bw1Var.f);
         ld2Var.y6 = bw1Var.g4 == 2;
         ld2Var.Z6 = bw1Var.R7();
         ld2Var.a7 = bw1Var.e8();
         ld2Var.b7 = bw1Var.d8();
         ld2Var.c7 = bw1Var.m7();
         ld2Var.d7 = bw1Var.n7();
-        if (t87Var2.q4()) {
+        if (s87Var2.q4()) {
         }
         int i2122 = i + 2;
         if (u7 != null) {
@@ -1688,7 +1688,7 @@ public final class ku1 extends ob9 {
         int d322 = d(i6);
         d = d(i7);
         d(i2122);
-        if (t87Var2.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) {
+        if (s87Var2.k.reply_markup instanceof TLRPC.TL_replyInlineMarkup) {
         }
         arrayList2 = arrayList;
         i8 = i7;
@@ -1699,32 +1699,32 @@ public final class ku1 extends ob9 {
         int i2622 = this.K;
         if (i == i2622) {
         }
-        if (d == pd9Var.f) {
+        if (d == od9Var.f) {
         }
-        o87Var = u7;
+        n87Var = u7;
         if (ne2.T(bw1Var.e)) {
         }
         if (!z6) {
         }
         boolean z20222 = false;
-        t87Var2.g6(false);
-        o87 o87Var2222 = o87Var;
-        if (o87Var != null) {
+        s87Var2.g6(false);
+        n87 n87Var2222 = n87Var;
+        if (n87Var != null) {
         }
         if (bw1Var.pb) {
         }
         z11 = true;
         ld2Var.setShowTopic(z11);
-        ld2Var.z3(t87Var2, o87Var2222, z9, z10, z8, z19);
+        ld2Var.z3(s87Var2, n87Var2222, z9, z10, z8, z19);
         ld2Var.setSpoilersSuppressed(bw1Var.A0.getScrollState() != 0);
-        ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && t87Var2.e1() == bw1Var.e8);
+        ld2Var.setHighlighted(bw1Var.e8 == Integer.MAX_VALUE && s87Var2.e1() == bw1Var.e8);
         if (ld2Var.A6) {
         }
         if (bw1Var.g4 == 7) {
         }
         if (bw1Var.e8 != Integer.MAX_VALUE) {
         }
-        indexOf = arrayList3.indexOf(t87Var2);
+        indexOf = arrayList3.indexOf(s87Var2);
         if (indexOf != -1) {
         }
         if (!hashMap.isEmpty()) {
@@ -1737,8 +1737,8 @@ public final class ku1 extends ob9 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r8v17, types: [br0, gu1] */
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         View view;
         int i2;
         int i3;
@@ -1775,8 +1775,8 @@ public final class ku1 extends ob9 {
                     rg2 rg2Var = new rg2(context, bw1Var.Da);
                     view2 = rg2Var;
                     if (!bw1Var.T7()) {
-                        vub.X(rg2Var.getTextView(), xtb.wf, bw1Var.Da);
-                        vub.x(rg2Var.getBackgroundLayout(), rg2Var.getBackgroundLayout().getBackground(), xtb.xf, bw1Var.Da, PorterDuff.Mode.MULTIPLY);
+                        uub.X(rg2Var.getTextView(), wtb.wf, bw1Var.Da);
+                        uub.x(rg2Var.getBackgroundLayout(), rg2Var.getBackgroundLayout().getBackground(), wtb.xf, bw1Var.Da, PorterDuff.Mode.MULTIPLY);
                         view2 = rg2Var;
                     }
                 } else {
@@ -1789,7 +1789,7 @@ public final class ku1 extends ob9 {
                         view2 = new qc2(context, bw1Var.Da);
                     } else if (i == 6) {
                         i3 = ((e) bw1Var).currentAccount;
-                        view2 = new ghc(i3, bw1Var.Da, context);
+                        view2 = new fhc(i3, bw1Var.Da, context);
                     } else if (i == 7) {
                         view2 = new em1(bw1Var.Da, context, false);
                     } else if (i == 8) {
@@ -1812,16 +1812,16 @@ public final class ku1 extends ob9 {
                 view = view2;
             }
         }
-        return ny6.h(view, view, -1, -2);
+        return my6.h(view, view, -1, -2);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:102:0x01d8  */
     /* JADX WARN: Removed duplicated region for block: B:128:0x023f  */
-    @Override // sc9
+    @Override // rc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void y(pd9 pd9Var) {
+    public final void y(od9 od9Var) {
         TLRPC.Message message;
         boolean z;
         boolean z2;
@@ -1833,9 +1833,9 @@ public final class ku1 extends ob9 {
         boolean z7;
         String str;
         String V1;
-        kg7 kg7Var;
+        jg7 jg7Var;
         bw1 bw1Var = this.R;
-        View view = pd9Var.a;
+        View view = od9Var.a;
         if ((view instanceof ld2) || (view instanceof em1)) {
             bw1Var.P7();
         }
@@ -1843,31 +1843,31 @@ public final class ku1 extends ob9 {
         boolean z9 = true;
         if (z8) {
             ld2 ld2Var = (ld2) view;
-            t87 messageObject = ld2Var.getMessageObject();
+            s87 messageObject = ld2Var.getMessageObject();
             ld2Var.Z6 = bw1Var.R7();
             ld2Var.a7 = bw1Var.e8();
             ld2Var.b7 = bw1Var.d8();
             ld2Var.c7 = bw1Var.m7();
             ld2Var.d7 = bw1Var.n7();
             ld2Var.K3(-1, true, false);
-            t87 t87Var = bw1Var.V3;
-            if (t87Var != null && t87Var.T(messageObject)) {
+            s87 s87Var = bw1Var.V3;
+            if (s87Var != null && s87Var.T(messageObject)) {
                 ld2Var.K3(bw1Var.W3 ? 1 : 0, false, false);
             }
-            if (messageObject.G2() && (V1 = messageObject.V1()) != null && (kg7Var = (kg7) bw1Var.getMessagesController().C3.get(V1.replace("️", ""))) != null) {
+            if (messageObject.G2() && (V1 = messageObject.V1()) != null && (jg7Var = (jg7) bw1Var.getMessagesController().C3.get(V1.replace("️", ""))) != null) {
                 MediaController mediaController = bw1Var.getMediaController();
                 k5 accountInstance = bw1Var.getAccountInstance();
                 mediaController.getClass();
-                Utilities.d.c(new sg((Object) mediaController, (Object) kg7Var, (Object) accountInstance, z9, (byte) 23));
+                Utilities.d.c(new sg((Object) mediaController, (Object) jg7Var, (Object) accountInstance, z9, (byte) 23));
             }
             if (messageObject.g6(false)) {
                 ld2Var.z3(messageObject, ld2Var.getCurrentMessagesGroup(), ld2Var.K2(), ld2Var.L2(), ld2Var.C2(), ld2Var.G2());
             } else {
-                o87 currentMessagesGroup = ld2Var.getCurrentMessagesGroup();
+                n87 currentMessagesGroup = ld2Var.getCurrentMessagesGroup();
                 if (currentMessagesGroup != null) {
                     ArrayList arrayList = currentMessagesGroup.d;
                     for (int i = 0; i < arrayList.size(); i++) {
-                        ((t87) arrayList.get(i)).g6(false);
+                        ((s87) arrayList.get(i)).g6(false);
                     }
                 }
             }
@@ -1878,7 +1878,7 @@ public final class ku1 extends ob9 {
                 bw1Var.i8 = null;
                 ArrayList arrayList2 = bw1Var.p4;
                 ld2Var.m3(arrayList2 == null || !arrayList2.contains(messageObject), false);
-                int i2 = t87.B0(messageObject.k) == bw1Var.l6 ? 0 : 1;
+                int i2 = s87.B0(messageObject.k) == bw1Var.l6 ? 0 : 1;
                 if (bw1Var.o6[i2].indexOfKey(messageObject.e1()) >= 0) {
                     bw1Var.Gb(messageObject, ld2Var, i2, false);
                     z3 = true;
@@ -1900,7 +1900,7 @@ public final class ku1 extends ob9 {
             if (bw1Var.g4 != 7 || bw1Var.J3 == null || (str = bw1Var.I3) == null) {
                 qs1 qs1Var = bw1Var.g3;
                 if (qs1Var != null && qs1Var.getVisibility() == 0) {
-                    if (bw1Var.getMediaDataController().c1[t87.B0(messageObject.k) == bw1Var.d7 ? (char) 1 : (char) 0].indexOfKey(messageObject.e1()) >= 0 && bw1Var.getMediaDataController().e1 != null) {
+                    if (bw1Var.getMediaDataController().c1[s87.B0(messageObject.k) == bw1Var.d7 ? (char) 1 : (char) 0].indexOfKey(messageObject.e1()) >= 0 && bw1Var.getMediaDataController().e1 != null) {
                         ld2Var.v3(bw1Var.getMediaDataController().e1);
                     }
                 }
@@ -1913,12 +1913,12 @@ public final class ku1 extends ob9 {
                 if (bw1Var.e8 != Integer.MAX_VALUE) {
                     if (ld2Var.getMessageObject() == null || ld2Var.getMessageObject().e1() != bw1Var.e8) {
                         if (ld2Var.getCurrentMessagesGroup() != null) {
-                            o87 currentMessagesGroup2 = ld2Var.getCurrentMessagesGroup();
+                            n87 currentMessagesGroup2 = ld2Var.getCurrentMessagesGroup();
                             int i3 = bw1Var.e8;
                             ArrayList arrayList3 = currentMessagesGroup2.d;
                             for (int i4 = 0; i4 < arrayList3.size(); i4++) {
-                                t87 t87Var2 = (t87) arrayList3.get(i4);
-                                if (t87Var2 == null || t87Var2.e1() != i3) {
+                                s87 s87Var2 = (s87) arrayList3.get(i4);
+                                if (s87Var2 == null || s87Var2.e1() != i3) {
                                 }
                             }
                         }
@@ -1929,7 +1929,7 @@ public final class ku1 extends ob9 {
                         if (bw1Var.i8 != null) {
                             long currentTimeMillis = System.currentTimeMillis();
                             if (!ld2Var.w3(true, bw1Var.l8, bw1Var.i8, bw1Var.g8 || currentTimeMillis - bw1Var.h8 < 200) && bw1Var.f8) {
-                                b41.b0(bw1Var).Q(R.raw.error, 36, pf6.M0(2131746149, null)).k(true);
+                                b41.b0(bw1Var).Q(R.raw.error, 36, of6.M0(2131746149, null)).k(true);
                             }
                             bw1Var.f8 = false;
                             if (bw1Var.g8) {
@@ -1969,17 +1969,17 @@ public final class ku1 extends ob9 {
         } else if (view instanceof rg2) {
             ((rg2) view).getTextView().setTranslationX(bw1Var.n7() / 2.0f);
         }
-        int b = pd9Var.b();
+        int b = od9Var.b();
         int i5 = this.K;
         if (b < i5 || b >= this.L) {
             return;
         }
-        t87 t87Var3 = (t87) (this.M ? this.N : this.O ? this.Q : bw1Var.M6).get(b - i5);
-        if (t87Var3 == null || (message = t87Var3.k) == null || !message.media_unread || !message.mentioned) {
+        s87 s87Var3 = (s87) (this.M ? this.N : this.O ? this.Q : bw1Var.M6).get(b - i5);
+        if (s87Var3 == null || (message = s87Var3.k) == null || !message.media_unread || !message.mentioned) {
             return;
         }
         z = ((e) bw1Var).inPreviewMode;
-        if (!z && bw1Var.g4 == 0 && !t87.Q4(t87Var3.k) && !t87Var3.g4()) {
+        if (!z && bw1Var.g4 == 0 && !s87.Q4(s87Var3.k) && !s87Var3.g4()) {
             int i6 = bw1Var.D6 - 1;
             bw1Var.D6 = i6;
             if (i6 <= 0) {
@@ -1989,8 +1989,8 @@ public final class ku1 extends ob9 {
             } else {
                 bw1Var.y1.c(2, i6, true);
             }
-            bw1Var.getMessagesController().u3(ne2.T(bw1Var.e) ? bw1Var.e.id : 0L, t87Var3.e1(), bw1Var.l6);
-            t87Var3.k.media_unread = false;
+            bw1Var.getMessagesController().u3(ne2.T(bw1Var.e) ? bw1Var.e.id : 0L, s87Var3.e1(), bw1Var.l6);
+            s87Var3.k.media_unread = false;
         }
         if (z8) {
             ld2 ld2Var2 = (ld2) view;

@@ -14,19 +14,19 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class j51 extends FrameLayout {
-    public final ura a;
-    public final lva b;
-    public final ura c;
-    public final stb d;
+    public final tra a;
+    public final kva b;
+    public final tra c;
+    public final rtb d;
     public boolean e;
     public TL_account.TL_businessChatLink f;
 
-    public j51(Context context, stb stbVar) {
+    public j51(Context context, rtb rtbVar) {
         super(context);
-        this.d = stbVar;
+        this.d = rtbVar;
         setWillNotDraw(false);
         ImageView imageView = new ImageView(context);
         imageView.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -34,61 +34,61 @@ public final class j51 extends FrameLayout {
         imageView.setPadding(ol.M(9.0f), ol.M(9.0f), ol.M(9.0f), ol.M(9.0f));
         imageView.setColorFilter(new PorterDuffColorFilter(-1, PorterDuff.Mode.SRC_IN));
         int M = ol.M(36.0f);
-        int i = xtb.Fi;
-        ShapeDrawable K = xtb.K(M, xtb.w0(null, i, false));
-        rub M2 = vub.M(i);
+        int i = wtb.Fi;
+        ShapeDrawable K = wtb.K(M, wtb.w0(null, i, false));
+        qub M2 = uub.M(i);
         imageView.setBackground(K);
-        vub.j(imageView, K, M2, null, null);
+        uub.j(imageView, K, M2, null, null);
         imageView.setOnClickListener(new k1(this, (byte) 26));
-        addView(imageView, tye.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
-        ura uraVar = new ura(context);
-        this.a = uraVar;
-        uraVar.setTextSize(15);
-        vub.W(uraVar, xtb.G6, null);
-        uraVar.setGravity(pf6.a0 ? 5 : 3);
-        addView(uraVar, tye.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
-        ura uraVar2 = new ura(context);
-        this.c = uraVar2;
-        uraVar2.setTextSize(14);
-        int i2 = xtb.z6;
-        vub.W(uraVar2, i2, null);
-        uraVar2.setGravity(pf6.a0 ? 3 : 5);
-        addView(uraVar2, tye.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
-        lva lvaVar = new lva(context);
-        this.b = lvaVar;
-        lvaVar.setTextSize(1, 13.0f);
-        lvaVar.setMaxLines(1);
-        lvaVar.setEllipsize(TextUtils.TruncateAt.END);
-        vub.X(lvaVar, i2, stbVar);
-        lvaVar.setGravity(pf6.a0 ? 5 : 3);
-        lvaVar.r = false;
-        lvaVar.setUseAlphaForEmoji(false);
-        es7.i(lvaVar);
-        addView(lvaVar, tye.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
+        addView(imageView, sye.i(36.0f, 36.0f, 8388627, 14.0f, 0.0f, 14.0f, 0.0f));
+        tra traVar = new tra(context);
+        this.a = traVar;
+        traVar.setTextSize(15);
+        uub.W(traVar, wtb.G6, null);
+        traVar.setGravity(of6.a0 ? 5 : 3);
+        addView(traVar, sye.i(-1.0f, 20.0f, 55, 64.0f, 10.0f, 14.0f, 0.0f));
+        tra traVar2 = new tra(context);
+        this.c = traVar2;
+        traVar2.setTextSize(14);
+        int i2 = wtb.z6;
+        uub.W(traVar2, i2, null);
+        traVar2.setGravity(of6.a0 ? 3 : 5);
+        addView(traVar2, sye.i(-1.0f, 18.0f, 55, 64.0f, 10.66f, 14.0f, 0.0f));
+        kva kvaVar = new kva(context);
+        this.b = kvaVar;
+        kvaVar.setTextSize(1, 13.0f);
+        kvaVar.setMaxLines(1);
+        kvaVar.setEllipsize(TextUtils.TruncateAt.END);
+        uub.X(kvaVar, i2, rtbVar);
+        kvaVar.setGravity(of6.a0 ? 5 : 3);
+        kvaVar.r = false;
+        kvaVar.setUseAlphaForEmoji(false);
+        ds7.i(kvaVar);
+        addView(kvaVar, sye.i(-1.0f, 20.0f, 87, 64.0f, 0.0f, 14.0f, 6.0f));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.e) {
-            Paint U0 = xtb.U0("paintDivider", this.d);
+            Paint U0 = wtb.U0("paintDivider", this.d);
             if (U0 == null) {
-                U0 = xtb.j0;
+                U0 = wtb.j0;
             }
-            canvas.drawRect(ol.M(pf6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - ol.M(pf6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), U0);
+            canvas.drawRect(ol.M(of6.a0 ? 0.0f : 64.0f), getMeasuredHeight() - 1, getWidth() - ol.M(of6.a0 ? 64.0f : 0.0f), getMeasuredHeight(), U0);
         }
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
-        boolean z2 = pf6.a0;
-        ura uraVar = this.c;
-        ura uraVar2 = this.a;
+        boolean z2 = of6.a0;
+        tra traVar = this.c;
+        tra traVar2 = this.a;
         if (z2) {
-            uraVar2.setPadding(uraVar.getTextWidth(), 0, 0, 0);
+            traVar2.setPadding(traVar.getTextWidth(), 0, 0, 0);
         } else {
-            uraVar2.setPadding(0, 0, uraVar.getTextWidth(), 0);
+            traVar2.setPadding(0, 0, traVar.getTextWidth(), 0);
         }
     }
 

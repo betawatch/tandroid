@@ -1,55 +1,40 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hxb extends c89 {
-    public static final String d;
-    public static final String e;
-    public final boolean b;
-    public final boolean c;
+public final class hxb implements xj7 {
+    public final long a;
 
-    static {
-        String str = hic.a;
-        d = "1";
-        e = "2";
+    public hxb(long j) {
+        this.a = j;
     }
 
-    public hxb() {
-        this.b = false;
-        this.c = false;
+    @Override // xj7
+    public final cr4 a() {
+        return null;
     }
 
-    @Override // c89
-    public final boolean b() {
-        return this.b;
-    }
-
-    @Override // c89
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(c89.a, 3);
-        bundle.putBoolean(d, this.b);
-        bundle.putBoolean(e, this.c);
-        return bundle;
+    @Override // xj7
+    public final byte[] c() {
+        return null;
     }
 
     public final boolean equals(Object obj) {
-        if (!(obj instanceof hxb)) {
-            return false;
+        if (this == obj) {
+            return true;
         }
-        hxb hxbVar = (hxb) obj;
-        return this.c == hxbVar.c && this.b == hxbVar.b;
+        return obj != null && hxb.class == obj.getClass() && this.a == ((hxb) obj).a;
     }
 
     public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.b), Boolean.valueOf(this.c));
+        return qze.b(this.a) + 527;
     }
 
-    public hxb(boolean z) {
-        this.b = true;
-        this.c = z;
+    public final String toString() {
+        return "ThumbnailMetadata: presentationTimeUs=" + this.a;
+    }
+
+    @Override // xj7
+    public final void b(hx6 hx6Var) {
     }
 }

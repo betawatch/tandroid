@@ -8,11 +8,11 @@ import android.view.View;
 import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class vf1 extends FrameLayout {
     public static final /* synthetic */ int f = 0;
-    public final na6 a;
+    public final ma6 a;
     public final uf1 b;
     public Integer c;
     public ValueAnimator d;
@@ -26,42 +26,42 @@ public final class vf1 extends FrameLayout {
         setPadding(ol.M(18.0f), ol.M(10.0f), ol.M(18.0f), ol.M(17.0f));
         byte b = 0;
         setClipChildren(false);
-        na6 na6Var = new na6(activity, null);
-        this.a = na6Var;
-        na6Var.setTextSize(1, 15.0f);
-        int i = xtb.F6;
-        vub.X(na6Var, i, null);
-        na6Var.setGravity(pf6.a0 ? 5 : 3);
-        int i2 = xtb.J6;
-        vub.G(na6Var, i2, null);
-        int i3 = xtb.K6;
-        vub.C(na6Var, i3, null);
-        na6Var.setPadding(ol.M(3.0f), 0, ol.M(3.0f), 0);
+        ma6 ma6Var = new ma6(activity, null);
+        this.a = ma6Var;
+        ma6Var.setTextSize(1, 15.0f);
+        int i = wtb.F6;
+        uub.X(ma6Var, i, null);
+        ma6Var.setGravity(of6.a0 ? 5 : 3);
+        int i2 = wtb.J6;
+        uub.G(ma6Var, i2, null);
+        int i3 = wtb.K6;
+        uub.C(ma6Var, i3, null);
+        ma6Var.setPadding(ol.M(3.0f), 0, ol.M(3.0f), 0);
         uf1 uf1Var = new uf1(b, activity, this);
         wf1Var.H = uf1Var;
         this.b = uf1Var;
         uf1Var.setTextSize(1, 15.0f);
-        vub.X(uf1Var, i, null);
-        uf1Var.setGravity(pf6.a0 ? 5 : 3);
-        vub.G(uf1Var, i2, null);
-        vub.C(uf1Var, i3, null);
+        uub.X(uf1Var, i, null);
+        uf1Var.setGravity(of6.a0 ? 5 : 3);
+        uub.G(uf1Var, i2, null);
+        uub.C(uf1Var, i3, null);
         uf1Var.setPadding(ol.M(3.0f), 0, ol.M(3.0f), 0);
-        addView(na6Var, tye.e(-1, -2, 48));
-        addView(uf1Var, tye.e(-1, -2, 48));
+        addView(ma6Var, sye.e(-1, -2, 48));
+        addView(uf1Var, sye.e(-1, -2, 48));
         if (wf1Var.y == 0) {
-            na6Var.setText(ol.T2(pf6.M0(2131743301, null)));
+            ma6Var.setText(ol.T2(of6.M0(2131743301, null)));
             return;
         }
-        String M0 = pf6.M0(2131752911, null);
+        String M0 = of6.M0(2131752911, null);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
         int indexOf = M0.indexOf(42);
         int lastIndexOf = M0.lastIndexOf(42);
         if (indexOf != -1 && lastIndexOf != -1 && indexOf != lastIndexOf) {
             spannableStringBuilder.replace(lastIndexOf, lastIndexOf + 1, (CharSequence) "");
             spannableStringBuilder.replace(indexOf, indexOf + 1, (CharSequence) "");
-            spannableStringBuilder.setSpan(new gec("https://fragment.com", (psb) null), indexOf, lastIndexOf - 1, 33);
+            spannableStringBuilder.setSpan(new fec("https://fragment.com", (osb) null), indexOf, lastIndexOf - 1, 33);
         }
-        na6Var.setText(spannableStringBuilder);
+        ma6Var.setText(spannableStringBuilder);
     }
 
     public final void a() {
@@ -76,9 +76,9 @@ public final class vf1 extends FrameLayout {
         Integer num = this.c;
         final int measuredHeight = num == null ? getMeasuredHeight() : num.intValue();
         int M = ol.M(27.0f);
-        na6 na6Var = this.a;
-        final int height = na6Var.getHeight() + M + ((uf1Var.getVisibility() != 0 || TextUtils.isEmpty(uf1Var.getText())) ? 0 : ol.M(8.0f) + uf1Var.getMeasuredHeight());
-        final float translationY = na6Var.getTranslationY();
+        ma6 ma6Var = this.a;
+        final int height = ma6Var.getHeight() + M + ((uf1Var.getVisibility() != 0 || TextUtils.isEmpty(uf1Var.getText())) ? 0 : ol.M(8.0f) + uf1Var.getMeasuredHeight());
+        final float translationY = ma6Var.getTranslationY();
         final float M2 = (uf1Var.getVisibility() != 0 || TextUtils.isEmpty(uf1Var.getText())) ? 0.0f : ol.M(8.0f) + uf1Var.getMeasuredHeight();
         ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
         this.d = ofFloat;

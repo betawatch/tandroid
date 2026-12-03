@@ -1,12 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract class xld {
-    public static final kj5 a = new kj5(18);
+import android.os.SystemClock;
 
-    public static final void a(m06 m06Var, bea beaVar) {
-        beaVar.getClass();
-        pv5.a(beaVar.e(), qjb.b);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class xld {
+    public final /* synthetic */ byte a;
+
+    public final long a() {
+        switch (this.a) {
+            case 0:
+                return SystemClock.elapsedRealtimeNanos();
+            default:
+                return SystemClock.elapsedRealtime() * 1000000;
+        }
     }
 }

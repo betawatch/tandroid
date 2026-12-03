@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.Components.AnimatedPhoneNumberEditText;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class h0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -63,7 +63,7 @@ public final class h0 extends AnimatorListenerAdapter {
                 break;
             case 1:
                 t1 t1Var = (t1) obj;
-                ((ax8) t1Var).f0.e.c.r = false;
+                ((zw8) t1Var).f0.e.c.r = false;
                 FrameLayout frameLayout = t1Var.K;
                 if (frameLayout.getBackground() == null) {
                     frameLayout.setBackground(t1Var.L);
@@ -148,12 +148,12 @@ public final class h0 extends AnimatorListenerAdapter {
             case 10:
                 qs qsVar = (qs) obj;
                 Button button = qsVar.n;
-                e19 e19Var = qsVar.f;
-                if (button == e19Var) {
+                d19 d19Var = qsVar.f;
+                if (button == d19Var) {
                     qsVar.e.setVisibility(4);
                     break;
                 } else {
-                    e19Var.setVisibility(4);
+                    d19Var.setVisibility(4);
                     break;
                 }
             case 11:
@@ -189,7 +189,7 @@ public final class h0 extends AnimatorListenerAdapter {
                     wyVar.E = (byte) 0;
                     ol.d3(new c1(this, (byte) 27));
                 }
-                es7.e().k(100, 512);
+                ds7.e().k(100, 512);
                 break;
             case 15:
                 ty tyVar = (ty) obj;
@@ -197,7 +197,7 @@ public final class h0 extends AnimatorListenerAdapter {
                 if (animatorSet2 != null && animatorSet2.equals(animator)) {
                     tyVar.c = null;
                 }
-                es7.e().k(100, 512);
+                ds7.e().k(100, 512);
                 break;
             case 16:
                 af0 af0Var = (af0) obj;
@@ -301,7 +301,7 @@ public final class h0 extends AnimatorListenerAdapter {
         Object obj = this.b;
         switch (b) {
             case 1:
-                ((ax8) ((t1) obj)).f0.e.c.r = true;
+                ((zw8) ((t1) obj)).f0.e.c.r = true;
                 break;
             case 18:
                 ((pc0) obj).setVisibility(0);

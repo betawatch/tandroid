@@ -12,7 +12,7 @@ import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ar0 extends Drawable {
     public final Drawable a;
@@ -28,7 +28,7 @@ public final class ar0 extends Drawable {
         Paint paint2 = new Paint(1);
         this.c = paint2;
         this.d = new Paint();
-        this.e = es7.d4;
+        this.e = ds7.d4;
         Drawable e = z00.e(context, R.drawable.msg_folders_bots);
         this.a = e;
         e.setColorFilter(new PorterDuffColorFilter(-13628751, PorterDuff.Mode.SRC_IN));
@@ -143,7 +143,7 @@ public final class ar0 extends Drawable {
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
-        int max = Math.max(0, Math.min(es7.d4, i));
+        int max = Math.max(0, Math.min(ds7.d4, i));
         if (this.e != max) {
             this.e = max;
             invalidateSelf();

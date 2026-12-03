@@ -1,113 +1,213 @@
 // default package
 
-import android.text.TextUtils;
-import java.util.HashMap;
+import android.content.Context;
+import android.content.SharedPreferences;
+import org.json.JSONException;
+import org.json.JSONObject;
+import org.telegram.messenger.voip.VoIPPreNotificationService;
+import org.telegram.messenger.voip.VoIPService;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_account;
+import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
-import org.telegram.ui.Wallet.c;
+import org.telegram.tgnet.tl.TL_stats;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yxa implements qic {
-    public final /* synthetic */ q0b a;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ j11 c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique e;
-    public final /* synthetic */ TL_wallet.nftItem f;
-    public final /* synthetic */ k05 g;
-    public final /* synthetic */ boolean h;
-    public final /* synthetic */ String i;
+public final /* synthetic */ class yxa implements RequestDelegate {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
 
-    public /* synthetic */ yxa(q0b q0bVar, long j, j11 j11Var, long j2, TL_stars.TL_starGiftUnique tL_starGiftUnique, TL_wallet.nftItem nftitem, k05 k05Var, boolean z, String str) {
-        this.a = q0bVar;
-        this.b = j;
-        this.c = j11Var;
-        this.d = j2;
-        this.e = tL_starGiftUnique;
-        this.f = nftitem;
-        this.g = k05Var;
-        this.h = z;
-        this.i = str;
+    public /* synthetic */ yxa(Object obj, Object obj2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        TL_stars.starGiftDepositPayload stargiftdepositpayload = (TL_stars.starGiftDepositPayload) obj;
-        long max = Math.max(0L, this.b) + stargiftdepositpayload.amount;
-        q0b q0bVar = this.a;
-        long A = c.D(q0bVar.a).A();
-        byte b = 1;
-        j11 j11Var = this.c;
-        if (A < max) {
-            j11Var.b();
-            AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, q0bVar.H0, q0bVar.getContext());
-            String M0 = pf6.M0(2131742702, null);
-            pd pdVar = alertDialog$Builder.a;
-            pdVar.S = M0;
-            pdVar.U = pf6.V(null, null, 2131742701, c.r(max, false));
-            alertDialog$Builder.g(pf6.M0(2131742700, null), null);
-            alertDialog$Builder.j(pf6.M0(2131742548, null), new qxa(q0bVar, b));
-            alertDialog$Builder.o();
-            return;
-        }
-        final long j = this.d;
-        TLRPC.User X1 = j > 0 ? zg7.s1(q0bVar.a).X1(Long.valueOf(j)) : null;
-        final long e = ygc.h(q0bVar.a).e();
-        final TL_stars.TL_starGiftUnique tL_starGiftUnique = this.e;
-        final TLRPC.Document document = tL_starGiftUnique.getDocument();
-        final int i = q0bVar.a;
-        c D = c.D(i);
-        cr7 cr7Var = new cr7((Object) q0bVar, (Object) j11Var, (Object) this.g, (byte) 10);
-        final boolean z = this.h;
-        final String str = this.i;
-        qic qicVar = j != e ? z ? null : new qic() { // from class: bya
-            @Override // qic
-            public final void a(Object obj2) {
-                Boolean bool = (Boolean) obj2;
-                if (bool.booleanValue()) {
-                    c3b.v(i, false).M(e);
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:83:0x01ff  */
+    @Override // org.telegram.tgnet.RequestDelegate
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        String str;
+        String str2;
+        String str3;
+        JSONException jSONException;
+        pl1 f0;
+        long[] jArr;
+        byte b = this.a;
+        byte b2 = 1;
+        byte b3 = 0;
+        byte b4 = 4;
+        Object obj = this.c;
+        Object obj2 = this.b;
+        switch (b) {
+            case 0:
+                p0b p0bVar = (p0b) obj2;
+                TL_stars.InputSavedStarGift inputSavedStarGift = (TL_stars.InputSavedStarGift) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    TLRPC.Updates updates = (TLRPC.Updates) tLObject;
+                    yg7.s1(p0bVar.a).i4(updates.users, false);
+                    yg7.s1(p0bVar.a).b4(updates.chats, false);
                 }
-                boolean booleanValue = bool.booleanValue();
-                String str2 = str;
-                ol.d3(new jya((Object) null, document, booleanValue ? ol.T2(pf6.a0(null, null, 2131749836, str2, uh3.s(j))) : pf6.a0(null, null, 2131749573, str2), (byte) 1));
-            }
-        } : new qic() { // from class: cya
-            @Override // qic
-            public final void a(Object obj2) {
-                boolean booleanValue = ((Boolean) obj2).booleanValue();
-                TLRPC.Document document2 = document;
-                if (!booleanValue) {
-                    if (z) {
-                        return;
+                ol.d3(new zxa((Object) p0bVar, (Object) tL_error, (Object) tLObject, (Object) inputSavedStarGift, (byte) 0));
+                break;
+            case 1:
+                ol.d3(new iya(tLObject, (f) obj2, (String) obj, b4));
+                break;
+            case 2:
+                ol.d3(new iya(obj2, (Object) tLObject, (Runnable) obj, (byte) 5));
+                break;
+            case 3:
+                ol.d3(new wh1((b3b) obj2, tLObject, tL_error, (pic) obj));
+                break;
+            case 4:
+                a7b a7bVar = (a7b) obj2;
+                hic hicVar = (hic) obj;
+                byte b5 = a7bVar.i;
+                String str4 = null;
+                if (tL_error == null) {
+                    if (tLObject instanceof TL_stats.TL_statsGraph) {
+                        try {
+                            f0 = o7b.f0(new JSONObject(((TL_stats.TL_statsGraph) tLObject).json.data), b5, a7bVar.m);
+                        } catch (JSONException e) {
+                            jSONException = e;
+                            str3 = null;
+                        }
+                        try {
+                            str4 = ((TL_stats.TL_statsGraph) tLObject).zoom_token;
+                            if (b5 == 4 && (jArr = f0.a) != null && jArr.length > 0) {
+                                long j = jArr[jArr.length - 1];
+                                a7bVar.e = new zva(f0, j);
+                                a7bVar.c = j;
+                            }
+                            str3 = str4;
+                            str4 = f0;
+                        } catch (JSONException e2) {
+                            jSONException = e2;
+                            str3 = str4;
+                            str4 = f0;
+                            jSONException.printStackTrace();
+                            if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                            }
+                            str = str4;
+                            str2 = str3;
+                            ol.d3(new zxa((Object) a7bVar, (Object) str, (Object) str2, (Object) hicVar, (byte) 3));
+                            return;
+                        }
+                    } else {
+                        str3 = null;
                     }
-                    ol.d3(new jya((Object) null, document2, pf6.a0(null, null, 2131749573, str), (byte) 1));
-                    return;
+                    if (tLObject instanceof TL_stats.TL_statsGraphError) {
+                        a7bVar.l = false;
+                        a7bVar.a = true;
+                        a7bVar.b = ((TL_stats.TL_statsGraphError) tLObject).error;
+                    }
+                    str = str4;
+                    str2 = str3;
+                } else {
+                    str = null;
+                    str2 = null;
                 }
-                int i2 = i;
-                c3b v = c3b.v(i2, false);
-                long j2 = e;
-                v.M(j2);
-                String str2 = tL_starGiftUnique.slug;
-                HashMap hashMap = gy7.a;
-                if (!TextUtils.isEmpty(str2)) {
-                    ol.e3(new op1(i2, 0, str2, false), gy7.c[0]);
+                ol.d3(new zxa((Object) a7bVar, (Object) str, (Object) str2, (Object) hicVar, (byte) 3));
+                break;
+            case 5:
+                ol.d3(new zxa(obj2, tLObject, obj, tL_error, (byte) 4));
+                break;
+            case 6:
+                ol.d3(new zxa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 7));
+                break;
+            case 7:
+                ol.d3(new zxa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 6));
+                break;
+            case 8:
+                sab sabVar = (sab) obj2;
+                TLRPC.TL_messages_searchStickerSets tL_messages_searchStickerSets = (TLRPC.TL_messages_searchStickerSets) obj;
+                if (tLObject instanceof TLRPC.TL_messages_foundStickerSets) {
+                    ol.d3(new iya((Object) sabVar, (Object) tL_messages_searchStickerSets, tLObject, (byte) 13));
+                    break;
                 }
-                ol.d3(new jya(new q37((byte) 4, j2), document2, pf6.M0(2131750053, null), (byte) 1));
-            }
-        };
-        try {
-            int indexOf = stargiftdepositpayload.nft_address.indexOf(58);
-            String str2 = stargiftdepositpayload.nft_address;
-            if (indexOf >= 0) {
-                str2 = c.i0(str2, true);
-            }
-            D.r0(X1, str2, 0L, null, null, this.f, null, cr7Var, qicVar != null ? new ty1(D, qicVar, (byte) 27) : null, c.i(stargiftdepositpayload), null, null);
-        } catch (Exception e2) {
-            c.n("depositNFT: invalid payload", e2);
-            cr7Var.a(e2.getMessage() == null ? "NULL_ERROR" : e2.getMessage());
+                break;
+            case 9:
+                ol.d3(new iya(obj2, (Object) tLObject, (Runnable) obj, (byte) 15));
+                break;
+            case 10:
+                ol.d3(new zxa(obj2, tLObject, obj, tL_error, (byte) 8));
+                break;
+            case 11:
+                ol.d3(new iya(obj2, (Object) tLObject, obj, (byte) 20));
+                break;
+            case 12:
+                ol.d3(new zxa((lqb) obj2, (pd) obj, tLObject, tL_error));
+                break;
+            case 13:
+                ol.d3(new iya(obj2, (Object) tLObject, obj, (byte) 26));
+                break;
+            case 14:
+                ol.d3(new iya(obj2, obj, (Object) tL_error, (byte) 28));
+                break;
+            case 15:
+                uwb uwbVar = (uwb) obj2;
+                TL_account.updateTheme updatetheme = (TL_account.updateTheme) obj;
+                uwbVar.getClass();
+                if (!(tLObject instanceof TLRPC.TL_theme)) {
+                    ol.d3(new iya((Object) uwbVar, (Object) tL_error, (Object) updatetheme, (byte) 27));
+                    break;
+                } else {
+                    ol.d3(new heb((Object) uwbVar, tLObject, (byte) 14));
+                    break;
+                }
+            case 16:
+                ol.d3(new tyb((uyb) obj2, tLObject, (SharedPreferences) obj, b3));
+                break;
+            case 17:
+                ol.d3(new tyb(b4, (m5c) obj2, (String) obj, tLObject));
+                break;
+            case 18:
+                ol.d3(new zxa(obj2, (Object) tL_error, (Object) tLObject, obj, (byte) 16));
+                break;
+            case 19:
+                ol.d3(new zxa(obj2, tLObject, obj, tL_error, (byte) 20));
+                break;
+            case 20:
+                odc odcVar = (odc) obj2;
+                byte[] bArr = (byte[]) obj;
+                if (tL_error != null) {
+                    ol.d3(new jdc(odcVar, tL_error, (byte) 3));
+                    break;
+                } else {
+                    ol.d3(new hdc(odcVar, bArr, b2));
+                    break;
+                }
+            case 21:
+                ol.e3(new zxa((khc) obj2, (String) obj, tL_error, tLObject), 2L);
+                break;
+            case 22:
+                ol.d3(new tyb(obj2, (Object) tLObject, obj, (byte) 18));
+                break;
+            case 23:
+                VoIPPreNotificationService.lambda$acknowledge$3((Context) obj2, (Runnable) obj, tLObject, tL_error);
+                break;
+            case 24:
+                ((VoIPService) obj2).lambda$startGroupCheckShortpoll$67((TL_phone.checkGroupCall) obj, tLObject, tL_error);
+                break;
+            case 25:
+                ((VoIPService) obj2).lambda$startOutgoingCall$10((byte[]) obj, tLObject, tL_error);
+                break;
+            case 26:
+                ((VoIPService) obj2).lambda$startConferenceGroupCall$35((k5) obj, tLObject, tL_error);
+                break;
+            case 27:
+                ol.d3(new lvc((x1d) obj2, tLObject, (w1d) obj, tL_error, (byte) 7));
+                break;
+            default:
+                ol.d3(new pzc((l2d) obj2, (int[]) obj, (byte) 2));
+                break;
         }
     }
 }

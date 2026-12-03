@@ -1,43 +1,41 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.List;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class m05 implements qic {
+public final /* synthetic */ class m05 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ h15 b;
+    public final /* synthetic */ g15 b;
+    public final /* synthetic */ pic c;
 
-    public /* synthetic */ m05(h15 h15Var, byte b) {
+    public /* synthetic */ m05(g15 g15Var, pic picVar, byte b) {
         this.a = b;
-        this.b = h15Var;
+        this.b = g15Var;
+        this.c = picVar;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        h15 h15Var = this.b;
+        pic picVar = this.c;
+        g15 g15Var = this.b;
         switch (b) {
             case 0:
-                h15Var.q2.setTitleMinSideInset(ol.M(6.0f) + ((Integer) obj).intValue());
+                if (picVar != null) {
+                    picVar.a(Boolean.FALSE);
+                }
+                g15Var.dismiss();
+                break;
+            case 1:
+                if (picVar != null) {
+                    picVar.a(Boolean.FALSE);
+                }
+                g15Var.dismiss();
                 break;
             default:
-                List list = (List) obj;
-                if (h15Var.getContext() != null && !h15Var.I) {
-                    ArrayList c = lo0.c(1, list);
-                    h15Var.Q1 = c;
-                    List d = lo0.d(c);
-                    h15Var.Q1 = d;
-                    if (!((ArrayList) d).isEmpty()) {
-                        h15Var.W0();
-                        lfc lfcVar = h15Var.P1;
-                        if (lfcVar != null) {
-                            lfcVar.O(true);
-                            break;
-                        }
-                    }
+                if (picVar != null) {
+                    picVar.a(Boolean.FALSE);
                 }
+                g15Var.dismiss();
                 break;
         }
     }

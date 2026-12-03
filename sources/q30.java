@@ -4,20 +4,20 @@ import java.io.File;
 import java.util.Set;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class q30 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ aj2 b;
     public final /* synthetic */ long c;
-    public final /* synthetic */ rr6 d;
+    public final /* synthetic */ qr6 d;
     public final /* synthetic */ File e;
 
-    public /* synthetic */ q30(aj2 aj2Var, long j, rr6 rr6Var, File file, byte b) {
+    public /* synthetic */ q30(aj2 aj2Var, long j, qr6 qr6Var, File file, byte b) {
         this.a = b;
         this.b = aj2Var;
         this.c = j;
-        this.d = rr6Var;
+        this.d = qr6Var;
         this.e = file;
     }
 
@@ -25,14 +25,14 @@ public final /* synthetic */ class q30 implements Runnable {
     public final void run() {
         byte b = this.a;
         File file = this.e;
-        rr6 rr6Var = this.d;
+        qr6 qr6Var = this.d;
         long j = this.c;
         aj2 aj2Var = this.b;
         switch (b) {
             case 0:
                 if (((r30) aj2Var.c).e.remove(Long.valueOf(j))) {
                     q70.b(file);
-                    MediaController mediaController = rr6Var.a;
+                    MediaController mediaController = qr6Var.a;
                     if (file.equals(mediaController.k1)) {
                         mediaController.k1 = null;
                         break;
@@ -48,7 +48,7 @@ public final /* synthetic */ class q30 implements Runnable {
                     if (absolutePath != null) {
                         q70.a.add(absolutePath);
                     }
-                    rr6Var.a.k1 = file;
+                    qr6Var.a.k1 = file;
                     break;
                 }
                 break;

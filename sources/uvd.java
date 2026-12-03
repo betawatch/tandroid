@@ -1,9 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public @interface uvd {
-    int zza();
+public abstract class uvd {
+    public static final ab4 a;
+    public static final ab4[] b;
 
-    ovd zzb() default ovd.a;
+    static {
+        ab4 ab4Var = new ab4("wallet", 1L);
+        ab4 ab4Var2 = new ab4("wallet_biometric_auth_keys", 1L);
+        ab4 ab4Var3 = new ab4("wallet_payment_dynamic_update", 2L);
+        a = ab4Var3;
+        b = new ab4[]{ab4Var, ab4Var2, ab4Var3, new ab4("wallet_1p_initialize_buyflow", 1L), new ab4("wallet_warm_up_ui_process", 1L), new ab4("wallet_get_setup_wizard_intent", 4L), new ab4("wallet_get_payment_card_recognition_intent", 1L)};
+    }
 }

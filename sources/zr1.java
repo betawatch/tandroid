@@ -7,9 +7,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class zr1 extends n95 {
+public final class zr1 extends m95 {
     public boolean S;
     public final /* synthetic */ bw1 T;
 
@@ -19,7 +19,7 @@ public final class zr1 extends n95 {
         this.T = bw1Var;
     }
 
-    @Override // n95
+    @Override // m95
     public final boolean A1(View view) {
         if (view instanceof ld2) {
             return !((ld2) view).getMessageObject().O3();
@@ -27,7 +27,7 @@ public final class zr1 extends n95 {
         return false;
     }
 
-    @Override // ad9
+    @Override // zc9
     public final int F() {
         if (this.S) {
             return (int) this.T.R9;
@@ -35,52 +35,52 @@ public final class zr1 extends n95 {
         return 0;
     }
 
-    @Override // ad9
+    @Override // zc9
     public final int I() {
         return this.S ? (int) this.T.R9 : E();
     }
 
-    @Override // ad9
+    @Override // zc9
     public final int J() {
         return this.S ? (int) ((this.n - this.T.R9) - B()) : super.J();
     }
 
-    @Override // v86
+    @Override // u86
     public final int W0() {
         return (int) this.T.R9;
     }
 
-    @Override // m95, v86, ad9
-    public final void a0(dj2 dj2Var, md9 md9Var) {
+    @Override // l95, u86, zc9
+    public final void a0(dj2 dj2Var, ld9 ld9Var) {
         wr1 wr1Var;
         ku1 ku1Var;
         bw1 bw1Var = this.T;
         int i = bw1Var.yb;
         if (i != 0 && bw1Var.zb != Integer.MIN_VALUE && (wr1Var = bw1Var.A0) != null && (ku1Var = bw1Var.D0) != null && !ku1Var.O && !wr1Var.W1) {
-            t87 t87Var = (t87) bw1Var.G6[0].get(i);
-            int indexOf = t87Var != null ? bw1Var.M6.indexOf(t87Var) : -1;
+            s87 s87Var = (s87) bw1Var.G6[0].get(i);
+            int indexOf = s87Var != null ? bw1Var.M6.indexOf(s87Var) : -1;
             if (indexOf >= 0) {
                 int i2 = bw1Var.D0.K + indexOf;
                 int paddingTop = bw1Var.zb - bw1Var.A0.getPaddingTop();
                 this.y = i2;
                 this.A = paddingTop;
                 this.z = false;
-                u86 u86Var = this.B;
-                if (u86Var != null) {
-                    u86Var.a = -1;
+                t86 t86Var = this.B;
+                if (t86Var != null) {
+                    t86Var.a = -1;
                 }
             }
         }
         boolean z = d21.a;
         try {
-            super.a0(dj2Var, md9Var);
+            super.a0(dj2Var, ld9Var);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             ol.d3(new ap1(this, (byte) 7));
         }
     }
 
-    @Override // v86
+    @Override // u86
     public final void h1(int i, int i2, boolean z) {
         if (!z) {
             i2 = (int) ((i2 - E()) + this.T.R9);
@@ -88,32 +88,32 @@ public final class zr1 extends n95 {
         super.h1(i, i2, z);
     }
 
-    @Override // v86, ad9
-    public final int j(md9 md9Var) {
+    @Override // u86, zc9
+    public final int j(ld9 ld9Var) {
         this.S = true;
-        int A0 = A0(md9Var);
+        int A0 = A0(ld9Var);
         this.S = false;
         return A0;
     }
 
-    @Override // m95, v86, ad9
-    public final int k(md9 md9Var) {
+    @Override // l95, u86, zc9
+    public final int k(ld9 ld9Var) {
         this.S = true;
-        int B0 = B0(md9Var);
+        int B0 = B0(ld9Var);
         this.S = false;
         return B0;
     }
 
-    @Override // m95, v86, ad9
-    public final int l(md9 md9Var) {
+    @Override // l95, u86, zc9
+    public final int l(ld9 ld9Var) {
         this.S = true;
-        int C0 = C0(md9Var);
+        int C0 = C0(ld9Var);
         this.S = false;
         return C0;
     }
 
-    @Override // m95, v86, ad9
-    public final int n0(int i, dj2 dj2Var, md9 md9Var) {
+    @Override // l95, u86, zc9
+    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
         int i2;
         boolean z;
         int i3;
@@ -146,18 +146,18 @@ public final class zr1 extends n95 {
             float f4 = bw1Var.R9;
             bw1Var.A0.getClass();
             if (RecyclerView.S(childAt) == (bw1Var.pb ? 0 : bw1Var.D0.b() - 1)) {
-                i2 = super.n0(((float) (childAt.getTop() - i)) > f4 ? (int) (childAt.getTop() - f4) : i, dj2Var, md9Var);
+                i2 = super.n0(((float) (childAt.getTop() - i)) > f4 ? (int) (childAt.getTop() - f4) : i, dj2Var, ld9Var);
                 z = true;
             } else {
                 i4++;
             }
         }
         if (!z) {
-            i2 = super.n0(i, dj2Var, md9Var);
+            i2 = super.n0(i, dj2Var, ld9Var);
         }
         if (!bw1Var.wd.f) {
             SparseArray[] sparseArrayArr = bw1Var.o6;
-            if (sparseArrayArr[0].size() <= 0 && sparseArrayArr[1].size() <= 0 && i > 0 && i2 == 0 && (((ne2.T(bw1Var.e) && !bw1Var.e.megagroup) || (bw1Var.x4 && !mhc.w(bw1Var.f))) && (i3 = bw1Var.g4) != 3 && i3 != 9 && i3 != 1 && bw1Var.A0.getScrollState() == 1)) {
+            if (sparseArrayArr[0].size() <= 0 && sparseArrayArr[1].size() <= 0 && i > 0 && i2 == 0 && (((ne2.T(bw1Var.e) && !bw1Var.e.megagroup) || (bw1Var.x4 && !lhc.w(bw1Var.f))) && (i3 = bw1Var.g4) != 3 && i3 != 9 && i3 != 1 && bw1Var.A0.getScrollState() == 1)) {
                 wr1 wr1Var = bw1Var.A0;
                 if (!wr1Var.W1 && !wr1Var.c2 && !bw1Var.b8()) {
                     if (bw1Var.ma == 0.0f && bw1Var.oa != null) {
@@ -195,11 +195,11 @@ public final class zr1 extends n95 {
                     float f7 = i * f;
                     bw1Var.ma += f7;
                     int i5 = (int) f7;
-                    ba9 ba9Var = ba9.B;
-                    if (ba9Var != null) {
-                        ba9Var.r -= i5;
+                    aa9 aa9Var = aa9.B;
+                    if (aa9Var != null) {
+                        aa9Var.r -= i5;
                         if (i5 != 0) {
-                            ba9Var.u = true;
+                            aa9Var.u = true;
                         }
                     }
                     bw1Var.A0.invalidate();
@@ -223,39 +223,39 @@ public final class zr1 extends n95 {
         return i2;
     }
 
-    @Override // ad9
-    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+    @Override // zc9
+    public final void u0(RecyclerView recyclerView, ld9 ld9Var, int i) {
         this.T.Ra = false;
-        x86 x86Var = new x86(recyclerView.getContext(), 0);
-        x86Var.a = i;
-        v0(x86Var);
+        w86 w86Var = new w86(recyclerView.getContext(), 0);
+        w86Var.a = i;
+        v0(w86Var);
     }
 
-    @Override // m95, v86, ad9
+    @Override // l95, u86, zc9
     public final boolean x0() {
         return true;
     }
 
-    @Override // n95
+    @Override // m95
     public final boolean z1(int i) {
         int i2;
-        t87 t87Var;
-        o87 u7;
+        s87 s87Var;
+        n87 u7;
         byte b;
         bw1 bw1Var = this.T;
         ku1 ku1Var = bw1Var.D0;
         int i3 = ku1Var.K;
-        if (i >= i3 && i < ku1Var.L && (i2 = i - i3) >= 0 && i2 < ku1Var.G().size() && (u7 = bw1Var.u7((t87Var = (t87) bw1Var.D0.G().get(i2)))) != null) {
+        if (i >= i3 && i < ku1Var.L && (i2 = i - i3) >= 0 && i2 < ku1Var.G().size() && (u7 = bw1Var.u7((s87Var = (s87) bw1Var.D0.G().get(i2)))) != null) {
             ArrayList arrayList = u7.e;
-            l87 d = u7.d(t87Var);
+            k87 d = u7.d(s87Var);
             if (d.a != d.b && (b = d.c) == d.d && b != 0) {
                 int size = arrayList.size();
                 for (int i4 = 0; i4 < size; i4++) {
-                    l87 l87Var = (l87) arrayList.get(i4);
-                    if (l87Var != d) {
-                        byte b2 = l87Var.c;
+                    k87 k87Var = (k87) arrayList.get(i4);
+                    if (k87Var != d) {
+                        byte b2 = k87Var.c;
                         byte b3 = d.c;
-                        if (b2 <= b3 && l87Var.d >= b3) {
+                        if (b2 <= b3 && k87Var.d >= b3) {
                             return true;
                         }
                     }

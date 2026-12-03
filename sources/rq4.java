@@ -1,54 +1,20 @@
 // default package
 
-import java.util.ArrayList;
+import android.graphics.Typeface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class rq4 implements lv2 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class rq4 {
+    public final Typeface a;
+    public final int b;
 
-    public /* synthetic */ rq4(iv2 iv2Var, jv2 jv2Var) {
-        this.a = (byte) 3;
-        this.b = jv2Var;
+    public rq4(int i) {
+        this.a = null;
+        this.b = i;
     }
 
-    @Override // lv2
-    public final void accept(Object obj) {
-        switch (this.a) {
-            case 0:
-                sq4 sq4Var = (sq4) obj;
-                if (sq4Var == null) {
-                    sq4Var = new sq4(-3);
-                }
-                ((n17) this.b).N(sq4Var);
-                return;
-            case 1:
-                sq4 sq4Var2 = (sq4) obj;
-                synchronized (tq4.c) {
-                    lra lraVar = tq4.d;
-                    ArrayList arrayList = (ArrayList) lraVar.get((String) this.b);
-                    if (arrayList == null) {
-                        return;
-                    }
-                    lraVar.remove((String) this.b);
-                    for (int i = 0; i < arrayList.size(); i++) {
-                        ((lv2) arrayList.get(i)).accept(sq4Var2);
-                    }
-                    return;
-                }
-            case 2:
-                ArrayList arrayList2 = new ArrayList();
-                ((zi0) ((ah0) this.b).b).f((ej0) obj, arrayList2);
-                return;
-            default:
-                ((jv2) this.b).d((ej0) obj);
-                return;
-        }
-    }
-
-    public /* synthetic */ rq4(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    public rq4(Typeface typeface) {
+        this.a = typeface;
+        this.b = 0;
     }
 }

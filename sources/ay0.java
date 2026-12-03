@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ay0 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -51,18 +51,18 @@ public final /* synthetic */ class ay0 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 3:
                 Float f2 = (Float) valueAnimator.getAnimatedValue();
-                qb9 qb9Var = (qb9) ((z42) obj).d;
-                qb9Var.b.put(i2, f2);
-                qb9Var.d = true;
-                qb9Var.a.invalidate();
+                pb9 pb9Var = (pb9) ((z42) obj).d;
+                pb9Var.b.put(i2, f2);
+                pb9Var.d = true;
+                pb9Var.a.invalidate();
                 break;
             case 4:
-                fva fvaVar = (fva) obj;
+                eva evaVar = (eva) obj;
                 float floatValue3 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fvaVar.n = floatValue3;
-                fvaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
-                fvaVar.p = true;
-                fvaVar.invalidateSelf();
+                evaVar.n = floatValue3;
+                evaVar.setAlpha((int) ((1.0f - floatValue3) * i2));
+                evaVar.p = true;
+                evaVar.invalidateSelf();
                 break;
             default:
                 ld2 ld2Var = (ld2) obj;

@@ -8,7 +8,7 @@ import android.view.Menu;
 import android.view.MotionEvent;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gw3 extends zv3 {
     public Drawable f2;
@@ -16,8 +16,8 @@ public final class gw3 extends zv3 {
     public final /* synthetic */ nw3 h2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gw3(nw3 nw3Var, Context context, stb stbVar, int i) {
-        super(context, stbVar);
+    public gw3(nw3 nw3Var, Context context, rtb rtbVar, int i) {
+        super(context, rtbVar);
         this.h2 = nw3Var;
         this.g2 = i;
         this.f2 = null;
@@ -58,7 +58,7 @@ public final class gw3 extends zv3 {
         nw3 nw3Var = this.h2;
         mw3 mw3Var = nw3Var.Q;
         if (mw3Var != null) {
-            nw3Var.w = z && ((w22) ((sfd) mw3Var).a).G;
+            nw3Var.w = z && ((w22) ((rfd) mw3Var).a).G;
             if (z) {
                 return;
             }
@@ -70,21 +70,21 @@ public final class gw3 extends zv3 {
     public final void onSelectionChanged(int i, int i2) {
         super.onSelectionChanged(i, i2);
         nw3 nw3Var = this.h2;
-        ig9 ig9Var = nw3Var.c;
-        if (ig9Var != null) {
+        hg9 hg9Var = nw3Var.c;
+        if (hg9Var != null) {
             boolean z = false;
             boolean z2 = i2 != i;
             if (nw3Var.a() && z2) {
-                daf.b();
+                caf.b();
                 z = true;
             }
             if (nw3Var.n != z) {
                 nw3Var.n = z;
                 if (z) {
-                    this.f2 = ig9Var.d;
-                    ig9Var.a(R.drawable.msg_edit, true);
+                    this.f2 = hg9Var.d;
+                    hg9Var.a(R.drawable.msg_edit, true);
                 } else {
-                    ig9Var.b(this.f2, true);
+                    hg9Var.b(this.f2, true);
                     this.f2 = null;
                 }
             }
@@ -121,7 +121,7 @@ public final class gw3 extends zv3 {
         try {
             return super.onTouchEvent(motionEvent);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return false;
         }
     }

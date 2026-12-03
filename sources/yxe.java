@@ -1,37 +1,46 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class yxe extends c4 {
-    public static final Parcelable.Creator<yxe> CREATOR = new zse((byte) 14);
-    public final int a;
-    public final float b;
-    public final int c;
+public final class yxe extends rcf {
+    public final AtomicReferenceFieldUpdater a;
+    public final AtomicReferenceFieldUpdater b;
+    public final AtomicReferenceFieldUpdater c;
+    public final AtomicReferenceFieldUpdater d;
+    public final AtomicReferenceFieldUpdater e;
 
-    public yxe(int i, int i2, float f, int i3) {
-        if (i != 1) {
-            of6.i("Unknown language.");
-            throw null;
-        }
-        this.a = i2;
-        this.b = f;
-        this.c = i3;
+    public yxe(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater2, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater3, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater4, AtomicReferenceFieldUpdater atomicReferenceFieldUpdater5) {
+        this.a = atomicReferenceFieldUpdater;
+        this.b = atomicReferenceFieldUpdater2;
+        this.c = atomicReferenceFieldUpdater3;
+        this.d = atomicReferenceFieldUpdater4;
+        this.e = atomicReferenceFieldUpdater5;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(1);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.a);
-        w4f.q(parcel, 4, 4);
-        parcel.writeFloat(this.b);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.c);
-        w4f.s(parcel, r);
+    @Override // rcf
+    public final void a(gbf gbfVar, gbf gbfVar2) {
+        this.b.lazySet(gbfVar, gbfVar2);
+    }
+
+    @Override // rcf
+    public final void b(gbf gbfVar, Thread thread) {
+        this.a.lazySet(gbfVar, thread);
+    }
+
+    @Override // rcf
+    public final boolean c(ggf ggfVar, nne nneVar, nne nneVar2) {
+        return aef.a(this.d, ggfVar, nneVar, nneVar2);
+    }
+
+    @Override // rcf
+    public final boolean d(ggf ggfVar, Object obj, Object obj2) {
+        return aef.a(this.e, ggfVar, obj, obj2);
+    }
+
+    @Override // rcf
+    public final boolean e(ggf ggfVar, gbf gbfVar, gbf gbfVar2) {
+        return aef.a(this.c, ggfVar, gbfVar, gbfVar2);
     }
 }

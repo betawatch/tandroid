@@ -1,61 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum c1c extends q2c {
+public enum c1c extends p2c {
     public c1c() {
-        super("AttributeName", 34);
+        super("AfterAttributeName", 35);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        String h = jl1Var.h(q2c.H0);
-        vzb vzbVar = a0cVar.i;
-        String str = vzbVar.g;
-        if (str != null) {
-            h = str.concat(h);
-        }
-        vzbVar.g = h;
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
         char d = jl1Var.d();
+        b1c b1cVar = p2c.Y;
         if (d == 0) {
-            a0cVar.m(this);
-            a0cVar.i.u((char) 65533);
+            zzbVar.m(this);
+            zzbVar.i.u((char) 65533);
+            zzbVar.c = b1cVar;
             return;
         }
         if (d != ' ') {
             if (d != '\"' && d != '\'') {
                 if (d == '/') {
-                    a0cVar.c = q2c.f0;
+                    zzbVar.c = p2c.f0;
                     return;
                 }
-                l0c l0cVar = q2c.a;
+                k0c k0cVar = p2c.a;
                 if (d == 65535) {
-                    a0cVar.l(this);
-                    a0cVar.c = l0cVar;
+                    zzbVar.l(this);
+                    zzbVar.c = k0cVar;
                     return;
                 }
-                if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                    switch (d) {
-                        case es7.w0 /* 60 */:
-                            break;
-                        case es7.x0 /* 61 */:
-                            a0cVar.c = q2c.a0;
-                            break;
-                        case es7.y0 /* 62 */:
-                            a0cVar.k();
-                            a0cVar.c = l0cVar;
-                            break;
-                        default:
-                            a0cVar.i.u(d);
-                            break;
-                    }
+                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
                     return;
                 }
+                switch (d) {
+                    case ds7.w0 /* 60 */:
+                        break;
+                    case ds7.x0 /* 61 */:
+                        zzbVar.c = p2c.a0;
+                        break;
+                    case ds7.y0 /* 62 */:
+                        zzbVar.k();
+                        zzbVar.c = k0cVar;
+                        break;
+                    default:
+                        zzbVar.i.A();
+                        jl1Var.q();
+                        zzbVar.c = b1cVar;
+                        break;
+                }
+                return;
             }
-            a0cVar.m(this);
-            a0cVar.i.u(d);
-            return;
+            zzbVar.m(this);
+            zzbVar.i.A();
+            zzbVar.i.u(d);
+            zzbVar.c = b1cVar;
         }
-        a0cVar.c = q2c.Z;
     }
 }

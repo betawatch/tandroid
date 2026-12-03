@@ -1,39 +1,97 @@
 // default package
 
+import android.graphics.Rect;
 import android.view.View;
-import android.view.ViewTreeObserver;
+import java.util.WeakHashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class m16 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ boolean a;
-    public final /* synthetic */ View b;
-    public final /* synthetic */ n16 c;
+public class m16 {
+    public final View a;
+    public View b;
+    public final pic c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public boolean g;
+    public final Rect h = new Rect();
+    public final ql1 i;
+    public final c85 j;
+    public int k;
+    public int l;
 
-    public m16(n16 n16Var, boolean z, View view) {
-        this.c = n16Var;
-        this.a = z;
+    public m16(View view, boolean z, pic picVar) {
+        ql1 ql1Var = new ql1(this, (byte) 5);
+        this.i = ql1Var;
+        c85 c85Var = new c85(this, (byte) 1);
+        this.j = c85Var;
+        this.a = view;
+        this.c = picVar;
         this.b = view;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        boolean z = this.a;
-        n16 n16Var = this.c;
-        if (z) {
-            n16Var.b = view.getRootView();
+        if (view.isAttachedToWindow()) {
+            view.getViewTreeObserver().addOnGlobalLayoutListener(c85Var);
+            view.addOnLayoutChangeListener(ql1Var);
         }
-        View view2 = this.b;
-        view2.getViewTreeObserver().addOnGlobalLayoutListener(n16Var.j);
-        view2.addOnLayoutChangeListener(n16Var.i);
+        view.addOnAttachStateChangeListener(new l16(this, z, view));
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        View view2 = this.b;
-        ViewTreeObserver viewTreeObserver = view2.getViewTreeObserver();
-        n16 n16Var = this.c;
-        viewTreeObserver.removeOnGlobalLayoutListener(n16Var.j);
-        view2.removeOnLayoutChangeListener(n16Var.i);
+    public final void a() {
+        if (this.e) {
+            if (this.l < ol.M(20.0f) + ol.n) {
+                return;
+            } else {
+                this.e = false;
+            }
+        }
+        pic picVar = this.c;
+        if (picVar != null) {
+            picVar.a(Integer.valueOf(this.l));
+        }
+    }
+
+    public void b(boolean z) {
+        this.d = z;
+        d();
+    }
+
+    public final boolean c() {
+        return this.l > ol.M(20.0f) + ol.n || this.e;
+    }
+
+    public final void d() {
+        int height;
+        if (this.d) {
+            return;
+        }
+        boolean z = this.f;
+        View view = this.a;
+        if (z) {
+            View view2 = this.b;
+            if (view2 != null) {
+                view = view2;
+            }
+            WeakHashMap weakHashMap = jnc.a;
+            d9d a = cnc.a(view);
+            height = a != null ? a.a.f(8).d : 0;
+            this.l = height;
+        } else {
+            Rect rect = this.h;
+            view.getWindowVisibleDisplayFrame(rect);
+            View view3 = this.b;
+            if (view3 != null) {
+                view = view3;
+            }
+            height = view.getHeight() - rect.bottom;
+            this.l = height;
+        }
+        if (this.g) {
+            height = Math.max(0, height - ol.n);
+            this.l = height;
+        }
+        boolean z2 = this.k != height;
+        this.k = height;
+        if (z2) {
+            a();
+        }
     }
 }

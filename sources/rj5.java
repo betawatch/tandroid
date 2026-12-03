@@ -1,189 +1,121 @@
 // default package
 
-import android.util.Pair;
-import java.util.List;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.text.Layout;
+import android.text.StaticLayout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class rj5 implements fa4 {
-    public final /* synthetic */ byte a;
-    public final bsa b;
-    public ha4 c;
-    public fa4 d;
-    public Pair e;
-    public final fa4 f;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class rj5 {
+    public boolean a;
+    public float b;
+    public float c;
+    public int d;
+    public StaticLayout e;
+    public Bitmap f;
+    public int g;
+    public int h;
+    public int i;
+    public long j;
+    public float k;
+    public float l;
+    public final /* synthetic */ sj5 m;
 
-    public rj5(int i, byte b) {
-        this.a = b;
-        switch (b) {
-            case 1:
-                this.b = new bsa(65496, 2, "image/jpeg");
-                this.f = (i & 1) == 0 ? new l06() : null;
-                break;
-            default:
-                this.b = new bsa(-1, -1, "image/heif");
-                this.f = (i & 1) != 0 ? null : new qj5();
-                break;
+    public rj5(sj5 sj5Var) {
+        this.m = sj5Var;
+    }
+
+    public final void a(int i, boolean z) {
+        ArrayList arrayList;
+        sj5 sj5Var = this.m;
+        ArrayList arrayList2 = sj5Var.g;
+        HashMap hashMap = sj5Var.c;
+        RectF rectF = sj5Var.d;
+        gad gadVar = Utilities.c;
+        this.j = Math.abs(gadVar.nextLong() % 2250) + 2250;
+        this.k = (Math.abs(gadVar.nextFloat()) * 0.45f) + 0.6f;
+        String str = ild.a[Math.abs(((int) gadVar.nextLong()) % 49)];
+        if (str.length() > 7) {
+            this.k *= 0.6f;
+        } else if (str.length() > 5) {
+            this.k *= 0.75f;
         }
-    }
-
-    @Override // fa4
-    public final fa4 a() {
-        byte b = this.a;
-        return this;
-    }
-
-    @Override // fa4
-    public final int b(ga4 ga4Var, t21 t21Var) {
-        byte b = this.a;
-        fa4 fa4Var = this.b;
-        fa4 fa4Var2 = this.f;
-        switch (b) {
-            case 0:
-                fa4 fa4Var3 = this.d;
-                if (fa4Var3 == null) {
-                    fa4 fa4Var4 = (qj5) fa4Var2;
-                    w2f.p(fa4Var3 == null);
-                    fa4Var4.getClass();
-                    if (fa4Var4.c(ga4Var)) {
-                        fa4Var = fa4Var4;
-                    }
-                    this.d = fa4Var;
-                    ((bd3) ga4Var).f = 0;
-                    Pair pair = this.e;
-                    if (pair != null) {
-                        fa4Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
-                        this.e = null;
-                    }
-                    fa4 fa4Var5 = this.d;
-                    ha4 ha4Var = this.c;
-                    ha4Var.getClass();
-                    fa4Var5.f(ha4Var);
-                }
-                break;
-            default:
-                fa4 fa4Var6 = this.d;
-                if (fa4Var6 == null) {
-                    fa4 fa4Var7 = (l06) fa4Var2;
-                    w2f.p(fa4Var6 == null);
-                    fa4Var7.getClass();
-                    if (fa4Var7.c(ga4Var)) {
-                        fa4Var = fa4Var7;
-                    }
-                    this.d = fa4Var;
-                    ((bd3) ga4Var).f = 0;
-                    Pair pair2 = this.e;
-                    if (pair2 != null) {
-                        fa4Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
-                        this.e = null;
-                    }
-                    fa4 fa4Var8 = this.d;
-                    ha4 ha4Var2 = this.c;
-                    ha4Var2.getClass();
-                    fa4Var8.f(ha4Var2);
-                }
-                break;
+        StaticLayout staticLayout = new StaticLayout(str, sj5Var.a, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+        this.e = staticLayout;
+        if (staticLayout.getLineCount() <= 0) {
+            this.i = 0;
+            this.h = 0;
+            this.g = 0;
+        } else {
+            this.g = (int) this.e.getLineLeft(0);
+            this.h = (int) this.e.getLineWidth(0);
+            this.i = this.e.getHeight();
         }
-        return this.d.b(ga4Var, t21Var);
-    }
-
-    @Override // fa4
-    public final boolean c(ga4 ga4Var) {
-        byte b = this.a;
-        fa4 fa4Var = this.f;
-        switch (b) {
-            case 0:
-                if (((qj5) fa4Var) != null && ave.a((bd3) ga4Var, true)) {
-                    return true;
-                }
-                bd3 bd3Var = (bd3) ga4Var;
-                bd3Var.f = 0;
-                return ave.a(bd3Var, false);
-            default:
-                l06 l06Var = (l06) fa4Var;
-                if (l06Var != null && l06Var.c(ga4Var)) {
-                    return true;
-                }
-                ((bd3) ga4Var).f = 0;
-                return this.b.c(ga4Var);
+        Bitmap bitmap = (Bitmap) hashMap.get(str);
+        this.f = bitmap;
+        if (bitmap == null) {
+            this.f = Bitmap.createBitmap(Math.max(1, this.h - Math.max(0, this.g)), Math.max(1, this.i), Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(this.f);
+            canvas.translate(-this.g, 0.0f);
+            this.e.draw(canvas);
+            hashMap.put(str, this.f);
         }
-    }
-
-    @Override // fa4
-    public final void d(long j, long j2) {
-        switch (this.a) {
-            case 0:
-                fa4 fa4Var = this.d;
-                if (fa4Var == null) {
-                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
-                    break;
+        float f = this.h / 4.0f;
+        float f2 = rectF.left + f;
+        float f3 = rectF.right - f;
+        if (i % 2 == 0) {
+            f3 = rectF.centerX() - (this.h / 2.0f);
+        } else {
+            f2 = rectF.centerX() + (this.h / 2.0f);
+        }
+        float f4 = f3 - f2;
+        float abs = Math.abs(((int) gadVar.nextLong()) % f4) + f2;
+        float abs2 = Math.abs(((int) gadVar.nextLong()) % rectF.height()) + rectF.top;
+        int i2 = 0;
+        float f5 = 0.0f;
+        while (i2 < 10) {
+            gad gadVar2 = Utilities.c;
+            float abs3 = Math.abs(((int) gadVar2.nextLong()) % f4) + f2;
+            float abs4 = Math.abs(((int) gadVar2.nextLong()) % rectF.height()) + rectF.top;
+            float f6 = 2.1474836E9f;
+            int i3 = 0;
+            while (i3 < arrayList2.size()) {
+                rj5 rj5Var = (rj5) arrayList2.get(i3);
+                if (rj5Var.a) {
+                    arrayList = arrayList2;
+                    float min = Math.min(Math.abs(((((this.k / sj5Var.b) * rj5Var.h) * 1.1f) + rj5Var.b) - abs3), Math.abs(rj5Var.b - abs3));
+                    float f7 = rj5Var.c - abs4;
+                    float f8 = (f7 * f7) + (min * min);
+                    if (f8 < f6) {
+                        f6 = f8;
+                    }
                 } else {
-                    fa4Var.d(j, j2);
-                    break;
+                    arrayList = arrayList2;
                 }
-            default:
-                fa4 fa4Var2 = this.d;
-                if (fa4Var2 == null) {
-                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
-                    break;
-                } else {
-                    fa4Var2.d(j, j2);
-                    break;
-                }
+                i3++;
+                arrayList2 = arrayList;
+            }
+            ArrayList arrayList3 = arrayList2;
+            if (f6 > f5) {
+                abs2 = abs4;
+                f5 = f6;
+                abs = abs3;
+            }
+            i2++;
+            arrayList2 = arrayList3;
         }
-    }
-
-    @Override // fa4
-    public final List e() {
-        byte b = this.a;
-        hs5 hs5Var = js5.b;
-        return te9.e;
-    }
-
-    @Override // fa4
-    public final void f(ha4 ha4Var) {
-        byte b = this.a;
-        bsa bsaVar = this.b;
-        fa4 fa4Var = this.f;
-        switch (b) {
-            case 0:
-                this.c = ha4Var;
-                if (((qj5) fa4Var) == null) {
-                    this.d = bsaVar;
-                    bsaVar.f(ha4Var);
-                    break;
-                }
-                break;
-            default:
-                this.c = ha4Var;
-                if (((l06) fa4Var) == null) {
-                    this.d = bsaVar;
-                    bsaVar.f(ha4Var);
-                    break;
-                }
-                break;
-        }
-    }
-
-    @Override // fa4
-    public final void release() {
-        byte b = this.a;
-        fa4 fa4Var = this.f;
-        switch (b) {
-            case 0:
-                qj5 qj5Var = (qj5) fa4Var;
-                if (qj5Var != null) {
-                    qj5Var.release();
-                    break;
-                }
-                break;
-            default:
-                l06 l06Var = (l06) fa4Var;
-                if (l06Var != null) {
-                    l06Var.release();
-                    break;
-                }
-                break;
-        }
+        this.b = abs;
+        this.c = abs2;
+        rectF.centerX();
+        rectF.centerY();
+        gad gadVar3 = Utilities.c;
+        this.d = (int) (((gadVar3.nextInt(50) + 50) / 100.0f) * 255.0f);
+        this.l = z ? Math.abs((gadVar3.nextFloat() % 1.0f) * 0.9f) : 0.0f;
+        this.a = true;
     }
 }

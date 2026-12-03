@@ -1,53 +1,6 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class pqe extends are {
-    public final String a;
-
-    public pqe(String str) {
-        this.a = str;
-    }
-
-    @Override // java.lang.Comparable
-    public final /* bridge */ /* synthetic */ int compareTo(Object obj) {
-        are areVar = (are) obj;
-        int zza = areVar.zza();
-        int c = are.c((byte) 96);
-        if (c != zza) {
-            return c - areVar.zza();
-        }
-        String str = ((pqe) areVar).a;
-        int length = str.length();
-        String str2 = this.a;
-        if (str2.length() == length) {
-            return str2.compareTo(str);
-        }
-        return str2.length() - str.length();
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || pqe.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((pqe) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(are.c((byte) 96)), this.a});
-    }
-
-    public final String toString() {
-        return z00.k(new StringBuilder("\""), this.a, "\"");
-    }
-
-    @Override // are
-    public final int zza() {
-        return are.c((byte) 96);
-    }
+public final class pqe extends Exception {
 }

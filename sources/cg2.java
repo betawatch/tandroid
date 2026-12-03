@@ -16,10 +16,10 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.Cells.f;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class cg2 extends lc9 {
-    public final stb c;
+public final class cg2 extends kc9 {
+    public final rtb c;
     public ArrayList d;
     public WeakReference e;
     public final int h;
@@ -30,15 +30,15 @@ public final class cg2 extends lc9 {
     public final HashMap w = new HashMap();
 
     /* JADX WARN: Multi-variable type inference failed */
-    public cg2(int i, long j, stb stbVar, int i2) {
+    public cg2(int i, long j, rtb rtbVar, int i2) {
         this.n = i2;
         this.r = j;
-        this.c = stbVar;
+        this.c = rtbVar;
         this.h = i;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
         return false;
     }
 
@@ -50,16 +50,16 @@ public final class cg2 extends lc9 {
         if (i2 >= 0) {
             g(i2);
             WeakReference weakReference = this.e;
-            xwb xwbVar = weakReference == null ? null : (xwb) weakReference.get();
-            if (xwbVar != null) {
-                xwbVar.setSelected(false);
+            wwb wwbVar = weakReference == null ? null : (wwb) weakReference.get();
+            if (wwbVar != null) {
+                wwbVar.setSelected(false);
             }
         }
         this.f = i;
         g(i);
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         ArrayList arrayList = this.d;
         if (arrayList == null) {
@@ -112,11 +112,11 @@ public final class cg2 extends lc9 {
     /* JADX WARN: Type inference failed for: r14v60 */
     /* JADX WARN: Type inference failed for: r14v61 */
     /* JADX WARN: Type inference failed for: r14v9 */
-    @Override // sc9
+    @Override // rc9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void t(pd9 pd9Var, int i) {
+    public final void t(od9 od9Var, int i) {
         boolean z;
         boolean z2;
         boolean z3;
@@ -130,8 +130,8 @@ public final class cg2 extends lc9 {
         String queryParameter;
         String queryParameter2;
         String queryParameter3;
-        xwb xwbVar = (xwb) pd9Var.a;
-        wtb i3 = ((dg2) this.d.get(i)).a.i(((dg2) this.d.get(i)).c);
+        wwb wwbVar = (wwb) od9Var.a;
+        vtb i3 = ((dg2) this.d.get(i)).a.i(((dg2) this.d.get(i)).c);
         if (i3 == null || i3.b == null || i3.U || !new File(i3.b).exists() || i3.b == null) {
             z = false;
         } else {
@@ -166,7 +166,7 @@ public final class cg2 extends lc9 {
                                             String substring = str.substring(4);
                                             Uri parse = Uri.parse(substring);
                                             i3.e = parse.getQueryParameter("slug");
-                                            i3.c = s1d.d(substring).getAbsolutePath();
+                                            i3.c = r1d.d(substring).getAbsolutePath();
                                             String queryParameter4 = parse.getQueryParameter("mode");
                                             if (queryParameter4 != null) {
                                                 try {
@@ -278,9 +278,9 @@ public final class cg2 extends lc9 {
                                             int indexOf = str.indexOf(61);
                                             bArr = bArr;
                                             if (indexOf != -1) {
-                                                int d = z6f.d(str.substring(0, indexOf));
-                                                if (d != xtb.ra && d != xtb.rb && d != xtb.Ee && d != xtb.Fe && d != xtb.Ge) {
-                                                    int i11 = xtb.He;
+                                                int d = y6f.d(str.substring(0, indexOf));
+                                                if (d != wtb.ra && d != wtb.rb && d != wtb.Ee && d != wtb.Fe && d != wtb.Ge) {
+                                                    int i11 = wtb.He;
                                                     bArr = i11;
                                                 }
                                                 String substring2 = str.substring(indexOf + 1);
@@ -296,24 +296,24 @@ public final class cg2 extends lc9 {
                                                         } catch (Exception unused3) {
                                                             i2 = Utilities.z(substring2).intValue();
                                                         }
-                                                        if (d != xtb.ra) {
+                                                        if (d != wtb.ra) {
                                                             i3.R = i2;
                                                             bArr = z6;
-                                                        } else if (d == xtb.rb) {
+                                                        } else if (d == wtb.rb) {
                                                             i3.S = i2;
                                                             bArr = z6;
-                                                        } else if (d == xtb.Ee) {
+                                                        } else if (d == wtb.Ee) {
                                                             i3.M = i2;
                                                             bArr = z6;
-                                                        } else if (d == xtb.Fe) {
+                                                        } else if (d == wtb.Fe) {
                                                             i3.N = i2;
                                                             bArr = z6;
-                                                        } else if (d == xtb.Ge) {
+                                                        } else if (d == wtb.Ge) {
                                                             i3.O = i2;
                                                             bArr = z6;
                                                         } else {
                                                             bArr = z6;
-                                                            if (d == xtb.He) {
+                                                            if (d == wtb.He) {
                                                                 i3.P = i2;
                                                                 bArr = z6;
                                                             }
@@ -324,7 +324,7 @@ public final class cg2 extends lc9 {
                                                 }
                                                 i2 = Utilities.z(substring2).intValue();
                                                 z6 = z5;
-                                                if (d != xtb.ra) {
+                                                if (d != wtb.ra) {
                                                 }
                                             }
                                         } catch (Throwable th6) {
@@ -364,24 +364,24 @@ public final class cg2 extends lc9 {
                             }
                         } catch (Throwable th8) {
                             th = th8;
-                            ve4.g(th, true);
+                            ue4.g(th, true);
                             z3 = z2;
                             if (i3.c != null) {
                             }
                             i3.U = true;
                             z = z3;
                             dg2 dg2Var = (dg2) this.d.get(i);
-                            dg2 dg2Var2 = xwbVar.H;
+                            dg2 dg2Var2 = wwbVar.H;
                             if (dg2Var2 == null) {
                             }
-                            xwbVar.setFocusable(true);
-                            xwbVar.setEnabled(true);
-                            vub.h(xtb.i5, null, xwbVar);
-                            xwbVar.g(dg2Var, this.r, r5);
+                            wwbVar.setFocusable(true);
+                            wwbVar.setEnabled(true);
+                            uub.h(wtb.i5, null, wwbVar);
+                            wwbVar.g(dg2Var, this.r, r5);
                             boolean z8 = z;
                             if (i == this.f) {
                             }
-                            xwbVar.h(z8, r5);
+                            wwbVar.h(z8, r5);
                             if (i != this.f) {
                             }
                         }
@@ -414,25 +414,25 @@ public final class cg2 extends lc9 {
             }
         }
         dg2 dg2Var3 = (dg2) this.d.get(i);
-        dg2 dg2Var22 = xwbVar.H;
-        boolean z9 = (dg2Var22 == null && avb.a(dg2Var22.a.c, dg2Var3.a.c) && !rl3.E4 && xwbVar.W == dg2Var3.c) ? true : z ? 1 : 0;
-        xwbVar.setFocusable(true);
-        xwbVar.setEnabled(true);
-        vub.h(xtb.i5, null, xwbVar);
-        xwbVar.g(dg2Var3, this.r, z9);
+        dg2 dg2Var22 = wwbVar.H;
+        boolean z9 = (dg2Var22 == null && zub.a(dg2Var22.a.c, dg2Var3.a.c) && !rl3.E4 && wwbVar.W == dg2Var3.c) ? true : z ? 1 : 0;
+        wwbVar.setFocusable(true);
+        wwbVar.setEnabled(true);
+        uub.h(wtb.i5, null, wwbVar);
+        wwbVar.g(dg2Var3, this.r, z9);
         boolean z82 = z;
         if (i == this.f) {
             z82 = true;
         }
-        xwbVar.h(z82, z9);
+        wwbVar.h(z82, z9);
         if (i != this.f) {
-            this.e = new WeakReference(xwbVar);
+            this.e = new WeakReference(wwbVar);
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         Context context = viewGroup.getContext();
-        return new wb9(new xwb(this.h, this.n ? 1 : 0, this.c, context));
+        return new vb9(new wwb(this.h, this.n ? 1 : 0, this.c, context));
     }
 }

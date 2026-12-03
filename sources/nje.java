@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nje implements xv7 {
+public final class nje implements wv7 {
     public static final nje a = new nje();
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)));
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)));
     }
 
     @Override // o54

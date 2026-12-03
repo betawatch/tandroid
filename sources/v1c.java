@@ -1,44 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum v1c extends q2c {
+public enum v1c extends p2c {
     public v1c() {
-        super("BeforeDoctypeName", 51);
+        super("DoctypeName", 52);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        rzb rzbVar = a0cVar.m;
-        boolean o = jl1Var.o();
-        w1c w1cVar = q2c.q0;
-        if (o) {
-            rzbVar.s();
-            a0cVar.c = w1cVar;
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        qzb qzbVar = zzbVar.m;
+        if (jl1Var.o()) {
+            qzbVar.e.append(jl1Var.e());
             return;
         }
         char d = jl1Var.d();
         if (d == 0) {
-            a0cVar.m(this);
-            rzbVar.s();
-            rzbVar.e.append((char) 65533);
-            a0cVar.c = w1cVar;
+            zzbVar.m(this);
+            qzbVar.e.append((char) 65533);
             return;
         }
         if (d != ' ') {
-            if (d == 65535) {
-                a0cVar.l(this);
-                rzbVar.s();
-                a0cVar.j();
-                a0cVar.c = q2c.a;
+            k0c k0cVar = p2c.a;
+            if (d == '>') {
+                zzbVar.j();
+                zzbVar.c = k0cVar;
+                return;
+            } else if (d == 65535) {
+                zzbVar.l(this);
+                zzbVar.j();
+                zzbVar.c = k0cVar;
+                return;
+            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
+                qzbVar.e.append(d);
                 return;
             }
-            if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                return;
-            }
-            rzbVar.s();
-            rzbVar.e.append(d);
-            a0cVar.c = w1cVar;
         }
+        zzbVar.c = p2c.r0;
     }
 }

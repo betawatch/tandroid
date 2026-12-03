@@ -1,7 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public interface hkb {
-    public static final yt8 A = new yt8((byte) 21);
+public final class hkb implements Comparable {
+    public final long a;
+    public final byte[] b;
+
+    public hkb(long j, byte[] bArr) {
+        this.a = j;
+        this.b = bArr;
+    }
+
+    @Override // java.lang.Comparable
+    public final int compareTo(Object obj) {
+        return Long.compare(this.a, ((hkb) obj).a);
+    }
 }

@@ -5,47 +5,47 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class jh0 extends FrameLayout implements uz7 {
-    public final stb a;
-    public final mc9 b;
-    public final v86 c;
+public abstract class jh0 extends FrameLayout implements tz7 {
+    public final rtb a;
+    public final lc9 b;
+    public final u86 c;
 
-    public jh0(Context context, stb stbVar) {
+    public jh0(Context context, rtb rtbVar) {
         super(context);
-        this.a = stbVar;
-        mc9 mc9Var = new mc9(context, stbVar);
-        this.b = mc9Var;
-        mc9Var.setNestedScrollingEnabled(true);
-        mc9Var.setAdapter(a());
-        v86 v86Var = new v86(1, false);
-        this.c = v86Var;
-        mc9Var.setLayoutManager(v86Var);
-        mc9Var.setClipToPadding(false);
-        addView(mc9Var, tye.c(-1.0f, -1));
+        this.a = rtbVar;
+        lc9 lc9Var = new lc9(context, rtbVar);
+        this.b = lc9Var;
+        lc9Var.setNestedScrollingEnabled(true);
+        lc9Var.setAdapter(a());
+        u86 u86Var = new u86(1, false);
+        this.c = u86Var;
+        lc9Var.setLayoutManager(u86Var);
+        lc9Var.setClipToPadding(false);
+        addView(lc9Var, sye.c(-1.0f, -1));
     }
 
-    public sc9 a() {
+    public rc9 a() {
         return new ly0(this, (byte) 2);
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        Paint U0 = xtb.U0("paintDivider", this.a);
+        Paint U0 = wtb.U0("paintDivider", this.a);
         if (U0 == null) {
-            U0 = xtb.j0;
+            U0 = wtb.j0;
         }
         canvas.drawLine(0.0f, getMeasuredHeight() - 1, getMeasuredWidth(), getMeasuredHeight() - 1, U0);
     }
 
-    @Override // uz7
+    @Override // tz7
     public void setOffset(float f) {
         if (Math.abs(f / getMeasuredWidth()) == 1.0f) {
-            mc9 mc9Var = this.b;
-            if (mc9Var.L(0) == null || mc9Var.L(0).a.getTop() != mc9Var.getPaddingTop()) {
-                mc9Var.z0(0);
+            lc9 lc9Var = this.b;
+            if (lc9Var.L(0) == null || lc9Var.L(0).a.getTop() != lc9Var.getPaddingTop()) {
+                lc9Var.z0(0);
             }
         }
     }

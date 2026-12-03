@@ -1,49 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum r1c extends q2c {
+public enum r1c extends p2c {
     public r1c() {
-        super("CommentEnd", 48);
+        super("CharacterReferenceInRcdata", 3);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        qzb qzbVar = a0cVar.n;
-        char d = jl1Var.d();
-        p1c p1cVar = q2c.k0;
-        if (d == 0) {
-            a0cVar.m(this);
-            StringBuilder sb = qzbVar.e;
-            sb.append("--");
-            sb.append((char) 65533);
-            a0cVar.c = p1cVar;
-            return;
-        }
-        if (d == '!') {
-            a0cVar.m(this);
-            a0cVar.c = q2c.n0;
-            return;
-        }
-        if (d == '-') {
-            a0cVar.m(this);
-            qzbVar.e.append('-');
-            return;
-        }
-        l0c l0cVar = q2c.a;
-        if (d == '>') {
-            a0cVar.i();
-            a0cVar.c = l0cVar;
-        } else if (d == 65535) {
-            a0cVar.l(this);
-            a0cVar.i();
-            a0cVar.c = l0cVar;
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        int[] c = zzbVar.c(null, false);
+        if (c == null) {
+            zzbVar.f('&');
         } else {
-            a0cVar.m(this);
-            StringBuilder sb2 = qzbVar.e;
-            sb2.append("--");
-            sb2.append(d);
-            a0cVar.c = p1cVar;
+            zzbVar.h(new String(c, 0, c.length));
         }
+        zzbVar.c = p2c.c;
     }
 }

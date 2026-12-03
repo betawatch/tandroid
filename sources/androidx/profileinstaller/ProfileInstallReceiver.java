@@ -10,7 +10,7 @@ import android.os.Process;
 import android.util.Log;
 import java.io.File;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class ProfileInstallReceiver extends BroadcastReceiver {
     @Override // android.content.BroadcastReceiver
@@ -19,7 +19,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
         if (intent != null) {
             String action = intent.getAction();
             if ("androidx.profileinstaller.action.INSTALL_PROFILE".equals(action)) {
-                und.b(context, new pc((byte) 1), new zo3(this, (byte) 27), true);
+                tnd.b(context, new pc((byte) 1), new zo3(this, (byte) 27), true);
                 return;
             }
             if ("androidx.profileinstaller.action.SKIP_FILE".equals(action)) {
@@ -37,7 +37,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                     }
                     zo3 zo3Var = new zo3(this, (byte) 27);
                     try {
-                        und.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
+                        tnd.a(context.getPackageManager().getPackageInfo(context.getApplicationContext().getPackageName(), 0), context.getFilesDir());
                         zo3Var.i(10, null);
                         return;
                     } catch (PackageManager.NameNotFoundException e) {
@@ -67,7 +67,7 @@ public class ProfileInstallReceiver extends BroadcastReceiver {
                 zo3Var3.i(16, null);
                 return;
             }
-            if (ozd.a(Build.VERSION.SDK_INT >= 24 ? ii0.h(context) : context.getCodeCacheDir())) {
+            if (nzd.a(Build.VERSION.SDK_INT >= 24 ? ii0.h(context) : context.getCodeCacheDir())) {
                 zo3Var3.i(14, null);
             } else {
                 zo3Var3.i(15, null);

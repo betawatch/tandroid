@@ -1,160 +1,189 @@
 // default package
 
+import android.util.Pair;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qj5 implements fa4 {
-    public ha4 b;
-    public bd3 c;
-    public oi2 d;
-    public bm7 e;
-    public int g;
-    public long h;
-    public int i;
-    public final d38 a = new d38(16);
-    public long j = -1;
-    public byte f = 0;
+public final class qj5 implements ea4 {
+    public final /* synthetic */ byte a;
+    public final asa b;
+    public ga4 c;
+    public ea4 d;
+    public Pair e;
+    public final ea4 f;
 
-    @Override // fa4
-    public final int b(ga4 ga4Var, t21 t21Var) {
-        while (true) {
-            byte b = this.f;
-            if (b == 0) {
-                int i = this.i;
-                d38 d38Var = this.a;
-                if (i == 0) {
-                    if (!((bd3) ga4Var).c(d38Var.a, 0, 8, true)) {
-                        ha4 ha4Var = this.b;
-                        ha4Var.getClass();
-                        ha4Var.B();
-                        this.b.m0(new nd0(-9223372036854775807L));
-                        this.f = (byte) 4;
-                        return -1;
-                    }
-                    this.i = 8;
-                    d38Var.N(0);
-                    this.h = d38Var.C();
-                    this.g = d38Var.m();
-                }
-                long j = this.h;
-                if (j == 1) {
-                    ((bd3) ga4Var).c(d38Var.a, 8, 8, false);
-                    this.i += 8;
-                    j = d38Var.G();
-                    this.h = j;
-                }
-                if (this.g == 1836086884) {
-                    long j2 = ((bd3) ga4Var).d;
-                    this.j = j2;
-                    long j3 = this.i;
-                    ql7 ql7Var = new ql7(0L, j2 - j3, -9223372036854775807L, j2, j - j3);
-                    ha4 ha4Var2 = this.b;
-                    ha4Var2.getClass();
-                    v7c e0 = ha4Var2.e0(1024, 4);
-                    cr4 cr4Var = new cr4();
-                    cr4Var.r = jk7.n("image/heic");
-                    cr4Var.l = new ak7(ql7Var);
-                    utb.v(cr4Var, e0);
-                    this.f = (byte) 2;
-                } else {
-                    this.f = (byte) 1;
-                }
-            } else if (b == 1) {
-                ((bd3) ga4Var).l((int) (this.h - this.i), false);
-                this.i = 0;
-                this.f = (byte) 0;
-            } else {
-                if (b != 2) {
-                    if (b != 3) {
-                        if (b == 4) {
-                            return -1;
-                        }
-                        knb.c();
-                        return 0;
-                    }
-                    if (this.d == null || ga4Var != this.c) {
-                        bd3 bd3Var = (bd3) ga4Var;
-                        this.c = bd3Var;
-                        this.d = new oi2(bd3Var, this.j);
-                    }
-                    bm7 bm7Var = this.e;
-                    bm7Var.getClass();
-                    int b2 = bm7Var.b(this.d, t21Var);
-                    if (b2 == 1) {
-                        t21Var.a += this.j;
-                    }
-                    return b2;
-                }
-                if (this.e == null) {
-                    this.e = new bm7(mkb.B, 8);
-                }
-                oi2 oi2Var = new oi2((bd3) ga4Var, this.j);
-                this.d = oi2Var;
-                if (this.e.c(oi2Var)) {
-                    bm7 bm7Var2 = this.e;
-                    long j4 = this.j;
-                    ha4 ha4Var3 = this.b;
-                    ha4Var3.getClass();
-                    bm7Var2.f(new oi2(j4, ha4Var3, (byte) 8));
-                    this.f = (byte) 3;
-                } else {
-                    ha4 ha4Var4 = this.b;
-                    ha4Var4.getClass();
-                    ha4Var4.B();
-                    this.b.m0(new nd0(-9223372036854775807L));
-                    this.f = (byte) 4;
-                }
-            }
+    public qj5(int i, byte b) {
+        this.a = b;
+        switch (b) {
+            case 1:
+                this.b = new asa(65496, 2, "image/jpeg");
+                this.f = (i & 1) == 0 ? new k06() : null;
+                break;
+            default:
+                this.b = new asa(-1, -1, "image/heif");
+                this.f = (i & 1) != 0 ? null : new pj5();
+                break;
         }
     }
 
-    @Override // fa4
-    public final boolean c(ga4 ga4Var) {
-        return ave.a((bd3) ga4Var, true);
-    }
-
-    @Override // fa4
-    public final void d(long j, long j2) {
-        if (j != 0) {
-            if (this.f == 3) {
-                bm7 bm7Var = this.e;
-                bm7Var.getClass();
-                bm7Var.d(j, j2);
-                return;
-            }
-            return;
-        }
-        this.f = (byte) 0;
-        this.i = 0;
-        this.j = -1L;
-        if (this.e != null) {
-            this.e = null;
-        }
-    }
-
-    @Override // fa4
-    public final List e() {
-        hs5 hs5Var = js5.b;
-        return te9.e;
-    }
-
-    @Override // fa4
-    public final void f(ha4 ha4Var) {
-        this.b = ha4Var;
-    }
-
-    @Override // fa4
-    public final void release() {
-        bm7 bm7Var = this.e;
-        if (bm7Var != null) {
-            bm7Var.getClass();
-            this.e = null;
-        }
-    }
-
-    @Override // fa4
-    public final fa4 a() {
+    @Override // ea4
+    public final ea4 a() {
+        byte b = this.a;
         return this;
+    }
+
+    @Override // ea4
+    public final int b(fa4 fa4Var, t21 t21Var) {
+        byte b = this.a;
+        ea4 ea4Var = this.b;
+        ea4 ea4Var2 = this.f;
+        switch (b) {
+            case 0:
+                ea4 ea4Var3 = this.d;
+                if (ea4Var3 == null) {
+                    ea4 ea4Var4 = (pj5) ea4Var2;
+                    v2f.p(ea4Var3 == null);
+                    ea4Var4.getClass();
+                    if (ea4Var4.c(fa4Var)) {
+                        ea4Var = ea4Var4;
+                    }
+                    this.d = ea4Var;
+                    ((bd3) fa4Var).f = 0;
+                    Pair pair = this.e;
+                    if (pair != null) {
+                        ea4Var.d(((Long) pair.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    ea4 ea4Var5 = this.d;
+                    ga4 ga4Var = this.c;
+                    ga4Var.getClass();
+                    ea4Var5.f(ga4Var);
+                }
+                break;
+            default:
+                ea4 ea4Var6 = this.d;
+                if (ea4Var6 == null) {
+                    ea4 ea4Var7 = (k06) ea4Var2;
+                    v2f.p(ea4Var6 == null);
+                    ea4Var7.getClass();
+                    if (ea4Var7.c(fa4Var)) {
+                        ea4Var = ea4Var7;
+                    }
+                    this.d = ea4Var;
+                    ((bd3) fa4Var).f = 0;
+                    Pair pair2 = this.e;
+                    if (pair2 != null) {
+                        ea4Var.d(((Long) pair2.first).longValue(), ((Long) this.e.second).longValue());
+                        this.e = null;
+                    }
+                    ea4 ea4Var8 = this.d;
+                    ga4 ga4Var2 = this.c;
+                    ga4Var2.getClass();
+                    ea4Var8.f(ga4Var2);
+                }
+                break;
+        }
+        return this.d.b(fa4Var, t21Var);
+    }
+
+    @Override // ea4
+    public final boolean c(fa4 fa4Var) {
+        byte b = this.a;
+        ea4 ea4Var = this.f;
+        switch (b) {
+            case 0:
+                if (((pj5) ea4Var) != null && zue.a((bd3) fa4Var, true)) {
+                    return true;
+                }
+                bd3 bd3Var = (bd3) fa4Var;
+                bd3Var.f = 0;
+                return zue.a(bd3Var, false);
+            default:
+                k06 k06Var = (k06) ea4Var;
+                if (k06Var != null && k06Var.c(fa4Var)) {
+                    return true;
+                }
+                ((bd3) fa4Var).f = 0;
+                return this.b.c(fa4Var);
+        }
+    }
+
+    @Override // ea4
+    public final void d(long j, long j2) {
+        switch (this.a) {
+            case 0:
+                ea4 ea4Var = this.d;
+                if (ea4Var == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    ea4Var.d(j, j2);
+                    break;
+                }
+            default:
+                ea4 ea4Var2 = this.d;
+                if (ea4Var2 == null) {
+                    this.e = Pair.create(Long.valueOf(j), Long.valueOf(j2));
+                    break;
+                } else {
+                    ea4Var2.d(j, j2);
+                    break;
+                }
+        }
+    }
+
+    @Override // ea4
+    public final List e() {
+        byte b = this.a;
+        gs5 gs5Var = is5.b;
+        return se9.e;
+    }
+
+    @Override // ea4
+    public final void f(ga4 ga4Var) {
+        byte b = this.a;
+        asa asaVar = this.b;
+        ea4 ea4Var = this.f;
+        switch (b) {
+            case 0:
+                this.c = ga4Var;
+                if (((pj5) ea4Var) == null) {
+                    this.d = asaVar;
+                    asaVar.f(ga4Var);
+                    break;
+                }
+                break;
+            default:
+                this.c = ga4Var;
+                if (((k06) ea4Var) == null) {
+                    this.d = asaVar;
+                    asaVar.f(ga4Var);
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // ea4
+    public final void release() {
+        byte b = this.a;
+        ea4 ea4Var = this.f;
+        switch (b) {
+            case 0:
+                pj5 pj5Var = (pj5) ea4Var;
+                if (pj5Var != null) {
+                    pj5Var.release();
+                    break;
+                }
+                break;
+            default:
+                k06 k06Var = (k06) ea4Var;
+                if (k06Var != null) {
+                    k06Var.release();
+                    break;
+                }
+                break;
+        }
     }
 }

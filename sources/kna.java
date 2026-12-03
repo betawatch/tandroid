@@ -1,82 +1,47 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kna implements b1a, kn6 {
-    public final /* synthetic */ mna a;
+public final /* synthetic */ class kna implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lna b;
+    public final /* synthetic */ String c;
 
-    public /* synthetic */ kna(mna mnaVar) {
-        this.a = mnaVar;
+    public /* synthetic */ kna(lna lnaVar, String str, byte b) {
+        this.a = b;
+        this.b = lnaVar;
+        this.c = str;
     }
 
-    @Override // b1a
-    public final boolean C1(int i) {
-        return true;
-    }
-
-    @Override // b1a
-    public final am6 D0() {
-        return null;
-    }
-
-    @Override // kn6
-    public final boolean a(ln6 ln6Var, boolean z) {
-        int intValue = ((Integer) ln6Var.getTag()).intValue();
-        mna mnaVar = this.a;
-        TLObject E = mnaVar.E(intValue);
-        if (!(E instanceof TLRPC.ChannelParticipant)) {
-            return false;
-        }
-        TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) E;
-        TLRPC.TL_chatChannelParticipant tL_chatChannelParticipant = new TLRPC.TL_chatChannelParticipant();
-        tL_chatChannelParticipant.channelParticipant = channelParticipant;
-        tL_chatChannelParticipant.user_id = t87.B1(channelParticipant.peer);
-        tL_chatChannelParticipant.inviter_id = channelParticipant.inviter_id;
-        tL_chatChannelParticipant.date = channelParticipant.date;
-        return mnaVar.s.G1.g(tL_chatChannelParticipant, true, !z, ln6Var);
-    }
-
-    @Override // b1a
-    public final am6 a1() {
-        return null;
-    }
-
-    @Override // b1a
-    public final void o(int i) {
-        mna mnaVar = this.a;
-        mnaVar.f();
-        if (i != 1) {
-            return;
-        }
-        int i2 = mnaVar.r - 1;
-        mnaVar.r = i2;
-        if (i2 != 0) {
-            return;
-        }
-        int i3 = 0;
-        while (true) {
-            uoa uoaVar = mnaVar.s;
-            ona[] onaVarArr = uoaVar.n0;
-            if (i3 >= onaVarArr.length) {
-                return;
-            }
-            ona onaVar = onaVarArr[i3];
-            if (onaVar.F == 7) {
-                if (mnaVar.h == 0) {
-                    onaVar.w.e(false, true);
-                } else {
-                    uoaVar.i(onaVar.h, 0, null);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = 1;
+        switch (this.a) {
+            case 0:
+                lna lnaVar = this.b;
+                String str = this.c;
+                lnaVar.getClass();
+                ol.d3(new kna(lnaVar, str, b));
+                break;
+            default:
+                lna lnaVar2 = this.b;
+                String str2 = this.c;
+                ArrayList arrayList = null;
+                lnaVar2.f = null;
+                if (!ne2.T(lnaVar2.n) && lnaVar2.s.g1 != null) {
+                    arrayList = new ArrayList(lnaVar2.s.g1.participants.participants);
                 }
-            }
-            i3++;
+                lnaVar2.r = 2;
+                if (arrayList != null) {
+                    Utilities.g.c(new hs9(lnaVar2, str2, arrayList, (byte) 22));
+                } else {
+                    lnaVar2.r = 1;
+                }
+                lnaVar2.e.g(str2, false, false, true, false, ne2.T(lnaVar2.n) ? lnaVar2.n.id : 0L, false, 2, 1);
+                break;
         }
-    }
-
-    @Override // b1a
-    public final void X1(ArrayList arrayList) {
     }
 }

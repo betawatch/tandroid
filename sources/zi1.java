@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zi1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -18,12 +18,12 @@ public final /* synthetic */ class zi1 implements Runnable {
     public final /* synthetic */ TLRPC.PhotoSize f;
     public final /* synthetic */ double h;
     public final /* synthetic */ String n;
-    public final /* synthetic */ sr5 r;
+    public final /* synthetic */ rr5 r;
 
     /* JADX WARN: Multi-variable type inference failed */
     public /* synthetic */ zi1(e eVar, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, String str, double d, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, byte b) {
         this.a = b;
-        this.r = (sr5) eVar;
+        this.r = (rr5) eVar;
         this.c = inputFile;
         this.d = inputFile2;
         this.e = videoSize;
@@ -44,10 +44,10 @@ public final /* synthetic */ class zi1 implements Runnable {
         TLRPC.PhotoSize photoSize = this.f;
         TLRPC.PhotoSize photoSize2 = this.b;
         byte b2 = 1;
-        sr5 sr5Var = this.r;
+        rr5 rr5Var = this.r;
         switch (b) {
             case 0:
-                hj1 hj1Var = (hj1) sr5Var;
+                hj1 hj1Var = (hj1) rr5Var;
                 if (inputFile2 != null || inputFile != null) {
                     hj1Var.n0 = inputFile2;
                     hj1Var.o0 = inputFile;
@@ -61,7 +61,7 @@ public final /* synthetic */ class zi1 implements Runnable {
                                 pdVar.dismiss();
                                 hj1Var.w0 = null;
                             } catch (Exception e) {
-                                ve4.g(e, true);
+                                ue4.g(e, true);
                             }
                         }
                         hj1Var.m0(false);
@@ -75,12 +75,12 @@ public final /* synthetic */ class zi1 implements Runnable {
                     TLRPC.FileLocation fileLocation = photoSize2.location;
                     hj1Var.E = fileLocation;
                     hj1Var.F = photoSize.location;
-                    hj1Var.f.n(dr5.e(fileLocation), "50_50", hj1Var.w, null);
+                    hj1Var.f.n(cr5.e(fileLocation), "50_50", hj1Var.w, null);
                     hj1Var.j0(true, false);
                     break;
                 }
             case 1:
-                ua2 ua2Var = (ua2) sr5Var;
+                ua2 ua2Var = (ua2) rr5Var;
                 TLRPC.FileLocation fileLocation2 = photoSize2.location;
                 ua2Var.v0 = fileLocation2;
                 TLRPC.InputFile inputFile3 = this.c;
@@ -128,7 +128,7 @@ public final /* synthetic */ class zi1 implements Runnable {
                                 ua2Var.b = null;
                             }
                         } catch (Exception e2) {
-                            ve4.g(e2, true);
+                            ue4.g(e2, true);
                         }
                         ua2Var.O0 = false;
                         ua2Var.a.performClick();
@@ -137,16 +137,16 @@ public final /* synthetic */ class zi1 implements Runnable {
                     break;
                 } else {
                     jc0 jc0Var = ua2Var.e;
-                    dr5 e3 = dr5.e(fileLocation2);
+                    cr5 e3 = cr5.e(fileLocation2);
                     oc0 oc0Var = ua2Var.r;
                     Object obj = ua2Var.D0;
                     if (obj == null) {
                         obj = ua2Var.x0;
                     }
                     jc0Var.n(e3, "50_50", oc0Var, obj);
-                    ua2Var.c0.o(R.drawable.msg_addphoto, pf6.M0(2131752170, "ChatSetNewPhoto"), true);
+                    ua2Var.c0.o(R.drawable.msg_addphoto, of6.M0(2131752170, "ChatSetNewPhoto"), true);
                     if (ua2Var.S0 == null) {
-                        ua2Var.S0 = new l79(R.raw.camera_outline, ol.M(50.0f), ol.M(50.0f), false, null);
+                        ua2Var.S0 = new k79(R.raw.camera_outline, ol.M(50.0f), ol.M(50.0f), false, null);
                     }
                     ua2Var.c0.e.setTranslationX(-ol.M(8.0f));
                     ua2Var.c0.e.setAnimation(ua2Var.S0);
@@ -155,14 +155,14 @@ public final /* synthetic */ class zi1 implements Runnable {
                 }
                 break;
             case 2:
-                np2 np2Var = (np2) sr5Var;
+                np2 np2Var = (np2) rr5Var;
                 TLRPC.FileLocation fileLocation3 = photoSize2.location;
                 np2Var.H = fileLocation3;
                 TLRPC.InputFile inputFile5 = this.c;
                 TLRPC.InputFile inputFile6 = this.d;
                 TLRPC.VideoSize videoSize3 = this.e;
                 if (inputFile5 == null && inputFile6 == null && videoSize3 == null) {
-                    np2Var.x.n(dr5.e(fileLocation3), "50_50", np2Var.F, np2Var.J);
+                    np2Var.x.n(cr5.e(fileLocation3), "50_50", np2Var.F, np2Var.J);
                     np2Var.f0(true, false);
                 } else {
                     np2Var.getMessagesController().z(np2Var.c, null, inputFile5, inputFile6, videoSize3, this.h, this.n, photoSize2.location, photoSize.location, null);
@@ -171,10 +171,10 @@ public final /* synthetic */ class zi1 implements Runnable {
                 np2Var.e.g3.O(true);
                 break;
             case 3:
-                oc5 oc5Var = (oc5) sr5Var;
-                long j2 = oc5Var.e;
-                ed5 ed5Var = oc5Var.f;
-                k5 k5Var = ed5Var.j1;
+                nc5 nc5Var = (nc5) rr5Var;
+                long j2 = nc5Var.e;
+                dd5 dd5Var = nc5Var.f;
+                k5 k5Var = dd5Var.j1;
                 TLRPC.InputFile inputFile7 = this.c;
                 TLRPC.InputFile inputFile8 = this.d;
                 TLRPC.VideoSize videoSize4 = this.e;
@@ -182,7 +182,7 @@ public final /* synthetic */ class zi1 implements Runnable {
                     double d3 = this.h;
                     String str2 = this.n;
                     if (j2 <= 0) {
-                        zg7.s1(k5Var.a).z(-j2, null, inputFile7, inputFile8, videoSize4, d3, str2, photoSize2.location, photoSize.location, new vl4(oc5Var, (byte) 29));
+                        yg7.s1(k5Var.a).z(-j2, null, inputFile7, inputFile8, videoSize4, d3, str2, photoSize2.location, photoSize.location, new ul4(nc5Var, (byte) 29));
                         break;
                     } else {
                         TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto2 = new TLRPC.TL_photos_uploadProfilePhoto();
@@ -200,47 +200,47 @@ public final /* synthetic */ class zi1 implements Runnable {
                             tL_photos_uploadProfilePhoto2.video_emoji_markup = videoSize4;
                             tL_photos_uploadProfilePhoto2.flags |= 16;
                         }
-                        ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_photos_uploadProfilePhoto2, new py3(oc5Var, str2, (byte) 9));
+                        ConnectionsManager.getInstance(k5Var.a).sendRequest(tL_photos_uploadProfilePhoto2, new py3(nc5Var, str2, (byte) 9));
                         break;
                     }
                 } else {
-                    oc5Var.c = photoSize2.location;
+                    nc5Var.c = photoSize2.location;
                     TLRPC.FileLocation fileLocation4 = photoSize.location;
-                    oc5Var.b = fileLocation4;
-                    dr5 e4 = dr5.e(fileLocation4);
-                    oc5Var.d = e4;
-                    ed5Var.h1.A(e4, dr5.e(oc5Var.c));
-                    ol.W3(ed5Var.F1);
+                    nc5Var.b = fileLocation4;
+                    cr5 e4 = cr5.e(fileLocation4);
+                    nc5Var.d = e4;
+                    dd5Var.h1.A(e4, cr5.e(nc5Var.c));
+                    ol.W3(dd5Var.F1);
                     break;
                 }
             case 4:
-                sg5 sg5Var = (sg5) sr5Var;
+                rg5 rg5Var = (rg5) rr5Var;
                 if (inputFile2 != null || inputFile != null || videoSize != null) {
-                    sg5Var.G = inputFile2;
-                    sg5Var.H = inputFile;
-                    sg5Var.I = videoSize;
-                    sg5Var.J = str;
-                    sg5Var.K = d;
-                    if (sg5Var.M) {
-                        sg5Var.getMessagesController().S(sg5Var.c.getText().toString(), sg5Var.L, null, sg5Var.Q, sg5Var.T, sg5Var.V, sg5Var.U, sg5Var.X, sg5Var);
+                    rg5Var.G = inputFile2;
+                    rg5Var.H = inputFile;
+                    rg5Var.I = videoSize;
+                    rg5Var.J = str;
+                    rg5Var.K = d;
+                    if (rg5Var.M) {
+                        rg5Var.getMessagesController().S(rg5Var.c.getText().toString(), rg5Var.L, null, rg5Var.Q, rg5Var.T, rg5Var.V, rg5Var.U, rg5Var.X, rg5Var);
                     }
-                    sg5Var.e0(false, true);
-                    sg5Var.f.setImageDrawable(null);
+                    rg5Var.e0(false, true);
+                    rg5Var.f.setImageDrawable(null);
                     break;
                 } else {
                     TLRPC.FileLocation fileLocation5 = photoSize2.location;
-                    sg5Var.E = fileLocation5;
-                    sg5Var.F = photoSize.location;
-                    sg5Var.d.n(dr5.e(fileLocation5), "50_50", sg5Var.r, null);
-                    sg5Var.e0(true, false);
+                    rg5Var.E = fileLocation5;
+                    rg5Var.F = photoSize.location;
+                    rg5Var.d.n(cr5.e(fileLocation5), "50_50", rg5Var.r, null);
+                    rg5Var.e0(true, false);
                     break;
                 }
             case 5:
                 RectF rectF = ProfileActivity.Z6;
-                ((ProfileActivity) sr5Var).C2(this.c, this.d, this.e, this.h, this.n, this.b, this.f);
+                ((ProfileActivity) rr5Var).C2(this.c, this.d, this.e, this.h, this.n, this.b, this.f);
                 break;
             default:
-                ((gha) sr5Var).f0(this.c, this.d, this.e, this.h, this.n, this.b, this.f);
+                ((fha) rr5Var).f0(this.c, this.d, this.e, this.h, this.n, this.b, this.f);
                 break;
         }
     }
@@ -257,9 +257,9 @@ public final /* synthetic */ class zi1 implements Runnable {
         this.f = photoSize2;
     }
 
-    public /* synthetic */ zi1(sr5 sr5Var, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, byte b) {
+    public /* synthetic */ zi1(rr5 rr5Var, TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, TLRPC.VideoSize videoSize, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, byte b) {
         this.a = b;
-        this.r = sr5Var;
+        this.r = rr5Var;
         this.c = inputFile;
         this.d = inputFile2;
         this.e = videoSize;

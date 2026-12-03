@@ -1,42 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.TaskCompletionSource;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lnd implements ph1 {
-    public final ckd a;
-
-    public lnd(ckd ckdVar) {
-        this.a = ckdVar;
-    }
-
-    @Override // ph1
-    public final void a(zpd zpdVar) {
-        v2f.i(zpdVar, "channel must not be null");
-    }
-
-    @Override // ph1
-    public final void b(zpd zpdVar) {
-        v2f.i(zpdVar, "channel must not be null");
-    }
-
-    @Override // ph1
-    public final void c(zpd zpdVar) {
-        v2f.i(zpdVar, "channel must not be null");
-    }
-
-    @Override // ph1
-    public final void d(zpd zpdVar) {
-        v2f.i(zpdVar, "channel must not be null");
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        return obj != null && lnd.class == obj.getClass() && this.a == ((lnd) obj).a;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
+public abstract class lnd {
+    public static Task a(BasePendingResult basePendingResult, rb8 rb8Var) {
+        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
+        basePendingResult.b(new oed(basePendingResult, taskCompletionSource, rb8Var));
+        return taskCompletionSource.getTask();
     }
 }

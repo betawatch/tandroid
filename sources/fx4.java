@@ -1,25 +1,7 @@
 // default package
 
-import java.lang.ref.WeakReference;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class fx4 implements hx4 {
-    public final /* synthetic */ WeakReference a;
-    public final /* synthetic */ gx4 b;
-
-    public fx4(WeakReference weakReference, gx4 gx4Var) {
-        this.a = weakReference;
-        this.b = gx4Var;
-    }
-
-    @Override // hx4
-    public final void a(ex4 ex4Var, int[] iArr) {
-        Object obj = this.a.get();
-        if (obj == null) {
-            ix4.a().c(this);
-        } else {
-            this.b.b(obj, ex4Var, iArr);
-        }
-    }
+public interface fx4 {
+    void b(Object obj, dx4 dx4Var, int[] iArr);
 }

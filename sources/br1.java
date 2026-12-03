@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class br1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -21,9 +21,9 @@ public final /* synthetic */ class br1 implements Runnable {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ br1(es7 es7Var, int i, Object[] objArr, int i2) {
+    public /* synthetic */ br1(ds7 ds7Var, int i, Object[] objArr, int i2) {
         this.a = (byte) 11;
-        this.d = es7Var;
+        this.d = ds7Var;
         this.b = i;
         this.e = objArr;
         this.c = i2;
@@ -44,9 +44,9 @@ public final /* synthetic */ class br1 implements Runnable {
                 ((bw1) obj2).didReceivedNotification(i2, i3, (Object[]) obj);
                 break;
             case 1:
-                t87 messageObject = ((em1) obj).getMessageObject();
+                s87 messageObject = ((em1) obj).getMessageObject();
                 bw1 bw1Var = ((fu1) obj2).a.R;
-                bw1Var.tb(this.b, messageObject.e1(), true, t87.B0(messageObject.k) == bw1Var.d7 ? 1 : 0, true, 0, Integer.valueOf(i3), null, null);
+                bw1Var.tb(this.b, messageObject.e1(), true, s87.B0(messageObject.k) == bw1Var.d7 ? 1 : 0, true, 0, Integer.valueOf(i3), null, null);
                 break;
             case 2:
                 ld2 ld2Var = (ld2) obj;
@@ -90,11 +90,11 @@ public final /* synthetic */ class br1 implements Runnable {
                         }
                         if (rl3Var.Y2 == 0) {
                             if (b4 == 2) {
-                                boolean z = mka.l1;
+                                boolean z = lka.l1;
                                 if (z) {
-                                    mka.l1 = !z;
-                                    SharedPreferences.Editor edit = zg7.e1().edit();
-                                    edit.putBoolean("archiveHidden", mka.l1);
+                                    lka.l1 = !z;
+                                    SharedPreferences.Editor edit = yg7.e1().edit();
+                                    edit.putBoolean("archiveHidden", lka.l1);
                                     edit.apply();
                                 }
                                 ql3Var.y.D();
@@ -104,9 +104,9 @@ public final /* synthetic */ class br1 implements Runnable {
                                     rl3Var.I2();
                                 } else {
                                     ql3Var.b(true);
-                                    if (!mka.l1 && ql3Var.c.K0() == 0) {
+                                    if (!lka.l1 && ql3Var.c.K0() == 0) {
                                         rl3Var.g2 = true;
-                                        ql3Var.a.A0(0, -ol.M(mka.k1 ? 76.0f : 70.0f), null);
+                                        ql3Var.a.A0(0, -ol.M(lka.k1 ? 76.0f : 70.0f), null);
                                     }
                                 }
                                 i = ((e) rl3Var).currentAccount;
@@ -128,7 +128,7 @@ public final /* synthetic */ class br1 implements Runnable {
                                     }
                                 }, 300L);
                             } else if (b4 == 1) {
-                                pd9 L = ql3Var.a.L(0);
+                                od9 L = ql3Var.a.L(0);
                                 if (L != null) {
                                     View view = L.a;
                                     if (view instanceof mh3) {
@@ -136,8 +136,8 @@ public final /* synthetic */ class br1 implements Runnable {
                                         if (mh3Var.b2.n == 2) {
                                             mh3Var.c2 = true;
                                             mh3Var.d2 = 0.0f;
-                                            xtb.u1.O(true, 0.0f);
-                                            xtb.u1.start();
+                                            wtb.u1.P(true, 0.0f);
+                                            wtb.u1.start();
                                             mh3Var.invalidate();
                                         }
                                     }
@@ -158,14 +158,14 @@ public final /* synthetic */ class br1 implements Runnable {
                                     }
                                 }, 300L);
                             }
-                            SharedPreferences e1 = zg7.e1();
-                            r6 = (e1.getBoolean("archivehint_l", false) || mka.l1) ? (byte) 1 : (byte) 0;
+                            SharedPreferences e1 = yg7.e1();
+                            r6 = (e1.getBoolean("archivehint_l", false) || lka.l1) ? (byte) 1 : (byte) 0;
                             if (r6 == 0) {
                                 e1.edit().putBoolean("archivehint_l", true).commit();
                             }
                             UndoView w3 = rl3Var.w3();
                             if (w3 != null) {
-                                w3.l(dialog.id, r6 != 0 ? 2 : 3, null, new fj7((Object) pl3Var, (Object) dialog, i4, (byte) 19));
+                                w3.l(dialog.id, r6 != 0 ? 2 : 3, null, new ej7((Object) pl3Var, (Object) dialog, i4, (byte) 19));
                             }
                         }
                         if (rl3Var.Y2 != 0 && rl3Var.T1.isEmpty()) {
@@ -185,33 +185,33 @@ public final /* synthetic */ class br1 implements Runnable {
                 break;
             case 6:
                 String str = (String) obj;
-                cr5 cr5Var = ((mq5) obj2).b;
+                br5 br5Var = ((lq5) obj2).b;
                 if (i2 != 1) {
-                    cr5Var.s.c(new gq5(cr5Var, str, b2));
+                    br5Var.s.c(new fq5(br5Var, str, b2));
                 }
-                es7.f(i3).k(es7.Z1, str, Integer.valueOf(i2));
+                ds7.f(i3).k(ds7.Z1, str, Integer.valueOf(i2));
                 break;
             case 7:
-                zg7 zg7Var = (zg7) obj2;
-                zg7Var.i1.clear();
-                zg7Var.p1.clear();
-                pj7 messagesStorage = zg7Var.getMessagesStorage();
+                yg7 yg7Var = (yg7) obj2;
+                yg7Var.i1.clear();
+                yg7Var.p1.clear();
+                oj7 messagesStorage = yg7Var.getMessagesStorage();
                 messagesStorage.I();
-                zg7Var.z4(true, messagesStorage.w, ((TLRPC.updates_Difference) obj).pts, this.b, this.c);
-                zg7Var.O1().p();
+                yg7Var.z4(true, messagesStorage.w, ((TLRPC.updates_Difference) obj).pts, this.b, this.c);
+                yg7Var.O1().p();
                 break;
             case 8:
-                ig7 ig7Var = (ig7) obj2;
+                hg7 hg7Var = (hg7) obj2;
                 TLRPC.photos_Photos photos_photos = (TLRPC.photos_Photos) obj;
-                ig7Var.h.i4(photos_photos.users, false);
-                ig7Var.d(i2, i3, photos_photos);
+                hg7Var.h.i4(photos_photos.users, false);
+                hg7Var.d(i2, i3, photos_photos);
                 break;
             case 9:
-                ig7 ig7Var2 = (ig7) obj2;
+                hg7 hg7Var2 = (hg7) obj2;
                 TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) obj;
-                zg7 zg7Var2 = ig7Var2.h;
-                zg7Var2.i4(messages_messages.users, false);
-                zg7Var2.b4(messages_messages.chats, false);
+                yg7 yg7Var2 = hg7Var2.h;
+                yg7Var2.i4(messages_messages.users, false);
+                yg7Var2.b4(messages_messages.chats, false);
                 TLRPC.TL_photos_photos tL_photos_photos = new TLRPC.TL_photos_photos();
                 tL_photos_photos.count = messages_messages.count;
                 int i5 = 0;
@@ -228,13 +228,13 @@ public final /* synthetic */ class br1 implements Runnable {
                 if (i2 == 0 && messages_messages.messages.size() >= messages_messages.count) {
                     tL_photos_photos.count -= i5;
                 }
-                ig7Var2.d(i2, i3, tL_photos_photos);
+                hg7Var2.d(i2, i3, tL_photos_photos);
                 break;
             case 10:
-                pj7 pj7Var = (pj7) obj2;
+                oj7 oj7Var = (oj7) obj2;
                 byte[] bArr = (byte[]) obj;
                 try {
-                    SQLitePreparedStatement executeFast = pj7Var.b.executeFast("UPDATE params SET lsv = ?, sg = ?, pbytes = ? WHERE id = 1");
+                    SQLitePreparedStatement executeFast = oj7Var.b.executeFast("UPDATE params SET lsv = ?, sg = ?, pbytes = ? WHERE id = 1");
                     executeFast.bindInteger(1, i2);
                     executeFast.bindInteger(2, i3);
                     NativeByteBuffer nativeByteBuffer = new NativeByteBuffer(bArr != null ? bArr.length : 1);
@@ -247,13 +247,13 @@ public final /* synthetic */ class br1 implements Runnable {
                     nativeByteBuffer.reuse();
                     break;
                 } catch (Exception e) {
-                    pj7Var.p(e, true);
+                    oj7Var.p(e, true);
                     return;
                 }
             default:
-                es7 es7Var = (es7) obj2;
-                es7Var.l((Object[]) obj, i2, false);
-                es7Var.q.remove(i3);
+                ds7 ds7Var = (ds7) obj2;
+                ds7Var.l((Object[]) obj, i2, false);
+                ds7Var.q.remove(i3);
                 break;
         }
     }

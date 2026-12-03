@@ -1,26 +1,54 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dsa implements k4a {
-    @Override // k4a
-    public final boolean c() {
-        return true;
+public final class dsa extends us5 {
+    public final transient Object d;
+
+    public dsa(Object obj) {
+        obj.getClass();
+        this.d = obj;
     }
 
-    @Override // k4a
-    public final boolean d() {
+    @Override // cs5, java.util.AbstractCollection, java.util.Collection
+    public final boolean contains(Object obj) {
+        return this.d.equals(obj);
+    }
+
+    @Override // us5, cs5
+    public final is5 h() {
+        return is5.u(this.d);
+    }
+
+    @Override // us5, java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return this.d.hashCode();
+    }
+
+    @Override // cs5
+    public final int i(int i, Object[] objArr) {
+        objArr[i] = this.d;
+        return i + 1;
+    }
+
+    @Override // cs5
+    public final boolean m() {
         return false;
     }
 
-    @Override // k4a
-    public final j4a e(long j) {
-        m4a m4aVar = new m4a(j, 0L);
-        return new j4a(m4aVar, m4aVar);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    /* renamed from: n */
+    public final ufc iterator() {
+        return new my5(this.d);
     }
 
-    @Override // k4a
-    public final long h() {
-        return -9223372036854775807L;
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return 1;
+    }
+
+    @Override // java.util.AbstractCollection
+    public final String toString() {
+        return "[" + this.d.toString() + ']';
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class k84 implements zb6 {
+public final /* synthetic */ class k84 implements yb6 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ t84 b;
 
@@ -11,17 +11,17 @@ public final /* synthetic */ class k84 implements zb6 {
         this.b = t84Var;
     }
 
-    @Override // zb6
+    @Override // yb6
     public final void invoke(Object obj) {
         byte b = this.a;
         t84 t84Var = this.b;
-        hl8 hl8Var = (hl8) obj;
+        gl8 gl8Var = (gl8) obj;
         switch (b) {
             case 2:
-                hl8Var.K(t84Var.P);
+                gl8Var.K(t84Var.P);
                 break;
             default:
-                hl8Var.C(t84Var.R);
+                gl8Var.C(t84Var.R);
                 break;
         }
     }

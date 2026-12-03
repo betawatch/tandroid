@@ -4,16 +4,16 @@ import java.io.Serializable;
 import java.util.Iterator;
 import java.util.Locale;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class l61 implements Iterable, Serializable {
-    public static final l61 c = new l61(kv5.b);
+    public static final l61 c = new l61(jv5.b);
     public static final k61 d;
     public int a = 0;
     public final byte[] b;
 
     static {
-        d = ek.a() ? new mpf((byte) 14) : new xgf((byte) 14);
+        d = ek.a() ? new lpf((byte) 14) : new wgf((byte) 14);
     }
 
     public l61(byte[] bArr) {
@@ -27,7 +27,7 @@ public class l61 implements Iterable, Serializable {
             return i4;
         }
         if (i < 0) {
-            xt3.g(jg4.n(i, "Beginning index: ", " < 0"));
+            xt3.g(ig4.n(i, "Beginning index: ", " < 0"));
             return 0;
         }
         if (i2 < i) {
@@ -60,11 +60,11 @@ public class l61 implements Iterable, Serializable {
             if (i == 0 || i2 == 0 || i == i2) {
                 int size = size();
                 if (size > l61Var.size()) {
-                    h7d.c(size, size());
+                    g7d.c(size, size());
                     return false;
                 }
                 if (size > l61Var.size()) {
-                    h7d.h(l61Var.size(), dn9.m(size, "Ran off end of other: 0, ", ", "));
+                    g7d.h(l61Var.size(), cn9.m(size, "Ran off end of other: 0, ", ", "));
                     return false;
                 }
                 byte[] bArr = l61Var.b;
@@ -132,10 +132,10 @@ public class l61 implements Iterable, Serializable {
         String hexString = Integer.toHexString(System.identityHashCode(this));
         int size = size();
         if (size() <= 50) {
-            concat = t6f.a(this);
+            concat = s6f.a(this);
         } else {
             int i = i(0, 47, size());
-            concat = t6f.a(i == 0 ? c : new j61(this.b, l(), i)).concat("...");
+            concat = s6f.a(i == 0 ? c : new j61(this.b, l(), i)).concat("...");
         }
         StringBuilder sb = new StringBuilder("<ByteString@");
         sb.append(hexString);

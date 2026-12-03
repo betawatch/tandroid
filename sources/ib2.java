@@ -10,9 +10,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ib2 extends mc9 {
+public final class ib2 extends lc9 {
     public final hb2 f3;
     public boolean g3;
     public final Paint h3;
@@ -27,9 +27,9 @@ public final class ib2 extends mc9 {
         hb2 hb2Var = new hb2(this);
         this.f3 = hb2Var;
         setAdapter(hb2Var);
-        setLayoutManager(new v86());
+        setLayoutManager(new u86());
         setOnItemClickListener(new gb2(this));
-        new iy5(new p20(this, (byte) 4)).h(this);
+        new hy5(new p20(this, (byte) 4)).h(this);
     }
 
     public final void G1(TLRPC.TL_username tL_username, boolean z, boolean z2) {
@@ -118,7 +118,7 @@ public final class ib2 extends mc9 {
         }
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         Canvas canvas2;
         int S;
@@ -133,7 +133,7 @@ public final class ib2 extends mc9 {
             }
         }
         if (i < i2) {
-            int v0 = xtb.v0(xtb.d6, this.o2);
+            int v0 = wtb.v0(wtb.d6, this.o2);
             Paint paint = this.h3;
             paint.setColor(v0);
             canvas2 = canvas;
@@ -144,7 +144,7 @@ public final class ib2 extends mc9 {
         super.dispatchDraw(canvas2);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, -2137483649);
     }

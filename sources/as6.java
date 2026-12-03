@@ -1,91 +1,36 @@
 // default package
 
-import android.graphics.SurfaceTexture;
-import j$.util.concurrent.ConcurrentHashMap;
-import org.telegram.messenger.MediaController;
-import org.telegram.ui.PhotoViewer;
+import java.util.AbstractList;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class as6 implements klc {
-    public final /* synthetic */ int a;
-    public final /* synthetic */ t87 b;
-    public final /* synthetic */ int[] c;
-    public final /* synthetic */ boolean d;
-    public final /* synthetic */ MediaController e;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final class as6 {
+    public final int a;
+    public final boolean b;
+    public final String c;
+    public final ks6 d;
+    public final AbstractList e;
+    public final aw4 f;
+    public final ww4 g;
 
-    public as6(MediaController mediaController, int i, t87 t87Var, int[] iArr, boolean z) {
-        this.e = mediaController;
-        this.a = i;
-        this.b = t87Var;
-        this.c = iArr;
-        this.d = z;
+    public as6(aw4 aw4Var, ww4 ww4Var) {
+        this.a = aw4Var.b;
+        this.c = aw4Var.c;
+        this.b = aw4Var.a == 2;
+        dw4 dw4Var = aw4Var.d;
+        this.d = dw4Var != null ? ww4Var.a(dw4Var) : null;
+        this.e = new tw4(aw4Var.e, ww4Var);
+        this.f = aw4Var;
+        this.g = ww4Var;
     }
 
-    @Override // klc
-    public final void onError(mlc mlcVar, Exception exc) {
-        ve4.g(exc, true);
-    }
-
-    @Override // klc
-    public final void onRenderedFirstFrame() {
-        ConcurrentHashMap concurrentHashMap = MediaController.W1;
-        MediaController mediaController = this.e;
-        mediaController.D();
-        ux uxVar = mediaController.M0;
-        if (uxVar != null && !uxVar.d) {
-            mediaController.N0 = true;
-            uxVar.setDrawingReady(true);
-            mediaController.O0.setTag(1);
-        }
-        if (mediaController.F0 == null || !so.w()) {
-            return;
-        }
-        mediaController.F0.s0(true);
-    }
-
-    @Override // klc
-    public final void onStateChanged(boolean z, int i) {
-        MediaController mediaController = this.e;
-        if (this.a != mediaController.n0) {
-            return;
-        }
-        mediaController.K0(this.b, this.c, this.d, z, i);
-    }
-
-    @Override // klc
-    public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
-        if (this.e.F0 == null || !PhotoViewer.C0() || PhotoViewer.r0().S2 == null) {
-            return false;
-        }
-        PhotoViewer.r0().T2 = surfaceTexture;
-        return true;
-    }
-
-    @Override // klc
-    public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
-        float f2 = i2 == 0 ? 1.0f : (i * f) / i2;
-        MediaController mediaController = this.e;
-        mediaController.P0 = f2;
-        ux uxVar = mediaController.M0;
-        if (uxVar != null) {
-            uxVar.a(f2, 0);
-        }
-    }
-
-    @Override // klc
-    public final void onSeekFinished(bk bkVar) {
-    }
-
-    @Override // klc
-    public final void onSeekStarted(bk bkVar) {
-    }
-
-    @Override // klc
-    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
-    }
-
-    @Override // klc
-    public final void onRenderedFirstFrame(bk bkVar) {
+    public as6() {
+        this.a = -1;
+        this.c = null;
+        this.d = null;
+        this.e = new ArrayList();
+        this.f = null;
+        this.g = null;
     }
 }

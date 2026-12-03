@@ -1,90 +1,110 @@
 // default package
 
 import android.content.Context;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.TextView;
+import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class g8a extends fg0 {
-    public final di2 s;
-    public TLRPC.TL_help_country w;
-    public final TextPaint x;
-    public final f1a y;
+public class g8a extends FrameLayout implements otb {
+    public int a;
+    public final rtb b;
+    public final ImageView c;
+    public final TextView d;
+    public Runnable e;
+    public final de0 f;
+    public final Paint h;
 
-    public g8a(Context context, stb stbVar) {
-        super(context, stbVar);
-        TextPaint textPaint = new TextPaint();
-        this.x = textPaint;
-        this.y = new f1a(this, (byte) 13);
-        textPaint.setTextSize(ol.M(20.0f));
-        this.f.setVisibility(8);
-        this.c.setVisibility(8);
-        di2 di2Var = new di2(21, stbVar, context);
-        this.s = di2Var;
-        di2Var.b(xtb.B5, xtb.j7, xtb.C5);
-        di2Var.setDrawUnchecked(true);
-        di2Var.setDrawBackgroundAsArc(10);
-        addView(di2Var);
-        di2Var.a(false, false);
-        di2Var.setLayoutParams(tye.d(24, 24.0f, (pf6.a0 ? 5 : 3) | 16, 13.0f, 0.0f, 14.0f, 0.0f));
+    public g8a(Context context, rtb rtbVar) {
+        super(context);
+        this.h = new Paint(1);
+        this.b = rtbVar;
+        TextView textView = new TextView(context);
+        this.d = textView;
+        np8.v(textView, 1, 20.0f);
+        textView.setGravity(of6.a0 ? 5 : 3);
+        int i = wtb.j5;
+        uub.X(textView, i, rtbVar);
+        boolean z = of6.a0;
+        addView(textView, sye.d(-1, -2.0f, 23, z ? 16.0f : 53.0f, 0.0f, z ? 53.0f : 16.0f, 0.0f));
+        ImageView imageView = new ImageView(context);
+        this.c = imageView;
+        de0 de0Var = new de0(false);
+        this.f = de0Var;
+        imageView.setImageDrawable(de0Var);
+        int v0 = wtb.v0(i, rtbVar);
+        this.a = v0;
+        de0Var.a(v0);
+        de0Var.b(wtb.v0(i, rtbVar));
+        de0Var.k = 220.0f;
+        addView(imageView, sye.d(24, 24.0f, (of6.a0 ? 5 : 3) | 16, 16.0f, 0.0f, 16.0f, 0.0f));
+        imageView.setOnClickListener(new ws8(this, (byte) 21));
     }
 
-    @Override // fg0
-    public final int a() {
-        return 22;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        super.dispatchDraw(canvas);
+        int v0 = wtb.v0(wtb.d7, this.b);
+        Paint paint = this.h;
+        paint.setColor(v0);
+        canvas.drawRect(0.0f, getHeight() - ol.f1(), getWidth(), getHeight(), paint);
     }
 
-    @Override // fg0
-    public final boolean b() {
-        return true;
+    public int getHeaderHeight() {
+        return ol.M(56.0f);
     }
 
-    @Override // fg0
-    public final void c(boolean z, boolean z2) {
-        di2 di2Var = this.s;
-        if (di2Var.getVisibility() == 0) {
-            di2Var.a(z, z2);
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(getHeaderHeight(), TLObject.FLAG_30));
+    }
+
+    public void setBackImage(int i) {
+        this.c.setImageResource(i);
+    }
+
+    public void setCloseImageVisible(boolean z) {
+        this.c.setVisibility(z ? 0 : 8);
+        boolean z2 = of6.a0;
+        this.d.setLayoutParams(sye.d(-1, -2.0f, 23, (z2 || !z) ? 22.0f : 53.0f, 0.0f, (z2 && z) ? 53.0f : 22.0f, 0.0f));
+    }
+
+    public void setOnCloseClickListener(Runnable runnable) {
+        this.e = runnable;
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.d.setText(charSequence);
+    }
+
+    @Override // otb
+    public final void updateColors() {
+        de0 de0Var = this.f;
+        if (de0Var != null) {
+            try {
+                int v0 = wtb.v0(wtb.j5, this.b);
+                if (v0 != this.a) {
+                    this.a = v0;
+                    de0Var.a(v0);
+                    de0Var.b(v0);
+                    ImageView imageView = this.c;
+                    if (imageView != null) {
+                        imageView.invalidate();
+                    }
+                }
+            } catch (Exception e) {
+                ue4.g(e, true);
+            }
         }
     }
 
-    @Override // fg0
-    public final void d() {
-        boolean z = pf6.a0;
-        this.d.setLayoutParams(tye.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 20.0f : 52.0f, 0.0f, z ? 52.0f : 20.0f, 0.0f));
-        boolean z2 = pf6.a0;
-        this.e.setLayoutParams(tye.d(-1, -2.0f, (z2 ? 5 : 3) | 16, z2 ? 20.0f : 52.0f, 0.0f, z2 ? 52.0f : 20.0f, 0.0f));
-        boolean z3 = pf6.a0;
-        this.f.setLayoutParams(tye.d(22, 22.0f, (z3 ? 5 : 3) | 16, z3 ? 15.0f : 20.0f, 0.0f, z3 ? 20.0f : 15.0f, 0.0f));
-    }
-
-    public final void f() {
-        TLRPC.TL_help_country tL_help_country = this.w;
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-        CharSequence o = sx3.o(pf6.E0(tL_help_country.iso2), this.x.getFontMetricsInt(), 0, this.y);
-        if (o != null) {
-            spannableStringBuilder.append(o).append((CharSequence) " ");
-            spannableStringBuilder.setSpan(new f8a(16), o.length(), o.length() + 1, 0);
-        } else {
-            spannableStringBuilder.append((CharSequence) " ");
-            spannableStringBuilder.setSpan(new f8a(34), 0, 1, 0);
-        }
-        String i0 = pf6.i0(2131750473, tL_help_country.iso2);
-        if (TextUtils.isEmpty(i0)) {
-            i0 = tL_help_country.default_name;
-        }
-        spannableStringBuilder.append((CharSequence) i0);
-        this.d.k(spannableStringBuilder);
-    }
-
-    public TLRPC.TL_help_country getCountry() {
-        return this.w;
-    }
-
-    @Override // fg0
-    public int getFullHeight() {
-        return 44;
+    @Override // otb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

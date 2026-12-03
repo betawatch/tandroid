@@ -2,18 +2,18 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class o93 extends xy2 {
-    public hea a;
+    public gea a;
     public /* synthetic */ Object b;
-    public final /* synthetic */ hea c;
+    public final /* synthetic */ gea c;
     public int d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public o93(hea heaVar, xy2 xy2Var) {
+    public o93(gea geaVar, xy2 xy2Var) {
         super(xy2Var);
-        this.c = heaVar;
+        this.c = geaVar;
     }
 
     @Override // ng0

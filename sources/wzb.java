@@ -1,14 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract class wzb {
-    public static final vra b = new vra(null, 0, 0);
-    public final wzb a;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    public wzb(wzb wzbVar) {
-        this.a = wzbVar;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public enum wzb implements Parcelable {
+    /* JADX INFO: Fake field, exist only in values array */
+    EF7("present"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF17("supported"),
+    /* JADX INFO: Fake field, exist only in values array */
+    EF27("not-supported");
+
+    public static final Parcelable.Creator<wzb> CREATOR = new ukd((byte) 8);
+    public final String a;
+
+    wzb(String str) {
+        this.a = str;
     }
 
-    public abstract void a(ok0 ok0Var, byte[] bArr);
+    public static wzb a(String str) {
+        for (wzb wzbVar : values()) {
+            if (str.equals(wzbVar.a)) {
+                return wzbVar;
+            }
+        }
+        throw new xzb(ig4.y("TokenBindingStatus ", str, " not supported"));
+    }
+
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return this.a;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeString(this.a);
+    }
 }

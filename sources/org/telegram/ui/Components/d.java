@@ -9,7 +9,7 @@ import android.text.Editable;
 import android.text.TextUtils;
 import android.util.SparseArray;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class d {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -52,9 +52,9 @@ public final class d {
         bw1 bw1Var = chatActivityEnterView.E3;
         if (bw1Var != null) {
             bw1Var.dd();
-            wkb wkbVar = bw1Var.s1;
-            if (wkbVar != null) {
-                wkbVar.e();
+            vkb vkbVar = bw1Var.s1;
+            if (vkbVar != null) {
+                vkbVar.e();
             }
         }
     }
@@ -63,7 +63,7 @@ public final class d {
         ChatActivityEnterView chatActivityEnterView = this.a;
         vx1 vx1Var = chatActivityEnterView.R0;
         SparseArray sparseArray = chatActivityEnterView.C1;
-        int i2 = xtb.Nl;
+        int i2 = wtb.Nl;
         int i3 = ChatActivityEnterView.Y7;
         int J0 = chatActivityEnterView.J0(i2);
         if (f <= 0.004f) {
@@ -115,9 +115,9 @@ public final class d {
             chatActivityEnterView.d2((chatActivityEnterView.F0.getLineCount() <= 2 || text == null || TextUtils.isEmpty(text.toString().trim())) ? false : true);
         }
         chatActivityEnterView.x2();
-        lub lubVar = chatActivityEnterView.e2;
-        if (lubVar != null) {
-            lubVar.invalidate();
+        kub kubVar = chatActivityEnterView.e2;
+        if (kubVar != null) {
+            kubVar.invalidate();
         }
         xx1 xx1Var = chatActivityEnterView.g2;
         if (xx1Var != null) {

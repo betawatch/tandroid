@@ -14,9 +14,9 @@ import org.webrtc.CallSessionFileRotatingLogSink;
 import org.webrtc.NativeLifecycleLock;
 import org.webrtc.audio.JavaAudioDeviceModule;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class on0 implements bv7, md, pic, pra, qra, j01, rsa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, of9, lqa, xoc, zb9, km0, oj, ir5 {
+public final /* synthetic */ class on0 implements av7, md, oic, ora, pra, j01, qsa, JavaAudioDeviceModule.SamplesReadyCallback, NativeLifecycleLock.NativeDisposer, nf9, kqa, woc, yb9, km0, oj, hr5 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ on0(sd1 sd1Var, int i, f41 f41Var) {
@@ -31,38 +31,38 @@ public final /* synthetic */ class on0 implements bv7, md, pic, pra, qra, j01, r
         throw new ParseException(str);
     }
 
-    @Override // ir5
+    @Override // hr5
     public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
         Drawable t = imageReceiver.t();
-        if (t instanceof l79) {
-            l79 l79Var = (l79) t;
-            l79Var.K(0);
-            l79Var.stop();
-            l79Var.O(false, 0.0f);
+        if (t instanceof k79) {
+            k79 k79Var = (k79) t;
+            k79Var.L(0);
+            k79Var.stop();
+            k79Var.P(false, 0.0f);
         }
     }
 
-    @Override // xoc
+    @Override // woc
     public final void a(View view, RectF rectF) {
         view.invalidate();
     }
 
-    @Override // lqa
+    @Override // kqa
     public final float b(RecyclerView recyclerView) {
-        return nqa.j(recyclerView);
+        return mqa.j(recyclerView);
     }
 
-    @Override // bv7
+    @Override // av7
     public final String c(int i) {
         return String.format("%02d", Integer.valueOf(i * 5));
     }
 
-    @Override // of9
+    @Override // nf9
     public final void call() {
         throw null;
     }
 
-    @Override // qra
+    @Override // pra
     public final void d(Object obj, float f) {
         ux0 ux0Var = (ux0) obj;
         ux0Var.c = f;
@@ -77,39 +77,39 @@ public final /* synthetic */ class on0 implements bv7, md, pic, pra, qra, j01, r
         CallSessionFileRotatingLogSink.lambda$dispose$0(j);
     }
 
-    @Override // pic
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+    @Override // oic
+    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
 
-    @Override // pra
+    @Override // ora
     public final float get(Object obj) {
         return ((ux0) obj).c;
     }
 
-    @Override // lqa
+    @Override // kqa
     public final RecyclerView i(View view) {
         return ((dk1) view).a;
     }
 
-    @Override // rsa
+    @Override // qsa
     public final void k(int i) {
         if (i == 0) {
-            mka.z(3);
+            lka.z(3);
             return;
         }
         if (i == 1) {
-            mka.z(0);
+            lka.z(0);
         } else if (i == 2) {
-            mka.z(1);
+            lka.z(1);
         } else if (i == 3) {
-            mka.z(2);
+            lka.z(2);
         }
     }
 
     @Override // km0
-    public final int l(stb stbVar, boolean z) {
+    public final int l(rtb rtbVar, boolean z) {
         return TLObject.FLAG_31;
     }
 
@@ -142,9 +142,9 @@ public final /* synthetic */ class on0 implements bv7, md, pic, pra, qra, j01, r
         CallAudioDevice.lambda$createJavaModule$0(audioSamples);
     }
 
-    @Override // lqa
+    @Override // kqa
     public final /* synthetic */ void q(RecyclerView recyclerView) {
-        dn9.d(recyclerView);
+        cn9.d(recyclerView);
     }
 
     @Override // oj
@@ -171,15 +171,15 @@ public final /* synthetic */ class on0 implements bv7, md, pic, pra, qra, j01, r
     public final void cancel() {
     }
 
-    @Override // rsa
+    @Override // qsa
     public final void p() {
     }
 
-    @Override // ir5
+    @Override // hr5
     public final void w(ImageReceiver imageReceiver) {
     }
 
-    @Override // ir5
+    @Override // hr5
     public final void H(int i, Drawable drawable) {
     }
 }

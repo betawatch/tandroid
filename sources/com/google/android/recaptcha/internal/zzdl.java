@@ -6,7 +6,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zzdl {
     public zzdl(Context context) {
@@ -49,7 +49,7 @@ public final class zzdl {
                     if (read2 != -1) {
                         p94 p94Var = new p94(8193);
                         p94Var.write(read2);
-                        u1e.a(fileInputStream, p94Var);
+                        t1e.a(fileInputStream, p94Var);
                         int size = p94Var.size() + i;
                         if (size < 0) {
                             throw new OutOfMemoryError("File " + file + " is too big to fit in memory.");
@@ -64,7 +64,7 @@ public final class zzdl {
             try {
                 throw th;
             } catch (Throwable th2) {
-                z2e.a(fileInputStream, th);
+                y2e.a(fileInputStream, th);
                 throw th2;
             }
         }

@@ -6,7 +6,7 @@ import org.json.JSONObject;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ro3 {
     public boolean a;
@@ -18,22 +18,22 @@ public final class ro3 {
     public Object g;
     public Object h;
 
-    public ro3(Context context, wkc wkcVar) {
+    public ro3(Context context, vkc vkcVar) {
         this.d = context.getApplicationContext();
-        this.e = wkcVar;
+        this.e = vkcVar;
         this.c = 15000L;
-        this.h = new xkc();
-        this.g = rmb.a;
+        this.h = new wkc();
+        this.g = qmb.a;
     }
 
-    public static ro3 c(no3 no3Var, sc6 sc6Var) {
+    public static ro3 c(no3 no3Var, rc6 rc6Var) {
         long nativeSessionNew;
         lo3 lo3Var = (lo3) no3Var.b;
         long h = DictationAsr.h(lo3Var);
         if (h == 0) {
             return null;
         }
-        ro3 ro3Var = new ro3(no3Var, sc6Var);
+        ro3 ro3Var = new ro3(no3Var, rc6Var);
         String a = lo3Var.a((String) no3Var.c);
         nativeSessionNew = DictationAsr.nativeSessionNew(h, a, a.split(",")[0], DictationAsr.B() ? 4 : 2, !DictationAsr.B());
         ro3Var.c = nativeSessionNew;
@@ -70,7 +70,7 @@ public final class ro3 {
         boolean z2;
         boolean z3;
         int i;
-        sc6 sc6Var = (sc6) this.f;
+        rc6 rc6Var = (rc6) this.f;
         StringBuilder sb = (StringBuilder) this.g;
         if (str == null || str.length() <= 2) {
             return;
@@ -94,7 +94,7 @@ public final class ro3 {
                                     }
                                 } catch (Exception e) {
                                     e = e;
-                                    ve4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
+                                    ue4.d("Dictation: tinyasr: unreadable events (" + str.length() + " chars): " + e.getClass().getSimpleName());
                                     z3 = z4;
                                     if (z2) {
                                     }
@@ -134,35 +134,35 @@ public final class ro3 {
             String sb3 = sb.toString();
             String str2 = (String) this.h;
             boolean z5 = this.a;
-            sc6Var.w++;
-            if (sc6Var.g > sb3.length()) {
-                sc6Var.g = 0;
+            rc6Var.w++;
+            if (rc6Var.g > sb3.length()) {
+                rc6Var.g = 0;
             }
-            sc6Var.h = sb3.length();
-            sc6Var.i = str2.isEmpty();
-            String trim = sb3.substring(sc6Var.g).trim();
+            rc6Var.h = sb3.length();
+            rc6Var.i = str2.isEmpty();
+            String trim = sb3.substring(rc6Var.g).trim();
             if (trim.length() > 180 && str2.isEmpty()) {
-                ol.d3(new h71((Object) sc6Var, sc6Var.f, (Object) trim, z, (byte) 2));
-                tc6 tc6Var = sc6Var.x;
-                long j = tc6Var.f;
-                tc6Var.f = 1 + j;
-                sc6Var.f = j;
-                sc6Var.g = sb3.length();
-                sc6Var.q.reset();
+                ol.d3(new h71((Object) rc6Var, rc6Var.f, (Object) trim, z, (byte) 2));
+                sc6 sc6Var = rc6Var.x;
+                long j = sc6Var.f;
+                sc6Var.f = 1 + j;
+                rc6Var.f = j;
+                rc6Var.g = sb3.length();
+                rc6Var.q.reset();
                 trim = "";
             }
             String p = DictationAsr.p(trim, str2, z5);
-            if (!p.equals(sc6Var.j)) {
-                sc6Var.j = p;
+            if (!p.equals(rc6Var.j)) {
+                rc6Var.j = p;
                 boolean z6 = 0;
-                ol.d3(new h71((Object) sc6Var, sc6Var.f, (Object) p, z6, (byte) 2));
+                ol.d3(new h71((Object) rc6Var, rc6Var.f, (Object) p, z6, (byte) 2));
                 i = z6;
                 this.b = (z3 || ((String) this.h).isEmpty()) ? i : z;
                 if (z3 && ((String) this.h).isEmpty() && sb.length() > 0) {
                     sb.setLength(i);
-                    sc6Var.b();
-                    sc6Var.h = i;
-                    sc6Var.g = i;
+                    rc6Var.b();
+                    rc6Var.h = i;
+                    rc6Var.g = i;
                     return;
                 }
                 return;
@@ -174,11 +174,11 @@ public final class ro3 {
         }
     }
 
-    public ro3(no3 no3Var, sc6 sc6Var) {
+    public ro3(no3 no3Var, rc6 rc6Var) {
         this.g = new StringBuilder();
         this.h = "";
         this.d = no3Var;
         this.e = (lo3) no3Var.b;
-        this.f = sc6Var;
+        this.f = rc6Var;
     }
 }

@@ -2,9 +2,9 @@
 
 import java.io.IOException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class e83 implements le6 {
+public final class e83 implements ke6 {
     public final /* synthetic */ h83 a;
 
     public /* synthetic */ e83(h83 h83Var) {
@@ -14,53 +14,53 @@ public final class e83 implements le6 {
     public final void a() {
         long j;
         h83 h83Var = this.a;
-        synchronized (qod.b) {
-            j = qod.c ? qod.d : -9223372036854775807L;
+        synchronized (pod.b) {
+            j = pod.c ? pod.d : -9223372036854775807L;
         }
         h83Var.N = j;
         h83Var.z(true);
     }
 
-    @Override // le6
-    public final me6 c2(oe6 oe6Var, long j, long j2, IOException iOException, int i) {
-        i38 i38Var = (i38) oe6Var;
+    @Override // ke6
+    public final le6 c2(ne6 ne6Var, long j, long j2, IOException iOException, int i) {
+        h38 h38Var = (h38) ne6Var;
         h83 h83Var = this.a;
         wp wpVar = h83Var.r;
-        ie6 ie6Var = new ie6(i38Var.a, i38Var.b, j);
-        u7b u7bVar = i38Var.d;
-        ie6Var.d = u7bVar.c;
-        ie6Var.e = u7bVar.d;
-        ie6Var.f = j2;
-        ie6Var.g = u7bVar.b;
-        wpVar.s(new je6(ie6Var), i38Var.c, iOException, true);
+        he6 he6Var = new he6(h38Var.a, h38Var.b, j);
+        t7b t7bVar = h38Var.d;
+        he6Var.d = t7bVar.c;
+        he6Var.e = t7bVar.d;
+        he6Var.f = j2;
+        he6Var.g = t7bVar.b;
+        wpVar.s(new ie6(he6Var), h38Var.c, iOException, true);
         h83Var.n.getClass();
         h83Var.y(iOException);
-        return o17.y;
+        return n17.y;
     }
 
-    @Override // le6
-    public final void f0(oe6 oe6Var, long j, long j2) {
-        i38 i38Var = (i38) oe6Var;
+    @Override // ke6
+    public final void f0(ne6 ne6Var, long j, long j2) {
+        h38 h38Var = (h38) ne6Var;
         h83 h83Var = this.a;
-        ie6 ie6Var = new ie6(i38Var.a, i38Var.b, j);
-        u7b u7bVar = i38Var.d;
-        ie6Var.d = u7bVar.c;
-        ie6Var.e = u7bVar.d;
-        ie6Var.f = j2;
-        ie6Var.g = u7bVar.b;
-        je6 je6Var = new je6(ie6Var);
+        he6 he6Var = new he6(h38Var.a, h38Var.b, j);
+        t7b t7bVar = h38Var.d;
+        he6Var.d = t7bVar.c;
+        he6Var.e = t7bVar.d;
+        he6Var.f = j2;
+        he6Var.g = t7bVar.b;
+        ie6 ie6Var = new ie6(he6Var);
         h83Var.n.getClass();
-        h83Var.r.p(je6Var, i38Var.c);
-        h83Var.N = ((Long) i38Var.f).longValue() - j;
+        h83Var.r.p(ie6Var, h38Var.c);
+        h83Var.N = ((Long) h38Var.f).longValue() - j;
         h83Var.z(true);
     }
 
-    @Override // le6
-    public final void w(oe6 oe6Var, long j, long j2, boolean z) {
-        this.a.x((i38) oe6Var, j, j2);
+    @Override // ke6
+    public final void w(ne6 ne6Var, long j, long j2, boolean z) {
+        this.a.x((h38) ne6Var, j, j2);
     }
 
-    @Override // le6
-    public final void R0(oe6 oe6Var, long j, long j2, int i) {
+    @Override // ke6
+    public final void R0(ne6 ne6Var, long j, long j2, int i) {
     }
 }

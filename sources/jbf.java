@@ -1,22 +1,17 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.content.ComponentName;
+import android.content.ServiceConnection;
+import android.os.IBinder;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jbf extends c4 {
-    public static final Parcelable.Creator<jbf> CREATOR = new lbf((byte) 4);
-    public final byte[] a;
-
-    public jbf(byte[] bArr) {
-        this.a = bArr;
+public final class jbf implements ServiceConnection {
+    @Override // android.content.ServiceConnection
+    public final void onServiceDisconnected(ComponentName componentName) {
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.c(parcel, 1, this.a);
-        w4f.s(parcel, r);
+    @Override // android.content.ServiceConnection
+    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
     }
 }

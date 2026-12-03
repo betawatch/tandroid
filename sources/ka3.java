@@ -2,9 +2,9 @@
 
 import java.io.File;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ka3 extends x26 implements mu4 {
+public final class ka3 extends w26 implements lu4 {
     public final /* synthetic */ byte b;
     public final /* synthetic */ Object c;
 
@@ -15,23 +15,23 @@ public final class ka3 extends x26 implements mu4 {
         this.c = obj;
     }
 
-    @Override // mu4
+    @Override // lu4
     public final Object invoke(Object obj) {
         switch (this.b) {
             case 0:
                 Throwable th = (Throwable) obj;
                 na3 na3Var = (na3) this.c;
                 if (th != null) {
-                    na3Var.h.J(new nk4(th));
+                    na3Var.h.J(new mk4(th));
                 }
-                if (na3Var.j.b != kj5.d) {
-                    ((xf4) na3Var.j.getValue()).close();
+                if (na3Var.j.b != jj5.d) {
+                    ((wf4) na3Var.j.getValue()).close();
                 }
-                return gfc.a;
+                return ffc.a;
             default:
                 File file = (File) obj;
                 file.getClass();
-                return new cn7(((uy2) this.c).a, file);
+                return new bn7(((uy2) this.c).a, file);
         }
     }
 }

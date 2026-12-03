@@ -1,57 +1,38 @@
 // default package
 
 import j$.util.Objects;
+import java.util.AbstractMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class te9 extends js5 {
-    public static final te9 e = new te9(0, new Object[0]);
-    public final transient Object[] c;
-    public final transient int d;
+public final class te9 extends is5 {
+    public final /* synthetic */ ue9 c;
 
-    public te9(int i, Object[] objArr) {
-        this.c = objArr;
-        this.d = i;
+    public te9(ue9 ue9Var) {
+        this.c = ue9Var;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        w2f.j(i, this.d);
-        Object obj = this.c[i];
+        ue9 ue9Var = this.c;
+        v2f.j(i, ue9Var.h);
+        Object[] objArr = ue9Var.e;
+        int i2 = i << 1;
+        boolean z = ue9Var.f;
+        Object obj = objArr[i2 + (z ? 1 : 0)];
         Objects.requireNonNull(obj);
-        return obj;
+        Object obj2 = objArr[i2 + (!z ? 1 : 0)];
+        Objects.requireNonNull(obj2);
+        return new AbstractMap.SimpleImmutableEntry(obj, obj2);
     }
 
-    @Override // js5, ds5
-    public final int i(int i, Object[] objArr) {
-        Object[] objArr2 = this.c;
-        int i2 = this.d;
-        System.arraycopy(objArr2, 0, objArr, i, i2);
-        return i + i2;
-    }
-
-    @Override // ds5
-    public final Object[] j() {
-        return this.c;
-    }
-
-    @Override // ds5
-    public final int k() {
-        return this.d;
-    }
-
-    @Override // ds5
-    public final int l() {
-        return 0;
-    }
-
-    @Override // ds5
+    @Override // cs5
     public final boolean m() {
-        return false;
+        return true;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.d;
+        return this.c.h;
     }
 }

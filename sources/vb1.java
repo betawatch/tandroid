@@ -4,9 +4,9 @@ import java.util.concurrent.CancellationException;
 import org.telegram.tgnet.TLObject;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class vb1 extends br3 implements tb1, tz2, ruc {
+public class vb1 extends br3 implements tb1, tz2, quc {
     public static final /* synthetic */ long f;
     public static final /* synthetic */ long h;
     public static final /* synthetic */ long n;
@@ -31,49 +31,49 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
         this._state$volatile = h9.a;
     }
 
-    public static Object D(nr7 nr7Var, Object obj, int i, cv4 cv4Var) {
+    public static Object D(mr7 mr7Var, Object obj, int i, bv4 bv4Var) {
         if (obj instanceof or2) {
             return obj;
         }
         if (i != 1 && i != 2) {
             return obj;
         }
-        if (cv4Var != null || (nr7Var instanceof rb1)) {
-            return new mr2(obj, nr7Var instanceof rb1 ? (rb1) nr7Var : null, cv4Var, (CancellationException) null, 16);
+        if (bv4Var != null || (mr7Var instanceof rb1)) {
+            return new mr2(obj, mr7Var instanceof rb1 ? (rb1) mr7Var : null, bv4Var, (CancellationException) null, 16);
         }
         return obj;
     }
 
-    public static void x(nr7 nr7Var, Object obj) {
-        throw new IllegalStateException(("It's prohibited to register multiple handlers, tried to register " + nr7Var + ", already has " + obj).toString());
+    public static void x(mr7 mr7Var, Object obj) {
+        throw new IllegalStateException(("It's prohibited to register multiple handlers, tried to register " + mr7Var + ", already has " + obj).toString());
     }
 
-    public final void A(Object obj, cv4 cv4Var) {
-        B(obj, this.c, cv4Var);
+    public final void A(Object obj, bv4 bv4Var) {
+        B(obj, this.c, bv4Var);
     }
 
-    public final void B(Object obj, int i, cv4 cv4Var) {
+    public final void B(Object obj, int i, bv4 bv4Var) {
         vb1 vb1Var;
         while (true) {
             Unsafe unsafe = qx.a;
             long j = n;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof nr7)) {
+            if (!(objectVolatile instanceof mr7)) {
                 vb1 vb1Var2 = this;
                 if (objectVolatile instanceof xb1) {
                     xb1 xb1Var = (xb1) objectVolatile;
                     if (unsafe.compareAndSwapInt(xb1Var, xb1.c, 0, 1)) {
-                        if (cv4Var != null) {
-                            vb1Var2.k(cv4Var, xb1Var.a, obj);
+                        if (bv4Var != null) {
+                            vb1Var2.k(bv4Var, xb1Var.a, obj);
                             return;
                         }
                         return;
                     }
                 }
-                v95.h(obj, "Already resumed, but proposed with update ");
+                u95.h(obj, "Already resumed, but proposed with update ");
                 return;
             }
-            Object D = D((nr7) objectVolatile, obj, i, cv4Var);
+            Object D = D((mr7) objectVolatile, obj, i, bv4Var);
             while (true) {
                 Unsafe unsafe2 = qx.a;
                 vb1Var = this;
@@ -96,29 +96,29 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
     public final void C(mz2 mz2Var) {
         wy2 wy2Var = this.d;
         zq3 zq3Var = wy2Var instanceof zq3 ? (zq3) wy2Var : null;
-        B(gfc.a, (zq3Var != null ? zq3Var.d : null) == mz2Var ? 4 : this.c, null);
+        B(ffc.a, (zq3Var != null ? zq3Var.d : null) == mz2Var ? 4 : this.c, null);
     }
 
-    public final iu5 E(Object obj, cv4 cv4Var) {
+    public final hu5 E(Object obj, bv4 bv4Var) {
         vb1 vb1Var;
         while (true) {
             Unsafe unsafe = qx.a;
             long j = n;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof nr7)) {
+            if (!(objectVolatile instanceof mr7)) {
                 return null;
             }
-            Object D = D((nr7) objectVolatile, obj, this.c, cv4Var);
+            Object D = D((mr7) objectVolatile, obj, this.c, bv4Var);
             while (true) {
                 Unsafe unsafe2 = qx.a;
                 vb1Var = this;
                 if (unsafe2.compareAndSwapObject(vb1Var, n, objectVolatile, D)) {
                     boolean w = vb1Var.w();
-                    iu5 iu5Var = m73.a;
+                    hu5 hu5Var = m73.a;
                     if (!w) {
                         vb1Var.n();
                     }
-                    return iu5Var;
+                    return hu5Var;
                 }
                 if (unsafe2.getObjectVolatile(vb1Var, j) != objectVolatile) {
                     break;
@@ -129,19 +129,19 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
         }
     }
 
-    @Override // ruc
-    public final void a(s4a s4aVar, int i) {
+    @Override // quc
+    public final void a(r4a r4aVar, int i) {
         while (true) {
             Unsafe unsafe = qx.a;
             long j = f;
             int intVolatile = unsafe.getIntVolatile(this, j);
             if ((intVolatile & 536870911) != 536870911) {
-                knb.g("invokeOnCancellation should be called at most once");
+                jnb.g("invokeOnCancellation should be called at most once");
                 return;
             }
             vb1 vb1Var = this;
             if (unsafe.compareAndSwapInt(vb1Var, j, intVolatile, ((intVolatile >> 29) << 29) + i)) {
-                vb1Var.v(s4aVar);
+                vb1Var.v(r4aVar);
                 return;
             }
             this = vb1Var;
@@ -149,8 +149,8 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
     }
 
     @Override // tb1
-    public final iu5 b(Object obj, cv4 cv4Var) {
-        return E(obj, cv4Var);
+    public final hu5 b(Object obj, bv4 bv4Var) {
+        return E(obj, bv4Var);
     }
 
     @Override // br3
@@ -161,8 +161,8 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
             Unsafe unsafe = qx.a;
             long j = n;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (objectVolatile instanceof nr7) {
-                knb.g("Not completed");
+            if (objectVolatile instanceof mr7) {
+                jnb.g("Not completed");
                 return;
             }
             if (objectVolatile instanceof or2) {
@@ -171,7 +171,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
             if (objectVolatile instanceof mr2) {
                 mr2 mr2Var = (mr2) objectVolatile;
                 if (mr2Var.e != null) {
-                    knb.g("Must be called at most once");
+                    jnb.g("Must be called at most once");
                     return;
                 }
                 mr2 a = mr2.a(mr2Var, null, cancellationException, 15);
@@ -183,9 +183,9 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                         if (rb1Var != null) {
                             vb1Var2.j(rb1Var, cancellationException);
                         }
-                        cv4 cv4Var = mr2Var.c;
-                        if (cv4Var != null) {
-                            vb1Var2.k(cv4Var, cancellationException, mr2Var.a);
+                        bv4 bv4Var = mr2Var.c;
+                        if (bv4Var != null) {
+                            vb1Var2.k(bv4Var, cancellationException, mr2Var.a);
                             return;
                         }
                         return;
@@ -200,7 +200,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
             } else {
                 vb1 vb1Var3 = this;
                 CancellationException cancellationException3 = cancellationException;
-                mr2 mr2Var2 = new mr2(objectVolatile, (rb1) null, (cv4) null, cancellationException3, 14);
+                mr2 mr2Var2 = new mr2(objectVolatile, (rb1) null, (bv4) null, cancellationException3, 14);
                 cancellationException2 = cancellationException3;
                 while (true) {
                     mr2 mr2Var3 = mr2Var2;
@@ -270,30 +270,30 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
         try {
             rb1Var.a(th);
         } catch (Throwable th2) {
-            ale.a(this.e, new pr2("Exception in invokeOnCancellation handler for " + this, th2));
+            zke.a(this.e, new pr2("Exception in invokeOnCancellation handler for " + this, th2));
         }
     }
 
-    public final void k(cv4 cv4Var, Throwable th, Object obj) {
+    public final void k(bv4 bv4Var, Throwable th, Object obj) {
         jz2 jz2Var = this.e;
         try {
-            cv4Var.a(th, obj, jz2Var);
+            bv4Var.a(th, obj, jz2Var);
         } catch (Throwable th2) {
-            ale.a(jz2Var, new pr2("Exception in resume onCancellation handler for " + this, th2));
+            zke.a(jz2Var, new pr2("Exception in resume onCancellation handler for " + this, th2));
         }
     }
 
-    public final void l(s4a s4aVar, Throwable th) {
+    public final void l(r4a r4aVar, Throwable th) {
         jz2 jz2Var = this.e;
         int intVolatile = qx.a.getIntVolatile(this, f) & 536870911;
         if (intVolatile == 536870911) {
-            knb.g("The index for Segment.onCancellation(..) is broken");
+            jnb.g("The index for Segment.onCancellation(..) is broken");
             return;
         }
         try {
-            s4aVar.h(intVolatile, jz2Var);
+            r4aVar.h(intVolatile, jz2Var);
         } catch (Throwable th2) {
-            ale.a(jz2Var, new pr2("Exception in invokeOnCancellation handler for " + this, th2));
+            zke.a(jz2Var, new pr2("Exception in invokeOnCancellation handler for " + this, th2));
         }
     }
 
@@ -303,19 +303,19 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
             Unsafe unsafe = qx.a;
             long j = n;
             Object objectVolatile = unsafe.getObjectVolatile(this, j);
-            if (!(objectVolatile instanceof nr7)) {
+            if (!(objectVolatile instanceof mr7)) {
                 return false;
             }
-            xb1 xb1Var = new xb1(this, th, (objectVolatile instanceof rb1) || (objectVolatile instanceof s4a));
+            xb1 xb1Var = new xb1(this, th, (objectVolatile instanceof rb1) || (objectVolatile instanceof r4a));
             while (true) {
                 Unsafe unsafe2 = qx.a;
                 vb1Var = this;
                 if (unsafe2.compareAndSwapObject(vb1Var, n, objectVolatile, xb1Var)) {
-                    nr7 nr7Var = (nr7) objectVolatile;
-                    if (nr7Var instanceof rb1) {
+                    mr7 mr7Var = (mr7) objectVolatile;
+                    if (mr7Var instanceof rb1) {
                         vb1Var.j((rb1) objectVolatile, th);
-                    } else if (nr7Var instanceof s4a) {
-                        vb1Var.l((s4a) objectVolatile, th);
+                    } else if (mr7Var instanceof r4a) {
+                        vb1Var.l((r4a) objectVolatile, th);
                     }
                     if (!vb1Var.w()) {
                         vb1Var.n();
@@ -340,7 +340,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
             return;
         }
         fr3Var.dispose();
-        unsafe.putObjectVolatile(this, j, mr7.a);
+        unsafe.putObjectVolatile(this, j, lr7.a);
     }
 
     public final void o(int i) {
@@ -351,7 +351,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
             int i2 = intVolatile >> 29;
             if (i2 != 0) {
                 if (i2 != 1) {
-                    knb.g("Already resumed");
+                    jnb.g("Already resumed");
                     return;
                 }
                 boolean z = i == 4;
@@ -367,7 +367,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                             mz2Var.c(context, this);
                             return;
                         }
-                        a74 a = axb.a();
+                        a74 a = zwb.a();
                         if (a.c >= 4294967296L) {
                             ws wsVar = a.e;
                             if (wsVar == null) {
@@ -379,7 +379,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                         }
                         a.g(true);
                         try {
-                            tpe.a(this, wy2Var, true);
+                            spe.a(this, wy2Var, true);
                             do {
                             } while (a.i());
                         } finally {
@@ -391,7 +391,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                         return;
                     }
                 }
-                tpe.a(this, wy2Var, z);
+                spe.a(this, wy2Var, z);
                 return;
             }
             vb1 vb1Var = this;
@@ -403,12 +403,12 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
         }
     }
 
-    public Throwable p(pz5 pz5Var) {
-        return pz5Var.getCancellationException();
+    public Throwable p(oz5 oz5Var) {
+        return oz5Var.getCancellationException();
     }
 
     public final Object q() {
-        bz5 bz5Var;
+        az5 az5Var;
         boolean w = w();
         while (true) {
             Unsafe unsafe = qx.a;
@@ -417,7 +417,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
             int i = intVolatile >> 29;
             if (i != 0) {
                 if (i != 2) {
-                    knb.g("Already suspended");
+                    jnb.g("Already suspended");
                     return null;
                 }
                 if (w) {
@@ -428,10 +428,10 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                     throw ((or2) r).a;
                 }
                 int i2 = this.c;
-                if ((i2 != 1 && i2 != 2) || (bz5Var = (bz5) this.e.get(kj5.c)) == null || bz5Var.isActive()) {
+                if ((i2 != 1 && i2 != 2) || (az5Var = (az5) this.e.get(jj5.c)) == null || az5Var.isActive()) {
                     return this.g(r);
                 }
-                CancellationException cancellationException = bz5Var.getCancellationException();
+                CancellationException cancellationException = az5Var.getCancellationException();
                 this.c(cancellationException);
                 throw cancellationException;
             }
@@ -455,7 +455,7 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
 
     @Override // wy2
     public final void resumeWith(Object obj) {
-        Throwable a = sj9.a(obj);
+        Throwable a = rj9.a(obj);
         if (a != null) {
             obj = new or2(a, false);
         }
@@ -464,19 +464,19 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
 
     public final void s() {
         fr3 t = t();
-        if (t == null || (r() instanceof nr7)) {
+        if (t == null || (r() instanceof mr7)) {
             return;
         }
         t.dispose();
-        qx.a.putObjectVolatile(this, h, mr7.a);
+        qx.a.putObjectVolatile(this, h, lr7.a);
     }
 
     public final fr3 t() {
-        bz5 bz5Var = (bz5) this.e.get(kj5.c);
-        if (bz5Var == null) {
+        az5 az5Var = (az5) this.e.get(jj5.c);
+        if (az5Var == null) {
             return null;
         }
-        fr3 c = dxe.c(bz5Var, true, new li2(this));
+        fr3 c = cxe.c(az5Var, true, new li2(this));
         while (true) {
             Unsafe unsafe = qx.a;
             long j = h;
@@ -495,14 +495,14 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
         sb.append(kb3.d(this.d));
         sb.append("){");
         Object r = r();
-        sb.append(r instanceof nr7 ? "Active" : r instanceof xb1 ? "Cancelled" : "Completed");
+        sb.append(r instanceof mr7 ? "Active" : r instanceof xb1 ? "Cancelled" : "Completed");
         sb.append("}@");
         sb.append(kb3.a(this));
         return sb.toString();
     }
 
-    public final void u(mu4 mu4Var) {
-        v(new qb1(mu4Var, (byte) 1));
+    public final void u(lu4 lu4Var) {
+        v(new qb1(lu4Var, (byte) 1));
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:74:0x00bf, code lost:
@@ -516,8 +516,8 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void v(nr7 nr7Var) {
-        nr7 nr7Var2;
+    public final void v(mr7 mr7Var) {
+        mr7 mr7Var2;
         vb1 vb1Var;
         vb1 vb1Var2;
         Unsafe unsafe;
@@ -529,38 +529,38 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                 while (true) {
                     Unsafe unsafe3 = qx.a;
                     vb1 vb1Var3 = this;
-                    nr7 nr7Var3 = nr7Var;
+                    mr7 mr7Var3 = mr7Var;
                     vb1Var = vb1Var3;
-                    nr7Var2 = nr7Var3;
-                    if (!unsafe3.compareAndSwapObject(vb1Var3, n, objectVolatile, nr7Var3)) {
+                    mr7Var2 = mr7Var3;
+                    if (!unsafe3.compareAndSwapObject(vb1Var3, n, objectVolatile, mr7Var3)) {
                         if (unsafe3.getObjectVolatile(vb1Var, j) != objectVolatile) {
                             break;
                         }
                         this = vb1Var;
-                        nr7Var = nr7Var2;
+                        mr7Var = mr7Var2;
                     } else {
                         return;
                     }
                 }
             } else {
-                nr7Var2 = nr7Var;
+                mr7Var2 = mr7Var;
                 vb1Var = this;
-                if ((objectVolatile instanceof rb1) || (objectVolatile instanceof s4a)) {
+                if ((objectVolatile instanceof rb1) || (objectVolatile instanceof r4a)) {
                     break;
                 }
                 if (objectVolatile instanceof or2) {
                     or2 or2Var = (or2) objectVolatile;
                     if (!unsafe2.compareAndSwapInt(or2Var, or2.b, 0, 1)) {
-                        x(nr7Var2, objectVolatile);
+                        x(mr7Var2, objectVolatile);
                         throw null;
                     }
                     if (objectVolatile instanceof xb1) {
                         Throwable th = or2Var.a;
-                        if (nr7Var2 instanceof rb1) {
-                            vb1Var.j((rb1) nr7Var2, th);
+                        if (mr7Var2 instanceof rb1) {
+                            vb1Var.j((rb1) mr7Var2, th);
                             return;
                         } else {
-                            vb1Var.l((s4a) nr7Var2, th);
+                            vb1Var.l((r4a) mr7Var2, th);
                             return;
                         }
                     }
@@ -569,13 +569,13 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                 if (objectVolatile instanceof mr2) {
                     mr2 mr2Var = (mr2) objectVolatile;
                     if (mr2Var.b != null) {
-                        x(nr7Var2, objectVolatile);
+                        x(mr7Var2, objectVolatile);
                         throw null;
                     }
-                    if (nr7Var2 instanceof s4a) {
+                    if (mr7Var2 instanceof r4a) {
                         return;
                     }
-                    rb1 rb1Var = (rb1) nr7Var2;
+                    rb1 rb1Var = (rb1) mr7Var2;
                     Throwable th2 = mr2Var.e;
                     if (th2 != null) {
                         vb1Var.j(rb1Var, th2);
@@ -589,10 +589,10 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                         }
                     } while (unsafe.getObjectVolatile(vb1Var, j) == objectVolatile);
                 } else {
-                    if (nr7Var2 instanceof s4a) {
+                    if (mr7Var2 instanceof r4a) {
                         return;
                     }
-                    mr2 mr2Var2 = new mr2(objectVolatile, (rb1) nr7Var2, (cv4) null, (CancellationException) null, 28);
+                    mr2 mr2Var2 = new mr2(objectVolatile, (rb1) mr7Var2, (bv4) null, (CancellationException) null, 28);
                     while (true) {
                         mr2 mr2Var3 = mr2Var2;
                         Unsafe unsafe4 = qx.a;
@@ -609,12 +609,12 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                         }
                     }
                     this = vb1Var2;
-                    nr7Var = nr7Var2;
+                    mr7Var = mr7Var2;
                 }
             }
             vb1Var2 = vb1Var;
             this = vb1Var2;
-            nr7Var = nr7Var2;
+            mr7Var = mr7Var2;
         }
     }
 
@@ -661,11 +661,11 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
         long j = zq3.n;
         loop0: while (true) {
             Object objectVolatile = qx.a.getObjectVolatile(zq3Var, j);
-            iu5 iu5Var = rdc.b;
-            if (objectVolatile != iu5Var) {
+            hu5 hu5Var = qdc.b;
+            if (objectVolatile != hu5Var) {
                 vb1Var = this;
                 if (!(objectVolatile instanceof Throwable)) {
-                    v95.h(objectVolatile, "Inconsistent state ");
+                    u95.h(objectVolatile, "Inconsistent state ");
                     return;
                 }
                 do {
@@ -674,16 +674,16 @@ public class vb1 extends br3 implements tb1, tz2, ruc {
                         th = (Throwable) objectVolatile;
                     }
                 } while (unsafe.getObjectVolatile(zq3Var, j) == objectVolatile);
-                of6.i("Failed requirement.");
+                nf6.i("Failed requirement.");
                 return;
             }
             while (true) {
                 Unsafe unsafe2 = qx.a;
                 vb1 vb1Var2 = this;
                 vb1Var = vb1Var2;
-                if (unsafe2.compareAndSwapObject(zq3Var, zq3.n, iu5Var, vb1Var2)) {
+                if (unsafe2.compareAndSwapObject(zq3Var, zq3.n, hu5Var, vb1Var2)) {
                     break loop0;
-                } else if (unsafe2.getObjectVolatile(zq3Var, j) != iu5Var) {
+                } else if (unsafe2.getObjectVolatile(zq3Var, j) != hu5Var) {
                     break;
                 } else {
                     this = vb1Var;

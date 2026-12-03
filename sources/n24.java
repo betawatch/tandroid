@@ -14,7 +14,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class n24 implements my2 {
     public final /* synthetic */ r44 a;
@@ -36,7 +36,7 @@ public final class n24 implements my2 {
     @Override // my2
     public final void C(TLRPC.Document document) {
         TLRPC.TL_stickers_removeStickerFromSet tL_stickers_removeStickerFromSet = new TLRPC.TL_stickers_removeStickerFromSet();
-        tL_stickers_removeStickerFromSet.sticker = hw6.c0(document, "").document;
+        tL_stickers_removeStickerFromSet.sticker = gw6.c0(document, "").document;
         ConnectionsManager.getInstance(this.a.d1).sendRequest(tL_stickers_removeStickerFromSet, new ff(this, (byte) 23));
     }
 
@@ -44,14 +44,14 @@ public final class n24 implements my2 {
     public final String D(boolean z) {
         r44 r44Var = this.a;
         if (z) {
-            sc9 adapter = r44Var.i0.getAdapter();
+            rc9 adapter = r44Var.i0.getAdapter();
             w34 w34Var = r44Var.k0;
             if (adapter == w34Var) {
                 return w34Var.x;
             }
             return null;
         }
-        sc9 adapter2 = r44Var.Q.getAdapter();
+        rc9 adapter2 = r44Var.Q.getAdapter();
         r34 r34Var = r44Var.T;
         if (adapter2 == r34Var) {
             return r34Var.w;
@@ -61,12 +61,12 @@ public final class n24 implements my2 {
 
     @Override // my2
     public final void G(TLRPC.Document document) {
-        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(t87.U(document));
+        SpannableStringBuilder valueOf = SpannableStringBuilder.valueOf(s87.U(document));
         valueOf.setSpan(new om(document, (Paint.FontMetricsInt) null), 0, valueOf.length(), 33);
         if (ol.g(valueOf)) {
             r44 r44Var = this.a;
             e eVar = r44Var.Z1;
-            (eVar != null ? b41.b0(eVar) : new b41(r44Var.r, r44Var.a2)).i(pf6.M0(2131751141, null)).j();
+            (eVar != null ? b41.b0(eVar) : new b41(r44Var.r, r44Var.a2)).i(of6.M0(2131751141, null)).j();
         }
     }
 
@@ -76,7 +76,7 @@ public final class n24 implements my2 {
     }
 
     @Override // my2
-    public final cy5 J(ViewGroup viewGroup) {
+    public final by5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -121,10 +121,10 @@ public final class n24 implements my2 {
     @Override // my2
     public final Boolean T(TLRPC.Document document) {
         TLRPC.User f;
-        if (!ygc.h(ygc.t0).p() || (f = ygc.h(ygc.t0).f()) == null) {
+        if (!xgc.h(xgc.t0).p() || (f = xgc.h(xgc.t0).f()) == null) {
             return null;
         }
-        Long i = mhc.i(f);
+        Long i = lhc.i(f);
         return Boolean.valueOf(document != null && (i == null || i.longValue() != document.id));
     }
 
@@ -188,10 +188,10 @@ public final class n24 implements my2 {
         if (!(eVar instanceof bw1) || !((bw1) eVar).N4()) {
             return false;
         }
-        if (ygc.h(ygc.t0).p()) {
+        if (xgc.h(xgc.t0).p()) {
             return true;
         }
-        return ((bw1) eVar).i() != null && mhc.D(((bw1) eVar).i());
+        return ((bw1) eVar).i() != null && lhc.D(((bw1) eVar).i());
     }
 
     @Override // my2
@@ -216,7 +216,7 @@ public final class n24 implements my2 {
             }
         }
         r44 r44Var = this.a;
-        nab.B0(r44Var.Z1, hw6.d0(r44Var.d1).n0(inputStickerSet, true), document);
+        mab.B0(r44Var.Z1, gw6.d0(r44Var.d1).n0(inputStickerSet, true), document);
     }
 
     @Override // my2
@@ -266,7 +266,7 @@ public final class n24 implements my2 {
         r44 r44Var = this.a;
         FrameLayout frameLayout = r44Var.r;
         e eVar = r44Var.Z1;
-        stb stbVar = r44Var.a2;
+        rtb rtbVar = r44Var.a2;
         if (document == null) {
             emojiStatus = new TLRPC.TL_emojiStatusEmpty();
         } else {
@@ -274,22 +274,22 @@ public final class n24 implements my2 {
             tL_emojiStatus.document_id = document.id;
             emojiStatus = tL_emojiStatus;
         }
-        TLRPC.User f = ygc.h(ygc.t0).f();
+        TLRPC.User f = xgc.h(xgc.t0).f();
         Object tL_emojiStatusEmpty = f == null ? new TLRPC.TL_emojiStatusEmpty() : f.emoji_status;
-        zg7.s1(r44Var.d1).u5(emojiStatus, null);
+        yg7.s1(r44Var.d1).u5(emojiStatus, null);
         c24 c24Var = new c24(this, tL_emojiStatusEmpty, (byte) 0);
         if (document != null) {
-            (eVar != null ? b41.b0(eVar) : new b41(frameLayout, stbVar)).r(document, pf6.M0(2131745260, null), pf6.M0(2131743526, null), c24Var).j();
+            (eVar != null ? b41.b0(eVar) : new b41(frameLayout, rtbVar)).r(document, of6.M0(2131745260, null), of6.M0(2131743526, null), c24Var).j();
             return;
         }
-        l31 l31Var = new l31(r44Var.getContext(), stbVar);
-        l31Var.b.setText(pf6.M0(2131746001, null));
+        l31 l31Var = new l31(r44Var.getContext(), rtbVar);
+        l31Var.b.setText(of6.M0(2131746001, null));
         ImageView imageView = l31Var.a;
         imageView.setImageResource(R.drawable.msg_settings_premium);
         imageView.setScaleX(0.8f);
         imageView.setScaleY(0.8f);
-        vub.s(imageView, xtb.z9, stbVar, PorterDuff.Mode.MULTIPLY);
-        r31 r31Var = new r31(stbVar, r44Var.getContext(), true);
+        uub.s(imageView, wtb.z9, rtbVar, PorterDuff.Mode.MULTIPLY);
+        r31 r31Var = new r31(rtbVar, r44Var.getContext(), true);
         r31Var.b = c24Var;
         l31Var.setButton(r31Var);
         if (eVar != null) {
@@ -316,7 +316,7 @@ public final class n24 implements my2 {
     }
 
     @Override // my2
-    public final t87 x() {
+    public final s87 x() {
         return null;
     }
 
@@ -334,7 +334,7 @@ public final class n24 implements my2 {
     }
 
     @Override // my2
-    public final void K(wca wcaVar) {
+    public final void K(vca vcaVar) {
     }
 
     @Override // my2

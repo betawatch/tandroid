@@ -3,7 +3,7 @@
 import android.content.Context;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jl3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,7 +24,7 @@ public final /* synthetic */ class jl3 implements Runnable {
                 rl3 rl3Var = kl3Var.y0;
                 Context context = kl3Var.getContext();
                 i = ((e) rl3Var).currentAccount;
-                rl3Var.showDialog(new j86(3, i, null, context, rl3Var));
+                rl3Var.showDialog(new i86(3, i, null, context, rl3Var));
                 break;
             default:
                 rl3 rl3Var2 = kl3Var.y0;

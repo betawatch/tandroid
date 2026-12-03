@@ -1,36 +1,46 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class t57 extends kp {
-    public final /* synthetic */ z57 c;
+public final class t57 {
+    public final /* synthetic */ e a;
+    public final /* synthetic */ y57 b;
 
-    public t57(z57 z57Var) {
-        this.c = z57Var;
+    public t57(y57 y57Var, e eVar) {
+        this.b = y57Var;
+        this.a = eVar;
     }
 
-    @Override // kp
-    public final int i(int i) {
-        z57 z57Var = this.c;
-        p57 p57Var = z57Var.f;
-        if (i == 0) {
-            return 100;
+    public final void a(boolean z) {
+        y57 y57Var = this.b;
+        o57 o57Var = y57Var.f;
+        if (y57Var.getNeededLayoutManager() != y57Var.getCurrentLayoutManager() && y57Var.a()) {
+            if (o57Var.N0 > 0) {
+                y57Var.P = true;
+                y57Var.o(false);
+                return;
+            }
+            y57Var.b.setLayoutManager(y57Var.getNeededLayoutManager());
         }
-        int i2 = i - 1;
-        Object J = p57Var.J(i2);
-        if (J instanceof TLRPC.TL_inlineBotSwitchPM) {
-            return 100;
+        if (z && !y57Var.a()) {
+            z = false;
         }
-        if (J instanceof TLRPC.Document) {
-            return 20;
+        y57Var.o((!z || o57Var.K() > 0) ? z : false);
+    }
+
+    public final void b(boolean z) {
+        this.b.l(z);
+    }
+
+    public final void c() {
+        y57 y57Var = this.b;
+        pc6 pc6Var = y57Var.L;
+        if (y57Var.b.getLayoutManager() == y57Var.d || !y57Var.K) {
+            return;
         }
-        if (p57Var.I() != null || p57Var.V != null) {
-            i = i2;
-        }
-        s57 s57Var = z57Var.d;
-        s57Var.z1();
-        return s57Var.R.get(i);
+        ol.r(pc6Var);
+        ol.e3(pc6Var, this.a.getFragmentBeginToShow() ? 0L : 100L);
     }
 }

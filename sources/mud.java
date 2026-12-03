@@ -1,49 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class mud implements uvd {
-    public final byte a;
+public interface mud {
+    public static final /* synthetic */ int D = 0;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public mud(int i) {
-        this.a = i;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return uvd.class;
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof uvd)) {
-            return false;
-        }
-        uvd uvdVar = (uvd) obj;
-        return this.a == uvdVar.zza() && ovd.a.equals(uvdVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (ovd.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + ovd.a + ')';
-    }
-
-    @Override // uvd
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // uvd
-    public final ovd zzb() {
-        return ovd.a;
+    static {
+        ztd.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", kve.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", kve.d, "com.android.vending.billing.ALTERNATIVE_BILLING", kve.e}, null);
     }
 }

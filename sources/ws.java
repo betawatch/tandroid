@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ws extends AbstractList implements List {
     public static final Object[] d = new Object[0];
@@ -224,7 +224,7 @@ public final class ws extends AbstractList implements List {
 
     public final void i(int i) {
         if (i < 0) {
-            knb.g("Deque is too big.");
+            jnb.g("Deque is too big.");
             return;
         }
         Object[] objArr = this.b;
@@ -263,7 +263,7 @@ public final class ws extends AbstractList implements List {
         int i2 = this.a;
         if (i2 < m) {
             while (i2 < m) {
-                if (pv5.a(obj, this.b[i2])) {
+                if (ov5.a(obj, this.b[i2])) {
                     i = this.a;
                 } else {
                     i2++;
@@ -278,14 +278,14 @@ public final class ws extends AbstractList implements List {
         while (true) {
             if (i2 >= length) {
                 for (int i3 = 0; i3 < m; i3++) {
-                    if (pv5.a(obj, this.b[i3])) {
+                    if (ov5.a(obj, this.b[i3])) {
                         i2 = i3 + this.b.length;
                         i = this.a;
                     }
                 }
                 return -1;
             }
-            if (pv5.a(obj, this.b[i2])) {
+            if (ov5.a(obj, this.b[i2])) {
                 i = this.a;
                 break;
             }
@@ -330,7 +330,7 @@ public final class ws extends AbstractList implements List {
         if (i2 < m) {
             length = m - 1;
             if (i2 <= length) {
-                while (!pv5.a(obj, this.b[length])) {
+                while (!ov5.a(obj, this.b[length])) {
                     if (length != i2) {
                         length--;
                     }
@@ -349,14 +349,14 @@ public final class ws extends AbstractList implements List {
                     length = objArr.length - 1;
                     int i3 = this.a;
                     if (i3 <= length) {
-                        while (!pv5.a(obj, this.b[length])) {
+                        while (!ov5.a(obj, this.b[length])) {
                             if (length != i3) {
                                 length--;
                             }
                         }
                         i = this.a;
                     }
-                } else if (pv5.a(obj, objArr[m])) {
+                } else if (ov5.a(obj, objArr[m])) {
                     length = m + this.b.length;
                     i = this.a;
                     break;
@@ -531,7 +531,7 @@ public final class ws extends AbstractList implements List {
 
     @Override // java.util.AbstractList
     public final void removeRange(int i, int i2) {
-        swd.a(i, i2, this.c);
+        rwd.a(i, i2, this.c);
         int i3 = i2 - i;
         if (i3 == 0) {
             return;

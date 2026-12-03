@@ -1,46 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.text.TextUtils;
+import android.util.Pair;
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.concurrent.ExecutionException;
+import org.webrtc.MediaStream;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.PeerConnectionFactory;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class pc4 implements Runnable {
+public final /* synthetic */ class pc4 implements Continuation, NativeLifecycleLock.NativePointerCallable, tdb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ String b;
-    public final /* synthetic */ zc4 c;
 
-    public /* synthetic */ pc4(String str, zc4 zc4Var, byte b) {
-        this.a = b;
+    public /* synthetic */ pc4(rn2 rn2Var, String str) {
+        this.a = (byte) 2;
         this.b = str;
-        this.c = zc4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        MediaStream lambda$createLocalMediaStream$1;
+        lambda$createLocalMediaStream$1 = PeerConnectionFactory.lambda$createLocalMediaStream$1(this.b, j);
+        return lambda$createLocalMediaStream$1;
+    }
+
+    @Override // tdb
+    public final Bitmap h(BitmapFactory.Options options) {
+        return BitmapFactory.decodeFile(this.b, options);
+    }
+
+    @Override // com.google.android.gms.tasks.Continuation
+    public final Object then(Task task) {
         byte b = this.a;
-        zc4 zc4Var = this.c;
         String str = this.b;
         switch (b) {
-            case 0:
-                bd4 h = wc4.h(str);
-                h.b();
-                zc4 zc4Var2 = h.l;
-                if (zc4Var2 != null && zc4Var2.c == zc4Var.c) {
-                    h.l = null;
+            case 1:
+                if (!task.isSuccessful()) {
+                    throw new ExecutionException(task.getException());
                 }
-                h.b.add(zc4Var);
-                h.c();
-                if (h.h) {
-                    wc4.e.cancelRunnable(h.d);
-                    h.g = false;
-                    h.h = false;
+                String str2 = (String) task.getResult();
+                if (TextUtils.isEmpty(str2) || !str2.endsWith(str)) {
+                    throw new ExecutionException(new IllegalArgumentException("Unexpected Error: FID NOT matching!"));
                 }
-                h.d(1000L);
-                break;
+                return str;
             default:
-                bd4 h2 = wc4.h(str);
-                h2.b();
-                h2.l = zc4Var;
-                h2.c();
-                break;
+                return !task.isSuccessful() ? Tasks.forException(rn2.q(task)) : Tasks.forResult(new Pair((String) task.getResult(), str));
         }
+    }
+
+    public /* synthetic */ pc4(String str, byte b) {
+        this.a = b;
+        this.b = str;
     }
 }

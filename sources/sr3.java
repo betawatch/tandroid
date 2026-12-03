@@ -5,14 +5,14 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class sr3 extends jh0 {
     public xr3 d;
 
     @Override // jh0
-    public final sc9 a() {
-        xr3 xr3Var = new xr3(ygc.t0, this.a);
+    public final rc9 a() {
+        xr3 xr3Var = new xr3(xgc.t0, this.a);
         this.d = xr3Var;
         xr3Var.r = this;
         return xr3Var;

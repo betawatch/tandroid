@@ -9,9 +9,9 @@ import android.view.animation.DecelerateInterpolator;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qj3 extends sra {
+public final class qj3 extends rra {
     public static final DecelerateInterpolator F = new DecelerateInterpolator();
     public boolean A;
     public int B;
@@ -44,29 +44,29 @@ public final class qj3 extends sra {
         e();
     }
 
-    public final void B(ArrayList arrayList, pd9 pd9Var) {
+    public final void B(ArrayList arrayList, od9 od9Var) {
         for (int size = arrayList.size() - 1; size >= 0; size--) {
             vm3 vm3Var = (vm3) arrayList.get(size);
-            if (C(vm3Var, pd9Var) && vm3Var.a == null && vm3Var.b == null) {
+            if (C(vm3Var, od9Var) && vm3Var.a == null && vm3Var.b == null) {
                 arrayList.remove(vm3Var);
             }
         }
     }
 
-    public final boolean C(vm3 vm3Var, pd9 pd9Var) {
-        if (vm3Var.b == pd9Var) {
+    public final boolean C(vm3 vm3Var, od9 od9Var) {
+        if (vm3Var.b == od9Var) {
             vm3Var.b = null;
         } else {
-            if (vm3Var.a != pd9Var) {
+            if (vm3Var.a != od9Var) {
                 return false;
             }
             vm3Var.a = null;
         }
-        View view = pd9Var.a;
+        View view = od9Var.a;
         view.setAlpha(1.0f);
         view.setTranslationX(0.0f);
         view.setTranslationY(0.0f);
-        d(pd9Var);
+        d(od9Var);
         return true;
     }
 
@@ -77,14 +77,14 @@ public final class qj3 extends sra {
         this.A = false;
     }
 
-    public final void E(pd9 pd9Var) {
-        pd9Var.a.animate().setInterpolator(F);
-        f(pd9Var);
+    public final void E(od9 od9Var) {
+        od9Var.a.animate().setInterpolator(F);
+        f(od9Var);
     }
 
-    @Override // xc9
-    public final void f(pd9 pd9Var) {
-        View view = pd9Var.a;
+    @Override // wc9
+    public final void f(od9 od9Var) {
+        View view = od9Var.a;
         view.animate().cancel();
         ArrayList arrayList = this.q;
         int size = arrayList.size();
@@ -93,34 +93,34 @@ public final class qj3 extends sra {
             if (size < 0) {
                 break;
             }
-            if (((wm3) arrayList.get(size)).a == pd9Var) {
+            if (((wm3) arrayList.get(size)).a == od9Var) {
                 view.setTranslationY(0.0f);
                 view.setTranslationX(0.0f);
-                v(pd9Var);
+                v(od9Var);
                 arrayList.remove(size);
             }
         }
-        B(this.r, pd9Var);
-        if (this.o.remove(pd9Var)) {
+        B(this.r, od9Var);
+        if (this.o.remove(od9Var)) {
             if (view instanceof mh3) {
                 ((mh3) view).setClipProgress(0.0f);
             } else {
                 view.setAlpha(1.0f);
             }
-            d(pd9Var);
+            d(od9Var);
         }
-        if (this.p.remove(pd9Var)) {
+        if (this.p.remove(od9Var)) {
             if (view instanceof mh3) {
                 ((mh3) view).setClipProgress(0.0f);
             } else {
                 view.setAlpha(1.0f);
             }
-            u(pd9Var);
+            u(od9Var);
         }
         ArrayList arrayList2 = this.u;
         for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
             ArrayList arrayList3 = (ArrayList) arrayList2.get(size2);
-            B(arrayList3, pd9Var);
+            B(arrayList3, od9Var);
             if (arrayList3.isEmpty()) {
                 arrayList2.remove(size2);
             }
@@ -133,10 +133,10 @@ public final class qj3 extends sra {
                 if (size4 < 0) {
                     break;
                 }
-                if (((wm3) arrayList5.get(size4)).a == pd9Var) {
+                if (((wm3) arrayList5.get(size4)).a == od9Var) {
                     view.setTranslationY(0.0f);
                     view.setTranslationX(0.0f);
-                    v(pd9Var);
+                    v(od9Var);
                     arrayList5.remove(size4);
                     if (arrayList5.isEmpty()) {
                         arrayList4.remove(size3);
@@ -149,26 +149,26 @@ public final class qj3 extends sra {
         ArrayList arrayList6 = this.s;
         for (int size5 = arrayList6.size() - 1; size5 >= 0; size5--) {
             ArrayList arrayList7 = (ArrayList) arrayList6.get(size5);
-            if (arrayList7.remove(pd9Var)) {
+            if (arrayList7.remove(od9Var)) {
                 if (view instanceof mh3) {
                     ((mh3) view).setClipProgress(1.0f);
                 } else {
                     view.setAlpha(1.0f);
                 }
-                u(pd9Var);
+                u(od9Var);
                 if (arrayList7.isEmpty()) {
                     arrayList6.remove(size5);
                 }
             }
         }
-        this.x.remove(pd9Var);
-        this.v.remove(pd9Var);
-        this.y.remove(pd9Var);
-        this.w.remove(pd9Var);
+        this.x.remove(od9Var);
+        this.v.remove(od9Var);
+        this.y.remove(od9Var);
+        this.w.remove(od9Var);
         A();
     }
 
-    @Override // xc9
+    @Override // wc9
     public final void g() {
         ArrayList arrayList = this.q;
         int size = arrayList.size();
@@ -186,11 +186,11 @@ public final class qj3 extends sra {
         }
         ArrayList arrayList2 = this.o;
         for (int size2 = arrayList2.size() - 1; size2 >= 0; size2--) {
-            pd9 pd9Var = (pd9) arrayList2.get(size2);
-            View view2 = pd9Var.a;
+            od9 od9Var = (od9) arrayList2.get(size2);
+            View view2 = od9Var.a;
             view2.setTranslationY(0.0f);
             view2.setTranslationX(0.0f);
-            d(pd9Var);
+            d(od9Var);
             arrayList2.remove(size2);
         }
         ArrayList arrayList3 = this.p;
@@ -200,26 +200,26 @@ public final class qj3 extends sra {
             if (size3 < 0) {
                 break;
             }
-            pd9 pd9Var2 = (pd9) arrayList3.get(size3);
-            View view3 = pd9Var2.a;
+            od9 od9Var2 = (od9) arrayList3.get(size3);
+            View view3 = od9Var2.a;
             if (view3 instanceof mh3) {
                 ((mh3) view3).setClipProgress(0.0f);
             } else {
                 view3.setAlpha(1.0f);
             }
-            u(pd9Var2);
+            u(od9Var2);
             arrayList3.remove(size3);
         }
         ArrayList arrayList4 = this.r;
         for (int size4 = arrayList4.size() - 1; size4 >= 0; size4--) {
             vm3 vm3Var = (vm3) arrayList4.get(size4);
-            pd9 pd9Var3 = vm3Var.a;
-            if (pd9Var3 != null) {
-                C(vm3Var, pd9Var3);
+            od9 od9Var3 = vm3Var.a;
+            if (od9Var3 != null) {
+                C(vm3Var, od9Var3);
             }
-            pd9 pd9Var4 = vm3Var.b;
-            if (pd9Var4 != null) {
-                C(vm3Var, pd9Var4);
+            od9 od9Var4 = vm3Var.b;
+            if (od9Var4 != null) {
+                C(vm3Var, od9Var4);
             }
         }
         arrayList4.clear();
@@ -243,14 +243,14 @@ public final class qj3 extends sra {
             for (int size7 = arrayList7.size() - 1; size7 >= 0; size7--) {
                 ArrayList arrayList8 = (ArrayList) arrayList7.get(size7);
                 for (int size8 = arrayList8.size() - 1; size8 >= 0; size8--) {
-                    pd9 pd9Var5 = (pd9) arrayList8.get(size8);
-                    View view5 = pd9Var5.a;
+                    od9 od9Var5 = (od9) arrayList8.get(size8);
+                    View view5 = od9Var5.a;
                     if (view5 instanceof mh3) {
                         ((mh3) view5).setClipProgress(0.0f);
                     } else {
                         view5.setAlpha(1.0f);
                     }
-                    u(pd9Var5);
+                    u(od9Var5);
                     arrayList8.remove(size8);
                     if (arrayList8.isEmpty()) {
                         arrayList7.remove(arrayList8);
@@ -262,13 +262,13 @@ public final class qj3 extends sra {
                 ArrayList arrayList10 = (ArrayList) arrayList9.get(size9);
                 for (int size10 = arrayList10.size() - 1; size10 >= 0; size10--) {
                     vm3 vm3Var2 = (vm3) arrayList10.get(size10);
-                    pd9 pd9Var6 = vm3Var2.a;
-                    if (pd9Var6 != null) {
-                        C(vm3Var2, pd9Var6);
+                    od9 od9Var6 = vm3Var2.a;
+                    if (od9Var6 != null) {
+                        C(vm3Var2, od9Var6);
                     }
-                    pd9 pd9Var7 = vm3Var2.b;
-                    if (pd9Var7 != null) {
-                        C(vm3Var2, pd9Var7);
+                    od9 od9Var7 = vm3Var2.b;
+                    if (od9Var7 != null) {
+                        C(vm3Var2, od9Var7);
                     }
                     if (arrayList10.isEmpty()) {
                         arrayList9.remove(arrayList10);
@@ -283,7 +283,7 @@ public final class qj3 extends sra {
         }
     }
 
-    @Override // xc9
+    @Override // wc9
     public final boolean k() {
         if (!this.p.isEmpty()) {
             return true;
@@ -292,7 +292,7 @@ public final class qj3 extends sra {
         return (arrayList.isEmpty() && this.q.isEmpty() && arrayList.isEmpty() && this.w.isEmpty() && this.x.isEmpty() && this.v.isEmpty() && this.y.isEmpty() && this.t.isEmpty() && this.s.isEmpty() && this.u.isEmpty()) ? false : true;
     }
 
-    @Override // xc9
+    @Override // wc9
     public final void m() {
         ArrayList arrayList;
         int i;
@@ -315,15 +315,15 @@ public final class qj3 extends sra {
             Object obj = arrayList2.get(i2);
             i2++;
             byte b = 0;
-            pd9 pd9Var = (pd9) obj;
-            View view = pd9Var.a;
-            this.x.add(pd9Var);
+            od9 od9Var = (od9) obj;
+            View view = od9Var.a;
+            this.x.add(od9Var);
             if (!(view instanceof mh3) || this.A) {
                 arrayList = arrayList2;
                 i = size;
                 j = j2;
                 ViewPropertyAnimator animate = view.animate();
-                animate.setDuration(180L).setStartDelay(0L).alpha(0.0f).setListener(new um3(this, pd9Var, animate, view)).start();
+                animate.setDuration(180L).setStartDelay(0L).alpha(0.0f).setListener(new um3(this, od9Var, animate, view)).start();
             } else {
                 mh3 mh3Var = (mh3) view;
                 mh3 mh3Var2 = this.z;
@@ -347,7 +347,7 @@ public final class qj3 extends sra {
                     mh3Var.setOutlineProvider(null);
                     ObjectAnimator duration = ObjectAnimator.ofFloat(mh3Var, fo.h, 1.0f).setDuration(180L);
                     duration.setInterpolator(decelerateInterpolator);
-                    duration.addListener(new tm3(this, pd9Var, mh3Var, b));
+                    duration.addListener(new tm3(this, od9Var, mh3Var, b));
                     duration.start();
                     j = j2;
                 } else {
@@ -355,7 +355,7 @@ public final class qj3 extends sra {
                     j = j2;
                     ObjectAnimator duration2 = ObjectAnimator.ofFloat(mh3Var, (Property<mh3, Float>) View.ALPHA, 1.0f).setDuration(180L);
                     duration2.setInterpolator(decelerateInterpolator);
-                    duration2.addListener(new tm3(this, pd9Var, mh3Var, (byte) 1));
+                    duration2.addListener(new tm3(this, od9Var, mh3Var, (byte) 1));
                     duration2.start();
                 }
             }
@@ -396,12 +396,12 @@ public final class qj3 extends sra {
                                     Object obj2 = arrayList7.get(i4);
                                     i4++;
                                     wm3 wm3Var = (wm3) obj2;
-                                    pd9 pd9Var2 = wm3Var.a;
+                                    od9 od9Var2 = wm3Var.a;
                                     int i5 = wm3Var.b;
                                     int i6 = wm3Var.c;
                                     int i7 = wm3Var.d;
                                     int i8 = wm3Var.e;
-                                    View view2 = pd9Var2.a;
+                                    View view2 = od9Var2.a;
                                     int i9 = i7 - i5;
                                     int i10 = i8 - i6;
                                     if (i9 != 0) {
@@ -431,8 +431,8 @@ public final class qj3 extends sra {
                                         }
                                     }
                                     ViewPropertyAnimator animate2 = view2.animate();
-                                    qj3Var.w.add(pd9Var2);
-                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new ud3(qj3Var, pd9Var2, i9, view2, i10, animate2, (byte) 1)).start();
+                                    qj3Var.w.add(od9Var2);
+                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new ud3(qj3Var, od9Var2, i9, view2, i10, animate2, (byte) 1)).start();
                                 }
                             }
                         default:
@@ -449,17 +449,17 @@ public final class qj3 extends sra {
                                     i12++;
                                     vm3 vm3Var = (vm3) obj3;
                                     ArrayList arrayList8 = qj3Var2.y;
-                                    pd9 pd9Var3 = vm3Var.a;
-                                    pd9 pd9Var4 = vm3Var.b;
-                                    if (pd9Var3 != null && pd9Var4 != null) {
+                                    od9 od9Var3 = vm3Var.a;
+                                    od9 od9Var4 = vm3Var.b;
+                                    if (od9Var3 != null && od9Var4 != null) {
                                         AnimatorSet animatorSet = new AnimatorSet();
                                         animatorSet.setDuration(j4);
-                                        View view3 = pd9Var3.a;
+                                        View view3 = od9Var3.a;
                                         Property property = View.ALPHA;
-                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofFloat(pd9Var4.a, (Property<View, Float>) property, 1.0f));
+                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofFloat(od9Var4.a, (Property<View, Float>) property, 1.0f));
                                         arrayList8.add(vm3Var.a);
                                         arrayList8.add(vm3Var.b);
-                                        animatorSet.addListener(new b22(qj3Var2, vm3Var, pd9Var3, animatorSet, (byte) 2));
+                                        animatorSet.addListener(new b22(qj3Var2, vm3Var, od9Var3, animatorSet, (byte) 2));
                                         animatorSet.start();
                                     }
                                     j4 = 180;
@@ -501,12 +501,12 @@ public final class qj3 extends sra {
                                     Object obj2 = arrayList72.get(i4);
                                     i4++;
                                     wm3 wm3Var = (wm3) obj2;
-                                    pd9 pd9Var2 = wm3Var.a;
+                                    od9 od9Var2 = wm3Var.a;
                                     int i5 = wm3Var.b;
                                     int i6 = wm3Var.c;
                                     int i7 = wm3Var.d;
                                     int i8 = wm3Var.e;
-                                    View view2 = pd9Var2.a;
+                                    View view2 = od9Var2.a;
                                     int i9 = i7 - i5;
                                     int i10 = i8 - i6;
                                     if (i9 != 0) {
@@ -536,8 +536,8 @@ public final class qj3 extends sra {
                                         }
                                     }
                                     ViewPropertyAnimator animate2 = view2.animate();
-                                    qj3Var.w.add(pd9Var2);
-                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new ud3(qj3Var, pd9Var2, i9, view2, i10, animate2, (byte) 1)).start();
+                                    qj3Var.w.add(od9Var2);
+                                    animate2.setDuration(180L).setStartDelay(0L).setListener(new ud3(qj3Var, od9Var2, i9, view2, i10, animate2, (byte) 1)).start();
                                 }
                             }
                         default:
@@ -554,17 +554,17 @@ public final class qj3 extends sra {
                                     i12++;
                                     vm3 vm3Var = (vm3) obj3;
                                     ArrayList arrayList8 = qj3Var2.y;
-                                    pd9 pd9Var3 = vm3Var.a;
-                                    pd9 pd9Var4 = vm3Var.b;
-                                    if (pd9Var3 != null && pd9Var4 != null) {
+                                    od9 od9Var3 = vm3Var.a;
+                                    od9 od9Var4 = vm3Var.b;
+                                    if (od9Var3 != null && od9Var4 != null) {
                                         AnimatorSet animatorSet = new AnimatorSet();
                                         animatorSet.setDuration(j4);
-                                        View view3 = pd9Var3.a;
+                                        View view3 = od9Var3.a;
                                         Property property = View.ALPHA;
-                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofFloat(pd9Var4.a, (Property<View, Float>) property, 1.0f));
+                                        animatorSet.playTogether(ObjectAnimator.ofFloat(view3, (Property<View, Float>) property, 0.0f), ObjectAnimator.ofFloat(od9Var4.a, (Property<View, Float>) property, 1.0f));
                                         arrayList8.add(vm3Var.a);
                                         arrayList8.add(vm3Var.b);
-                                        animatorSet.addListener(new b22(qj3Var2, vm3Var, pd9Var3, animatorSet, (byte) 2));
+                                        animatorSet.addListener(new b22(qj3Var2, vm3Var, od9Var3, animatorSet, (byte) 2));
                                         animatorSet.start();
                                     }
                                     j4 = 180;
@@ -603,11 +603,11 @@ public final class qj3 extends sra {
                         }
                         Object obj2 = arrayList9.get(i4);
                         i4++;
-                        pd9 pd9Var2 = (pd9) obj2;
-                        View view2 = pd9Var2.a;
-                        qj3Var.v.add(pd9Var2);
+                        od9 od9Var2 = (od9) obj2;
+                        View view2 = od9Var2.a;
+                        qj3Var.v.add(od9Var2);
                         ViewPropertyAnimator animate2 = view2.animate();
-                        animate2.alpha(1.0f).setDuration(180L).setStartDelay(j4).setListener(new um3(qj3Var, pd9Var2, view2, animate2)).start();
+                        animate2.alpha(1.0f).setDuration(180L).setStartDelay(j4).setListener(new um3(qj3Var, od9Var2, view2, animate2)).start();
                     }
                 }
             }.run();
@@ -615,40 +615,40 @@ public final class qj3 extends sra {
         this.A = false;
     }
 
-    @Override // sra
-    public final void p(pd9 pd9Var) {
-        E(pd9Var);
-        View view = pd9Var.a;
+    @Override // rra
+    public final void p(od9 od9Var) {
+        E(od9Var);
+        View view = od9Var.a;
         if (!(view instanceof mh3)) {
             view.setAlpha(0.0f);
         }
         ArrayList arrayList = this.p;
-        arrayList.add(pd9Var);
+        arrayList.add(od9Var);
         if (arrayList.size() > 2) {
             for (int i = 0; i < arrayList.size(); i++) {
-                ((pd9) arrayList.get(i)).a.setAlpha(0.0f);
-                if (((pd9) arrayList.get(i)).a instanceof mh3) {
-                    ((mh3) ((pd9) arrayList.get(i)).a).setMoving(true);
+                ((od9) arrayList.get(i)).a.setAlpha(0.0f);
+                if (((od9) arrayList.get(i)).a instanceof mh3) {
+                    ((mh3) ((od9) arrayList.get(i)).a).setMoving(true);
                 }
             }
         }
     }
 
-    @Override // sra
-    public final boolean q(pd9 pd9Var, pd9 pd9Var2, w59 w59Var, int i, int i2, int i3, int i4) {
-        View view = pd9Var.a;
+    @Override // rra
+    public final boolean q(od9 od9Var, od9 od9Var2, v59 v59Var, int i, int i2, int i3, int i4) {
+        View view = od9Var.a;
         if (!(view instanceof mh3)) {
             return false;
         }
-        E(pd9Var);
-        E(pd9Var2);
-        View view2 = pd9Var2.a;
+        E(od9Var);
+        E(od9Var2);
+        View view2 = od9Var2.a;
         view.setAlpha(1.0f);
         view2.setAlpha(0.0f);
         view2.setTranslationX(0.0f);
         vm3 vm3Var = new vm3();
-        vm3Var.a = pd9Var;
-        vm3Var.b = pd9Var2;
+        vm3Var.a = od9Var;
+        vm3Var.b = od9Var2;
         vm3Var.c = i;
         vm3Var.d = i2;
         vm3Var.e = i3;
@@ -657,18 +657,18 @@ public final class qj3 extends sra {
         return true;
     }
 
-    @Override // sra
-    public final boolean r(pd9 pd9Var, w59 w59Var, int i, int i2, int i3, int i4) {
-        View view = pd9Var.a;
+    @Override // rra
+    public final boolean r(od9 od9Var, v59 v59Var, int i, int i2, int i3, int i4) {
+        View view = od9Var.a;
         int translationX = i + ((int) view.getTranslationX());
-        View view2 = pd9Var.a;
+        View view2 = od9Var.a;
         int translationY = i2 + ((int) view2.getTranslationY());
-        E(pd9Var);
+        E(od9Var);
         int i5 = i4 - translationY;
         if (i3 - translationX != 0) {
             view.setTranslationX(-r1);
         } else if (i5 == 0) {
-            v(pd9Var);
+            v(od9Var);
             return false;
         }
         if (i5 != 0) {
@@ -680,7 +680,7 @@ public final class qj3 extends sra {
             ((bm3) view2).a = true;
         }
         wm3 wm3Var = new wm3();
-        wm3Var.a = pd9Var;
+        wm3Var.a = od9Var;
         wm3Var.b = translationX;
         wm3Var.c = translationY;
         wm3Var.d = i3;
@@ -689,10 +689,10 @@ public final class qj3 extends sra {
         return true;
     }
 
-    @Override // sra
-    public final void s(pd9 pd9Var, w59 w59Var) {
-        E(pd9Var);
-        this.o.add(pd9Var);
+    @Override // rra
+    public final void s(od9 od9Var, v59 v59Var) {
+        E(od9Var);
+        this.o.add(od9Var);
         if (this.A) {
             return;
         }
@@ -709,12 +709,12 @@ public final class qj3 extends sra {
             }
             i++;
         }
-        if (pd9Var.a == mh3Var) {
+        if (od9Var.a == mh3Var) {
             this.z = mh3Var;
         }
     }
 
-    @Override // sra
+    @Override // rra
     public final void y() {
         ql3 ql3Var = this.E;
         if (ql3Var.c.K0() == 0) {
@@ -734,7 +734,7 @@ public final class qj3 extends sra {
 
     public final void z(ArrayList arrayList) {
         for (int size = arrayList.size() - 1; size >= 0; size--) {
-            ((pd9) arrayList.get(size)).a.animate().cancel();
+            ((od9) arrayList.get(size)).a.animate().cancel();
         }
     }
 }

@@ -1,18 +1,42 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class ly5 extends v2 {
-    public static final ly5 e = new ly5(new Object[0]);
-    public final Object[] d;
+import java.util.Iterator;
+import java.util.NoSuchElementException;
 
-    public ly5(Object[] objArr) {
-        super(objArr.length, 0);
-        this.d = objArr;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class ly5 implements Iterator {
+    public static final ly5 a;
+    public static final /* synthetic */ ly5[] b;
+
+    static {
+        ly5 ly5Var = new ly5("INSTANCE", 0);
+        a = ly5Var;
+        b = new ly5[]{ly5Var};
     }
 
-    @Override // v2
-    public final Object a(int i) {
-        return this.d[i];
+    public static ly5 valueOf(String str) {
+        return (ly5) Enum.valueOf(ly5.class, str);
+    }
+
+    public static ly5[] values() {
+        return (ly5[]) b.clone();
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return false;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        throw new NoSuchElementException();
+    }
+
+    @Override // java.util.Iterator
+    public final void remove() {
+        v2f.o("no calls to next() since the last call to remove()", false);
     }
 }

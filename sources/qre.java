@@ -1,53 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class qre {
-    public static void a(String str, boolean z) {
-        if (!z) {
-            throw g38.a(str, null);
-        }
+public final class qre implements wv7 {
+    public static final qre a = new qre();
+
+    static {
+        ttb.y(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, ttb.u(ttb.q(tvd.class, new lud(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static int b(int i) {
-        if (i == 20) {
-            return 63750;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 30) {
-            return 2250000;
-        }
-        switch (i) {
-            case 5:
-                return 80000;
-            case 6:
-                return 768000;
-            case 7:
-                return 192000;
-            case 8:
-                return 2250000;
-            case 9:
-                return 40000;
-            case 10:
-                return 100000;
-            case 11:
-                return od1.AUDIO_CONTENT_SAMPLING_RATE;
-            case 12:
-                return 7000;
-            default:
-                switch (i) {
-                    case 14:
-                        return 3062500;
-                    case 15:
-                        return 8000;
-                    case 16:
-                        return 256000;
-                    case 17:
-                        return 336000;
-                    case 18:
-                        return 768000;
-                    default:
-                        return -2147483647;
-                }
-        }
+        throw null;
     }
 }

@@ -4,32 +4,32 @@ import android.content.Context;
 import android.graphics.Point;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class x81 extends FrameLayout {
     public final /* synthetic */ byte a;
     public int b;
-    public final /* synthetic */ as7 c;
+    public final /* synthetic */ zr7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ x81(as7 as7Var, Context context, byte b) {
+    public /* synthetic */ x81(zr7 zr7Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.c = as7Var;
+        this.c = zr7Var;
         this.b = -1;
     }
 
     @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.a;
-        as7 as7Var = this.c;
+        zr7 zr7Var = this.c;
         switch (b) {
             case 0:
                 super.onLayout(z, i, i2, i3, i4);
                 int measuredWidth = (getMeasuredWidth() + getMeasuredHeight()) << 16;
                 if (this.b != measuredWidth) {
                     this.b = measuredWidth;
-                    ((j91) as7Var).M.f();
+                    ((j91) zr7Var).M.f();
                     break;
                 }
                 break;
@@ -38,7 +38,7 @@ public final class x81 extends FrameLayout {
                 int i5 = i4 - i2;
                 int i6 = this.b;
                 if (i6 != -1 && Math.abs(i6 - i5) > ol.M(20.0f)) {
-                    ((gf2) as7Var).b.C0(r1.W - 1);
+                    ((gf2) zr7Var).b.C0(r1.W - 1);
                 }
                 this.b = i5;
                 break;
@@ -49,9 +49,9 @@ public final class x81 extends FrameLayout {
                 int i8 = this.b;
                 if (i8 > 0 && i8 != i7) {
                     setVisibility(8);
-                    me5 me5Var = (me5) as7Var;
-                    me5Var.y = false;
-                    me5Var.a();
+                    le5 le5Var = (le5) zr7Var;
+                    le5Var.y = false;
+                    le5Var.a();
                 }
                 this.b = i7;
                 break;

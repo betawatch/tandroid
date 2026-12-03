@@ -1,51 +1,64 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.List;
+import java.util.ListIterator;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class uhd extends cid {
-    public final transient int r;
-    public final transient int s;
-    public final /* synthetic */ cid w;
+public final class uhd extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uhd(cid cidVar, int i, int i2) {
-        super((byte) 2);
-        this.w = cidVar;
-        this.r = i;
-        this.s = i2;
+    public uhd(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
+        this.e = m3Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        cgf.a(i, this.s);
-        return this.w.get(i + this.r);
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        ((tid) m3Var.h).d++;
+        if (isEmpty) {
+            m3Var.k();
+        }
     }
 
-    @Override // tad
-    public final int q() {
-        return this.w.s() + this.r + this.s;
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
     }
 
-    @Override // tad
-    public final int s() {
-        return this.w.s() + this.r;
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
     }
 
-    @Override // tad
-    public final Object[] v() {
-        return this.w.v();
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
     }
 
-    @Override // cid, java.util.List
-    /* renamed from: y, reason: merged with bridge method [inline-methods] */
-    public final cid subList(int i, int i2) {
-        cgf.c(i, i2, this.s);
-        int i3 = this.r;
-        return this.w.subList(i + i3, i2 + i3);
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uhd(m3 m3Var) {
+        super(m3Var, (byte) 0);
+        this.e = m3Var;
     }
 }

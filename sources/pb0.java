@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class pb0 {
     public final String a;
@@ -35,7 +35,7 @@ public final class pb0 {
         }
         int i = pb0Var.c;
         int i2 = this.c;
-        return i2 == 0 ? i == 0 : op8.c(i2, i);
+        return i2 == 0 ? i == 0 : np8.c(i2, i);
     }
 
     public final int hashCode() {
@@ -44,7 +44,7 @@ public final class pb0 {
         long j = this.b;
         int i = (((hashCode ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j))) * 1000003;
         int i2 = this.c;
-        return i ^ (i2 != 0 ? op8.F(i2) : 0);
+        return i ^ (i2 != 0 ? np8.F(i2) : 0);
     }
 
     public final String toString() {

@@ -1,37 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum wef implements dtd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF1(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF3(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF5(3),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF7(7),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF9(8),
-    b(4),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF69(5),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF78(6),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF91(9);
+public final class wef implements fff {
+    public final ArrayList a;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    wef(int i) {
-        this.a = i;
+    public wef(Context context, pef pefVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        pefVar.getClass();
+        arrayList.add(new yff(context, pefVar));
     }
 
-    @Override // dtd
-    public final int zza() {
-        return this.a;
+    @Override // fff
+    public final void a(dy dyVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((fff) obj).a(dyVar);
+        }
     }
 }

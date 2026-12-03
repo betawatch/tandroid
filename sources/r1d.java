@@ -1,238 +1,132 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.util.regex.Pattern;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class r1d extends View {
-    public ObjectAnimator E;
-    public final View F;
-    public int[] G;
-    public final s20 H;
-    public final Paint I;
-    public float J;
-    public final stb a;
-    public final Paint b;
-    public final Paint c;
-    public final TextPaint d;
-    public final Paint e;
-    public String f;
-    public int h;
-    public int n;
-    public final RectF r;
-    public boolean s;
-    public final Canvas w;
-    public final Bitmap x;
-    public float y;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class r1d {
+    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
+    public static final Object b = new Object();
+    public static volatile File c;
 
-    public r1d(Context context, boolean z, View view, stb stbVar) {
-        super(context);
-        this.G = new int[4];
-        this.H = new s20(this);
-        this.I = new Paint(1);
-        this.a = stbVar;
-        this.r = new RectF();
-        if (z) {
-            Bitmap createBitmap = Bitmap.createBitmap(ol.M(18.0f), ol.M(18.0f), Bitmap.Config.ARGB_4444);
-            this.x = createBitmap;
-            this.w = new Canvas(createBitmap);
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
+    
+        if (r1 == false) goto L36;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean a(File file, File file2) {
+        boolean z = false;
+        if (file == null) {
+            return false;
         }
-        this.F = view;
-        TextPaint textPaint = new TextPaint(1);
-        this.d = textPaint;
-        textPaint.setTextSize(ol.M(14.0f));
-        textPaint.setTypeface(ol.o());
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(ol.M(2.0f));
-        paint.setColor(0);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        PorterDuff.Mode mode = PorterDuff.Mode.CLEAR;
-        paint.setXfermode(new PorterDuffXfermode(mode));
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        paint2.setColor(0);
-        paint2.setXfermode(new PorterDuffXfermode(mode));
-        this.e = new Paint(1);
-    }
-
-    private void setProgress(float f) {
-        if (this.y == f) {
-            return;
+        if (file.equals(file2)) {
+            return true;
         }
-        this.y = f;
-        invalidate();
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (z == this.s) {
-            return;
-        }
-        this.s = z;
-        if (z2) {
-            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, this.H, z ? 1.0f : 0.0f);
-            this.E = ofFloat;
-            ofFloat.setDuration(300L);
-            this.E.start();
-            return;
-        }
-        ObjectAnimator objectAnimator = this.E;
-        if (objectAnimator != null) {
-            objectAnimator.cancel();
-        }
-        this.y = z ? 1.0f : 0.0f;
-        invalidate();
-    }
-
-    public final void b(int i, int i2) {
-        int[] iArr = this.G;
-        if (iArr == null) {
-            iArr = new int[4];
-            this.G = iArr;
-        }
-        iArr[i] = i2;
-        invalidate();
-    }
-
-    public TextPaint getTextPaint() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float f;
-        Canvas canvas2 = canvas;
-        float measuredWidth = getMeasuredWidth();
-        float measuredHeight = getMeasuredHeight();
-        RectF rectF = this.r;
-        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
-        View view = this.F;
-        stb stbVar = this.a;
-        xtb.s(this, view, stbVar);
-        float measuredHeight2 = getMeasuredHeight() / 2;
-        float measuredHeight3 = getMeasuredHeight() / 2;
-        Paint e = stbVar != null ? stbVar.e("paintChatActionBackground") : null;
-        if (e == null) {
-            e = xtb.T0("paintChatActionBackground");
-        }
-        canvas2.drawRoundRect(rectF, measuredHeight2, measuredHeight3, e);
-        if (stbVar == null ? xtb.b1() : stbVar.h()) {
-            float measuredHeight4 = getMeasuredHeight() / 2;
-            float measuredHeight5 = getMeasuredHeight() / 2;
-            Paint e2 = stbVar != null ? stbVar.e("paintChatActionBackgroundDarken") : null;
-            if (e2 == null) {
-                e2 = xtb.T0("paintChatActionBackgroundDarken");
+        synchronized (b) {
+            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
+            try {
+                FileInputStream fileInputStream = new FileInputStream(file);
+                try {
+                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
+                    try {
+                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
+                        fileOutputStream.getFD().sync();
+                        fileOutputStream.close();
+                        fileInputStream.close();
+                        z = file3.renameTo(file2);
+                    } finally {
+                    }
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
             }
-            canvas2.drawRoundRect(rectF, measuredHeight4, measuredHeight5, e2);
         }
-        if (this.J > 0.0f) {
-            canvas2.drawRoundRect(rectF, getMeasuredHeight() / 2, getMeasuredHeight() / 2, this.I);
+        return z;
+    }
+
+    public static File b(String str) {
+        File file = c;
+        if (file == null) {
+            file = new File(a.h(), "wallpaper");
+            file.mkdirs();
+            c = file;
         }
-        int i = xtb.Zc;
-        int v0 = xtb.v0(i, stbVar);
-        TextPaint textPaint = this.d;
-        textPaint.setColor(v0);
-        int D = op8.D(28.0f, getMeasuredWidth() - this.h, 2);
-        canvas2.drawText(this.f, ol.M(28.0f) + D, ol.M(21.0f), textPaint);
-        canvas2.save();
-        canvas2.translate(D, ol.M(7.0f));
-        Bitmap bitmap = this.x;
-        int i2 = 0;
-        Paint paint = this.e;
-        if (bitmap != null) {
-            float f2 = this.y;
-            float f3 = f2 / 0.5f;
-            if (f2 <= 0.5f) {
-                f = f3;
-            } else {
-                f3 = 2.0f - f3;
-                f = 1.0f;
+        if (str == null) {
+            return new File(file, ".none");
+        }
+        File file2 = new File(file, str);
+        if (file2.exists()) {
+            return file2;
+        }
+        synchronized (b) {
+            File file3 = new File(a.h(), str);
+            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
+    
+        if (r0 == false) goto L28;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
+        boolean z = false;
+        if (bitmap == null) {
+            return false;
+        }
+        synchronized (b) {
+            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
+            try {
+                FileOutputStream fileOutputStream = new FileOutputStream(file2);
+                try {
+                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
+                        fileOutputStream.close();
+                        return false;
+                    }
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    z = file2.renameTo(file);
+                } finally {
+                }
+            } finally {
+                try {
+                    return z;
+                } finally {
+                }
             }
-            float M = ol.M(1.0f) * f3;
-            rectF.set(M, M, ol.M(18.0f) - M, ol.M(18.0f) - M);
-            bitmap.eraseColor(0);
-            paint.setColor(xtb.v0(i, stbVar));
-            float width = rectF.width() / 2.0f;
-            float height = rectF.height() / 2.0f;
-            Canvas canvas3 = this.w;
-            canvas3.drawRoundRect(rectF, width, height, paint);
-            if (f != 1.0f) {
-                float min = Math.min(ol.M(7.0f), (ol.M(7.0f) * f) + M);
-                rectF.set(ol.M(2.0f) + min, ol.M(2.0f) + min, ol.M(16.0f) - min, ol.M(16.0f) - min);
-                canvas3.drawRoundRect(rectF, rectF.width() / 2.0f, rectF.height() / 2.0f, this.b);
-            }
-            if (this.y > 0.5f) {
-                float f4 = 1.0f - f3;
-                Paint paint2 = this.c;
-                canvas3.drawLine(ol.M(7.3f), ol.M(13.0f), (int) (ol.M(7.3f) - (ol.M(2.5f) * f4)), (int) (ol.M(13.0f) - (ol.M(2.5f) * f4)), paint2);
-                canvas3.drawLine(ol.M(7.3f), ol.M(13.0f), (int) ((ol.M(6.0f) * f4) + ol.M(7.3f)), (int) (ol.M(13.0f) - (ol.M(6.0f) * f4)), paint2);
-            }
-            canvas2.drawBitmap(bitmap, 0.0f, 0.0f, (Paint) null);
+        }
+    }
+
+    public static File d(String str) {
+        String str2;
+        if (TextUtils.isEmpty(str)) {
+            str2 = null;
         } else {
-            rectF.set(0.0f, 0.0f, ol.M(18.0f), ol.M(18.0f));
-            int[] iArr = this.G;
-            if (iArr[3] != 0) {
-                while (i2 < 4) {
-                    paint.setColor(this.G[i2]);
-                    RectF rectF2 = rectF;
-                    canvas2.drawArc(rectF2, (i2 * 90) - 90, 90.0f, true, paint);
-                    i2++;
-                    rectF = rectF2;
-                    canvas2 = canvas;
-                }
-            } else {
-                RectF rectF3 = rectF;
-                if (iArr[2] != 0) {
-                    while (i2 < 3) {
-                        paint.setColor(this.G[i2]);
-                        RectF rectF4 = rectF3;
-                        canvas.drawArc(rectF4, (i2 * es7.E1) - 90, 120.0f, true, paint);
-                        rectF3 = rectF4;
-                        i2++;
-                    }
-                } else if (iArr[1] != 0) {
-                    while (i2 < 2) {
-                        paint.setColor(this.G[i2]);
-                        RectF rectF5 = rectF3;
-                        canvas.drawArc(rectF5, (i2 * es7.J2) - 90, 180.0f, true, paint);
-                        i2++;
-                        rectF3 = rectF5;
-                    }
-                } else {
-                    canvas2 = canvas;
-                    paint.setColor(iArr[0]);
-                    canvas2.drawRoundRect(rectF3, rectF3.width() / 2.0f, rectF3.height() / 2.0f, paint);
-                }
-            }
-            canvas2 = canvas;
+            str2 = Utilities.a(str) + ".wp";
         }
-        canvas2.restore();
+        return b(str2);
     }
 
-    @Override // android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(op8.E(56.0f, this.n, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), TLObject.FLAG_30));
-    }
-
-    public void setDimAmount(float f) {
-        this.J = f;
-        this.I.setColor(lo2.o(-16777216, (int) (f * 255.0f)));
-        invalidate();
+    public static File e(String str) {
+        if (TextUtils.isEmpty(str)) {
+            str = null;
+        }
+        return b(str);
     }
 }

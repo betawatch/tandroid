@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class lc2 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -37,9 +37,9 @@ public final class lc2 implements ValueAnimator.AnimatorUpdateListener {
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float measuredHeight3 = pc2Var.G.getMeasuredHeight();
                 bw1 bw1Var2 = pc2Var.F;
-                ghc ghcVar = (ghc) view;
-                float measuredHeight4 = ((((measuredHeight3 - bw1Var2.R9) - bw1Var2.ab) / 2.0f) - (ghcVar.getMeasuredHeight() / 2.0f)) + bw1Var2.R9;
-                ghcVar.setTranslationY(((((float) ghcVar.getTop()) > measuredHeight4 ? measuredHeight4 - ghcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
+                fhc fhcVar = (fhc) view;
+                float measuredHeight4 = ((((measuredHeight3 - bw1Var2.R9) - bw1Var2.ab) / 2.0f) - (fhcVar.getMeasuredHeight() / 2.0f)) + bw1Var2.R9;
+                fhcVar.setTranslationY(((((float) fhcVar.getTop()) > measuredHeight4 ? measuredHeight4 - fhcVar.getTop() : 0.0f) * floatValue2) + ((1.0f - floatValue2) * f));
                 break;
         }
     }

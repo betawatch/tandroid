@@ -23,9 +23,9 @@ import org.xmlpull.v1.XmlPullParserException;
 import org.xmlpull.v1.XmlPullParserFactory;
 import org.xmlpull.v1.XmlSerializer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class a83 extends DefaultHandler implements h38 {
+public final class a83 extends DefaultHandler implements g38 {
     public static final Pattern b = Pattern.compile("(\\d+)(?:/(\\d+))?");
     public static final Pattern c = Pattern.compile("CC([1-4])=.*");
     public static final Pattern d = Pattern.compile("([1-9]|[1-5][0-9]|6[0-3])=.*");
@@ -37,7 +37,7 @@ public final class a83 extends DefaultHandler implements h38 {
         try {
             this.a = XmlPullParserFactory.newInstance();
         } catch (XmlPullParserException e2) {
-            rkc.f("Couldn't create XmlPullParserFactory instance", e2);
+            qkc.f("Couldn't create XmlPullParserFactory instance", e2);
             throw null;
         }
     }
@@ -47,11 +47,11 @@ public final class a83 extends DefaultHandler implements h38 {
         if (i >= 0) {
             i2 = i + 1;
         } else {
-            String str = hic.a;
+            String str = gic.a;
             i2 = (int) ((((j3 - j) + j2) - 1) / j2);
         }
         for (int i3 = 0; i3 < i2; i3++) {
-            arrayList.add(new w4a(j, j2));
+            arrayList.add(new v4a(j, j2));
             j += j2;
         }
         return j;
@@ -193,9 +193,9 @@ public final class a83 extends DefaultHandler implements h38 {
                             }
                         }
                     } else {
-                        String[] e0 = hic.e0(str);
+                        String[] e0 = gic.e0(str);
                         if (e0.length != 0) {
-                            List f0 = new tp4(new v59(new dl1('.', (byte) 0), (byte) 12)).f0(hyd.c(e0[0].trim()));
+                            List f0 = new sp4(new u59(new dl1('.', (byte) 0), (byte) 12)).f0(gyd.c(e0[0].trim()));
                             if (f0.size() == 4 && ((String) f0.get(0)).equals("ac-4")) {
                                 String str2 = (String) f0.get(3);
                                 str2.getClass();
@@ -224,7 +224,7 @@ public final class a83 extends DefaultHandler implements h38 {
             case 7:
                 String attributeValue5 = xmlPullParser.getAttributeValue(null, "value");
                 if (attributeValue5 != null) {
-                    String c4 = hyd.c(attributeValue5);
+                    String c4 = gyd.c(attributeValue5);
                     c4.getClass();
                     switch (c4.hashCode()) {
                         case 1596796:
@@ -301,7 +301,7 @@ public final class a83 extends DefaultHandler implements h38 {
         }
         do {
             xmlPullParser.next();
-        } while (!faf.b(xmlPullParser, "AudioChannelConfiguration"));
+        } while (!eaf.b(xmlPullParser, "AudioChannelConfiguration"));
         return i3;
     }
 
@@ -330,17 +330,17 @@ public final class a83 extends DefaultHandler implements h38 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!faf.b(xmlPullParser, "BaseURL"));
-        if (str != null && a9f.a(str)[0] != -1) {
+        } while (!eaf.b(xmlPullParser, "BaseURL"));
+        if (str != null && z8f.a(str)[0] != -1) {
             if (attributeValue3 == null) {
                 attributeValue3 = str;
             }
-            return kze.a(new uh0(parseInt, parseInt2, str, attributeValue3));
+            return jze.a(new uh0(parseInt, parseInt2, str, attributeValue3));
         }
         ArrayList arrayList2 = new ArrayList();
         for (int i = 0; i < arrayList.size(); i++) {
             uh0 uh0Var = (uh0) arrayList.get(i);
-            String c2 = a9f.c(uh0Var.a, str);
+            String c2 = z8f.c(uh0Var.a, str);
             String str2 = attributeValue3 == null ? c2 : attributeValue3;
             if (z) {
                 parseInt = uh0Var.c;
@@ -394,7 +394,7 @@ public final class a83 extends DefaultHandler implements h38 {
         String str4;
         String attributeValue = xmlPullParser.getAttributeValue(null, "schemeIdUri");
         if (attributeValue != null) {
-            String c3 = hyd.c(attributeValue);
+            String c3 = gyd.c(attributeValue);
             c3.getClass();
             switch (c3.hashCode()) {
                 case -1980789791:
@@ -479,10 +479,10 @@ public final class a83 extends DefaultHandler implements h38 {
                         }
                         r7 = m61.c;
                         str3 = null;
-                        r8 = q3f.a(r7, uuidArr, null);
+                        r8 = p3f.a(r7, uuidArr, null);
                         break;
                     } else {
-                        bmd.f("MpdParser", "Ignoring <ContentProtection> with schemeIdUri=\"urn:mpeg:dash:mp4protection:2011\" (ClearKey) due to missing required default_KID attribute.");
+                        amd.f("MpdParser", "Ignoring <ContentProtection> with schemeIdUri=\"urn:mpeg:dash:mp4protection:2011\" (ClearKey) due to missing required default_KID attribute.");
                         r7 = null;
                         str2 = r7;
                         str3 = str2;
@@ -492,10 +492,10 @@ public final class a83 extends DefaultHandler implements h38 {
             }
             do {
                 xmlPullParser.next();
-                if ((!faf.c(xmlPullParser, "clearkey:Laurl") || faf.c(xmlPullParser, "dashif:Laurl")) && xmlPullParser.next() == 4) {
+                if ((!eaf.c(xmlPullParser, "clearkey:Laurl") || eaf.c(xmlPullParser, "dashif:Laurl")) && xmlPullParser.next() == 4) {
                     str3 = xmlPullParser.getText();
                     r8 = r8;
-                } else if (faf.c(xmlPullParser, "ms:laurl")) {
+                } else if (eaf.c(xmlPullParser, "ms:laurl")) {
                     str3 = xmlPullParser.getAttributeValue(null, "licenseUrl");
                     r8 = r8;
                 } else {
@@ -507,10 +507,10 @@ public final class a83 extends DefaultHandler implements h38 {
                         }
                         if (name.equals("pssh") && xmlPullParser.next() == 4) {
                             byte[] decode = Base64.decode(xmlPullParser.getText(), 0);
-                            d39 b2 = q3f.b(decode);
+                            c39 b2 = p3f.b(decode);
                             UUID uuid = b2 == null ? null : (UUID) b2.c;
                             if (uuid == null) {
-                                bmd.f("MpdParser", "Skipping malformed cenc:pssh data");
+                                amd.f("MpdParser", "Skipping malformed cenc:pssh data");
                                 r7 = uuid;
                                 r8 = 0;
                             } else {
@@ -522,14 +522,14 @@ public final class a83 extends DefaultHandler implements h38 {
                     }
                     if (r8 == 0) {
                         ?? r10 = m61.f;
-                        if (r10.equals(r7) && faf.c(xmlPullParser, "mspr:pro") && xmlPullParser.next() == 4) {
-                            r8 = q3f.a(r10, null, Base64.decode(xmlPullParser.getText(), 0));
+                        if (r10.equals(r7) && eaf.c(xmlPullParser, "mspr:pro") && xmlPullParser.next() == 4) {
+                            r8 = p3f.a(r10, null, Base64.decode(xmlPullParser.getText(), 0));
                         }
                     }
                     b(xmlPullParser);
                     r8 = r8;
                 }
-            } while (!faf.b(xmlPullParser, "ContentProtection"));
+            } while (!eaf.b(xmlPullParser, "ContentProtection"));
             return Pair.create(str, r7 != null ? new ht3(r7, str3, "video/mp4", r8) : null);
         }
         str = null;
@@ -539,11 +539,11 @@ public final class a83 extends DefaultHandler implements h38 {
         r8 = str2;
         do {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "clearkey:Laurl")) {
+            if (eaf.c(xmlPullParser, "clearkey:Laurl")) {
             }
             str3 = xmlPullParser.getText();
             r8 = r8;
-        } while (!faf.b(xmlPullParser, "ContentProtection"));
+        } while (!eaf.b(xmlPullParser, "ContentProtection"));
         return Pair.create(str, r7 != null ? new ht3(r7, str3, "video/mp4", r8) : null);
     }
 
@@ -577,7 +577,7 @@ public final class a83 extends DefaultHandler implements h38 {
         String str2 = attributeValue3 != null ? attributeValue3 : null;
         do {
             xmlPullParser.next();
-        } while (!faf.b(xmlPullParser, str));
+        } while (!eaf.b(xmlPullParser, str));
         return new sg3(attributeValue, attributeValue2, str2);
     }
 
@@ -586,7 +586,7 @@ public final class a83 extends DefaultHandler implements h38 {
         if (attributeValue == null) {
             return j;
         }
-        Matcher matcher = hic.e.matcher(attributeValue);
+        Matcher matcher = gic.e.matcher(attributeValue);
         if (!matcher.matches()) {
             return (long) (Double.parseDouble(attributeValue) * 3600.0d * 1000.0d);
         }
@@ -750,10 +750,10 @@ public final class a83 extends DefaultHandler implements h38 {
         int i12;
         String str49;
         long j20;
-        fh9 dh9Var;
+        eh9 ch9Var;
         String str50;
         long j21;
-        d19 d19Var;
+        c19 c19Var;
         w23 w23Var;
         ArrayList arrayList24;
         long j22;
@@ -779,7 +779,7 @@ public final class a83 extends DefaultHandler implements h38 {
             i13++;
         }
         String attributeValue2 = xmlPullParser.getAttributeValue(null, "availabilityStartTime");
-        long W = attributeValue2 == null ? -9223372036854775807L : hic.W(attributeValue2);
+        long W = attributeValue2 == null ? -9223372036854775807L : gic.W(attributeValue2);
         long i14 = i(xmlPullParser, "mediaPresentationDuration", -9223372036854775807L);
         long i15 = i(xmlPullParser, "minBufferTime", -9223372036854775807L);
         boolean equals = "dynamic".equals(xmlPullParser.getAttributeValue(null, TeXSymbolParser.TYPE_ATTR));
@@ -793,24 +793,24 @@ public final class a83 extends DefaultHandler implements h38 {
             j3 = -9223372036854775807L;
         }
         String attributeValue3 = xmlPullParser.getAttributeValue(null, "publishTime");
-        long W2 = attributeValue3 == null ? -9223372036854775807L : hic.W(attributeValue3);
+        long W2 = attributeValue3 == null ? -9223372036854775807L : gic.W(attributeValue3);
         ArrayList arrayList25 = new ArrayList();
         long j24 = equals ? 0L : -9223372036854775807L;
         String uri2 = uri.toString();
-        ArrayList a = kze.a(new uh0(z ? 1 : TLObject.FLAG_31, 1, uri2, uri2));
+        ArrayList a = jze.a(new uh0(z ? 1 : TLObject.FLAG_31, 1, uri2, uri2));
         ArrayList arrayList26 = new ArrayList();
         ArrayList arrayList27 = new ArrayList();
         long j25 = -9223372036854775807L;
         long j26 = equals ? -9223372036854775807L : 0L;
         int i16 = 0;
         int i17 = 0;
-        d19 d19Var2 = null;
+        c19 c19Var2 = null;
         w23 w23Var2 = null;
-        vw6 vw6Var = null;
+        uw6 uw6Var = null;
         while (true) {
             xmlPullParser.next();
             String str52 = "BaseURL";
-            if (faf.c(xmlPullParser, "BaseURL")) {
+            if (eaf.c(xmlPullParser, "BaseURL")) {
                 if (i16 == 0) {
                     j24 = d(xmlPullParser, j24);
                     i16 = i;
@@ -824,12 +824,12 @@ public final class a83 extends DefaultHandler implements h38 {
                 i2 = i;
                 j6 = j25;
                 arrayList4 = arrayList26;
-                d19Var = d19Var2;
+                c19Var = c19Var2;
                 w23Var = w23Var2;
             } else {
                 i2 = i;
                 String str53 = "lang";
-                if (faf.c(xmlPullParser, "ProgramInformation")) {
+                if (eaf.c(xmlPullParser, "ProgramInformation")) {
                     String attributeValue4 = xmlPullParser.getAttributeValue(str51, "moreInformationURL");
                     String str54 = attributeValue4 == null ? str51 : attributeValue4;
                     String attributeValue5 = xmlPullParser.getAttributeValue(str51, "lang");
@@ -839,11 +839,11 @@ public final class a83 extends DefaultHandler implements h38 {
                     String str58 = str57;
                     while (true) {
                         xmlPullParser.next();
-                        if (faf.c(xmlPullParser, "Title")) {
+                        if (eaf.c(xmlPullParser, "Title")) {
                             str56 = xmlPullParser.nextText();
-                        } else if (faf.c(xmlPullParser, "Source")) {
+                        } else if (eaf.c(xmlPullParser, "Source")) {
                             str57 = xmlPullParser.nextText();
-                        } else if (faf.c(xmlPullParser, "Copyright")) {
+                        } else if (eaf.c(xmlPullParser, "Copyright")) {
                             str58 = xmlPullParser.nextText();
                         } else {
                             b(xmlPullParser);
@@ -851,8 +851,8 @@ public final class a83 extends DefaultHandler implements h38 {
                         String str59 = str56;
                         String str60 = str57;
                         String str61 = str58;
-                        if (faf.b(xmlPullParser, "ProgramInformation")) {
-                            d19 d19Var3 = new d19(str59, str60, str61, str54, str55);
+                        if (eaf.b(xmlPullParser, "ProgramInformation")) {
+                            c19 c19Var3 = new c19(str59, str60, str61, str54, str55);
                             arrayList = arrayList25;
                             str = uri2;
                             arrayList3 = a;
@@ -861,7 +861,7 @@ public final class a83 extends DefaultHandler implements h38 {
                             j6 = j25;
                             arrayList4 = arrayList26;
                             w23Var = w23Var2;
-                            d19Var = d19Var3;
+                            c19Var = c19Var3;
                         } else {
                             str56 = str59;
                             str57 = str60;
@@ -869,7 +869,7 @@ public final class a83 extends DefaultHandler implements h38 {
                         }
                     }
                 } else {
-                    if (faf.c(xmlPullParser, "UTCTiming")) {
+                    if (eaf.c(xmlPullParser, "UTCTiming")) {
                         j4 = j24;
                         w23Var = new w23(xmlPullParser.getAttributeValue(null, "schemeIdUri"), xmlPullParser.getAttributeValue(null, "value"), (byte) 3, false);
                         j6 = j25;
@@ -879,13 +879,13 @@ public final class a83 extends DefaultHandler implements h38 {
                         arrayList2 = arrayList27;
                         z2 = z;
                         arrayList4 = arrayList26;
-                        d19Var = d19Var2;
+                        c19Var = c19Var2;
                     } else {
                         j4 = j24;
-                        if (faf.c(xmlPullParser, "Location")) {
+                        if (eaf.c(xmlPullParser, "Location")) {
                             String attributeValue6 = xmlPullParser.getAttributeValue(null, "serviceLocation");
-                            Uri parse = Uri.parse(a9f.c(uri2, xmlPullParser.nextText()));
-                            arrayList25.add(attributeValue6 != null ? new xf6(parse, attributeValue6) : new xf6(parse));
+                            Uri parse = Uri.parse(z8f.c(uri2, xmlPullParser.nextText()));
+                            arrayList25.add(attributeValue6 != null ? new wf6(parse, attributeValue6) : new wf6(parse));
                             arrayList = arrayList25;
                             j5 = j26;
                             str = uri2;
@@ -895,7 +895,7 @@ public final class a83 extends DefaultHandler implements h38 {
                             j6 = j25;
                             arrayList4 = arrayList26;
                         } else {
-                            if (faf.c(xmlPullParser, "ServiceDescription")) {
+                            if (eaf.c(xmlPullParser, "ServiceDescription")) {
                                 long j27 = j25;
                                 long j28 = j27;
                                 long j29 = j28;
@@ -904,7 +904,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                 while (true) {
                                     xmlPullParser.next();
                                     arrayList = arrayList25;
-                                    if (faf.c(xmlPullParser, "Latency")) {
+                                    if (eaf.c(xmlPullParser, "Latency")) {
                                         String attributeValue7 = xmlPullParser.getAttributeValue(null, "target");
                                         long parseLong = attributeValue7 == null ? j25 : Long.parseLong(attributeValue7);
                                         String attributeValue8 = xmlPullParser.getAttributeValue(null, "min");
@@ -919,7 +919,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                         j23 = parseLong3;
                                     } else {
                                         str = uri2;
-                                        if (faf.c(xmlPullParser, "PlaybackRate")) {
+                                        if (eaf.c(xmlPullParser, "PlaybackRate")) {
                                             String attributeValue10 = xmlPullParser.getAttributeValue(null, "min");
                                             f4 = attributeValue10 == null ? -3.4028235E38f : Float.parseFloat(attributeValue10);
                                             String attributeValue11 = xmlPullParser.getAttributeValue(null, "max");
@@ -930,15 +930,15 @@ public final class a83 extends DefaultHandler implements h38 {
                                         arrayList2 = arrayList27;
                                         j23 = j29;
                                     }
-                                    if (faf.b(xmlPullParser, "ServiceDescription")) {
-                                        vw6 vw6Var2 = new vw6();
-                                        vw6Var2.a = j27;
-                                        vw6Var2.b = j22;
-                                        vw6Var2.c = j23;
-                                        vw6Var2.d = f4;
-                                        vw6Var2.e = f5;
+                                    if (eaf.b(xmlPullParser, "ServiceDescription")) {
+                                        uw6 uw6Var2 = new uw6();
+                                        uw6Var2.a = j27;
+                                        uw6Var2.b = j22;
+                                        uw6Var2.c = j23;
+                                        uw6Var2.d = f4;
+                                        uw6Var2.e = f5;
                                         arrayList3 = arrayList24;
-                                        vw6Var = vw6Var2;
+                                        uw6Var = uw6Var2;
                                         z2 = z;
                                         j6 = j25;
                                         arrayList4 = arrayList26;
@@ -957,7 +957,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                 ArrayList arrayList28 = a;
                                 arrayList2 = arrayList27;
                                 String str62 = "Period";
-                                if (faf.c(xmlPullParser, "Period") && i17 == 0) {
+                                if (eaf.c(xmlPullParser, "Period") && i17 == 0) {
                                     ArrayList arrayList29 = !arrayList2.isEmpty() ? arrayList2 : arrayList28;
                                     String str63 = "id";
                                     String attributeValue12 = xmlPullParser.getAttributeValue(null, "id");
@@ -976,10 +976,10 @@ public final class a83 extends DefaultHandler implements h38 {
                                     long j33 = j32;
                                     long j34 = j4;
                                     int i20 = 0;
-                                    y4a y4aVar = null;
+                                    x4a x4aVar = null;
                                     while (true) {
                                         xmlPullParser.next();
-                                        if (faf.c(xmlPullParser, str52)) {
+                                        if (eaf.c(xmlPullParser, str52)) {
                                             if (i20 == 0) {
                                                 j34 = d(xmlPullParser, j34);
                                                 i20 = i2;
@@ -1006,7 +1006,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                             arrayList6 = arrayList31;
                                             String str67 = "AdaptationSet";
                                             String str68 = "SegmentTemplate";
-                                            if (faf.c(xmlPullParser, "AdaptationSet")) {
+                                            if (eaf.c(xmlPullParser, "AdaptationSet")) {
                                                 j7 = j34;
                                                 ArrayList arrayList34 = !arrayList5.isEmpty() ? arrayList5 : arrayList29;
                                                 String attributeValue13 = xmlPullParser.getAttributeValue(null, str63);
@@ -1052,7 +1052,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                 String str79 = "scte214:supplementalCodecs";
                                                 ArrayList arrayList45 = arrayList42;
                                                 ArrayList arrayList46 = arrayList41;
-                                                y4a y4aVar2 = y4aVar;
+                                                x4a x4aVar2 = x4aVar;
                                                 long j40 = j33;
                                                 int i21 = g;
                                                 long j41 = j7;
@@ -1062,7 +1062,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                 int i23 = -1;
                                                 while (true) {
                                                     xmlPullParser.next();
-                                                    if (faf.c(xmlPullParser, str52)) {
+                                                    if (eaf.c(xmlPullParser, str52)) {
                                                         if (i22 == 0) {
                                                             j41 = d(xmlPullParser, j41);
                                                             i22 = i2;
@@ -1100,7 +1100,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                         arrayList14 = arrayList38;
                                                     } else {
                                                         arrayList8 = arrayList34;
-                                                        if (faf.c(xmlPullParser, "ContentProtection")) {
+                                                        if (eaf.c(xmlPullParser, "ContentProtection")) {
                                                             Pair f7 = f(xmlPullParser);
                                                             arrayList9 = arrayList44;
                                                             Object obj = f7.first;
@@ -1117,18 +1117,18 @@ public final class a83 extends DefaultHandler implements h38 {
                                                             str22 = str83;
                                                         } else {
                                                             arrayList9 = arrayList44;
-                                                            if (faf.c(xmlPullParser, "ContentComponent")) {
+                                                            if (eaf.c(xmlPullParser, "ContentComponent")) {
                                                                 String attributeValue23 = xmlPullParser.getAttributeValue(null, str53);
                                                                 if (str80 == null) {
                                                                     str80 = attributeValue23;
                                                                 } else if (attributeValue23 != null) {
-                                                                    w2f.p(str80.equals(attributeValue23));
+                                                                    v2f.p(str80.equals(attributeValue23));
                                                                 }
                                                                 int g2 = g(xmlPullParser);
                                                                 if (i21 == -1) {
                                                                     i21 = g2;
                                                                 } else if (g2 != -1) {
-                                                                    w2f.p(i21 == g2 ? i2 : 0);
+                                                                    v2f.p(i21 == g2 ? i2 : 0);
                                                                 }
                                                                 String str84 = str71;
                                                                 str3 = str52;
@@ -1159,11 +1159,11 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                 j8 = j37;
                                                                 j13 = j38;
                                                             } else {
-                                                                if (faf.c(xmlPullParser, "Role")) {
+                                                                if (eaf.c(xmlPullParser, "Role")) {
                                                                     arrayList40.add(h(xmlPullParser, "Role"));
                                                                 } else {
                                                                     String str85 = "AudioChannelConfiguration";
-                                                                    if (faf.c(xmlPullParser, "AudioChannelConfiguration")) {
+                                                                    if (eaf.c(xmlPullParser, "AudioChannelConfiguration")) {
                                                                         String str86 = str71;
                                                                         str3 = str52;
                                                                         str24 = str53;
@@ -1171,9 +1171,9 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                         i23 = c(xmlPullParser, attributeValue15);
                                                                     } else {
                                                                         String str87 = "ContentProtection";
-                                                                        if (faf.c(xmlPullParser, "Accessibility")) {
+                                                                        if (eaf.c(xmlPullParser, "Accessibility")) {
                                                                             arrayList39.add(h(xmlPullParser, "Accessibility"));
-                                                                        } else if (faf.c(xmlPullParser, "EssentialProperty")) {
+                                                                        } else if (eaf.c(xmlPullParser, "EssentialProperty")) {
                                                                             arrayList46.add(h(xmlPullParser, "EssentialProperty"));
                                                                             String str88 = str71;
                                                                             str3 = str52;
@@ -1211,7 +1211,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                             ArrayList arrayList47 = arrayList46;
                                                                             String str89 = "EssentialProperty";
                                                                             arrayList10 = arrayList37;
-                                                                            if (faf.c(xmlPullParser, "SupplementalProperty")) {
+                                                                            if (eaf.c(xmlPullParser, "SupplementalProperty")) {
                                                                                 ArrayList arrayList48 = arrayList45;
                                                                                 arrayList48.add(h(xmlPullParser, "SupplementalProperty"));
                                                                                 String str90 = str71;
@@ -1251,7 +1251,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                 arrayList11 = arrayList40;
                                                                                 String str91 = str53;
                                                                                 arrayList12 = arrayList39;
-                                                                                if (faf.c(xmlPullParser, "Representation")) {
+                                                                                if (eaf.c(xmlPullParser, "Representation")) {
                                                                                     if (arrayList9.isEmpty()) {
                                                                                         str27 = "Representation";
                                                                                         arrayList15 = arrayList8;
@@ -1321,14 +1321,14 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                     String str106 = str63;
                                                                                     int i24 = i21;
                                                                                     long j43 = j41;
-                                                                                    y4a y4aVar3 = y4aVar2;
+                                                                                    x4a x4aVar3 = x4aVar2;
                                                                                     long j44 = j40;
                                                                                     int i25 = i23;
                                                                                     int i26 = 0;
                                                                                     String str107 = null;
                                                                                     while (true) {
                                                                                         xmlPullParser.next();
-                                                                                        if (faf.c(xmlPullParser, str52)) {
+                                                                                        if (eaf.c(xmlPullParser, str52)) {
                                                                                             if (i26 == 0) {
                                                                                                 j43 = d(xmlPullParser, j43);
                                                                                                 i26 = i2;
@@ -1337,16 +1337,16 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                             arrayList54.addAll(e(xmlPullParser, arrayList15, z));
                                                                                         } else {
                                                                                             f3 = f2;
-                                                                                            if (faf.c(xmlPullParser, str85)) {
+                                                                                            if (eaf.c(xmlPullParser, str85)) {
                                                                                                 i25 = c(xmlPullParser, str97);
                                                                                             } else {
                                                                                                 String str108 = str72;
-                                                                                                if (faf.c(xmlPullParser, str108)) {
+                                                                                                if (eaf.c(xmlPullParser, str108)) {
                                                                                                     str72 = str108;
-                                                                                                    y4aVar3 = o(xmlPullParser, (x4a) y4aVar3);
+                                                                                                    x4aVar3 = o(xmlPullParser, (w4a) x4aVar3);
                                                                                                 } else {
                                                                                                     String str109 = str71;
-                                                                                                    if (faf.c(xmlPullParser, str109)) {
+                                                                                                    if (eaf.c(xmlPullParser, str109)) {
                                                                                                         str32 = str85;
                                                                                                         str3 = str52;
                                                                                                         long d3 = d(xmlPullParser, j44);
@@ -1372,7 +1372,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                         str37 = str87;
                                                                                                         arrayList46 = arrayList55;
                                                                                                         f6 = f3;
-                                                                                                        y4aVar3 = p(xmlPullParser, (u4a) y4aVar3, j46, j45, j43, d3, j47);
+                                                                                                        x4aVar3 = p(xmlPullParser, (t4a) x4aVar3, j46, j45, j43, d3, j47);
                                                                                                         j15 = j45;
                                                                                                         j17 = d3;
                                                                                                         j16 = j43;
@@ -1416,7 +1416,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                         str75 = str30;
                                                                                                         str37 = str87;
                                                                                                         f6 = f3;
-                                                                                                        if (faf.c(xmlPullParser, str110)) {
+                                                                                                        if (eaf.c(xmlPullParser, str110)) {
                                                                                                             long d4 = d(xmlPullParser, j44);
                                                                                                             ArrayList arrayList56 = arrayList54;
                                                                                                             str21 = str110;
@@ -1424,7 +1424,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                             arrayList18 = arrayList56;
                                                                                                             z2 = z;
                                                                                                             j13 = j49;
-                                                                                                            y4aVar3 = q(xmlPullParser, (v4a) y4aVar3, arrayList13, j48, j15, j16, d4, j13);
+                                                                                                            x4aVar3 = q(xmlPullParser, (u4a) x4aVar3, arrayList13, j48, j15, j16, d4, j13);
                                                                                                             j17 = d4;
                                                                                                             str41 = str27;
                                                                                                             str40 = str93;
@@ -1438,7 +1438,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                             arrayList18 = arrayList57;
                                                                                                             z2 = z;
                                                                                                             j13 = j49;
-                                                                                                            if (faf.c(xmlPullParser, str37)) {
+                                                                                                            if (eaf.c(xmlPullParser, str37)) {
                                                                                                                 Pair f10 = f(xmlPullParser);
                                                                                                                 Object obj3 = f10.first;
                                                                                                                 if (obj3 != null) {
@@ -1460,13 +1460,13 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                 str38 = str104;
                                                                                                                 arrayList19 = arrayList50;
                                                                                                                 j17 = j44;
-                                                                                                                if (faf.c(xmlPullParser, str38)) {
+                                                                                                                if (eaf.c(xmlPullParser, str38)) {
                                                                                                                     arrayList51.add(h(xmlPullParser, str38));
                                                                                                                     str39 = str93;
                                                                                                                     arrayList20 = arrayList52;
                                                                                                                 } else {
                                                                                                                     ArrayList arrayList58 = arrayList51;
-                                                                                                                    if (faf.c(xmlPullParser, str36)) {
+                                                                                                                    if (eaf.c(xmlPullParser, str36)) {
                                                                                                                         arrayList51 = arrayList58;
                                                                                                                         arrayList20 = arrayList52;
                                                                                                                         arrayList20.add(h(xmlPullParser, str36));
@@ -1476,7 +1476,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                         str39 = str93;
                                                                                                                         arrayList20 = arrayList52;
                                                                                                                         j18 = j48;
-                                                                                                                        if (faf.c(xmlPullParser, str39)) {
+                                                                                                                        if (eaf.c(xmlPullParser, str39)) {
                                                                                                                             arrayList21 = arrayList53;
                                                                                                                             arrayList21.add(h(xmlPullParser, str39));
                                                                                                                         } else {
@@ -1502,7 +1502,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                         arrayList21 = arrayList53;
                                                                                                         i8 = i25;
                                                                                                     }
-                                                                                                    if (faf.b(xmlPullParser, str41)) {
+                                                                                                    if (eaf.b(xmlPullParser, str41)) {
                                                                                                         arrayList52 = arrayList20;
                                                                                                         arrayList53 = arrayList21;
                                                                                                         arrayList50 = arrayList19;
@@ -1545,11 +1545,11 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                         str93 = str40;
                                                                                                         j37 = j18;
                                                                                                         str92 = str34;
-                                                                                                    } else if (jk7.i(str95)) {
+                                                                                                    } else if (ik7.i(str95)) {
                                                                                                         if (str35 != null) {
-                                                                                                            for (String str112 : hic.e0(str35)) {
-                                                                                                                d2 = jk7.d(str112);
-                                                                                                                if (d2 != null && jk7.i(d2)) {
+                                                                                                            for (String str112 : gic.e0(str35)) {
+                                                                                                                d2 = ik7.d(str112);
+                                                                                                                if (d2 != null && ik7.i(d2)) {
                                                                                                                     str43 = d2;
                                                                                                                     str44 = str95;
                                                                                                                     if ("audio/eac3".equals(str43)) {
@@ -1577,8 +1577,8 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                     }
                                                                                                                     str45 = str35;
                                                                                                                     str46 = str99;
-                                                                                                                    if (jk7.j(str45, str46)) {
-                                                                                                                        sn2 x = hic.x(str45, str46, str101);
+                                                                                                                    if (ik7.j(str45, str46)) {
+                                                                                                                        sn2 x = gic.x(str45, str46, str101);
                                                                                                                         String str115 = str46 != null ? str46 : str45;
                                                                                                                         sn2Var = x;
                                                                                                                         str43 = "video/dolby-vision";
@@ -1594,7 +1594,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                             ArrayList arrayList59 = arrayList11;
                                                                                                                             sg3 sg3Var2 = (sg3) arrayList59.get(i9);
                                                                                                                             String str116 = str44;
-                                                                                                                            if (hyd.a("urn:mpeg:dash:role:2011", sg3Var2.a)) {
+                                                                                                                            if (gyd.a("urn:mpeg:dash:role:2011", sg3Var2.a)) {
                                                                                                                                 String str117 = sg3Var2.b;
                                                                                                                                 i29 |= (str117 == null || !(str117.equals("forced_subtitle") || str117.equals("forced-subtitle"))) ? 0 : 2;
                                                                                                                             }
@@ -1611,7 +1611,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                                 if (i30 < arrayList60.size()) {
                                                                                                                                     sg3 sg3Var3 = (sg3) arrayList60.get(i30);
                                                                                                                                     arrayList11 = arrayList60;
-                                                                                                                                    if (hyd.a("urn:mpeg:dash:role:2011", sg3Var3.a)) {
+                                                                                                                                    if (gyd.a("urn:mpeg:dash:role:2011", sg3Var3.a)) {
                                                                                                                                         i31 |= m(sg3Var3.b);
                                                                                                                                     }
                                                                                                                                     i30++;
@@ -1627,9 +1627,9 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                                         String str119 = sg3Var4.a;
                                                                                                                                         int i36 = i31;
                                                                                                                                         String str120 = sg3Var4.b;
-                                                                                                                                        if (hyd.a("urn:mpeg:dash:role:2011", str119)) {
+                                                                                                                                        if (gyd.a("urn:mpeg:dash:role:2011", str119)) {
                                                                                                                                             i10 = m(str120);
-                                                                                                                                        } else if (hyd.a("urn:tva:metadata:cs:AudioPurposeCS:2007", sg3Var4.a)) {
+                                                                                                                                        } else if (gyd.a("urn:tva:metadata:cs:AudioPurposeCS:2007", sg3Var4.a)) {
                                                                                                                                             if (str120 != null) {
                                                                                                                                                 switch (str120.hashCode()) {
                                                                                                                                                     case 49:
@@ -1646,25 +1646,25 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                                                         }
                                                                                                                                                         i11 = -1;
                                                                                                                                                         break;
-                                                                                                                                                    case es7.n0 /* 51 */:
+                                                                                                                                                    case ds7.n0 /* 51 */:
                                                                                                                                                         if (str120.equals("3")) {
                                                                                                                                                             i11 = 2;
                                                                                                                                                             break;
                                                                                                                                                         }
                                                                                                                                                         i11 = -1;
                                                                                                                                                         break;
-                                                                                                                                                    case es7.o0 /* 52 */:
+                                                                                                                                                    case ds7.o0 /* 52 */:
                                                                                                                                                         if (str120.equals("4")) {
                                                                                                                                                             i11 = 3;
                                                                                                                                                             break;
                                                                                                                                                         }
                                                                                                                                                         i11 = -1;
                                                                                                                                                         break;
-                                                                                                                                                    case es7.p0 /* 53 */:
+                                                                                                                                                    case ds7.p0 /* 53 */:
                                                                                                                                                     default:
                                                                                                                                                         i11 = -1;
                                                                                                                                                         break;
-                                                                                                                                                    case es7.q0 /* 54 */:
+                                                                                                                                                    case ds7.q0 /* 54 */:
                                                                                                                                                         if (str120.equals("6")) {
                                                                                                                                                             i11 = 4;
                                                                                                                                                             break;
@@ -1709,8 +1709,8 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                                         if (i37 < arrayList20.size()) {
                                                                                                                                             sg3 sg3Var5 = (sg3) arrayList20.get(i37);
                                                                                                                                             arrayList23 = arrayList20;
-                                                                                                                                            if ((hyd.a("http://dashif.org/thumbnail_tile", sg3Var5.a) || hyd.a("http://dashif.org/guidelines/thumbnail_tile", sg3Var5.a)) && (str47 = sg3Var5.b) != null) {
-                                                                                                                                                String str121 = hic.a;
+                                                                                                                                            if ((gyd.a("http://dashif.org/thumbnail_tile", sg3Var5.a) || gyd.a("http://dashif.org/guidelines/thumbnail_tile", sg3Var5.a)) && (str47 = sg3Var5.b) != null) {
+                                                                                                                                                String str121 = gic.a;
                                                                                                                                                 String[] split = str47.split("x", -1);
                                                                                                                                                 if (split.length == 2) {
                                                                                                                                                     i3 = 0;
@@ -1731,30 +1731,30 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                                             pair = null;
                                                                                                                                         }
                                                                                                                                     }
-                                                                                                                                    cr4 cr4Var = new cr4();
-                                                                                                                                    cr4Var.a = attributeValue24;
-                                                                                                                                    cr4Var.r = jk7.n(str118);
-                                                                                                                                    cr4Var.s = jk7.n(str43);
-                                                                                                                                    cr4Var.k = str45;
-                                                                                                                                    cr4Var.j = i6;
-                                                                                                                                    cr4Var.e = i29;
-                                                                                                                                    cr4Var.f = n;
-                                                                                                                                    cr4Var.K = sn2Var;
+                                                                                                                                    br4 br4Var = new br4();
+                                                                                                                                    br4Var.a = attributeValue24;
+                                                                                                                                    br4Var.r = ik7.n(str118);
+                                                                                                                                    br4Var.s = ik7.n(str43);
+                                                                                                                                    br4Var.k = str45;
+                                                                                                                                    br4Var.j = i6;
+                                                                                                                                    br4Var.e = i29;
+                                                                                                                                    br4Var.f = n;
+                                                                                                                                    br4Var.K = sn2Var;
                                                                                                                                     String str122 = str34;
-                                                                                                                                    cr4Var.d = str122;
-                                                                                                                                    cr4Var.U = pair != null ? ((Integer) pair.first).intValue() : -1;
-                                                                                                                                    cr4Var.V = pair != null ? ((Integer) pair.second).intValue() : -1;
-                                                                                                                                    if (jk7.m(str43)) {
-                                                                                                                                        cr4Var.z = parseInt;
-                                                                                                                                        cr4Var.A = parseInt2;
-                                                                                                                                        cr4Var.a(j42);
+                                                                                                                                    br4Var.d = str122;
+                                                                                                                                    br4Var.U = pair != null ? ((Integer) pair.first).intValue() : -1;
+                                                                                                                                    br4Var.V = pair != null ? ((Integer) pair.second).intValue() : -1;
+                                                                                                                                    if (ik7.m(str43)) {
+                                                                                                                                        br4Var.z = parseInt;
+                                                                                                                                        br4Var.A = parseInt2;
+                                                                                                                                        br4Var.a(j42);
                                                                                                                                     } else {
                                                                                                                                         int i38 = parseInt;
                                                                                                                                         int i39 = parseInt2;
-                                                                                                                                        if (jk7.i(str43)) {
-                                                                                                                                            cr4Var.M = i8;
-                                                                                                                                            cr4Var.O = i5;
-                                                                                                                                        } else if (jk7.l(str43)) {
+                                                                                                                                        if (ik7.i(str43)) {
+                                                                                                                                            br4Var.M = i8;
+                                                                                                                                            br4Var.O = i5;
+                                                                                                                                        } else if (ik7.l(str43)) {
                                                                                                                                             if ("application/cea-608".equals(str43)) {
                                                                                                                                                 int i40 = i3;
                                                                                                                                                 while (i40 < arrayList62.size()) {
@@ -1765,16 +1765,16 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                                                         Matcher matcher = c.matcher(str124);
                                                                                                                                                         if (matcher.matches()) {
                                                                                                                                                             parseInt3 = Integer.parseInt(matcher.group(i2));
-                                                                                                                                                            cr4Var.S = parseInt3;
+                                                                                                                                                            br4Var.S = parseInt3;
                                                                                                                                                         } else {
-                                                                                                                                                            bmd.f("MpdParser", "Unable to parse CEA-608 channel number from: ".concat(str124));
+                                                                                                                                                            amd.f("MpdParser", "Unable to parse CEA-608 channel number from: ".concat(str124));
                                                                                                                                                         }
                                                                                                                                                     }
                                                                                                                                                     i40++;
                                                                                                                                                     i2 = 1;
                                                                                                                                                 }
                                                                                                                                                 parseInt3 = -1;
-                                                                                                                                                cr4Var.S = parseInt3;
+                                                                                                                                                br4Var.S = parseInt3;
                                                                                                                                             } else {
                                                                                                                                                 if ("application/cea-708".equals(str43)) {
                                                                                                                                                     for (int i41 = i3; i41 < arrayList62.size(); i41++) {
@@ -1785,35 +1785,35 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                                                             Matcher matcher2 = d.matcher(str126);
                                                                                                                                                             if (matcher2.matches()) {
                                                                                                                                                                 parseInt3 = Integer.parseInt(matcher2.group(1));
-                                                                                                                                                                cr4Var.S = parseInt3;
+                                                                                                                                                                br4Var.S = parseInt3;
                                                                                                                                                             } else {
-                                                                                                                                                                bmd.f("MpdParser", "Unable to parse CEA-708 service block number from: ".concat(str126));
+                                                                                                                                                                amd.f("MpdParser", "Unable to parse CEA-708 service block number from: ".concat(str126));
                                                                                                                                                             }
                                                                                                                                                         }
                                                                                                                                                     }
                                                                                                                                                 }
                                                                                                                                                 parseInt3 = -1;
-                                                                                                                                                cr4Var.S = parseInt3;
+                                                                                                                                                br4Var.S = parseInt3;
                                                                                                                                             }
                                                                                                                                             j34 = j7;
                                                                                                                                             str7 = str2;
-                                                                                                                                        } else if (jk7.k(str43)) {
-                                                                                                                                            cr4Var.z = i38;
-                                                                                                                                            cr4Var.A = i39;
+                                                                                                                                        } else if (ik7.k(str43)) {
+                                                                                                                                            br4Var.z = i38;
+                                                                                                                                            br4Var.A = i39;
                                                                                                                                         }
                                                                                                                                     }
-                                                                                                                                    dr4 dr4Var = new dr4(cr4Var);
-                                                                                                                                    y4a x4aVar = y4aVar3 != null ? y4aVar3 : new x4a(null, 1L, 0L, 0L, 0L);
-                                                                                                                                    String str127 = dr4Var.s;
-                                                                                                                                    if (str127 != null && jk7.l(str127) && x4aVar.c != 0) {
-                                                                                                                                        x4aVar = x4aVar.a();
+                                                                                                                                    cr4 cr4Var = new cr4(br4Var);
+                                                                                                                                    x4a w4aVar = x4aVar3 != null ? x4aVar3 : new w4a(null, 1L, 0L, 0L, 0L);
+                                                                                                                                    String str127 = cr4Var.s;
+                                                                                                                                    if (str127 != null && ik7.l(str127) && w4aVar.c != 0) {
+                                                                                                                                        w4aVar = w4aVar.a();
                                                                                                                                     }
-                                                                                                                                    z73 z73Var = new z73(dr4Var, !arrayList18.isEmpty() ? arrayList18 : arrayList17, x4aVar, str42, arrayList19, arrayList51, arrayList23, arrayList22);
-                                                                                                                                    i21 = jk7.h(dr4Var.t);
+                                                                                                                                    z73 z73Var = new z73(cr4Var, !arrayList18.isEmpty() ? arrayList18 : arrayList17, w4aVar, str42, arrayList19, arrayList51, arrayList23, arrayList22);
+                                                                                                                                    i21 = ik7.h(cr4Var.t);
                                                                                                                                     int i42 = i7;
                                                                                                                                     if (i42 != -1) {
                                                                                                                                         if (i21 != -1) {
-                                                                                                                                            w2f.p(i42 == i21 ? 1 : i3);
+                                                                                                                                            v2f.p(i42 == i21 ? 1 : i3);
                                                                                                                                         }
                                                                                                                                         i21 = i42;
                                                                                                                                     }
@@ -1843,7 +1843,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                         }
                                                                                                         str45 = str35;
                                                                                                         str46 = str99;
-                                                                                                        if (jk7.j(str45, str46)) {
+                                                                                                        if (ik7.j(str45, str46)) {
                                                                                                         }
                                                                                                         i9 = 0;
                                                                                                         int i292 = 0;
@@ -1856,18 +1856,18 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                             str44 = str116;
                                                                                                             j15 = j19;
                                                                                                         }
-                                                                                                    } else if (jk7.m(str95)) {
+                                                                                                    } else if (ik7.m(str95)) {
                                                                                                         if (str35 != null) {
-                                                                                                            for (String str128 : hic.e0(str35)) {
-                                                                                                                d2 = jk7.d(str128);
-                                                                                                                if (d2 != null && jk7.m(d2)) {
+                                                                                                            for (String str128 : gic.e0(str35)) {
+                                                                                                                d2 = ik7.d(str128);
+                                                                                                                if (d2 != null && ik7.m(d2)) {
                                                                                                                     str43 = d2;
                                                                                                                     str44 = str95;
                                                                                                                     if ("audio/eac3".equals(str43)) {
                                                                                                                     }
                                                                                                                     str45 = str35;
                                                                                                                     str46 = str99;
-                                                                                                                    if (jk7.j(str45, str46)) {
+                                                                                                                    if (ik7.j(str45, str46)) {
                                                                                                                     }
                                                                                                                     i9 = 0;
                                                                                                                     int i2922 = 0;
@@ -1890,7 +1890,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                         }
                                                                                                         str45 = str35;
                                                                                                         str46 = str99;
-                                                                                                        if (jk7.j(str45, str46)) {
+                                                                                                        if (ik7.j(str45, str46)) {
                                                                                                         }
                                                                                                         i9 = 0;
                                                                                                         int i29222 = 0;
@@ -1904,13 +1904,13 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                             j15 = j19;
                                                                                                         }
                                                                                                     } else {
-                                                                                                        if (jk7.l(str95) || jk7.k(str95)) {
+                                                                                                        if (ik7.l(str95) || ik7.k(str95)) {
                                                                                                             str43 = str95;
                                                                                                             str44 = str43;
                                                                                                         } else {
                                                                                                             str44 = str95;
                                                                                                             if ("application/mp4".equals(str44)) {
-                                                                                                                str43 = jk7.d(str35);
+                                                                                                                str43 = ik7.d(str35);
                                                                                                                 if ("text/vtt".equals(str43)) {
                                                                                                                     str43 = "application/x-mp4-vtt";
                                                                                                                 }
@@ -1922,7 +1922,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                         }
                                                                                                         str45 = str35;
                                                                                                         str46 = str99;
-                                                                                                        if (jk7.j(str45, str46)) {
+                                                                                                        if (ik7.j(str45, str46)) {
                                                                                                         }
                                                                                                         i9 = 0;
                                                                                                         int i292222 = 0;
@@ -1978,7 +1978,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                         str21 = str129;
                                                                                         str40 = str93;
                                                                                         j18 = j52;
-                                                                                        if (faf.b(xmlPullParser, str41)) {
+                                                                                        if (eaf.b(xmlPullParser, str41)) {
                                                                                         }
                                                                                     }
                                                                                 } else {
@@ -2005,8 +2005,8 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                     String str131 = str72;
                                                                                     z2 = z;
                                                                                     j13 = j38;
-                                                                                    if (faf.c(xmlPullParser, str131)) {
-                                                                                        y4aVar2 = o(xmlPullParser, (x4a) y4aVar2);
+                                                                                    if (eaf.c(xmlPullParser, str131)) {
+                                                                                        x4aVar2 = o(xmlPullParser, (w4a) x4aVar2);
                                                                                         str23 = str131;
                                                                                         i21 = i43;
                                                                                         str26 = str67;
@@ -2017,11 +2017,11 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                         str22 = str130;
                                                                                     } else {
                                                                                         str22 = str130;
-                                                                                        if (faf.c(xmlPullParser, str22)) {
+                                                                                        if (eaf.c(xmlPullParser, str22)) {
                                                                                             long d5 = d(xmlPullParser, j40);
                                                                                             str23 = str131;
                                                                                             i4 = i43;
-                                                                                            y4aVar2 = p(xmlPullParser, (u4a) y4aVar2, j54, j53, j12, d5, j13);
+                                                                                            x4aVar2 = p(xmlPullParser, (t4a) x4aVar2, j54, j53, j12, d5, j13);
                                                                                             j9 = j53;
                                                                                             j8 = j54;
                                                                                             j40 = d5;
@@ -2033,12 +2033,12 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                             j8 = j54;
                                                                                             j9 = j53;
                                                                                             j13 = j13;
-                                                                                            if (faf.c(xmlPullParser, str21)) {
+                                                                                            if (eaf.c(xmlPullParser, str21)) {
                                                                                                 long d6 = d(xmlPullParser, j55);
-                                                                                                y4aVar2 = q(xmlPullParser, (v4a) y4aVar2, arrayList13, j8, j9, j12, d6, j13);
+                                                                                                x4aVar2 = q(xmlPullParser, (u4a) x4aVar2, arrayList13, j8, j9, j12, d6, j13);
                                                                                                 j40 = d6;
                                                                                             } else {
-                                                                                                if (faf.c(xmlPullParser, "InbandEventStream")) {
+                                                                                                if (eaf.c(xmlPullParser, "InbandEventStream")) {
                                                                                                     arrayList14 = arrayList38;
                                                                                                     arrayList14.add(h(xmlPullParser, "InbandEventStream"));
                                                                                                     j14 = j55;
@@ -2046,7 +2046,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                 } else {
                                                                                                     arrayList14 = arrayList38;
                                                                                                     j14 = j55;
-                                                                                                    if (faf.c(xmlPullParser, "Label")) {
+                                                                                                    if (eaf.c(xmlPullParser, "Label")) {
                                                                                                         str24 = str91;
                                                                                                         String attributeValue33 = xmlPullParser.getAttributeValue(null, str24);
                                                                                                         String str132 = "";
@@ -2059,8 +2059,8 @@ public final class a83 extends DefaultHandler implements h38 {
                                                                                                                 b(xmlPullParser);
                                                                                                                 str25 = str133;
                                                                                                             }
-                                                                                                            if (faf.b(xmlPullParser, "Label")) {
-                                                                                                                arrayList36.add(new u26(attributeValue33, str25));
+                                                                                                            if (eaf.b(xmlPullParser, "Label")) {
+                                                                                                                arrayList36.add(new t26(attributeValue33, str25));
                                                                                                             } else {
                                                                                                                 str132 = str25;
                                                                                                             }
@@ -2146,17 +2146,17 @@ public final class a83 extends DefaultHandler implements h38 {
                                                         j8 = j37;
                                                         j13 = j38;
                                                     }
-                                                    if (faf.b(xmlPullParser, str26)) {
+                                                    if (eaf.b(xmlPullParser, str26)) {
                                                         ArrayList arrayList64 = new ArrayList(arrayList43.size());
                                                         int i44 = i3;
                                                         while (i44 < arrayList43.size()) {
                                                             ArrayList arrayList65 = arrayList43;
                                                             z73 z73Var2 = (z73) arrayList65.get(i44);
-                                                            cr4 a2 = z73Var2.a.a();
+                                                            br4 a2 = z73Var2.a.a();
                                                             if (str74 == null || !arrayList36.isEmpty()) {
                                                                 str48 = str74;
                                                                 arrayList43 = arrayList65;
-                                                                a2.c = js5.q(arrayList36);
+                                                                a2.c = is5.q(arrayList36);
                                                             } else {
                                                                 str48 = str74;
                                                                 a2.b = str48;
@@ -2231,21 +2231,21 @@ public final class a83 extends DefaultHandler implements h38 {
                                                             }
                                                             ArrayList arrayList68 = z73Var2.f;
                                                             arrayList68.addAll(arrayList14);
-                                                            dr4 dr4Var2 = new dr4(a2);
-                                                            js5 js5Var = z73Var2.b;
-                                                            y4a y4aVar4 = z73Var2.c;
+                                                            cr4 cr4Var2 = new cr4(a2);
+                                                            is5 is5Var = z73Var2.b;
+                                                            x4a x4aVar4 = z73Var2.c;
                                                             ArrayList arrayList69 = z73Var2.g;
                                                             ArrayList arrayList70 = z73Var2.h;
-                                                            if (y4aVar4 instanceof x4a) {
-                                                                dh9Var = new eh9(dr4Var2, js5Var, (x4a) y4aVar4, arrayList68, arrayList69, arrayList70);
+                                                            if (x4aVar4 instanceof w4a) {
+                                                                ch9Var = new dh9(cr4Var2, is5Var, (w4a) x4aVar4, arrayList68, arrayList69, arrayList70);
                                                             } else {
-                                                                if (!(y4aVar4 instanceof t4a)) {
-                                                                    of6.i("segmentBase must be of type SingleSegmentBase or MultiSegmentBase");
+                                                                if (!(x4aVar4 instanceof s4a)) {
+                                                                    nf6.i("segmentBase must be of type SingleSegmentBase or MultiSegmentBase");
                                                                     return null;
                                                                 }
-                                                                dh9Var = new dh9(dr4Var2, js5Var, (t4a) y4aVar4, arrayList68, arrayList69, arrayList70);
+                                                                ch9Var = new ch9(cr4Var2, is5Var, (s4a) x4aVar4, arrayList68, arrayList69, arrayList70);
                                                             }
-                                                            arrayList64.add(dh9Var);
+                                                            arrayList64.add(ch9Var);
                                                             i44++;
                                                             str74 = str48;
                                                             i21 = i12;
@@ -2304,7 +2304,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                 long j60 = i19;
                                                 arrayList7 = arrayList29;
                                                 z2 = z;
-                                                if (faf.c(xmlPullParser, "EventStream")) {
+                                                if (eaf.c(xmlPullParser, "EventStream")) {
                                                     String str139 = str66;
                                                     String attributeValue34 = xmlPullParser.getAttributeValue(null, str139);
                                                     String str140 = attributeValue34 == null ? "" : attributeValue34;
@@ -2319,7 +2319,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(512);
                                                     while (true) {
                                                         xmlPullParser.next();
-                                                        if (faf.c(xmlPullParser, "Event")) {
+                                                        if (eaf.c(xmlPullParser, "Event")) {
                                                             str12 = str138;
                                                             String attributeValue38 = xmlPullParser.getAttributeValue(null, str12);
                                                             long parseLong7 = attributeValue38 == null ? 0L : Long.parseLong(attributeValue38);
@@ -2328,10 +2328,10 @@ public final class a83 extends DefaultHandler implements h38 {
                                                             long parseLong8 = attributeValue39 == null ? -9223372036854775807L : Long.parseLong(attributeValue39);
                                                             String attributeValue40 = xmlPullParser.getAttributeValue(null, "presentationTime");
                                                             long parseLong9 = attributeValue40 == null ? 0L : Long.parseLong(attributeValue40);
-                                                            String str143 = hic.a;
+                                                            String str143 = gic.a;
                                                             RoundingMode roundingMode = RoundingMode.DOWN;
-                                                            long b0 = hic.b0(parseLong8, 1000L, parseLong5, roundingMode);
-                                                            long b02 = hic.b0(parseLong9 - parseLong6, 1000000L, parseLong5, roundingMode);
+                                                            long b0 = gic.b0(parseLong8, 1000L, parseLong5, roundingMode);
+                                                            long b02 = gic.b0(parseLong9 - parseLong6, 1000000L, parseLong5, roundingMode);
                                                             String attributeValue41 = xmlPullParser.getAttributeValue(null, "messageData");
                                                             if (attributeValue41 == null) {
                                                                 attributeValue41 = null;
@@ -2341,7 +2341,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                             str66 = str139;
                                                             newSerializer.setOutput(byteArrayOutputStream, StandardCharsets.UTF_8.name());
                                                             xmlPullParser.nextToken();
-                                                            while (!faf.b(xmlPullParser, "Event")) {
+                                                            while (!eaf.b(xmlPullParser, "Event")) {
                                                                 switch (xmlPullParser.getEventType()) {
                                                                     case 0:
                                                                         str13 = str141;
@@ -2434,7 +2434,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                             str12 = str138;
                                                             b(xmlPullParser);
                                                         }
-                                                        if (faf.b(xmlPullParser, "EventStream")) {
+                                                        if (eaf.b(xmlPullParser, "EventStream")) {
                                                             long[] jArr = new long[arrayList71.size()];
                                                             g74[] g74VarArr = new g74[arrayList71.size()];
                                                             for (int i49 = 0; i49 < arrayList71.size(); i49++) {
@@ -2463,8 +2463,8 @@ public final class a83 extends DefaultHandler implements h38 {
                                                 } else {
                                                     String str144 = str65;
                                                     ArrayList arrayList72 = arrayList32;
-                                                    if (faf.c(xmlPullParser, "SegmentBase")) {
-                                                        y4aVar = o(xmlPullParser, null);
+                                                    if (eaf.c(xmlPullParser, "SegmentBase")) {
+                                                        x4aVar = o(xmlPullParser, null);
                                                         str5 = str64;
                                                         arrayList32 = arrayList72;
                                                         str6 = str138;
@@ -2477,7 +2477,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                         str7 = str2;
                                                         j6 = -9223372036854775807L;
                                                     } else {
-                                                        if (faf.c(xmlPullParser, "SegmentList")) {
+                                                        if (eaf.c(xmlPullParser, "SegmentList")) {
                                                             str6 = str138;
                                                             j6 = -9223372036854775807L;
                                                             long d7 = d(xmlPullParser, -9223372036854775807L);
@@ -2485,7 +2485,7 @@ public final class a83 extends DefaultHandler implements h38 {
                                                             arrayList32 = arrayList72;
                                                             str65 = str144;
                                                             j = j59;
-                                                            y4aVar = p(xmlPullParser, null, j58, j60, j7, d7, j);
+                                                            x4aVar = p(xmlPullParser, null, j58, j60, j7, d7, j);
                                                             j9 = j60;
                                                             j8 = j58;
                                                             j33 = d7;
@@ -2499,16 +2499,16 @@ public final class a83 extends DefaultHandler implements h38 {
                                                             j8 = j58;
                                                             j9 = j60;
                                                             j6 = -9223372036854775807L;
-                                                            if (faf.c(xmlPullParser, str68)) {
+                                                            if (eaf.c(xmlPullParser, str68)) {
                                                                 long d8 = d(xmlPullParser, -9223372036854775807L);
-                                                                hs5 hs5Var = js5.b;
+                                                                gs5 gs5Var = is5.b;
                                                                 arrayList6 = arrayList6;
-                                                                y4aVar = q(xmlPullParser, null, te9.e, j8, j9, j7, d8, j);
+                                                                x4aVar = q(xmlPullParser, null, se9.e, j8, j9, j7, d8, j);
                                                                 j = j;
                                                                 j33 = d8;
                                                             } else {
                                                                 arrayList6 = arrayList6;
-                                                                if (faf.c(xmlPullParser, "AssetIdentifier")) {
+                                                                if (eaf.c(xmlPullParser, "AssetIdentifier")) {
                                                                     h(xmlPullParser, "AssetIdentifier");
                                                                 } else {
                                                                     b(xmlPullParser);
@@ -2524,18 +2524,18 @@ public final class a83 extends DefaultHandler implements h38 {
                                             j34 = j7;
                                             str7 = str2;
                                         }
-                                        if (faf.b(xmlPullParser, str7)) {
-                                            Pair create = Pair.create(new vb8(attributeValue12, i18, arrayList6, arrayList32), Long.valueOf(j9));
-                                            vb8 vb8Var = (vb8) create.first;
-                                            if (vb8Var.b != j6) {
+                                        if (eaf.b(xmlPullParser, str7)) {
+                                            Pair create = Pair.create(new ub8(attributeValue12, i18, arrayList6, arrayList32), Long.valueOf(j9));
+                                            ub8 ub8Var = (ub8) create.first;
+                                            if (ub8Var.b != j6) {
                                                 long longValue = ((Long) create.second).longValue();
-                                                long j61 = longValue == j6 ? j6 : longValue + vb8Var.b;
+                                                long j61 = longValue == j6 ? j6 : longValue + ub8Var.b;
                                                 arrayList4 = arrayList26;
-                                                arrayList4.add(vb8Var);
+                                                arrayList4.add(ub8Var);
                                                 j26 = j61;
                                             } else {
                                                 if (!equals) {
-                                                    throw g38.b("Unable to determine start of period " + arrayList26.size(), null);
+                                                    throw f38.b("Unable to determine start of period " + arrayList26.size(), null);
                                                 }
                                                 arrayList4 = arrayList26;
                                                 i17 = i2;
@@ -2566,10 +2566,10 @@ public final class a83 extends DefaultHandler implements h38 {
                                     b(xmlPullParser);
                                 }
                             }
-                            d19Var = d19Var2;
+                            c19Var = c19Var2;
                             w23Var = w23Var2;
                         }
-                        d19Var = d19Var2;
+                        c19Var = c19Var2;
                         w23Var = w23Var2;
                         j24 = j4;
                         j26 = j5;
@@ -2577,21 +2577,21 @@ public final class a83 extends DefaultHandler implements h38 {
                     j24 = j4;
                 }
             }
-            if (faf.b(xmlPullParser, "MPD")) {
+            if (eaf.b(xmlPullParser, "MPD")) {
                 if (i14 == j6) {
                     if (j26 != j6) {
                         i14 = j26;
                     } else if (!equals) {
-                        throw g38.b("Unable to determine duration of static manifest.", null);
+                        throw f38.b("Unable to determine duration of static manifest.", null);
                     }
                 }
                 if (arrayList4.isEmpty()) {
-                    throw g38.b("No periods found.", null);
+                    throw f38.b("No periods found.", null);
                 }
-                return new y73(W, i14, i15, equals, j2, j, j3, W2, d19Var, w23Var, vw6Var, arrayList4, arrayList);
+                return new y73(W, i14, i15, equals, j2, j, j3, W2, c19Var, w23Var, uw6Var, arrayList4, arrayList);
             }
             arrayList26 = arrayList4;
-            d19Var2 = d19Var;
+            c19Var2 = c19Var;
             w23Var2 = w23Var;
             i = i2;
             arrayList27 = arrayList2;
@@ -2604,7 +2604,7 @@ public final class a83 extends DefaultHandler implements h38 {
         }
     }
 
-    public static x79 l(XmlPullParser xmlPullParser, String str, String str2) {
+    public static w79 l(XmlPullParser xmlPullParser, String str, String str2) {
         long j;
         long j2;
         String attributeValue = xmlPullParser.getAttributeValue(null, str);
@@ -2614,13 +2614,13 @@ public final class a83 extends DefaultHandler implements h38 {
             j = Long.parseLong(split[0]);
             if (split.length == 2) {
                 j2 = (Long.parseLong(split[1]) - j) + 1;
-                return new x79(j, j2, attributeValue);
+                return new w79(j, j2, attributeValue);
             }
         } else {
             j = 0;
         }
         j2 = -1;
-        return new x79(j, j2, attributeValue);
+        return new w79(j, j2, attributeValue);
     }
 
     public static int m(String str) {
@@ -2658,31 +2658,31 @@ public final class a83 extends DefaultHandler implements h38 {
     public static int n(ArrayList arrayList) {
         int i = 0;
         for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            if (hyd.a("http://dashif.org/guidelines/trickmode", ((sg3) arrayList.get(i2)).a)) {
+            if (gyd.a("http://dashif.org/guidelines/trickmode", ((sg3) arrayList.get(i2)).a)) {
                 i = TLObject.FLAG_14;
             }
         }
         return i;
     }
 
-    public static x4a o(XmlPullParser xmlPullParser, x4a x4aVar) {
+    public static w4a o(XmlPullParser xmlPullParser, w4a w4aVar) {
         long j;
-        long j2 = x4aVar != null ? x4aVar.b : 1L;
+        long j2 = w4aVar != null ? w4aVar.b : 1L;
         String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
         if (attributeValue != null) {
             j2 = Long.parseLong(attributeValue);
         }
         long j3 = j2;
         long j4 = 0;
-        long j5 = x4aVar != null ? x4aVar.c : 0L;
+        long j5 = w4aVar != null ? w4aVar.c : 0L;
         String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
         if (attributeValue2 != null) {
             j5 = Long.parseLong(attributeValue2);
         }
         long j6 = j5;
-        if (x4aVar != null) {
-            j = x4aVar.d;
-            j4 = x4aVar.e;
+        if (w4aVar != null) {
+            j = w4aVar.d;
+            j4 = w4aVar.e;
         } else {
             j = 0;
         }
@@ -2694,43 +2694,43 @@ public final class a83 extends DefaultHandler implements h38 {
         }
         long j7 = j4;
         long j8 = j;
-        x79 x79Var = x4aVar != null ? x4aVar.a : null;
+        w79 w79Var = w4aVar != null ? w4aVar.a : null;
         while (true) {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "Initialization")) {
-                x79Var = l(xmlPullParser, "sourceURL", "range");
+            if (eaf.c(xmlPullParser, "Initialization")) {
+                w79Var = l(xmlPullParser, "sourceURL", "range");
             } else {
                 b(xmlPullParser);
             }
-            x79 x79Var2 = x79Var;
-            if (faf.b(xmlPullParser, "SegmentBase")) {
-                return new x4a(x79Var2, j3, j6, j8, j7);
+            w79 w79Var2 = w79Var;
+            if (eaf.b(xmlPullParser, "SegmentBase")) {
+                return new w4a(w79Var2, j3, j6, j8, j7);
             }
-            x79Var = x79Var2;
+            w79Var = w79Var2;
         }
     }
 
-    public static u4a p(XmlPullParser xmlPullParser, u4a u4aVar, long j, long j2, long j3, long j4, long j5) {
-        long j6 = u4aVar != null ? u4aVar.b : 1L;
+    public static t4a p(XmlPullParser xmlPullParser, t4a t4aVar, long j, long j2, long j3, long j4, long j5) {
+        long j6 = t4aVar != null ? t4aVar.b : 1L;
         ArrayList arrayList = null;
         String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
         if (attributeValue != null) {
             j6 = Long.parseLong(attributeValue);
         }
         long j7 = j6;
-        long j8 = u4aVar != null ? u4aVar.c : 0L;
+        long j8 = t4aVar != null ? t4aVar.c : 0L;
         String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
         if (attributeValue2 != null) {
             j8 = Long.parseLong(attributeValue2);
         }
         long j9 = j8;
-        long j10 = u4aVar != null ? u4aVar.e : -9223372036854775807L;
+        long j10 = t4aVar != null ? t4aVar.e : -9223372036854775807L;
         String attributeValue3 = xmlPullParser.getAttributeValue(null, "duration");
         if (attributeValue3 != null) {
             j10 = Long.parseLong(attributeValue3);
         }
         long j11 = j10;
-        long j12 = u4aVar != null ? u4aVar.d : 1L;
+        long j12 = t4aVar != null ? t4aVar.d : 1L;
         String attributeValue4 = xmlPullParser.getAttributeValue(null, "startNumber");
         if (attributeValue4 != null) {
             j12 = Long.parseLong(attributeValue4);
@@ -2738,15 +2738,15 @@ public final class a83 extends DefaultHandler implements h38 {
         long j13 = j12;
         long j14 = j4 == -9223372036854775807L ? j3 : j4;
         long j15 = j14 == Long.MAX_VALUE ? -9223372036854775807L : j14;
-        x79 x79Var = null;
+        w79 w79Var = null;
         ArrayList arrayList2 = null;
         do {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "Initialization")) {
-                x79Var = l(xmlPullParser, "sourceURL", "range");
-            } else if (faf.c(xmlPullParser, "SegmentTimeline")) {
+            if (eaf.c(xmlPullParser, "Initialization")) {
+                w79Var = l(xmlPullParser, "sourceURL", "range");
+            } else if (eaf.c(xmlPullParser, "SegmentTimeline")) {
                 arrayList2 = r(xmlPullParser, j7, j2);
-            } else if (faf.c(xmlPullParser, "SegmentURL")) {
+            } else if (eaf.c(xmlPullParser, "SegmentURL")) {
                 if (arrayList == null) {
                     arrayList = new ArrayList();
                 }
@@ -2754,43 +2754,43 @@ public final class a83 extends DefaultHandler implements h38 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!faf.b(xmlPullParser, "SegmentList"));
-        if (u4aVar != null) {
-            if (x79Var == null) {
-                x79Var = u4aVar.a;
+        } while (!eaf.b(xmlPullParser, "SegmentList"));
+        if (t4aVar != null) {
+            if (w79Var == null) {
+                w79Var = t4aVar.a;
             }
             if (arrayList2 == null) {
-                arrayList2 = u4aVar.f;
+                arrayList2 = t4aVar.f;
             }
             if (arrayList == null) {
-                arrayList = u4aVar.j;
+                arrayList = t4aVar.j;
             }
         }
-        return new u4a(x79Var, j7, j9, j13, j11, arrayList2, j15, arrayList, hic.T(j5), hic.T(j));
+        return new t4a(w79Var, j7, j9, j13, j11, arrayList2, j15, arrayList, gic.T(j5), gic.T(j));
     }
 
-    public static v4a q(XmlPullParser xmlPullParser, v4a v4aVar, List list, long j, long j2, long j3, long j4, long j5) {
+    public static u4a q(XmlPullParser xmlPullParser, u4a u4aVar, List list, long j, long j2, long j3, long j4, long j5) {
         long j6;
-        long j7 = v4aVar != null ? v4aVar.b : 1L;
-        x79 x79Var = null;
+        long j7 = u4aVar != null ? u4aVar.b : 1L;
+        w79 w79Var = null;
         String attributeValue = xmlPullParser.getAttributeValue(null, "timescale");
         if (attributeValue != null) {
             j7 = Long.parseLong(attributeValue);
         }
         long j8 = j7;
-        long j9 = v4aVar != null ? v4aVar.c : 0L;
+        long j9 = u4aVar != null ? u4aVar.c : 0L;
         String attributeValue2 = xmlPullParser.getAttributeValue(null, "presentationTimeOffset");
         if (attributeValue2 != null) {
             j9 = Long.parseLong(attributeValue2);
         }
         long j10 = j9;
-        long j11 = v4aVar != null ? v4aVar.e : -9223372036854775807L;
+        long j11 = u4aVar != null ? u4aVar.e : -9223372036854775807L;
         String attributeValue3 = xmlPullParser.getAttributeValue(null, "duration");
         if (attributeValue3 != null) {
             j11 = Long.parseLong(attributeValue3);
         }
         long j12 = j11;
-        long j13 = v4aVar != null ? v4aVar.d : 1L;
+        long j13 = u4aVar != null ? u4aVar.d : 1L;
         String attributeValue4 = xmlPullParser.getAttributeValue(null, "startNumber");
         if (attributeValue4 != null) {
             j13 = Long.parseLong(attributeValue4);
@@ -2803,7 +2803,7 @@ public final class a83 extends DefaultHandler implements h38 {
                 break;
             }
             sg3 sg3Var = (sg3) list.get(i);
-            if (hyd.a("http://dashif.org/guidelines/last-segment-number", sg3Var.a)) {
+            if (gyd.a("http://dashif.org/guidelines/last-segment-number", sg3Var.a)) {
                 j6 = Long.parseLong(sg3Var.b);
                 break;
             }
@@ -2812,28 +2812,28 @@ public final class a83 extends DefaultHandler implements h38 {
         long j15 = j6;
         long j16 = j4 == -9223372036854775807L ? j3 : j4;
         long j17 = j16 == Long.MAX_VALUE ? -9223372036854775807L : j16;
-        ys9 s = s(xmlPullParser, "media", v4aVar != null ? v4aVar.k : null);
-        ys9 s2 = s(xmlPullParser, "initialization", v4aVar != null ? v4aVar.j : null);
+        xs9 s = s(xmlPullParser, "media", u4aVar != null ? u4aVar.k : null);
+        xs9 s2 = s(xmlPullParser, "initialization", u4aVar != null ? u4aVar.j : null);
         ArrayList arrayList = null;
         do {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "Initialization")) {
-                x79Var = l(xmlPullParser, "sourceURL", "range");
-            } else if (faf.c(xmlPullParser, "SegmentTimeline")) {
+            if (eaf.c(xmlPullParser, "Initialization")) {
+                w79Var = l(xmlPullParser, "sourceURL", "range");
+            } else if (eaf.c(xmlPullParser, "SegmentTimeline")) {
                 arrayList = r(xmlPullParser, j8, j2);
             } else {
                 b(xmlPullParser);
             }
-        } while (!faf.b(xmlPullParser, "SegmentTemplate"));
-        if (v4aVar != null) {
-            if (x79Var == null) {
-                x79Var = v4aVar.a;
+        } while (!eaf.b(xmlPullParser, "SegmentTemplate"));
+        if (u4aVar != null) {
+            if (w79Var == null) {
+                w79Var = u4aVar.a;
             }
             if (arrayList == null) {
-                arrayList = v4aVar.f;
+                arrayList = u4aVar.f;
             }
         }
-        return new v4a(x79Var, j8, j10, j14, j15, j12, arrayList, j17, s2, s, hic.T(j5), hic.T(j));
+        return new u4a(w79Var, j8, j10, j14, j15, j12, arrayList, j17, s2, s, gic.T(j5), gic.T(j));
     }
 
     public static ArrayList r(XmlPullParser xmlPullParser, long j, long j2) {
@@ -2845,7 +2845,7 @@ public final class a83 extends DefaultHandler implements h38 {
         int i = 0;
         do {
             xmlPullParser.next();
-            if (faf.c(xmlPullParser, "S")) {
+            if (eaf.c(xmlPullParser, "S")) {
                 String attributeValue = xmlPullParser.getAttributeValue(null, "t");
                 long parseLong = attributeValue == null ? -9223372036854775807L : Long.parseLong(attributeValue);
                 if (z) {
@@ -2866,10 +2866,10 @@ public final class a83 extends DefaultHandler implements h38 {
             } else {
                 b(xmlPullParser);
             }
-        } while (!faf.b(xmlPullParser, "SegmentTimeline"));
+        } while (!eaf.b(xmlPullParser, "SegmentTimeline"));
         if (z) {
-            String str = hic.a;
-            a(arrayList, j4, j5, i, hic.b0(j2, j, 1000L, RoundingMode.DOWN));
+            String str = gic.a;
+            a(arrayList, j4, j5, i, gic.b0(j2, j, 1000L, RoundingMode.DOWN));
         }
         return arrayList;
     }
@@ -2902,7 +2902,7 @@ public final class a83 extends DefaultHandler implements h38 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:47:0x0120, code lost:
     
-        of6.i("Invalid template: ".concat(r12));
+        nf6.i("Invalid template: ".concat(r12));
      */
     /* JADX WARN: Code restructure failed: missing block: B:48:0x0129, code lost:
     
@@ -2912,11 +2912,11 @@ public final class a83 extends DefaultHandler implements h38 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static ys9 s(XmlPullParser xmlPullParser, String str, ys9 ys9Var) {
+    public static xs9 s(XmlPullParser xmlPullParser, String str, xs9 xs9Var) {
         String str2;
         String attributeValue = xmlPullParser.getAttributeValue(null, str);
         if (attributeValue == null) {
-            return ys9Var;
+            return xs9Var;
         }
         ArrayList arrayList = new ArrayList();
         ArrayList arrayList2 = new ArrayList();
@@ -2978,10 +2978,10 @@ public final class a83 extends DefaultHandler implements h38 {
                 i = indexOf2 + 1;
             }
         }
-        return new ys9(arrayList, arrayList2, arrayList3, (byte) 12);
+        return new xs9(arrayList, arrayList2, arrayList3, (byte) 12);
     }
 
-    @Override // h38
+    @Override // g38
     public final Object y(Uri uri, k93 k93Var) {
         try {
             XmlPullParser newPullParser = this.a.newPullParser();
@@ -2989,12 +2989,12 @@ public final class a83 extends DefaultHandler implements h38 {
             if (newPullParser.next() == 2 && "MPD".equals(newPullParser.getName())) {
                 return k(newPullParser, uri);
             }
-            throw g38.b("inputStream does not contain a valid media presentation description", null);
+            throw f38.b("inputStream does not contain a valid media presentation description", null);
         } catch (XmlPullParserException e2) {
             if (e2.getDetail() instanceof IOException) {
                 throw ((IOException) e2.getDetail());
             }
-            throw g38.b(null, e2);
+            throw f38.b(null, e2);
         }
     }
 }

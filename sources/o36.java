@@ -1,244 +1,152 @@
 // default package
 
-import java.util.Collections;
+import java.io.File;
+import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import org.telegram.messenger.a;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProxyListActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class o36 implements dx3 {
-    public final String a;
-    public final int b;
-    public final d38 c;
-    public final ze1 d;
-    public v7c e;
-    public String f;
-    public dr4 g;
-    public byte h;
-    public int i;
-    public int j;
-    public short k;
-    public long l;
-    public boolean m;
-    public int n;
-    public int o;
-    public int p;
-    public boolean q;
-    public long r;
-    public int s;
-    public long t;
-    public int u;
-    public String v;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class o36 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ LaunchActivity b;
 
-    public o36(String str, int i) {
-        this.a = str;
-        this.b = i;
-        d38 d38Var = new d38(1024);
-        this.c = d38Var;
-        byte[] bArr = d38Var.a;
-        this.d = new ze1(bArr.length, bArr);
-        this.l = -9223372036854775807L;
+    public /* synthetic */ o36(LaunchActivity launchActivity, byte b) {
+        this.a = b;
+        this.b = launchActivity;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:135:0x019d, code lost:
-    
-        if (r23.m != false) goto L67;
-     */
-    /* JADX WARN: Type inference failed for: r1v31, types: [int, short] */
-    @Override // dx3
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(d38 d38Var) {
-        int f;
-        boolean e;
-        this.e.getClass();
-        while (d38Var.a() > 0) {
-            byte b = this.h;
-            if (b != 0) {
-                if (b != 1) {
-                    d38 d38Var2 = this.c;
-                    ze1 ze1Var = this.d;
-                    if (b == 2) {
-                        int A = ((this.k & (-225)) << 8) | d38Var.A();
-                        this.j = A;
-                        if (A > d38Var2.a.length) {
-                            d38Var2.K(A);
-                            byte[] bArr = d38Var2.a;
-                            ze1Var.j(bArr.length, bArr);
-                        }
-                        this.i = 0;
-                        this.h = (byte) 3;
-                    } else {
-                        if (b != 3) {
-                            knb.c();
-                            return;
-                        }
-                        int min = Math.min(d38Var.a(), this.j - this.i);
-                        d38Var.k(this.i, min, ze1Var.b);
-                        int i = this.i + min;
-                        this.i = i;
-                        if (i == this.j) {
-                            ze1Var.l(0);
-                            if (!ze1Var.e()) {
-                                this.m = true;
-                                int f2 = ze1Var.f(1);
-                                int f3 = f2 == 1 ? ze1Var.f(1) : 0;
-                                this.n = f3;
-                                if (f3 != 0) {
-                                    throw g38.a(null, null);
-                                }
-                                if (f2 == 1) {
-                                    ze1Var.f((ze1Var.f(2) + 1) << 3);
-                                }
-                                if (!ze1Var.e()) {
-                                    throw g38.a(null, null);
-                                }
-                                this.o = ze1Var.f(6);
-                                int f4 = ze1Var.f(4);
-                                int f5 = ze1Var.f(3);
-                                if (f4 != 0 || f5 != 0) {
-                                    throw g38.a(null, null);
-                                }
-                                if (f2 == 0) {
-                                    int i2 = (ze1Var.c << 3) + ze1Var.d;
-                                    int b2 = ze1Var.b();
-                                    h1 j = yo2.j(ze1Var, true);
-                                    this.v = j.c;
-                                    this.s = j.a;
-                                    this.u = j.b;
-                                    int b3 = b2 - ze1Var.b();
-                                    ze1Var.l(i2);
-                                    byte[] bArr2 = new byte[(b3 + 7) / 8];
-                                    ze1Var.g(b3, bArr2);
-                                    cr4 cr4Var = new cr4();
-                                    cr4Var.a = this.f;
-                                    cr4Var.r = jk7.n("video/mp2t");
-                                    cr4Var.s = jk7.n("audio/mp4a-latm");
-                                    cr4Var.k = this.v;
-                                    cr4Var.M = this.u;
-                                    cr4Var.O = this.s;
-                                    cr4Var.v = Collections.singletonList(bArr2);
-                                    cr4Var.d = this.a;
-                                    cr4Var.f = this.b;
-                                    dr4 dr4Var = new dr4(cr4Var);
-                                    if (!dr4Var.equals(this.g)) {
-                                        this.g = dr4Var;
-                                        this.t = 1024000000 / dr4Var.P;
-                                        this.e.g(dr4Var);
-                                    }
-                                } else {
-                                    int b4 = ze1Var.b();
-                                    h1 j2 = yo2.j(ze1Var, true);
-                                    this.v = j2.c;
-                                    this.s = j2.a;
-                                    this.u = j2.b;
-                                    ze1Var.n(ze1Var.f((ze1Var.f(2) + 1) << 3) - (b4 - ze1Var.b()));
-                                }
-                                int f6 = ze1Var.f(3);
-                                this.p = f6;
-                                if (f6 == 0) {
-                                    ze1Var.n(8);
-                                } else if (f6 == 1) {
-                                    ze1Var.n(9);
-                                } else if (f6 == 3 || f6 == 4 || f6 == 5) {
-                                    ze1Var.n(6);
-                                } else {
-                                    if (f6 != 6 && f6 != 7) {
-                                        knb.c();
-                                        return;
-                                    }
-                                    ze1Var.n(1);
-                                }
-                                boolean e2 = ze1Var.e();
-                                this.q = e2;
-                                this.r = 0L;
-                                if (e2) {
-                                    if (f2 == 1) {
-                                        this.r = ze1Var.f((ze1Var.f(2) + 1) << 3);
-                                    } else {
-                                        do {
-                                            e = ze1Var.e();
-                                            this.r = (this.r << 8) + ze1Var.f(8);
-                                        } while (e);
-                                    }
-                                }
-                                if (ze1Var.e()) {
-                                    ze1Var.n(8);
-                                }
-                            }
-                            if (this.n != 0) {
-                                throw g38.a(null, null);
-                            }
-                            if (this.o != 0) {
-                                throw g38.a(null, null);
-                            }
-                            if (this.p != 0) {
-                                throw g38.a(null, null);
-                            }
-                            int i3 = 0;
-                            do {
-                                f = ze1Var.f(8);
-                                i3 += f;
-                            } while (f == 255);
-                            int i4 = (ze1Var.c << 3) + ze1Var.d;
-                            if ((i4 & 7) == 0) {
-                                d38Var2.N(i4 >> 3);
-                            } else {
-                                ze1Var.g(i3 << 3, d38Var2.a);
-                                d38Var2.N(0);
-                            }
-                            this.e.e(i3, d38Var2);
-                            w2f.p(this.l != -9223372036854775807L);
-                            this.e.a(this.l, 1, i3, 0, null);
-                            this.l += this.t;
-                            if (this.q) {
-                                ze1Var.n((int) this.r);
-                            }
-                            this.h = (byte) 0;
-                        } else {
-                            continue;
-                        }
-                    }
-                } else {
-                    ?? A2 = d38Var.A();
-                    if ((A2 & es7.A3) == 224) {
-                        this.k = A2;
-                        this.h = (byte) 2;
-                    } else if (A2 != 86) {
-                        this.h = (byte) 0;
+    @Override // java.lang.Runnable
+    public final void run() {
+        WeakReference weakReference;
+        byte b = this.a;
+        e eVar = null;
+        byte b2 = 0;
+        LaunchActivity launchActivity = this.b;
+        switch (b) {
+            case 0:
+                String str = LaunchActivity.C1;
+                launchActivity.v1 = null;
+                break;
+            case 1:
+                String str2 = LaunchActivity.C1;
+                launchActivity.getClass();
+                a31 a31Var = new a31(launchActivity, null);
+                a31Var.h(R.raw.email_check_inbox, new String[0]);
+                a31Var.b.setText(of6.M0(2131742355, null));
+                e Q = LaunchActivity.Q();
+                if (Q != null) {
+                    t31.g(Q, a31Var, 1500).j();
+                    try {
+                        Q.fragmentView.performHapticFeedback(3, 2);
+                        break;
+                    } catch (Exception unused) {
+                        return;
                     }
                 }
-            } else if (d38Var.A() == 86) {
-                this.h = (byte) 1;
-            }
+                break;
+            case 2:
+                String str3 = LaunchActivity.C1;
+                if (!launchActivity.w1) {
+                    try {
+                        pd z = qj.z(launchActivity);
+                        z.setOnDismissListener(new h46(launchActivity, b2));
+                        launchActivity.w1 = true;
+                        z.show();
+                        break;
+                    } catch (Throwable unused2) {
+                        return;
+                    }
+                }
+                break;
+            case 3:
+                String str4 = LaunchActivity.C1;
+                if (!launchActivity.p0.getFragmentStack().isEmpty()) {
+                    launchActivity.p0.getFragmentStack().get(0).showDialog(new mab(launchActivity, launchActivity.k0, launchActivity.i0, launchActivity.j0));
+                    break;
+                }
+                break;
+            case 4:
+                String str5 = LaunchActivity.C1;
+                le5.g0 = false;
+                le5.k(launchActivity);
+                break;
+            case 5:
+                String str6 = LaunchActivity.C1;
+                if (ol.g != -10 && ol.f == -10 && launchActivity.getResources().getConfiguration().smallestScreenWidthDp < 600 && (weakReference = ol.i) != null && weakReference.get() == launchActivity) {
+                    int i = ol.h;
+                    int i2 = ol.g;
+                    ol.g = -10;
+                    ol.h = -10;
+                    ol.i = null;
+                    try {
+                        launchActivity.setRequestedOrientation(i);
+                        launchActivity.setRequestedOrientation(i2);
+                        break;
+                    } catch (Exception e) {
+                        ue4.g(e, true);
+                        return;
+                    }
+                }
+                break;
+            case 6:
+                String str7 = LaunchActivity.C1;
+                if (launchActivity.W0) {
+                    launchActivity.W0 = false;
+                    launchActivity.H(false, false, true);
+                    break;
+                }
+                break;
+            case 7:
+                String str8 = LaunchActivity.C1;
+                ArrayList arrayList = launchActivity.e0;
+                ArrayList arrayList2 = launchActivity.f0;
+                if (ol.P1()) {
+                    if (!arrayList2.isEmpty()) {
+                        eVar = (e) z00.g(1, arrayList2);
+                    }
+                } else if (!arrayList.isEmpty()) {
+                    eVar = (e) z00.g(1, arrayList);
+                }
+                if (!(eVar instanceof ProxyListActivity) && !(eVar instanceof y29)) {
+                    launchActivity.t0(new ProxyListActivity());
+                    break;
+                }
+                break;
+            case 8:
+                String str9 = LaunchActivity.C1;
+                launchActivity.H(false, true, false);
+                if (LaunchActivity.Q() != null && LaunchActivity.Q().getLastStoryViewer() != null) {
+                    LaunchActivity.Q().getLastStoryViewer().U();
+                    break;
+                }
+                break;
+            case 9:
+                String str10 = LaunchActivity.C1;
+                launchActivity.t0(new nc6());
+                break;
+            case 10:
+                String str11 = LaunchActivity.C1;
+                launchActivity.u1 = null;
+                break;
+            default:
+                String str12 = LaunchActivity.C1;
+                if (launchActivity.T0 != null) {
+                    File file = new File(a.h(), my6.p(new StringBuilder("remote"), launchActivity.T0.id, ".attheme"));
+                    TLRPC.TL_theme tL_theme = launchActivity.T0;
+                    vtb u = wtb.u(file, tL_theme.title, tL_theme, true);
+                    if (u != null) {
+                        launchActivity.t0(new mwb(u, true, 0, false, false));
+                    }
+                    launchActivity.i0();
+                    break;
+                }
+                break;
         }
-    }
-
-    @Override // dx3
-    public final void d() {
-        this.h = (byte) 0;
-        this.l = -9223372036854775807L;
-        this.m = false;
-    }
-
-    @Override // dx3
-    public final void g(int i, long j) {
-        this.l = j;
-    }
-
-    @Override // dx3
-    public final void h(ha4 ha4Var, jcc jccVar) {
-        jccVar.a();
-        jccVar.b();
-        this.e = ha4Var.e0(jccVar.d, 1);
-        jccVar.b();
-        this.f = jccVar.e;
-    }
-
-    @Override // dx3
-    public final void e() {
-    }
-
-    @Override // dx3
-    public final void f() {
     }
 }

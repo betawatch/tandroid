@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class die extends uie {
-    public final char[] e;
+public final class die implements wv7 {
+    public static final die a = new die();
 
-    public die(xhe xheVar) {
-        super(xheVar, (Character) null);
-        this.e = new char[512];
-        if (xheVar.b.length != 16) {
-            zf8.d();
-            throw null;
-        }
-        for (int i = 0; i < 256; i++) {
-            char[] cArr = this.e;
-            char[] cArr2 = xheVar.b;
-            cArr[i] = cArr2[i >>> 4];
-            cArr[i | 256] = cArr2[i & 15];
-        }
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)));
     }
 
-    @Override // uie
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        ybf.b(0, i, bArr.length);
-        for (int i2 = 0; i2 < i; i2++) {
-            int i3 = bArr[i2] & 255;
-            char[] cArr = this.e;
-            sb.append(cArr[i3]);
-            sb.append(cArr[i3 | 256]);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
+        throw null;
     }
 }

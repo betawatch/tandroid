@@ -14,7 +14,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ex implements xg0, bz0 {
     public ValueAnimator E;
@@ -35,7 +35,7 @@ public final class ex implements xg0, bz0 {
     public boolean n;
     public boolean r;
     public boolean s;
-    public wa8 w;
+    public va8 w;
     public float x;
     public float y;
 
@@ -45,7 +45,7 @@ public final class ex implements xg0, bz0 {
         eVar.getResourceProvider();
         dx dxVar = new dx(this, eVar.getContext());
         this.c = dxVar;
-        new n16(dxVar, true, new jg2(this, (byte) 4));
+        new m16(dxVar, true, new jg2(this, (byte) 4));
     }
 
     public final void A() {
@@ -89,9 +89,9 @@ public final class ex implements xg0, bz0 {
         vy0Var.J = oVar;
         m mVar = oVar.v0[0];
         Bitmap bitmap = null;
-        vy0Var.q = (mVar == null || !mka.r0) ? xtb.w0(null, xtb.Gl, false) : mVar.getActionBarColor();
+        vy0Var.q = (mVar == null || !lka.r0) ? wtb.w0(null, wtb.Gl, false) : mVar.getActionBarColor();
         m mVar2 = oVar.v0[0];
-        vy0Var.r = (mVar2 == null || !mka.r0) ? xtb.w0(null, xtb.Gl, false) : mVar2.getBackgroundColor();
+        vy0Var.r = (mVar2 == null || !lka.r0) ? wtb.w0(null, wtb.Gl, false) : mVar2.getBackgroundColor();
         vy0Var.n = true;
         vy0Var.I = !this.G ? 0.0f : oVar.v0[0].getProgress();
         m mVar3 = oVar.v0[0];
@@ -106,7 +106,7 @@ public final class ex implements xg0, bz0 {
             vy0Var.h = vy0Var.c.getHeight();
         }
         vy0Var.i = y();
-        vy0Var.D = xtb.I.o();
+        vy0Var.D = wtb.I.o();
         return vy0Var;
     }
 
@@ -136,11 +136,11 @@ public final class ex implements xg0, bz0 {
         int f;
         float min = this.n ? 0.0f : (1.0f - this.J) * Math.min(this.x, 1.0f - this.y);
         if (this.G && min > 0.25f) {
-            if (mka.r0) {
+            if (lka.r0) {
                 o oVar = this.L;
                 f = lo2.f(1.0f - (oVar.v0[0].getVisibility() == 0 ? 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth()) : 0.0f), oVar.v0[0].getActionBarColor(), oVar.v0[1].getActionBarColor());
             } else {
-                f = xtb.w0(null, xtb.Gl, false);
+                f = wtb.w0(null, wtb.Gl, false);
             }
             if (ol.B(f) >= 0.721f) {
                 return true;
@@ -215,7 +215,7 @@ public final class ex implements xg0, bz0 {
 
     @Override // xg0
     public final void n(Runnable runnable) {
-        this.w = (wa8) runnable;
+        this.w = (va8) runnable;
     }
 
     public final void o() {
@@ -287,7 +287,7 @@ public final class ex implements xg0, bz0 {
             try {
                 qy0Var.show();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         o oVar = this.L;
@@ -365,9 +365,9 @@ public final class ex implements xg0, bz0 {
         if (this.e == null) {
             ol.C2(this.c);
         }
-        wa8 wa8Var = this.w;
-        if (wa8Var != null) {
-            wa8Var.run();
+        va8 va8Var = this.w;
+        if (va8Var != null) {
+            va8Var.run();
             this.w = null;
         }
         o.d1.remove(oVar);
@@ -396,10 +396,10 @@ public final class ex implements xg0, bz0 {
         qy0 qy0Var2 = this.e;
         if (qy0Var2 == null) {
             LaunchActivity.H1.H(true, true, true);
-            ol.k3(dxVar, ol.B(e(xtb.w0(null, xtb.a7, false))) >= 0.721f);
+            ol.k3(dxVar, ol.B(e(wtb.w0(null, wtb.a7, false))) >= 0.721f);
             return;
         }
-        int e = qy0Var2.a.e(xtb.w0(null, xtb.a7, false));
+        int e = qy0Var2.a.e(wtb.w0(null, wtb.a7, false));
         qy0Var2.d.setColor(e);
         qy0Var2.c.invalidate();
         ol.p3(qy0Var2, e, true, null);
@@ -408,8 +408,8 @@ public final class ex implements xg0, bz0 {
     }
 
     public final int v() {
-        if (!mka.r0) {
-            return xtb.w0(null, xtb.Jl, false);
+        if (!lka.r0) {
+            return wtb.w0(null, wtb.Jl, false);
         }
         o oVar = this.L;
         return lo2.f(1.0f - (oVar.v0[0].getVisibility() != 0 ? 0.0f : 1.0f - (oVar.v0[0].getTranslationX() / oVar.v0[0].getWidth())), oVar.v0[0].getBackgroundColor(), oVar.v0[1].getBackgroundColor());
@@ -423,7 +423,7 @@ public final class ex implements xg0, bz0 {
     public final int x() {
         int M = ol.M(16.0f);
         View view = this.d;
-        return dn9.f(20.0f, y(), M + (view == null ? ol.q.y : view.getHeight()));
+        return cn9.f(20.0f, y(), M + (view == null ? ol.q.y : view.getHeight()));
     }
 
     public final int y() {

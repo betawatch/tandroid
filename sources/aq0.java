@@ -6,27 +6,27 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class aq0 extends lc9 {
+public final class aq0 extends kc9 {
     public ArrayList c;
     public ArrayList d;
     public ArrayList e;
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
         return true;
     }
 
-    public final void E(am6 am6Var) {
+    public final void E(zl6 zl6Var) {
         ArrayList arrayList = this.c;
         arrayList.clear();
         ArrayList arrayList2 = this.d;
         arrayList2.clear();
         ArrayList arrayList3 = this.e;
         arrayList3.clear();
-        for (int i = 0; i < am6Var.m(); i++) {
-            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) am6Var.n(i);
+        for (int i = 0; i < zl6Var.m(); i++) {
+            TL_bots.BotInfo botInfo = (TL_bots.BotInfo) zl6Var.n(i);
             for (int i2 = 0; i2 < botInfo.commands.size(); i2++) {
                 TLRPC.BotCommand botCommand = botInfo.commands.get(i2);
                 if (botCommand != null && botCommand.command != null) {
@@ -39,18 +39,18 @@ public final class aq0 extends lc9 {
         f();
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         return this.c.size();
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        zp0 zp0Var = (zp0) pd9Var.a;
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
+        zp0 zp0Var = (zp0) od9Var.a;
         String str = (String) this.c.get(i);
         if (((Boolean) this.e.get(i)).booleanValue()) {
             mo2 mo2Var = new mo2(R.drawable.mini_ephemeral_hidden_14, 0);
-            mo2Var.a(xtb.A6);
+            mo2Var.a(wtb.A6);
             mo2Var.n = 1;
             SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
             spannableStringBuilder.append((CharSequence) " *");

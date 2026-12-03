@@ -1,46 +1,23 @@
 // default package
 
-import android.animation.ValueAnimator;
 import android.view.View;
-import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y5c implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class y5c implements pic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l6c b;
 
-    public /* synthetic */ y5c(l6c l6cVar, byte b) {
-        this.a = b;
-        this.b = l6cVar;
-    }
-
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        l6c l6cVar = this.b;
-        switch (b) {
+    @Override // pic
+    public final void a(Object obj) {
+        switch (this.a) {
             case 0:
-                l6cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
-                break;
-            case 1:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                l6cVar.a0 = floatValue;
-                nub nubVar = l6cVar.S;
-                nubVar.setVisibility(floatValue > 0.0f ? 0 : 8);
-                nubVar.setAlpha(floatValue);
-                nubVar.setTranslationY((1.0f - floatValue) * (-ol.M(8.0f)));
-                l6cVar.b(floatValue);
-                int M = ol.M(100.0f) + ol.m + ((int) (ol.M(36.0f) * floatValue));
-                ((FrameLayout.LayoutParams) l6cVar.r.getLayoutParams()).topMargin = M;
-                View view = l6cVar.F;
-                if (view != null) {
-                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
+                View view = (View) obj;
+                if (view instanceof i6c) {
+                    ((i6c) view).a(true);
+                    break;
                 }
-                l6cVar.h.requestLayout();
                 break;
             default:
-                l6cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
                 break;
         }
     }

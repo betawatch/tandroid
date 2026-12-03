@@ -6,19 +6,19 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class jw1 extends FrameLayout {
     public final iw1 a;
-    public final ro5 b;
+    public final qo5 b;
     public View c;
     public int d;
     public boolean e;
 
-    public jw1(Context context, ro5 ro5Var, Bundle bundle) {
+    public jw1(Context context, qo5 qo5Var, Bundle bundle) {
         super(context);
         this.e = true;
-        this.b = ro5Var;
+        this.b = qo5Var;
         iw1 iw1Var = new iw1(this, bundle);
         this.a = iw1Var;
         iw1Var.ob = true;
@@ -45,7 +45,7 @@ public abstract class jw1 extends FrameLayout {
                 wr1Var.setPadding(0, i, 0, 0);
             }
             iw1Var.Ga();
-            addView(this.c, tye.c(-1.0f, -1));
+            addView(this.c, sye.c(-1.0f, -1));
             if (this.e) {
                 iw1Var.onResume();
             }

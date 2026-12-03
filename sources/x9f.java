@@ -1,40 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class x9f {
-    public static int a(int i) {
-        if (i == 1) {
-            return 0;
+public final class x9f implements wv7 {
+    public static final x9f a = new x9f();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (i == 2) {
-            return 1;
-        }
-        if (i == 4) {
-            return 2;
-        }
-        if (i == 8) {
-            return 3;
-        }
-        if (i == 16) {
-            return 4;
-        }
-        if (i == 32) {
-            return 5;
-        }
-        if (i == 64) {
-            return 6;
-        }
-        if (i == 128) {
-            return 7;
-        }
-        if (i == 256) {
-            return 8;
-        }
-        if (i == 512) {
-            return 9;
-        }
-        of6.i(dn9.k(i, "type needs to be >= FIRST and <= LAST, type="));
-        return 0;
+        throw null;
     }
 }

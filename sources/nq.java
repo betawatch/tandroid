@@ -5,7 +5,7 @@ import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.PopupWindow;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class nq implements PopupWindow.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -33,23 +33,23 @@ public final class nq implements PopupWindow.OnDismissListener {
                 }
                 break;
             default:
-                cy5 cy5Var = (cy5) obj2;
-                cy5Var.m = null;
-                cy5Var.w((ViewGroup) obj);
-                View view2 = cy5Var.A0;
+                by5 by5Var = (by5) obj2;
+                by5Var.m = null;
+                by5Var.w((ViewGroup) obj);
+                View view2 = by5Var.A0;
                 if (view2 != null) {
                     view2.setPressed(false);
-                    cy5Var.A0 = null;
+                    by5Var.A0 = null;
                 }
-                if (cy5Var.z0 != null && (view = cy5Var.f) != null) {
+                if (by5Var.z0 != null && (view = by5Var.f) != null) {
                     view.setOnTouchListener(null);
                 }
-                cy5Var.z0 = null;
-                cy5Var.Q();
-                Runnable runnable = cy5Var.p;
+                by5Var.z0 = null;
+                by5Var.Q();
+                Runnable runnable = by5Var.p;
                 if (runnable != null) {
                     runnable.run();
-                    cy5Var.p = null;
+                    by5Var.p = null;
                     break;
                 }
                 break;

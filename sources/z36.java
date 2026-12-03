@@ -1,85 +1,188 @@
 // default package
 
+import android.os.Bundle;
+import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class z36 implements RequestDelegate {
-    public final /* synthetic */ byte a;
+public final /* synthetic */ class z36 implements Runnable {
+    public final /* synthetic */ byte a = 1;
     public final /* synthetic */ LaunchActivity b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ ok5 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
-    public final /* synthetic */ Object g;
-    public final /* synthetic */ Object h;
-    public final /* synthetic */ Object i;
+    public final /* synthetic */ byte[] c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ Integer e;
+    public final /* synthetic */ String f;
+    public final /* synthetic */ int h;
+    public final /* synthetic */ long n;
+    public final /* synthetic */ Object r;
+    public final /* synthetic */ Object s;
+    public final /* synthetic */ Object w;
 
-    public /* synthetic */ z36(LaunchActivity launchActivity, ok5 ok5Var, int i, TL_account.authorizationForm authorizationform, TL_account.getAuthorizationForm getauthorizationform, String str, String str2, String str3) {
-        this.a = (byte) 0;
+    public /* synthetic */ z36(LaunchActivity launchActivity, Bundle bundle, byte[] bArr, int i, Integer num, String str, int i2, long j, hu huVar, e eVar) {
         this.b = launchActivity;
-        this.d = ok5Var;
-        this.c = i;
-        this.i = authorizationform;
-        this.e = getauthorizationform;
+        this.r = bundle;
+        this.c = bArr;
+        this.d = i;
+        this.e = num;
         this.f = str;
-        this.g = str2;
-        this.h = str3;
+        this.h = i2;
+        this.n = j;
+        this.s = huVar;
+        this.w = eVar;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+    /* JADX WARN: Removed duplicated region for block: B:35:0x00d0  */
+    /* JADX WARN: Removed duplicated region for block: B:37:0x0111  */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        TLRPC.Message message;
         byte b = this.a;
-        Object obj = this.h;
-        Object obj2 = this.g;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        Object obj5 = this.i;
+        Object obj = this.w;
+        Object obj2 = this.s;
+        Object obj3 = this.r;
         switch (b) {
             case 0:
+                TLObject tLObject = (TLObject) obj3;
+                Integer num = (Integer) obj2;
+                Runnable runnable = (Runnable) obj;
                 String str = LaunchActivity.C1;
-                ol.d3(new bz1(this.b, this.d, tLObject, this.c, (TL_account.authorizationForm) obj5, (TL_account.getAuthorizationForm) obj4, (String) obj3, (String) obj2, (String) obj, (byte) 3));
-                break;
-            case 1:
-                int[] iArr = (int[]) obj5;
-                TL_account.getAuthorizationForm getauthorizationform = (TL_account.getAuthorizationForm) obj4;
-                String str2 = (String) obj3;
-                String str3 = (String) obj2;
-                String str4 = (String) obj;
-                String str5 = LaunchActivity.C1;
-                TL_account.authorizationForm authorizationform = (TL_account.authorizationForm) tLObject;
-                LaunchActivity launchActivity = this.b;
-                ok5 ok5Var = this.d;
-                if (authorizationform == null) {
-                    ol.d3(new pw5(launchActivity, ok5Var, tL_error, false, (byte) 6));
-                    break;
-                } else {
-                    TL_account.getPassword getpassword = new TL_account.getPassword();
-                    int i = this.c;
-                    iArr[0] = ConnectionsManager.getInstance(i).sendRequest(getpassword, new z36(launchActivity, ok5Var, i, authorizationform, getauthorizationform, str2, str3, str4));
-                    break;
+                if (tLObject instanceof TLRPC.messages_Messages) {
+                    ArrayList<TLRPC.Message> arrayList = ((TLRPC.messages_Messages) tLObject).messages;
+                    for (int i = 0; i < arrayList.size(); i++) {
+                        if (arrayList.get(i) != null && arrayList.get(i).id == this.e.intValue()) {
+                            message = arrayList.get(i);
+                            LaunchActivity launchActivity = this.b;
+                            long j = this.n;
+                            if (message == null) {
+                                int i2 = launchActivity.P;
+                                Integer valueOf = Integer.valueOf(message.id);
+                                int i3 = launchActivity.P;
+                                launchActivity.z0(i2, null, valueOf, null, Long.valueOf(s87.b2(i3, message, yg7.s1(i3).u2(s87.B0(message)), false)), num, this.c, yg7.s1(launchActivity.P).M0(Long.valueOf(-j)), runnable, this.f, this.d, this.h);
+                                break;
+                            } else {
+                                Bundle bundle = new Bundle();
+                                bundle.putLong("chat_id", -j);
+                                launchActivity.t0(q5c.G0(launchActivity, bundle));
+                                if (runnable != null) {
+                                    runnable.run();
+                                    break;
+                                }
+                            }
+                        }
+                    }
                 }
+                message = null;
+                LaunchActivity launchActivity2 = this.b;
+                long j2 = this.n;
+                if (message == null) {
+                }
+                break;
             default:
-                String str6 = LaunchActivity.C1;
-                ol.d3(new bz1(this.b, tLObject, (int[]) obj5, this.c, this.d, (Integer) obj4, (Integer) obj3, (Long) obj2, (Integer) obj, (byte) 2));
+                final Bundle bundle2 = (Bundle) obj3;
+                final hu huVar = (hu) obj2;
+                final e eVar = (e) obj;
+                String str2 = LaunchActivity.C1;
+                final LaunchActivity launchActivity3 = this.b;
+                launchActivity3.getClass();
+                final bw1 bw1Var = new bw1(bundle2);
+                final byte[] bArr = this.c;
+                final int i4 = this.d;
+                final Integer num2 = this.e;
+                final String str3 = this.f;
+                final int i5 = this.h;
+                if (bArr != null) {
+                    bw1Var.k8 = bArr;
+                    bw1Var.e8 = i4;
+                } else if (num2 != null) {
+                    bw1Var.j8 = num2;
+                    bw1Var.e8 = i4;
+                } else {
+                    bw1Var.Lb(i4, i5, str3);
+                }
+                if (!((ActionBarLayout) (ol.P1() ? launchActivity3.r0 : launchActivity3.N())).S(bw1Var)) {
+                    final long j3 = this.n;
+                    if (j3 < 0) {
+                        TLRPC.TL_channels_getChannels tL_channels_getChannels = new TLRPC.TL_channels_getChannels();
+                        TLRPC.TL_inputChannel tL_inputChannel = new TLRPC.TL_inputChannel();
+                        tL_inputChannel.channel_id = -j3;
+                        tL_channels_getChannels.id.add(tL_inputChannel);
+                        huVar.b = new en3(launchActivity3, ConnectionsManager.getInstance(launchActivity3.P).sendRequest(tL_channels_getChannels, new RequestDelegate() { // from class: v46
+                            @Override // org.telegram.tgnet.RequestDelegate
+                            public final void run(final TLObject tLObject2, TLRPC.TL_error tL_error) {
+                                String str4 = LaunchActivity.C1;
+                                final LaunchActivity launchActivity4 = LaunchActivity.this;
+                                launchActivity4.getClass();
+                                final hu huVar2 = huVar;
+                                final long j4 = j3;
+                                final int i6 = i4;
+                                final Integer num3 = num2;
+                                final byte[] bArr2 = bArr;
+                                final e eVar2 = eVar;
+                                final Bundle bundle3 = bundle2;
+                                final bw1 bw1Var2 = bw1Var;
+                                final String str5 = str3;
+                                final int i7 = i5;
+                                ol.d3(new Runnable() { // from class: w46
+                                    @Override // java.lang.Runnable
+                                    public final void run() {
+                                        String str6 = LaunchActivity.C1;
+                                        LaunchActivity launchActivity5 = LaunchActivity.this;
+                                        launchActivity5.getClass();
+                                        huVar2.c(false);
+                                        TLObject tLObject3 = tLObject2;
+                                        if (tLObject3 instanceof TLRPC.TL_messages_chats) {
+                                            TLRPC.TL_messages_chats tL_messages_chats = (TLRPC.TL_messages_chats) tLObject3;
+                                            if (!tL_messages_chats.chats.isEmpty()) {
+                                                yg7.s1(launchActivity5.P).b4(tL_messages_chats.chats, false);
+                                                TLRPC.Chat chat = tL_messages_chats.chats.get(0);
+                                                int i8 = i6;
+                                                if (chat != null && chat.forum) {
+                                                    launchActivity5.l0(-j4, Integer.valueOf(i8), null, num3, bArr2, null, 0, -1);
+                                                }
+                                                e eVar3 = eVar2;
+                                                Bundle bundle4 = bundle3;
+                                                if (eVar3 == null || yg7.s1(launchActivity5.P).C(bundle4, eVar3, null, null)) {
+                                                    bw1 bw1Var3 = new bw1(bundle4);
+                                                    bw1Var2.Lb(i8, i7, str5);
+                                                    ((ActionBarLayout) launchActivity5.N()).S(bw1Var3);
+                                                    return;
+                                                }
+                                                return;
+                                            }
+                                        }
+                                        launchActivity5.F0(qj.E(launchActivity5, of6.M0(2131751411, null), of6.M0(2131748638, null)));
+                                    }
+                                });
+                            }
+                        }), (byte) 19);
+                        break;
+                    }
+                }
+                huVar.c(false);
                 break;
         }
     }
 
-    public /* synthetic */ z36(LaunchActivity launchActivity, int[] iArr, int i, ok5 ok5Var, Object obj, Object obj2, Object obj3, Object obj4, byte b) {
-        this.a = b;
+    public /* synthetic */ z36(LaunchActivity launchActivity, TLObject tLObject, Integer num, Integer num2, byte[] bArr, long j, Runnable runnable, String str, int i, int i2) {
         this.b = launchActivity;
-        this.i = iArr;
-        this.c = i;
-        this.d = ok5Var;
-        this.e = obj;
-        this.f = obj2;
-        this.g = obj3;
-        this.h = obj4;
+        this.r = tLObject;
+        this.e = num;
+        this.s = num2;
+        this.c = bArr;
+        this.n = j;
+        this.w = runnable;
+        this.f = str;
+        this.d = i;
+        this.h = i2;
     }
 }

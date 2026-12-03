@@ -6,21 +6,21 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class fv1 extends zja {
-    public final /* synthetic */ t87 Q2;
+public final class fv1 extends yja {
+    public final /* synthetic */ s87 Q2;
     public final /* synthetic */ lv1 R2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fv1(lv1 lv1Var, Activity activity, bw1 bw1Var, ArrayList arrayList, boolean z, boolean z2, stb stbVar, boolean z3, t87 t87Var) {
-        super(activity, bw1Var, arrayList, null, null, z, null, null, false, false, z2, null, stbVar);
+    public fv1(lv1 lv1Var, Activity activity, bw1 bw1Var, ArrayList arrayList, boolean z, boolean z2, rtb rtbVar, boolean z3, s87 s87Var) {
+        super(activity, bw1Var, arrayList, null, null, z, null, null, false, false, z2, null, rtbVar);
         this.R2 = lv1Var;
-        this.Q2 = t87Var;
+        this.Q2 = s87Var;
         this.R1 = z3;
     }
 
-    @Override // zja, ky0
+    @Override // yja, ky0
     public final void E() {
         int i;
         bw1 bw1Var = this.R2.a;
@@ -33,8 +33,8 @@ public final class fv1 extends zja {
         }
     }
 
-    @Override // zja
-    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
+    @Override // yja
+    public final void G0(zl6 zl6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
         int i2;
         bw1 bw1Var = this.R2.a;
         int i3 = bw1.Ed;
@@ -42,35 +42,35 @@ public final class fv1 extends zja {
         if (bw1Var.N3 == null || !z) {
             return;
         }
-        if (am6Var.m() != 1) {
-            bw1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(am6Var.m()), null, null);
+        if (zl6Var.m() != 1) {
+            bw1Var.N3.k(0L, 53, Integer.valueOf(i), Integer.valueOf(zl6Var.m()), null, null);
             return;
         }
-        if (((TLRPC.Dialog) am6Var.n(0)).id == bw1Var.getUserConfig().e()) {
+        if (((TLRPC.Dialog) zl6Var.n(0)).id == bw1Var.getUserConfig().e()) {
             i2 = i;
-            if (b41.b0(bw1Var).h0(i2, ((TLRPC.Dialog) am6Var.n(0)).id)) {
+            if (b41.b0(bw1Var).h0(i2, ((TLRPC.Dialog) zl6Var.n(0)).id)) {
                 return;
             }
         } else {
             i2 = i;
         }
-        bw1Var.N3.k(((TLRPC.Dialog) am6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
+        bw1Var.N3.k(((TLRPC.Dialog) zl6Var.n(0)).id, 53, Integer.valueOf(i2), tL_forumTopic, null, null);
     }
 
-    @Override // zja
+    @Override // yja
     public final void H0(View view) {
         bw1 bw1Var = this.R2.a;
-        hhb b = view instanceof cka ? jhb.b((cka) view) : null;
+        ghb b = view instanceof bka ? ihb.b((bka) view) : null;
         ArrayList arrayList = new ArrayList();
-        t87 t87Var = this.Q2;
-        o87 o87Var = t87Var.c1() != 0 ? (o87) bw1Var.P6.f(t87Var.c1()) : null;
-        if (o87Var != null) {
-            arrayList.addAll(o87Var.d);
+        s87 s87Var = this.Q2;
+        n87 n87Var = s87Var.c1() != 0 ? (n87) bw1Var.P6.f(s87Var.c1()) : null;
+        if (n87Var != null) {
+            arrayList.addAll(n87Var.d);
         } else {
-            arrayList.add(t87Var);
+            arrayList.add(s87Var);
         }
-        ohb D = ohb.D(bw1Var.getParentActivity(), this.a);
+        nhb D = nhb.D(bw1Var.getParentActivity(), this.a);
         D.S = new av1(this, D, view, (byte) 0);
-        D.U(b, wdb.x(arrayList));
+        D.U(b, vdb.x(arrayList));
     }
 }

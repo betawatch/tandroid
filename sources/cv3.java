@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.logging.Logger;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class cv3 extends qg0 {
     public static final Logger p = Logger.getLogger(cv3.class.getName());
@@ -19,23 +19,23 @@ public final class cv3 extends qg0 {
     public int k;
     public int l;
     public nb3 m;
-    public jx9 n;
+    public ix9 n;
     public ArrayList o;
 
     @Override // qg0
     public final void b(ByteBuffer byteBuffer) {
-        this.d = vwe.f(byteBuffer);
-        int a = vwe.a(byteBuffer.get());
+        this.d = uwe.f(byteBuffer);
+        int a = uwe.a(byteBuffer.get());
         int i = a >>> 7;
         this.e = i;
         this.f = (a >>> 6) & 1;
         this.g = (a >>> 5) & 1;
         this.h = a & 31;
         if (i == 1) {
-            this.k = vwe.f(byteBuffer);
+            this.k = uwe.f(byteBuffer);
         }
         if (this.f == 1) {
-            int a2 = vwe.a(byteBuffer.get());
+            int a2 = uwe.a(byteBuffer.get());
             this.i = a2;
             byte[] bArr = new byte[a2];
             byteBuffer.get(bArr);
@@ -46,7 +46,7 @@ public final class cv3 extends qg0 {
             }
         }
         if (this.g == 1) {
-            this.l = vwe.f(byteBuffer);
+            this.l = uwe.f(byteBuffer);
         }
         int i2 = this.c + 4 + (this.e == 1 ? 2 : 0) + (this.f == 1 ? this.i + 1 : 0) + (this.g == 1 ? 2 : 0);
         int position = byteBuffer.position();
@@ -54,7 +54,7 @@ public final class cv3 extends qg0 {
         int i3 = i2 + 2;
         Logger logger = p;
         if (a3 > i3) {
-            qg0 a4 = wv7.a(-1, byteBuffer);
+            qg0 a4 = vv7.a(-1, byteBuffer);
             logger.finer(a4 + " - ESDescriptor1 read: " + (byteBuffer.position() - position) + ", size: " + Integer.valueOf(a4.a()));
             int a5 = a4.a();
             byteBuffer.position(position + a5);
@@ -65,20 +65,20 @@ public final class cv3 extends qg0 {
         }
         int position2 = byteBuffer.position();
         if (a() > i2 + 2) {
-            qg0 a6 = wv7.a(-1, byteBuffer);
+            qg0 a6 = vv7.a(-1, byteBuffer);
             logger.finer(a6 + " - ESDescriptor2 read: " + (byteBuffer.position() - position2) + ", size: " + Integer.valueOf(a6.a()));
             int a7 = a6.a();
             byteBuffer.position(position2 + a7);
             i2 += a7;
-            if (a6 instanceof jx9) {
-                this.n = (jx9) a6;
+            if (a6 instanceof ix9) {
+                this.n = (ix9) a6;
             }
         } else {
             logger.warning("SLConfigDescriptor is missing!");
         }
         while (a() - i2 > 2) {
             int position3 = byteBuffer.position();
-            qg0 a8 = wv7.a(-1, byteBuffer);
+            qg0 a8 = vv7.a(-1, byteBuffer);
             logger.finer(a8 + " - ESDescriptor3 read: " + (byteBuffer.position() - position3) + ", size: " + Integer.valueOf(a8.a()));
             int a9 = a8.a();
             byteBuffer.position(position3 + a9);
@@ -99,7 +99,7 @@ public final class cv3 extends qg0 {
         int i2 = 0;
         if (v40Var != null) {
             if (v40Var.e != 2) {
-                rkc.e("can't serialize that yet");
+                qkc.e("can't serialize that yet");
                 return 0;
             }
             i2 = 4;
@@ -135,13 +135,13 @@ public final class cv3 extends qg0 {
                     ArrayList arrayList = this.o;
                     ArrayList arrayList2 = cv3Var.o;
                     if (arrayList == null ? arrayList2 == null : arrayList.equals(arrayList2)) {
-                        jx9 jx9Var = this.n;
-                        jx9 jx9Var2 = cv3Var.n;
-                        if (jx9Var != null) {
-                            if (jx9Var.equals(jx9Var2)) {
+                        ix9 ix9Var = this.n;
+                        ix9 ix9Var2 = cv3Var.n;
+                        if (ix9Var != null) {
+                            if (ix9Var.equals(ix9Var2)) {
                                 return true;
                             }
-                        } else if (jx9Var2 == null) {
+                        } else if (ix9Var2 == null) {
                             return true;
                         }
                     }
@@ -157,8 +157,8 @@ public final class cv3 extends qg0 {
         int hashCode = (((((i + (str != null ? str.hashCode() : 0)) * 961) + this.k) * 31) + this.l) * 31;
         nb3 nb3Var = this.m;
         int hashCode2 = (hashCode + (nb3Var != null ? nb3Var.hashCode() : 0)) * 31;
-        jx9 jx9Var = this.n;
-        int i2 = (hashCode2 + (jx9Var != null ? jx9Var.d : 0)) * 31;
+        ix9 ix9Var = this.n;
+        int i2 = (hashCode2 + (ix9Var != null ? ix9Var.d : 0)) * 31;
         ArrayList arrayList = this.o;
         return i2 + (arrayList != null ? arrayList.hashCode() : 0);
     }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class t24 extends kp {
     public final /* synthetic */ r44 c;
@@ -14,7 +14,7 @@ public final class t24 extends kp {
         r44 r44Var = this.c;
         b34 b34Var = r44Var.S;
         s24 s24Var = r44Var.R;
-        sc9 adapter = r44Var.Q.getAdapter();
+        rc9 adapter = r44Var.Q.getAdapter();
         r34 r34Var = r44Var.T;
         if (adapter == r34Var) {
             int d = r34Var.d(i);

@@ -19,9 +19,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class nw3 extends FrameLayout implements as7, osa {
+public class nw3 extends FrameLayout implements zr7, nsa {
     public boolean E;
     public boolean F;
     public boolean G;
@@ -30,7 +30,7 @@ public class nw3 extends FrameLayout implements as7, osa {
     public final boolean J;
     public boolean K;
     public final int L;
-    public final stb M;
+    public final rtb M;
     public boolean N;
     public boolean O;
     public final fw3 P;
@@ -45,11 +45,11 @@ public class nw3 extends FrameLayout implements as7, osa {
     public boolean a0;
     public final b51 b;
     public boolean b0;
-    public final ig9 c;
+    public final hg9 c;
     public int c0;
     public hw3 d;
     public boolean e;
-    public psa f;
+    public osa f;
     public final e h;
     public boolean n;
     public int r;
@@ -58,39 +58,39 @@ public class nw3 extends FrameLayout implements as7, osa {
     public int x;
     public boolean y;
 
-    public nw3(Context context, psa psaVar, e eVar, int i, boolean z, stb stbVar) {
+    public nw3(Context context, osa osaVar, e eVar, int i, boolean z, rtb rtbVar) {
         super(context);
         this.F = true;
         this.P = new fw3(this, (byte) 0);
         this.W = new bf3(this, (byte) 21);
         this.c0 = 2;
         this.J = z;
-        this.M = stbVar;
+        this.M = rtbVar;
         this.L = i;
         this.h = eVar;
-        this.f = psaVar;
-        psaVar.r.add(this);
-        gw3 gw3Var = new gw3(this, context, stbVar, i);
+        this.f = osaVar;
+        osaVar.r.add(this);
+        gw3 gw3Var = new gw3(this, context, rtbVar, i);
         this.a = gw3Var;
         gw3Var.setImeOptions(TLObject.FLAG_28);
         gw3Var.setInputType(gw3Var.getInputType() | TLObject.FLAG_14);
         gw3Var.setFocusable(gw3Var.isEnabled());
         gw3Var.setCursorSize(ol.M(20.0f));
         gw3Var.setCursorWidth(1.5f);
-        int i2 = xtb.G6;
-        vub.l(gw3Var, 30, i2, stbVar);
+        int i2 = wtb.G6;
+        uub.l(gw3Var, 30, i2, rtbVar);
         if (i == 0) {
             gw3Var.setTextSize(1, 18.0f);
             gw3Var.setMaxLines(4);
-            gw3Var.setGravity((pf6.a0 ? 5 : 3) | 16);
+            gw3Var.setGravity((of6.a0 ? 5 : 3) | 16);
             gw3Var.setBackground(null);
-            vub.F(gw3Var, xtb.k6, xtb.l6, xtb.p7, stbVar);
-            vub.D(gw3Var, xtb.H6, stbVar);
-            vub.X(gw3Var, i2, stbVar);
-            vub.l(gw3Var, 36, xtb.mg, stbVar);
-            gw3Var.setPadding(pf6.a0 ? ol.M(40.0f) : 0, 0, pf6.a0 ? 0 : ol.M(40.0f), ol.M(11.0f));
-            boolean z2 = pf6.a0;
-            addView(gw3Var, tye.d(-1, -2.0f, 19, z2 ? 11.0f : 0.0f, 1.0f, z2 ? 0.0f : 11.0f, 0.0f));
+            uub.F(gw3Var, wtb.k6, wtb.l6, wtb.p7, rtbVar);
+            uub.D(gw3Var, wtb.H6, rtbVar);
+            uub.X(gw3Var, i2, rtbVar);
+            uub.l(gw3Var, 36, wtb.mg, rtbVar);
+            gw3Var.setPadding(of6.a0 ? ol.M(40.0f) : 0, 0, of6.a0 ? 0 : ol.M(40.0f), ol.M(11.0f));
+            boolean z2 = of6.a0;
+            addView(gw3Var, sye.d(-1, -2.0f, 19, z2 ? 11.0f : 0.0f, 1.0f, z2 ? 0.0f : 11.0f, 0.0f));
         } else if (i == 2 || i == 3) {
             gw3Var.setTextSize(1, 16.0f);
             gw3Var.setMaxLines(8);
@@ -109,60 +109,60 @@ public class nw3 extends FrameLayout implements as7, osa {
             gw3Var.setTextIsSelectable(true);
             setClipChildren(false);
             setClipToPadding(false);
-            addView(gw3Var, tye.d(-1, -1.0f, 19, 40.0f, 0.0f, 24.0f, 0.0f));
+            addView(gw3Var, sye.d(-1, -1.0f, 19, 40.0f, 0.0f, 24.0f, 0.0f));
         } else if (i == 4) {
             gw3Var.setTextSize(1, 18.0f);
             gw3Var.setMaxLines(4);
             gw3Var.setGravity(19);
-            vub.D(gw3Var, xtb.t5, stbVar);
-            vub.X(gw3Var, xtb.j5, stbVar);
+            uub.D(gw3Var, wtb.t5, rtbVar);
+            uub.X(gw3Var, wtb.j5, rtbVar);
             gw3Var.setBackground(null);
             gw3Var.setPadding(0, ol.M(11.0f), 0, ol.M(12.0f));
-            addView(gw3Var, tye.d(-1, -1.0f, 19, 14.0f, 0.0f, 48.0f, 0.0f));
+            addView(gw3Var, sye.d(-1, -1.0f, 19, 14.0f, 0.0f, 48.0f, 0.0f));
         } else {
             gw3Var.setTextSize(1, 18.0f);
             gw3Var.setMaxLines(4);
             gw3Var.setGravity(19);
-            vub.D(gw3Var, xtb.t5, stbVar);
-            vub.X(gw3Var, xtb.j5, stbVar);
+            uub.D(gw3Var, wtb.t5, rtbVar);
+            uub.X(gw3Var, wtb.j5, rtbVar);
             gw3Var.setBackground(null);
             gw3Var.setPadding(0, ol.M(11.0f), 0, ol.M(12.0f));
-            addView(gw3Var, tye.d(-1, -1.0f, 19, 48.0f, 0.0f, 0.0f, 0.0f));
+            addView(gw3Var, sye.d(-1, -1.0f, 19, 48.0f, 0.0f, 0.0f, 0.0f));
         }
         b51 b51Var = new b51(this, context);
         this.b = b51Var;
         b51Var.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
-        ig9 ig9Var = new ig9(context);
-        this.c = ig9Var;
-        b51Var.setImageDrawable(ig9Var);
+        hg9 hg9Var = new hg9(context);
+        this.c = hg9Var;
+        b51Var.setImageDrawable(hg9Var);
         if (i == 0) {
-            vub.x(this, ig9Var, xtb.Oe, stbVar, PorterDuff.Mode.MULTIPLY);
-            ig9Var.a(R.drawable.smiles_tab_smiles, false);
-            addView(b51Var, tye.d(48, 48.0f, (pf6.a0 ? 3 : 5) | 16, 0.0f, 0.0f, 0.0f, 5.0f));
+            uub.x(this, hg9Var, wtb.Oe, rtbVar, PorterDuff.Mode.MULTIPLY);
+            hg9Var.a(R.drawable.smiles_tab_smiles, false);
+            addView(b51Var, sye.d(48, 48.0f, (of6.a0 ? 3 : 5) | 16, 0.0f, 0.0f, 0.0f, 5.0f));
         } else if (i == 2 || i == 3) {
-            ig9Var.setColorFilter(new PorterDuffColorFilter(-1929379841, PorterDuff.Mode.MULTIPLY));
-            ig9Var.a(R.drawable.input_smile, false);
-            addView(b51Var, tye.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            hg9Var.setColorFilter(new PorterDuffColorFilter(-1929379841, PorterDuff.Mode.MULTIPLY));
+            hg9Var.a(R.drawable.input_smile, false);
+            addView(b51Var, sye.d(40, 40.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         } else if (i == 4) {
-            vub.x(this, ig9Var, xtb.Oe, stbVar, PorterDuff.Mode.MULTIPLY);
-            ig9Var.a(R.drawable.input_smile, false);
-            addView(b51Var, tye.d(48, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
+            uub.x(this, hg9Var, wtb.Oe, rtbVar, PorterDuff.Mode.MULTIPLY);
+            hg9Var.a(R.drawable.input_smile, false);
+            addView(b51Var, sye.d(48, 48.0f, 53, 0.0f, 0.0f, 0.0f, 0.0f));
         } else if (i == 5) {
-            vub.x(this, ig9Var, xtb.f7, stbVar, PorterDuff.Mode.MULTIPLY);
-            ig9Var.a(R.drawable.input_smile, false);
-            addView(b51Var, tye.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            uub.x(this, hg9Var, wtb.f7, rtbVar, PorterDuff.Mode.MULTIPLY);
+            hg9Var.a(R.drawable.input_smile, false);
+            addView(b51Var, sye.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         } else {
-            vub.x(this, ig9Var, xtb.Oe, stbVar, PorterDuff.Mode.MULTIPLY);
-            ig9Var.a(R.drawable.input_smile, false);
-            addView(b51Var, tye.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
+            uub.x(this, hg9Var, wtb.Oe, rtbVar, PorterDuff.Mode.MULTIPLY);
+            hg9Var.a(R.drawable.input_smile, false);
+            addView(b51Var, sye.d(48, 48.0f, 83, 0.0f, 0.0f, 0.0f, 0.0f));
         }
-        int i3 = xtb.i6;
-        eg0 f0 = xtb.f0(xtb.v0(i3, stbVar), 1, -1);
-        rub M = vub.M(i3);
+        int i3 = wtb.i6;
+        eg0 f0 = wtb.f0(wtb.v0(i3, rtbVar), 1, -1);
+        qub M = uub.M(i3);
         b51Var.setBackground(f0);
-        vub.j(b51Var, f0, null, M, stbVar);
-        b51Var.setOnClickListener(new c0(this, psaVar, stbVar, (byte) 28));
-        b51Var.setContentDescription(pf6.M0(2131751153, null));
+        uub.j(b51Var, f0, null, M, rtbVar);
+        b51Var.setOnClickListener(new c0(this, osaVar, rtbVar, (byte) 28));
+        b51Var.setContentDescription(of6.M0(2131751153, null));
     }
 
     public final void A(int i, int i2) {
@@ -173,14 +173,14 @@ public class nw3 extends FrameLayout implements as7, osa {
     /* JADX WARN: Type inference failed for: r5v5, types: [ew3] */
     public final void B(int i) {
         int i2;
-        ig9 ig9Var = this.c;
+        hg9 hg9Var = this.c;
         if (i != 1) {
             d();
             if (this.b != null) {
                 if (this.L == 0) {
-                    ig9Var.a(R.drawable.smiles_tab_smiles, true);
+                    hg9Var.a(R.drawable.smiles_tab_smiles, true);
                 } else {
-                    ig9Var.a(R.drawable.input_smile, true);
+                    hg9Var.a(R.drawable.input_smile, true);
                 }
             }
             if (this.d != null) {
@@ -191,13 +191,13 @@ public class nw3 extends FrameLayout implements as7, osa {
                     this.V = 0.0f;
                 }
             }
-            psa psaVar = this.f;
-            if (psaVar != null) {
+            osa osaVar = this.f;
+            if (osaVar != null) {
                 if (i == 0) {
                     this.x = 0;
                     this.V = 0.0f;
                 }
-                psaVar.requestLayout();
+                osaVar.requestLayout();
                 y();
                 return;
             }
@@ -214,13 +214,13 @@ public class nw3 extends FrameLayout implements as7, osa {
         hw3 hw3Var2 = this.d;
         mw3 mw3Var = this.Q;
         if (mw3Var != null) {
-            i2 = ((sfd) mw3Var).O0(this.y);
+            i2 = ((rfd) mw3Var).O0(this.y);
         } else {
             if (this.r <= 0) {
                 if (ol.P1()) {
                     this.r = ol.M(150.0f);
                 } else {
-                    this.r = zg7.d1().getInt("kbd_height", ol.M(200.0f));
+                    this.r = yg7.d1().getInt("kbd_height", ol.M(200.0f));
                 }
             }
             int i3 = this.s;
@@ -229,7 +229,7 @@ public class nw3 extends FrameLayout implements as7, osa {
                     i3 = ol.M(150.0f);
                     this.s = i3;
                 } else {
-                    i3 = zg7.d1().getInt("kbd_height_land3", ol.M(200.0f));
+                    i3 = yg7.d1().getInt("kbd_height_land3", ol.M(200.0f));
                     this.s = i3;
                 }
             }
@@ -292,11 +292,11 @@ public class nw3 extends FrameLayout implements as7, osa {
             d();
             l();
         }
-        psa psaVar2 = this.f;
-        if (psaVar2 != null) {
+        osa osaVar2 = this.f;
+        if (osaVar2 != null) {
             this.x = i2;
-            psaVar2.requestLayout();
-            ig9Var.a(R.drawable.input_keyboard, true);
+            osaVar2.requestLayout();
+            hg9Var.a(R.drawable.input_keyboard, true);
             y();
         }
         r();
@@ -312,7 +312,7 @@ public class nw3 extends FrameLayout implements as7, osa {
         }
     }
 
-    @Override // osa
+    @Override // nsa
     public final void M(int i, boolean z) {
         boolean z2;
         int i2;
@@ -320,17 +320,17 @@ public class nw3 extends FrameLayout implements as7, osa {
         if (this.Q == null && i > ol.M(50.0f) && ((this.w || (i3 = this.L) == 2 || i3 == 3) && !ol.E && !ol.P1())) {
             if (z) {
                 this.s = i;
-                zg7.d1().edit().putInt("kbd_height_land3", this.s).commit();
+                yg7.d1().edit().putInt("kbd_height_land3", this.s).commit();
             } else {
                 this.r = i;
-                zg7.d1().edit().putInt("kbd_height", this.r).commit();
+                yg7.d1().edit().putInt("kbd_height", this.r).commit();
             }
         }
         boolean z3 = false;
         if (this.e) {
             mw3 mw3Var = this.Q;
             if (mw3Var != null) {
-                i2 = ((sfd) mw3Var).O0(this.y);
+                i2 = ((rfd) mw3Var).O0(this.y);
             } else {
                 i2 = (z ? this.s : this.r) + (this.K ? ol.n : 0);
                 if (this.y) {
@@ -343,10 +343,10 @@ public class nw3 extends FrameLayout implements as7, osa {
                 layoutParams.width = i4;
                 layoutParams.height = i2;
                 this.d.setLayoutParams(layoutParams);
-                psa psaVar = this.f;
-                if (psaVar != null) {
+                osa osaVar = this.f;
+                if (osaVar != null) {
                     this.x = layoutParams.height;
-                    psaVar.requestLayout();
+                    osaVar.requestLayout();
                     y();
                     if (this.b0 != this.y) {
                         r();
@@ -396,7 +396,7 @@ public class nw3 extends FrameLayout implements as7, osa {
     }
 
     public boolean b() {
-        return this instanceof jb5;
+        return this instanceof ib5;
     }
 
     public final void d() {
@@ -410,9 +410,9 @@ public class nw3 extends FrameLayout implements as7, osa {
         }
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.l4) {
+        if (i == ds7.l4) {
             hw3 hw3Var = this.d;
             if (hw3Var != null) {
                 hw3Var.Q.m1();
@@ -437,7 +437,7 @@ public class nw3 extends FrameLayout implements as7, osa {
 
     public void g() {
         hw3 hw3Var = this.d;
-        if (hw3Var != null && hw3Var.d1 != ygc.t0) {
+        if (hw3Var != null && hw3Var.d1 != xgc.t0) {
             this.f.removeView(hw3Var);
             hw3Var = null;
             this.d = null;
@@ -484,7 +484,7 @@ public class nw3 extends FrameLayout implements as7, osa {
     public int getKeyboardHeight() {
         mw3 mw3Var = this.Q;
         if (mw3Var != null) {
-            return ((sfd) mw3Var).O0(this.y);
+            return ((rfd) mw3Var).O0(this.y);
         }
         Point point = ol.q;
         int i = (point.x > point.y ? this.s : this.r) + (this.K ? ol.n : 0);
@@ -521,7 +521,7 @@ public class nw3 extends FrameLayout implements as7, osa {
         mw3 mw3Var = this.Q;
         gw3 gw3Var = this.a;
         if (mw3Var != null) {
-            ((w22) ((sfd) mw3Var).a).j(gw3Var);
+            ((w22) ((rfd) mw3Var).a).j(gw3Var);
         } else {
             ol.u1(gw3Var);
         }
@@ -573,7 +573,7 @@ public class nw3 extends FrameLayout implements as7, osa {
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        es7.e().b(this, es7.l4);
+        ds7.e().b(this, ds7.l4);
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -581,7 +581,7 @@ public class nw3 extends FrameLayout implements as7, osa {
         super.onDetachedFromWindow();
         d();
         e();
-        es7.e().n(this, es7.l4);
+        ds7.e().n(this, ds7.l4);
     }
 
     public final int p() {
@@ -594,9 +594,9 @@ public class nw3 extends FrameLayout implements as7, osa {
         if (hw3Var != null) {
             hw3Var.z();
         }
-        psa psaVar = this.f;
-        if (psaVar != null) {
-            psaVar.r.remove(this);
+        osa osaVar = this.f;
+        if (osaVar != null) {
+            osaVar.r.remove(this);
         }
     }
 
@@ -611,9 +611,9 @@ public class nw3 extends FrameLayout implements as7, osa {
             }
             if (this.x != 0 && !(z2 = this.w) && z2 != z3 && !this.e) {
                 this.x = 0;
-                psa psaVar = this.f;
-                if (psaVar != null) {
-                    psaVar.requestLayout();
+                osa osaVar = this.f;
+                if (osaVar != null) {
+                    osaVar.requestLayout();
                 }
             }
             if (this.w) {
@@ -640,7 +640,7 @@ public class nw3 extends FrameLayout implements as7, osa {
         this.b.setVisibility(z ? 0 : 8);
         int M = ol.M(this.L == 0 ? 11.0f : 8.0f);
         if (z) {
-            gw3Var.setPadding(pf6.a0 ? ol.M(40.0f) : 0, 0, pf6.a0 ? 0 : ol.M(40.0f), M);
+            gw3Var.setPadding(of6.a0 ? ol.M(40.0f) : 0, 0, of6.a0 ? 0 : ol.M(40.0f), M);
         } else {
             gw3Var.setPadding(0, 0, 0, M);
         }
@@ -671,13 +671,13 @@ public class nw3 extends FrameLayout implements as7, osa {
         this.a.setSelection(i);
     }
 
-    public void setSizeNotifierLayout(psa psaVar) {
-        psa psaVar2 = this.f;
-        if (psaVar2 != null) {
-            psaVar2.r.remove(this);
+    public void setSizeNotifierLayout(osa osaVar) {
+        osa osaVar2 = this.f;
+        if (osaVar2 != null) {
+            osaVar2.r.remove(this);
         }
-        this.f = psaVar;
-        psaVar.r.add(this);
+        this.f = osaVar;
+        osaVar.r.add(this);
     }
 
     public void setSuggestionsEnabled(boolean z) {
@@ -706,7 +706,7 @@ public class nw3 extends FrameLayout implements as7, osa {
             gw3Var.requestFocus();
             mw3 mw3Var = this.Q;
             if (mw3Var != null) {
-                ((w22) ((sfd) mw3Var).a).v(gw3Var);
+                ((w22) ((rfd) mw3Var).a).v(gw3Var);
             } else {
                 ol.F3(gw3Var);
             }
@@ -737,7 +737,7 @@ public class nw3 extends FrameLayout implements as7, osa {
         gw3Var.requestFocus();
         mw3 mw3Var = this.Q;
         if (mw3Var != null) {
-            ((w22) ((sfd) mw3Var).a).v(gw3Var);
+            ((w22) ((rfd) mw3Var).a).v(gw3Var);
         } else {
             ol.F3(gw3Var);
         }
@@ -756,7 +756,7 @@ public class nw3 extends FrameLayout implements as7, osa {
             ol.e3(fw3Var, 100L);
             return;
         }
-        if (gw3Var.isFocused() && ((w22) ((sfd) this.Q).a).G) {
+        if (gw3Var.isFocused() && ((w22) ((rfd) this.Q).a).G) {
             z = true;
         }
         this.w = z;

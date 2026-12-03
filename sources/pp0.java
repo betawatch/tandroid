@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class pp0 extends wzd {
+public final class pp0 extends vzd {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,13 +11,13 @@ public final class pp0 extends wzd {
         this.b = obj;
     }
 
-    @Override // wzd
+    @Override // vzd
     public final void a(int i, CharSequence charSequence) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ue4.b("BotBiometry onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
                 rp0 rp0Var = (rp0) obj;
                 gg2 gg2Var = rp0Var.j;
                 if (gg2Var != null) {
@@ -27,32 +27,32 @@ public final class pp0 extends wzd {
                 }
                 break;
             default:
-                ve4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
-                ((e48) obj).o(true);
+                ue4.b("PasscodeView onAuthenticationError " + i + " \"" + ((Object) charSequence) + "\"");
+                ((d48) obj).o(true);
                 break;
         }
     }
 
-    @Override // wzd
+    @Override // vzd
     public final void b() {
         switch (this.a) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationFailed");
+                ue4.b("BotBiometry onAuthenticationFailed");
                 break;
             default:
-                ve4.b("PasscodeView onAuthenticationFailed");
-                ((e48) this.b).o(true);
+                ue4.b("PasscodeView onAuthenticationFailed");
+                ((d48) this.b).o(true);
                 break;
         }
     }
 
-    @Override // wzd
+    @Override // vzd
     public final void c(ek0 ek0Var) {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
-                ve4.b("BotBiometry onAuthenticationSucceeded");
+                ue4.b("BotBiometry onAuthenticationSucceeded");
                 rp0 rp0Var = (rp0) obj;
                 gg2 gg2Var = rp0Var.j;
                 if (gg2Var != null) {
@@ -62,8 +62,8 @@ public final class pp0 extends wzd {
                 }
                 break;
             default:
-                ve4.b("PasscodeView onAuthenticationSucceeded");
-                ((e48) obj).n(true);
+                ue4.b("PasscodeView onAuthenticationSucceeded");
+                ((d48) obj).n(true);
                 break;
         }
     }

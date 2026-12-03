@@ -2,14 +2,14 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class Metadata {
-    public static final Metadata EMPTY_METADATA = new Metadata(new xj7());
+    public static final Metadata EMPTY_METADATA = new Metadata(new wj7());
     private final Place mPlace;
 
-    public Metadata(xj7 xj7Var) {
-        xj7Var.getClass();
+    public Metadata(wj7 wj7Var) {
+        wj7Var.getClass();
         this.mPlace = null;
     }
 

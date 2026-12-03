@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class j24 implements eoc {
+public final class j24 implements doc {
     public final /* synthetic */ boolean a;
     public final /* synthetic */ r44 b;
 
@@ -11,7 +11,7 @@ public final class j24 implements eoc {
         this.a = z;
     }
 
-    @Override // eoc
+    @Override // doc
     public final void a(int i) {
         r44 r44Var = this.b;
         g24 g24Var = r44Var.h;
@@ -21,7 +21,7 @@ public final class j24 implements eoc {
             int i2 = currentItem == 2 ? 1 : currentItem == 1 ? 2 : 0;
             if (r44Var.B1 != i2) {
                 r44Var.B1 = i2;
-                zg7.d1().edit().putInt("selected_page", i2).commit();
+                yg7.d1().edit().putInt("selected_page", i2).commit();
             }
         }
         r44Var.L(i == 0, true);
@@ -53,7 +53,7 @@ public final class j24 implements eoc {
         }
     }
 
-    @Override // eoc
+    @Override // doc
     public final void b(float f, int i, int i2) {
         r44 r44Var = this.b;
         f44 f44Var = r44Var.H0;
@@ -128,7 +128,7 @@ public final class j24 implements eoc {
         r44Var.Z();
     }
 
-    @Override // eoc
+    @Override // doc
     public final void c(int i) {
     }
 }

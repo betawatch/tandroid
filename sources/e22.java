@@ -4,7 +4,7 @@ import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class e22 implements s42 {
     public final /* synthetic */ w22 a;
@@ -31,16 +31,16 @@ public final class e22 implements s42 {
             ((s42) obj).l(arrayList, str, arrayList2, arrayList3, z, i, j, z2, j2);
             return;
         }
-        if (obj instanceof b68) {
-            b68 b68Var = (b68) obj;
+        if (obj instanceof a68) {
+            a68 a68Var = (a68) obj;
             ArrayList arrayList4 = new ArrayList();
             int size = arrayList.size();
             for (int i2 = 0; i2 < size; i2++) {
-                cda cdaVar = new cda();
-                cdaVar.c = (String) arrayList.get(i2);
-                arrayList4.add(cdaVar);
+                bda bdaVar = new bda();
+                bdaVar.c = (String) arrayList.get(i2);
+                arrayList4.add(bdaVar);
             }
-            b68Var.J1(arrayList4);
+            a68Var.J1(arrayList4);
         }
     }
 
@@ -55,8 +55,8 @@ public final class e22 implements s42 {
         e eVar = w22Var.k1;
         if (eVar instanceof bw1) {
             ((bw1) eVar).n(arrayList, z, i, j);
-        } else if (eVar instanceof b68) {
-            ((b68) eVar).J1(arrayList);
+        } else if (eVar instanceof a68) {
+            ((a68) eVar).J1(arrayList);
         }
     }
 
@@ -73,15 +73,15 @@ public final class e22 implements s42 {
             ((s42) obj).z();
             return;
         }
-        if (obj instanceof b68) {
-            b68 b68Var = (b68) obj;
+        if (obj instanceof a68) {
+            a68 a68Var = (a68) obj;
             try {
                 Intent intent = new Intent("android.intent.action.GET_CONTENT");
                 intent.putExtra("android.intent.extra.ALLOW_MULTIPLE", true);
                 intent.setType("*/*");
-                b68Var.startActivityForResult(intent, 21);
+                a68Var.startActivityForResult(intent, 21);
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
     }

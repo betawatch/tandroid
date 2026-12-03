@@ -12,7 +12,7 @@ import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeInfo;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class u4 {
     public static s23 a(Intent intent) {
@@ -22,7 +22,7 @@ public abstract class u4 {
         }
         String type = createCredentialException.getType();
         type.getClass();
-        return eke.a(createCredentialException.getMessage(), type);
+        return dke.a(createCredentialException.getMessage(), type);
     }
 
     public static a33 b(String str, Intent intent) {
@@ -32,10 +32,10 @@ public abstract class u4 {
         }
         Bundle data = createCredentialResponse.getData();
         data.getClass();
-        return tle.a(str, data);
+        return sle.a(str, data);
     }
 
-    public static hy4 c(Intent intent) {
+    public static gy4 c(Intent intent) {
         intent.getClass();
         GetCredentialException getCredentialException = (GetCredentialException) intent.getSerializableExtra("android.service.credentials.extra.GET_CREDENTIAL_EXCEPTION", GetCredentialException.class);
         if (getCredentialException == null) {
@@ -43,10 +43,10 @@ public abstract class u4 {
         }
         String type = getCredentialException.getType();
         type.getClass();
-        return eke.b(getCredentialException.getMessage(), type);
+        return dke.b(getCredentialException.getMessage(), type);
     }
 
-    public static ky4 d(Intent intent) {
+    public static jy4 d(Intent intent) {
         intent.getClass();
         GetCredentialResponse getCredentialResponse = (GetCredentialResponse) intent.getParcelableExtra("android.service.credentials.extra.GET_CREDENTIAL_RESPONSE", GetCredentialResponse.class);
         if (getCredentialResponse == null) {
@@ -58,7 +58,7 @@ public abstract class u4 {
         type.getClass();
         Bundle data = credential.getData();
         data.getClass();
-        return new ky4(kme.a(type, data));
+        return new jy4(jme.a(type, data));
     }
 
     public static AccessibilityNodeInfo.AccessibilityAction e() {

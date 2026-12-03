@@ -1,68 +1,167 @@
 // default package
 
-import org.telegram.messenger.Utilities;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.SQLite.SQLitePreparedStatement;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ki7 implements Runnable {
-    public final /* synthetic */ int E;
-    public final /* synthetic */ boolean F;
-    public final /* synthetic */ boolean G;
-    public final /* synthetic */ pj7 a;
-    public final /* synthetic */ nyb b;
-    public final /* synthetic */ oyb c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
-    public final /* synthetic */ int f;
-    public final /* synthetic */ int h;
-    public final /* synthetic */ int n;
-    public final /* synthetic */ int r;
-    public final /* synthetic */ int s;
-    public final /* synthetic */ int w;
-    public final /* synthetic */ int x;
-    public final /* synthetic */ long y;
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ oj7 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ boolean d;
 
-    public /* synthetic */ ki7(pj7 pj7Var, nyb nybVar, oyb oybVar, long j, long j2, int i, int i2, int i3, int i4, int i5, int i6, int i7, long j3, int i8, boolean z, boolean z2) {
-        this.a = pj7Var;
-        this.b = nybVar;
-        this.c = oybVar;
-        this.d = j;
-        this.e = j2;
-        this.f = i;
-        this.h = i2;
-        this.n = i3;
-        this.r = i4;
-        this.s = i5;
-        this.w = i6;
-        this.x = i7;
-        this.y = j3;
-        this.E = i8;
-        this.F = z;
-        this.G = z2;
+    public /* synthetic */ ki7(oj7 oj7Var, long j, boolean z, byte b) {
+        this.a = b;
+        this.b = oj7Var;
+        this.c = j;
+        this.d = z;
     }
 
+    /* JADX WARN: Code restructure failed: missing block: B:59:0x003c, code lost:
+    
+        if (r0 == null) goto L18;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:12:0x00a9 A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
+    /* JADX WARN: Removed duplicated region for block: B:17:0x00ab A[Catch: Exception -> 0x00ca, all -> 0x00d4, TryCatch #4 {Exception -> 0x00ca, blocks: (B:10:0x0093, B:12:0x00a9, B:13:0x00ad, B:17:0x00ab, B:23:0x00a3, B:31:0x00c6, B:32:0x00c9), top: B:2:0x0010, outer: #1 }] */
+    /* JADX WARN: Type inference failed for: r0v0, types: [byte] */
+    /* JADX WARN: Type inference failed for: r0v13 */
+    /* JADX WARN: Type inference failed for: r0v19 */
+    /* JADX WARN: Type inference failed for: r0v20 */
+    /* JADX WARN: Type inference failed for: r0v21 */
+    /* JADX WARN: Type inference failed for: r0v9, types: [org.telegram.SQLite.SQLiteCursor] */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        pj7 pj7Var = this.a;
-        nyb nybVar = this.b;
-        oyb oybVar = this.c;
-        long j = this.d;
-        long j2 = this.e;
-        int i = this.f;
-        int i2 = this.h;
-        int i3 = this.n;
-        int i4 = this.r;
-        int i5 = this.s;
-        int i6 = this.w;
-        int i7 = this.x;
-        long j3 = this.y;
-        int i8 = this.E;
-        boolean z = this.F;
-        boolean z2 = this.G;
-        oyb.a(nybVar);
-        nyb d = oyb.d(oybVar, "MessagesStorage.getMessages");
-        si7 f0 = pj7Var.f0(j, j2, i, i2, i3, i4, i5, i6, i7, j3, i8, z, z2, oybVar);
-        oyb.a(d);
-        Utilities.d.c(new wc7(oyb.d(oybVar, "MessagesStorage.getMessages: stageQueue.postRunnable"), f0, (byte) 19));
+        SQLiteCursor sQLiteCursor;
+        SQLiteCursor sQLiteCursor2;
+        int i;
+        SQLiteCursor sQLiteCursor3 = this.a;
+        int i2 = 0;
+        SQLitePreparedStatement sQLitePreparedStatement = null;
+        boolean z = this.d;
+        long j = this.c;
+        oj7 oj7Var = this.b;
+        try {
+            try {
+                try {
+                    try {
+                    } catch (Throwable th) {
+                        th = th;
+                    }
+                } catch (Exception e) {
+                    oj7Var.p(e, true);
+                    if (0 == 0) {
+                        return;
+                    }
+                }
+                switch (sQLiteCursor3) {
+                    case 0:
+                        try {
+                            sQLiteCursor2 = oj7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
+                            try {
+                                i = sQLiteCursor2.next() ? sQLiteCursor2.intValue(0) : 0;
+                                sQLiteCursor2.dispose();
+                            } catch (Exception e2) {
+                                e = e2;
+                                oj7Var.p(e, true);
+                                if (sQLiteCursor2 != null) {
+                                    sQLiteCursor2.dispose();
+                                }
+                                i = 0;
+                                if (!z) {
+                                }
+                                sQLitePreparedStatement = oj7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, r5);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                                oj7Var.u1(false);
+                                sQLitePreparedStatement.dispose();
+                                return;
+                            }
+                        } catch (Exception e3) {
+                            e = e3;
+                            sQLiteCursor2 = null;
+                        } catch (Throwable th2) {
+                            th = th2;
+                            sQLiteCursor3 = 0;
+                            if (sQLiteCursor3 != 0) {
+                                sQLiteCursor3.dispose();
+                            }
+                            throw th;
+                        }
+                        int i3 = !z ? i | 1 : i & (-2);
+                        sQLitePreparedStatement = oj7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                        sQLitePreparedStatement.bindInteger(1, i3);
+                        sQLitePreparedStatement.bindLong(2, j);
+                        sQLitePreparedStatement.step();
+                        sQLitePreparedStatement.dispose();
+                        oj7Var.u1(false);
+                        sQLitePreparedStatement.dispose();
+                        return;
+                    default:
+                        try {
+                            sQLiteCursor = oj7Var.b.queryFinalized("SELECT flags FROM dialogs WHERE did = " + j, new Object[0]);
+                            try {
+                                boolean next = sQLiteCursor.next();
+                                sQLiteCursor3 = sQLiteCursor;
+                                if (next) {
+                                    i2 = sQLiteCursor.intValue(0);
+                                    sQLiteCursor3 = sQLiteCursor;
+                                }
+                            } catch (Exception e4) {
+                                e = e4;
+                                oj7Var.p(e, true);
+                                sQLiteCursor3 = sQLiteCursor;
+                                break;
+                            }
+                        } catch (Exception e5) {
+                            e = e5;
+                            sQLiteCursor = null;
+                        } catch (Throwable th3) {
+                            th = th3;
+                            sQLiteCursor3 = 0;
+                            if (sQLiteCursor3 != 0) {
+                                sQLiteCursor3.dispose();
+                            }
+                            throw th;
+                        }
+                        try {
+                            try {
+                                sQLiteCursor3.dispose();
+                                int i4 = z ? i2 | 64 : i2 & (-65);
+                                sQLitePreparedStatement = oj7Var.b.executeFast("UPDATE dialogs SET flags = ? WHERE did = ?");
+                                sQLitePreparedStatement.bindInteger(1, i4);
+                                sQLitePreparedStatement.bindLong(2, j);
+                                sQLitePreparedStatement.step();
+                                sQLitePreparedStatement.dispose();
+                            } catch (Exception e6) {
+                                oj7Var.p(e6, true);
+                                if (0 == 0) {
+                                    return;
+                                }
+                            }
+                            sQLitePreparedStatement.dispose();
+                            return;
+                        } catch (Throwable th4) {
+                            if (0 != 0) {
+                                sQLitePreparedStatement.dispose();
+                            }
+                            throw th4;
+                        }
+                }
+            } catch (Throwable th5) {
+                if (0 != 0) {
+                    sQLitePreparedStatement.dispose();
+                }
+                throw th5;
+            }
+        } catch (Throwable th6) {
+            th = th6;
+        }
     }
 }

@@ -1,195 +1,25 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_iv;
+import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class yo6 extends bxd {
-    public int a;
-    public final TL_iv.PageBlock b;
-    public TL_iv.textConcat c = new TL_iv.textConcat();
+public final class yo6 extends pt5 {
+    public static final Pattern e = Pattern.compile("\\$([^\\s\\$][^\\$]*?)(?<!\\s)\\$(?![0-9])");
 
-    public yo6(TL_iv.PageBlock pageBlock) {
-        this.b = pageBlock;
-    }
-
-    public static TL_iv.RichText x(TL_iv.textConcat textconcat) {
-        return textconcat.texts.isEmpty() ? new TL_iv.textEmpty() : textconcat.texts.size() == 1 ? textconcat.texts.get(0) : textconcat;
-    }
-
-    @Override // bxd
-    public final void a(gl0 gl0Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
+    @Override // pt5
+    public final xm6 b() {
+        String a = a(e);
+        if (a == null) {
+            return null;
         }
-        this.a = i + 1;
-        try {
-            v(gl0Var);
-        } finally {
-            this.a--;
-        }
+        sy5 sy5Var = new sy5();
+        sy5Var.g = wt2.n(1, 1, a);
+        return sy5Var;
     }
 
-    @Override // bxd
-    public final void b(e21 e21Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(e21Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // bxd
-    public final void c(nl2 nl2Var) {
-        TL_iv.textFixed textfixed = new TL_iv.textFixed();
-        textfixed.text = bp6.l(nl2Var.h);
-        w(textfixed);
-    }
-
-    @Override // bxd
-    public final void d(f73 f73Var) {
-        if (f73Var instanceof sib) {
-            TL_iv.textStrike textstrike = new TL_iv.textStrike();
-            textstrike.text = y(f73Var);
-            w(textstrike);
-        } else if (f73Var instanceof ty5) {
-            w(bp6.h(((ty5) f73Var).g));
-        } else {
-            v(f73Var);
-        }
-    }
-
-    @Override // bxd
-    public final void e(s44 s44Var) {
-        TL_iv.textItalic textitalic = new TL_iv.textItalic();
-        textitalic.text = y(s44Var);
-        w(textitalic);
-    }
-
-    @Override // bxd
-    public final void i(yp5 yp5Var) {
-        w(y(yp5Var));
-    }
-
-    @Override // bxd
-    public final void k(ab6 ab6Var) {
-        if (!(ab6Var instanceof qy5)) {
-            v(ab6Var);
-            return;
-        }
-        if (!this.c.texts.isEmpty()) {
-            w(bp6.l("\n"));
-        }
-        w(bp6.h(((qy5) ab6Var).g));
-        w(bp6.l("\n"));
-    }
-
-    @Override // bxd
-    public final void l(hb6 hb6Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(hb6Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // bxd
-    public final void m(bz7 bz7Var) {
-        int i = this.a;
-        if (i >= 64) {
-            return;
-        }
-        this.a = i + 1;
-        try {
-            v(bz7Var);
-        } finally {
-            this.a--;
-        }
-    }
-
-    @Override // bxd
-    public final void n(z28 z28Var) {
-        if (!this.c.texts.isEmpty()) {
-            w(bp6.l("\n\n"));
-        }
-        v(z28Var);
-    }
-
-    @Override // bxd
-    public final void o(oqb oqbVar) {
-        w(bp6.l(oqbVar.g));
-    }
-
-    @Override // bxd
-    public final void q(nl2 nl2Var) {
-        w(bp6.l(nl2Var.h));
-    }
-
-    @Override // bxd
-    public final void r(s44 s44Var) {
-        w(bp6.l("\n"));
-    }
-
-    @Override // bxd
-    public final void s(yp5 yp5Var) {
-        String str = yp5Var.h;
-        if (str == null) {
-            str = "";
-        }
-        String trim = str.trim();
-        if (trim.startsWith("mailto:")) {
-            TL_iv.RichText textemail = new TL_iv.textEmail();
-            textemail.text = y(yp5Var);
-            textemail.email = trim.substring(7);
-            w(textemail);
-            return;
-        }
-        if (trim.startsWith("tel:")) {
-            TL_iv.textPhone textphone = new TL_iv.textPhone();
-            textphone.text = y(yp5Var);
-            textphone.phone = trim.substring(4);
-            w(textphone);
-            return;
-        }
-        TL_iv.RichText texturl = new TL_iv.textUrl();
-        texturl.text = y(yp5Var);
-        texturl.url = trim;
-        w(texturl);
-    }
-
-    @Override // bxd
-    public final void t(s44 s44Var) {
-        w(bp6.l(this.b instanceof TL_iv.pageBlockBlockquote ? "\n" : " "));
-    }
-
-    @Override // bxd
-    public final void u(s44 s44Var) {
-        TL_iv.textBold textbold = new TL_iv.textBold();
-        textbold.text = y(s44Var);
-        w(textbold);
-    }
-
-    public final void w(TL_iv.RichText richText) {
-        this.c.texts.add(richText);
-    }
-
-    public final TL_iv.RichText y(ym6 ym6Var) {
-        TL_iv.textConcat textconcat = this.c;
-        this.c = new TL_iv.textConcat();
-        v(ym6Var);
-        TL_iv.RichText x = x(this.c);
-        this.c = textconcat;
-        return x;
+    @Override // pt5
+    public final char c() {
+        return '$';
     }
 }

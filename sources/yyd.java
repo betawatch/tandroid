@@ -1,76 +1,18 @@
 // default package
 
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.Parcel;
-import android.util.Log;
+import dalvik.system.PathClassLoader;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class yyd extends mad {
-    public fh0 b;
-    public final int c;
-
-    public yyd(fh0 fh0Var, int i) {
-        super("com.google.android.gms.common.internal.IGmsCallbacks", (byte) 6);
-        this.b = fh0Var;
-        this.c = i;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:24:0x004d, code lost:
-    
-        if (r5.a >= r9.a) goto L24;
-     */
-    @Override // mad
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        if (i == 1) {
-            int readInt = parcel.readInt();
-            IBinder readStrongBinder = parcel.readStrongBinder();
-            Bundle bundle = (Bundle) wrd.a(parcel, Bundle.CREATOR);
-            wrd.c(parcel);
-            v2f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt, readStrongBinder, bundle, this.c);
-            this.b = null;
-        } else if (i == 2) {
-            parcel.readInt();
-            wrd.c(parcel);
-            Log.wtf("GmsClient", "received deprecated onAccountValidationComplete callback, ignoring", new Exception());
-        } else {
-            if (i != 3) {
-                return false;
+public final class yyd extends PathClassLoader {
+    @Override // java.lang.ClassLoader
+    public final Class loadClass(String str, boolean z) {
+        if (!str.startsWith("java.") && !str.startsWith("android.")) {
+            try {
+                return findClass(str);
+            } catch (ClassNotFoundException unused) {
             }
-            int readInt2 = parcel.readInt();
-            IBinder readStrongBinder2 = parcel.readStrongBinder();
-            fye fyeVar = (fye) wrd.a(parcel, fye.CREATOR);
-            wrd.c(parcel);
-            fh0 fh0Var = this.b;
-            v2f.i(fh0Var, "onPostInitCompleteWithConnectionInfo can be called only once per call togetRemoteService");
-            v2f.h(fyeVar);
-            fh0Var.B = fyeVar;
-            if (fh0Var.x()) {
-                tu2 tu2Var = fyeVar.d;
-                ls9 D = ls9.D();
-                ms9 ms9Var = tu2Var == null ? null : tu2Var.a;
-                synchronized (D) {
-                    if (ms9Var == null) {
-                        ms9Var = ls9.d;
-                    } else {
-                        ms9 ms9Var2 = (ms9) D.b;
-                        if (ms9Var2 != null) {
-                        }
-                    }
-                    D.b = ms9Var;
-                }
-            }
-            Bundle bundle2 = fyeVar.a;
-            v2f.i(this.b, "onPostInitComplete can be called only once per call to getRemoteService");
-            this.b.u(readInt2, readStrongBinder2, bundle2, this.c);
-            this.b = null;
         }
-        parcel2.writeNoException();
-        return true;
+        return super.loadClass(str, z);
     }
 }

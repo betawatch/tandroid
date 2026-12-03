@@ -1,45 +1,22 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ibf extends n35 {
-    @Override // fh0
-    public final /* bridge */ /* synthetic */ IInterface b(IBinder iBinder) {
-        iBinder.getClass();
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService");
-        return queryLocalInterface instanceof y9e ? (y9e) queryLocalInterface : new y9e(iBinder);
+public final class ibf extends c4 {
+    public static final Parcelable.Creator<ibf> CREATOR = new kbf((byte) 4);
+    public final byte[] a;
+
+    public ibf(byte[] bArr) {
+        this.a = bArr;
     }
 
-    @Override // fh0
-    public final bb4[] f() {
-        return hqd.c;
-    }
-
-    @Override // fh0
-    public final int i() {
-        return 17895000;
-    }
-
-    @Override // fh0
-    public final String l() {
-        return "com.google.android.gms.recaptchabase.internal.IRecaptchaBaseService";
-    }
-
-    @Override // fh0
-    public final String n() {
-        return "com.google.android.gms.recaptchabase.service.START";
-    }
-
-    @Override // fh0
-    public final boolean p() {
-        return true;
-    }
-
-    @Override // fh0
-    public final boolean x() {
-        return false;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.c(parcel, 1, this.a);
+        v4f.s(parcel, r);
     }
 }

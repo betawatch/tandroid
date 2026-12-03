@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nj0 extends wzb {
+public final class nj0 extends vzb {
     public final int c;
     public final int d;
 
-    public nj0(wzb wzbVar, int i, int i2) {
-        super(wzbVar);
+    public nj0(vzb vzbVar, int i, int i2) {
+        super(vzbVar);
         this.c = i;
         this.d = i2;
     }
 
-    @Override // wzb
+    @Override // vzb
     public final void a(ok0 ok0Var, byte[] bArr) {
         int i = 0;
         while (true) {

@@ -1,44 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.EditText;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ea7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ta7 b;
+    public final /* synthetic */ sa7 b;
+    public final /* synthetic */ EditText c;
 
-    public /* synthetic */ ea7(ta7 ta7Var, byte b) {
+    public /* synthetic */ ea7(sa7 sa7Var, EditText editText, byte b) {
         this.a = b;
-        this.b = ta7Var;
+        this.b = sa7Var;
+        this.c = editText;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        byte b2 = 0;
-        ta7 ta7Var = this.b;
+        EditText editText = this.c;
+        sa7 sa7Var = this.b;
         switch (b) {
             case 0:
-                ta7Var.l();
-                break;
-            case 1:
-                ta7Var.getClass();
-                eva.f(false);
-                eva evaVar = ta7Var.i0;
-                if (evaVar != null) {
-                    evaVar.b(ta7Var.F);
+                byte b2 = 1;
+                if (!sa7Var.t0) {
+                    try {
+                        Window window = sa7Var.getWindow();
+                        WindowManager.LayoutParams attributes = window.getAttributes();
+                        attributes.flags &= -131073;
+                        window.setAttributes(attributes);
+                        sa7Var.t0 = true;
+                    } catch (Exception e) {
+                        ue4.g(e, true);
+                    }
                 }
-                ol.d3(new ea7(ta7Var, b2));
-                break;
-            case 2:
-                eva.f(false);
-                eva evaVar2 = ta7Var.i0;
-                if (evaVar2 != null) {
-                    evaVar2.b(ta7Var.F);
-                }
-                ol.d3(new ea7(ta7Var, (byte) 3));
+                ol.e3(new ea7(sa7Var, editText, b2), 100L);
                 break;
             default:
-                ta7Var.k();
+                ol.F3(editText);
+                if (sa7Var.W != null) {
+                    sa7Var.b(sa7Var.r0);
+                    sa7Var.X.setScaleX(sa7Var.W.getScaleX());
+                    sa7Var.X.setScaleY(sa7Var.W.getScaleY());
+                    break;
+                }
                 break;
         }
     }

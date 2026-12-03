@@ -1,19 +1,138 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.io.Serializable;
+import java.util.Iterator;
+import java.util.Locale;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class h6e implements xv7 {
-    public static final h6e a = new h6e();
+public class h6e implements Iterable, Serializable {
+    public static final h6e c = new h6e(pee.b);
+    public int a = 0;
+    public final byte[] b;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)));
+        int i = m3e.a;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public h6e(byte[] bArr) {
+        bArr.getClass();
+        this.b = bArr;
+    }
+
+    public static int k(int i, int i2, int i3) {
+        int i4 = i2 - i;
+        if ((i | i2 | i4 | (i3 - i2)) >= 0) {
+            return i4;
         }
-        throw null;
+        if (i < 0) {
+            xt3.g(ig4.n(i, "Beginning index: ", " < 0"));
+            return 0;
+        }
+        if (i2 < i) {
+            xt3.g(z00.h(i, i2, "Beginning index larger than ending index: ", ", "));
+            return 0;
+        }
+        xt3.g(z00.h(i2, i3, "End index: ", " >= "));
+        return 0;
+    }
+
+    public static h6e l(int i, int i2, byte[] bArr) {
+        k(i, i + i2, bArr.length);
+        byte[] bArr2 = new byte[i2];
+        System.arraycopy(bArr, i, bArr2, 0, i2);
+        return new h6e(bArr2);
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if ((obj instanceof h6e) && j() == ((h6e) obj).j()) {
+            if (j() == 0) {
+                return true;
+            }
+            if (!(obj instanceof h6e)) {
+                return obj.equals(this);
+            }
+            h6e h6eVar = (h6e) obj;
+            int i = this.a;
+            int i2 = h6eVar.a;
+            if (i == 0 || i2 == 0 || i == i2) {
+                int j = j();
+                if (j > h6eVar.j()) {
+                    g7d.c(j, j());
+                    return false;
+                }
+                if (j > h6eVar.j()) {
+                    nf6.i(z00.h(j, h6eVar.j(), "Ran off end of other: 0, ", ", "));
+                    return false;
+                }
+                byte[] bArr = h6eVar.b;
+                int i3 = 0;
+                int i4 = 0;
+                while (i3 < j) {
+                    if (this.b[i3] == bArr[i4]) {
+                        i3++;
+                        i4++;
+                    }
+                }
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public byte h(int i) {
+        return this.b[i];
+    }
+
+    public final int hashCode() {
+        int i = this.a;
+        if (i != 0) {
+            return i;
+        }
+        int j = j();
+        int i2 = j;
+        for (int i3 = 0; i3 < j; i3++) {
+            i2 = (i2 * 31) + this.b[i3];
+        }
+        if (i2 == 0) {
+            i2 = 1;
+        }
+        this.a = i2;
+        return i2;
+    }
+
+    public byte i(int i) {
+        return this.b[i];
+    }
+
+    @Override // java.lang.Iterable
+    public final /* synthetic */ Iterator iterator() {
+        return new i61(this);
+    }
+
+    public int j() {
+        return this.b.length;
+    }
+
+    public final String toString() {
+        String concat;
+        Locale locale = Locale.ROOT;
+        String hexString = Integer.toHexString(System.identityHashCode(this));
+        int j = j();
+        if (j() <= 50) {
+            concat = tdf.a(this);
+        } else {
+            int k = k(0, 47, j());
+            concat = tdf.a(k == 0 ? c : new m5e(k, this.b)).concat("...");
+        }
+        StringBuilder sb = new StringBuilder("<ByteString@");
+        sb.append(hexString);
+        sb.append(" size=");
+        sb.append(j);
+        sb.append(" contents=\"");
+        return z00.k(sb, concat, "\">");
     }
 }

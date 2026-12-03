@@ -19,7 +19,7 @@ import android.widget.TextView;
 import java.lang.ref.WeakReference;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class br {
     public final TextView a;
@@ -62,12 +62,12 @@ public final class br {
         }
         CharSequence text = textView.getText();
         if (i >= 30) {
-            dqa.u(editorInfo, text);
+            cqa.u(editorInfo, text);
             return;
         }
         text.getClass();
         if (i >= 30) {
-            dqa.u(editorInfo, text);
+            cqa.u(editorInfo, text);
             return;
         }
         int i2 = editorInfo.initialSelStart;
@@ -113,7 +113,7 @@ public final class br {
         }
         int[] drawableState = this.a.getDrawableState();
         PorterDuff.Mode mode = rp.b;
-        gj9.n(drawable, f54Var, drawableState);
+        fj9.n(drawable, f54Var, drawableState);
     }
 
     public final void b() {
@@ -163,9 +163,9 @@ public final class br {
         TextView textView = this.a;
         Context context = textView.getContext();
         rp a = rp.a();
-        int[] iArr = g79.h;
-        ys9 v = ys9.v(context, attributeSet, iArr, i);
-        knc.k(textView, textView.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
+        int[] iArr = f79.h;
+        xs9 v = xs9.v(context, attributeSet, iArr, i);
+        jnc.k(textView, textView.getContext(), iArr, attributeSet, (TypedArray) v.c, i);
         TypedArray typedArray = (TypedArray) v.c;
         int resourceId3 = typedArray.getResourceId(0, -1);
         if (typedArray.hasValue(3)) {
@@ -188,10 +188,10 @@ public final class br {
         }
         v.y();
         boolean z3 = textView.getTransformationMethod() instanceof PasswordTransformationMethod;
-        int[] iArr2 = g79.w;
+        int[] iArr2 = f79.w;
         if (resourceId3 != -1) {
             TypedArray obtainStyledAttributes = context.obtainStyledAttributes(resourceId3, iArr2);
-            ys9 ys9Var = new ys9(context, obtainStyledAttributes);
+            xs9 xs9Var = new xs9(context, obtainStyledAttributes);
             if (z3 || !obtainStyledAttributes.hasValue(14)) {
                 z = false;
                 z2 = false;
@@ -199,10 +199,10 @@ public final class br {
                 z2 = obtainStyledAttributes.getBoolean(14, false);
                 z = true;
             }
-            n(context, ys9Var);
+            n(context, xs9Var);
             str2 = obtainStyledAttributes.hasValue(15) ? obtainStyledAttributes.getString(15) : null;
             str = (Build.VERSION.SDK_INT < 26 || !obtainStyledAttributes.hasValue(13)) ? null : obtainStyledAttributes.getString(13);
-            ys9Var.y();
+            xs9Var.y();
         } else {
             z = false;
             z2 = false;
@@ -210,7 +210,7 @@ public final class br {
             str2 = null;
         }
         TypedArray obtainStyledAttributes2 = context.obtainStyledAttributes(attributeSet, iArr2, i, 0);
-        ys9 ys9Var2 = new ys9(context, obtainStyledAttributes2);
+        xs9 xs9Var2 = new xs9(context, obtainStyledAttributes2);
         if (!z3 && obtainStyledAttributes2.hasValue(14)) {
             z2 = obtainStyledAttributes2.getBoolean(14, false);
             z = true;
@@ -227,8 +227,8 @@ public final class br {
         if (i3 >= 28 && obtainStyledAttributes2.hasValue(0) && obtainStyledAttributes2.getDimensionPixelSize(0, -1) == 0) {
             textView.setTextSize(0, 0.0f);
         }
-        n(context, ys9Var2);
-        ys9Var2.y();
+        n(context, xs9Var2);
+        xs9Var2.y();
         if (!z3 && z) {
             textView.setAllCaps(z4);
         }
@@ -252,10 +252,10 @@ public final class br {
         }
         lr lrVar = this.i;
         Context context2 = lrVar.j;
-        int[] iArr3 = g79.i;
+        int[] iArr3 = f79.i;
         TypedArray obtainStyledAttributes3 = context2.obtainStyledAttributes(attributeSet, iArr3, i, 0);
         TextView textView2 = lrVar.i;
-        knc.k(textView2, textView2.getContext(), iArr3, attributeSet, obtainStyledAttributes3, i);
+        jnc.k(textView2, textView2.getContext(), iArr3, attributeSet, obtainStyledAttributes3, i);
         if (obtainStyledAttributes3.hasValue(5)) {
             lrVar.a = obtainStyledAttributes3.getInt(5, 0);
         }
@@ -297,7 +297,7 @@ public final class br {
             }
             lrVar.h();
         }
-        if (hpc.b && lrVar.a != 0) {
+        if (gpc.b && lrVar.a != 0) {
             int[] iArr5 = lrVar.f;
             if (iArr5.length > 0) {
                 if (zq.a(textView) != -1.0f) {
@@ -370,16 +370,16 @@ public final class br {
             }
             if (Build.VERSION.SDK_INT >= 24) {
                 textView.setCompoundDrawableTintList(colorStateList);
-            } else if (textView instanceof yyb) {
-                ((yyb) textView).setSupportCompoundDrawablesTintList(colorStateList);
+            } else if (textView instanceof xyb) {
+                ((xyb) textView).setSupportCompoundDrawablesTintList(colorStateList);
             }
         }
         if (obtainStyledAttributes4.hasValue(12)) {
             PorterDuff.Mode b7 = dt3.b(obtainStyledAttributes4.getInt(12, -1), null);
             if (Build.VERSION.SDK_INT >= 24) {
                 textView.setCompoundDrawableTintMode(b7);
-            } else if (textView instanceof yyb) {
-                ((yyb) textView).setSupportCompoundDrawablesTintMode(b7);
+            } else if (textView instanceof xyb) {
+                ((xyb) textView).setSupportCompoundDrawablesTintMode(b7);
             }
         }
         int dimensionPixelSize = obtainStyledAttributes4.getDimensionPixelSize(15, -1);
@@ -387,14 +387,14 @@ public final class br {
         int dimensionPixelSize3 = obtainStyledAttributes4.getDimensionPixelSize(19, -1);
         obtainStyledAttributes4.recycle();
         if (dimensionPixelSize != -1) {
-            y6f.b(textView, dimensionPixelSize);
+            x6f.b(textView, dimensionPixelSize);
         }
         if (dimensionPixelSize2 != -1) {
-            y6f.c(textView, dimensionPixelSize2);
+            x6f.c(textView, dimensionPixelSize2);
         }
         if (dimensionPixelSize3 != -1) {
             if (dimensionPixelSize3 < 0) {
-                zf8.d();
+                yf8.d();
                 return;
             }
             if (dimensionPixelSize3 != textView.getPaint().getFontMetricsInt(null)) {
@@ -405,8 +405,8 @@ public final class br {
 
     public final void g(Context context, int i) {
         String string;
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(i, g79.w);
-        ys9 ys9Var = new ys9(context, obtainStyledAttributes);
+        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(i, f79.w);
+        xs9 xs9Var = new xs9(context, obtainStyledAttributes);
         boolean hasValue = obtainStyledAttributes.hasValue(14);
         TextView textView = this.a;
         if (hasValue) {
@@ -415,11 +415,11 @@ public final class br {
         if (obtainStyledAttributes.hasValue(0) && obtainStyledAttributes.getDimensionPixelSize(0, -1) == 0) {
             textView.setTextSize(0, 0.0f);
         }
-        n(context, ys9Var);
+        n(context, xs9Var);
         if (Build.VERSION.SDK_INT >= 26 && obtainStyledAttributes.hasValue(13) && (string = obtainStyledAttributes.getString(13)) != null) {
             zq.d(textView, string);
         }
-        ys9Var.y();
+        xs9Var.y();
         Typeface typeface = this.l;
         if (typeface != null) {
             textView.setTypeface(typeface, this.j);
@@ -478,7 +478,7 @@ public final class br {
                 return;
             }
             if (i != 1) {
-                of6.i(dn9.k(i, "Unknown auto-size text type: "));
+                nf6.i(cn9.k(i, "Unknown auto-size text type: "));
                 return;
             }
             DisplayMetrics displayMetrics = lrVar.j.getResources().getDisplayMetrics();
@@ -523,10 +523,10 @@ public final class br {
         this.g = f54Var2;
     }
 
-    public final void n(Context context, ys9 ys9Var) {
+    public final void n(Context context, xs9 xs9Var) {
         String string;
         int i = this.j;
-        TypedArray typedArray = (TypedArray) ys9Var.c;
+        TypedArray typedArray = (TypedArray) xs9Var.c;
         this.j = typedArray.getInt(2, i);
         int i2 = Build.VERSION.SDK_INT;
         if (i2 >= 28) {
@@ -568,7 +568,7 @@ public final class br {
             uqVar.b = i7;
             uqVar.c = weakReference;
             try {
-                Typeface q = ys9Var.q(i5, this.j, uqVar);
+                Typeface q = xs9Var.q(i5, this.j, uqVar);
                 if (q != null) {
                     if (i2 < 28 || this.k == -1) {
                         this.l = q;

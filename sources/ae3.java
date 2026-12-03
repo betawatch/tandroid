@@ -6,9 +6,9 @@ import android.os.Looper;
 import java.util.HashMap;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ae3 implements c76 {
+public final class ae3 implements b76 {
     public final /* synthetic */ byte a;
     public final Object b;
     public final Object c;
@@ -22,39 +22,39 @@ public final class ae3 implements c76 {
         this.c = ak2Var == null ? ck2Var.a(cls, null) : ak2Var;
     }
 
-    @Override // c76
-    public final void b(f76 f76Var, v66 v66Var) {
+    @Override // b76
+    public final void b(e76 e76Var, u66 u66Var) {
         byte b = this.a;
         Object obj = this.b;
         Object obj2 = this.c;
         switch (b) {
             case 0:
                 kz3 kz3Var = (kz3) obj;
-                int i = zd3.a[v66Var.ordinal()];
+                int i = zd3.a[u66Var.ordinal()];
                 if (i == 3) {
                     (Build.VERSION.SDK_INT >= 28 ? ht2.a(Looper.getMainLooper()) : new Handler(Looper.getMainLooper())).postDelayed(new ew((byte) 7), 500L);
                     kz3Var.a.b(kz3Var);
                 } else if (i == 7) {
-                    of6.i("ON_ANY must not been send by anybody");
+                    nf6.i("ON_ANY must not been send by anybody");
                     break;
                 }
-                c76 c76Var = (c76) obj2;
-                if (c76Var != null) {
-                    c76Var.b(f76Var, v66Var);
+                b76 b76Var = (b76) obj2;
+                if (b76Var != null) {
+                    b76Var.b(e76Var, u66Var);
                     break;
                 }
                 break;
             case 1:
-                if (v66Var == v66.ON_START) {
-                    ((x66) obj).b(this);
+                if (u66Var == u66.ON_START) {
+                    ((w66) obj).b(this);
                     ((ap) obj2).g();
                     break;
                 }
                 break;
             default:
                 HashMap hashMap = ((ak2) obj2).a;
-                ak2.a((List) hashMap.get(v66Var), f76Var, v66Var, obj);
-                ak2.a((List) hashMap.get(v66.ON_ANY), f76Var, v66Var, obj);
+                ak2.a((List) hashMap.get(u66Var), e76Var, u66Var, obj);
+                ak2.a((List) hashMap.get(u66.ON_ANY), e76Var, u66Var, obj);
                 break;
         }
     }

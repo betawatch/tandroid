@@ -1,122 +1,64 @@
 // default package
 
+import java.lang.reflect.Field;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class agc extends cgc {
-    public final /* synthetic */ byte b;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ agc(Unsafe unsafe, byte b) {
-        super(unsafe);
-        this.b = b;
-    }
-
-    @Override // cgc
-    public final boolean a(long j, Object obj) {
-        switch (this.b) {
-            case 0:
-                if (dgc.g) {
-                    break;
-                } else if (((byte) ((dgc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & es7.d4)) != 0) {
-                }
-                break;
-            default:
-                if (dgc.g) {
-                    break;
-                } else if (((byte) ((dgc.f((-4) & j, obj) >>> ((int) ((j & 3) << 3))) & es7.d4)) != 0) {
-                }
-                break;
+public final class agc extends bgc {
+    @Override // bgc
+    public final boolean h() {
+        if (!super.h()) {
+            return false;
         }
-        return dgc.e(j, obj);
-    }
-
-    @Override // cgc
-    public final double b(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Double.longBitsToDouble(this.a.getLong(obj, j));
-    }
-
-    @Override // cgc
-    public final float c(long j, Object obj) {
-        switch (this.b) {
-        }
-        return Float.intBitsToFloat(this.a.getInt(obj, j));
-    }
-
-    @Override // cgc
-    public final void d(Object obj, long j, boolean z) {
-        switch (this.b) {
-            case 0:
-                if (!dgc.g) {
-                    dgc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    dgc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
-            default:
-                if (!dgc.g) {
-                    dgc.l(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                } else {
-                    dgc.k(j, obj, z ? (byte) 1 : (byte) 0);
-                    break;
-                }
+        try {
+            Class<?> cls = this.a.getClass();
+            Class<?> cls2 = Long.TYPE;
+            cls.getMethod("getByte", Object.class, cls2);
+            cls.getMethod("putByte", Object.class, cls2, Byte.TYPE);
+            cls.getMethod("getBoolean", Object.class, cls2);
+            cls.getMethod("putBoolean", Object.class, cls2, Boolean.TYPE);
+            cls.getMethod("getFloat", Object.class, cls2);
+            cls.getMethod("putFloat", Object.class, cls2, Float.TYPE);
+            cls.getMethod("getDouble", Object.class, cls2);
+            cls.getMethod("putDouble", Object.class, cls2, Double.TYPE);
+            return true;
+        } catch (Throwable th) {
+            cgc.i(th);
+            return false;
         }
     }
 
-    @Override // cgc
-    public final void e(long j, Object obj, byte b) {
-        switch (this.b) {
-            case 0:
-                if (!dgc.g) {
-                    dgc.l(j, obj, b);
-                    break;
-                } else {
-                    dgc.k(j, obj, b);
-                    break;
-                }
-            default:
-                if (!dgc.g) {
-                    dgc.l(j, obj, b);
-                    break;
-                } else {
-                    dgc.k(j, obj, b);
-                    break;
-                }
-        }
-    }
-
-    @Override // cgc
-    public final void f(Object obj, long j, double d) {
-        switch (this.b) {
-            case 0:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-            default:
-                this.a.putLong(obj, j, Double.doubleToLongBits(d));
-                break;
-        }
-    }
-
-    @Override // cgc
-    public final void g(Object obj, long j, float f) {
-        switch (this.b) {
-            case 0:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-            default:
-                this.a.putInt(obj, j, Float.floatToIntBits(f));
-                break;
-        }
-    }
-
-    @Override // cgc
+    @Override // bgc
     public final boolean i() {
-        byte b = this.b;
+        Unsafe unsafe = this.a;
+        if (unsafe != null) {
+            try {
+                Class<?> cls = unsafe.getClass();
+                cls.getMethod("objectFieldOffset", Field.class);
+                Class<?> cls2 = Long.TYPE;
+                cls.getMethod("getLong", Object.class, cls2);
+                if (cgc.c() != null) {
+                    try {
+                        Class<?> cls3 = unsafe.getClass();
+                        cls3.getMethod("getByte", cls2);
+                        cls3.getMethod("putByte", cls2, Byte.TYPE);
+                        cls3.getMethod("getInt", cls2);
+                        cls3.getMethod("putInt", cls2, Integer.TYPE);
+                        cls3.getMethod("getLong", cls2);
+                        cls3.getMethod("putLong", cls2, cls2);
+                        cls3.getMethod("copyMemory", cls2, cls2, cls2);
+                        cls3.getMethod("copyMemory", Object.class, cls2, Object.class, cls2, cls2);
+                        return true;
+                    } catch (Throwable th) {
+                        cgc.i(th);
+                        return false;
+                    }
+                }
+            } catch (Throwable th2) {
+                cgc.i(th2);
+            }
+        }
         return false;
     }
 }

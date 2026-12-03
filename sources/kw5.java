@@ -1,27 +1,35 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.text.TextPaint;
+import android.text.style.ClickableSpan;
+import android.view.View;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class kw5 extends fd9 {
-    public final /* synthetic */ v86 a;
-    public final /* synthetic */ xw5 b;
+public final class kw5 extends ClickableSpan {
+    public final /* synthetic */ ky0[] a;
+    public final /* synthetic */ TLRPC.TL_chatInviteImporter b;
 
-    public kw5(xw5 xw5Var, v86 v86Var) {
-        this.b = xw5Var;
-        this.a = v86Var;
+    public kw5(ky0[] ky0VarArr, TLRPC.TL_chatInviteImporter tL_chatInviteImporter) {
+        this.a = ky0VarArr;
+        this.b = tL_chatInviteImporter;
     }
 
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        xw5 xw5Var = this.b;
-        xw5Var.D0();
-        if (!xw5Var.H1 || xw5Var.G1) {
-            return;
+    @Override // android.text.style.ClickableSpan
+    public final void onClick(View view) {
+        this.a[0].dismiss();
+        e S = LaunchActivity.S();
+        if (S != null) {
+            S.presentFragment(ProfileActivity.Q2(this.b.user_id));
         }
-        if (xw5Var.I1 - this.a.M0() < 10) {
-            xw5Var.z0();
-        }
+    }
+
+    @Override // android.text.style.ClickableSpan, android.text.style.CharacterStyle
+    public final void updateDrawState(TextPaint textPaint) {
+        textPaint.setUnderlineText(false);
     }
 }

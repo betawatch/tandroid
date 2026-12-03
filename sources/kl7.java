@@ -1,18 +1,30 @@
 // default package
 
-import java.util.Arrays;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kl7 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ml7 b;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class kl7 {
-    public float a;
-    public float[] b;
-    public int[] c;
-    public boolean d;
-    public int[] e;
-    public float f;
+    public /* synthetic */ kl7(ml7 ml7Var, byte b) {
+        this.a = b;
+        this.b = ml7Var;
+    }
 
-    public final String toString() {
-        return (this.d ? "columns " : "rows ") + Arrays.toString(this.e) + " aspect=" + this.a + " cost=" + this.f + " order=" + Arrays.toString(this.c);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ml7 ml7Var = this.b;
+        switch (b) {
+            case 0:
+                ml7Var.z();
+                break;
+            case 1:
+                ml7Var.a();
+                break;
+            default:
+                ml7Var.o(true);
+                break;
+        }
     }
 }

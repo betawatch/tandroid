@@ -4,15 +4,15 @@ import android.content.Intent;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class d82 implements s42 {
-    public final /* synthetic */ qic a;
+    public final /* synthetic */ pic a;
     public final /* synthetic */ d51 b;
     public final /* synthetic */ e c;
 
-    public d82(d51 d51Var, qic qicVar, e eVar) {
-        this.a = qicVar;
+    public d82(d51 d51Var, pic picVar, e eVar) {
+        this.a = picVar;
         this.b = d51Var;
         this.c = eVar;
     }
@@ -20,7 +20,7 @@ public final class d82 implements s42 {
     @Override // s42
     public final void l(ArrayList arrayList, String str, ArrayList arrayList2, ArrayList arrayList3, boolean z, int i, long j, boolean z2, long j2) {
         if (!arrayList.isEmpty()) {
-            this.a.a(new im8((String) arrayList.get(0)));
+            this.a.a(new hm8((String) arrayList.get(0)));
         }
         this.b.W(true);
     }
@@ -28,7 +28,7 @@ public final class d82 implements s42 {
     @Override // s42
     public final void n(ArrayList arrayList, boolean z, int i, long j) {
         if (!arrayList.isEmpty()) {
-            this.a.a(new jm8((cda) arrayList.get(0)));
+            this.a.a(new im8((bda) arrayList.get(0)));
         }
         this.b.W(true);
     }
@@ -40,7 +40,7 @@ public final class d82 implements s42 {
             intent.setType("*/*");
             this.c.getParentActivity().startActivityForResult(intent, 28);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

@@ -1,42 +1,53 @@
 // default package
 
-import android.util.Base64;
-import android.util.Log;
-import java.io.IOException;
+import j$.util.Objects;
 
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ljd extends rhd {
-    public final Object i;
-    public String j;
-    public ome k;
+public final class ljd extends bid {
+    public static final ljd w = new ljd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public ljd(ys9 ys9Var, String str, ome omeVar) {
-        super(ys9Var, str, omeVar);
-        this.i = new Object();
+    public ljd(int i, Object[] objArr) {
+        super((byte) 2);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // rhd
-    public final Object d(String str) {
-        ome omeVar;
-        try {
-            synchronized (this.i) {
-                if (!str.equals(this.j)) {
-                    ome g = ome.g(Base64.decode(str, 3));
-                    this.j = str;
-                    this.k = g;
-                }
-                omeVar = this.k;
-            }
-            return omeVar;
-        } catch (IOException | IllegalArgumentException unused) {
-            String str2 = this.b;
-            StringBuilder sb = new StringBuilder(String.valueOf(str).length() + str2.length() + 27);
-            sb.append("Invalid byte[] value for ");
-            sb.append(str2);
-            sb.append(": ");
-            sb.append(str);
-            Log.e("PhenotypeFlag", sb.toString());
-            return null;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        bgf.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // bid, sad
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // sad
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // sad
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // sad
+    public final Object[] v() {
+        return this.r;
     }
 }

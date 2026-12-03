@@ -1,30 +1,28 @@
 // default package
 
-import android.os.Bundle;
-import org.json.JSONObject;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ly4 extends h43 {
-    public final String e;
+public final class ly4 implements d6b {
+    public final TaskCompletionSource a;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public ly4(String str) {
-        super("androidx.credentials.TYPE_DIGITAL_CREDENTIAL", r2, new Bundle(), false, d54.a);
-        Bundle bundle = new Bundle();
-        bundle.putString("androidx.credentials.BUNDLE_KEY_REQUEST_JSON", str);
-        this.e = str;
-        if (str.length() != 0) {
-            try {
-                new JSONObject(str);
-                return;
-            } catch (Exception unused) {
-            }
+    public ly4(TaskCompletionSource taskCompletionSource) {
+        this.a = taskCompletionSource;
+    }
+
+    @Override // d6b
+    public final boolean a(Exception exc) {
+        return false;
+    }
+
+    @Override // d6b
+    public final boolean b(fb0 fb0Var) {
+        int i = fb0Var.b;
+        if (i != 3 && i != 4 && i != 5) {
+            return false;
         }
-        of6.i("credentialJson must not be empty, and must be a valid JSON");
-        throw null;
+        this.a.trySetResult(fb0Var.a);
+        return true;
     }
 }

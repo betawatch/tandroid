@@ -9,7 +9,7 @@ import java.util.Random;
 import java.util.regex.Pattern;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class qe1 {
     public static final Pattern a = Pattern.compile("urn:x-cast:[-A-Za-z0-9_]+(\\.[-A-Za-z0-9_]+)*");
@@ -24,18 +24,18 @@ public abstract class qe1 {
 
     public static void b(String str) {
         if (TextUtils.isEmpty(str)) {
-            of6.i("Namespace cannot be null or empty");
+            nf6.i("Namespace cannot be null or empty");
             return;
         }
         if (str.length() > 128) {
-            of6.i("Invalid namespace length");
+            nf6.i("Invalid namespace length");
         } else if (!str.startsWith("urn:x-cast:")) {
-            of6.i("Namespace must begin with the prefix \"urn:x-cast:\"");
+            nf6.i("Namespace must begin with the prefix \"urn:x-cast:\"");
         } else {
             if (str.length() != 11) {
                 return;
             }
-            of6.i("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
+            nf6.i("Namespace must begin with the prefix \"urn:x-cast:\" and have non-empty suffix");
         }
     }
 
@@ -44,7 +44,7 @@ public abstract class qe1 {
         int length = iArr.length;
         int i = 0;
         while (i < length) {
-            i = jg4.g(iArr[i], i, 1, arrayList);
+            i = ig4.g(iArr[i], i, 1, arrayList);
         }
         return arrayList;
     }

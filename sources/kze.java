@@ -1,23 +1,30 @@
 // default package
 
-import java.util.AbstractList;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.RandomAccess;
+import android.os.Build;
+import android.util.Log;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class kze {
-    public static ArrayList a(Object... objArr) {
-        int length = objArr.length;
-        f3e.b(length, "arraySize");
-        ArrayList arrayList = new ArrayList(uwe.d(length + 5 + (length / 10)));
-        Collections.addAll(arrayList, objArr);
-        return arrayList;
+    public static void a(Object obj, String str, String str2) {
+        String c = c(str);
+        if (Log.isLoggable(c, 3)) {
+            Log.d(c, String.format(str2, obj));
+        }
     }
 
-    public static AbstractList b(List list, wu4 wu4Var) {
-        return list instanceof RandomAccess ? new ec6(list, wu4Var) : new fc6(list, wu4Var);
+    public static void b(String str, String str2, Exception exc) {
+        String c = c(str);
+        if (Log.isLoggable(c, 6)) {
+            Log.e(c, str2, exc);
+        }
+    }
+
+    public static String c(String str) {
+        if (Build.VERSION.SDK_INT >= 26) {
+            return "TRuntime.".concat(str);
+        }
+        String concat = "TRuntime.".concat(str);
+        return concat.length() > 23 ? concat.substring(0, 23) : concat;
     }
 }

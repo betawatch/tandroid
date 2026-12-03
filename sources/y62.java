@@ -7,22 +7,22 @@ import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class y62 extends fd9 {
+public final class y62 extends ed9 {
     public final /* synthetic */ byte a;
     public boolean b;
     public final /* synthetic */ Object c;
 
-    public y62(uwc uwcVar) {
+    public y62(twc twcVar) {
         this.a = (byte) 1;
-        this.c = uwcVar;
+        this.c = twcVar;
         this.b = false;
     }
 
-    @Override // fd9
+    @Override // ed9
     public final void a(RecyclerView recyclerView, int i) {
-        wb9 wb9Var;
+        vb9 vb9Var;
         int topScrollOffset;
         int topScrollOffset2;
         byte b = this.a;
@@ -36,8 +36,8 @@ public final class y62 extends fd9 {
                 if (i == 0) {
                     int q0 = w22Var.q0();
                     int i2 = w22Var.s;
-                    if (((w22Var.f3.b[0] - i2) - q0) + i2 < w22Var.N0() && (wb9Var = (wb9) s62Var.L(0)) != null) {
-                        View view = wb9Var.a;
+                    if (((w22Var.f3.b[0] - i2) - q0) + i2 < w22Var.N0() && (vb9Var = (vb9) s62Var.L(0)) != null) {
+                        View view = vb9Var.a;
                         int top = view.getTop();
                         topScrollOffset = chatAttachAlertPhotoLayout.getTopScrollOffset();
                         if (top > topScrollOffset) {
@@ -52,32 +52,32 @@ public final class y62 extends fd9 {
             case 1:
                 if (i == 0 && this.b) {
                     this.b = false;
-                    ((uwc) obj).g();
+                    ((twc) obj).g();
                     break;
                 }
                 break;
             default:
-                nfb nfbVar = (nfb) obj;
-                mc9 mc9Var = nfbVar.f;
+                mfb mfbVar = (mfb) obj;
+                lc9 lc9Var = mfbVar.f;
                 if (i == 1) {
-                    sfb sfbVar = nfbVar.a0;
-                    int i3 = sfb.T1;
-                    if (sfbVar.d && nfbVar.y != null) {
-                        sfbVar.A0();
+                    rfb rfbVar = mfbVar.a0;
+                    int i3 = rfb.T1;
+                    if (rfbVar.d && mfbVar.y != null) {
+                        rfbVar.A0();
                     }
                 }
                 if (i == 0) {
-                    nfbVar.T = !mc9Var.canScrollVertically(-1);
-                    mc9Var.canScrollVertically(1);
+                    mfbVar.T = !lc9Var.canScrollVertically(-1);
+                    lc9Var.canScrollVertically(1);
                 } else {
                     z = true;
                 }
-                nfbVar.N = z;
+                mfbVar.N = z;
                 break;
         }
     }
 
-    @Override // fd9
+    @Override // ed9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         byte b = this.a;
         Object obj = this.c;
@@ -99,11 +99,11 @@ public final class y62 extends fd9 {
                             if (objectAnimator != null) {
                                 objectAnimator.cancel();
                             }
-                            tb9 fastScroll = s62Var.getFastScroll();
+                            sb9 fastScroll = s62Var.getFastScroll();
                             if (f > 0.0f) {
                                 fastScroll.setIsVisible(h72Var.E(s62Var));
                             }
-                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(fastScroll, (Property<tb9, Float>) View.ALPHA, fastScroll.getAlpha(), f);
+                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(fastScroll, (Property<sb9, Float>) View.ALPHA, fastScroll.getAlpha(), f);
                             chatAttachAlertPhotoLayout.A1 = ofFloat;
                             ofFloat.setDuration(100L);
                             chatAttachAlertPhotoLayout.A1.start();
@@ -127,19 +127,19 @@ public final class y62 extends fd9 {
                     break;
                 }
             default:
-                nfb nfbVar = (nfb) obj;
-                sfb sfbVar = nfbVar.a0;
-                mc9 mc9Var = nfbVar.f;
-                boolean canScrollVertically = mc9Var.canScrollVertically(1);
+                mfb mfbVar = (mfb) obj;
+                rfb rfbVar = mfbVar.a0;
+                lc9 lc9Var = mfbVar.f;
+                boolean canScrollVertically = lc9Var.canScrollVertically(1);
                 if (canScrollVertically != this.b) {
-                    nfbVar.r.invalidate();
+                    mfbVar.r.invalidate();
                     this.b = canScrollVertically;
                 }
-                nfbVar.e.invalidate();
-                int i3 = sfb.T1;
-                sfbVar.b.invalidate();
-                if (nfbVar.a == 6 && mc9Var.getChildCount() > 0 && RecyclerView.S(mc9Var.getChildAt(0)) >= zg7.s1(sfbVar.a).O1().L.size()) {
-                    zg7.s1(sfbVar.a).O1().R();
+                mfbVar.e.invalidate();
+                int i3 = rfb.T1;
+                rfbVar.b.invalidate();
+                if (mfbVar.a == 6 && lc9Var.getChildCount() > 0 && RecyclerView.S(lc9Var.getChildAt(0)) >= yg7.s1(rfbVar.a).O1().L.size()) {
+                    yg7.s1(rfbVar.a).O1().R();
                     break;
                 }
                 break;

@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class k54 extends e {
     public long a;
@@ -23,19 +23,19 @@ public final class k54 extends e {
         setHasOwnBackground(true);
         this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
         this.simpleActionBar.setActionBarMenuOnItemClick(new ep2(this, (byte) 14));
-        this.simpleActionBar.setTitle(pf6.M0(2131743622, null));
+        this.simpleActionBar.setTitle(of6.M0(2131743622, null));
         FrameLayout frameLayout = new FrameLayout(context);
         g54 g54Var = new g54(this, new ba2(this, (byte) 27), new iw3(this, (byte) 7), null, (byte) 0);
         this.f = g54Var;
         g54Var.y1();
         this.f.setSectionsDrawBackground(true);
-        frameLayout.addView(this.f, tye.e(-1, -1, es7.D1));
+        frameLayout.addView(this.f, sye.e(-1, -1, ds7.D1));
         this.fragmentView = frameLayout;
         return frameLayout;
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.f;
     }
 

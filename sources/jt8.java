@@ -1,45 +1,42 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jt8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nt8 b;
+public final class jt8 extends GestureDetector.SimpleOnGestureListener {
+    public boolean a;
+    public boolean b;
+    public final /* synthetic */ jqc c;
 
-    public /* synthetic */ jt8(nt8 nt8Var, byte b) {
-        this.a = b;
-        this.b = nt8Var;
+    public jt8(jqc jqcVar) {
+        this.c = jqcVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        nt8 nt8Var = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    break;
-                }
-                break;
-            case 1:
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    break;
-                }
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                if (nt8Var.getParent() != null) {
-                    ((ViewGroup) nt8Var.getParent()).removeView(nt8Var);
-                    break;
-                }
-                break;
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        this.a = true;
+        return super.onDown(motionEvent);
+    }
+
+    @Override // android.view.GestureDetector.SimpleOnGestureListener, android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        float x = motionEvent.getX() - motionEvent2.getX();
+        float y = motionEvent.getY() - motionEvent2.getY();
+        if (Math.abs(x) > ol.a1(true, 0.4f) && Math.abs(x) / 3.0f > y && this.a && !this.b) {
+            this.a = false;
+            ut utVar = new ut(this, x, (byte) 3);
+            jqc jqcVar = this.c;
+            ValueAnimator valueAnimator = jqcVar.V;
+            if (valueAnimator != null) {
+                this.b = true;
+                ol.e3(utVar, (valueAnimator.getDuration() - jqcVar.V.getCurrentPlayTime()) + 50);
+            } else {
+                utVar.run();
+            }
         }
+        return super.onScroll(motionEvent, motionEvent2, f, f2);
     }
 }

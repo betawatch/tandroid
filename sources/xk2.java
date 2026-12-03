@@ -4,23 +4,23 @@ import j$.util.DesugarCollections;
 import java.util.ArrayList;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class xk2 {
     public static final /* synthetic */ int e = 0;
-    public final sxb a;
+    public final rxb a;
     public final List b;
-    public final l35 c;
+    public final k35 c;
     public final String d;
 
     static {
         DesugarCollections.unmodifiableList(new ArrayList());
     }
 
-    public xk2(sxb sxbVar, List list, l35 l35Var, String str) {
-        this.a = sxbVar;
+    public xk2(rxb rxbVar, List list, k35 k35Var, String str) {
+        this.a = rxbVar;
         this.b = list;
-        this.c = l35Var;
+        this.c = k35Var;
         this.d = str;
     }
 }

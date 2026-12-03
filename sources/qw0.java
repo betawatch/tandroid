@@ -4,7 +4,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class qw0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -25,47 +25,47 @@ public final /* synthetic */ class qw0 implements RequestDelegate {
                 ol.d3(new Runnable() { // from class: ax0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        x5d x5dVar;
-                        x5d x5dVar2;
-                        x5d x5dVar3;
-                        x5d x5dVar4;
-                        x5d x5dVar5;
+                        w5d w5dVar;
+                        w5d w5dVar2;
+                        w5d w5dVar3;
+                        w5d w5dVar4;
+                        w5d w5dVar5;
                         byte b3 = b2;
                         TLObject tLObject2 = tLObject;
                         TLRPC.TL_error tL_error2 = tL_error;
                         ux0 ux0Var2 = ux0Var;
                         switch (b3) {
                             case 0:
-                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
-                                    x5dVar.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
+                                    w5dVar.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 1:
-                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
-                                    x5dVar2.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
+                                    w5dVar2.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 2:
-                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
-                                    x5dVar3.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
+                                    w5dVar3.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 3:
-                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
-                                    x5dVar4.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
+                                    w5dVar4.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             default:
-                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
-                                    x5dVar5.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
+                                    w5dVar5.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
@@ -82,47 +82,47 @@ public final /* synthetic */ class qw0 implements RequestDelegate {
                 ol.d3(new Runnable() { // from class: ax0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        x5d x5dVar;
-                        x5d x5dVar2;
-                        x5d x5dVar3;
-                        x5d x5dVar4;
-                        x5d x5dVar5;
+                        w5d w5dVar;
+                        w5d w5dVar2;
+                        w5d w5dVar3;
+                        w5d w5dVar4;
+                        w5d w5dVar5;
                         byte b32 = b3;
                         TLObject tLObject2 = tLObject;
                         TLRPC.TL_error tL_error2 = tL_error;
                         ux0 ux0Var2 = ux0Var;
                         switch (b32) {
                             case 0:
-                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
-                                    x5dVar.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
+                                    w5dVar.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 1:
-                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
-                                    x5dVar2.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
+                                    w5dVar2.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 2:
-                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
-                                    x5dVar3.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
+                                    w5dVar3.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 3:
-                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
-                                    x5dVar4.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
+                                    w5dVar4.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             default:
-                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
-                                    x5dVar5.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
+                                    w5dVar5.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
@@ -136,47 +136,47 @@ public final /* synthetic */ class qw0 implements RequestDelegate {
                 ol.d3(new Runnable() { // from class: ax0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        x5d x5dVar;
-                        x5d x5dVar2;
-                        x5d x5dVar3;
-                        x5d x5dVar4;
-                        x5d x5dVar5;
+                        w5d w5dVar;
+                        w5d w5dVar2;
+                        w5d w5dVar3;
+                        w5d w5dVar4;
+                        w5d w5dVar5;
                         byte b32 = b4;
                         TLObject tLObject2 = tLObject;
                         TLRPC.TL_error tL_error2 = tL_error;
                         ux0 ux0Var2 = ux0Var;
                         switch (b32) {
                             case 0:
-                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
-                                    x5dVar.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
+                                    w5dVar.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 1:
-                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
-                                    x5dVar2.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
+                                    w5dVar2.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 2:
-                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
-                                    x5dVar3.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
+                                    w5dVar3.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 3:
-                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
-                                    x5dVar4.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
+                                    w5dVar4.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             default:
-                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
-                                    x5dVar5.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
+                                    w5dVar5.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
@@ -190,47 +190,47 @@ public final /* synthetic */ class qw0 implements RequestDelegate {
                 ol.d3(new Runnable() { // from class: ax0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        x5d x5dVar;
-                        x5d x5dVar2;
-                        x5d x5dVar3;
-                        x5d x5dVar4;
-                        x5d x5dVar5;
+                        w5d w5dVar;
+                        w5d w5dVar2;
+                        w5d w5dVar3;
+                        w5d w5dVar4;
+                        w5d w5dVar5;
                         byte b32 = b5;
                         TLObject tLObject2 = tLObject;
                         TLRPC.TL_error tL_error2 = tL_error;
                         ux0 ux0Var2 = ux0Var;
                         switch (b32) {
                             case 0:
-                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
-                                    x5dVar.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
+                                    w5dVar.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 1:
-                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
-                                    x5dVar2.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
+                                    w5dVar2.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 2:
-                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
-                                    x5dVar3.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
+                                    w5dVar3.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 3:
-                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
-                                    x5dVar4.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
+                                    w5dVar4.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             default:
-                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
-                                    x5dVar5.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
+                                    w5dVar5.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
@@ -244,47 +244,47 @@ public final /* synthetic */ class qw0 implements RequestDelegate {
                 ol.d3(new Runnable() { // from class: ax0
                     @Override // java.lang.Runnable
                     public final void run() {
-                        x5d x5dVar;
-                        x5d x5dVar2;
-                        x5d x5dVar3;
-                        x5d x5dVar4;
-                        x5d x5dVar5;
+                        w5d w5dVar;
+                        w5d w5dVar2;
+                        w5d w5dVar3;
+                        w5d w5dVar4;
+                        w5d w5dVar5;
                         byte b32 = b6;
                         TLObject tLObject2 = tLObject;
                         TLRPC.TL_error tL_error2 = tL_error;
                         ux0 ux0Var2 = ux0Var;
                         switch (b32) {
                             case 0:
-                                if (tL_error2 == null && (x5dVar = ux0Var2.x0) != null) {
-                                    x5dVar.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar = ux0Var2.x0) != null) {
+                                    w5dVar.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 1:
-                                if (tL_error2 == null && (x5dVar2 = ux0Var2.x0) != null) {
-                                    x5dVar2.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar2 = ux0Var2.x0) != null) {
+                                    w5dVar2.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 2:
-                                if (tL_error2 == null && (x5dVar3 = ux0Var2.x0) != null) {
-                                    x5dVar3.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar3 = ux0Var2.x0) != null) {
+                                    w5dVar3.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             case 3:
-                                if (tL_error2 == null && (x5dVar4 = ux0Var2.x0) != null) {
-                                    x5dVar4.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar4 = ux0Var2.x0) != null) {
+                                    w5dVar4.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }
                                 break;
                             default:
-                                if (tL_error2 == null && (x5dVar5 = ux0Var2.x0) != null) {
-                                    x5dVar5.a(tLObject2);
+                                if (tL_error2 == null && (w5dVar5 = ux0Var2.x0) != null) {
+                                    w5dVar5.a(tLObject2);
                                     ux0Var2.s();
                                     break;
                                 }

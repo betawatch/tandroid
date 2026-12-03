@@ -10,7 +10,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class g implements Runnable {
     public final /* synthetic */ ChatActivityEnterView a;
@@ -38,7 +38,7 @@ public final class g implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        t87 threadMessage;
+        s87 threadMessage;
         no3 c0;
         boolean z;
         int i;
@@ -98,14 +98,14 @@ public final class g implements Runnable {
                     strArr[0] = "android.permission.RECORD_AUDIO";
                     strArr[1] = "android.permission.CAMERA";
                 }
-                activity.requestPermissions(strArr, es7.f2);
+                activity.requestPermissions(strArr, ds7.f2);
                 return;
             }
             i = 1;
             String[] strArr2 = new String[i];
             if (!z2) {
             }
-            activity.requestPermissions(strArr2, es7.f2);
+            activity.requestPermissions(strArr2, ds7.f2);
             return;
         }
         if (activity.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
@@ -135,7 +135,7 @@ public final class g implements Runnable {
             lo3 lo3Var = (lo3) c0.b;
             if (DictationAsr.z(lo3Var) || !DictationAsr.y()) {
                 long currentTimeMillis = System.currentTimeMillis();
-                SharedPreferences e1 = zg7.e1();
+                SharedPreferences e1 = yg7.e1();
                 StringBuilder sb = new StringBuilder("tinyasr_checked_");
                 sb.append(lo3Var.a);
                 boolean z4 = currentTimeMillis - e1.getLong(sb.toString(), 0L) > 86400000;
@@ -173,11 +173,11 @@ public final class g implements Runnable {
         MediaController y = MediaController.y();
         int i3 = chatActivityEnterView.R;
         long j = chatActivityEnterView.F3;
-        t87 t87Var = chatActivityEnterView.I3;
+        s87 s87Var = chatActivityEnterView.I3;
         threadMessage = chatActivityEnterView.getThreadMessage();
         int i4 = chatActivityEnterView.v3;
         bw1 bw1Var = chatActivityEnterView.E3;
-        y.A0(i3, j, t87Var, threadMessage, E0, i4, true, bw1Var != null ? bw1Var.X6() : null, chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams());
+        y.A0(i3, j, s87Var, threadMessage, E0, i4, true, bw1Var != null ? bw1Var.X6() : null, chatActivityEnterView.getSendMonoForumPeerId(), chatActivityEnterView.getSendMessageSuggestionParams());
         chatActivityEnterView.u3 = true;
         chatActivityEnterView.D2(0, true);
         f02 f02Var2 = chatActivityEnterView.Z0;

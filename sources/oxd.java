@@ -1,53 +1,19 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.location.LocationResult;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class oxd extends mad implements jmf {
-    public static final /* synthetic */ int c = 0;
-    public final dy b;
+public final class oxd implements wv7 {
+    public static final oxd a = new oxd();
 
-    public oxd(dy dyVar) {
-        super("com.google.android.gms.location.ILocationCallback", (byte) 8);
-        this.b = dyVar;
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
-    public final void T() {
-        this.b.j().a(new v59(this, (byte) 28));
-    }
-
-    public final void U(yb6 yb6Var) {
-        dy dyVar = this.b;
-        synchronized (dyVar) {
-            yb6 yb6Var2 = (yb6) dyVar.c;
-            if (yb6Var2 != yb6Var) {
-                yb6Var2.b = null;
-                dyVar.c = yb6Var;
-            }
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-    }
-
-    @Override // mad
-    public final boolean e(Parcel parcel, int i) {
-        dy dyVar = this.b;
-        byte b = 1;
-        if (i == 1) {
-            LocationResult locationResult = (LocationResult) bsd.a(parcel, LocationResult.CREATOR);
-            bsd.b(parcel);
-            dyVar.j().a(new yc9((Object) locationResult, (byte) 25));
-            return true;
-        }
-        if (i != 2) {
-            if (i != 3) {
-                return false;
-            }
-            T();
-            return true;
-        }
-        bsd.b(parcel);
-        dyVar.j().a(new qhd(b));
-        return true;
+        throw null;
     }
 }

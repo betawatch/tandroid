@@ -1,32 +1,21 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mq8 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qq8 b;
+public final class mq8 extends o04 {
+    public final /* synthetic */ pq8 M1;
 
-    public /* synthetic */ mq8(qq8 qq8Var, byte b) {
-        this.a = b;
-        this.b = qq8Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public mq8(pq8 pq8Var, ov0 ov0Var, Context context, rtb rtbVar, ArrayList arrayList) {
+        super(ov0Var, context, rtbVar, arrayList);
+        this.M1 = pq8Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        qq8 qq8Var = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qq8Var.E2.getLayoutParams().height = ol.V1(floatValue, qq8Var.F2[0].getHeight(), qq8Var.F2[1].getHeight());
-                qq8Var.E2.requestLayout();
-                break;
-            default:
-                qq8Var.x2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qq8Var.c.invalidate();
-                break;
-        }
+    @Override // o04
+    public final void B0() {
+        this.M1.dismiss();
     }
 }

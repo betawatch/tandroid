@@ -7,9 +7,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class in3 implements on3, cc9 {
+public final /* synthetic */ class in3 implements on3, bc9 {
     public final /* synthetic */ qn3 a;
 
     public /* synthetic */ in3(qn3 qn3Var) {
@@ -17,27 +17,27 @@ public final /* synthetic */ class in3 implements on3, cc9 {
     }
 
     @Override // on3
-    public final void a(am6 am6Var, ArrayList arrayList) {
+    public final void a(zl6 zl6Var, ArrayList arrayList) {
         qn3 qn3Var = this.a;
         int i = qn3Var.t0;
         qn3Var.u0 = arrayList;
-        qn3Var.y0 = am6Var;
+        qn3Var.y0 = zl6Var;
         for (int i2 = 0; i2 < qn3Var.u0.size(); i2++) {
             pn3 pn3Var = (pn3) qn3Var.u0.get(i2);
             TLObject tLObject = pn3Var.a;
             if (tLObject instanceof TLRPC.User) {
-                zg7.s1(i).h4((TLRPC.User) pn3Var.a, true, false);
+                yg7.s1(i).h4((TLRPC.User) pn3Var.a, true, false);
             } else if (tLObject instanceof TLRPC.Chat) {
-                zg7.s1(i).Z3((TLRPC.Chat) pn3Var.a, true);
+                yg7.s1(i).Z3((TLRPC.Chat) pn3Var.a, true);
             } else if (tLObject instanceof TLRPC.EncryptedChat) {
-                zg7.s1(i).e4((TLRPC.EncryptedChat) pn3Var.a, true);
+                yg7.s1(i).e4((TLRPC.EncryptedChat) pn3Var.a, true);
             }
         }
         qn3Var.G(null);
         qn3Var.f();
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
         TLRPC.User X1;
         al3 al3Var = this.a.V;
@@ -47,16 +47,16 @@ public final /* synthetic */ class in3 implements on3, cc9 {
             rl3 rl3Var = al3Var.a;
             if (rl3Var.getParentActivity() != null && (X1 = rl3Var.getMessagesController().X1(l)) != null) {
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(rl3Var.getParentActivity());
-                String M0 = pf6.M0(2131752191, null);
+                String M0 = of6.M0(2131752191, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M0;
-                pdVar.U = ol.T2(pf6.a0("ChatHintsDeleteAlert", null, 2131752192, ix2.m(0, X1.first_name, X1.last_name)));
-                alertDialog$Builder.j(pf6.M0(2131744498, null), new h12((Object) al3Var, longValue, (byte) 2));
-                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                pdVar.U = ol.T2(of6.a0("ChatHintsDeleteAlert", null, 2131752192, ix2.m(0, X1.first_name, X1.last_name)));
+                alertDialog$Builder.j(of6.M0(2131744498, null), new h12((Object) al3Var, longValue, (byte) 2));
+                alertDialog$Builder.g(of6.M0(2131752562, null), null);
                 rl3Var.showDialog(pdVar);
                 TextView textView = (TextView) pdVar.c(-1);
                 if (textView != null) {
-                    vub.X(textView, xtb.q7, rl3Var.getResourceProvider());
+                    uub.X(textView, wtb.q7, rl3Var.getResourceProvider());
                 }
             }
         }

@@ -1,124 +1,34 @@
 // default package
 
-import android.os.Parcel;
+import android.util.Log;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class uod extends mad {
-    public final pfa b;
-    public final Class c;
+public final /* synthetic */ class uod implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ipd b;
 
-    public uod(pfa pfaVar) {
-        super("com.google.android.gms.cast.framework.ISessionManagerListener", (byte) 4);
-        this.b = pfaVar;
-        this.c = me1.class;
+    public /* synthetic */ uod(ipd ipdVar, byte b) {
+        this.a = b;
+        this.b = ipdVar;
     }
 
-    @Override // mad
-    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
-        Class cls = this.c;
-        pfa pfaVar = this.b;
-        switch (i) {
-            case 1:
-                zv7 zv7Var = new zv7(pfaVar);
-                parcel2.writeNoException();
-                trd.d(parcel2, zv7Var);
-                return true;
-            case 2:
-                vo5 T = zv7.T(parcel.readStrongBinder());
-                trd.b(parcel);
-                iea ieaVar = (iea) zv7.U(T);
-                if (cls.isInstance(ieaVar) && pfaVar != null) {
-                    pfaVar.b((iea) cls.cast(ieaVar));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 3:
-                vo5 T2 = zv7.T(parcel.readStrongBinder());
-                String readString = parcel.readString();
-                trd.b(parcel);
-                iea ieaVar2 = (iea) zv7.U(T2);
-                if (cls.isInstance(ieaVar2) && pfaVar != null) {
-                    pfaVar.o((iea) cls.cast(ieaVar2), readString);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 4:
-                vo5 T3 = zv7.T(parcel.readStrongBinder());
-                int readInt = parcel.readInt();
-                trd.b(parcel);
-                iea ieaVar3 = (iea) zv7.U(T3);
-                if (cls.isInstance(ieaVar3) && pfaVar != null) {
-                    pfaVar.k((iea) cls.cast(ieaVar3), readInt);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 5:
-                vo5 T4 = zv7.T(parcel.readStrongBinder());
-                trd.b(parcel);
-                iea ieaVar4 = (iea) zv7.U(T4);
-                if (cls.isInstance(ieaVar4) && pfaVar != null) {
-                    pfaVar.d((iea) cls.cast(ieaVar4));
-                }
-                parcel2.writeNoException();
-                return true;
-            case 6:
-                vo5 T5 = zv7.T(parcel.readStrongBinder());
-                int readInt2 = parcel.readInt();
-                trd.b(parcel);
-                iea ieaVar5 = (iea) zv7.U(T5);
-                if (cls.isInstance(ieaVar5) && pfaVar != null) {
-                    pfaVar.a((iea) cls.cast(ieaVar5), readInt2);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 7:
-                vo5 T6 = zv7.T(parcel.readStrongBinder());
-                String readString2 = parcel.readString();
-                trd.b(parcel);
-                iea ieaVar6 = (iea) zv7.U(T6);
-                if (cls.isInstance(ieaVar6) && pfaVar != null) {
-                    pfaVar.m((iea) cls.cast(ieaVar6), readString2);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 8:
-                vo5 T7 = zv7.T(parcel.readStrongBinder());
-                int i2 = trd.a;
-                boolean z = parcel.readInt() != 0;
-                trd.b(parcel);
-                iea ieaVar7 = (iea) zv7.U(T7);
-                if (cls.isInstance(ieaVar7) && pfaVar != null) {
-                    pfaVar.f((iea) cls.cast(ieaVar7), z);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 9:
-                vo5 T8 = zv7.T(parcel.readStrongBinder());
-                int readInt3 = parcel.readInt();
-                trd.b(parcel);
-                iea ieaVar8 = (iea) zv7.U(T8);
-                if (cls.isInstance(ieaVar8) && pfaVar != null) {
-                    pfaVar.j((iea) cls.cast(ieaVar8), readInt3);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 10:
-                vo5 T9 = zv7.T(parcel.readStrongBinder());
-                int readInt4 = parcel.readInt();
-                trd.b(parcel);
-                iea ieaVar9 = (iea) zv7.U(T9);
-                if (cls.isInstance(ieaVar9) && pfaVar != null) {
-                    pfaVar.c((iea) cls.cast(ieaVar9), readInt4);
-                }
-                parcel2.writeNoException();
-                return true;
-            case 11:
-                parcel2.writeNoException();
-                parcel2.writeInt(12451000);
-                return true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        ipd ipdVar = this.b;
+        switch (b) {
+            case 0:
+                ii6 ii6Var = ipd.i;
+                Log.i(ii6Var.a, ii6Var.d("transfer with type = %d has timed out", Integer.valueOf(ipdVar.e)));
+                ipdVar.b(101);
+                break;
             default:
-                return false;
+                wed wedVar = new wed((Object) ipdVar, (byte) 3);
+                nfa nfaVar = ipdVar.f;
+                u2f.h(nfaVar);
+                nfaVar.a(wedVar);
+                break;
         }
     }
 }

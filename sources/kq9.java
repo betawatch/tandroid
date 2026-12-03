@@ -1,210 +1,102 @@
 // default package
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
 import android.graphics.Rect;
-import android.graphics.Shader;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.TextPaint;
-import android.text.style.CharacterStyle;
+import android.graphics.drawable.Drawable;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class kq9 extends np9 {
-    public final qq9 Z;
-    public final qq9[] a0;
-    public int b0;
-    public LinearGradient c0;
-    public final Matrix d0;
-    public final Paint e0;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class kq9 extends mp9 implements Drawable.Callback {
+    public final egc Z;
+    public final int a0;
+    public final int b0;
+    public final int c0;
+    public final int d0;
+    public jqf e0;
+    public Bitmap f0;
 
-    public kq9(rq9 rq9Var, Rect rect, int i, SpannableStringBuilder spannableStringBuilder) {
-        super(rq9Var, rect, i);
-        this.d0 = new Matrix();
-        this.e0 = new Paint(1);
-        qq9 qq9Var = new qq9(rq9Var, spannableStringBuilder, this.c);
-        this.Z = qq9Var;
-        this.a0 = new qq9[]{qq9Var};
+    public kq9(qq9 qq9Var, Rect rect, int i, int i2, int i3) {
+        super(qq9Var, rect, i);
+        this.c0 = i2;
+        this.d0 = i3;
+        egc egcVar = new egc();
+        this.Z = egcVar;
+        egcVar.setCallback(this);
+        egcVar.n = of6.M0(2131743472, null);
+        egcVar.o = of6.M0(2131743473, null);
+        egcVar.p = of6.M0(2131743467, null);
+        egcVar.j = new ta9(qq9Var, (byte) 16);
+        int i4 = this.c;
+        this.a0 = i4;
+        this.b0 = egcVar.a(i4);
     }
 
-    @Override // np9
+    @Override // mp9
     public final int J() {
         Rect rect = this.b;
-        return this.Z.b.getHeight() + rect.top + rect.bottom;
+        return rect.top + this.b0 + rect.bottom;
     }
 
-    @Override // np9
-    public final int K() {
-        Rect rect = this.b;
-        return this.Z.q() + rect.left + rect.right;
-    }
-
-    @Override // np9
-    public final int L() {
-        Rect rect = this.b;
-        return this.Z.r() + rect.left + rect.right;
-    }
-
-    @Override // np9
-    public final jsb[] M() {
-        return this.a0;
-    }
-
-    @Override // np9
-    public final void U() {
-        this.Z.k(this.Y);
-    }
-
-    @Override // np9
-    public final void W() {
-        this.Z.h(this.Y);
-    }
-
-    @Override // np9
-    public final void X(Canvas canvas) {
-        qq9 qq9Var = this.Z;
-        int i = qq9Var.f;
-        rq9 rq9Var = this.a;
-        canvas.saveLayerAlpha(0.0f, 0.0f, rq9Var.C, J(), es7.d4, 31);
-        int j0 = j0();
-        if (j0 != 0) {
-            qq9Var.c = (this.b.left + j0) - i;
-            canvas.save();
-            canvas.translate(j0, 0.0f);
-        }
-        qq9Var.d(canvas, qq9Var.T);
-        if (rq9Var.E()) {
-            canvas.save();
-            canvas.translate(-i, 0.0f);
-            om.drawAnimatedEmojis(canvas, qq9Var.b, qq9Var.F, 0.0f, qq9Var.x, 0.0f, 0.0f, 0.0f, 1.0f);
-            canvas.restore();
-        }
-        if (j0 != 0) {
-            canvas.restore();
-        }
-        k0();
-        Matrix matrix = this.d0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.c0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, rq9Var.C, J(), this.e0);
-        canvas.restore();
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // np9
-    public final void Y(Canvas canvas, int i, float f) {
-        qq9 qq9Var = this.Z;
-        int i2 = qq9Var.f;
-        rq9 rq9Var = this.a;
-        int i3 = rq9Var.C;
-        TextPaint textPaint = rq9Var.w;
-        canvas.saveLayerAlpha(0.0f, 0.0f, i3, J(), es7.d4, 31);
-        int j0 = j0();
-        if (j0 != 0) {
-            qq9Var.c = (this.b.left + j0) - i2;
-        }
-        canvas.save();
-        canvas.translate(j0 - i2, 0.0f);
-        int color = textPaint.getColor();
-        textPaint.setColor(-1);
-        textPaint.linkColor = xtb.v0(rq9Var.D() ? xtb.Yc : xtb.Xc, rq9Var.D);
-        wm7.b(canvas, qq9Var.b, i, f, new md8((Object) this, (Object) this.Y, (byte) 24));
-        canvas.restore();
-        textPaint.setColor(color);
-        k0();
-        Matrix matrix = this.d0;
-        matrix.reset();
-        matrix.postTranslate(((System.currentTimeMillis() % 2000) / 2000.0f) * this.c, 0.0f);
-        this.c0.setLocalMatrix(matrix);
-        canvas.drawRect(0.0f, 0.0f, rq9Var.C, J(), this.e0);
-        canvas.restore();
-        View view = this.Y;
-        if (view != null) {
-            view.invalidate();
-        }
-    }
-
-    @Override // np9
+    @Override // mp9
     public final boolean Z(MotionEvent motionEvent) {
-        int j0 = j0();
-        qq9 qq9Var = this.Z;
-        if (j0 == 0) {
-            return qq9Var.t(motionEvent);
+        View view = this.Y;
+        if (view != null) {
+            return this.Z.i.a(view, motionEvent);
         }
-        motionEvent.offsetLocation(-j0, 0.0f);
-        boolean t = qq9Var.t(motionEvent);
-        motionEvent.offsetLocation(j0, 0.0f);
-        return t;
-    }
-
-    @Override // np9, um7
-    public final Layout a() {
-        return this.Z.b;
-    }
-
-    @Override // np9
-    public final void a0(int i, int i2, int i3) {
-        super.a0(i, i2, i3);
-        int j0 = j0();
-        if (j0 != 0) {
-            qq9 qq9Var = this.Z;
-            qq9Var.c = (i + j0) - qq9Var.f;
-        }
-    }
-
-    public final int j0() {
-        rq9 rq9Var = this.a;
-        if (!rq9Var.H()) {
-            return 0;
-        }
-        int M = (rq9Var.C + rq9Var.T) - ol.M(14.0f);
-        Rect rect = this.b;
-        return ((M - rect.right) - rect.left) - this.Z.r();
-    }
-
-    public final void k0() {
-        rq9 rq9Var = this.a;
-        int v0 = xtb.v0(rq9Var.D() ? xtb.Wc : xtb.Vc, rq9Var.D);
-        if (this.c0 == null || this.b0 != v0) {
-            this.b0 = v0;
-            LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{xtb.p1(0.7f, v0), xtb.p1(0.25f, v0), xtb.p1(0.7f, v0)}, new float[]{0.0f, 0.5f, 1.0f}, Shader.TileMode.REPEAT);
-            this.c0 = linearGradient;
-            Paint paint = this.e0;
-            paint.setShader(linearGradient);
-            paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-        }
-    }
-
-    @Override // np9
-    public final void l(SpannableStringBuilder spannableStringBuilder) {
-        np9.n(spannableStringBuilder, this.Z, this.a0);
-    }
-
-    @Override // np9
-    public final boolean t(Canvas canvas, ColorFilter colorFilter) {
         return false;
     }
 
-    @Override // np9
-    public final boolean v(CharacterStyle characterStyle, int i, fp9 fp9Var) {
-        if (!this.Z.o(characterStyle, fp9Var)) {
-            return false;
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void invalidateDrawable(Drawable drawable) {
+        View view = this.Y;
+        if (view != null) {
+            view.invalidate();
         }
+    }
+
+    public final float j0(sd2 sd2Var) {
+        int i;
+        if (sd2Var != null) {
+            qq9 qq9Var = this.a;
+            if (qq9Var.s || qq9Var.u) {
+                i = ol.V1(Math.max(0.0f, Math.min(1.0f, sd2Var.L1)), this.S, this.Q);
+                return i;
+            }
+        }
+        i = this.Q;
+        return i;
+    }
+
+    public final float k0(sd2 sd2Var) {
+        if (sd2Var != null) {
+            qq9 qq9Var = this.a;
+            if (qq9Var.s || qq9Var.u) {
+                return ol.S1(this.R, this.P, Math.max(0.0f, Math.min(1.0f, sd2Var.L1)));
+            }
+        }
+        return this.P;
+    }
+
+    @Override // mp9
+    public final void r(Canvas canvas) {
         Rect rect = this.b;
-        fp9Var.e = (j0() + rect.left) - r0.f;
-        fp9Var.f = i + rect.top;
-        return true;
+        int i = rect.left;
+        int i2 = rect.top;
+        int i3 = this.a0 + i;
+        int i4 = this.b0 + i2;
+        egc egcVar = this.Z;
+        egcVar.setBounds(i, i2, i3, i4);
+        egcVar.draw(canvas);
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void unscheduleDrawable(Drawable drawable, Runnable runnable) {
+    }
+
+    @Override // android.graphics.drawable.Drawable.Callback
+    public final void scheduleDrawable(Drawable drawable, Runnable runnable, long j) {
     }
 }

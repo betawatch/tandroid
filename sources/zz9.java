@@ -1,9 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public interface zz9 {
-    void onScrollLimit(int i, int i2, int i3, boolean z);
+import android.os.Build;
+import androidx.core.widget.NestedScrollView;
 
-    void onScrollProgress(int i, int i2, int i3, int i4);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class zz9 {
+    public final yz9 a;
+
+    public zz9(NestedScrollView nestedScrollView) {
+        if (Build.VERSION.SDK_INT >= 35) {
+            this.a = new xz9(nestedScrollView);
+        } else {
+            this.a = new wgf((byte) 25);
+        }
+    }
 }

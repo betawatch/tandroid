@@ -1,25 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum egf implements dtd {
-    /* JADX INFO: Fake field, exist only in values array */
-    EF0(0),
-    b(1),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF23(2),
-    /* JADX INFO: Fake field, exist only in values array */
-    EF31(3);
+public final class egf extends c4 implements sj9 {
+    public static final Parcelable.Creator<egf> CREATOR = new kbf(12);
+    public Status a;
+    public ArrayList b;
+    public String[] c;
 
-    public final byte a;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    egf(int i) {
-        this.a = i;
+    @Override // sj9
+    public final Status a() {
+        return this.a;
     }
 
-    @Override // dtd
-    public final int zza() {
-        return this.a;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 1, this.a, i);
+        v4f.p(parcel, 2, this.b);
+        v4f.m(parcel, 3, this.c);
+        v4f.s(parcel, r);
     }
 }

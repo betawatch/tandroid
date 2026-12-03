@@ -2,27 +2,27 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dg3 extends ora implements fkb {
+public final class dg3 extends nra implements ekb {
     public final String r;
-    public final okb s;
+    public final nkb s;
 
-    public dg3(String str, okb okbVar) {
-        super(new kkb[2], new lkb[2]);
+    public dg3(String str, nkb nkbVar) {
+        super(new jkb[2], new kkb[2]);
         this.r = str;
         q(1024);
-        this.s = okbVar;
+        this.s = nkbVar;
     }
 
-    @Override // ora
+    @Override // nra
     public final rb3 f() {
-        return new kkb();
+        return new jkb();
     }
 
-    @Override // ora
+    @Override // nra
     public final tb3 g() {
-        return new tra(this);
+        return new sra(this);
     }
 
     @Override // mb3
@@ -30,41 +30,41 @@ public final class dg3 extends ora implements fkb {
         return this.r;
     }
 
-    @Override // ora
+    @Override // nra
     public final pb3 h(Throwable th) {
-        return new gkb("Unexpected decode error", th);
+        return new fkb("Unexpected decode error", th);
     }
 
-    @Override // ora
+    @Override // nra
     public final pb3 i(rb3 rb3Var, tb3 tb3Var, boolean z) {
-        kkb kkbVar = (kkb) rb3Var;
-        lkb lkbVar = (lkb) tb3Var;
+        jkb jkbVar = (jkb) rb3Var;
+        kkb kkbVar = (kkb) tb3Var;
         try {
-            ByteBuffer byteBuffer = kkbVar.c;
+            ByteBuffer byteBuffer = jkbVar.c;
             byteBuffer.getClass();
             byte[] array = byteBuffer.array();
             int limit = byteBuffer.limit();
-            okb okbVar = this.s;
+            nkb nkbVar = this.s;
             if (z) {
-                okbVar.reset();
+                nkbVar.reset();
             }
-            ekb s = okbVar.s(0, limit, array);
-            long j = kkbVar.e;
-            long j2 = kkbVar.r;
-            lkbVar.timeUs = j;
-            lkbVar.a = s;
+            dkb s = nkbVar.s(0, limit, array);
+            long j = jkbVar.e;
+            long j2 = jkbVar.r;
+            kkbVar.timeUs = j;
+            kkbVar.a = s;
             if (j2 != Long.MAX_VALUE) {
                 j = j2;
             }
-            lkbVar.b = j;
-            lkbVar.shouldBeSkipped = false;
+            kkbVar.b = j;
+            kkbVar.shouldBeSkipped = false;
             return null;
-        } catch (gkb e) {
+        } catch (fkb e) {
             return e;
         }
     }
 
-    @Override // fkb
+    @Override // ekb
     public final void b(long j) {
     }
 }

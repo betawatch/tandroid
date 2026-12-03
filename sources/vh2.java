@@ -3,7 +3,7 @@
 import android.text.TextUtils;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vh2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -53,11 +53,11 @@ public final /* synthetic */ class vh2 implements Runnable {
                 if (str == null || !TextUtils.equals(str, obj)) {
                     bi2Var.y = false;
                     if (!TextUtils.isEmpty(obj)) {
-                        c1a c1aVar = bi2Var.d;
+                        b1a b1aVar = bi2Var.d;
                         bi2Var.E = obj;
                         int i = bi2Var.F;
                         bi2Var.F = i + 1;
-                        c1aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
+                        b1aVar.h(obj, true, false, true, false, false, 0L, false, 0, i, 0L, null);
                         break;
                     } else {
                         bi2Var.E = null;

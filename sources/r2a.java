@@ -1,29 +1,35 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
+import android.app.Activity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class r2a extends fd9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ yk3 b;
+public final class r2a extends qn3 {
+    public final /* synthetic */ rl3 J0;
+    public final /* synthetic */ Activity K0;
+    public final /* synthetic */ yk3 L0;
 
-    public /* synthetic */ r2a(yk3 yk3Var, byte b) {
-        this.a = b;
-        this.b = yk3Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r2a(yk3 yk3Var, Activity activity, rl3 rl3Var, int i, int i2, yd3 yd3Var, boolean z, rl3 rl3Var2, Activity activity2) {
+        super(activity, rl3Var, i, i2, yd3Var, z);
+        this.L0 = yk3Var;
+        this.J0 = rl3Var2;
+        this.K0 = activity2;
     }
 
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        byte b = this.a;
-        yk3 yk3Var = this.b;
-        switch (b) {
-            case 0:
-                yk3Var.S();
-                break;
-            default:
-                yk3Var.S();
-                break;
+    @Override // rc9
+    public final void f() {
+        r1a r1aVar;
+        int i = this.C0;
+        super.f();
+        yk3 yk3Var = this.L0;
+        if (!yk3Var.L0 && (r1aVar = yk3Var.b0) != null) {
+            r1aVar.z0(0);
+            yk3Var.L0 = true;
         }
+        if (b() != 0 || i == 0 || this.E0 > 0) {
+            return;
+        }
+        yk3Var.c0.e(false, false);
     }
 }

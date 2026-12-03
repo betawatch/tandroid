@@ -12,9 +12,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m7, a62, oj, n82, d32 {
+public final /* synthetic */ class y02 implements md, fg9, bc9, km0, z15, a25, m7, a62, oj, n82, d32 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ w22 b;
 
@@ -27,20 +27,20 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
     
         if (r23 != 0) goto L56;
      */
-    /* JADX WARN: Type inference failed for: r1v20, types: [cba] */
+    /* JADX WARN: Type inference failed for: r1v20, types: [bba] */
     @Override // n82
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void a(TLRPC.MessageMedia messageMedia, Editable editable, om8 om8Var, ArrayList arrayList, final boolean z, final int i, final long j) {
+    public final void a(TLRPC.MessageMedia messageMedia, Editable editable, nm8 nm8Var, ArrayList arrayList, final boolean z, final int i, final long j) {
         String str;
         ArrayList arrayList2;
         final long j2;
-        eb7 eb7Var;
-        final t87 t87Var;
+        db7 db7Var;
+        final s87 s87Var;
         bw1 bw1Var;
-        final t87 t87Var2;
-        final naa naaVar;
+        final s87 s87Var2;
+        final maa maaVar;
         long j3;
         long j4;
         int i2;
@@ -54,7 +54,7 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
                 bw1 bw1Var2 = (bw1) w22Var.k1;
                 TLRPC.TL_messageMediaToDo tL_messageMediaToDo = (TLRPC.TL_messageMediaToDo) messageMedia;
                 if (bw1Var2.r5()) {
-                    bda c = bda.c(null, null, null, null, null, null, null, null, null, null, bw1Var2.l6, null, bw1Var2.F5, bw1Var2.m4, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
+                    ada c = ada.c(null, null, null, null, null, null, null, null, null, null, bw1Var2.l6, null, bw1Var2.F5, bw1Var2.m4, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
                     c.l = tL_messageMediaToDo;
                     c.K = bw1Var2.X6();
                     c.Q = j;
@@ -79,17 +79,17 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
                         str = null;
                         arrayList2 = null;
                     }
-                    final qn8 qn8Var = new qn8(om8Var, tL_messageMediaPoll, nextLong, str, arrayList2, arrayList);
+                    final pn8 pn8Var = new pn8(nm8Var, tL_messageMediaPoll, nextLong, str, arrayList2, arrayList);
                     final k5 accountInstance = bw1Var3.getAccountInstance();
                     long j5 = bw1Var3.l6;
-                    t87 t87Var3 = bw1Var3.F5;
-                    t87 t87Var4 = bw1Var3.m4;
+                    s87 s87Var3 = bw1Var3.F5;
+                    s87 s87Var4 = bw1Var3.m4;
                     final qv1 qv1Var = bw1Var3.D5;
-                    naa X6 = bw1Var3.X6();
+                    maa X6 = bw1Var3.X6();
                     final long j7 = bw1Var3.j7();
-                    final eb7 eb7Var2 = bw1Var3.y5;
-                    uq3 uq3Var = dda.J;
-                    if (om8Var != null) {
+                    final db7 db7Var2 = bw1Var3.y5;
+                    uq3 uq3Var = cda.J;
+                    if (nm8Var != null) {
                         final ArrayList arrayList3 = new ArrayList();
                         ArrayList arrayList4 = new ArrayList();
                         j2 = j5;
@@ -99,29 +99,29 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
                         ArrayList arrayList8 = new ArrayList();
                         ArrayList arrayList9 = new ArrayList();
                         ArrayList arrayList10 = new ArrayList();
-                        t87Var = t87Var3;
+                        s87Var = s87Var3;
                         final int[] iArr = new int[1];
-                        SparseArray sparseArray = om8Var.a;
+                        SparseArray sparseArray = nm8Var.a;
                         int size = sparseArray.size();
                         int i6 = 0;
                         while (i6 < size) {
                             int i7 = size;
-                            fm8 fm8Var = (fm8) sparseArray.valueAt(i6);
+                            em8 em8Var = (em8) sparseArray.valueAt(i6);
                             bw1 bw1Var4 = bw1Var3;
                             int keyAt = sparseArray.keyAt(i6);
                             SparseArray sparseArray2 = sparseArray;
-                            if (fm8Var instanceof nm8) {
-                                arrayList9.add(((nm8) fm8Var).b);
+                            if (em8Var instanceof mm8) {
+                                arrayList9.add(((mm8) em8Var).b);
                                 arrayList10.add(Integer.valueOf(keyAt));
-                            } else if (fm8Var instanceof jm8) {
-                                cda cdaVar = ((jm8) fm8Var).c;
-                                cdaVar.B = keyAt;
-                                arrayList3.add(cdaVar);
-                            } else if (fm8Var instanceof im8) {
-                                im8 im8Var = (im8) fm8Var;
-                                String str2 = im8Var.b;
+                            } else if (em8Var instanceof im8) {
+                                bda bdaVar = ((im8) em8Var).c;
+                                bdaVar.B = keyAt;
+                                arrayList3.add(bdaVar);
+                            } else if (em8Var instanceof hm8) {
+                                hm8 hm8Var = (hm8) em8Var;
+                                String str2 = hm8Var.b;
                                 if (TextUtils.isEmpty(str2)) {
-                                    Uri uri = im8Var.c;
+                                    Uri uri = hm8Var.c;
                                     if (uri != null) {
                                         arrayList7.add(uri);
                                         arrayList8.add(Integer.valueOf(keyAt));
@@ -160,67 +160,67 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
                         }
                         bw1Var = bw1Var5;
                         accountInstance = accountInstance;
-                        final bba bbaVar = new bba(arrayList4, arrayList7, accountInstance, arrayList5, j2, t87Var, t87Var4, qv1Var, z, i, X6, j, j7, eb7Var2, qn8Var, arrayList6, arrayList8);
-                        t87Var2 = t87Var4;
-                        naaVar = X6;
-                        ?? r1 = new Runnable() { // from class: cba
+                        final aba abaVar = new aba(arrayList4, arrayList7, accountInstance, arrayList5, j2, s87Var, s87Var4, qv1Var, z, i, X6, j, j7, db7Var2, pn8Var, arrayList6, arrayList8);
+                        s87Var2 = s87Var4;
+                        maaVar = X6;
+                        ?? r1 = new Runnable() { // from class: bba
                             @Override // java.lang.Runnable
                             public final void run() {
                                 ArrayList arrayList11 = arrayList3;
                                 boolean isEmpty = arrayList11.isEmpty();
-                                bba bbaVar2 = bbaVar;
+                                aba abaVar2 = abaVar;
                                 if (isEmpty) {
-                                    bbaVar2.run();
+                                    abaVar2.run();
                                     return;
                                 }
                                 int[] iArr2 = iArr;
                                 int i8 = iArr2[0] - 1;
                                 iArr2[0] = i8;
-                                dda.W(accountInstance, arrayList11, j2, t87Var, t87Var2, null, qv1Var, false, true, null, null, z, i, 0, false, null, naaVar, 0L, false, j, j7, eb7Var2, qn8Var, i8 > 0);
-                                dda.J.c(new f1a(bbaVar2, (byte) 17));
+                                cda.W(accountInstance, arrayList11, j2, s87Var, s87Var2, null, qv1Var, false, true, null, null, z, i, 0, false, null, maaVar, 0L, false, j, j7, db7Var2, pn8Var, i8 > 0);
+                                cda.J.c(new e1a(abaVar2, (byte) 17));
                             }
                         };
-                        qn8Var = qn8Var;
+                        pn8Var = pn8Var;
                         if (!arrayList9.isEmpty()) {
                             int i8 = iArr[0] - 1;
                             iArr[0] = i8;
                             j3 = j7;
-                            eb7Var = eb7Var2;
-                            zaa zaaVar = new zaa(qn8Var, arrayList9, j2, accountInstance, "", i8 > 0, arrayList10, null, t87Var, t87Var2, z, i, 0, null, naaVar, 0L, false, j, r1);
-                            qn8Var = qn8Var;
+                            db7Var = db7Var2;
+                            yaa yaaVar = new yaa(pn8Var, arrayList9, j2, accountInstance, "", i8 > 0, arrayList10, null, s87Var, s87Var2, z, i, 0, null, maaVar, 0L, false, j, r1);
+                            pn8Var = pn8Var;
                             accountInstance = accountInstance;
-                            t87Var2 = t87Var2;
-                            naaVar = naaVar;
+                            s87Var2 = s87Var2;
+                            maaVar = maaVar;
                             j4 = j;
-                            new Thread(zaaVar).start();
+                            new Thread(yaaVar).start();
                             break;
                         } else {
                             j4 = j;
                             j3 = j7;
-                            eb7Var = eb7Var2;
+                            db7Var = db7Var2;
                             r1.run();
                             break;
                         }
                     } else {
                         j2 = j5;
-                        eb7Var = eb7Var2;
-                        t87Var = t87Var3;
+                        db7Var = db7Var2;
+                        s87Var = s87Var3;
                         bw1Var = bw1Var3;
-                        t87Var2 = t87Var4;
-                        naaVar = X6;
+                        s87Var2 = s87Var4;
+                        maaVar = X6;
                         j3 = j7;
                         j4 = j;
                     }
-                    bda c2 = bda.c(null, null, null, null, null, null, null, null, qn8Var.a, null, j2, null, t87Var, t87Var2, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
-                    c2.b = qn8Var.d;
+                    ada c2 = ada.c(null, null, null, null, null, null, null, null, pn8Var.a, null, j2, null, s87Var, s87Var2, null, true, null, null, null, null, z, i, 0, 0, null, null, false, false);
+                    c2.b = pn8Var.d;
                     c2.L = true;
-                    c2.w = qn8Var.e;
-                    c2.K = naaVar;
+                    c2.w = pn8Var.e;
+                    c2.K = maaVar;
                     c2.Q = j4;
                     c2.R = j3;
-                    c2.T = eb7Var;
-                    c2.j = qn8Var;
-                    dda.B(accountInstance.a).q0(c2);
+                    c2.T = db7Var;
+                    c2.j = pn8Var;
+                    cda.B(accountInstance.a).q0(c2);
                     bw1Var.E4();
                     break;
                 }
@@ -245,7 +245,7 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
         }
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
         TLRPC.User user;
         if (!(view instanceof l22)) {
@@ -260,8 +260,8 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
         return true;
     }
 
-    @Override // gg9
-    public final void e(hg9 hg9Var) {
+    @Override // fg9
+    public final void e(gg9 gg9Var) {
         this.b.B0();
     }
 
@@ -288,19 +288,19 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
             k5 accountInstance = bw1Var.getAccountInstance();
             Editable editable2 = editable != null ? editable : null;
             long j3 = bw1Var.l6;
-            t87 t87Var = bw1Var.F5;
-            t87 t87Var2 = bw1Var.m4;
-            t87 t87Var3 = bw1Var.H5;
-            naa X6 = bw1Var.X6();
-            uq3 uq3Var = dda.J;
-            new Thread(new zaa(null, arrayList, j3, accountInstance, editable2, false, null, t87Var3, t87Var, t87Var2, z, i, i2, null, X6, j, z2, j2, null)).start();
+            s87 s87Var = bw1Var.F5;
+            s87 s87Var2 = bw1Var.m4;
+            s87 s87Var3 = bw1Var.H5;
+            maa X6 = bw1Var.X6();
+            uq3 uq3Var = cda.J;
+            new Thread(new yaa(null, arrayList, j3, accountInstance, editable2, false, null, s87Var3, s87Var, s87Var2, z, i, i2, null, X6, j, z2, j2, null)).start();
             bw1Var.E4();
         }
     }
 
-    @Override // b25
+    @Override // a25
     public final int g() {
-        return xtb.v0(xtb.d6, this.b.a);
+        return wtb.v0(wtb.d6, this.b.a);
     }
 
     @Override // m7
@@ -309,15 +309,15 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
     }
 
     @Override // km0
-    public final int l(stb stbVar, boolean z) {
+    public final int l(rtb rtbVar, boolean z) {
         byte b = this.a;
         w22 w22Var = this.b;
         switch (b) {
             case 4:
-                float f = gc6.e(262144) ? 0.85f : 0.76f;
-                int v0 = xtb.v0(z ? xtb.a7 : xtb.i5, stbVar);
-                int v02 = xtb.v0(xtb.d6, stbVar);
-                return w22Var.l3 ? lo2.f(0.75f, v02, w22Var.m3) : i0e.m(f, v0, v02);
+                float f = fc6.e(262144) ? 0.85f : 0.76f;
+                int v0 = wtb.v0(z ? wtb.a7 : wtb.i5, rtbVar);
+                int v02 = wtb.v0(wtb.d6, rtbVar);
+                return w22Var.l3 ? lo2.f(0.75f, v02, w22Var.m3) : h0e.m(f, v0, v02);
             case 5:
                 if (w22Var.l3) {
                     return 0;
@@ -355,29 +355,29 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
         }
     }
 
-    @Override // a25
+    @Override // z15
     public final void o(int i) {
         w22 w22Var = this.b;
-        e25 e25Var = w22Var.e;
-        s15 s15Var = w22Var.H4;
-        if (Build.VERSION.SDK_INT < 31 || s15Var == null || !e25.f().a) {
+        d25 d25Var = w22Var.e;
+        r15 r15Var = w22Var.H4;
+        if (Build.VERSION.SDK_INT < 31 || r15Var == null || !d25.f().a) {
             return;
         }
-        if (b0e.a(i, 4) || b0e.a(i, 2)) {
-            o25 e = e25Var.e();
+        if (a0e.a(i, 4) || a0e.a(i, 2)) {
+            n25 e = d25Var.e();
             e.b(0.0f, w22Var.d.getWidth(), w22Var.d.getHeight());
-            s15Var.g(e);
+            r15Var.g(e);
         }
-        s15Var.c = w22Var.L4;
-        s15Var.d = w22Var.d;
-        s15Var.f(!(e25Var.j > 0));
-        int i2 = e25Var.k;
-        int i3 = e25Var.l;
-        s15Var.t = i2;
-        s15Var.u = i3;
-        s15Var.h();
+        r15Var.c = w22Var.L4;
+        r15Var.d = w22Var.d;
+        r15Var.f(!(d25Var.j > 0));
+        int i2 = d25Var.k;
+        int i3 = d25Var.l;
+        r15Var.t = i2;
+        r15Var.u = i3;
+        r15Var.h();
         w22Var.M4++;
-        s15Var.e();
+        r15Var.e();
     }
 
     @Override // oj
@@ -424,7 +424,7 @@ public final /* synthetic */ class y02 implements md, gg9, cc9, km0, a25, b25, m
         }
     }
 
-    @Override // gg9
+    @Override // fg9
     public final void d() {
     }
 }

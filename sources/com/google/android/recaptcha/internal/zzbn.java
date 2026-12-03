@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzbn extends ulb implements av4 {
+final class zzbn extends tlb implements zu4 {
     Object zza;
     Object zzb;
     int zzc;
@@ -22,9 +22,9 @@ final class zzbn extends ulb implements av4 {
         return zzbnVar;
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzbn) create((zzhk) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzbn) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0049, code lost:
@@ -39,54 +39,54 @@ final class zzbn extends ulb implements av4 {
     public final Object invokeSuspend(Object obj) {
         zzhk zzhkVar;
         zzbo zzboVar;
-        xn7 xn7Var;
+        wn7 wn7Var;
         Object obj2;
         zzbp zzbpVar;
         zzhk zzhkVar2;
         int i = this.zzc;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         sz2 sz2Var = sz2.a;
         try {
             if (i == 0) {
-                k4f.b(obj);
+                j4f.b(obj);
                 zzhkVar = (zzhk) this.zze;
                 zzboVar = this.zzd;
-                xn7Var = zzboVar.zzf;
+                wn7Var = zzboVar.zzf;
                 this.zze = zzhkVar;
-                this.zza = xn7Var;
+                this.zza = wn7Var;
                 this.zzb = zzboVar;
                 this.zzc = 1;
-                zn7 zn7Var = (zn7) xn7Var;
-                Object d = zn7Var.d(this);
-                obj2 = zn7Var;
+                yn7 yn7Var = (yn7) wn7Var;
+                Object d = yn7Var.d(this);
+                obj2 = yn7Var;
             } else {
                 if (i != 1) {
                     if (i != 2) {
-                        k4f.b(obj);
-                        return gfcVar;
+                        j4f.b(obj);
+                        return ffcVar;
                     }
                     zzhkVar2 = (zzhk) this.zze;
-                    k4f.b(obj);
+                    j4f.b(obj);
                     this.zze = null;
                     this.zzc = 3;
-                    return ((zzhg) obj).zza(zzhkVar2, this) == sz2Var ? gfcVar : sz2Var;
+                    return ((zzhg) obj).zza(zzhkVar2, this) == sz2Var ? ffcVar : sz2Var;
                 }
                 zzboVar = (zzbo) this.zzb;
-                Object obj3 = (xn7) this.zza;
+                Object obj3 = (wn7) this.zza;
                 zzhk zzhkVar3 = (zzhk) this.zze;
-                k4f.b(obj);
+                j4f.b(obj);
                 zzhkVar = zzhkVar3;
                 obj2 = obj3;
             }
             zzbpVar = zzboVar.zzc;
-            if (!pv5.a(zzbpVar, zzbp.zza)) {
-                return gfcVar;
+            if (!ov5.a(zzbpVar, zzbp.zza)) {
+                return ffcVar;
             }
             zzboVar.zzc = zzbp.zzb;
-            ((zn7) obj2).f(null);
+            ((yn7) obj2).f(null);
             zzbo zzboVar2 = this.zzd;
-            zzboVar2.zza = g5e.a();
-            k1e.b(zzbo.zzb(zzboVar2).zzc(), new zzbm(zzhkVar, zzboVar2, null));
+            zzboVar2.zza = f5e.a();
+            j1e.b(zzbo.zzb(zzboVar2).zzc(), new zzbm(zzhkVar, zzboVar2, null));
             this.zze = zzhkVar;
             this.zza = null;
             this.zzb = null;
@@ -101,7 +101,7 @@ final class zzbn extends ulb implements av4 {
                 }
             }
         } finally {
-            ((zn7) obj2).f(null);
+            ((yn7) obj2).f(null);
         }
     }
 }

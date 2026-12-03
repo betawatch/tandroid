@@ -1,47 +1,37 @@
 // default package
 
-import android.view.WindowInsetsAnimation;
-import android.widget.FrameLayout;
+import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class n8d extends o8d {
-    public final WindowInsetsAnimation e;
+public abstract class n8d {
+    public final int a;
+    public float b;
+    public final Interpolator c;
+    public final short d;
 
-    public n8d(WindowInsetsAnimation windowInsetsAnimation) {
-        super(0, null, 0L);
-        this.e = windowInsetsAnimation;
+    /* JADX WARN: Type inference failed for: r1v1, types: [int, short] */
+    public n8d(int i, Interpolator interpolator, long j) {
+        this.a = i;
+        this.c = interpolator;
+        this.d = (int) j;
     }
 
-    public static fu5 e(WindowInsetsAnimation.Bounds bounds) {
-        return fu5.c(bounds.getUpperBound());
+    public long a() {
+        return this.d;
     }
 
-    public static fu5 f(WindowInsetsAnimation.Bounds bounds) {
-        return fu5.c(bounds.getLowerBound());
+    public float b() {
+        float f = this.b;
+        Interpolator interpolator = this.c;
+        return interpolator != null ? interpolator.getInterpolation(f) : f;
     }
 
-    public static void g(FrameLayout frameLayout, c8d c8dVar) {
-        frameLayout.setWindowInsetsAnimationCallback(new m8d(c8dVar));
+    public int c() {
+        return this.a;
     }
 
-    @Override // o8d
-    public final long a() {
-        return this.e.getDurationMillis();
-    }
-
-    @Override // o8d
-    public final float b() {
-        return this.e.getInterpolatedFraction();
-    }
-
-    @Override // o8d
-    public final int c() {
-        return this.e.getTypeMask();
-    }
-
-    @Override // o8d
-    public final void d(float f) {
-        this.e.setFraction(f);
+    public void d(float f) {
+        this.b = f;
     }
 }

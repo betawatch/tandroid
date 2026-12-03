@@ -6,7 +6,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ok implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,30 +24,30 @@ public final /* synthetic */ class ok implements Runnable {
         switch (b) {
             case 0:
                 try {
-                    int i = ygc.t0;
+                    int i = xgc.t0;
                     a.v();
                     byte b2 = 0;
-                    if (!ol.o2(false) && !mka.A) {
+                    if (!ol.o2(false) && !lka.A) {
                         String stringExtra = intent.getStringExtra("android.intent.extra.TEXT");
                         if (!TextUtils.isEmpty(stringExtra)) {
                             String stringExtra2 = intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_URI");
                             long parseLong = Long.parseLong(intent.getStringExtra("com.google.android.voicesearch.extra.RECIPIENT_CONTACT_CHAT_ID"));
-                            TLRPC.User X1 = zg7.s1(i).X1(Long.valueOf(parseLong));
-                            if (X1 == null && (X1 = pj7.a0(i).j0(parseLong)) != null) {
-                                zg7.s1(i).h4(X1, true, false);
+                            TLRPC.User X1 = yg7.s1(i).X1(Long.valueOf(parseLong));
+                            if (X1 == null && (X1 = oj7.a0(i).j0(parseLong)) != null) {
+                                yg7.s1(i).h4(X1, true, false);
                             }
                             if (X1 != null) {
                                 ix2.r(i);
                                 if (stringExtra2 != null) {
                                     Utilities.h.c(new nw2(stringExtra2, b2));
                                 }
-                                dda.B(i).q0(bda.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                                cda.B(i).q0(ada.b(stringExtra, X1.id, null, null, null, true, null, null, null, true, 0, 0, null, false));
                                 break;
                             }
                         }
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
                 break;

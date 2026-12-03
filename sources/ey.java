@@ -12,21 +12,21 @@ import android.view.Surface;
 import java.nio.ByteBuffer;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ey implements iq6 {
+public final class ey implements hq6 {
     public final MediaCodec a;
     public final hy b;
-    public final kq6 c;
-    public final gm6 d;
+    public final jq6 c;
+    public final fm6 d;
     public boolean e;
     public byte f = 0;
 
-    public ey(MediaCodec mediaCodec, HandlerThread handlerThread, kq6 kq6Var, gm6 gm6Var) {
+    public ey(MediaCodec mediaCodec, HandlerThread handlerThread, jq6 jq6Var, fm6 fm6Var) {
         this.a = mediaCodec;
         this.b = new hy(handlerThread);
-        this.c = kq6Var;
-        this.d = gm6Var;
+        this.c = jq6Var;
+        this.d = fm6Var;
     }
 
     public static String o(int i, String str) {
@@ -43,32 +43,32 @@ public final class ey implements iq6 {
         return sb.toString();
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void a(int i, f63 f63Var, long j, int i2) {
         this.c.a(i, f63Var, j, i2);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void b(int i, int i2, int i3, long j) {
         this.c.b(i, i2, i3, j);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void c(int i) {
         this.a.releaseOutputBuffer(i, false);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void d() {
         this.a.detachOutputSurface();
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void e(int i, long j) {
         this.a.releaseOutputBuffer(i, j);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final int f() {
         this.c.c();
         hy hyVar = this.b;
@@ -92,7 +92,7 @@ public final class ey implements iq6 {
         }
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void flush() {
         this.c.flush();
         this.a.flush();
@@ -100,13 +100,13 @@ public final class ey implements iq6 {
         synchronized (hyVar.a) {
             hyVar.l++;
             Handler handler = hyVar.c;
-            String str = hic.a;
+            String str = gic.a;
             handler.post(new c1(hyVar, (byte) 26));
         }
         this.a.start();
     }
 
-    @Override // iq6
+    @Override // hq6
     public final int g(MediaCodec.BufferInfo bufferInfo) {
         this.c.c();
         hy hyVar = this.b;
@@ -137,17 +137,17 @@ public final class ey implements iq6 {
         }
     }
 
-    @Override // iq6
+    @Override // hq6
     public final ByteBuffer getInputBuffer(int i) {
         return this.a.getInputBuffer(i);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final ByteBuffer getOutputBuffer(int i) {
         return this.a.getOutputBuffer(i);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final MediaFormat getOutputFormat() {
         MediaFormat mediaFormat;
         hy hyVar = this.b;
@@ -160,22 +160,22 @@ public final class ey implements iq6 {
         return mediaFormat;
     }
 
-    @Override // iq6
-    public final void h(gxb gxbVar) {
+    @Override // hq6
+    public final void h(fxb fxbVar) {
         hy hyVar = this.b;
         synchronized (hyVar.a) {
             hyVar.b();
             this.c.c();
-            gxbVar.run();
+            fxbVar.run();
         }
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void i(int i) {
         this.a.setVideoScalingMode(i);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final boolean j(zo3 zo3Var) {
         hy hyVar = this.b;
         synchronized (hyVar.a) {
@@ -184,31 +184,31 @@ public final class ey implements iq6 {
         return true;
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void k(Surface surface) {
         this.a.setOutputSurface(surface);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void l(ArrayList arrayList) {
         this.a.subscribeToVendorParameters(arrayList);
     }
 
-    @Override // iq6
-    public final void m(zq6 zq6Var, Handler handler) {
-        this.a.setOnFrameRenderedListener(new ay(this, zq6Var, (byte) 0), handler);
+    @Override // hq6
+    public final void m(yq6 yq6Var, Handler handler) {
+        this.a.setOnFrameRenderedListener(new ay(this, yq6Var, (byte) 0), handler);
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void n(ArrayList arrayList) {
         this.a.unsubscribeFromVendorParameters(arrayList);
     }
 
     public final void p(MediaFormat mediaFormat, Surface surface, MediaCrypto mediaCrypto, int i) {
-        gm6 gm6Var;
+        fm6 fm6Var;
         hy hyVar = this.b;
         HandlerThread handlerThread = hyVar.b;
-        w2f.p(hyVar.c == null);
+        v2f.p(hyVar.c == null);
         handlerThread.start();
         Handler handler = new Handler(handlerThread.getLooper());
         MediaCodec mediaCodec = this.a;
@@ -221,8 +221,8 @@ public final class ey implements iq6 {
         Trace.beginSection("startCodec");
         mediaCodec.start();
         Trace.endSection();
-        if (Build.VERSION.SDK_INT >= 35 && (gm6Var = this.d) != null) {
-            gm6Var.a(mediaCodec);
+        if (Build.VERSION.SDK_INT >= 35 && (fm6Var = this.d) != null) {
+            fm6Var.a(mediaCodec);
         }
         this.f = (byte) 1;
     }
@@ -239,14 +239,14 @@ public final class ey implements iq6 {
     
         if (r1 != null) goto L51;
      */
-    @Override // iq6
+    @Override // hq6
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void release() {
-        gm6 gm6Var;
-        gm6 gm6Var2;
-        gm6 gm6Var3;
+        fm6 fm6Var;
+        fm6 fm6Var2;
+        fm6 fm6Var3;
         try {
             if (this.f == 1) {
                 this.c.shutdown();
@@ -269,15 +269,15 @@ public final class ey implements iq6 {
                 if (i >= 30 && i < 33) {
                     this.a.stop();
                 }
-                if (i >= 35 && (gm6Var3 = this.d) != null) {
-                    gm6Var3.c(this.a);
+                if (i >= 35 && (fm6Var3 = this.d) != null) {
+                    fm6Var3.c(this.a);
                 }
                 this.a.release();
                 this.e = true;
             } catch (Throwable th) {
                 th = th;
                 if (Build.VERSION.SDK_INT >= 35) {
-                    gm6Var = this.d;
+                    fm6Var = this.d;
                 }
                 this.a.release();
                 this.e = true;
@@ -290,15 +290,15 @@ public final class ey implements iq6 {
                     if (i2 >= 30 && i2 < 33) {
                         this.a.stop();
                     }
-                    if (i2 >= 35 && (gm6Var2 = this.d) != null) {
-                        gm6Var2.c(this.a);
+                    if (i2 >= 35 && (fm6Var2 = this.d) != null) {
+                        fm6Var2.c(this.a);
                     }
                     this.a.release();
                     this.e = true;
                 } catch (Throwable th3) {
                     th = th3;
                     if (Build.VERSION.SDK_INT >= 35) {
-                        gm6Var = this.d;
+                        fm6Var = this.d;
                     }
                     this.a.release();
                     this.e = true;
@@ -309,7 +309,7 @@ public final class ey implements iq6 {
         }
     }
 
-    @Override // iq6
+    @Override // hq6
     public final void setParameters(Bundle bundle) {
         this.c.setParameters(bundle);
     }

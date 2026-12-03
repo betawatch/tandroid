@@ -5,7 +5,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.locks.LockSupport;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zc3 extends f74 implements Runnable {
     private static volatile Thread _thread;
@@ -27,13 +27,13 @@ public final class zc3 extends f74 implements Runnable {
     }
 
     @Override // f74, vf3
-    public final fr3 a(long j, lyb lybVar, jz2 jz2Var) {
+    public final fr3 a(long j, kyb kybVar, jz2 jz2Var) {
         long j2 = j > 0 ? j >= 9223372036854L ? Long.MAX_VALUE : 1000000 * j : 0L;
         if (j2 >= 4611686018427387903L) {
-            return mr7.a;
+            return lr7.a;
         }
         long nanoTime = System.nanoTime();
-        c74 c74Var = new c74(j2 + nanoTime, lybVar);
+        c74 c74Var = new c74(j2 + nanoTime, kybVar);
         p(nanoTime, c74Var);
         return c74Var;
     }
@@ -85,7 +85,7 @@ public final class zc3 extends f74 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         boolean n;
-        axb.a.set(this);
+        zwb.a.set(this);
         try {
             synchronized (this) {
                 int i = debugStatus;

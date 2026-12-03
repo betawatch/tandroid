@@ -9,9 +9,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k44 implements qic {
+public final /* synthetic */ class k44 implements pic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ l44 b;
 
@@ -31,7 +31,7 @@ public final /* synthetic */ class k44 implements qic {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r7v12, types: [java.lang.CharSequence] */
     /* JADX WARN: Type inference failed for: r7v16, types: [java.lang.CharSequence] */
-    @Override // qic
+    @Override // pic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -52,7 +52,7 @@ public final /* synthetic */ class k44 implements qic {
                 LongSparseArray longSparseArray2 = l44Var.w;
                 m44 m44Var = l44Var.x;
                 r44 r44Var = m44Var.R;
-                HashMap hashMap = hw6.d0(r44Var.d1).e0;
+                HashMap hashMap = gw6.d0(r44Var.d1).e0;
                 HashSet hashSet = new HashSet();
                 ArrayList arrayList2 = new ArrayList();
                 for (ArrayList arrayList3 : hashMap.values()) {
@@ -62,14 +62,14 @@ public final /* synthetic */ class k44 implements qic {
                         Object obj2 = arrayList3.get(i2);
                         i2++;
                         TLRPC.Document document = (TLRPC.Document) obj2;
-                        if (!hashSet.contains(Long.valueOf(document.id)) && t87.W3(document)) {
+                        if (!hashSet.contains(Long.valueOf(document.id)) && s87.W3(document)) {
                             hashSet.add(Long.valueOf(document.id));
                             arrayList2.add(document);
                             longSparseArray2.put(document.id, document);
                         }
                     }
                 }
-                ArrayList arrayList4 = hw6.d0(r44Var.d1).t0[0];
+                ArrayList arrayList4 = gw6.d0(r44Var.d1).t0[0];
                 int size2 = arrayList4.size();
                 int i3 = 0;
                 while (i3 < size2) {
@@ -77,7 +77,7 @@ public final /* synthetic */ class k44 implements qic {
                     i3++;
                     TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) obj3;
                     TLRPC.Document document2 = stickerSetCovered.cover;
-                    if (document2 != null && !hashSet.contains(Long.valueOf(document2.id)) && t87.W3(stickerSetCovered.cover)) {
+                    if (document2 != null && !hashSet.contains(Long.valueOf(document2.id)) && s87.W3(stickerSetCovered.cover)) {
                         hashSet.add(Long.valueOf(stickerSetCovered.cover.id));
                         arrayList2.add(stickerSetCovered.cover);
                         TLRPC.Document document3 = stickerSetCovered.cover;
@@ -92,7 +92,7 @@ public final /* synthetic */ class k44 implements qic {
                             i4++;
                             TLRPC.Document document5 = document4;
                             LongSparseArray longSparseArray3 = longSparseArray2;
-                            if (hashSet.contains(Long.valueOf(document5.id)) || !t87.W3(document5)) {
+                            if (hashSet.contains(Long.valueOf(document5.id)) || !s87.W3(document5)) {
                                 longSparseArray = longSparseArray3;
                             } else {
                                 hashSet.add(Long.valueOf(document5.id));
@@ -117,14 +117,14 @@ public final /* synthetic */ class k44 implements qic {
                 l44Var.a((Runnable) obj, false);
                 break;
             case 3:
-                hw6.d0(l44Var.x.R.d1).b2(false, l44Var.a, new ty1(l44Var, (Runnable) obj, (byte) 20));
+                gw6.d0(l44Var.x.R.d1).b2(false, l44Var.a, new ty1(l44Var, (Runnable) obj, (byte) 20));
                 break;
             case 4:
                 Runnable runnable2 = (Runnable) obj;
                 m44 m44Var2 = l44Var.x;
                 ArrayList arrayList6 = l44Var.s;
                 if (l44Var.a.length() <= 14) {
-                    HashMap hashMap2 = hw6.d0(m44Var2.R.d1).e0;
+                    HashMap hashMap2 = gw6.d0(m44Var2.R.d1).e0;
                     String str = l44Var.a;
                     int length = str.length();
                     int i5 = 0;
@@ -180,14 +180,14 @@ public final /* synthetic */ class k44 implements qic {
                 m44 m44Var3 = l44Var.x;
                 r44 r44Var2 = m44Var3.R;
                 int i8 = r44Var2.d1;
-                HashMap hashMap3 = hw6.d0(r44Var2.d1).e0;
+                HashMap hashMap3 = gw6.d0(r44Var2.d1).e0;
                 if (hashMap3 != null && !hashMap3.isEmpty() && l44Var.a.length() > 1) {
                     String[] G0 = ol.G0();
                     if (!Arrays.equals(r44Var2.X0, G0)) {
-                        hw6.d0(i8).O(G0, false);
+                        gw6.d0(i8).O(G0, false);
                     }
                     r44Var2.X0 = G0;
-                    hw6.d0(i8).W(r44Var2.X0, m44Var3.O, true, new bw2((Object) l44Var, (Object) hashMap3, (Object) runnable3, (byte) 10), false);
+                    gw6.d0(i8).W(r44Var2.X0, m44Var3.O, true, new bw2((Object) l44Var, (Object) hashMap3, (Object) runnable3, (byte) 10), false);
                     break;
                 } else {
                     runnable3.run();
@@ -201,9 +201,9 @@ public final /* synthetic */ class k44 implements qic {
                 ArrayList arrayList8 = l44Var.c;
                 m44 m44Var4 = l44Var.x;
                 r44 r44Var3 = m44Var4.R;
-                ArrayList t0 = hw6.d0(r44Var3.d1).t0(0);
+                ArrayList t0 = gw6.d0(r44Var3.d1).t0(0);
                 int i9 = r44Var3.d1;
-                zg7.s1(i9).w0(t0);
+                yg7.s1(i9).w0(t0);
                 int size5 = t0.size();
                 for (int i10 = 0; i10 < size5; i10++) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i10);
@@ -219,8 +219,8 @@ public final /* synthetic */ class k44 implements qic {
                         hashMap5.put(tL_messages_stickerSet, Integer.valueOf(z13));
                     }
                 }
-                ArrayList t02 = hw6.d0(i9).t0(3);
-                zg7.s1(i9).w0(t02);
+                ArrayList t02 = gw6.d0(i9).t0(3);
+                yg7.s1(i9).w0(t02);
                 int size6 = t02.size();
                 while (i < size6) {
                     TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = (TLRPC.TL_messages_stickerSet) t02.get(i);

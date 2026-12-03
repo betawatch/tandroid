@@ -5,27 +5,27 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.firebase.messaging.FirebaseMessagingRegistrar;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ed3 implements js2 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ t59 b;
+    public final /* synthetic */ s59 b;
 
-    public /* synthetic */ ed3(t59 t59Var, byte b) {
+    public /* synthetic */ ed3(s59 s59Var, byte b) {
         this.a = b;
-        this.b = t59Var;
+        this.b = s59Var;
     }
 
     @Override // js2
     public final Object X(rn2 rn2Var) {
         FirebaseMessaging lambda$getComponents$0;
         byte b = this.a;
-        t59 t59Var = this.b;
+        s59 s59Var = this.b;
         switch (b) {
             case 0:
-                return new gd3((Context) rn2Var.b(Context.class), ((cl4) rn2Var.b(cl4.class)).d(), rn2Var.H(kj5.class), rn2Var.e(mf3.class), (Executor) rn2Var.j(t59Var));
+                return new gd3((Context) rn2Var.b(Context.class), ((bl4) rn2Var.b(bl4.class)).d(), rn2Var.H(jj5.class), rn2Var.e(mf3.class), (Executor) rn2Var.j(s59Var));
             default:
-                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(t59Var, rn2Var);
+                lambda$getComponents$0 = FirebaseMessagingRegistrar.lambda$getComponents$0(s59Var, rn2Var);
                 return lambda$getComponents$0;
         }
     }

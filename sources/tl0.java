@@ -8,7 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.view.View;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class tl0 {
     public vq3 a;
@@ -31,19 +31,19 @@ public final class tl0 {
     public boolean t;
     public float u;
     public final Paint x;
-    public final stb y;
+    public final rtb y;
     public boolean l = true;
     public boolean p = true;
     public sl0 v = new sl0(this);
     public final Paint w = new Paint(2);
 
-    public tl0(View view, y81 y81Var, stb stbVar) {
+    public tl0(View view, y81 y81Var, rtb rtbVar) {
         Paint paint = new Paint();
         this.x = paint;
         this.b = true;
         this.c = view;
         this.d = y81Var;
-        this.y = stbVar;
+        this.y = rtbVar;
         paint.setColor(-16777216);
     }
 
@@ -79,9 +79,9 @@ public final class tl0 {
                 int i2 = (int) (measuredWidth / 15.0f);
                 Bitmap.Config config = Bitmap.Config.ARGB_8888;
                 bitmapArr2[i] = Bitmap.createBitmap(i2, (int) (M / 15.0f), config);
-                stb stbVar = this.y;
+                rtb rtbVar = this.y;
                 if (i == 1) {
-                    this.e[i].eraseColor(xtb.v0(xtb.d6, stbVar));
+                    this.e[i].eraseColor(wtb.v0(wtb.d6, rtbVar));
                 }
                 this.j[i] = new Canvas(this.e[i]);
                 if (i == 0) {
@@ -95,7 +95,7 @@ public final class tl0 {
                 View view = this.c;
                 Drawable background = view.getBackground();
                 if (background == null) {
-                    background = stbVar instanceof zv1 ? ((zv1) stbVar).l() : xtb.s0();
+                    background = rtbVar instanceof zv1 ? ((zv1) rtbVar).l() : wtb.s0();
                 }
                 view.setTag(67108867, Integer.valueOf(i));
                 if (i == 0) {
@@ -113,9 +113,9 @@ public final class tl0 {
                 this.j[i].restore();
                 Utilities.stackBlurBitmap(this.e[i], 15);
                 Paint paint = this.w;
-                paint.setAlpha(es7.d4);
+                paint.setAlpha(ds7.d4);
                 if (i == 1) {
-                    this.g[i].eraseColor(xtb.v0(xtb.d6, stbVar));
+                    this.g[i].eraseColor(wtb.v0(wtb.d6, rtbVar));
                 }
                 this.h[i].drawBitmap(this.e[i], 0.0f, 0.0f, paint);
             }

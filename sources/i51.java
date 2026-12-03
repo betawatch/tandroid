@@ -7,18 +7,18 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class i51 extends EditTextBoldCursor {
     public final sl N1;
     public int O1;
     public final tn P1;
-    public final /* synthetic */ stb Q1;
+    public final /* synthetic */ rtb Q1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public i51(Activity activity, stb stbVar) {
+    public i51(Activity activity, rtb rtbVar) {
         super(activity);
-        this.Q1 = stbVar;
+        this.Q1 = rtbVar;
         this.N1 = new sl(this);
         tn tnVar = new tn(false, true, true);
         this.P1 = tnVar;
@@ -31,7 +31,7 @@ public final class i51 extends EditTextBoldCursor {
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
-        int a = this.N1.a(xtb.v0(this.O1 < 0 ? xtb.p7 : xtb.P5, this.Q1), false);
+        int a = this.N1.a(wtb.v0(this.O1 < 0 ? wtb.p7 : wtb.P5, this.Q1), false);
         tn tnVar = this.P1;
         tnVar.u(a);
         tnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());

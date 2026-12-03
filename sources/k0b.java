@@ -2,44 +2,34 @@
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
-import android.widget.FrameLayout;
+import org.telegram.tgnet.tl.TL_stars;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class k0b extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ m0b b;
+    public final /* synthetic */ l0b a;
 
-    public /* synthetic */ k0b(m0b m0bVar, byte b) {
-        this.a = b;
-        this.b = m0bVar;
+    public k0b(l0b l0bVar) {
+        this.a = l0bVar;
     }
 
     @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
     public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        m0b m0bVar = this.b;
-        switch (b) {
-            case 0:
-                m0bVar.k0 = false;
-                break;
-            case 1:
-                m0bVar.k0 = false;
-                break;
-            case 2:
-                m0bVar.P.setVisibility(4);
-                break;
-            case 3:
-                m0bVar.z0 = m0bVar.y0;
-                m0bVar.d(m0bVar.b0);
-                break;
-            default:
-                m0bVar.A0 = 1.0f;
-                FrameLayout frameLayout = m0bVar.b;
-                frameLayout.setScaleX(1.0f);
-                frameLayout.setScaleY(m0bVar.A0);
-                m0bVar.invalidate();
-                break;
+        l0b l0bVar = this.a;
+        eoa eoaVar = l0bVar.p0;
+        l0bVar.z0 = l0bVar.y0;
+        l0bVar.d(l0bVar.b0);
+        TL_stars.starGiftAttributeModel[] stargiftattributemodelArr = l0bVar.e;
+        int i = 2 - l0bVar.y0;
+        stargiftattributemodelArr[i] = (TL_stars.starGiftAttributeModel) l0bVar.d0.f;
+        e5b.e1(l0bVar.d[i].getImageReceiver(), stargiftattributemodelArr[2 - l0bVar.y0].document, ds7.p2);
+        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) l0bVar.e0.f;
+        if (stargiftattributepattern != null) {
+            dm l = dm.l(xgc.t0, 7, stargiftattributepattern.document);
+            l.m = true;
+            l.u();
         }
+        ol.r(eoaVar);
+        ol.e3(eoaVar, 2500L);
     }
 }

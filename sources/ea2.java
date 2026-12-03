@@ -3,14 +3,14 @@
 import android.content.Context;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ea2 extends l73 {
     public final /* synthetic */ ha2 j2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ea2(ha2 ha2Var, Context context, stb stbVar, int i) {
-        super(i, stbVar, context);
+    public ea2(ha2 ha2Var, Context context, rtb rtbVar, int i) {
+        super(i, rtbVar, context);
         this.j2 = ha2Var;
     }
 

@@ -8,9 +8,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cq2 implements oic, lw7, pic {
+public final /* synthetic */ class cq2 implements nic, kw7, oic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ nq2 b;
 
@@ -19,14 +19,14 @@ public final /* synthetic */ class cq2 implements oic, lw7, pic {
         this.b = nq2Var;
     }
 
-    @Override // pic
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+    @Override // oic
+    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
         boolean z;
         long j;
         boolean z2;
         boolean z3;
         int i = nq2.L1;
-        Object obj = cecVar.H;
+        Object obj = becVar.H;
         boolean z4 = obj instanceof TLRPC.Chat;
         nq2 nq2Var = this.b;
         boolean z5 = true;
@@ -34,7 +34,7 @@ public final /* synthetic */ class cq2 implements oic, lw7, pic {
             if (obj instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) obj;
                 long j2 = user.id;
-                boolean v = mhc.v(user);
+                boolean v = lhc.v(user);
                 TLRPC.Chat chat = nq2Var.l1;
                 z = chat != null && ((user.bot && user.bot_can_edit) || ne2.y(27, chat));
                 j = j2;
@@ -53,8 +53,8 @@ public final /* synthetic */ class cq2 implements oic, lw7, pic {
         z3 = V;
         z2 = false;
         if (z) {
-            cy5 I = cy5.I(nq2Var.c, null, view);
-            I.b(R.drawable.msg_cancel, pf6.M0(2131751872, null), new dn1(nq2Var, z2, z3, j, (byte) 2), true);
+            by5 I = by5.I(nq2Var.c, null, view);
+            I.b(R.drawable.msg_cancel, of6.M0(2131751872, null), new dn1(nq2Var, z2, z3, j, (byte) 2), true);
             I.Z(nq2Var.q1.d.Z0(view, true));
             I.c0();
             return Boolean.valueOf(z5);
@@ -63,36 +63,36 @@ public final /* synthetic */ class cq2 implements oic, lw7, pic {
         return Boolean.valueOf(z5);
     }
 
-    @Override // oic
+    @Override // nic
     public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         long j;
         TLRPC.Chat chat;
         byte b = this.a;
         nq2 nq2Var = this.b;
-        cec cecVar = (cec) obj;
+        bec becVar = (bec) obj;
         View view = (View) obj2;
         switch (b) {
             case 0:
-                nq2Var.B0(cecVar);
+                nq2Var.B0(becVar);
                 break;
             case 1:
             default:
                 int i = nq2.L1;
-                nq2Var.y0(cecVar);
+                nq2Var.y0(becVar);
                 break;
             case 2:
                 int i2 = nq2.L1;
-                nq2Var.B0(cecVar);
+                nq2Var.B0(becVar);
                 break;
             case 3:
                 int i3 = nq2.L1;
                 e eVar = nq2Var.p1;
-                if (!nq2Var.y0(cecVar)) {
-                    int i4 = cecVar.d;
+                if (!nq2Var.y0(becVar)) {
+                    int i4 = becVar.d;
                     boolean z = false;
                     if (i4 != 101) {
                         if (i4 != 100) {
-                            Object obj3 = cecVar.H;
+                            Object obj3 = becVar.H;
                             if (obj3 instanceof TLRPC.Chat) {
                                 TLRPC.Chat chat2 = (TLRPC.Chat) obj3;
                                 z = ne2.V(chat2);
@@ -110,9 +110,9 @@ public final /* synthetic */ class cq2 implements oic, lw7, pic {
                                         break;
                                     }
                                 } else {
-                                    g06 g06Var = new g06(nq2Var.getContext(), chat, null, nq2Var.p1, nq2Var.H0);
-                                    g06Var.o1 = new b41((FrameLayout) nq2Var.b, nq2Var.H0);
-                                    g06Var.show();
+                                    f06 f06Var = new f06(nq2Var.getContext(), chat, null, nq2Var.p1, nq2Var.H0);
+                                    f06Var.o1 = new b41((FrameLayout) nq2Var.b, nq2Var.H0);
+                                    f06Var.show();
                                     break;
                                 }
                             } else {
@@ -135,10 +135,10 @@ public final /* synthetic */ class cq2 implements oic, lw7, pic {
                                     eVar.presentFragment(new bw1(bundle));
                                 } else if (ne2.a(chat)) {
                                     bw1 bw1Var2 = new bw1(bundle);
-                                    kr4.a(bw1Var2, oj7.a(j, zg7.s1(nq2Var.a).Y3.getLong(ny6.n(chat.id, "forumlasttopic"), 1L)));
+                                    jr4.a(bw1Var2, nj7.a(j, yg7.s1(nq2Var.a).Y3.getLong(my6.n(chat.id, "forumlasttopic"), 1L)));
                                     eVar.presentFragment(bw1Var2);
                                 } else {
-                                    eVar.presentFragment(new r5c(bundle));
+                                    eVar.presentFragment(new q5c(bundle));
                                 }
                                 nq2Var.dismiss();
                                 break;
@@ -150,12 +150,12 @@ public final /* synthetic */ class cq2 implements oic, lw7, pic {
                         }
                     } else {
                         nq2Var.m1 = !nq2Var.m1;
-                        zg7.s1(nq2Var.a).r5(nq2Var.k1, nq2Var.m1);
-                        if (!(view instanceof tqb)) {
+                        yg7.s1(nq2Var.a).r5(nq2Var.k1, nq2Var.m1);
+                        if (!(view instanceof sqb)) {
                             nq2Var.q1.d.g3.O(false);
                             break;
                         } else {
-                            ((tqb) view).getCheckBox().c(nq2Var.m1, true);
+                            ((sqb) view).getCheckBox().c(nq2Var.m1, true);
                             break;
                         }
                     }
@@ -164,15 +164,15 @@ public final /* synthetic */ class cq2 implements oic, lw7, pic {
         }
     }
 
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
-        b9d b9dVar = e9dVar.a;
-        fu5 f = b9dVar.f(527);
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
+        a9d a9dVar = d9dVar.a;
+        eu5 f = a9dVar.f(527);
         nq2 nq2Var = this.b;
         nq2Var.J1 = f;
-        nq2Var.K1 = b9dVar.f(519);
+        nq2Var.K1 = a9dVar.f(519);
         nq2Var.v1.j(ol.M(56.0f) + nq2Var.J1.b, nq2Var.J1.d, false);
         nq2Var.x1.invalidate();
-        return e9d.b;
+        return d9d.b;
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class du3 implements Comparable {
     public static final long b;
@@ -10,8 +10,8 @@ public final class du3 implements Comparable {
 
     static {
         int i = fu3.a;
-        b = mqe.a(4611686018427387903L);
-        c = mqe.a(-4611686018427387903L);
+        b = lqe.a(4611686018427387903L);
+        c = lqe.a(-4611686018427387903L);
     }
 
     public static final void a(StringBuilder sb, int i, int i2, int i3, String str, boolean z) {
@@ -22,7 +22,7 @@ public final class du3 implements Comparable {
             String valueOf = String.valueOf(i2);
             valueOf.getClass();
             if (i3 < 0) {
-                of6.i(jg4.n(i3, "Desired length ", " is less than zero."));
+                nf6.i(ig4.n(i3, "Desired length ", " is less than zero."));
                 return;
             }
             if (i3 <= valueOf.length()) {

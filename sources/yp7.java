@@ -2,30 +2,28 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class yp7 implements pb9, lw7 {
-    public final /* synthetic */ xq7 a;
+public final /* synthetic */ class yp7 implements View.OnClickListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ wq7 b;
 
-    public /* synthetic */ yp7(xq7 xq7Var) {
-        this.a = xq7Var;
+    public /* synthetic */ yp7(wq7 wq7Var, byte b) {
+        this.a = b;
+        this.b = wq7Var;
     }
 
-    @Override // pb9
-    public final void e() {
-        this.a.x1();
-    }
-
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
-        fu5 I0 = ol.I0(e9dVar, false);
-        int i = I0.d;
-        xq7 xq7Var = this.a;
-        xq7Var.H = i;
-        xq7Var.Q = e9dVar.a.f(8).d;
-        view.setPadding(I0.a, view.getPaddingTop(), I0.c, 0);
-        xq7Var.s1(false);
-        view.post(new aq7(xq7Var, (byte) 2));
-        return e9d.b;
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
+        byte b = this.a;
+        wq7 wq7Var = this.b;
+        switch (b) {
+            case 0:
+                wq7Var.g1();
+                break;
+            default:
+                wq7Var.finishPreviewFragment();
+                break;
+        }
     }
 }

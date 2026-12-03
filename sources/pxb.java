@@ -1,11 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class pxb {
-    public static final pxb a = new pxb();
+    public long a;
+    public final long b;
 
-    public static lxb a() {
-        return new lxb(System.currentTimeMillis());
+    public pxb(long j, long j2) {
+        this.a = j;
+        this.b = j2;
+    }
+
+    public final String toString() {
+        return "Entry{count=" + this.a + ", delta=" + this.b + '}';
     }
 }

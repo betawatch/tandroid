@@ -3,35 +3,35 @@
 import android.view.View;
 import android.view.animation.Interpolator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class cn0 implements ta4 {
+public final class cn0 implements sa4 {
     public final int a;
-    public final ta4 b;
+    public final sa4 b;
     public Interpolator c;
     public long d;
     public float e;
     public boolean f;
-    public ua4 h;
+    public ta4 h;
 
-    public cn0(int i, ta4 ta4Var, Interpolator interpolator, long j, boolean z) {
+    public cn0(int i, sa4 sa4Var, Interpolator interpolator, long j, boolean z) {
         this.a = i;
-        this.b = ta4Var;
+        this.b = sa4Var;
         this.c = interpolator;
         this.d = j;
         this.f = z;
         this.e = z ? 1.0f : 0.0f;
     }
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    @Override // sa4
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         if (this.e != f) {
             this.e = f;
             this.b.D(this.a, f, -1.0f, null);
         }
     }
 
-    @Override // ta4
+    @Override // sa4
     public final void G(float f, int i) {
         this.b.G(f, this.a);
     }
@@ -42,33 +42,33 @@ public final class cn0 implements ta4 {
         }
         this.f = z;
         float f = z ? 1.0f : 0.0f;
-        ua4 ua4Var = this.h;
+        ta4 ta4Var = this.h;
         if (z2) {
-            if (ua4Var == null) {
-                ua4 ua4Var2 = new ua4(0, this, this.c, this.d, this.e);
-                this.h = ua4Var2;
-                ua4Var = ua4Var2;
+            if (ta4Var == null) {
+                ta4 ta4Var2 = new ta4(0, this, this.c, this.d, this.e);
+                this.h = ta4Var2;
+                ta4Var = ta4Var2;
             }
-            ua4Var.a(f);
+            ta4Var.a(f);
             return;
         }
-        if (ua4Var != null) {
-            ua4Var.c(f);
+        if (ta4Var != null) {
+            ta4Var.c(f);
         }
         float f2 = this.e;
         if (f2 != f) {
             int i = this.a;
-            ta4 ta4Var = this.b;
+            sa4 sa4Var = this.b;
             if (f2 != f) {
                 this.e = f;
-                ta4Var.D(i, f, -1.0f, null);
+                sa4Var.D(i, f, -1.0f, null);
             }
-            ta4Var.G(f, i);
+            sa4Var.G(f, i);
         }
     }
 
-    public cn0(int i, ta4 ta4Var, j63 j63Var, long j) {
-        this(i, ta4Var, j63Var, j, false);
+    public cn0(int i, sa4 sa4Var, j63 j63Var, long j) {
+        this(i, sa4Var, j63Var, j, false);
     }
 
     public cn0(long j, View view, Interpolator interpolator) {

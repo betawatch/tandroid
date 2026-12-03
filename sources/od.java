@@ -6,20 +6,20 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class od extends Drawable implements ptb {
-    public final o79 a;
+public final class od extends Drawable implements otb {
+    public final n79 a;
     public final GradientDrawable b;
     public final int c;
     public final int d;
-    public final stb e;
+    public final rtb e;
 
-    public od(o79 o79Var, int i, int i2, int i3, stb stbVar) {
-        this.a = o79Var;
+    public od(n79 n79Var, int i, int i2, int i3, rtb rtbVar) {
+        this.a = n79Var;
         this.c = i2;
         this.d = i3;
-        this.e = stbVar;
+        this.e = rtbVar;
         GradientDrawable gradientDrawable = new GradientDrawable();
         this.b = gradientDrawable;
         gradientDrawable.setColor(i);
@@ -50,16 +50,16 @@ public final class od extends Drawable implements ptb {
         this.b.setColorFilter(colorFilter);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         int i = this.d;
         if (i >= 0) {
-            this.b.setColor(xtb.v0(i, this.e));
+            this.b.setColor(wtb.v0(i, this.e));
             invalidateSelf();
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

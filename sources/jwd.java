@@ -1,67 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.concurrent.Executor;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class jwd {
-    public boolean a(u2 u2Var, l2 l2Var, l2 l2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.b != l2Var) {
-                return false;
-            }
-            u2Var.b = l2Var2;
-            return true;
-        }
+public final class jwd implements Executor {
+    public static final jwd a;
+    public static final /* synthetic */ jwd[] b;
+
+    static {
+        jwd jwdVar = new jwd("INSTANCE", 0);
+        a = jwdVar;
+        b = new jwd[]{jwdVar};
     }
 
-    public boolean b(u2 u2Var, Object obj, Object obj2) {
-        synchronized (u2Var) {
-            if (u2Var.a != obj) {
-                return false;
-            }
-            u2Var.a = obj2;
-            return true;
-        }
+    public static jwd[] values() {
+        return (jwd[]) b.clone();
     }
 
-    public boolean c(u2 u2Var, t2 t2Var, t2 t2Var2) {
-        synchronized (u2Var) {
-            if (u2Var.c != t2Var) {
-                return false;
-            }
-            u2Var.c = t2Var2;
-            return true;
-        }
+    @Override // java.util.concurrent.Executor
+    public final void execute(Runnable runnable) {
+        runnable.run();
     }
 
-    public l2 d(u2 u2Var) {
-        l2 l2Var;
-        l2 l2Var2 = l2.d;
-        synchronized (u2Var) {
-            l2Var = u2Var.b;
-            if (l2Var != l2Var2) {
-                u2Var.b = l2Var2;
-            }
-        }
-        return l2Var;
-    }
-
-    public t2 e(u2 u2Var) {
-        t2 t2Var;
-        t2 t2Var2 = t2.c;
-        synchronized (u2Var) {
-            t2Var = u2Var.c;
-            if (t2Var != t2Var2) {
-                u2Var.c = t2Var2;
-            }
-        }
-        return t2Var;
-    }
-
-    public void f(t2 t2Var, t2 t2Var2) {
-        t2Var.b = t2Var2;
-    }
-
-    public void g(t2 t2Var, Thread thread) {
-        t2Var.a = thread;
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "MoreExecutors.directExecutor()";
     }
 }

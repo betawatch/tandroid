@@ -13,7 +13,7 @@ import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.PhotoViewer;
 import org.webrtc.MediaStreamTrack;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ev3 implements SensorEventListener {
     public byte E;
@@ -32,7 +32,7 @@ public final class ev3 implements SensorEventListener {
     public final PowerManager.WakeLock h;
     public boolean n;
     public boolean r;
-    public mlc s;
+    public llc s;
     public boolean w;
     public long x;
     public int y;
@@ -52,7 +52,7 @@ public final class ev3 implements SensorEventListener {
         this.f = defaultSensor2;
         if (defaultSensor == null || defaultSensor2 == null) {
             if (d21.a) {
-                ve4.b("gravity or linear sensor not found");
+                ue4.b("gravity or linear sensor not found");
             }
             this.d = sensorManager.getDefaultSensor(1);
             this.e = null;
@@ -63,11 +63,11 @@ public final class ev3 implements SensorEventListener {
     }
 
     public final void a() {
-        mlc mlcVar = this.s;
-        if (mlcVar == null) {
+        llc llcVar = this.s;
+        if (llcVar == null) {
             return;
         }
-        mlcVar.w0(this.r ? 0 : 3);
+        llcVar.w0(this.r ? 0 : 3);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -104,7 +104,7 @@ public final class ev3 implements SensorEventListener {
         float[] fArr3 = this.O;
         if (type == 8) {
             if (d21.a) {
-                ve4.b("proximity changed to " + sensorEvent.values[0] + " max value = " + sensorEvent.sensor.getMaximumRange());
+                ue4.b("proximity changed to " + sensorEvent.values[0] + " max value = " + sensorEvent.sensor.getMaximumRange());
             }
             float f = this.L;
             float f2 = sensorEvent.values[0];
@@ -253,7 +253,7 @@ public final class ev3 implements SensorEventListener {
                     }
                 }
             } catch (Exception e) {
-                ve4.g(e, b);
+                ue4.g(e, b);
             }
             if (!VoIPService.isAnyKindOfCallActive() && !PhotoViewer.r0().V0()) {
                 z = true;
@@ -262,13 +262,13 @@ public final class ev3 implements SensorEventListener {
                     if (wakeLock.isHeld()) {
                         if (z) {
                             if (d21.a) {
-                                ve4.b("wake lock acquiring");
+                                ue4.b("wake lock acquiring");
                             }
                             wakeLock.acquire();
                         }
                     } else if (!z) {
                         if (d21.a) {
-                            ve4.b("wake lock releasing");
+                            ue4.b("wake lock releasing");
                         }
                         wakeLock.release();
                     }

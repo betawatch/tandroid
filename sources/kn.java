@@ -18,13 +18,13 @@ import android.util.AttributeSet;
 import android.util.StateSet;
 import org.xmlpull.v1.XmlPullParserException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class kn extends Drawable implements Drawable.Callback {
     public static final /* synthetic */ int K = 0;
     public boolean E;
     public hn F;
-    public lxd G;
+    public kxd G;
     public boolean J;
     public hn a;
     public Rect b;
@@ -37,7 +37,7 @@ public final class kn extends Drawable implements Drawable.Callback {
     public long w;
     public vn x;
     public hn y;
-    public int e = es7.d4;
+    public int e = ds7.d4;
     public int h = -1;
     public int H = -1;
     public int I = -1;
@@ -74,7 +74,7 @@ public final class kn extends Drawable implements Drawable.Callback {
             throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": invalid animated-selector tag " + name);
         }
         kn knVar = new kn(null, null);
-        TypedArray d = l8f.d(resources2, theme, attributeSet, c79.a);
+        TypedArray d = k8f.d(resources2, theme, attributeSet, b79.a);
         int i = 1;
         knVar.setVisible(d.getBoolean(1, true), true);
         hn hnVar = knVar.F;
@@ -92,7 +92,7 @@ public final class kn extends Drawable implements Drawable.Callback {
             hnVar2.b = resources2;
             int i4 = resources2.getDisplayMetrics().densityDpi;
             if (i4 == 0) {
-                i4 = es7.p2;
+                i4 = ds7.p2;
             }
             int i5 = hnVar2.c;
             hnVar2.c = i4;
@@ -112,10 +112,10 @@ public final class kn extends Drawable implements Drawable.Callback {
             }
             if (next3 == i2 && depth <= depth2) {
                 if (xmlResourceParser.getName().equals("item")) {
-                    TypedArray d2 = l8f.d(resources2, theme, attributeSet, c79.b);
+                    TypedArray d2 = k8f.d(resources2, theme, attributeSet, b79.b);
                     int resourceId = d2.getResourceId(z ? 1 : 0, z ? 1 : 0);
                     int resourceId2 = d2.getResourceId(i, -1);
-                    Drawable g = resourceId2 > 0 ? gj9.d().g(context2, resourceId2) : null;
+                    Drawable g = resourceId2 > 0 ? fj9.d().g(context2, resourceId2) : null;
                     d2.recycle();
                     int attributeCount = attributeSet.getAttributeCount();
                     int[] iArr = new int[attributeCount];
@@ -140,7 +140,7 @@ public final class kn extends Drawable implements Drawable.Callback {
                             throw new XmlPullParserException(xmlResourceParser.getPositionDescription() + ": <item> tag requires a 'drawable' attribute or child tag defining a drawable");
                         }
                         if (xmlResourceParser.getName().equals("vector")) {
-                            g = new sjc();
+                            g = new rjc();
                             g.inflate(resources2, xmlResourceParser, attributeSet, theme);
                         } else {
                             g = jr2.a(resources, xmlResourceParser, attributeSet, theme);
@@ -154,11 +154,11 @@ public final class kn extends Drawable implements Drawable.Callback {
                     hnVar3.H[a] = trimStateSet;
                     hnVar3.J.c(a, Integer.valueOf(resourceId));
                 } else if (xmlResourceParser.getName().equals("transition")) {
-                    TypedArray d3 = l8f.d(resources2, theme, attributeSet, c79.c);
+                    TypedArray d3 = k8f.d(resources2, theme, attributeSet, b79.c);
                     int resourceId3 = d3.getResourceId(2, -1);
                     int resourceId4 = d3.getResourceId(1, -1);
                     int resourceId5 = d3.getResourceId(z ? 1 : 0, -1);
-                    Drawable g2 = resourceId5 > 0 ? gj9.d().g(context2, resourceId5) : null;
+                    Drawable g2 = resourceId5 > 0 ? fj9.d().g(context2, resourceId5) : null;
                     boolean z2 = d3.getBoolean(3, z);
                     d3.recycle();
                     if (g2 == null) {
@@ -227,14 +227,14 @@ public final class kn extends Drawable implements Drawable.Callback {
             long j = this.s;
             if (j != 0) {
                 if (j > uptimeMillis) {
-                    drawable2.setAlpha(((255 - (((int) ((j - uptimeMillis) * 255)) / this.a.y)) * this.e) / es7.d4);
+                    drawable2.setAlpha(((255 - (((int) ((j - uptimeMillis) * 255)) / this.a.y)) * this.e) / ds7.d4);
                     z2 = true;
                     drawable = this.d;
                     if (drawable == null) {
                         long j2 = this.w;
                         if (j2 != 0) {
                             if (j2 > uptimeMillis) {
-                                drawable.setAlpha(((((int) ((j2 - uptimeMillis) * 255)) / this.a.z) * this.e) / es7.d4);
+                                drawable.setAlpha(((((int) ((j2 - uptimeMillis) * 255)) / this.a.z) * this.e) / ds7.d4);
                                 if (z && z3) {
                                     scheduleSelf(this.r, uptimeMillis + 16);
                                     return;
@@ -297,7 +297,7 @@ public final class kn extends Drawable implements Drawable.Callback {
             hnVar.b = resources;
             int i3 = resources.getDisplayMetrics().densityDpi;
             if (i3 == 0) {
-                i3 = es7.p2;
+                i3 = ds7.p2;
             }
             int i4 = hnVar.c;
             hnVar.c = i3;
@@ -753,9 +753,9 @@ public final class kn extends Drawable implements Drawable.Callback {
     @Override // android.graphics.drawable.Drawable
     public final void jumpToCurrentState() {
         e();
-        lxd lxdVar = this.G;
-        if (lxdVar != null) {
-            lxdVar.d();
+        kxd kxdVar = this.G;
+        if (kxdVar != null) {
+            kxdVar.d();
             this.G = null;
             h(this.H);
             this.H = -1;
@@ -830,23 +830,23 @@ public final class kn extends Drawable implements Drawable.Callback {
     */
     public final boolean onStateChange(int[] iArr) {
         int i;
-        lxd gnVar;
+        kxd gnVar;
         hn hnVar = this.F;
         int f = hnVar.f(iArr);
         if (f < 0) {
             f = hnVar.f(StateSet.WILD_CARD);
         }
         if (f != this.h) {
-            lxd lxdVar = this.G;
-            if (lxdVar != null) {
+            kxd kxdVar = this.G;
+            if (kxdVar != null) {
                 if (f != this.H) {
-                    if (f == this.I && lxdVar.a()) {
-                        lxdVar.b();
+                    if (f == this.I && kxdVar.a()) {
+                        kxdVar.b();
                         this.H = this.I;
                         this.I = f;
                     } else {
                         i = this.H;
-                        lxdVar.d();
+                        kxdVar.d();
                     }
                 }
                 r2 = true;
@@ -997,10 +997,10 @@ public final class kn extends Drawable implements Drawable.Callback {
     @Override // android.graphics.drawable.Drawable
     public final boolean setVisible(boolean z, boolean z2) {
         boolean j = j(z, z2);
-        lxd lxdVar = this.G;
-        if (lxdVar != null && (j || z2)) {
+        kxd kxdVar = this.G;
+        if (kxdVar != null && (j || z2)) {
             if (z) {
-                lxdVar.c();
+                kxdVar.c();
                 return j;
             }
             jumpToCurrentState();

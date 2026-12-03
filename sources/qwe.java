@@ -1,67 +1,12 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class qwe {
-    public static int a(int i, int i2) {
-        long j = i + i2;
-        int i3 = (int) j;
-        if (j == ((long) i3)) {
-            return i3;
-        }
-        throw new ArithmeticException("overflow: checkedAdd(" + i + ", " + i2 + ")");
-    }
-
-    public static int b(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
-        if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
-        }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
-        }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (bv5.a[roundingMode.ordinal()]) {
-            case 1:
-                wze.b(i4 == 0);
-                return i3;
-            case 2:
-                return i3;
-            case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                if (i5 <= 0) {
-                    return i3;
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
-            default:
-                v95.g();
-                return 0;
-        }
-        return i3 + i5;
+    public static wy2 a(wy2 wy2Var) {
+        wy2 intercepted;
+        wy2Var.getClass();
+        xy2 xy2Var = wy2Var instanceof xy2 ? (xy2) wy2Var : null;
+        return (xy2Var == null || (intercepted = xy2Var.intercepted()) == null) ? wy2Var : intercepted;
     }
 }

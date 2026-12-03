@@ -2,43 +2,41 @@
 
 import android.content.Context;
 import android.view.View;
-import java.util.ArrayList;
-import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class pw4 extends View {
-    public int a;
-    public final /* synthetic */ sw4 b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class pw4 extends af0 {
+    public final /* synthetic */ byte H;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pw4(sw4 sw4Var, Context context) {
+    public /* synthetic */ pw4(Context context, byte b) {
         super(context);
-        this.b = sw4Var;
+        this.H = b;
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        int i3;
-        sw4 sw4Var = this.b;
-        xr0 xr0Var = sw4Var.e;
-        ArrayList arrayList = sw4Var.c0;
-        int size = View.MeasureSpec.getSize(i);
-        int i4 = this.a;
-        if (i4 != -1) {
-            setMeasuredDimension(size, i4);
-            return;
+        switch (this.H) {
+            case 0:
+                int size = View.MeasureSpec.getSize(i);
+                setMeasuredDimension(size, size);
+                break;
+            default:
+                super.onMeasure(i, i2);
+                break;
         }
-        if (sw4Var.f0 == sw4.m0) {
-            i3 = arrayList.size();
-        } else {
-            List list = sw4Var.g0;
-            if (list != null) {
-                i3 = (sw4Var.e0 ? arrayList.size() : 0) + list.size() + (sw4Var.d0 ? 1 : 0);
-            } else {
-                i3 = 0;
-            }
+    }
+
+    @Override // android.view.View
+    public final void setAlpha(float f) {
+        switch (this.H) {
+            case 1:
+                super.setAlpha(f);
+                setVisibility(f > 0.0f ? 0 : 4);
+                break;
+            default:
+                super.setAlpha(f);
+                break;
         }
-        setMeasuredDimension(size, Math.max(0, (ol.q.y - ol.M(62.0f)) - (((int) (((int) (size / xr0Var.J)) * sw4Var.P)) * ((int) Math.ceil(i3 / xr0Var.J)))));
     }
 }

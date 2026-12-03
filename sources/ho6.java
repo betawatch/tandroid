@@ -1,20 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ho6 {
-    public static go6 a(Object obj, Object obj2) {
-        go6 go6Var = (go6) obj;
-        go6 go6Var2 = (go6) obj2;
-        if (!go6Var2.isEmpty()) {
-            if (!go6Var.a) {
-                go6Var = go6Var.c();
-            }
-            go6Var.b();
-            if (!go6Var2.isEmpty()) {
-                go6Var.putAll(go6Var2);
-            }
+public abstract class ho6 {
+    public static final go6 a;
+    public static final go6 b;
+
+    static {
+        x19 x19Var = x19.c;
+        go6 go6Var = null;
+        try {
+            go6Var = (go6) Class.forName("androidx.datastore.preferences.protobuf.MapFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        return go6Var;
+        a = go6Var;
+        b = new go6();
     }
 }

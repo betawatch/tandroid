@@ -22,24 +22,24 @@ import android.view.textclassifier.TextClassifier;
 import android.widget.EditText;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tp extends EditText implements dx7, yyb {
-    public final jx4 a;
+public final class tp extends EditText implements cx7, xyb {
+    public final ix4 a;
     public final br b;
     public final tq c;
-    public final tsb d;
-    public final n17 e;
+    public final ssb d;
+    public final m17 e;
     public sp f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public tp(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.editTextStyle);
-        wyb.a(context);
-        zwb.a(getContext(), this);
-        jx4 jx4Var = new jx4(this);
-        this.a = jx4Var;
-        jx4Var.h(attributeSet, R.attr.editTextStyle);
+        vyb.a(context);
+        ywb.a(getContext(), this);
+        ix4 ix4Var = new ix4(this);
+        this.a = ix4Var;
+        ix4Var.h(attributeSet, R.attr.editTextStyle);
         br brVar = new br(this);
         this.b = brVar;
         brVar.f(attributeSet, R.attr.editTextStyle);
@@ -47,10 +47,10 @@ public final class tp extends EditText implements dx7, yyb {
         tq tqVar = new tq();
         tqVar.a = this;
         this.c = tqVar;
-        this.d = new tsb();
-        n17 n17Var = new n17(this, (byte) 4);
-        this.e = n17Var;
-        n17Var.G(attributeSet, R.attr.editTextStyle);
+        this.d = new ssb();
+        m17 m17Var = new m17(this, (byte) 4);
+        this.e = m17Var;
+        m17Var.G(attributeSet, R.attr.editTextStyle);
         KeyListener keyListener = getKeyListener();
         if (keyListener instanceof NumberKeyListener) {
             return;
@@ -59,7 +59,7 @@ public final class tp extends EditText implements dx7, yyb {
         boolean isClickable = isClickable();
         boolean isLongClickable = isLongClickable();
         int inputType = getInputType();
-        KeyListener F = n17Var.F(keyListener);
+        KeyListener F = m17Var.F(keyListener);
         if (F != keyListener) {
             super.setKeyListener(F);
             setRawInputType(inputType);
@@ -79,18 +79,18 @@ public final class tp extends EditText implements dx7, yyb {
         return spVar2;
     }
 
-    @Override // dx7
+    @Override // cx7
     public final yx2 a(yx2 yx2Var) {
         this.d.getClass();
-        return tsb.a(this, yx2Var);
+        return ssb.a(this, yx2Var);
     }
 
     @Override // android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.b();
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.b();
         }
         br brVar = this.b;
         if (brVar != null) {
@@ -100,21 +100,21 @@ public final class tp extends EditText implements dx7, yyb {
 
     @Override // android.widget.TextView
     public ActionMode.Callback getCustomSelectionActionModeCallback() {
-        return y6f.d(super.getCustomSelectionActionModeCallback());
+        return x6f.d(super.getCustomSelectionActionModeCallback());
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            return jx4Var.f();
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            return ix4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            return jx4Var.g();
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            return ix4Var.g();
         }
         return null;
     }
@@ -148,10 +148,10 @@ public final class tp extends EditText implements dx7, yyb {
         InputConnection onCreateInputConnection = super.onCreateInputConnection(editorInfo);
         this.b.getClass();
         br.h(editorInfo, onCreateInputConnection, this);
-        vxd.a(editorInfo, onCreateInputConnection, this);
-        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = knc.g(this)) != null) {
+        uxd.a(editorInfo, onCreateInputConnection, this);
+        if (onCreateInputConnection != null && Build.VERSION.SDK_INT <= 30 && (g = jnc.g(this)) != null) {
             ww3.b(editorInfo, g);
-            onCreateInputConnection = pwe.a(onCreateInputConnection, editorInfo, new o35((Object) this, (byte) 12));
+            onCreateInputConnection = owe.a(onCreateInputConnection, editorInfo, new n35((Object) this, (byte) 12));
         }
         return this.e.H(onCreateInputConnection, editorInfo);
     }
@@ -161,7 +161,7 @@ public final class tp extends EditText implements dx7, yyb {
         Activity activity;
         int i = Build.VERSION.SDK_INT;
         boolean z = false;
-        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && knc.g(this) != null) {
+        if (i < 31 && i >= 24 && dragEvent.getLocalState() == null && jnc.g(this) != null) {
             Context context = getContext();
             while (true) {
                 if (!(context instanceof ContextWrapper)) {
@@ -190,7 +190,7 @@ public final class tp extends EditText implements dx7, yyb {
     public final boolean onTextContextMenuItem(int i) {
         ux2 ux2Var;
         int i2 = Build.VERSION.SDK_INT;
-        if (i2 >= 31 || knc.g(this) == null || !(i == 16908322 || i == 16908337)) {
+        if (i2 >= 31 || jnc.g(this) == null || !(i == 16908322 || i == 16908337)) {
             return super.onTextContextMenuItem(i);
         }
         ClipboardManager clipboardManager = (ClipboardManager) getContext().getSystemService("clipboard");
@@ -205,7 +205,7 @@ public final class tp extends EditText implements dx7, yyb {
                 ux2Var = vx2Var;
             }
             ux2Var.d(i == 16908322 ? 0 : 1);
-            knc.j(this, ux2Var.build());
+            jnc.j(this, ux2Var.build());
         }
         return true;
     }
@@ -213,18 +213,18 @@ public final class tp extends EditText implements dx7, yyb {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.i();
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.j(i);
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.j(i);
         }
     }
 
@@ -248,7 +248,7 @@ public final class tp extends EditText implements dx7, yyb {
 
     @Override // android.widget.TextView
     public void setCustomSelectionActionModeCallback(ActionMode.Callback callback) {
-        super.setCustomSelectionActionModeCallback(y6f.e(callback, this));
+        super.setCustomSelectionActionModeCallback(x6f.e(callback, this));
     }
 
     public void setEmojiCompatEnabled(boolean z) {
@@ -261,27 +261,27 @@ public final class tp extends EditText implements dx7, yyb {
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.p(colorStateList);
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        jx4 jx4Var = this.a;
-        if (jx4Var != null) {
-            jx4Var.q(mode);
+        ix4 ix4Var = this.a;
+        if (ix4Var != null) {
+            ix4Var.q(mode);
         }
     }
 
-    @Override // yyb
+    @Override // xyb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         br brVar = this.b;
         brVar.l(colorStateList);
         brVar.b();
     }
 
-    @Override // yyb
+    @Override // xyb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         br brVar = this.b;
         brVar.m(mode);

@@ -3,7 +3,7 @@
 import android.animation.ValueAnimator;
 import java.net.URL;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class se1 {
     public int a;
@@ -16,9 +16,9 @@ public final class se1 {
         this.b = j;
     }
 
-    public final void a(jl0 jl0Var, jk9 jk9Var) {
+    public final void a(jl0 jl0Var, ik9 ik9Var) {
         int i;
-        int b = l4f.b(jl0Var);
+        int b = k4f.b(jl0Var);
         long j = jl0Var != null ? jl0Var.a : Long.MIN_VALUE;
         boolean z = j == this.b && this.a >= 0;
         this.b = j;
@@ -29,11 +29,11 @@ public final class se1 {
         }
         if (!z || (i = this.a) == b) {
             this.a = b;
-            jk9Var.d(b);
+            ik9Var.d(b);
             return;
         }
         ValueAnimator ofInt = ValueAnimator.ofInt(i, b);
-        ofInt.addUpdateListener(new sk(this, jk9Var, (byte) 26));
+        ofInt.addUpdateListener(new sk(this, ik9Var, (byte) 26));
         ofInt.setInterpolator(j63.f);
         ofInt.setDuration(200L);
         this.c = ofInt;
@@ -50,7 +50,7 @@ public final class se1 {
     public final synchronized boolean c() {
         boolean z;
         if (this.a != 0) {
-            ((uic) this.c).a.getClass();
+            ((tic) this.c).a.getClass();
             z = System.currentTimeMillis() > this.b;
         }
         return z;
@@ -67,7 +67,7 @@ public final class se1 {
         }
         this.a++;
         long b = b(i);
-        ((uic) this.c).a.getClass();
+        ((tic) this.c).a.getClass();
         this.b = System.currentTimeMillis() + b;
     }
 }

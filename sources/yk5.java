@@ -1,42 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class yk5 implements Comparable {
-    public final String a;
-    public final xk5 b;
+public final class yk5 {
+    public final long a;
+    public final boolean b;
     public final long c;
-    public final int d;
-    public final long e;
-    public final it3 f;
-    public final String h;
-    public final String n;
-    public final long r;
-    public final long s;
-    public final boolean w;
+    public final long d;
+    public final boolean e;
 
-    public yk5(String str, xk5 xk5Var, long j, int i, long j2, it3 it3Var, String str2, String str3, long j3, long j4, boolean z) {
-        this.a = str;
-        this.b = xk5Var;
-        this.c = j;
-        this.d = i;
-        this.e = j2;
-        this.f = it3Var;
-        this.h = str2;
-        this.n = str3;
-        this.r = j3;
-        this.s = j4;
-        this.w = z;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        Long l = (Long) obj;
-        long longValue = l.longValue();
-        long j = this.e;
-        if (j > longValue) {
-            return 1;
-        }
-        return j < l.longValue() ? -1 : 0;
+    public yk5(long j, boolean z, long j2, long j3, boolean z2) {
+        this.a = j;
+        this.b = z;
+        this.c = j2;
+        this.d = j3;
+        this.e = z2;
     }
 }

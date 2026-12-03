@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class uj3 extends fd9 {
+public final class uj3 extends ed9 {
     public boolean a;
     public final /* synthetic */ ql3 b;
     public final /* synthetic */ kl3 c;
@@ -22,7 +22,7 @@ public final class uj3 extends fd9 {
         this.c = kl3Var;
     }
 
-    @Override // fd9
+    @Override // ed9
     public final void a(RecyclerView recyclerView, int i) {
         boolean z;
         rl3 rl3Var = this.d;
@@ -69,7 +69,7 @@ public final class uj3 extends fd9 {
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r10v4, types: [boolean] */
-    @Override // fd9
+    @Override // ed9
     public final void b(RecyclerView recyclerView, int i, int i2) {
         us3 us3Var;
         nl3 nl3Var;
@@ -87,14 +87,14 @@ public final class uj3 extends fd9 {
         if (!arrayList2.isEmpty()) {
             int size = arrayList2.size();
             for (int i4 = 0; i4 < size; i4++) {
-                View view = ((pd9) arrayList2.get(i4)).a;
+                View view = ((od9) arrayList2.get(i4)).a;
                 view.setTranslationY(view.getTranslationY() + i3);
             }
         }
         if (!arrayList.isEmpty()) {
             int size2 = arrayList.size();
             for (int i5 = 0; i5 < size2; i5++) {
-                View view2 = ((pd9) arrayList.get(i5)).a;
+                View view2 = ((od9) arrayList.get(i5)).a;
                 view2.setTranslationY(view2.getTranslationY() + i3);
             }
         }
@@ -119,7 +119,7 @@ public final class uj3 extends fd9 {
             view3.invalidate();
         }
         if (rl3Var.T0 != 10 && this.a && recyclerView.getChildCount() > 0 && i7 != -1) {
-            pd9 L = recyclerView.L(i7);
+            od9 L = recyclerView.L(i7);
             if (!rl3Var.y3() || (L != null && L.b() >= 0)) {
                 int top = L != null ? L.a.getTop() : 0;
                 int i9 = rl3Var.a2;

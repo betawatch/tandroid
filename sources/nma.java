@@ -1,90 +1,60 @@
 // default package
 
-import android.content.Context;
-import android.text.TextUtils;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class nma extends a2a {
-    public final /* synthetic */ uoa J;
+public final class nma extends kp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ ViewGroup e;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nma(uoa uoaVar, Context context, e eVar, int i, long j, stb stbVar) {
-        super(context, eVar, i, j, stbVar);
-        this.J = uoaVar;
+    public /* synthetic */ nma(ViewGroup viewGroup, Object obj, byte b) {
+        this.c = b;
+        this.e = viewGroup;
+        this.d = obj;
     }
 
-    @Override // a2a
-    public final void b(boolean z) {
-        qma qmaVar = this.J.L0;
-        qmaVar.setAlpha(1.0f - this.F);
-        qmaVar.setPivotX(qmaVar.getWidth() / 2.0f);
-        qmaVar.setScaleX(((1.0f - this.F) * 0.2f) + 0.8f);
-        qmaVar.setPivotY(ol.M(48.0f));
-        qmaVar.setScaleY(((1.0f - this.F) * 0.2f) + 0.8f);
-    }
-
-    @Override // a2a
-    public final boolean f(fa9 fa9Var) {
-        bna bnaVar;
-        uoa uoaVar = this.J;
-        r7 r7Var = uoaVar.q0;
-        if (r7Var == null) {
-            return false;
-        }
-        uoaVar.Z0 = fa9Var;
-        String obj = r7Var.getSearchField().getText().toString();
-        uoaVar.X0 = (obj.length() == 0 && uoaVar.Z0 == null) ? false : true;
-        uoaVar.z1(false);
-        int i = uoaVar.n0[0].F;
-        if (i == 11) {
-            goa goaVar = uoaVar.V;
-            if (goaVar != null) {
-                goaVar.E(uoaVar.Z0, obj);
-            }
-            ol.u1(r7Var.getSearchField());
-            return true;
-        }
-        if (i == 12 && (bnaVar = uoaVar.W) != null) {
-            iw1 iw1Var = bnaVar.a;
-            zs1 zs1Var = iw1Var.D1;
-            if (zs1Var != null) {
-                zs1Var.e(fa9Var, true);
-            }
-            boolean z = (TextUtils.isEmpty(iw1Var.I3) && iw1Var.F3 == null) ? false : true;
-            iw1Var.H3 = z;
-            iw1Var.r0 = z;
-            iw1Var.Pc(false);
-            iw1Var.qd();
-        }
-        return true;
-    }
-
-    @Override // a2a
-    public final void h(boolean z) {
-        super.h(z);
-        uoa uoaVar = this.J;
-        nma nmaVar = uoaVar.M0;
-        g(uoaVar.Y0 && (uoaVar.getSelectedTab() == 11 || uoaVar.getSelectedTab() == 12) && nmaVar.a());
-        r7 r7Var = uoaVar.p0;
-        if (r7Var != null) {
-            int i = (a() && uoaVar.y1.getUserConfig().p()) ? R.drawable.navbar_search_tag : R.drawable.outline_header_search;
-            o79 o79Var = r7Var.y;
-            if (o79Var != null && r7Var.E != i) {
-                if (z) {
-                    r7Var.E = i;
-                    ol.M3(o79Var, i);
-                } else {
-                    r7Var.E = i;
-                    o79Var.setImageResource(i);
+    @Override // kp
+    public final int i(int i) {
+        int i2;
+        int i3;
+        byte b = this.c;
+        ViewGroup viewGroup = this.e;
+        Object obj = this.d;
+        switch (b) {
+            case 0:
+                nna nnaVar = (nna) obj;
+                rc9 adapter = nnaVar.n.getAdapter();
+                toa toaVar = (toa) viewGroup;
+                noa noaVar = toaVar.L;
+                if (adapter == noaVar) {
+                    if (noaVar.d(i) == 2) {
+                        return nnaVar.r.J;
+                    }
+                    return 1;
                 }
-            }
-        }
-        r7 r7Var2 = uoaVar.q0;
-        if (r7Var2 != null) {
-            r7Var2.setSearchFieldHint(pf6.M0((nmaVar != null && nmaVar.a() && uoaVar.getSelectedTab() == 11) ? 2131745583 : 2131745551, null));
+                if (toaVar.y1(adapter) == -1) {
+                    return 1;
+                }
+                ((qoa) adapter).getClass();
+                return 1;
+            case 1:
+                nfc nfcVar = (nfc) obj;
+                kfc kfcVar = ((pfc) viewGroup).g3;
+                if (kfcVar == null) {
+                    return nfcVar.J;
+                }
+                bec G = kfcVar.G(i);
+                return (G == null || (i2 = G.v) == -1) ? nfcVar.J : i2;
+            default:
+                nfc nfcVar2 = (nfc) obj;
+                kfc kfcVar2 = ((pfc) viewGroup).g3;
+                if (kfcVar2 == null) {
+                    return nfcVar2.J;
+                }
+                bec G2 = kfcVar2.G(i);
+                return (G2 == null || (i3 = G2.v) == -1) ? nfcVar2.J : i3;
         }
     }
 }

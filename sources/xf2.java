@@ -10,7 +10,7 @@ import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class xf2 implements q22 {
     public final /* synthetic */ eg2 a;
@@ -43,17 +43,17 @@ public final class xf2 implements q22 {
             if (selectedPhotos.isEmpty()) {
                 return;
             }
-            ls6 ls6Var = (ls6) selectedPhotos.values().iterator().next();
-            String str = ls6Var.h;
+            ks6 ks6Var = (ks6) selectedPhotos.values().iterator().next();
+            String str = ks6Var.h;
             if (str == null) {
-                str = ls6Var.I;
+                str = ks6Var.I;
             }
             if (str != null) {
-                File file = new File(qe4.A(4), Utilities.b.nextInt() + ".jpg");
+                File file = new File(pe4.A(4), Utilities.b.nextInt() + ".jpg");
                 Point c1 = ol.c1();
-                Bitmap H = cr5.H(str, null, (float) c1.x, (float) c1.y, true);
+                Bitmap H = br5.H(str, null, (float) c1.x, (float) c1.y, true);
                 H.compress(Bitmap.CompressFormat.JPEG, 87, new FileOutputStream(file));
-                uf2 uf2Var = new uf2(new p2d(file, file, ""), H, false, (byte) 2);
+                uf2 uf2Var = new uf2(new o2d(file, file, ""), H, false, (byte) 2);
                 uf2Var.X1 = eg2Var.U1;
                 uf2Var.H1 = false;
                 uf2Var.G1 = false;
@@ -63,7 +63,7 @@ public final class xf2 implements q22 {
                 eg2Var.L0(uf2Var);
             }
         } catch (Throwable th) {
-            ve4.g(th, true);
+            ue4.g(th, true);
         }
     }
 

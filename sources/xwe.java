@@ -1,43 +1,42 @@
 // default package
 
-import java.nio.ByteBuffer;
+import java.util.AbstractCollection;
+import java.util.Iterator;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class xwe {
-    public static void a(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 1.073741824E9d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & es7.d4));
+    public static Object a(AbstractCollection abstractCollection, String str) {
+        Iterator it = abstractCollection.iterator();
+        return it.hasNext() ? it.next() : str;
     }
 
-    public static void b(ByteBuffer byteBuffer, double d) {
-        int i = (int) (d * 65536.0d);
-        byteBuffer.put((byte) (((-16777216) & i) >> 24));
-        byteBuffer.put((byte) ((16711680 & i) >> 16));
-        byteBuffer.put((byte) ((65280 & i) >> 8));
-        byteBuffer.put((byte) (i & es7.d4));
+    public static Object b(Iterable iterable) {
+        Object next;
+        if (!(iterable instanceof List)) {
+            Iterator it = iterable.iterator();
+            do {
+                next = it.next();
+            } while (it.hasNext());
+            return next;
+        }
+        List list = (List) iterable;
+        if (!list.isEmpty()) {
+            return cq1.m(1, list);
+        }
+        u95.m();
+        return null;
     }
 
-    public static void c(ByteBuffer byteBuffer, double d) {
-        short s = (short) (d * 256.0d);
-        byteBuffer.put((byte) ((65280 & s) >> 8));
-        byteBuffer.put((byte) (s & 255));
-    }
-
-    public static void d(int i, ByteBuffer byteBuffer) {
-        f((65535 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & es7.d4));
-    }
-
-    public static void e(int i, ByteBuffer byteBuffer) {
-        d((16777215 & i) >> 8, byteBuffer);
-        byteBuffer.put((byte) (i & es7.d4));
-    }
-
-    public static void f(int i, ByteBuffer byteBuffer) {
-        byteBuffer.put((byte) (i & es7.d4));
+    public static void c(List list, uo8 uo8Var, int i, int i2) {
+        for (int size = list.size() - 1; size > i2; size--) {
+            if (uo8Var.apply(list.get(size))) {
+                list.remove(size);
+            }
+        }
+        for (int i3 = i2 - 1; i3 >= i; i3--) {
+            list.remove(i3);
+        }
     }
 }

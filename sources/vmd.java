@@ -1,178 +1,80 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.os.IBinder;
-import android.os.IInterface;
 import android.os.Parcel;
-import android.os.RemoteException;
-import android.util.Log;
-import com.google.android.gms.vision.face.internal.client.FaceParcel;
-import com.google.android.gms.vision.face.internal.client.LandmarkParcel;
-import java.nio.ByteBuffer;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vmd extends yz6 {
-    public final /* synthetic */ byte r = 0;
-    public final c4 s;
+public final class vmd extends c4 {
+    public static final Parcelable.Creator<vmd> CREATOR = new erf(13);
+    public int a;
+    public final boolean b;
+    public final String c;
+    public final String d;
+    public final byte[] e;
+    public final boolean f;
 
-    public vmd(Context context, bae baeVar) {
-        super(context, "FaceNativeHandle", "face");
-        this.s = baeVar;
-        m();
+    public vmd() {
+        this.a = 0;
+        this.b = true;
+        this.c = null;
+        this.d = null;
+        this.e = null;
+        this.f = false;
     }
 
-    @Override // yz6
-    public final Object i(xu3 xu3Var, Context context) {
-        ate j3fVar;
-        sif sifVar;
-        byte b = this.r;
-        c4 c4Var = this.s;
-        Object obj = null;
-        switch (b) {
-            case 0:
-                if (xu3.a(context, "com.google.android.gms.vision.dynamite.face") > xu3.d(context, "com.google.android.gms.vision.dynamite", false)) {
-                    IBinder b2 = xu3Var.b("com.google.android.gms.vision.face.NativeFaceDetectorV2Creator");
-                    int i = t7f.a;
-                    if (b2 != null) {
-                        IInterface queryLocalInterface = b2.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
-                        j3fVar = queryLocalInterface instanceof ate ? (ate) queryLocalInterface : new j3f(b2, "com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator", (byte) 11);
-                    }
-                    j3fVar = null;
-                } else {
-                    IBinder b3 = xu3Var.b("com.google.android.gms.vision.face.ChimeraNativeFaceDetectorCreator");
-                    int i2 = t7f.a;
-                    if (b3 != null) {
-                        IInterface queryLocalInterface2 = b3.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator");
-                        j3fVar = queryLocalInterface2 instanceof ate ? (ate) queryLocalInterface2 : new j3f(b3, "com.google.android.gms.vision.face.internal.client.INativeFaceDetectorCreator", (byte) 11);
-                    }
-                    j3fVar = null;
-                }
-                if (j3fVar != null) {
-                    zv7 zv7Var = new zv7(context);
-                    bae baeVar = (bae) c4Var;
-                    v2f.h(baeVar);
-                    j3f j3fVar2 = (j3f) j3fVar;
-                    Parcel a = j3fVar2.a();
-                    int i3 = oyd.a;
-                    a.writeStrongBinder(zv7Var);
-                    oyd.a(a, baeVar);
-                    Parcel S = j3fVar2.S(a, 1);
-                    IBinder readStrongBinder = S.readStrongBinder();
-                    if (readStrongBinder != null) {
-                        IInterface queryLocalInterface3 = readStrongBinder.queryLocalInterface("com.google.android.gms.vision.face.internal.client.INativeFaceDetector");
-                        obj = queryLocalInterface3 instanceof cye ? (cye) queryLocalInterface3 : new cye(readStrongBinder, "com.google.android.gms.vision.face.internal.client.INativeFaceDetector", (byte) 11);
-                    }
-                    S.recycle();
-                    break;
-                }
-                break;
-            default:
-                IBinder b4 = xu3Var.b("com.google.android.gms.vision.barcode.ChimeraNativeBarcodeDetectorCreator");
-                if (b4 == null) {
-                    sifVar = null;
-                } else {
-                    IInterface queryLocalInterface4 = b4.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator");
-                    sifVar = queryLocalInterface4 instanceof sif ? (sif) queryLocalInterface4 : new sif(b4, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetectorCreator", (byte) 11);
-                }
-                if (sifVar != null) {
-                    zv7 zv7Var2 = new zv7(context);
-                    h3f h3fVar = (h3f) c4Var;
-                    v2f.h(h3fVar);
-                    Parcel a2 = sifVar.a();
-                    int i4 = oyd.a;
-                    a2.writeStrongBinder(zv7Var2);
-                    oyd.a(a2, h3fVar);
-                    Parcel S2 = sifVar.S(a2, 1);
-                    IBinder readStrongBinder2 = S2.readStrongBinder();
-                    if (readStrongBinder2 != null) {
-                        IInterface queryLocalInterface5 = readStrongBinder2.queryLocalInterface("com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector");
-                        obj = queryLocalInterface5 instanceof igf ? (igf) queryLocalInterface5 : new igf(readStrongBinder2, "com.google.android.gms.vision.barcode.internal.client.INativeBarcodeDetector", (byte) 11);
-                    }
-                    S2.recycle();
-                    break;
-                }
-                break;
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("MetadataImpl { { eventStatus: '");
+        sb.append(this.a);
+        sb.append("' } { uploadable: '");
+        sb.append(this.b);
+        sb.append("' } ");
+        String str = this.c;
+        if (str != null) {
+            np8.z("{ completionToken: '", str, "' } ", sb);
         }
-        return obj;
-    }
-
-    @Override // yz6
-    public final void j() {
-        switch (this.r) {
-            case 0:
-                cye cyeVar = (cye) m();
-                v2f.h(cyeVar);
-                cyeVar.U(cyeVar.a());
-                break;
-            default:
-                if (k()) {
-                    igf igfVar = (igf) m();
-                    v2f.h(igfVar);
-                    igfVar.U(igfVar.a());
-                    break;
-                }
-                break;
+        String str2 = this.d;
+        if (str2 != null) {
+            np8.z("{ accountName: '", str2, "' } ", sb);
         }
-    }
-
-    public final ja4[] n(ByteBuffer byteBuffer, dof dofVar) {
-        y26[] y26VarArr;
-        mpf[] mpfVarArr;
-        if (!k()) {
-            return new ja4[0];
-        }
-        try {
-            zv7 zv7Var = new zv7(byteBuffer);
-            cye cyeVar = (cye) m();
-            v2f.h(cyeVar);
-            Parcel a = cyeVar.a();
-            int i = oyd.a;
-            a.writeStrongBinder(zv7Var);
-            oyd.a(a, dofVar);
-            Parcel S = cyeVar.S(a, 1);
-            FaceParcel[] faceParcelArr = (FaceParcel[]) S.createTypedArray(FaceParcel.CREATOR);
-            S.recycle();
-            ja4[] ja4VarArr = new ja4[faceParcelArr.length];
-            for (int i2 = 0; i2 < faceParcelArr.length; i2++) {
-                FaceParcel faceParcel = faceParcelArr[i2];
-                int i3 = faceParcel.b;
-                new PointF(faceParcel.c, faceParcel.d);
-                LandmarkParcel[] landmarkParcelArr = faceParcel.s;
-                if (landmarkParcelArr == null) {
-                    y26VarArr = new y26[0];
-                } else {
-                    y26[] y26VarArr2 = new y26[landmarkParcelArr.length];
-                    for (int i4 = 0; i4 < landmarkParcelArr.length; i4++) {
-                        LandmarkParcel landmarkParcel = landmarkParcelArr[i4];
-                        y26VarArr2[i4] = new y26(new PointF(landmarkParcel.b, landmarkParcel.c), landmarkParcel.d);
-                    }
-                    y26VarArr = y26VarArr2;
-                }
-                fgd[] fgdVarArr = faceParcel.E;
-                if (fgdVarArr == null) {
-                    mpfVarArr = new mpf[0];
-                } else {
-                    mpf[] mpfVarArr2 = new mpf[fgdVarArr.length];
-                    for (int i5 = 0; i5 < fgdVarArr.length; i5++) {
-                        PointF[] pointFArr = fgdVarArr[i5].a;
-                        mpfVarArr2[i5] = new mpf((byte) 15);
-                    }
-                    mpfVarArr = mpfVarArr2;
-                }
-                ja4VarArr[i2] = new ja4(i3, y26VarArr, mpfVarArr);
+        byte[] bArr = this.e;
+        if (bArr != null) {
+            sb.append("{ ssbContext: [ ");
+            for (byte b : bArr) {
+                sb.append("0x");
+                sb.append(Integer.toHexString(b));
+                sb.append(" ");
             }
-            return ja4VarArr;
-        } catch (RemoteException e) {
-            Log.e("FaceNativeHandle", "Could not call native face detector", e);
-            return new ja4[0];
+            sb.append("] } ");
         }
+        sb.append("{ contextOnly: '");
+        sb.append(this.f);
+        sb.append("' } }");
+        return sb.toString();
     }
 
-    public vmd(Context context, h3f h3fVar) {
-        super(context, "BarcodeNativeHandle", "barcode");
-        this.s = h3fVar;
-        m();
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        int i2 = this.a;
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(i2);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.l(parcel, 3, this.c);
+        v4f.l(parcel, 4, this.d);
+        v4f.c(parcel, 5, this.e);
+        v4f.q(parcel, 6, 4);
+        parcel.writeInt(this.f ? 1 : 0);
+        v4f.s(parcel, r);
+    }
+
+    public vmd(int i, boolean z, String str, String str2, byte[] bArr, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = str;
+        this.d = str2;
+        this.e = bArr;
+        this.f = z2;
     }
 }

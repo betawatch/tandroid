@@ -1,39 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import j$.util.Objects;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class t27 {
-    public final String a;
-    public final int b;
-    public final int c;
+public final /* synthetic */ class t27 implements i37, j37, kv2 {
+    public final /* synthetic */ o37 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
 
-    public t27(String str, int i, int i2) {
-        this.a = str;
+    public /* synthetic */ t27(o37 o37Var, int i, int i2) {
+        this.a = o37Var;
         this.b = i;
         this.c = i2;
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // kv2
+    public final void accept(Object obj) {
+        o37 o37Var = this.a;
+        ((u17) o37Var.a.get()).getClass();
+        m37 m37Var = o37Var.n;
+        if (m37Var != null) {
+            m37Var.setFixedSize(this.b, this.c);
         }
-        if (!(obj instanceof t27)) {
-            return false;
-        }
-        t27 t27Var = (t27) obj;
-        int i = t27Var.c;
-        String str = t27Var.a;
-        int i2 = t27Var.b;
-        int i3 = this.c;
-        String str2 = this.a;
-        int i4 = this.b;
-        return (i4 < 0 || i2 < 0) ? TextUtils.equals(str2, str) && i3 == i : TextUtils.equals(str2, str) && i4 == i2 && i3 == i;
     }
 
-    public final int hashCode() {
-        return Objects.hash(this.a, Integer.valueOf(this.c));
+    @Override // j37
+    public final void c(tl8 tl8Var, t07 t07Var, List list) {
+        o37 o37Var = this.a;
+        tl8Var.r0(list, o37Var.f(t07Var, tl8Var, this.b), o37Var.f(t07Var, tl8Var, this.c));
+    }
+
+    @Override // i37
+    public final void e(tl8 tl8Var, t07 t07Var) {
+        o37 o37Var = this.a;
+        tl8Var.P(o37Var.f(t07Var, tl8Var, this.b), o37Var.f(t07Var, tl8Var, this.c));
     }
 }

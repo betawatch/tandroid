@@ -1,61 +1,66 @@
 // default package
 
 import android.os.Parcel;
-import android.os.RemoteException;
+import android.os.Parcelable;
+import com.google.android.gms.maps.model.LatLng;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class cp6 {
-    public final tgd a;
+public final class cp6 extends c4 {
+    public static final Parcelable.Creator<cp6> CREATOR = new yse((byte) 0);
+    public float E;
+    public LatLng a;
+    public String b;
+    public String c;
+    public ks9 d;
+    public float e;
+    public float f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public float s;
+    public float w;
+    public float x;
+    public float y;
 
-    public cp6(tgd tgdVar) {
-        v2f.h(tgdVar);
-        this.a = tgdVar;
-    }
-
-    public final void a(ls9 ls9Var) {
-        tgd tgdVar = this.a;
-        try {
-            vo5 vo5Var = (vo5) ls9Var.b;
-            zsf zsfVar = (zsf) tgdVar;
-            Parcel R = zsfVar.R();
-            csd.c(R, vo5Var);
-            zsfVar.V(R, 18);
-        } catch (RemoteException e) {
-            h7d.k(e);
-        }
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof cp6)) {
-            return false;
-        }
-        try {
-            tgd tgdVar = this.a;
-            tgd tgdVar2 = ((cp6) obj).a;
-            zsf zsfVar = (zsf) tgdVar;
-            Parcel R = zsfVar.R();
-            csd.c(R, tgdVar2);
-            Parcel Q = zsfVar.Q(R, 16);
-            boolean z = Q.readInt() != 0;
-            Q.recycle();
-            return z;
-        } catch (RemoteException e) {
-            h7d.k(e);
-            return false;
-        }
-    }
-
-    public final int hashCode() {
-        try {
-            zsf zsfVar = (zsf) this.a;
-            Parcel Q = zsfVar.Q(zsfVar.R(), 17);
-            int readInt = Q.readInt();
-            Q.recycle();
-            return readInt;
-        } catch (RemoteException e) {
-            h7d.k(e);
-            return 0;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 2, this.a, i);
+        v4f.l(parcel, 3, this.b);
+        v4f.l(parcel, 4, this.c);
+        ks9 ks9Var = this.d;
+        v4f.f(parcel, 5, ks9Var == null ? null : ((uo5) ks9Var.b).asBinder());
+        float f = this.e;
+        v4f.q(parcel, 6, 4);
+        parcel.writeFloat(f);
+        float f2 = this.f;
+        v4f.q(parcel, 7, 4);
+        parcel.writeFloat(f2);
+        boolean z = this.h;
+        v4f.q(parcel, 8, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.n;
+        v4f.q(parcel, 9, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        boolean z3 = this.r;
+        v4f.q(parcel, 10, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        float f3 = this.s;
+        v4f.q(parcel, 11, 4);
+        parcel.writeFloat(f3);
+        float f4 = this.w;
+        v4f.q(parcel, 12, 4);
+        parcel.writeFloat(f4);
+        float f5 = this.x;
+        v4f.q(parcel, 13, 4);
+        parcel.writeFloat(f5);
+        float f6 = this.y;
+        v4f.q(parcel, 14, 4);
+        parcel.writeFloat(f6);
+        float f7 = this.E;
+        v4f.q(parcel, 15, 4);
+        parcel.writeFloat(f7);
+        v4f.s(parcel, r);
     }
 }

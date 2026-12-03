@@ -31,7 +31,7 @@ import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class VideoAds {
     private static final LruCache<VideoAdsLocation, VideoAdsCache> cached = new LruCache<>(3);
@@ -42,7 +42,7 @@ public class VideoAds {
     private final VideoAdsCache cache;
     private final int currentAccount;
     private long currentBulletinPassedTime;
-    private cy5 currentMenu;
+    private by5 currentMenu;
     private float currentMenuTranslationY;
     private final long dialogId;
     private boolean lastPopupShown;
@@ -51,7 +51,7 @@ public class VideoAds {
     private boolean loading;
     private final int msg_id;
     private Runnable onPopupCallback;
-    private dq8 premiumSheet;
+    private cq8 premiumSheet;
     private int requestId;
     private int start_delay;
     public boolean videoWasPlaying;
@@ -59,9 +59,9 @@ public class VideoAds {
     private long waitingTimeSince;
     private final ArrayList<TLRPC.TL_sponsoredMessage> ads = new ArrayList<>();
     private boolean first = true;
-    private final Runnable showRunnable = new ekc(this, 1);
+    private final Runnable showRunnable = new dkc(this, 1);
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     /* loaded from: classes.dex */
     public static class CloseDrawable extends Drawable {
         private int alpha;
@@ -84,7 +84,7 @@ public class VideoAds {
             Paint paint = new Paint(1);
             this.paint = paint;
             this.paused = false;
-            this.alpha = es7.d4;
+            this.alpha = ds7.d4;
             this.parentView = view;
             this.startTime = System.currentTimeMillis() - j;
             this.min_display_duration = i * 1000;
@@ -193,7 +193,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     private static class VideoAdsCache {
         final ArrayList<TLRPC.TL_sponsoredMessage> ads = new ArrayList<>();
         int betweenDelay;
@@ -207,7 +207,7 @@ public class VideoAds {
         }
     }
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     /* loaded from: classes.dex */
     private static class VideoAdsLocation {
         int currentAccount;
@@ -281,8 +281,8 @@ public class VideoAds {
         if (this.loading) {
             if (tLObject instanceof TLRPC.TL_messages_sponsoredMessages) {
                 TLRPC.TL_messages_sponsoredMessages tL_messages_sponsoredMessages = (TLRPC.TL_messages_sponsoredMessages) tLObject;
-                zg7.s1(this.currentAccount).i4(tL_messages_sponsoredMessages.users, false);
-                zg7.s1(this.currentAccount).b4(tL_messages_sponsoredMessages.chats, false);
+                yg7.s1(this.currentAccount).i4(tL_messages_sponsoredMessages.users, false);
+                yg7.s1(this.currentAccount).b4(tL_messages_sponsoredMessages.chats, false);
                 this.ads.addAll(tL_messages_sponsoredMessages.messages);
                 this.start_delay = tL_messages_sponsoredMessages.start_delay;
                 this.between_delay = tL_messages_sponsoredMessages.between_delay;
@@ -302,7 +302,7 @@ public class VideoAds {
 
     /* JADX INFO: Access modifiers changed from: private */
     public /* synthetic */ void lambda$load$1(TLObject tLObject, TLRPC.TL_error tL_error) {
-        ol.d3(new cac(this, tLObject, (byte) 13));
+        ol.d3(new bac(this, tLObject, (byte) 13));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -311,31 +311,31 @@ public class VideoAds {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$show$12(cy5 cy5Var) {
-        if (!ygc.h(this.currentAccount).p()) {
+    public void lambda$show$12(by5 by5Var) {
+        if (!xgc.h(this.currentAccount).p()) {
             showPremium();
             return;
         }
-        cy5Var.v();
+        by5Var.v();
         t31 t31Var = this.bulletin;
         if (t31Var != null) {
             t31Var.i(true);
             this.bulletin.b();
         }
-        this.bulletinFactory.c(pf6.M0(2131754481, null)).j();
-        zg7.s1(this.currentAccount).n0(true);
+        this.bulletinFactory.c(of6.M0(2131754481, null)).j();
+        yg7.s1(this.currentAccount).n0(true);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$show$14(Context context, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, cy5 cy5Var) {
+    public void lambda$show$14(Context context, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, by5 by5Var) {
         int i = this.currentAccount;
         long j = this.dialogId;
         b41 b41Var = this.bulletinFactory;
         v73 v73Var = new v73();
-        ekc ekcVar = new ekc(this, (byte) 0);
-        Objects.requireNonNull(cy5Var);
-        wo1 wo1Var = new wo1(cy5Var, (byte) 12);
-        int i2 = yg9.r1;
+        dkc dkcVar = new dkc(this, (byte) 0);
+        Objects.requireNonNull(by5Var);
+        wo1 wo1Var = new wo1(by5Var, (byte) 12);
+        int i2 = xg9.r1;
         if (context == null) {
             return;
         }
@@ -343,28 +343,28 @@ public class VideoAds {
         byte[] bArr = tL_sponsoredMessage.random_id;
         tL_messages_reportSponsoredMessage.random_id = bArr;
         tL_messages_reportSponsoredMessage.option = new byte[0];
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_reportSponsoredMessage, new a55(context, v73Var, j, bArr, wo1Var, b41Var, ekcVar, i));
+        ConnectionsManager.getInstance(i).sendRequest(tL_messages_reportSponsoredMessage, new z45(context, v73Var, j, bArr, wo1Var, b41Var, dkcVar, i));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$show$15(cy5 cy5Var) {
-        if (!ygc.h(this.currentAccount).p()) {
+    public void lambda$show$15(by5 by5Var) {
+        if (!xgc.h(this.currentAccount).p()) {
             showPremium();
             return;
         }
-        cy5Var.v();
+        by5Var.v();
         t31 t31Var = this.bulletin;
         if (t31Var != null) {
             t31Var.i(true);
             this.bulletin.b();
         }
-        this.bulletinFactory.c(pf6.M0(2131754481, null)).j();
-        zg7.s1(this.currentAccount).n0(true);
+        this.bulletinFactory.c(of6.M0(2131754481, null)).j();
+        yg7.s1(this.currentAccount).n0(true);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$show$16(qic qicVar) {
-        qicVar.a(Boolean.FALSE);
+    public /* synthetic */ void lambda$show$16(pic picVar) {
+        picVar.a(Boolean.FALSE);
         this.currentMenu = null;
         checkPopupShownCallback();
     }
@@ -372,7 +372,7 @@ public class VideoAds {
     /* JADX INFO: Access modifiers changed from: private */
     /* JADX WARN: Code restructure failed: missing block: B:17:0x0074, code lost:
     
-        if (r4.startsWith("https://" + zg7.s1(r21.currentAccount).N2) != false) goto L19;
+        if (r4.startsWith("https://" + yg7.s1(r21.currentAccount).N2) != false) goto L19;
      */
     /* JADX WARN: Removed duplicated region for block: B:28:0x029c  */
     /* JADX WARN: Removed duplicated region for block: B:33:0x02ef  */
@@ -380,7 +380,7 @@ public class VideoAds {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public void lambda$show$17(t31 t31Var, final TLRPC.TL_sponsoredMessage tL_sponsoredMessage, Context context, stb stbVar, AdLayout adLayout, qic qicVar, View view) {
+    public void lambda$show$17(t31 t31Var, final TLRPC.TL_sponsoredMessage tL_sponsoredMessage, Context context, rtb rtbVar, AdLayout adLayout, pic picVar, View view) {
         ViewGroup viewGroup;
         v73 v73Var;
         Context context2;
@@ -398,24 +398,24 @@ public class VideoAds {
             return;
         }
         v73 v73Var2 = new v73();
-        final cy5 cy5Var = new cy5(viewGroup, v73Var2, this.bulletin.e, true, false, false);
-        cy5Var.M = true;
-        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = cy5Var.I;
+        final by5 by5Var = new by5(viewGroup, v73Var2, this.bulletin.e, true, false, false);
+        by5Var.M = true;
+        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = by5Var.I;
         actionBarPopupWindow$ActionBarPopupWindowLayout.c = true;
         actionBarPopupWindow$ActionBarPopupWindowLayout.d = true;
-        cy5Var.N = true;
-        cy5Var.s = (short) 0;
-        cy5Var.t = false;
-        cy5Var.O = false;
+        by5Var.N = true;
+        by5Var.s = (short) 0;
+        by5Var.t = false;
+        by5Var.O = false;
         if (tL_sponsoredMessage.sponsor_info == null && tL_sponsoredMessage.additional_info == null) {
             String str = tL_sponsoredMessage.url;
             if (str != null) {
             }
             context2 = context;
             v73Var = v73Var2;
-            if (!ygc.h(this.currentAccount).p() && !zg7.s1(this.currentAccount).L3() && !tL_sponsoredMessage.can_report) {
+            if (!xgc.h(this.currentAccount).p() && !yg7.s1(this.currentAccount).L3() && !tL_sponsoredMessage.can_report) {
                 final byte b = 1;
-                cy5Var.b(R.drawable.msg_block2, pf6.M0(2131749069, null), new Runnable(this) { // from class: dkc
+                by5Var.b(R.drawable.msg_block2, of6.M0(2131749069, null), new Runnable(this) { // from class: ckc
                     public final /* synthetic */ VideoAds b;
 
                     {
@@ -425,29 +425,29 @@ public class VideoAds {
                     @Override // java.lang.Runnable
                     public final void run() {
                         byte b2 = b;
-                        cy5 cy5Var2 = cy5Var;
+                        by5 by5Var2 = by5Var;
                         VideoAds videoAds = this.b;
                         switch (b2) {
                             case 0:
-                                videoAds.lambda$show$15(cy5Var2);
+                                videoAds.lambda$show$15(by5Var2);
                                 break;
                             default:
-                                videoAds.lambda$show$12(cy5Var2);
+                                videoAds.lambda$show$12(by5Var2);
                                 break;
                         }
                     }
                 }, false);
             }
             if (tL_sponsoredMessage.can_report) {
-                cy5Var.b(R.drawable.msg_info, pf6.M0(2131754939, null), new cac(context2, v73Var, (byte) 15), false);
-                String M0 = pf6.M0(2131745948, null);
-                aya ayaVar = new aya((Object) this, (Object) context2, (Object) tL_sponsoredMessage, (Object) cy5Var, (byte) 24);
-                cy5Var = cy5Var;
-                cy5Var.b(R.drawable.msg_block2, M0, ayaVar, false);
-                if (!zg7.s1(this.currentAccount).L3()) {
-                    cy5Var.k();
+                by5Var.b(R.drawable.msg_info, of6.M0(2131754939, null), new bac(context2, v73Var, (byte) 15), false);
+                String M0 = of6.M0(2131745948, null);
+                zxa zxaVar = new zxa((Object) this, (Object) context2, (Object) tL_sponsoredMessage, (Object) by5Var, (byte) 24);
+                by5Var = by5Var;
+                by5Var.b(R.drawable.msg_block2, M0, zxaVar, false);
+                if (!yg7.s1(this.currentAccount).L3()) {
+                    by5Var.k();
                     final byte b2 = 0;
-                    cy5Var.b(R.drawable.msg_cancel, pf6.M0(2131746034, null), new Runnable(this) { // from class: dkc
+                    by5Var.b(R.drawable.msg_cancel, of6.M0(2131746034, null), new Runnable(this) { // from class: ckc
                         public final /* synthetic */ VideoAds b;
 
                         {
@@ -457,74 +457,74 @@ public class VideoAds {
                         @Override // java.lang.Runnable
                         public final void run() {
                             byte b22 = b2;
-                            cy5 cy5Var2 = cy5Var;
+                            by5 by5Var2 = by5Var;
                             VideoAds videoAds = this.b;
                             switch (b22) {
                                 case 0:
-                                    videoAds.lambda$show$15(cy5Var2);
+                                    videoAds.lambda$show$15(by5Var2);
                                     break;
                                 default:
-                                    videoAds.lambda$show$12(cy5Var2);
+                                    videoAds.lambda$show$12(by5Var2);
                                     break;
                             }
                         }
                     }, false);
                 }
             }
-            if (cy5Var.A() <= 0) {
-                this.currentMenu = cy5Var;
+            if (by5Var.A() <= 0) {
+                this.currentMenu = by5Var;
                 this.currentMenuTranslationY = adLayout.getTranslationY();
-                qicVar.a(Boolean.TRUE);
-                cy5Var.p = new cac(this, qicVar, (byte) 14);
-                cy5Var.c0();
+                picVar.a(Boolean.TRUE);
+                by5Var.p = new bac(this, picVar, (byte) 14);
+                by5Var.c0();
                 checkPopupShownCallback();
                 return;
             }
             return;
         }
-        cy5 M = cy5Var.M();
+        by5 M = by5Var.M();
         v73Var = v73Var2;
         a8 a8Var = new a8(0, v73Var, context, true, false);
         context2 = context;
         a8Var.setItemHeight(44);
-        a8Var.j(pf6.M0(2131753741, null), R.drawable.msg_arrow_back, null);
-        a8Var.getTextView().setPadding(pf6.a0 ? 0 : ol.M(40.0f), 0, pf6.a0 ? ol.M(40.0f) : 0, 0);
-        a8Var.setOnClickListener(new ro1(cy5Var, (byte) 3));
-        M.r(a8Var, tye.o(-1, -2));
-        M.r(new j8(context2, v73Var), tye.o(-1, 8));
+        a8Var.j(of6.M0(2131753741, null), R.drawable.msg_arrow_back, null);
+        a8Var.getTextView().setPadding(of6.a0 ? 0 : ol.M(40.0f), 0, of6.a0 ? ol.M(40.0f) : 0, 0);
+        a8Var.setOnClickListener(new ro1(by5Var, (byte) 3));
+        M.r(a8Var, sye.o(-1, -2));
+        M.r(new j8(context2, v73Var), sye.o(-1, 8));
         ArrayList arrayList = new ArrayList();
         String str2 = tL_sponsoredMessage.url;
-        if (str2 != null && !TextUtils.equals(ol.K0(str2, false), zg7.s1(this.currentAccount).N2)) {
+        if (str2 != null && !TextUtils.equals(ol.K0(str2, false), yg7.s1(this.currentAccount).N2)) {
             TextView textView = new TextView(context2);
-            vub.X(textView, xtb.Xc, v73Var);
+            uub.X(textView, wtb.Xc, v73Var);
             textView.setTextSize(1, 14.0f);
             textView.setPadding(ol.M(18.0f), ol.M(10.0f), ol.M(18.0f), ol.M(10.0f));
             textView.setMaxWidth(ol.M(300.0f));
             Uri parse = Uri.parse(tL_sponsoredMessage.url);
             textView.setText(k11.x(parse, null, null, k11.a(parse.getHost()), null));
-            int i2 = xtb.I5;
-            eg0 Y = xtb.Y(xtb.v0(i2, v73Var), 0, tL_sponsoredMessage.additional_info == null ? 6 : 0);
-            rub M2 = vub.M(i2);
+            int i2 = wtb.I5;
+            eg0 Y = wtb.Y(wtb.v0(i2, v73Var), 0, tL_sponsoredMessage.additional_info == null ? 6 : 0);
+            qub M2 = uub.M(i2);
             textView.setBackground(Y);
-            vub.j(textView, Y, null, M2, v73Var);
-            textView.setOnClickListener(new jg((Object) this, (Object) cy5Var, (Object) tL_sponsoredMessage, (Object) context2, (byte) 17));
+            uub.j(textView, Y, null, M2, v73Var);
+            textView.setOnClickListener(new jg((Object) this, (Object) by5Var, (Object) tL_sponsoredMessage, (Object) context2, (byte) 17));
             textView.setOnLongClickListener(new lt(tL_sponsoredMessage, (byte) 19));
             arrayList.add(textView);
         }
         if (tL_sponsoredMessage.sponsor_info != null) {
             TextView textView2 = new TextView(context2);
-            vub.X(textView2, xtb.E8, v73Var);
+            uub.X(textView2, wtb.E8, v73Var);
             textView2.setTextSize(1, 14.0f);
             textView2.setPadding(ol.M(18.0f), ol.M(10.0f), ol.M(18.0f), ol.M(10.0f));
             textView2.setMaxWidth(ol.M(300.0f));
             textView2.setText(tL_sponsoredMessage.sponsor_info);
-            int i3 = xtb.I5;
-            eg0 Y2 = xtb.Y(xtb.v0(i3, v73Var), 0, tL_sponsoredMessage.additional_info == null ? 6 : 0);
-            rub M3 = vub.M(i3);
+            int i3 = wtb.I5;
+            eg0 Y2 = wtb.Y(wtb.v0(i3, v73Var), 0, tL_sponsoredMessage.additional_info == null ? 6 : 0);
+            qub M3 = uub.M(i3);
             textView2.setBackground(Y2);
-            vub.j(textView2, Y2, null, M3, v73Var);
+            uub.j(textView2, Y2, null, M3, v73Var);
             final byte b3 = 0;
-            textView2.setOnClickListener(new View.OnClickListener() { // from class: gkc
+            textView2.setOnClickListener(new View.OnClickListener() { // from class: fkc
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view2) {
                     byte b4 = b3;
@@ -543,18 +543,18 @@ public class VideoAds {
         }
         if (tL_sponsoredMessage.additional_info != null) {
             TextView textView3 = new TextView(context2);
-            vub.X(textView3, xtb.E8, v73Var);
+            uub.X(textView3, wtb.E8, v73Var);
             textView3.setTextSize(1, 14.0f);
             textView3.setPadding(ol.M(18.0f), ol.M(10.0f), ol.M(18.0f), ol.M(10.0f));
             textView3.setMaxWidth(ol.M(300.0f));
             textView3.setText(tL_sponsoredMessage.additional_info);
-            int i4 = xtb.I5;
-            eg0 Y3 = xtb.Y(xtb.v0(i4, stbVar), 0, 6);
-            rub M4 = vub.M(i4);
+            int i4 = wtb.I5;
+            eg0 Y3 = wtb.Y(wtb.v0(i4, rtbVar), 0, 6);
+            qub M4 = uub.M(i4);
             textView3.setBackground(Y3);
-            vub.j(textView3, Y3, null, M4, stbVar);
+            uub.j(textView3, Y3, null, M4, rtbVar);
             final byte b4 = 1;
-            textView3.setOnClickListener(new View.OnClickListener() { // from class: gkc
+            textView3.setOnClickListener(new View.OnClickListener() { // from class: fkc
                 @Override // android.view.View.OnClickListener
                 public final void onClick(View view2) {
                     byte b42 = b4;
@@ -575,20 +575,20 @@ public class VideoAds {
             View view2 = (View) arrayList.get(i5);
             if (i5 > 0) {
                 FrameLayout frameLayout = new FrameLayout(context2);
-                vub.h(xtb.d7, v73Var, frameLayout);
+                uub.h(wtb.d7, v73Var, frameLayout);
                 i = -1;
-                LinearLayout.LayoutParams o = tye.o(-1, 1);
+                LinearLayout.LayoutParams o = sye.o(-1, 1);
                 o.height = 1;
                 M.r(frameLayout, o);
             } else {
                 i = -1;
             }
-            M.r(view2, tye.o(i, -2));
+            M.r(view2, sye.o(i, -2));
         }
-        cy5Var.b(R.drawable.msg_channel, pf6.M0(2131744891, null), new z10(cy5Var, M, (byte) 13), false);
-        if (!ygc.h(this.currentAccount).p()) {
+        by5Var.b(R.drawable.msg_channel, of6.M0(2131744891, null), new z10(by5Var, M, (byte) 13), false);
+        if (!xgc.h(this.currentAccount).p()) {
             final byte b5 = 1;
-            cy5Var.b(R.drawable.msg_block2, pf6.M0(2131749069, null), new Runnable(this) { // from class: dkc
+            by5Var.b(R.drawable.msg_block2, of6.M0(2131749069, null), new Runnable(this) { // from class: ckc
                 public final /* synthetic */ VideoAds b;
 
                 {
@@ -598,14 +598,14 @@ public class VideoAds {
                 @Override // java.lang.Runnable
                 public final void run() {
                     byte b22 = b5;
-                    cy5 cy5Var2 = cy5Var;
+                    by5 by5Var2 = by5Var;
                     VideoAds videoAds = this.b;
                     switch (b22) {
                         case 0:
-                            videoAds.lambda$show$15(cy5Var2);
+                            videoAds.lambda$show$15(by5Var2);
                             break;
                         default:
-                            videoAds.lambda$show$12(cy5Var2);
+                            videoAds.lambda$show$12(by5Var2);
                             break;
                     }
                 }
@@ -613,14 +613,14 @@ public class VideoAds {
         }
         if (tL_sponsoredMessage.can_report) {
         }
-        if (cy5Var.A() <= 0) {
+        if (by5Var.A() <= 0) {
         }
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public void lambda$show$18(TLRPC.TL_sponsoredMessage tL_sponsoredMessage, View view) {
         logSponsoredClicked(tL_sponsoredMessage);
-        k11.t(view.getContext(), Uri.parse(tL_sponsoredMessage.url), true, false, false, null, null, false, zg7.s1(ygc.t0).l4.J2.f, false, false);
+        k11.t(view.getContext(), Uri.parse(tL_sponsoredMessage.url), true, false, false, null, null, false, yg7.s1(xgc.t0).l4.K2.f, false, false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -633,7 +633,7 @@ public class VideoAds {
             }
             return;
         }
-        if (!ygc.h(this.currentAccount).p()) {
+        if (!xgc.h(this.currentAccount).p()) {
             showPremium();
             return;
         }
@@ -642,8 +642,8 @@ public class VideoAds {
             t31Var2.b();
             this.bulletin = null;
         }
-        zg7.s1(this.currentAccount).n0(true);
-        this.bulletinFactory.c(pf6.M0(2131754481, null)).j();
+        yg7.s1(this.currentAccount).n0(true);
+        this.bulletinFactory.c(of6.M0(2131754481, null)).j();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -701,9 +701,9 @@ public class VideoAds {
             return;
         }
         zArr[0] = true;
-        cy5 cy5Var = this.currentMenu;
-        if (cy5Var != null) {
-            cy5Var.v();
+        by5 by5Var = this.currentMenu;
+        if (by5Var != null) {
+            by5Var.v();
             this.currentMenu = null;
         }
         this.bulletin = null;
@@ -720,10 +720,10 @@ public class VideoAds {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public void lambda$show$7(cy5 cy5Var, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, Context context, View view) {
-        cy5Var.v();
+    public void lambda$show$7(by5 by5Var, TLRPC.TL_sponsoredMessage tL_sponsoredMessage, Context context, View view) {
+        by5Var.v();
         logSponsoredClicked(tL_sponsoredMessage);
-        k11.t(context, Uri.parse(tL_sponsoredMessage.url), true, false, false, null, null, false, zg7.s1(this.currentAccount).l4.J2.f, false, false);
+        k11.t(context, Uri.parse(tL_sponsoredMessage.url), true, false, false, null, null, false, yg7.s1(this.currentAccount).l4.K2.f, false, false);
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -738,8 +738,8 @@ public class VideoAds {
     }
 
     /* JADX INFO: Access modifiers changed from: private */
-    public /* synthetic */ void lambda$showPremium$19(dq8 dq8Var) {
-        if (dq8Var == this.premiumSheet) {
+    public /* synthetic */ void lambda$showPremium$19(cq8 cq8Var) {
+        if (cq8Var == this.premiumSheet) {
             this.premiumSheet = null;
             checkPopupShownCallback();
         }
@@ -749,15 +749,15 @@ public class VideoAds {
         if (this.loading || this.loaded) {
             return;
         }
-        if (ygc.h(this.currentAccount).p() && zg7.s1(this.currentAccount).I2()) {
+        if (xgc.h(this.currentAccount).p() && yg7.s1(this.currentAccount).I2()) {
             return;
         }
         this.loading = true;
         TLRPC.TL_messages_getSponsoredMessages tL_messages_getSponsoredMessages = new TLRPC.TL_messages_getSponsoredMessages();
-        tL_messages_getSponsoredMessages.peer = zg7.s1(this.currentAccount).j1(this.dialogId);
+        tL_messages_getSponsoredMessages.peer = yg7.s1(this.currentAccount).j1(this.dialogId);
         tL_messages_getSponsoredMessages.flags |= 1;
         tL_messages_getSponsoredMessages.msg_id = this.msg_id;
-        this.requestId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_getSponsoredMessages, new iv9(this, (byte) 23));
+        this.requestId = ConnectionsManager.getInstance(this.currentAccount).sendRequest(tL_messages_getSponsoredMessages, new hv9(this, (byte) 23));
     }
 
     public static VideoAds make(int i, long j, int i2, b41 b41Var) {
@@ -793,8 +793,8 @@ public class VideoAds {
             this.bulletin = null;
         }
         Context X = this.bulletinFactory.X();
-        stb stbVar = this.bulletinFactory.c;
-        AdLayout adLayout = new AdLayout(X, stbVar) { // from class: org.telegram.messenger.video.VideoAds.1
+        rtb rtbVar = this.bulletinFactory.c;
+        AdLayout adLayout = new AdLayout(X, rtbVar) { // from class: org.telegram.messenger.video.VideoAds.1
             @Override // x21
             public void updatePosition() {
                 super.updatePosition();
@@ -803,65 +803,65 @@ public class VideoAds {
                 }
             }
 
-            @Override // org.telegram.messenger.video.VideoAds.AdLayout, x21, ptb
+            @Override // org.telegram.messenger.video.VideoAds.AdLayout, x21, otb
             public void addColorKeys(HashSet hashSet) {
             }
         };
         adLayout.titleTextView.k(tL_sponsoredMessage.title);
-        ura uraVar = adLayout.titleTextView;
+        tra traVar = adLayout.titleTextView;
         Context X2 = this.bulletinFactory.X();
-        int i = xtb.Fi;
-        uraVar.i(new AdOptionsDrawable(X2, xtb.v0(i, this.bulletinFactory.c)));
+        int i = wtb.Fi;
+        traVar.i(new AdOptionsDrawable(X2, wtb.v0(i, this.bulletinFactory.c)));
         adLayout.subtitleTextView.setText(tL_sponsoredMessage.message);
         TLRPC.MessageMedia messageMedia = tL_sponsoredMessage.media;
         if (messageMedia != null) {
             TLRPC.Document document = messageMedia.document;
             if (document != null) {
-                adLayout.imageView.i(0, 0L, dr5.b(tL_sponsoredMessage.media.document), dr5.c(qe4.x(document.thumbs, 48, false, null, false), tL_sponsoredMessage.media.document), null, "48_48", "48_48", null);
+                adLayout.imageView.i(0, 0L, cr5.b(tL_sponsoredMessage.media.document), cr5.c(pe4.x(document.thumbs, 48, false, null, false), tL_sponsoredMessage.media.document), null, "48_48", "48_48", null);
             } else {
                 TLRPC.Photo photo = messageMedia.photo;
                 if (photo != null) {
-                    TLRPC.PhotoSize x = qe4.x(photo.sizes, 48, true, null, true);
-                    adLayout.imageView.i(0, 0L, dr5.i(x, tL_sponsoredMessage.media.photo), dr5.i(qe4.x(tL_sponsoredMessage.media.photo.sizes, 48, true, x, false), tL_sponsoredMessage.media.photo), null, "48_48", "48_48", null);
+                    TLRPC.PhotoSize x = pe4.x(photo.sizes, 48, true, null, true);
+                    adLayout.imageView.i(0, 0L, cr5.i(x, tL_sponsoredMessage.media.photo), cr5.i(pe4.x(tL_sponsoredMessage.media.photo.sizes, 48, true, x, false), tL_sponsoredMessage.media.photo), null, "48_48", "48_48", null);
                 }
             }
         } else {
             TLRPC.Photo photo2 = tL_sponsoredMessage.photo;
             if (photo2 != null) {
-                TLRPC.PhotoSize x2 = qe4.x(photo2.sizes, 48, true, null, true);
-                adLayout.imageView.i(0, 0L, dr5.i(x2, tL_sponsoredMessage.photo), dr5.i(qe4.x(tL_sponsoredMessage.photo.sizes, 48, true, x2, false), tL_sponsoredMessage.photo), null, "48_48", "48_48", null);
+                TLRPC.PhotoSize x2 = pe4.x(photo2.sizes, 48, true, null, true);
+                adLayout.imageView.i(0, 0L, cr5.i(x2, tL_sponsoredMessage.photo), cr5.i(pe4.x(tL_sponsoredMessage.photo.sizes, 48, true, x2, false), tL_sponsoredMessage.photo), null, "48_48", "48_48", null);
             } else {
                 adLayout.hideImage();
             }
         }
         final CloseDrawable closeDrawable = new CloseDrawable(adLayout.buttonView, tL_sponsoredMessage.min_display_duration, tL_sponsoredMessage.max_display_duration, this.currentBulletinPassedTime);
-        closeDrawable.setColor(xtb.v0(i, this.bulletinFactory.c));
+        closeDrawable.setColor(wtb.v0(i, this.bulletinFactory.c));
         adLayout.buttonView.setImageDrawable(closeDrawable);
-        adLayout.buttonView.setOnClickListener(new aob(this, closeDrawable, (byte) 13));
+        adLayout.buttonView.setOnClickListener(new znb(this, closeDrawable, (byte) 13));
         final t31 b = this.bulletinFactory.b(adLayout, tL_sponsoredMessage.max_display_duration * 1000);
         this.bulletin = b;
         b.v = false;
         b.i(false);
-        final uyb uybVar = new uyb((Object) this, (Object) b, (Object) tL_sponsoredMessage, (byte) 11);
+        final tyb tybVar = new tyb((Object) this, (Object) b, (Object) tL_sponsoredMessage, (byte) 11);
         final long[] jArr = new long[1];
         final long[] jArr2 = new long[1];
         final boolean[] zArr = new boolean[1];
-        qic qicVar = new qic() { // from class: fkc
-            @Override // qic
+        pic picVar = new pic() { // from class: ekc
+            @Override // pic
             public final void a(Object obj) {
-                VideoAds.this.lambda$show$4(b, zArr, closeDrawable, jArr2, uybVar, jArr, currentTimeMillis, tL_sponsoredMessage, (Boolean) obj);
+                VideoAds.this.lambda$show$4(b, zArr, closeDrawable, jArr2, tybVar, jArr, currentTimeMillis, tL_sponsoredMessage, (Boolean) obj);
             }
         };
-        ol.e3(uybVar, tL_sponsoredMessage.min_display_duration * 1000);
+        ol.e3(tybVar, tL_sponsoredMessage.min_display_duration * 1000);
         t31 t31Var2 = this.bulletin;
         t31Var2.s = false;
-        t31Var2.w = new uyb((Object) this, (Object) b, (Object) new boolean[1], (byte) 12);
-        adLayout.titleTextView.setRightDrawableOnClick(new t95(this, b, tL_sponsoredMessage, X, stbVar, adLayout, qicVar, (byte) 1));
+        t31Var2.w = new tyb((Object) this, (Object) b, (Object) new boolean[1], (byte) 12);
+        adLayout.titleTextView.setRightDrawableOnClick(new s95(this, b, tL_sponsoredMessage, X, rtbVar, adLayout, picVar, (byte) 1));
         t31 t31Var3 = this.bulletin;
-        aob aobVar = new aob(this, tL_sponsoredMessage, (byte) 14);
+        znb znbVar = new znb(this, tL_sponsoredMessage, (byte) 14);
         x21 x21Var = t31Var3.e;
         if (x21Var != null) {
-            x21Var.setOnClickListener(aobVar);
+            x21Var.setOnClickListener(znbVar);
         }
         this.bulletin.j();
         logSponsoredShown(tL_sponsoredMessage);
@@ -869,12 +869,12 @@ public class VideoAds {
 
     /* JADX INFO: Access modifiers changed from: private */
     public void showPremium() {
-        dq8 dq8Var = this.premiumSheet;
-        if (dq8Var != null) {
-            dq8Var.dismiss();
+        cq8 cq8Var = this.premiumSheet;
+        if (cq8Var != null) {
+            cq8Var.dismiss();
             this.premiumSheet = null;
         }
-        dq8 dq8Var2 = new dq8(new e() { // from class: org.telegram.messenger.video.VideoAds.2
+        cq8 cq8Var2 = new cq8(new e() { // from class: org.telegram.messenger.video.VideoAds.2
             @Override // org.telegram.ui.ActionBar.e
             public Context getContext() {
                 return ol.X(LaunchActivity.H1);
@@ -885,25 +885,25 @@ public class VideoAds {
                 return VideoAds.this.currentAccount;
             }
 
-            @Override // org.telegram.ui.ActionBar.e, tu5
+            @Override // org.telegram.ui.ActionBar.e, su5
             public Activity getParentActivity() {
                 Activity X = ol.X(org.telegram.messenger.a.b);
                 return X == null ? LaunchActivity.H1 : X;
             }
         }, 3, true);
-        this.premiumSheet = dq8Var2;
-        dq8Var2.n(new cac(this, dq8Var2, (byte) 12));
-        dq8Var2.show();
+        this.premiumSheet = cq8Var2;
+        cq8Var2.n(new bac(this, cq8Var2, (byte) 12));
+        cq8Var2.show();
         checkPopupShownCallback();
     }
 
     public boolean isPopupShown() {
-        cy5 cy5Var = this.currentMenu;
-        if (cy5Var != null && cy5Var.G()) {
+        by5 by5Var = this.currentMenu;
+        if (by5Var != null && by5Var.G()) {
             return true;
         }
-        dq8 dq8Var = this.premiumSheet;
-        return (dq8Var == null || dq8Var.I) ? false : true;
+        cq8 cq8Var = this.premiumSheet;
+        return (cq8Var == null || cq8Var.I) ? false : true;
     }
 
     public void logSponsoredClicked(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
@@ -962,9 +962,9 @@ public class VideoAds {
         } else {
             this.currentBulletinPassedTime = 0L;
         }
-        cy5 cy5Var = this.currentMenu;
-        if (cy5Var != null) {
-            cy5Var.v();
+        by5 by5Var = this.currentMenu;
+        if (by5Var != null) {
+            by5Var.v();
             this.currentMenu = null;
         }
         this.bulletin = null;
@@ -977,53 +977,53 @@ public class VideoAds {
         setWaitingPaused(true);
     }
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     public static class AdLayout extends o21 {
         public final ImageView buttonView;
         public final af0 imageView;
         private final LinearLayout linearLayout;
-        public final na6 subtitleTextView;
-        public final ura titleTextView;
+        public final ma6 subtitleTextView;
+        public final tra titleTextView;
 
-        public AdLayout(Context context, stb stbVar) {
-            super(context, stbVar);
-            setBackground(getThemedColor(xtb.wj));
+        public AdLayout(Context context, rtb rtbVar) {
+            super(context, rtbVar);
+            setBackground(getThemedColor(wtb.wj));
             af0 af0Var = new af0(context);
             this.imageView = af0Var;
             af0Var.setRoundRadius(ol.M(48.0f));
-            addView(af0Var, tye.i(36.0f, 36.0f, 8388627, 9.0f, 0.0f, 0.0f, 0.0f));
-            int i = xtb.yj;
+            addView(af0Var, sye.i(36.0f, 36.0f, 8388627, 9.0f, 0.0f, 0.0f, 0.0f));
+            int i = wtb.yj;
             getThemedColor(i);
-            int i2 = xtb.xj;
+            int i2 = wtb.xj;
             getThemedColor(i2);
             LinearLayout linearLayout = new LinearLayout(context);
             this.linearLayout = linearLayout;
             linearLayout.setOrientation(1);
-            addView(linearLayout, tye.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 54.0f, 8.0f));
-            ura uraVar = new ura(context);
-            this.titleTextView = uraVar;
-            uraVar.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
-            vub.W(uraVar, i, stbVar);
-            uraVar.setTextSize(14);
-            uraVar.setTypeface(ol.o());
-            linearLayout.addView(uraVar);
-            na6 na6Var = new na6(context, null);
-            this.subtitleTextView = na6Var;
-            na6Var.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
-            vub.X(na6Var, i, stbVar);
-            vub.G(na6Var, i2, stbVar);
-            na6Var.setTypeface(Typeface.SANS_SERIF);
-            na6Var.setTextSize(1, 13.0f);
-            linearLayout.addView(na6Var);
+            addView(linearLayout, sye.i(-2.0f, -2.0f, 8388627, 52.0f, 8.0f, 54.0f, 8.0f));
+            tra traVar = new tra(context);
+            this.titleTextView = traVar;
+            traVar.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+            uub.W(traVar, i, rtbVar);
+            traVar.setTextSize(14);
+            traVar.setTypeface(ol.o());
+            linearLayout.addView(traVar);
+            ma6 ma6Var = new ma6(context, null);
+            this.subtitleTextView = ma6Var;
+            ma6Var.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
+            uub.X(ma6Var, i, rtbVar);
+            uub.G(ma6Var, i2, rtbVar);
+            ma6Var.setTypeface(Typeface.SANS_SERIF);
+            ma6Var.setTextSize(1, 13.0f);
+            linearLayout.addView(ma6Var);
             ImageView imageView = new ImageView(context);
             this.buttonView = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            int i3 = xtb.Fi;
-            eg0 f0 = xtb.f0(xtb.p1(0.15f, getThemedColor(i3)), 7, -1);
-            rub K = vub.K(0.15f, i3);
+            int i3 = wtb.Fi;
+            eg0 f0 = wtb.f0(wtb.p1(0.15f, getThemedColor(i3)), 7, -1);
+            qub K = uub.K(0.15f, i3);
             imageView.setBackground(f0);
-            vub.j(imageView, f0, null, K, stbVar);
-            addView(imageView, tye.i(32.0f, 32.0f, 8388629, 0.0f, 0.0f, 11.0f, 0.0f));
+            uub.j(imageView, f0, null, K, rtbVar);
+            addView(imageView, sye.i(32.0f, 32.0f, 8388629, 0.0f, 0.0f, 11.0f, 0.0f));
         }
 
         @Override // x21
@@ -1033,7 +1033,7 @@ public class VideoAds {
 
         public void hideImage() {
             this.imageView.setVisibility(8);
-            this.linearLayout.setLayoutParams(tye.i(-2.0f, -2.0f, 8388627, 10.0f, 8.0f, 54.0f, 8.0f));
+            this.linearLayout.setLayoutParams(sye.i(-2.0f, -2.0f, 8388627, 10.0f, 8.0f, 54.0f, 8.0f));
         }
 
         @Override // x21
@@ -1041,18 +1041,18 @@ public class VideoAds {
             super.onShow();
         }
 
-        @Override // x21, ptb
+        @Override // x21, otb
         public void addColorKeys(HashSet hashSet) {
         }
     }
 
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     /* loaded from: classes3.dex */
     public static class AdOptionsDrawable extends Drawable {
         public final int color;
         public final Drawable icon;
         public final Paint backgroundPaint = new Paint(1);
-        public final nqb text = new nqb(pf6.M0(2131744901, null), 11.0f, ol.o());
+        public final mqb text = new mqb(of6.M0(2131744901, null), 11.0f, ol.o());
         private float alpha = 1.0f;
 
         public AdOptionsDrawable(Context context, int i) {
@@ -1067,7 +1067,7 @@ public class VideoAds {
             RectF rectF = ol.P;
             rectF.set(getBounds());
             rectF.left += ol.M(4.0f);
-            this.backgroundPaint.setColor(xtb.p1(this.alpha * 0.2f, this.color));
+            this.backgroundPaint.setColor(wtb.p1(this.alpha * 0.2f, this.color));
             canvas.drawRoundRect(rectF, rectF.height(), rectF.height(), this.backgroundPaint);
             this.text.c(rectF.left + ol.M(5.0f), rectF.centerY(), this.alpha, this.color, canvas);
             this.icon.setBounds(getBounds().right - ol.M(12.99f), getBounds().centerY() - ol.M(5.665f), getBounds().right - ol.M(1.66f), ol.M(5.665f) + getBounds().centerY());

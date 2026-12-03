@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ge3 implements ilb {
+public final /* synthetic */ class ge3 implements hlb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -11,16 +11,16 @@ public final /* synthetic */ class ge3 implements ilb {
         this.b = obj;
     }
 
-    @Override // ilb
+    @Override // hlb
     public final Object get() {
         byte b = this.a;
         Object obj = this.b;
         switch (b) {
             case 0:
                 try {
-                    return (r37) ((Class) obj).getConstructor(null).newInstance(null);
+                    return (q37) ((Class) obj).getConstructor(null).newInstance(null);
                 } catch (Exception e) {
-                    cqa.k(e);
+                    bqa.k(e);
                     return null;
                 }
             case 1:
@@ -30,7 +30,7 @@ public final /* synthetic */ class ge3 implements ilb {
             case 3:
                 return (ne3) obj;
             default:
-                return (yw9) obj;
+                return (xw9) obj;
         }
     }
 }

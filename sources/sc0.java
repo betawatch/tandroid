@@ -18,7 +18,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class sc0 extends FrameLayout {
     public final /* synthetic */ byte a = 0;
@@ -29,15 +29,15 @@ public final class sc0 extends FrameLayout {
     public Object f;
     public Object h;
 
-    public sc0(Context context, stb stbVar) {
+    public sc0(Context context, rtb rtbVar) {
         super(context);
         this.b = ol.M(64.0f);
         af0 af0Var = new af0(context);
         this.d = af0Var;
         af0Var.setAspectFit(true);
         af0Var.setRoundRadius(ol.M(12.0f));
-        addView(af0Var, tye.c(-1.0f, -1));
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, stbVar);
+        addView(af0Var, sye.c(-1.0f, -1));
+        RadialProgress2 radialProgress2 = new RadialProgress2(this, rtbVar);
         this.e = radialProgress2;
         radialProgress2.E = 0.0f;
         radialProgress2.setIcon(10, false, false);
@@ -138,18 +138,18 @@ public final class sc0 extends FrameLayout {
                 break;
             default:
                 Paint paint = (Paint) obj;
-                nwb nwbVar = (nwb) this.h;
-                ovb ovbVar = nwbVar.a;
+                mwb mwbVar = (mwb) this.h;
+                nvb nvbVar = mwbVar.a;
                 if (this.c) {
                     RectF rectF = ol.P;
                     rectF.set(0.0f, 0.0f, getWidth(), getHeight());
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
-                    xtb.s(this, nwbVar.z0, ovbVar);
-                    Paint e = ovbVar.e("paintChatActionBackground");
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ds7.d4, 31);
+                    wtb.s(this, mwbVar.z0, nvbVar);
+                    Paint e = nvbVar.e("paintChatActionBackground");
                     ColorFilter colorFilter = e.getColorFilter();
                     e.setColorFilter((ColorMatrixColorFilter) this.f);
-                    dwb dwbVar = nwbVar.z0;
-                    if (dwbVar != null && (dwbVar.getBackground() instanceof nl7) && nwbVar.n1 < 0.0f) {
+                    cwb cwbVar = mwbVar.z0;
+                    if (cwbVar != null && (cwbVar.getBackground() instanceof ml7) && mwbVar.n1 < 0.0f) {
                         f = 0.33f;
                     }
                     int alpha = e.getAlpha();
@@ -157,10 +157,10 @@ public final class sc0 extends FrameLayout {
                     canvas.drawRect(rectF, e);
                     e.setAlpha(alpha);
                     e.setColorFilter(colorFilter);
-                    if (nwbVar.O1) {
-                        float f2 = nwbVar.p1;
+                    if (mwbVar.O1) {
+                        float f2 = mwbVar.p1;
                         if (f2 > 0.0f) {
-                            canvas.drawColor(lo2.o(-16777216, (int) (f2 * 255.0f * nwbVar.q1)));
+                            canvas.drawColor(lo2.o(-16777216, (int) (f2 * 255.0f * mwbVar.q1)));
                         }
                     }
                     canvas.save();
@@ -216,9 +216,9 @@ public final class sc0 extends FrameLayout {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sc0(nwb nwbVar, Context context, boolean z) {
+    public sc0(mwb mwbVar, Context context, boolean z) {
         super(context);
-        this.h = nwbVar;
+        this.h = mwbVar;
         this.c = z;
         Paint paint = new Paint(3);
         this.e = paint;

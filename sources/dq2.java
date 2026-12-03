@@ -2,7 +2,7 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class dq2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -22,17 +22,17 @@ public final /* synthetic */ class dq2 implements Runnable {
                 nq2Var.q1.d.f3.g1(1, nq2Var.K1.b);
                 nq2Var.h1.a(false, true);
                 nq2Var.p0 = true;
-                jt4 jt4Var = nq2Var.t1;
-                ol.u1(jt4Var.r);
-                jt4Var.r.clearFocus();
+                it4 it4Var = nq2Var.t1;
+                ol.u1(it4Var.r);
+                it4Var.r.clearFocus();
                 break;
             case 1:
                 nq2Var.s1.d.f3.g1(1, nq2Var.K1.b);
                 nq2Var.i1.a(false, true);
                 nq2Var.p0 = true;
-                jt4 jt4Var2 = nq2Var.u1;
-                ol.u1(jt4Var2.r);
-                jt4Var2.r.clearFocus();
+                it4 it4Var2 = nq2Var.u1;
+                ol.u1(it4Var2.r);
+                it4Var2.r.clearFocus();
                 break;
             default:
                 Bundle bundle = new Bundle();

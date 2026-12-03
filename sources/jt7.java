@@ -1,81 +1,182 @@
 // default package
 
-import android.app.AppOpsManager;
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.content.Context;
-import android.content.pm.ApplicationInfo;
-import android.os.Build;
-import android.os.Bundle;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.util.HashSet;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.cast.framework.media.MediaIntentReceiver;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jt7 {
-    public static String d;
-    public static it7 g;
-    public final Context a;
-    public final NotificationManager b;
-    public static final Object c = new Object();
-    public static HashSet e = new HashSet();
-    public static final Object f = new Object();
+public final class jt7 extends c4 {
+    public static final Parcelable.Creator<jt7> CREATOR;
+    public static final qge Z;
+    public static final int[] a0;
+    public final int E;
+    public final int F;
+    public final int G;
+    public final int H;
+    public final int I;
+    public final int J;
+    public final int K;
+    public final int L;
+    public final int M;
+    public final int N;
+    public final int O;
+    public final int P;
+    public final int Q;
+    public final int R;
+    public final int S;
+    public final int T;
+    public final int U;
+    public final int V;
+    public final m4e W;
+    public final boolean X;
+    public final boolean Y;
+    public final ArrayList a;
+    public final int[] b;
+    public final long c;
+    public final String d;
+    public final int e;
+    public final int f;
+    public final int h;
+    public final int n;
+    public final int r;
+    public final int s;
+    public final int w;
+    public final int x;
+    public final int y;
 
-    public jt7(Context context) {
-        this.a = context;
-        this.b = (NotificationManager) context.getSystemService("notification");
-    }
-
-    public static jt7 c(Context context) {
-        return new jt7(context);
-    }
-
-    public final boolean a() {
-        Method method;
-        Integer num;
-        if (Build.VERSION.SDK_INT >= 24) {
-            return ii0.a(this.b);
-        }
-        Context context = this.a;
-        AppOpsManager appOpsManager = (AppOpsManager) context.getSystemService("appops");
-        ApplicationInfo applicationInfo = context.getApplicationInfo();
-        String packageName = context.getApplicationContext().getPackageName();
-        int i = applicationInfo.uid;
-        try {
-            Class<?> cls = Class.forName(AppOpsManager.class.getName());
-            Class<?> cls2 = Integer.TYPE;
-            method = cls.getMethod("checkOpNoThrow", cls2, cls2, String.class);
-            num = (Integer) cls.getDeclaredField("OP_POST_NOTIFICATION").get(Integer.class);
-            num.getClass();
-        } catch (ClassNotFoundException | IllegalAccessException | NoSuchFieldException | NoSuchMethodException | RuntimeException | InvocationTargetException unused) {
-        }
-        return ((Integer) method.invoke(appOpsManager, num, Integer.valueOf(i), packageName)).intValue() == 0;
-    }
-
-    public final void b(int i, String str) {
-        this.b.cancel(str, i);
-    }
-
-    public final void d(int i, Notification notification) {
-        e(null, i, notification);
-    }
-
-    public final void e(String str, int i, Notification notification) {
-        Bundle bundle = notification.extras;
-        if (bundle == null || !bundle.getBoolean("android.support.useSideChannel")) {
-            this.b.notify(str, i, notification);
-            return;
-        }
-        ft7 ft7Var = new ft7(this.a.getPackageName(), i, str, notification);
-        synchronized (f) {
-            it7 it7Var = g;
-            if (it7Var == null) {
-                it7Var = new it7(this.a.getApplicationContext());
-                g = it7Var;
+    static {
+        qee qeeVar = cfe.n;
+        Object[] objArr = {MediaIntentReceiver.ACTION_TOGGLE_PLAYBACK, MediaIntentReceiver.ACTION_STOP_CASTING};
+        for (int i = 0; i < 2; i++) {
+            if (objArr[i] == null) {
+                g7d.j(cn9.k(i, "at index "));
+                return;
             }
-            it7Var.b.obtainMessage(0, ft7Var).sendToTarget();
         }
-        this.b.cancel(str, i);
+        Z = cfe.z(2, objArr);
+        a0 = new int[]{0, 1};
+        CREATOR = new dgd((byte) 5);
+    }
+
+    public jt7(List list, int[] iArr, long j, String str, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, int i11, int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, int i20, int i21, int i22, int i23, int i24, int i25, int i26, int i27, IBinder iBinder, boolean z, boolean z2) {
+        m4e m4eVar;
+        this.a = new ArrayList(list);
+        this.b = Arrays.copyOf(iArr, iArr.length);
+        this.c = j;
+        this.d = str;
+        this.e = i;
+        this.f = i2;
+        this.h = i3;
+        this.n = i4;
+        this.r = i5;
+        this.s = i6;
+        this.w = i7;
+        this.x = i8;
+        this.y = i9;
+        this.E = i10;
+        this.F = i11;
+        this.G = i12;
+        this.H = i13;
+        this.I = i14;
+        this.J = i15;
+        this.K = i16;
+        this.L = i17;
+        this.M = i18;
+        this.N = i19;
+        this.O = i20;
+        this.P = i21;
+        this.Q = i22;
+        this.R = i23;
+        this.S = i24;
+        this.T = i25;
+        this.U = i26;
+        this.V = i27;
+        this.X = z;
+        this.Y = z2;
+        if (iBinder == null) {
+            m4eVar = null;
+        } else {
+            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.INotificationActionsProvider");
+            m4eVar = queryLocalInterface instanceof m4e ? (m4e) queryLocalInterface : new m4e(iBinder, "com.google.android.gms.cast.framework.media.INotificationActionsProvider", (byte) 3);
+        }
+        this.W = m4eVar;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.n(parcel, 2, this.a);
+        int[] iArr = this.b;
+        v4f.g(parcel, 3, Arrays.copyOf(iArr, iArr.length));
+        v4f.q(parcel, 4, 8);
+        parcel.writeLong(this.c);
+        v4f.l(parcel, 5, this.d);
+        v4f.q(parcel, 6, 4);
+        parcel.writeInt(this.e);
+        v4f.q(parcel, 7, 4);
+        parcel.writeInt(this.f);
+        v4f.q(parcel, 8, 4);
+        parcel.writeInt(this.h);
+        v4f.q(parcel, 9, 4);
+        parcel.writeInt(this.n);
+        v4f.q(parcel, 10, 4);
+        parcel.writeInt(this.r);
+        v4f.q(parcel, 11, 4);
+        parcel.writeInt(this.s);
+        v4f.q(parcel, 12, 4);
+        parcel.writeInt(this.w);
+        v4f.q(parcel, 13, 4);
+        parcel.writeInt(this.x);
+        v4f.q(parcel, 14, 4);
+        parcel.writeInt(this.y);
+        v4f.q(parcel, 15, 4);
+        parcel.writeInt(this.E);
+        v4f.q(parcel, 16, 4);
+        parcel.writeInt(this.F);
+        v4f.q(parcel, 17, 4);
+        parcel.writeInt(this.G);
+        v4f.q(parcel, 18, 4);
+        parcel.writeInt(this.H);
+        v4f.q(parcel, 19, 4);
+        parcel.writeInt(this.I);
+        v4f.q(parcel, 20, 4);
+        parcel.writeInt(this.J);
+        v4f.q(parcel, 21, 4);
+        parcel.writeInt(this.K);
+        v4f.q(parcel, 22, 4);
+        parcel.writeInt(this.L);
+        v4f.q(parcel, 23, 4);
+        parcel.writeInt(this.M);
+        v4f.q(parcel, 24, 4);
+        parcel.writeInt(this.N);
+        v4f.q(parcel, 25, 4);
+        parcel.writeInt(this.O);
+        v4f.q(parcel, 26, 4);
+        parcel.writeInt(this.P);
+        v4f.q(parcel, 27, 4);
+        parcel.writeInt(this.Q);
+        v4f.q(parcel, 28, 4);
+        parcel.writeInt(this.R);
+        v4f.q(parcel, 29, 4);
+        parcel.writeInt(this.S);
+        v4f.q(parcel, 30, 4);
+        parcel.writeInt(this.T);
+        v4f.q(parcel, 31, 4);
+        parcel.writeInt(this.U);
+        v4f.q(parcel, 32, 4);
+        parcel.writeInt(this.V);
+        m4e m4eVar = this.W;
+        v4f.f(parcel, 33, m4eVar == null ? null : m4eVar.b);
+        v4f.q(parcel, 34, 4);
+        parcel.writeInt(this.X ? 1 : 0);
+        v4f.q(parcel, 35, 4);
+        parcel.writeInt(this.Y ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

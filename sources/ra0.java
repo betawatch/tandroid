@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ra0 extends da4 {
+public final class ra0 extends ca4 {
     public final Integer a;
 
     public ra0(Integer num) {
@@ -13,11 +13,11 @@ public final class ra0 extends da4 {
         if (obj == this) {
             return true;
         }
-        if (!(obj instanceof da4)) {
+        if (!(obj instanceof ca4)) {
             return false;
         }
         Integer num = this.a;
-        ra0 ra0Var = (ra0) ((da4) obj);
+        ra0 ra0Var = (ra0) ((ca4) obj);
         return num == null ? ra0Var.a == null : num.equals(ra0Var.a);
     }
 

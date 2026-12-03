@@ -13,14 +13,14 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class pd2 {
     public final ld2 a;
     public int b;
     public yk2 c;
     public String d;
-    public b4d e;
+    public a4d e;
     public Drawable f;
     public int g = -1;
 
@@ -31,11 +31,11 @@ public final class pd2 {
     public final void a(Canvas canvas) {
         ld2 ld2Var = this.a;
         ul ulVar = ld2Var.U0;
-        o17 o17Var = ld2Var.ic;
-        Drawable drawable = (Drawable) o17Var.d;
+        n17 n17Var = ld2Var.ic;
+        Drawable drawable = (Drawable) n17Var.d;
         if (drawable == null) {
-            drawable = z00.e((Context) o17Var.b, R.drawable.map_pin);
-            o17Var.d = drawable;
+            drawable = z00.e((Context) n17Var.b, R.drawable.map_pin);
+            n17Var.d = drawable;
         }
         int intrinsicWidth = (int) (drawable.getIntrinsicWidth() * 0.8f);
         int intrinsicHeight = (int) (drawable.getIntrinsicHeight() * 0.8f);
@@ -70,13 +70,13 @@ public final class pd2 {
         ul ulVar = ld2Var2.U0;
         if (ld2Var2.h3 != null) {
             if (ld2Var2.T5.O3()) {
-                xtb.H2.setColor(xtb.v0(xtb.Wc, ld2Var2.gc));
-                xtb.I2.setColor(xtb.v0(ld2Var2.A2() ? xtb.Cc : xtb.Bc, ld2Var2.gc));
+                wtb.H2.setColor(wtb.v0(wtb.Wc, ld2Var2.gc));
+                wtb.I2.setColor(wtb.v0(ld2Var2.A2() ? wtb.Cc : wtb.Bc, ld2Var2.gc));
             } else {
-                xtb.H2.setColor(xtb.v0(xtb.Vc, ld2Var2.gc));
-                xtb.I2.setColor(xtb.v0(ld2Var2.A2() ? xtb.Ae : xtb.ze, ld2Var2.gc));
+                wtb.H2.setColor(wtb.v0(wtb.Vc, ld2Var2.gc));
+                wtb.I2.setColor(wtb.v0(ld2Var2.A2() ? wtb.Ae : wtb.ze, ld2Var2.gc));
             }
-            if (!(t87.n1(ld2Var2.T5.k) instanceof TLRPC.TL_messageMediaGeoLive)) {
+            if (!(s87.n1(ld2Var2.T5.k) instanceof TLRPC.TL_messageMediaGeoLive)) {
                 canvas.save();
                 canvas.translate(ulVar.L0 + ol.M(6.0f), ulVar.x() + ol.M(8.0f));
                 ld2Var2.h3.draw(canvas);
@@ -107,7 +107,7 @@ public final class pd2 {
                     f3 = 2.0f;
                 } else {
                     f2 = 255.0f;
-                    if (t87.n1(ld2Var2.T5.k).period == Integer.MAX_VALUE) {
+                    if (s87.n1(ld2Var2.T5.k).period == Integer.MAX_VALUE) {
                         C = "";
                         f4 = 1.0f;
                         abs = 1.0f;
@@ -115,55 +115,55 @@ public final class pd2 {
                         z = true;
                     } else {
                         f3 = 2.0f;
-                        C = pf6.C(Math.abs(t87.n1(ld2Var2.T5.k).period - (ConnectionsManager.getInstance(i).getCurrentTime() - ld2Var2.T5.k.date)));
-                        abs = 1.0f - (Math.abs(ConnectionsManager.getInstance(i).getCurrentTime() - ld2Var2.T5.k.date) / t87.n1(ld2Var2.T5.k).period);
+                        C = of6.C(Math.abs(s87.n1(ld2Var2.T5.k).period - (ConnectionsManager.getInstance(i).getCurrentTime() - ld2Var2.T5.k.date)));
+                        abs = 1.0f - (Math.abs(ConnectionsManager.getInstance(i).getCurrentTime() - ld2Var2.T5.k.date) / s87.n1(ld2Var2.T5.k).period);
                         f4 = 1.0f;
                     }
                 }
                 float f8 = f4;
                 rectF2.set(ulVar.w() - ol.M(43.0f), x - ol.M(15.0f), ulVar.w() - ol.M(13.0f), ol.M(15.0f) + x);
                 if (ld2Var2.T5.O3()) {
-                    Paint paint = xtb.l2;
-                    int i2 = xtb.Mb;
-                    paint.setColor(xtb.v0(i2, ld2Var2.gc));
-                    xtb.F2.setColor(xtb.v0(i2, ld2Var2.gc));
+                    Paint paint = wtb.l2;
+                    int i2 = wtb.Mb;
+                    paint.setColor(wtb.v0(i2, ld2Var2.gc));
+                    wtb.F2.setColor(wtb.v0(i2, ld2Var2.gc));
                 } else {
-                    Paint paint2 = xtb.l2;
-                    int i3 = xtb.ud;
-                    paint2.setColor(xtb.v0(i3, ld2Var2.gc));
-                    xtb.F2.setColor(xtb.v0(i3, ld2Var2.gc));
+                    Paint paint2 = wtb.l2;
+                    int i3 = wtb.ud;
+                    paint2.setColor(wtb.v0(i3, ld2Var2.gc));
+                    wtb.F2.setColor(wtb.v0(i3, ld2Var2.gc));
                 }
-                int alpha = xtb.H2.getAlpha();
-                int alpha2 = xtb.I2.getAlpha();
-                int alpha3 = xtb.F2.getAlpha();
+                int alpha = wtb.H2.getAlpha();
+                int alpha2 = wtb.I2.getAlpha();
+                int alpha3 = wtb.F2.getAlpha();
                 if (f8 != 1.0f) {
                     f5 = 50.0f;
                     rectF = rectF2;
-                    xtb.H2.setAlpha((int) (alpha * f8));
-                    xtb.I2.setAlpha((int) (alpha2 * f8));
-                    xtb.F2.setAlpha((int) (alpha3 * f8));
+                    wtb.H2.setAlpha((int) (alpha * f8));
+                    wtb.I2.setAlpha((int) (alpha2 * f8));
+                    wtb.F2.setAlpha((int) (alpha3 * f8));
                     canvas.save();
                     canvas.translate(0.0f, (-ol.M(50.0f)) * sd2Var2.L1);
                 } else {
                     rectF = rectF2;
                     f5 = 50.0f;
                 }
-                xtb.l2.setAlpha((int) (f8 * f5));
+                wtb.l2.setAlpha((int) (f8 * f5));
                 StaticLayout staticLayout4 = staticLayout2;
-                canvas.drawCircle(rectF.centerX(), rectF.centerY(), ol.M(15.0f), xtb.l2);
-                xtb.l2.setAlpha((int) (f8 * f2));
+                canvas.drawCircle(rectF.centerX(), rectF.centerY(), ol.M(15.0f), wtb.l2);
+                wtb.l2.setAlpha((int) (f8 * f2));
                 StaticLayout staticLayout5 = staticLayout;
                 ld2Var = ld2Var2;
                 imageReceiver = imageReceiver2;
                 RectF rectF3 = rectF;
-                canvas.drawArc(rectF3, -90.0f, abs * (-360.0f), false, xtb.l2);
+                canvas.drawArc(rectF3, -90.0f, abs * (-360.0f), false, wtb.l2);
                 if (z) {
                     if (this.f == null) {
                         this.f = ld2Var.getContext().getResources().getDrawable(R.drawable.filled_location_forever).mutate();
                     }
-                    if (xtb.F2.getColor() != this.g) {
+                    if (wtb.F2.getColor() != this.g) {
                         Drawable drawable = this.f;
-                        int color = xtb.F2.getColor();
+                        int color = wtb.F2.getColor();
                         this.g = color;
                         drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN));
                     }
@@ -174,12 +174,12 @@ public final class pd2 {
                 } else {
                     sd2Var = sd2Var2;
                     f6 = abs;
-                    float measureText = xtb.F2.measureText(C);
+                    float measureText = wtb.F2.measureText(C);
                     int length = C.length();
                     float f9 = length > 4 ? 0.75f : length > 3 ? 0.85f : 1.0f;
                     canvas.save();
                     canvas.scale(f9, f9, rectF3.centerX(), rectF3.centerY());
-                    canvas.drawText(C, rectF3.centerX() - (measureText / f3), ol.M(4.0f) + x, xtb.F2);
+                    canvas.drawText(C, rectF3.centerX() - (measureText / f3), ol.M(4.0f) + x, wtb.F2);
                     canvas.restore();
                 }
                 if (staticLayout5 != null && staticLayout4 != null) {
@@ -191,9 +191,9 @@ public final class pd2 {
                     canvas.restore();
                 }
                 if (f8 != 1.0f) {
-                    xtb.H2.setAlpha(alpha);
-                    xtb.I2.setAlpha(alpha2);
-                    xtb.F2.setAlpha(alpha3);
+                    wtb.H2.setAlpha(alpha);
+                    wtb.I2.setAlpha(alpha2);
+                    wtb.F2.setAlpha(alpha3);
                     canvas.restore();
                 }
                 sd2 sd2Var3 = sd2Var;
@@ -216,11 +216,11 @@ public final class pd2 {
                 if (ulVar.E() || ulVar.G()) {
                     int M = (int) (((ulVar.N0 / f3) + ulVar.L0) - ol.M(31.0f));
                     int M2 = (int) ((((ulVar.O0 / f3) + ulVar.M0) - ol.M(38.0f)) - ((f - j63.k.getInterpolation(f10)) * ol.M(16.0f)));
-                    o17 o17Var = ld2Var.ic;
-                    Drawable drawable2 = (Drawable) o17Var.c;
+                    n17 n17Var = ld2Var.ic;
+                    Drawable drawable2 = (Drawable) n17Var.c;
                     if (drawable2 == null) {
-                        drawable2 = z00.e((Context) o17Var.b, R.drawable.livepin);
-                        o17Var.c = drawable2;
+                        drawable2 = z00.e((Context) n17Var.b, R.drawable.livepin);
+                        n17Var.c = drawable2;
                     }
                     gg0.s(M, M2, drawable2);
                     float f11 = f10 * 5.0f;

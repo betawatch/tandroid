@@ -1,44 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.view.ViewTreeObserver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class v05 extends q0b {
-    public final /* synthetic */ byte u3 = 0;
-    public final /* synthetic */ lz0 v3;
+public final class v05 extends xi9 {
+    public final /* synthetic */ ViewTreeObserver d0;
+    public final /* synthetic */ n05 e0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v05(h15 h15Var, Context context, int i, long j, stb stbVar) {
-        super(context, i, j, stbVar, null);
-        this.v3 = h15Var;
+    public v05(long j, String str, long j2, rtb rtbVar, ViewTreeObserver viewTreeObserver, n05 n05Var) {
+        super(j, str, j2, rtbVar);
+        this.d0 = viewTreeObserver;
+        this.e0 = n05Var;
     }
 
-    @Override // ky0
-    public final int K() {
-        switch (this.u3) {
-            case 1:
-                return ((q0b) this.v3).K();
-            default:
-                return super.K();
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onPause() {
+        super.onPause();
+        this.d0.removeOnPreDrawListener(this.e0);
     }
 
-    @Override // q0b, ky0, xg0
-    public final b41 j() {
-        switch (this.u3) {
-            case 0:
-                h15 h15Var = (h15) this.v3;
-                return new b41(h15Var.c, h15Var.H0);
-            default:
-                return super.j();
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v05(q0b q0bVar, Context context, int i, long j, stb stbVar, View view) {
-        super(context, i, j, stbVar, view);
-        this.v3 = q0bVar;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onResume() {
+        super.onResume();
+        this.d0.addOnPreDrawListener(this.e0);
     }
 }

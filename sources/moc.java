@@ -1,21 +1,34 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class moc extends voc {
-    public final /* synthetic */ woc u0;
+public final class moc extends AnimatorListenerAdapter {
+    public boolean a;
+    public final /* synthetic */ View b;
+    public final /* synthetic */ float c;
+    public final /* synthetic */ voc d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public moc(woc wocVar, Context context, boolean z, int i, stb stbVar) {
-        super(i, stbVar, context, z);
-        this.u0 = wocVar;
+    public moc(voc vocVar, View view, float f) {
+        this.d = vocVar;
+        this.b = view;
+        this.c = f;
     }
 
-    @Override // voc
-    public final void f(float f, int i, int i2) {
-        super.f(f, i, i2);
-        this.u0.y(f <= 0.5f ? i : i2, i < i2);
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        super.onAnimationCancel(animator);
+        this.a = true;
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        if (this.a) {
+            return;
+        }
+        this.d.E(this.b, this.c);
     }
 }

@@ -1,94 +1,75 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class m4b extends x0b {
-    public Paint[] r;
-    public final /* synthetic */ short s;
-    public final /* synthetic */ byte w;
+public final class m4b extends af0 {
+    public dva H;
+    private Path I;
+    public final RectF J;
+    public final Drawable K;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    /* JADX WARN: Multi-variable type inference failed */
-    public m4b(Context context, int i, int i2) {
+    public m4b(Context context, Context context2) {
         super(context);
-        this.s = i;
-        this.w = i2;
-        c();
+        this.I = new Path();
+        this.J = new RectF();
+        this.K = z00.e(context2, R.drawable.large_locked_post);
     }
 
-    @Override // x0b
-    public final void a() {
-        int f;
-        float f2;
-        int i;
-        int i2;
-        w0b w0bVar = new w0b(this.s);
-        this.a = w0bVar;
-        w0bVar.N = es7.p1;
-        int i3 = 0;
-        w0bVar.L = false;
-        w0bVar.G = false;
-        w0bVar.J = true;
-        w0bVar.H = true;
-        w0bVar.I = false;
-        w0bVar.m = true;
-        w0bVar.h = true;
-        byte b = this.w;
-        if (b == 1) {
-            w0bVar.k = ol.M(24.0f);
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        m4b m4bVar;
+        Canvas canvas2;
+        super.dispatchDraw(canvas);
+        dva dvaVar = this.H;
+        if (dvaVar == null) {
+            dvaVar = dva.e(this);
+            this.H = dvaVar;
         }
-        this.r = new Paint[b == 2 ? 40 : 20];
-        while (true) {
-            Paint[] paintArr = this.r;
-            if (i3 >= paintArr.length) {
-                break;
-            }
-            paintArr[i3] = new Paint(1);
-            if (b == 2) {
-                if (i3 >= 20) {
-                    f2 = (i3 - 20) / 19.0f;
-                    i = -1005568;
-                    i2 = -2062336;
-                } else if (i3 % 5 == 0) {
-                    f = -2340;
-                } else {
-                    f2 = i3 / 19.0f;
-                    i = -10645;
-                    i2 = -20165;
-                }
-                f = lo2.f(f2, i, i2);
-            } else {
-                f = lo2.f(i3 / (this.r.length - 1), -371690, -14281);
-            }
-            this.r[i3].setColorFilter(new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN));
-            i3++;
+        if (dvaVar != null) {
+            float width = getWidth();
+            float height = getHeight();
+            RectF rectF = this.J;
+            rectF.set(0.0f, 0.0f, width, height);
+            this.I.rewind();
+            this.I.addRoundRect(rectF, ol.M(24.0f), ol.M(24.0f), Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(this.I);
+            m4bVar = this;
+            canvas2 = canvas;
+            this.H.c(canvas2, m4bVar, getWidth(), getHeight(), 1.0f, false);
+            canvas2.restore();
+        } else {
+            m4bVar = this;
+            canvas2 = canvas;
         }
-        w0b w0bVar2 = this.a;
-        w0bVar2.l = new y22(this, (byte) 9);
-        w0bVar2.r = (byte) 17;
-        w0bVar2.s = (byte) 18;
-        w0bVar2.t = (byte) 19;
-        if (b == 2) {
-            w0bVar2.M = true;
-            w0bVar2.r = (byte) 9;
-            w0bVar2.s = (byte) 11;
-            w0bVar2.t = (byte) 13;
-            w0bVar2.o = 1.6f;
-            w0bVar2.x = (short) 1400;
-            w0bVar2.y = (short) 1600;
-            w0bVar2.K = true;
-        }
-        w0bVar2.P = xtb.G6;
-        w0bVar2.c();
+        int width2 = m4bVar.getWidth();
+        Drawable drawable = m4bVar.K;
+        drawable.setBounds((width2 - drawable.getIntrinsicWidth()) / 2, (m4bVar.getHeight() - drawable.getIntrinsicHeight()) / 2, (drawable.getIntrinsicWidth() + m4bVar.getWidth()) / 2, (drawable.getIntrinsicHeight() + m4bVar.getHeight()) / 2);
+        drawable.draw(canvas2);
     }
 
-    @Override // x0b
-    public final int getStarsRectWidth() {
-        return getMeasuredWidth();
+    @Override // af0, android.view.View
+    public final void onAttachedToWindow() {
+        dva dvaVar = this.H;
+        if (dvaVar != null) {
+            dvaVar.a(this);
+        }
+        super.onAttachedToWindow();
+    }
+
+    @Override // af0, android.view.View
+    public final void onDetachedFromWindow() {
+        dva dvaVar = this.H;
+        if (dvaVar != null) {
+            dvaVar.b(this);
+        }
+        super.onDetachedFromWindow();
     }
 }

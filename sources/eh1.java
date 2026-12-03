@@ -7,9 +7,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eh1 implements qic {
+public final /* synthetic */ class eh1 implements pic {
     public final /* synthetic */ byte a = 0;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
@@ -18,16 +18,16 @@ public final /* synthetic */ class eh1 implements qic {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public /* synthetic */ eh1(int i, long j, ky0 ky0Var, stb stbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
+    public /* synthetic */ eh1(int i, long j, ky0 ky0Var, rtb rtbVar, Context context, TL_payments.connectedBotStarRef connectedbotstarref) {
         this.d = i;
         this.f = connectedbotstarref;
         this.g = ky0Var;
         this.c = context;
         this.b = j;
-        this.e = stbVar;
+        this.e = rtbVar;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
         int i;
         SpannableStringBuilder T2;
@@ -42,32 +42,32 @@ public final /* synthetic */ class eh1 implements qic {
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj5;
                 ky0 ky0Var = (ky0) obj4;
                 Context context = (Context) obj3;
-                stb stbVar = (stb) obj2;
+                rtb rtbVar = (rtb) obj2;
                 TL_payments.connectedBotStarRef connectedbotstarref2 = (TL_payments.connectedBotStarRef) obj;
                 int i2 = this.d;
                 long j2 = this.b;
                 if (connectedbotstarref2 != null) {
                     ky0Var.dismiss();
-                    oh1.K0(context, i2, connectedbotstarref2, j2, stbVar);
+                    oh1.K0(context, i2, connectedbotstarref2, j2, rtbVar);
                     break;
                 } else {
-                    TLRPC.User X1 = zg7.s1(i2).X1(Long.valueOf(connectedbotstarref.bot_id));
+                    TLRPC.User X1 = yg7.s1(i2).X1(Long.valueOf(connectedbotstarref.bot_id));
                     if (X1 != null) {
-                        zg7.s1(i2).e3(X1, 0, true, new ch1(ky0Var, context, i2, j2, stbVar, (byte) 1));
+                        yg7.s1(i2).e3(X1, 0, true, new ch1(ky0Var, context, i2, j2, rtbVar, (byte) 1));
                         break;
                     }
                 }
                 break;
             case 1:
-                uh7 uh7Var = (uh7) obj5;
+                th7 th7Var = (th7) obj5;
                 Context context2 = (Context) obj3;
-                stb stbVar2 = (stb) obj2;
+                rtb rtbVar2 = (rtb) obj2;
                 b41 b41Var = (b41) obj4;
                 String str = (String) obj;
                 if (str != null) {
-                    tx7.g(j);
-                    uh7Var.run();
-                    gy7.t(context2, this.d, stbVar2, b41Var, str, null);
+                    sx7.g(j);
+                    th7Var.run();
+                    fy7.t(context2, this.d, rtbVar2, b41Var, str, null);
                     break;
                 }
                 break;
@@ -76,7 +76,7 @@ public final /* synthetic */ class eh1 implements qic {
                 int[] iArr = (int[]) obj3;
                 ArrayList arrayList = (ArrayList) obj2;
                 TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers2 = (TLRPC.TL_messages_invitedUsers) obj;
-                r5c r5cVar = ((c5c) obj5).b;
+                q5c q5cVar = ((b5c) obj5).b;
                 if (tL_messages_invitedUsers2 != null) {
                     tL_messages_invitedUsers.missing_invitees.addAll(tL_messages_invitedUsers2.missing_invitees);
                 }
@@ -84,22 +84,22 @@ public final /* synthetic */ class eh1 implements qic {
                 iArr[0] = i3;
                 if (i3 == this.d) {
                     if (!tL_messages_invitedUsers.missing_invitees.isEmpty()) {
-                        TLRPC.Chat M0 = r5cVar.getMessagesController().M0(Long.valueOf(j));
-                        i = ((e) r5cVar).currentAccount;
+                        TLRPC.Chat M0 = q5cVar.getMessagesController().M0(Long.valueOf(j));
+                        i = ((e) q5cVar).currentAccount;
                         qj.f(i, M0, tL_messages_invitedUsers);
                         break;
                     } else {
-                        b41 b0 = b41.b0(r5cVar);
-                        TLRPC.Chat M02 = r5cVar.getMessagesController().M0(Long.valueOf(j));
+                        b41 b0 = b41.b0(q5cVar);
+                        TLRPC.Chat M02 = q5cVar.getMessagesController().M0(Long.valueOf(j));
                         b0.getClass();
                         if (arrayList.size() == 0) {
                             T2 = null;
                         } else if (arrayList.size() != 1) {
-                            T2 = ne2.V(M02) ? ol.T2(pf6.G(arrayList.size(), "AddedMembersToChannel", new Object[0])) : ol.T2(pf6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
+                            T2 = ne2.V(M02) ? ol.T2(of6.G(arrayList.size(), "AddedMembersToChannel", new Object[0])) : ol.T2(of6.G(arrayList.size(), "AddedSubscribersToChannel", new Object[0]));
                         } else if (ne2.V(M02)) {
-                            T2 = ol.T2(pf6.a0("HasBeenAddedToChannel", null, 2131749110, "**" + mhc.k((TLRPC.User) arrayList.get(0), true) + "**"));
+                            T2 = ol.T2(of6.a0("HasBeenAddedToChannel", null, 2131749110, "**" + lhc.k((TLRPC.User) arrayList.get(0), true) + "**"));
                         } else {
-                            T2 = ol.T2(pf6.a0("HasBeenAddedToGroup", null, 2131749109, "**" + mhc.k((TLRPC.User) arrayList.get(0), true) + "**"));
+                            T2 = ol.T2(of6.a0("HasBeenAddedToGroup", null, 2131749109, "**" + lhc.k((TLRPC.User) arrayList.get(0), true) + "**"));
                         }
                         b0.V(arrayList, T2, null, null).j();
                         break;
@@ -109,17 +109,17 @@ public final /* synthetic */ class eh1 implements qic {
         }
     }
 
-    public /* synthetic */ eh1(long j, uh7 uh7Var, Context context, int i, stb stbVar, b41 b41Var) {
+    public /* synthetic */ eh1(long j, th7 th7Var, Context context, int i, rtb rtbVar, b41 b41Var) {
         this.b = j;
-        this.f = uh7Var;
+        this.f = th7Var;
         this.c = context;
         this.d = i;
-        this.e = stbVar;
+        this.e = rtbVar;
         this.g = b41Var;
     }
 
-    public /* synthetic */ eh1(c5c c5cVar, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, ArrayList arrayList, long j) {
-        this.f = c5cVar;
+    public /* synthetic */ eh1(b5c b5cVar, TLRPC.TL_messages_invitedUsers tL_messages_invitedUsers, int[] iArr, int i, ArrayList arrayList, long j) {
+        this.f = b5cVar;
         this.g = tL_messages_invitedUsers;
         this.c = iArr;
         this.d = i;

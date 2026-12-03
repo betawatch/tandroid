@@ -1,38 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class xp5 {
-    public static final fp8 c = new fp8("|S||P|");
-    public static final fp8 d = new fp8("|S|id");
-    public static final String[] e = {"*", "FCM", "GCM", ""};
-    public final xy5 a;
-    public final String b;
+public final class xp5 extends xm6 {
+    public final /* synthetic */ byte g;
+    public final String h;
+    public final String i;
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0041, code lost:
-    
-        if (r1.isEmpty() != false) goto L12;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public xp5(cl4 cl4Var) {
-        cl4Var.a();
-        this.a = new xy5(cl4Var.a, "com.google.android.gms.appid");
-        cl4Var.a();
-        rl4 rl4Var = cl4Var.c;
-        String str = rl4Var.e;
-        if (str == null) {
-            cl4Var.a();
-            str = rl4Var.b;
-            if (str.startsWith("1:") || str.startsWith("2:")) {
-                String[] split = str.split(":");
-                if (split.length == 4) {
-                    str = split[1];
-                }
-                str = null;
-            }
+    public /* synthetic */ xp5(String str, String str2, byte b) {
+        this.g = b;
+        this.h = str;
+        this.i = str2;
+    }
+
+    @Override // xm6
+    public final void a(axd axdVar) {
+        switch (this.g) {
+            case 0:
+                axdVar.i(this);
+                break;
+            default:
+                axdVar.s(this);
+                break;
         }
-        this.b = str;
+    }
+
+    @Override // xm6
+    public final String f() {
+        byte b = this.g;
+        String str = this.i;
+        String str2 = this.h;
+        switch (b) {
+            case 0:
+                return "destination=" + str2 + ", title=" + str;
+            default:
+                return "destination=" + str2 + ", title=" + str;
+        }
     }
 }

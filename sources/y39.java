@@ -1,38 +1,36 @@
 // default package
 
-import android.util.SparseArray;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
+import org.telegram.tgnet.TLRPC;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
 public final class y39 {
-    public static final y39 a;
-    public static final /* synthetic */ y39[] b;
+    public static final y39[] f = new y39[4];
+    public final int a;
+    public TLRPC.TL_shareThemeBackdrops b;
+    public boolean c;
+    public boolean d;
+    public final ArrayList e = new ArrayList();
 
-    static {
-        y39 y39Var = new y39("DEFAULT", 0);
-        a = y39Var;
-        y39 y39Var2 = new y39("UNMETERED_ONLY", 1);
-        y39 y39Var3 = new y39("UNMETERED_OR_DAILY", 2);
-        y39 y39Var4 = new y39("FAST_IF_RADIO_AWAKE", 3);
-        y39 y39Var5 = new y39("NEVER", 4);
-        y39 y39Var6 = new y39("UNRECOGNIZED", 5);
-        b = new y39[]{y39Var, y39Var2, y39Var3, y39Var4, y39Var5, y39Var6};
-        SparseArray sparseArray = new SparseArray();
-        sparseArray.put(0, y39Var);
-        sparseArray.put(1, y39Var2);
-        sparseArray.put(2, y39Var3);
-        sparseArray.put(3, y39Var4);
-        sparseArray.put(4, y39Var5);
-        sparseArray.put(-1, y39Var6);
-    }
-
-    public static y39 valueOf(String str) {
-        return (y39) Enum.valueOf(y39.class, str);
-    }
-
-    public static y39[] values() {
-        return (y39[]) b.clone();
+    public y39(int i) {
+        this.a = i;
+        String string = yg7.s1(i).Y3.getString("qrBackdrops", null);
+        if (TextUtils.isEmpty(string)) {
+            return;
+        }
+        try {
+            SerializedData serializedData = new SerializedData(Utilities.v(string));
+            TLRPC.ShareThemeBackdrops TLdeserialize = TLRPC.ShareThemeBackdrops.TLdeserialize(serializedData, serializedData.readInt32(false), false);
+            if (TLdeserialize instanceof TLRPC.TL_shareThemeBackdrops) {
+                this.b = (TLRPC.TL_shareThemeBackdrops) TLdeserialize;
+            }
+            serializedData.cleanup();
+        } catch (Exception e) {
+            ue4.g(e, true);
+        }
     }
 }

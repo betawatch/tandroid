@@ -1,59 +1,40 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.view.View;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.Button;
-import org.telegram.tgnet.TLObject;
+import java.util.HashSet;
+import org.telegram.ui.f0;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jub extends View {
-    public static final /* synthetic */ int c = 0;
-    public final Paint a;
-    public int[] b;
+public final class jub extends a01 implements otb {
+    public int e;
+    public final /* synthetic */ f0 f;
 
-    public jub(Context context) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jub(f0 f0Var, Context context) {
         super(context);
-        this.a = new Paint(1);
-        this.b = new int[7];
+        this.f = f0Var;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        float measuredWidth = getMeasuredWidth() * 0.5f;
-        float measuredHeight = getMeasuredHeight() * 0.5f;
-        float M = ol.M(5.0f);
-        float M2 = ol.M(20.0f) - M;
-        Paint.Style style = Paint.Style.FILL;
-        Paint paint = this.a;
-        paint.setStyle(style);
-        int i = 0;
-        paint.setColor(this.b[0]);
-        canvas.drawCircle(measuredWidth, measuredHeight, M, paint);
-        double d = 0.0d;
-        while (i < 6) {
-            float sin = (((float) Math.sin(d)) * M2) + measuredWidth;
-            float cos = measuredHeight - (((float) Math.cos(d)) * M2);
-            i++;
-            paint.setColor(this.b[i]);
-            canvas.drawCircle(sin, cos, M, paint);
-            d += 1.0471975511965976d;
+    @Override // otb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Mj));
+    }
+
+    @Override // otb
+    public final void updateColors() {
+        zz0 zz0Var = this.d;
+        if (zz0Var != null) {
+            try {
+                int w0 = wtb.w0(null, wtb.Mj, false);
+                if (w0 != this.e) {
+                    this.e = w0;
+                    zz0Var.setOuterColor(w0);
+                    zz0Var.invalidate();
+                }
+            } catch (Exception e) {
+                ue4.g(e, true);
+            }
         }
-    }
-
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        accessibilityNodeInfo.setText(pf6.M0(2131751972, "ColorPickerMainColor"));
-        accessibilityNodeInfo.setClassName(Button.class.getName());
-        accessibilityNodeInfo.setEnabled(true);
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(62.0f), TLObject.FLAG_30));
     }
 }

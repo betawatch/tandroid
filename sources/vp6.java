@@ -1,111 +1,118 @@
 // default package
 
-import android.animation.ObjectAnimator;
-import android.graphics.Canvas;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class vp6 extends FrameLayout {
-    public TextView a;
-    public TextView b;
-    public zz0 c;
-    public long d;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class vp6 implements xj7 {
+    public final String a;
+    public final byte[] b;
+    public final int c;
+    public final int d;
 
-    public final void a(ArrayList arrayList, boolean z) {
-        TextView textView = this.b;
-        zz0 zz0Var = this.c;
-        super.setEnabled(z);
-        TextView textView2 = this.a;
-        if (arrayList != null) {
-            arrayList.add(ObjectAnimator.ofFloat(textView2, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(zz0Var, "alpha", z ? 1.0f : 0.5f));
-            arrayList.add(ObjectAnimator.ofFloat(textView, "alpha", z ? 1.0f : 0.5f));
-        } else {
-            textView2.setAlpha(z ? 1.0f : 0.5f);
-            zz0Var.setAlpha(z ? 1.0f : 0.5f);
-            textView.setAlpha(z ? 1.0f : 0.5f);
-        }
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.dispatchTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public long getSize() {
-        return this.d;
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        canvas.drawLine(pf6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (pf6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, xtb.j0);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onInterceptTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(80.0f), TLObject.FLAG_30));
-        setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(80.0f));
-        int measuredWidth = getMeasuredWidth() - ol.M(42.0f);
-        TextView textView = this.b;
-        textView.measure(View.MeasureSpec.makeMeasureSpec(measuredWidth, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), TLObject.FLAG_30));
-        this.a.measure(View.MeasureSpec.makeMeasureSpec(z00.d(8.0f, measuredWidth - textView.getMeasuredWidth(), ol.M(10.0f)), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), TLObject.FLAG_30));
-        this.c.measure(op8.f(20.0f, getMeasuredWidth(), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(30.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (isEnabled()) {
-            return super.onTouchEvent(motionEvent);
-        }
-        return true;
-    }
-
-    public void setSize(long j) {
-        float max;
-        float f;
-        float f2;
-        this.d = j;
-        this.b.setText(pf6.a0("AutodownloadSizeLimitUpTo", null, 2131753757, ol.j0(j, false, false)));
-        long j2 = j - 512000;
-        if (j2 < 536576) {
-            f2 = Math.max(0.0f, j2 / 536576.0f) * 0.25f;
-        } else {
-            long j3 = j - 1048576;
-            if (j3 < 9437184) {
-                f2 = (Math.max(0.0f, j3 / 9437184.0f) * 0.25f) + 0.25f;
-            } else {
-                long j4 = j - 10485760;
-                if (j4 < 94371840) {
-                    max = Math.max(0.0f, j4 / 9.437184E7f) * 0.25f;
-                    f = 0.5f;
-                } else {
-                    max = Math.max(0.0f, (j - 104857600) / 1.9922944E9f) * 0.25f;
-                    f = 0.75f;
+    public vp6(String str, byte[] bArr, int i, int i2) {
+        boolean z;
+        byte b;
+        str.getClass();
+        switch (str) {
+            case "com.android.capture.fps":
+                if (i2 == 23 && bArr.length == 4) {
+                    z = true;
                 }
-                f2 = max + f;
-            }
+                v2f.f(z);
+                break;
+            case "auxiliary.tracks.interleaved":
+                if (i2 == 75 && bArr.length == 1 && ((b = bArr[0]) == 0 || b == 1)) {
+                    z = true;
+                }
+                v2f.f(z);
+                break;
+            case "auxiliary.tracks.length":
+            case "auxiliary.tracks.offset":
+                if (i2 == 78 && bArr.length == 8) {
+                    z = true;
+                }
+                v2f.f(z);
+                break;
+            case "auxiliary.tracks.map":
+                v2f.f(i2 == 0);
+                break;
         }
-        this.c.setProgress(Math.min(1.0f, f2));
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
+        this.d = i2;
     }
 
-    public void setText(String str) {
-        this.a.setText(str);
+    @Override // xj7
+    public final cr4 a() {
+        return null;
+    }
+
+    @Override // xj7
+    public final byte[] c() {
+        return null;
+    }
+
+    public final ArrayList d() {
+        v2f.o("Metadata is not an auxiliary tracks map", this.a.equals("auxiliary.tracks.map"));
+        byte[] bArr = this.b;
+        byte b = bArr[1];
+        ArrayList arrayList = new ArrayList();
+        for (int i = 0; i < b; i = ig4.g(bArr[i + 2] & 255, i, 1, arrayList)) {
+        }
+        return arrayList;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || vp6.class != obj.getClass()) {
+            return false;
+        }
+        vp6 vp6Var = (vp6) obj;
+        return this.a.equals(vp6Var.a) && Arrays.equals(this.b, vp6Var.b) && this.c == vp6Var.c && this.d == vp6Var.d;
+    }
+
+    public final int hashCode() {
+        return ((((Arrays.hashCode(this.b) + wt2.j(527, 31, this.a)) * 31) + this.c) * 31) + this.d;
+    }
+
+    public final String toString() {
+        String sb;
+        String str = this.a;
+        byte[] bArr = this.b;
+        int i = this.d;
+        if (i == 0) {
+            if (str.equals("auxiliary.tracks.map")) {
+                ArrayList d = d();
+                StringBuilder r = ig4.r("track types = ");
+                new re3(String.valueOf(',')).a(r, d.iterator());
+                sb = r.toString();
+            }
+            sb = gic.g0(bArr);
+        } else if (i == 1) {
+            sb = gic.r(bArr);
+        } else if (i == 23) {
+            v2f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
+            sb = String.valueOf(Float.intBitsToFloat(twe.c(bArr[0], bArr[1], bArr[2], bArr[3])));
+        } else if (i == 67) {
+            v2f.b(bArr.length, 4, "array too small: %s < %s", bArr.length >= 4);
+            sb = String.valueOf(twe.c(bArr[0], bArr[1], bArr[2], bArr[3]));
+        } else if (i != 75) {
+            if (i == 78) {
+                sb = String.valueOf(new c38(bArr).G());
+            }
+            sb = gic.g0(bArr);
+        } else {
+            sb = String.valueOf(bArr[0] & 255);
+        }
+        return ig4.q("mdta: key=", str, ", value=", sb);
+    }
+
+    @Override // xj7
+    public final void b(hx6 hx6Var) {
     }
 }

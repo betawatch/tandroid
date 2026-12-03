@@ -2,24 +2,24 @@
 
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vb3 {
     public final String a;
-    public final dr4 b;
-    public final dr4 c;
+    public final cr4 b;
+    public final cr4 c;
     public final byte d;
     public final int e;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public vb3(String str, dr4 dr4Var, dr4 dr4Var2, int i, int i2) {
-        w2f.f(i == 0 || i2 == 0);
-        w2f.f(!TextUtils.isEmpty(str));
+    public vb3(String str, cr4 cr4Var, cr4 cr4Var2, int i, int i2) {
+        v2f.f(i == 0 || i2 == 0);
+        v2f.f(!TextUtils.isEmpty(str));
         this.a = str;
-        dr4Var.getClass();
-        this.b = dr4Var;
-        dr4Var2.getClass();
-        this.c = dr4Var2;
+        cr4Var.getClass();
+        this.b = cr4Var;
+        cr4Var2.getClass();
+        this.c = cr4Var2;
         this.d = i;
         this.e = i2;
     }

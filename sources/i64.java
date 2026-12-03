@@ -8,7 +8,7 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class i64 extends FrameLayout {
     public final Paint a;
@@ -62,7 +62,7 @@ public abstract class i64 extends FrameLayout {
 
     public final void b() {
         j64 j64Var = this.h;
-        jb9 selectionBounds = j64Var.getSelectionBounds();
+        ib9 selectionBounds = j64Var.getSelectionBounds();
         FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) getLayoutParams();
         layoutParams.leftMargin = (int) selectionBounds.a;
         layoutParams.topMargin = (int) selectionBounds.b;
@@ -149,8 +149,8 @@ public abstract class i64 extends FrameLayout {
                                     j64Var.w = true;
                                     ol.r(e64Var);
                                     int[] v = j64Var.H.v(j64Var);
-                                    float a = yze.a(v[0], v[1], j64Var.b, j64Var.c);
-                                    float a2 = yze.a(v[0], v[1], f, f2);
+                                    float a = xze.a(v[0], v[1], j64Var.b, j64Var.c);
+                                    float a2 = xze.a(v[0], v[1], f, f2);
                                     float f7 = 0.0f;
                                     if (a > 0.0f) {
                                         j64Var.j(a2 / a);
@@ -195,7 +195,7 @@ public abstract class i64 extends FrameLayout {
                         if (getParent() instanceof c64) {
                             ((c64) getParent()).invalidate();
                         }
-                        if (a3 == 3 && (j64Var instanceof c99)) {
+                        if (a3 == 3 && (j64Var instanceof b99)) {
                             ol.e3(e64Var, ViewConfiguration.getLongPressTimeout());
                         }
                         z2 = true;

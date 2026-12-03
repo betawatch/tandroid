@@ -1,58 +1,36 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ng6 implements ina {
-    public final /* synthetic */ vg6 a;
+public final class ng6 extends toa {
+    public final /* synthetic */ ug6 x2;
 
-    public ng6(vg6 vg6Var) {
-        this.a = vg6Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ng6(ug6 ug6Var, Context context, loa loaVar, ug6 ug6Var2, mg6 mg6Var, rtb rtbVar) {
+        super(context, 0L, loaVar, 0, null, null, null, 8, 0, ug6Var2, mg6Var, 0, rtbVar, null);
+        this.x2 = ug6Var;
     }
 
-    @Override // ina
-    public final void W() {
-        vg6 vg6Var = this.a;
-        og6 og6Var = vg6Var.R0;
-        int W = og6Var == null ? 0 : og6Var.W(8);
-        vg6Var.S0.setText(pf6.G(W, "LocationStories", new Object[0]));
-        lg6 lg6Var = vg6Var.Q;
-        boolean z = W > 0;
-        if (lg6Var.a0 != z) {
-            lg6Var.a0 = z;
-            lg6Var.f();
-            vg6Var.R.A0(0, ol.M(200.0f), null);
-        }
-    }
-
-    @Override // ina
-    public final boolean Y() {
-        return false;
-    }
-
-    @Override // ina
-    public final mc9 e() {
-        return this.a.R;
-    }
-
-    @Override // ina
-    public final TLRPC.Chat f() {
-        return null;
-    }
-
-    @Override // ina
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
-    }
-
-    @Override // ina
-    public final boolean u() {
+    @Override // toa
+    public final boolean H() {
         return true;
     }
 
-    @Override // ina
-    public final void K() {
+    @Override // toa
+    public final int I0() {
+        return 32;
+    }
+
+    @Override // toa
+    public final int Z0() {
+        return 3;
+    }
+
+    @Override // toa
+    public final TL_stories.MediaArea getStoriesArea() {
+        return this.x2.T0;
     }
 }

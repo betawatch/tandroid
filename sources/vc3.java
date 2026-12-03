@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vc3 implements qt3 {
     public final Set E;
@@ -26,35 +26,35 @@ public final class vc3 implements qt3 {
     public Looper J;
     public Handler K;
     public byte[] L;
-    public ol8 M;
+    public nl8 M;
     public volatile d1 N;
     public final UUID a;
-    public final el4 b;
-    public final qk4 c;
+    public final dl4 b;
+    public final pk4 c;
     public final HashMap d;
     public final boolean e;
     public final int[] f;
     public final boolean h;
     public final aj2 n;
-    public final rdf r;
-    public final ls9 s;
+    public final qdf r;
+    public final ks9 s;
     public final int w;
     public final ArrayList x;
     public final Set y;
 
-    public vc3(UUID uuid, qk4 qk4Var, HashMap hashMap, boolean z, int[] iArr, boolean z2, rdf rdfVar) {
+    public vc3(UUID uuid, pk4 pk4Var, HashMap hashMap, boolean z, int[] iArr, boolean z2, qdf qdfVar) {
         uuid.getClass();
-        w2f.e("Use C.CLEARKEY_UUID instead", !m61.c.equals(uuid));
+        v2f.e("Use C.CLEARKEY_UUID instead", !m61.c.equals(uuid));
         this.a = uuid;
-        this.b = iu4.d;
-        this.c = qk4Var;
+        this.b = hu4.d;
+        this.c = pk4Var;
         this.d = hashMap;
         this.e = z;
         this.f = iArr;
         this.h = z2;
-        this.r = rdfVar;
+        this.r = qdfVar;
         this.n = new aj2((byte) 21);
-        this.s = new ls9((Object) this, (byte) 27);
+        this.s = new ks9((Object) this, (byte) 27);
         this.x = new ArrayList();
         this.y = Collections.newSetFromMap(new IdentityHashMap());
         this.E = Collections.newSetFromMap(new IdentityHashMap());
@@ -69,7 +69,7 @@ public final class vc3 implements qt3 {
         jt3 g = sc3Var.g();
         g.getClass();
         Throwable cause = g.getCause();
-        return (cause instanceof ResourceBusyException) || iqe.c(cause);
+        return (cause instanceof ResourceBusyException) || hqe.c(cause);
     }
 
     public static ArrayList h(it3 it3Var, UUID uuid, boolean z) {
@@ -85,7 +85,7 @@ public final class vc3 implements qt3 {
 
     @Override // qt3
     public final void a() {
-        e84 kqfVar;
+        e84 jqfVar;
         j(true);
         int i = this.F;
         this.F = i + 1;
@@ -97,18 +97,18 @@ public final class vc3 implements qt3 {
             this.b.getClass();
             try {
                 try {
-                    kqfVar = new iu4(uuid);
-                } catch (ggc unused) {
-                    bmd.c("FrameworkMediaDrm", "Failed to instantiate a FrameworkMediaDrm for uuid: " + uuid + ".");
-                    kqfVar = new kqf((byte) 18);
+                    jqfVar = new hu4(uuid);
+                } catch (fgc unused) {
+                    amd.c("FrameworkMediaDrm", "Failed to instantiate a FrameworkMediaDrm for uuid: " + uuid + ".");
+                    jqfVar = new jqf((byte) 18);
                 }
-                this.G = kqfVar;
-                kqfVar.l(new sfd(this));
+                this.G = jqfVar;
+                jqfVar.l(new rfd(this));
                 return;
             } catch (UnsupportedSchemeException e) {
-                throw new ggc(e);
+                throw new fgc(e);
             } catch (Exception e2) {
-                throw new ggc(e2);
+                throw new fgc(e2);
             }
         }
         if (this.w == -9223372036854775807L) {
@@ -127,25 +127,25 @@ public final class vc3 implements qt3 {
 
     /* JADX WARN: Code restructure failed: missing block: B:9:0x0028, code lost:
     
-        if (gu4.c == false) goto L11;
+        if (fu4.c == false) goto L11;
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final kt3 b(Looper looper, nt3 nt3Var, dr4 dr4Var, boolean z) {
+    public final kt3 b(Looper looper, nt3 nt3Var, cr4 cr4Var, boolean z) {
         ArrayList arrayList;
         if (this.N == null) {
             this.N = new d1(this, looper, (byte) 3);
         }
-        it3 it3Var = dr4Var.x;
+        it3 it3Var = cr4Var.x;
         int i = 0;
         sc3 sc3Var = null;
         if (it3Var == null) {
-            int h = jk7.h(dr4Var.t);
+            int h = ik7.h(cr4Var.t);
             e84 e84Var = this.G;
             e84Var.getClass();
             if (e84Var.u() == 2) {
-                HashSet hashSet = dx6.a;
+                HashSet hashSet = cx6.a;
             }
             int[] iArr = this.f;
             while (true) {
@@ -161,8 +161,8 @@ public final class vc3 implements qt3 {
             if (i != -1 && e84Var.u() != 1) {
                 sc3 sc3Var2 = this.H;
                 if (sc3Var2 == null) {
-                    hs5 hs5Var = js5.b;
-                    sc3 g = g(te9.e, true, null, z);
+                    gs5 gs5Var = is5.b;
+                    sc3 g = g(se9.e, true, null, z);
                     this.x.add(g);
                     this.H = g;
                 } else {
@@ -176,7 +176,7 @@ public final class vc3 implements qt3 {
             arrayList = h(it3Var, this.a, false);
             if (arrayList.isEmpty()) {
                 tc3 tc3Var = new tc3("Media does not support uuid: " + this.a);
-                bmd.d("DefaultDrmSessionMgr", "DRM error", tc3Var);
+                amd.d("DefaultDrmSessionMgr", "DRM error", tc3Var);
                 if (nt3Var != null) {
                     nt3Var.d(tc3Var);
                 }
@@ -217,11 +217,11 @@ public final class vc3 implements qt3 {
     }
 
     @Override // qt3
-    public final kt3 c(nt3 nt3Var, dr4 dr4Var) {
+    public final kt3 c(nt3 nt3Var, cr4 cr4Var) {
         j(false);
-        w2f.p(this.F > 0);
+        v2f.p(this.F > 0);
         this.J.getClass();
-        return b(this.J, nt3Var, dr4Var, true);
+        return b(this.J, nt3Var, cr4Var, true);
     }
 
     public final sc3 e(List list, boolean z, nt3 nt3Var) {
@@ -231,9 +231,9 @@ public final class vc3 implements qt3 {
         byte[] bArr = this.L;
         Looper looper = this.J;
         looper.getClass();
-        ol8 ol8Var = this.M;
-        ol8Var.getClass();
-        sc3 sc3Var = new sc3(this.a, e84Var, this.n, this.s, list, z2, z, bArr, this.d, this.c, looper, this.r, ol8Var);
+        nl8 nl8Var = this.M;
+        nl8Var.getClass();
+        sc3 sc3Var = new sc3(this.a, e84Var, this.n, this.s, list, z2, z, bArr, this.d, this.c, looper, this.r, nl8Var);
         sc3Var.d(nt3Var);
         if (this.w != -9223372036854775807L) {
             sc3Var.d(null);
@@ -242,13 +242,13 @@ public final class vc3 implements qt3 {
     }
 
     @Override // qt3
-    public final pt3 f(nt3 nt3Var, dr4 dr4Var) {
-        w2f.p(this.F > 0);
+    public final pt3 f(nt3 nt3Var, cr4 cr4Var) {
+        v2f.p(this.F > 0);
         this.J.getClass();
         uc3 uc3Var = new uc3(this, nt3Var);
         Handler handler = this.K;
         handler.getClass();
-        handler.post(new yw2(uc3Var, dr4Var, (byte) 25));
+        handler.post(new yw2(uc3Var, cr4Var, (byte) 25));
         return uc3Var;
     }
 
@@ -258,7 +258,7 @@ public final class vc3 implements qt3 {
         int i = this.w;
         Set set = this.E;
         if (d && !set.isEmpty()) {
-            vfc it = vs5.q(set).iterator();
+            ufc it = us5.q(set).iterator();
             while (it.hasNext()) {
                 ((kt3) it.next()).c(null);
             }
@@ -271,12 +271,12 @@ public final class vc3 implements qt3 {
         if (d(e) && z2) {
             Set set2 = this.y;
             if (!set2.isEmpty()) {
-                vfc it2 = vs5.q(set2).iterator();
+                ufc it2 = us5.q(set2).iterator();
                 while (it2.hasNext()) {
                     ((uc3) it2.next()).release();
                 }
                 if (!set.isEmpty()) {
-                    vfc it3 = vs5.q(set).iterator();
+                    ufc it3 = us5.q(set).iterator();
                     while (it3.hasNext()) {
                         ((kt3) it3.next()).c(null);
                     }
@@ -302,14 +302,14 @@ public final class vc3 implements qt3 {
 
     public final void j(boolean z) {
         if (z && this.J == null) {
-            bmd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed before setPlayer(), possibly on the wrong thread.", new IllegalStateException());
+            amd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed before setPlayer(), possibly on the wrong thread.", new IllegalStateException());
             return;
         }
         Thread currentThread = Thread.currentThread();
         Looper looper = this.J;
         looper.getClass();
         if (currentThread != looper.getThread()) {
-            bmd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.J.getThread().getName(), new IllegalStateException());
+            amd.g("DefaultDrmSessionMgr", "DefaultDrmSessionManager accessed on the wrong thread.\nCurrent thread: " + Thread.currentThread().getName() + "\nExpected thread: " + this.J.getThread().getName(), new IllegalStateException());
         }
     }
 
@@ -327,7 +327,7 @@ public final class vc3 implements qt3 {
                 ((sc3) arrayList.get(i2)).c(null);
             }
         }
-        vfc it = vs5.q(this.y).iterator();
+        ufc it = us5.q(this.y).iterator();
         while (it.hasNext()) {
             ((uc3) it.next()).release();
         }
@@ -335,29 +335,29 @@ public final class vc3 implements qt3 {
     }
 
     @Override // qt3
-    public final void s(Looper looper, ol8 ol8Var) {
+    public final void s(Looper looper, nl8 nl8Var) {
         synchronized (this) {
             Looper looper2 = this.J;
             if (looper2 == null) {
                 this.J = looper;
                 this.K = new Handler(looper);
             } else {
-                w2f.p(looper2 == looper);
+                v2f.p(looper2 == looper);
                 this.K.getClass();
             }
         }
-        this.M = ol8Var;
+        this.M = nl8Var;
     }
 
     @Override // qt3
-    public final int x(dr4 dr4Var) {
+    public final int x(cr4 cr4Var) {
         j(false);
         e84 e84Var = this.G;
         e84Var.getClass();
         int u = e84Var.u();
-        it3 it3Var = dr4Var.x;
+        it3 it3Var = cr4Var.x;
         if (it3Var == null) {
-            int h = jk7.h(dr4Var.t);
+            int h = ik7.h(cr4Var.t);
             int i = 0;
             while (true) {
                 int[] iArr = this.f;
@@ -377,7 +377,7 @@ public final class vc3 implements qt3 {
             UUID uuid = this.a;
             if (h(it3Var, uuid, true).isEmpty()) {
                 if (it3Var.d == 1 && it3Var.a[0].a(m61.c)) {
-                    bmd.f("DefaultDrmSessionMgr", "DrmInitData only contains common PSSH SchemeData. Assuming support for: " + uuid);
+                    amd.f("DefaultDrmSessionMgr", "DrmInitData only contains common PSSH SchemeData. Assuming support for: " + uuid);
                 }
                 return 1;
             }

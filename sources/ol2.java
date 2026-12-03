@@ -3,7 +3,7 @@
 import android.content.Context;
 import android.view.KeyEvent;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ol2 extends em2 {
     public final /* synthetic */ int i2;
@@ -17,16 +17,16 @@ public final class ol2 extends em2 {
         this.i2 = i;
         this.j2 = i2;
         this.Q1 = 1.0f;
-        this.R1 = new nva(this, em2.e2);
-        this.S1 = new nva(this, em2.f2);
-        this.T1 = new nva(this, em2.g2);
-        this.U1 = new nva(this, em2.h2);
+        this.R1 = new mva(this, em2.e2);
+        this.S1 = new mva(this, em2.f2);
+        this.T1 = new mva(this, em2.g2);
+        this.U1 = new mva(this, em2.h2);
         this.V1 = true;
         this.W1 = 1.0f;
         this.X1 = 1.0f;
         this.d2 = false;
         setBackground(null);
-        vub.X(this, xtb.G6, null);
+        uub.X(this, wtb.G6, null);
         setMovementMethod(null);
         addTextChangedListener(new b7(this, (byte) 14));
     }

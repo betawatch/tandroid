@@ -1,66 +1,47 @@
 // default package
 
-import java.util.Comparator;
-import java.util.List;
+import android.telephony.PhoneNumberUtils;
+import j$.util.function.Predicate$-CC;
+import java.util.function.Predicate;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h36 implements Comparator {
+public final /* synthetic */ class h36 implements Predicate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mf6 b;
+    public final /* synthetic */ String b;
 
-    public /* synthetic */ h36(mf6 mf6Var, byte b) {
+    public /* synthetic */ h36(String str, byte b) {
         this.a = b;
-        this.b = mf6Var;
+        this.b = str;
     }
 
-    @Override // java.util.Comparator
-    public final int compare(Object obj, Object obj2) {
+    public final /* synthetic */ Predicate and(Predicate predicate) {
         byte b = this.a;
-        mf6 mf6Var = this.b;
-        mf6 mf6Var2 = (mf6) obj;
-        mf6 mf6Var3 = (mf6) obj2;
+        return Predicate$-CC.$default$and(this, predicate);
+    }
+
+    public final /* synthetic */ Predicate negate() {
+        byte b = this.a;
+        return Predicate$-CC.$default$negate(this);
+    }
+
+    public final /* synthetic */ Predicate or(Predicate predicate) {
+        byte b = this.a;
+        return Predicate$-CC.$default$or(this, predicate);
+    }
+
+    @Override // java.util.function.Predicate
+    public final boolean test(Object obj) {
+        byte b = this.a;
+        String str = this.b;
+        String str2 = (String) obj;
         switch (b) {
             case 0:
-                if (mf6Var2 != mf6Var) {
-                    if (mf6Var3 != mf6Var) {
-                        int i = mf6Var2.k;
-                        int i2 = mf6Var3.k;
-                        if (i == i2) {
-                            break;
-                        } else if (i <= i2) {
-                            if (i >= i2) {
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
+                return str2 != null && str2.equals(str);
+            case 1:
+                return PhoneNumberUtils.compare(str, str2);
             default:
-                if (mf6Var2 != mf6Var) {
-                    if (mf6Var3 != mf6Var) {
-                        List list = zac.N;
-                        int indexOf = list.indexOf(mf6Var2.f);
-                        int indexOf2 = list.indexOf(mf6Var3.f);
-                        if (indexOf >= 0) {
-                            if (indexOf2 >= 0) {
-                                break;
-                            }
-                        } else if (indexOf2 < 0) {
-                            int i3 = mf6Var2.k;
-                            int i4 = mf6Var3.k;
-                            if (i3 == i4) {
-                                break;
-                            } else if (i3 <= i4) {
-                                if (i3 >= i4) {
-                                }
-                            }
-                        }
-                    }
-                    break;
-                }
-                break;
+                return str2 != null && str2.equals(str);
         }
-        return -1;
     }
 }

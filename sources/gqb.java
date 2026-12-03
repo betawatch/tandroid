@@ -1,27 +1,28 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.List;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class gqb extends c4 {
-    public static final Parcelable.Creator<gqb> CREATOR = new kcd((byte) 0);
-    public final int a;
-    public List b;
+public final class gqb implements jo {
+    public static final gqb b = new gqb(null);
+    public final String a;
 
-    public gqb(int i, List list) {
-        this.a = i;
-        this.b = list;
+    public /* synthetic */ gqb(String str) {
+        this.a = str;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.p(parcel, 2, this.b);
-        w4f.s(parcel, r);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof gqb) {
+            return p1f.a(this.a, ((gqb) obj).a);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a});
     }
 }

@@ -17,9 +17,9 @@ import java.util.Iterator;
 import java.util.Locale;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class e03 extends hc9 {
+public final class e03 extends gc9 {
     public final Context r;
     public final HashMap s = new HashMap();
     public final ArrayList w = new ArrayList();
@@ -70,11 +70,11 @@ public final class e03 extends hc9 {
                 bufferedReader.close();
                 open.close();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         if (Build.VERSION.SDK_INT >= 24) {
-            Collator collator = Collator.getInstance(pf6.D0().y != null ? pf6.D0().y : Locale.getDefault());
+            Collator collator = Collator.getInstance(of6.D0().y != null ? of6.D0().y : Locale.getDefault());
             Objects.requireNonNull(collator);
             taVar = new ho0(collator, (byte) 0);
         } else {
@@ -87,7 +87,7 @@ public final class e03 extends hc9 {
         }
     }
 
-    @Override // ub9
+    @Override // tb9
     public final String F(int i) {
         int S = S(i);
         ArrayList arrayList = this.w;
@@ -97,54 +97,54 @@ public final class e03 extends hc9 {
         return (String) arrayList.get(S);
     }
 
-    @Override // ub9
-    public final void G(mc9 mc9Var, float f, int[] iArr) {
+    @Override // tb9
+    public final void G(lc9 lc9Var, float f, int[] iArr) {
         iArr[0] = (int) (b() * f);
         iArr[1] = 0;
     }
 
-    @Override // hc9
+    @Override // gc9
     public final int M(int i) {
         ArrayList arrayList = this.w;
         int size = ((ArrayList) this.s.get(arrayList.get(i))).size();
         return i != arrayList.size() + (-1) ? size + 1 : size;
     }
 
-    @Override // hc9
+    @Override // gc9
     public final int P(int i, int i2) {
         return i2 < ((ArrayList) this.s.get(this.w.get(i))).size() ? 0 : 1;
     }
 
-    @Override // hc9
+    @Override // gc9
     public final int R() {
         return this.w.size();
     }
 
-    @Override // hc9
+    @Override // gc9
     public final View T(int i, View view) {
         return null;
     }
 
-    @Override // hc9
-    public final boolean V(int i, int i2, pd9 pd9Var) {
+    @Override // gc9
+    public final boolean V(int i, int i2, od9 od9Var) {
         return i2 < ((ArrayList) this.s.get(this.w.get(i))).size();
     }
 
-    @Override // hc9
-    public final void W(int i, int i2, pd9 pd9Var) {
-        if (pd9Var.f == 0) {
+    @Override // gc9
+    public final void W(int i, int i2, od9 od9Var) {
+        if (od9Var.f == 0) {
             d03 d03Var = (d03) ((ArrayList) this.s.get(this.w.get(i))).get(i2);
-            osb osbVar = (osb) pd9Var.a;
+            nsb nsbVar = (nsb) od9Var.a;
             String str = null;
-            CharSequence m = sx3.m(h03.a0(d03Var), osbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
+            CharSequence m = sx3.m(h03.a0(d03Var), nsbVar.getTextView().getPaint().getFontMetricsInt(), false, null, 0);
             if (this.x.h) {
                 str = "+" + d03Var.c;
             }
-            osbVar.c(m, str, false, false);
+            nsbVar.c(m, str, false, false);
         }
     }
 
-    @Override // hc9
+    @Override // gc9
     /* renamed from: Y, reason: merged with bridge method [inline-methods] */
     public final d03 O(int i, int i2) {
         if (i >= 0) {
@@ -159,8 +159,8 @@ public final class e03 extends hc9 {
         return null;
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         View Z;
         Context context = this.r;
         if (i != 0) {
@@ -169,6 +169,6 @@ public final class e03 extends hc9 {
         } else {
             Z = h03.Z(context);
         }
-        return new wb9(Z);
+        return new vb9(Z);
     }
 }

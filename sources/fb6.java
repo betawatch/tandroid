@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fb6 {
-    public static jv5 a(long j, Object obj) {
-        jv5 jv5Var = (jv5) dgc.h(j, obj);
-        if (((t3) jv5Var).a) {
-            return jv5Var;
+public abstract class fb6 {
+    public static final eb6 a;
+    public static final eb6 b;
+
+    static {
+        x19 x19Var = x19.c;
+        eb6 eb6Var = null;
+        try {
+            eb6Var = (eb6) Class.forName("androidx.datastore.preferences.protobuf.ListFieldSchemaFull").getDeclaredConstructor(null).newInstance(null);
+        } catch (Exception unused) {
         }
-        int size = jv5Var.size();
-        z19 j2 = ((z19) jv5Var).j(size == 0 ? 10 : size << 1);
-        dgc.o(j, obj, j2);
-        return j2;
+        a = eb6Var;
+        b = new eb6();
     }
 }

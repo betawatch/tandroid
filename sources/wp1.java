@@ -4,9 +4,9 @@ import android.content.Context;
 import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wp1 implements iic {
+public final /* synthetic */ class wp1 implements hic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -19,7 +19,7 @@ public final /* synthetic */ class wp1 implements iic {
 
     /* JADX WARN: Removed duplicated region for block: B:20:0x0047  */
     /* JADX WARN: Removed duplicated region for block: B:23:? A[RETURN, SYNTHETIC] */
-    @Override // iic
+    @Override // hic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -33,33 +33,33 @@ public final /* synthetic */ class wp1 implements iic {
             case 0:
                 return ((bw1) obj2).E8((Context) obj);
             case 1:
-                p7b p7bVar = (p7b) obj2;
-                b7b b7bVar = (b7b) obj;
-                int childCount = p7bVar.T.getChildCount();
+                o7b o7bVar = (o7b) obj2;
+                a7b a7bVar = (a7b) obj;
+                int childCount = o7bVar.T.getChildCount();
                 while (true) {
-                    o6b o6bVar = p7bVar.T;
+                    n6b n6bVar = o7bVar.T;
                     if (i >= childCount) {
-                        o6bVar.setItemAnimator(null);
-                        p7bVar.C0.e();
+                        n6bVar.setItemAnimator(null);
+                        o7bVar.C0.e();
                         return null;
                     }
-                    View childAt = o6bVar.getChildAt(i);
-                    if (childAt instanceof a7b) {
-                        a7b a7bVar = (a7b) childAt;
-                        if (a7bVar.r == b7bVar) {
-                            return a7bVar;
+                    View childAt = n6bVar.getChildAt(i);
+                    if (childAt instanceof z6b) {
+                        z6b z6bVar = (z6b) childAt;
+                        if (z6bVar.r == a7bVar) {
+                            return z6bVar;
                         }
                     }
                     i++;
                 }
             default:
-                lfc lfcVar = (lfc) obj2;
-                Object obj3 = ((cec) obj).H;
-                mc9 mc9Var = lfcVar.d;
+                kfc kfcVar = (kfc) obj2;
+                Object obj3 = ((bec) obj).H;
+                lc9 lc9Var = kfcVar.d;
                 int i2 = 0;
                 while (true) {
-                    if (i2 < lfcVar.E.size()) {
-                        cec G = lfcVar.G(i2);
+                    if (i2 < kfcVar.E.size()) {
+                        bec G = kfcVar.G(i2);
                         if (G == null || G.H != obj3) {
                             i2++;
                         }
@@ -68,20 +68,20 @@ public final /* synthetic */ class wp1 implements iic {
                     }
                 }
                 if (i2 != -1) {
-                    while (i < mc9Var.getChildCount()) {
-                        view = mc9Var.getChildAt(i);
+                    while (i < lc9Var.getChildCount()) {
+                        view = lc9Var.getChildAt(i);
                         int S = RecyclerView.S(view);
                         if (S != -1 && S == i2) {
-                            if (view instanceof n7b) {
+                            if (view instanceof m7b) {
                                 return null;
                             }
-                            return (n7b) view;
+                            return (m7b) view;
                         }
                         i++;
                     }
                 }
                 view = null;
-                if (view instanceof n7b) {
+                if (view instanceof m7b) {
                 }
                 break;
         }

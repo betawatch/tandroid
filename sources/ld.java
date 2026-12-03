@@ -25,9 +25,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ld implements my2, klc, kb1, vk0, nta {
+public final class ld implements my2, jlc, kb1, vk0, mta {
     public final /* synthetic */ byte a;
     public int b;
     public Object c;
@@ -43,7 +43,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
                     this.c = new Object[i];
                     return;
                 } else {
-                    of6.i("The max pool size must be > 0");
+                    nf6.i("The max pool size must be > 0");
                     throw null;
                 }
             case 16:
@@ -73,12 +73,12 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     }
 
     @Override // vk0
-    public final vb6 F(kx6 kx6Var) {
-        vb6 F = ((vk0) this.c).F(kx6Var);
+    public final ub6 F(jx6 jx6Var) {
+        ub6 F = ((vk0) this.c).F(jx6Var);
         if (F == null) {
             return null;
         }
-        return e4.o(F, new vt4(this, (byte) 3));
+        return e4.o(F, new ut4(this, (byte) 3));
     }
 
     @Override // my2
@@ -92,12 +92,12 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     }
 
     @Override // my2
-    public final cy5 J(ViewGroup viewGroup) {
-        cy5 I = cy5.I(viewGroup, null, new View(((o82) this.c).getContext()));
+    public final by5 J(ViewGroup viewGroup) {
+        by5 I = by5.I(viewGroup, null, new View(((o82) this.c).getContext()));
         final byte b = 0;
         I.s = (short) 0;
         I.t = false;
-        String M0 = pf6.M0(2131745985, null);
+        String M0 = of6.M0(2131745985, null);
         final int i = this.b;
         I.b(R.drawable.msg_replace, M0, new Runnable(this) { // from class: z72
             public final /* synthetic */ ld b;
@@ -122,7 +122,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
             }
         }, false);
         final byte b2 = 1;
-        I.b(R.drawable.msg_delete, pf6.M0(2131751555, null), new Runnable(this) { // from class: z72
+        I.b(R.drawable.msg_delete, of6.M0(2131751555, null), new Runnable(this) { // from class: z72
             public final /* synthetic */ ld b;
 
             {
@@ -153,8 +153,8 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     }
 
     @Override // vk0
-    public final vb6 O(byte[] bArr) {
-        return e4.o(((vk0) this.c).O(bArr), new vt4(this, (byte) 3));
+    public final ub6 O(byte[] bArr) {
+        return e4.o(((vk0) this.c).O(bArr), new ut4(this, (byte) 3));
     }
 
     @Override // my2
@@ -250,8 +250,8 @@ public final class ld implements my2, klc, kb1, vk0, nta {
 
     public final int a0(int i, int i2) {
         int l0 = l0();
-        if (l0 < 0 || l0 > i || ((l0 * i2) << 2) > ((p6d) this.c).d - this.b) {
-            throw p6d.a();
+        if (l0 < 0 || l0 > i || ((l0 * i2) << 2) > ((o6d) this.c).d - this.b) {
+            throw o6d.a();
         }
         return l0;
     }
@@ -322,9 +322,9 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         qdVar.setCanceledOnTouchOutside(true);
         qdVar.setOnCancelListener(null);
         qdVar.setOnDismissListener(null);
-        e67 e67Var = xcVar.h;
-        if (e67Var != null) {
-            qdVar.setOnKeyListener(e67Var);
+        d67 d67Var = xcVar.h;
+        if (d67Var != null) {
+            qdVar.setOnKeyListener(d67Var);
         }
         return qdVar;
     }
@@ -339,60 +339,60 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final kcc c0(int i, d39 d39Var) {
-        String str = (String) d39Var.c;
+    public final jcc c0(int i, c39 c39Var) {
+        String str = (String) c39Var.c;
         if (i != 2) {
             if (i == 3 || i == 4) {
-                return new dc8(new em7(str, d39Var.a(), "video/mp2t"));
+                return new cc8(new dm7(str, c39Var.a(), "video/mp2t"));
             }
             if (i == 21) {
-                return new dc8(new pu3());
+                return new cc8(new pu3());
             }
             if (i == 27) {
                 if (m0(4)) {
                     return null;
                 }
-                return new dc8(new zh5(new z4a(k0(d39Var), (byte) 0), m0(1), m0(8)));
+                return new cc8(new yh5(new y4a(k0(c39Var), (byte) 0), m0(1), m0(8)));
             }
             if (i == 36) {
-                return new dc8(new bi5(new z4a(k0(d39Var), (byte) 0)));
+                return new cc8(new ai5(new y4a(k0(c39Var), (byte) 0)));
             }
             if (i == 45) {
-                return new dc8(new gm7());
+                return new cc8(new fm7());
             }
             if (i == 89) {
-                return new dc8(new pu3((List) d39Var.d));
+                return new cc8(new pu3((List) c39Var.d));
             }
             if (i == 172) {
-                return new dc8(new g4(str, d39Var.a(), "video/mp2t", (byte) 1));
+                return new cc8(new g4(str, c39Var.a(), "video/mp2t", (byte) 1));
             }
             if (i == 257) {
-                return new x3a(new no3("application/vnd.dvb.ait", (byte) 24));
+                return new w3a(new no3("application/vnd.dvb.ait", (byte) 24));
             }
             if (i != 138) {
                 if (i == 139) {
-                    return new dc8(new zt3(str, d39Var.a(), 5408));
+                    return new cc8(new zt3(str, c39Var.a(), 5408));
                 }
                 switch (i) {
                     case 15:
                         if (m0(2)) {
                             return null;
                         }
-                        return new dc8(new mb(d39Var.a(), str, "video/mp2t", false));
+                        return new cc8(new mb(c39Var.a(), str, "video/mp2t", false));
                     case 16:
-                        return new dc8(new wh5(new z4a(k0(d39Var), (byte) 1)));
+                        return new cc8(new vh5(new y4a(k0(c39Var), (byte) 1)));
                     case 17:
                         if (m0(2)) {
                             return null;
                         }
-                        return new dc8(new o36(str, d39Var.a()));
+                        return new cc8(new n36(str, c39Var.a()));
                     default:
                         switch (i) {
                             case 128:
                                 break;
-                            case es7.M1 /* 129 */:
-                                return new dc8(new g4(str, d39Var.a(), "video/mp2t", (byte) 0));
-                            case es7.N1 /* 130 */:
+                            case ds7.M1 /* 129 */:
+                                return new cc8(new g4(str, c39Var.a(), "video/mp2t", (byte) 0));
+                            case ds7.N1 /* 130 */:
                                 if (!m0(64)) {
                                     return null;
                                 }
@@ -403,10 +403,10 @@ public final class ld implements my2, klc, kb1, vk0, nta {
                                         if (m0(16)) {
                                             return null;
                                         }
-                                        return new x3a(new no3("application/x-scte35", (byte) 24));
+                                        return new w3a(new no3("application/x-scte35", (byte) 24));
                                     case 135:
                                         break;
-                                    case es7.R1 /* 136 */:
+                                    case ds7.R1 /* 136 */:
                                         break;
                                     default:
                                         return null;
@@ -414,9 +414,9 @@ public final class ld implements my2, klc, kb1, vk0, nta {
                         }
                 }
             }
-            return new dc8(new zt3(str, d39Var.a(), TLObject.FLAG_12));
+            return new cc8(new zt3(str, c39Var.a(), TLObject.FLAG_12));
         }
-        return new dc8(new th5(new z4a(k0(d39Var), (byte) 1), "video/mp2t"));
+        return new cc8(new sh5(new y4a(k0(c39Var), (byte) 1), "video/mp2t"));
     }
 
     @Override // my2
@@ -475,10 +475,10 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     }
 
     public final int h0(Bitmap bitmap) {
-        djc djcVar = (djc) this.c;
-        if (djcVar.c(bitmap)) {
+        cjc cjcVar = (cjc) this.c;
+        if (cjcVar.c(bitmap)) {
             this.b = bitmap.getPixel(bitmap.getWidth() / 2, bitmap.getHeight() / 2) | (-16777216);
-            djcVar.f(bitmap);
+            cjcVar.f(bitmap);
         }
         return this.b;
     }
@@ -492,7 +492,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         if (i >= 0 && i < this.b) {
             return ((long[]) this.c)[i];
         }
-        of6.g(this.b, dn9.m(i, "Invalid index ", ", size is "));
+        nf6.g(this.b, cn9.m(i, "Invalid index ", ", size is "));
         return 0L;
     }
 
@@ -505,7 +505,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         return (g0(i / 8) & (1 << (i % 8))) != 0;
     }
 
-    public final List k0(d39 d39Var) {
+    public final List k0(c39 c39Var) {
         String str;
         int i;
         List list;
@@ -513,16 +513,16 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         if (m0(32)) {
             return list2;
         }
-        d38 d38Var = new d38(d39Var.b);
-        while (d38Var.a() > 0) {
-            int A = d38Var.A();
-            int A2 = d38Var.b + d38Var.A();
+        c38 c38Var = new c38(c39Var.b);
+        while (c38Var.a() > 0) {
+            int A = c38Var.A();
+            int A2 = c38Var.b + c38Var.A();
             if (A == 134) {
                 ArrayList arrayList = new ArrayList();
-                int A3 = d38Var.A() & 31;
+                int A3 = c38Var.A() & 31;
                 for (int i2 = 0; i2 < A3; i2++) {
-                    String y = d38Var.y(3, StandardCharsets.UTF_8);
-                    int A4 = d38Var.A();
+                    String y = c38Var.y(3, StandardCharsets.UTF_8);
+                    int A4 = c38Var.A();
                     boolean z = (A4 & 128) != 0;
                     if (z) {
                         i = A4 & 63;
@@ -531,8 +531,8 @@ public final class ld implements my2, klc, kb1, vk0, nta {
                         str = "application/cea-608";
                         i = 1;
                     }
-                    byte A5 = (byte) d38Var.A();
-                    d38Var.O(1);
+                    byte A5 = (byte) c38Var.A();
+                    c38Var.O(1);
                     if (z) {
                         boolean z2 = (A5 & 64) != 0;
                         byte[] bArr = im2.a;
@@ -540,16 +540,16 @@ public final class ld implements my2, klc, kb1, vk0, nta {
                     } else {
                         list = null;
                     }
-                    cr4 cr4Var = new cr4();
-                    cr4Var.s = jk7.n(str);
-                    cr4Var.d = y;
-                    cr4Var.S = i;
-                    cr4Var.v = list;
-                    arrayList.add(new dr4(cr4Var));
+                    br4 br4Var = new br4();
+                    br4Var.s = ik7.n(str);
+                    br4Var.d = y;
+                    br4Var.S = i;
+                    br4Var.v = list;
+                    arrayList.add(new cr4(br4Var));
                 }
                 list2 = arrayList;
             }
-            d38Var.N(A2);
+            c38Var.N(A2);
         }
         return list2;
     }
@@ -557,11 +557,11 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     public final int l0() {
         int i = this.b;
         int i2 = i + 4;
-        p6d p6dVar = (p6d) this.c;
-        if (i2 > p6dVar.d) {
-            throw p6d.a();
+        o6d o6dVar = (o6d) this.c;
+        if (i2 > o6dVar.d) {
+            throw o6d.a();
         }
-        int i3 = p6dVar.a.getInt(i);
+        int i3 = o6dVar.a.getInt(i);
         this.b += 4;
         return i3;
     }
@@ -595,12 +595,12 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         this.b += bArr.length;
     }
 
-    @Override // klc
+    @Override // jlc
     public final void onStateChanged(boolean z, int i) {
         ol.d3(new nt((Object) this, this.b, i, (byte) 10));
     }
 
-    @Override // klc
+    @Override // jlc
     public final boolean onSurfaceDestroyed(SurfaceTexture surfaceTexture) {
         return false;
     }
@@ -622,10 +622,10 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     }
 
     public final long q0(bd3 bd3Var) {
-        d38 d38Var = (d38) this.c;
+        c38 c38Var = (c38) this.c;
         int i = 0;
-        bd3Var.d(d38Var.a, 0, 1, false);
-        int i2 = d38Var.a[0] & 255;
+        bd3Var.d(c38Var.a, 0, 1, false);
+        int i2 = c38Var.a[0] & 255;
         if (i2 == 0) {
             return Long.MIN_VALUE;
         }
@@ -636,10 +636,10 @@ public final class ld implements my2, klc, kb1, vk0, nta {
             i4++;
         }
         int i5 = i2 & (~i3);
-        bd3Var.d(d38Var.a, 1, i4, false);
+        bd3Var.d(c38Var.a, 1, i4, false);
         while (i < i4) {
             i++;
-            i5 = (i5 << 8) + (d38Var.a[i] & 255);
+            i5 = (i5 << 8) + (c38Var.a[i] & 255);
         }
         this.b = i4 + 1 + this.b;
         return i5;
@@ -650,7 +650,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         int i = this.b;
         for (int i2 = 0; i2 < i; i2++) {
             if (objArr[i2] == obj) {
-                knb.g("Already in the pool!");
+                jnb.g("Already in the pool!");
                 return;
             }
         }
@@ -681,13 +681,13 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     public final String toString() {
         switch (this.a) {
             case 19:
-                fs5 fs5Var = (fs5) this.c;
-                int i = fs5Var.b;
+                es5 es5Var = (es5) this.c;
+                int i = es5Var.b;
                 ArrayList arrayList = new ArrayList(i);
                 for (int i2 = 0; i2 < i; i2++) {
-                    arrayList.add(hic.f0(fs5Var.b(i2)));
+                    arrayList.add(gic.f0(es5Var.b(i2)));
                 }
-                return "UnsupportedBrands{major=" + hic.f0(this.b) + ", compatible=" + arrayList + "}";
+                return "UnsupportedBrands{major=" + gic.f0(this.b) + ", compatible=" + arrayList + "}";
             default:
                 return super.toString();
         }
@@ -697,14 +697,14 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     public final void w(String str) {
         String c = k11.c(str);
         if (TextUtils.isEmpty(c)) {
-            ol.d3(new rk6((byte) 17));
+            ol.d3(new qk6((byte) 17));
         } else {
-            zg7.s1(this.b).a2().a(c, null, new p05((e) this.c, (byte) 1));
+            yg7.s1(this.b).a2().a(c, null, new o05((e) this.c, (byte) 1));
         }
     }
 
     @Override // my2
-    public final t87 x() {
+    public final s87 x() {
         return null;
     }
 
@@ -713,7 +713,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         return false;
     }
 
-    @Override // klc
+    @Override // jlc
     public final void onRenderedFirstFrame() {
     }
 
@@ -746,7 +746,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     }
 
     @Override // my2
-    public final void K(wca wcaVar) {
+    public final void K(vca vcaVar) {
     }
 
     @Override // my2
@@ -765,19 +765,19 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     public final void o(TLRPC.Document document) {
     }
 
-    @Override // klc
+    @Override // jlc
     public final void onRenderedFirstFrame(bk bkVar) {
     }
 
-    @Override // klc
+    @Override // jlc
     public final void onSeekFinished(bk bkVar) {
     }
 
-    @Override // klc
+    @Override // jlc
     public final void onSeekStarted(bk bkVar) {
     }
 
-    @Override // klc
+    @Override // jlc
     public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
     }
 
@@ -790,7 +790,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     }
 
     @Override // kb1
-    public final void v0(hm7 hm7Var) {
+    public final void v0(gm7 gm7Var) {
     }
 
     @Override // my2
@@ -805,8 +805,8 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     public final void Q(TLRPC.InputStickerSet inputStickerSet, boolean z) {
     }
 
-    @Override // klc
-    public final void onError(mlc mlcVar, Exception exc) {
+    @Override // jlc
+    public final void onError(llc llcVar, Exception exc) {
     }
 
     @Override // my2
@@ -827,7 +827,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
 
     public ld(ru2 ru2Var, int i) {
         this.a = (byte) 22;
-        v2f.h(ru2Var);
+        u2f.h(ru2Var);
         this.c = ru2Var;
         this.b = i;
     }
@@ -839,10 +839,10 @@ public final class ld implements my2, klc, kb1, vk0, nta {
                 this.c = new vq3[2];
                 break;
             case 15:
-                this.c = new d38(8);
+                this.c = new c38(8);
                 break;
             case 20:
-                this.c = new djc();
+                this.c = new cjc();
                 break;
             default:
                 this.b = 0;
@@ -854,12 +854,12 @@ public final class ld implements my2, klc, kb1, vk0, nta {
     public ld(int[] iArr, int i) {
         this.a = (byte) 19;
         this.b = i;
-        fs5 fs5Var = fs5.c;
+        es5 es5Var = es5.c;
         if (iArr != null && iArr.length != 0) {
             int[] copyOf = Arrays.copyOf(iArr, iArr.length);
-            fs5Var = new fs5(copyOf, copyOf.length);
+            es5Var = new es5(copyOf, copyOf.length);
         }
-        this.c = fs5Var;
+        this.c = es5Var;
     }
 
     @Override // my2
@@ -870,9 +870,9 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         this.a = b;
     }
 
-    public ld(p6d p6dVar) {
+    public ld(o6d o6dVar) {
         this.a = (byte) 21;
-        this.c = p6dVar;
+        this.c = o6dVar;
         this.b = 20;
     }
 
@@ -891,7 +891,7 @@ public final class ld implements my2, klc, kb1, vk0, nta {
         }
     }
 
-    @Override // klc
+    @Override // jlc
     public final void onVideoSizeChanged(int i, int i2, int i3, float f) {
     }
 

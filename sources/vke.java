@@ -1,32 +1,19 @@
 // default package
 
-import java.util.Iterator;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class vke {
-    public static final void a(jz2 jz2Var, Throwable th) {
-        Throwable runtimeException;
-        Iterator it = nz2.a.iterator();
-        while (it.hasNext()) {
-            try {
-                ((lk) it.next()).c(th);
-            } catch (Throwable th2) {
-                if (th == th2) {
-                    runtimeException = th;
-                } else {
-                    runtimeException = new RuntimeException("Exception while trying to handle coroutine exception", th2);
-                    hre.a(runtimeException, th);
-                }
-                Thread currentThread = Thread.currentThread();
-                currentThread.getUncaughtExceptionHandler().uncaughtException(currentThread, runtimeException);
-            }
+public final class vke implements wv7 {
+    public static final vke a = new vke();
+
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)), 3)), 4)), 5)), 6)), 7)), 8)), 9)), 10)), 11)), 12)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        try {
-            hre.a(th, new yg3(jz2Var));
-        } catch (Throwable unused) {
-        }
-        Thread currentThread2 = Thread.currentThread();
-        currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
+        throw null;
     }
 }

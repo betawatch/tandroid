@@ -3,7 +3,7 @@
 import android.util.SparseArray;
 import java.lang.reflect.Array;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class qk0 implements sz0 {
     public final /* synthetic */ byte a = 2;
@@ -11,20 +11,20 @@ public final class qk0 implements sz0 {
     public int c;
     public final Object d;
 
-    public qk0(yl7 yl7Var, dr4 dr4Var) {
-        d38 d38Var = yl7Var.e;
-        this.d = d38Var;
-        d38Var.N(12);
-        int E = d38Var.E();
-        if ("audio/raw".equals(dr4Var.t)) {
-            int u = hic.u(dr4Var.Q) * dr4Var.N;
+    public qk0(xl7 xl7Var, cr4 cr4Var) {
+        c38 c38Var = xl7Var.e;
+        this.d = c38Var;
+        c38Var.N(12);
+        int E = c38Var.E();
+        if ("audio/raw".equals(cr4Var.t)) {
+            int u = gic.u(cr4Var.Q) * cr4Var.N;
             if (E % u != 0) {
-                bmd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
+                amd.f("BoxParsers", "Audio sample size mismatch. stsd sample size: " + u + ", stsz sample size: " + E);
                 E = u;
             }
         }
         this.b = E == 0 ? -1 : E;
-        this.c = d38Var.E();
+        this.c = c38Var.E();
     }
 
     @Override // sz0
@@ -40,7 +40,7 @@ public final class qk0 implements sz0 {
     @Override // sz0
     public final int c() {
         int i = this.b;
-        return i == -1 ? ((d38) this.d).E() : i;
+        return i == -1 ? ((c38) this.d).E() : i;
     }
 
     public final int d() {
@@ -55,7 +55,7 @@ public final class qk0 implements sz0 {
         byte[] bArr = (byte[]) this.d;
         int i2 = 0;
         if (i < 1 || i > 32 || i > d()) {
-            of6.i(String.valueOf(i));
+            nf6.i(String.valueOf(i));
             return 0;
         }
         int i3 = this.c;
@@ -63,7 +63,7 @@ public final class qk0 implements sz0 {
             int i4 = 8 - i3;
             int min = Math.min(i, i4);
             int i5 = i4 - min;
-            int i6 = (es7.d4 >> (8 - min)) << i5;
+            int i6 = (ds7.d4 >> (8 - min)) << i5;
             int i7 = this.b;
             int i8 = (bArr[i7] & i6) >> i5;
             i -= min;
@@ -88,7 +88,7 @@ public final class qk0 implements sz0 {
             return i2;
         }
         int i11 = 8 - i;
-        int i12 = (i2 << i) | ((bArr[this.b] & ((es7.d4 >> i11) << i11)) >> i11);
+        int i12 = (i2 << i) | ((bArr[this.b] & ((ds7.d4 >> i11) << i11)) >> i11);
         this.c += i;
         return i12;
     }

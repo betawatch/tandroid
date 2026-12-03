@@ -4,7 +4,7 @@ import java.util.Comparator;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xg2 implements Comparator {
     public final /* synthetic */ byte a;
@@ -43,17 +43,17 @@ public final /* synthetic */ class xg2 implements Comparator {
                 rh2 rh2Var = (rh2) obj3;
                 TLRPC.ChannelParticipant channelParticipant = (TLRPC.ChannelParticipant) ((TLObject) obj);
                 TLRPC.ChannelParticipant channelParticipant2 = (TLRPC.ChannelParticipant) ((TLObject) obj2);
-                long B1 = t87.B1(channelParticipant.peer);
-                long B12 = t87.B1(channelParticipant2.peer);
+                long B1 = s87.B1(channelParticipant.peer);
+                long B12 = s87.B1(channelParticipant2.peer);
                 int i3 = -100;
                 if (B1 > 0) {
-                    TLRPC.User X1 = rh2Var.getMessagesController().X1(Long.valueOf(t87.B1(channelParticipant.peer)));
+                    TLRPC.User X1 = rh2Var.getMessagesController().X1(Long.valueOf(s87.B1(channelParticipant.peer)));
                     i = (X1 == null || (userStatus2 = X1.status) == null) ? 0 : X1.self ? i2 + 50000 : userStatus2.expires;
                 } else {
                     i = -100;
                 }
                 if (B12 > 0) {
-                    TLRPC.User X12 = rh2Var.getMessagesController().X1(Long.valueOf(t87.B1(channelParticipant2.peer)));
+                    TLRPC.User X12 = rh2Var.getMessagesController().X1(Long.valueOf(s87.B1(channelParticipant2.peer)));
                     i3 = (X12 == null || (userStatus = X12.status) == null) ? 0 : X12.self ? i2 + 50000 : userStatus.expires;
                 }
                 if (i <= 0 || i3 <= 0) {
@@ -77,9 +77,9 @@ public final /* synthetic */ class xg2 implements Comparator {
                 }
                 break;
             default:
-                mh5 mh5Var = (mh5) obj3;
-                TLRPC.User X13 = zg7.s1(mh5Var.a).X1(Long.valueOf(t87.B1(((TLRPC.ChannelParticipant) ((TLObject) obj)).peer)));
-                TLRPC.User X14 = zg7.s1(mh5Var.a).X1(Long.valueOf(t87.B1(((TLRPC.ChannelParticipant) ((TLObject) obj2)).peer)));
+                lh5 lh5Var = (lh5) obj3;
+                TLRPC.User X13 = yg7.s1(lh5Var.a).X1(Long.valueOf(s87.B1(((TLRPC.ChannelParticipant) ((TLObject) obj)).peer)));
+                TLRPC.User X14 = yg7.s1(lh5Var.a).X1(Long.valueOf(s87.B1(((TLRPC.ChannelParticipant) ((TLObject) obj2)).peer)));
                 int i4 = (X13 == null || (userStatus4 = X13.status) == null) ? 0 : X13.self ? i2 + 50000 : userStatus4.expires;
                 int i5 = (X14 == null || (userStatus3 = X14.status) == null) ? 0 : X14.self ? i2 + 50000 : userStatus3.expires;
                 if (i4 <= 0 || i5 <= 0) {

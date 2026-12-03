@@ -1,51 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class atf extends rqf {
-    public static final atf r = new atf(0, new Object[0]);
+public final class atf extends nif {
     public final transient Object[] h;
-    public final transient int n;
+    public final transient boolean n;
+    public final transient boolean r;
 
+    /* JADX WARN: Multi-variable type inference failed */
     public atf(int i, Object[] objArr) {
-        super((byte) 3);
+        super((byte) 2);
         this.h = objArr;
         this.n = i;
+        this.r = true;
     }
 
     @Override // java.util.List
     public final Object get(int i) {
-        oef.a(i, this.n);
-        Object obj = this.h[i];
+        ddf.a(i, this.r ? 1 : 0);
+        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
         obj.getClass();
         return obj;
     }
 
-    @Override // rqf, jkd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // jkd
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // jkd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // jkd
-    public final Object[] k() {
-        return this.h;
-    }
-
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
     public final int size() {
-        return this.n;
+        return this.r ? 1 : 0;
     }
 }

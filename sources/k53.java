@@ -7,11 +7,11 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public abstract class k53 extends FrameLayout {
     public boolean E;
-    public final dhb a;
+    public final chb a;
     public final tm b;
     public final tm c;
     public final j53 d;
@@ -23,16 +23,16 @@ public abstract class k53 extends FrameLayout {
     public final int[] s;
     public final int[] w;
     public final t53 x;
-    public wdb y;
+    public vdb y;
 
-    public k53(Context context, dhb dhbVar) {
+    public k53(Context context, chb chbVar) {
         super(context);
         this.r = 0.0f;
         final byte b = 2;
         this.s = new int[2];
         this.w = new int[2];
         this.x = new t53();
-        this.a = dhbVar;
+        this.a = chbVar;
         j53 j53Var = new j53(this, context);
         this.d = j53Var;
         j63 j63Var = j63.h;
@@ -45,22 +45,22 @@ public abstract class k53 extends FrameLayout {
         addView(h53Var);
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
-        addView(frameLayout, tye.e(-1, -1, es7.D1));
+        addView(frameLayout, sye.e(-1, -1, ds7.D1));
         s53 s53Var = new s53(context);
         this.h = s53Var;
         s53Var.setListener(new i53(this, b2));
-        frameLayout.addView(s53Var, tye.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
+        frameLayout.addView(s53Var, sye.d(-1, -2.0f, 81, 0.0f, 0.0f, 0.0f, 52.0f));
         FrameLayout frameLayout2 = new FrameLayout(context);
         this.n = frameLayout2;
-        frameLayout.addView(frameLayout2, tye.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
+        frameLayout.addView(frameLayout2, sye.d(-1, 52.0f, 80, 0.0f, 0.0f, 0.0f, 0.0f));
         TextView textView = new TextView(context);
         final byte b3 = 1;
         wt2.t(textView, 1, 14.0f);
-        textView.setBackground(xtb.f0(-12763843, 0, -1));
+        textView.setBackground(wtb.f0(-12763843, 0, -1));
         textView.setTextColor(-1);
-        textView.setText(pf6.M0(2131752562, null));
+        textView.setText(of6.M0(2131752562, null));
         textView.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView, tye.e(-2, -1, es7.z1));
+        frameLayout2.addView(textView, sye.e(-2, -1, ds7.z1));
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: g53
             public final /* synthetic */ k53 b;
 
@@ -74,7 +74,7 @@ public abstract class k53 extends FrameLayout {
                 k53 k53Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((zgb) k53Var).F.l0(-1, false, true);
+                        ((ygb) k53Var).F.l0(-1, false, true);
                         break;
                     case 1:
                         k53Var.f.l(true);
@@ -85,14 +85,14 @@ public abstract class k53 extends FrameLayout {
                         k53Var.d.invalidate();
                         break;
                     default:
-                        wdb wdbVar = k53Var.y;
-                        if (wdbVar != null) {
-                            wdbVar.m0 = new ds6();
+                        vdb vdbVar = k53Var.y;
+                        if (vdbVar != null) {
+                            vdbVar.m0 = new cs6();
                             k53Var.f.a(k53Var.y.m0);
-                            wdb wdbVar2 = k53Var.y;
-                            wdbVar2.m0.z = wdbVar2.Q;
+                            vdb vdbVar2 = k53Var.y;
+                            vdbVar2.m0.z = vdbVar2.Q;
                         }
-                        ((zgb) k53Var).F.l0(-1, false, true);
+                        ((ygb) k53Var).F.l0(-1, false, true);
                         break;
                 }
             }
@@ -100,11 +100,11 @@ public abstract class k53 extends FrameLayout {
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
         textView2.setTypeface(ol.o());
-        textView2.setBackground(xtb.f0(-12763843, 0, -1));
+        textView2.setBackground(wtb.f0(-12763843, 0, -1));
         textView2.setTextColor(-1);
-        textView2.setText(pf6.M0(2131751653, null));
+        textView2.setText(of6.M0(2131751653, null));
         textView2.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView2, tye.e(-2, -1, es7.x1));
+        frameLayout2.addView(textView2, sye.e(-2, -1, ds7.x1));
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: g53
             public final /* synthetic */ k53 b;
 
@@ -118,7 +118,7 @@ public abstract class k53 extends FrameLayout {
                 k53 k53Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((zgb) k53Var).F.l0(-1, false, true);
+                        ((ygb) k53Var).F.l0(-1, false, true);
                         break;
                     case 1:
                         k53Var.f.l(true);
@@ -129,14 +129,14 @@ public abstract class k53 extends FrameLayout {
                         k53Var.d.invalidate();
                         break;
                     default:
-                        wdb wdbVar = k53Var.y;
-                        if (wdbVar != null) {
-                            wdbVar.m0 = new ds6();
+                        vdb vdbVar = k53Var.y;
+                        if (vdbVar != null) {
+                            vdbVar.m0 = new cs6();
                             k53Var.f.a(k53Var.y.m0);
-                            wdb wdbVar2 = k53Var.y;
-                            wdbVar2.m0.z = wdbVar2.Q;
+                            vdb vdbVar2 = k53Var.y;
+                            vdbVar2.m0.z = vdbVar2.Q;
                         }
-                        ((zgb) k53Var).F.l0(-1, false, true);
+                        ((ygb) k53Var).F.l0(-1, false, true);
                         break;
                 }
             }
@@ -144,11 +144,11 @@ public abstract class k53 extends FrameLayout {
         TextView textView3 = new TextView(context);
         textView3.setTextSize(1, 14.0f);
         textView3.setTypeface(ol.o());
-        textView3.setBackground(xtb.f0(-12763843, 0, -1));
+        textView3.setBackground(wtb.f0(-12763843, 0, -1));
         textView3.setTextColor(-15098625);
-        textView3.setText(pf6.M0(2131744328, null));
+        textView3.setText(of6.M0(2131744328, null));
         textView3.setPadding(ol.M(12.0f), 0, ol.M(12.0f), 0);
-        frameLayout2.addView(textView3, tye.e(-2, -1, es7.B1));
+        frameLayout2.addView(textView3, sye.e(-2, -1, ds7.B1));
         textView3.setOnClickListener(new View.OnClickListener(this) { // from class: g53
             public final /* synthetic */ k53 b;
 
@@ -162,7 +162,7 @@ public abstract class k53 extends FrameLayout {
                 k53 k53Var = this.b;
                 switch (b4) {
                     case 0:
-                        ((zgb) k53Var).F.l0(-1, false, true);
+                        ((ygb) k53Var).F.l0(-1, false, true);
                         break;
                     case 1:
                         k53Var.f.l(true);
@@ -173,14 +173,14 @@ public abstract class k53 extends FrameLayout {
                         k53Var.d.invalidate();
                         break;
                     default:
-                        wdb wdbVar = k53Var.y;
-                        if (wdbVar != null) {
-                            wdbVar.m0 = new ds6();
+                        vdb vdbVar = k53Var.y;
+                        if (vdbVar != null) {
+                            vdbVar.m0 = new cs6();
                             k53Var.f.a(k53Var.y.m0);
-                            wdb wdbVar2 = k53Var.y;
-                            wdbVar2.m0.z = wdbVar2.Q;
+                            vdb vdbVar2 = k53Var.y;
+                            vdbVar2.m0.z = vdbVar2.Q;
                         }
-                        ((zgb) k53Var).F.l0(-1, false, true);
+                        ((ygb) k53Var).F.l0(-1, false, true);
                         break;
                 }
             }
@@ -189,24 +189,24 @@ public abstract class k53 extends FrameLayout {
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getCurrentHeight() {
-        wdb wdbVar = this.y;
-        if (wdbVar == null) {
+        vdb vdbVar = this.y;
+        if (vdbVar == null) {
             return 1;
         }
-        int i = wdbVar.Q;
-        dhb dhbVar = this.a;
-        return (i == 90 || i == 270) ? dhbVar.getContentWidth() : dhbVar.getContentHeight();
+        int i = vdbVar.Q;
+        chb chbVar = this.a;
+        return (i == 90 || i == 270) ? chbVar.getContentWidth() : chbVar.getContentHeight();
     }
 
     /* JADX INFO: Access modifiers changed from: private */
     public int getCurrentWidth() {
-        wdb wdbVar = this.y;
-        if (wdbVar == null) {
+        vdb vdbVar = this.y;
+        if (vdbVar == null) {
             return 1;
         }
-        int i = wdbVar.Q;
-        dhb dhbVar = this.a;
-        return (i == 90 || i == 270) ? dhbVar.getContentHeight() : dhbVar.getContentWidth();
+        int i = vdbVar.Q;
+        chb chbVar = this.a;
+        return (i == 90 || i == 270) ? chbVar.getContentHeight() : chbVar.getContentWidth();
     }
 
     @Override // android.view.ViewGroup, android.view.View
@@ -241,32 +241,32 @@ public abstract class k53 extends FrameLayout {
         this.a.invalidate();
     }
 
-    public void setEntry(wdb wdbVar) {
-        if (wdbVar == null) {
+    public void setEntry(vdb vdbVar) {
+        if (vdbVar == null) {
             return;
         }
-        this.y = wdbVar;
+        this.y = vdbVar;
         this.E = false;
         h53 h53Var = this.f;
         h53Var.K = true;
         getLocationOnScreen(this.s);
         int[] iArr = this.w;
-        dhb dhbVar = this.a;
-        dhbVar.getLocationOnScreen(iArr);
-        ds6 ds6Var = wdbVar.m0;
-        if (ds6Var == null) {
-            ds6Var = null;
+        chb chbVar = this.a;
+        chbVar.getLocationOnScreen(iArr);
+        cs6 cs6Var = vdbVar.m0;
+        if (cs6Var == null) {
+            cs6Var = null;
         }
-        h53Var.p(wdbVar.Q, this.x, ds6Var);
+        h53Var.p(vdbVar.Q, this.x, cs6Var);
         float rotation = h53Var.getRotation();
         s53 s53Var = this.h;
         s53Var.setRotation(rotation);
         tm tmVar = this.b;
-        if (ds6Var != null) {
-            s53Var.b(ds6Var.d);
-            s53Var.setRotated(ds6Var.k != 0);
-            s53Var.setMirrored(ds6Var.l);
-            tmVar.f(ds6Var.l, false);
+        if (cs6Var != null) {
+            s53Var.b(cs6Var.d);
+            s53Var.setRotated(cs6Var.k != 0);
+            s53Var.setMirrored(cs6Var.l);
+            tmVar.f(cs6Var.l, false);
         } else {
             s53Var.b(0.0f);
             s53Var.setRotated(false);
@@ -279,6 +279,6 @@ public abstract class k53 extends FrameLayout {
         j53 j53Var = this.d;
         j53Var.setVisibility(0);
         j53Var.invalidate();
-        dhbVar.setCropEditorDrawing(this);
+        chbVar.setCropEditorDrawing(this);
     }
 }

@@ -1,19 +1,53 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class maf implements xv7 {
-    public static final maf a = new maf();
+public abstract class maf {
+    public static faf a;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
+    public static void a(int i, int i2) {
+        String a2;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a2 = naf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    nf6.i(cn9.k(i2, "negative size: "));
+                    return;
+                }
+                a2 = naf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a2);
+        }
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : naf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        throw null;
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return naf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return naf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        nf6.i(cn9.k(i2, "negative size: "));
+        return null;
+    }
+
+    public static synchronized b9f d(o7f o7fVar) {
+        b9f b9fVar;
+        synchronized (maf.class) {
+            faf fafVar = a;
+            if (fafVar == null) {
+                fafVar = new faf((byte) 0);
+                a = fafVar;
+            }
+            b9fVar = (b9f) fafVar.c(o7fVar);
+        }
+        return b9fVar;
     }
 }

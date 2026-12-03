@@ -18,9 +18,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qe2 implements as7 {
+public final class qe2 implements zr7 {
     public int E;
     public int F;
     public final ImageReceiver G;
@@ -60,9 +60,9 @@ public final class qe2 implements as7 {
     public final int h0;
     public final long i0;
     public final long j0;
-    public final stb k0;
+    public final rtb k0;
     public dm l0;
-    public jr4 m0;
+    public ir4 m0;
     public final Paint n;
     public int n0;
     public int o0;
@@ -72,7 +72,7 @@ public final class qe2 implements as7 {
     public StaticLayout x;
     public int y;
 
-    public qe2(int i, View view, long j, int i2, int i3, long j2, stb stbVar) {
+    public qe2(int i, View view, long j, int i2, int i3, long j2, rtb rtbVar) {
         Paint paint = new Paint(1);
         this.e = paint;
         TextPaint textPaint = new TextPaint(1);
@@ -93,8 +93,8 @@ public final class qe2 implements as7 {
         this.g0 = i2;
         this.h0 = i3;
         this.i0 = j2;
-        this.Y = zg7.s1(i).u2(j);
-        this.k0 = stbVar;
+        this.Y = yg7.s1(i).u2(j);
+        this.k0 = rtbVar;
         this.G = new ImageReceiver(view);
         paint.setStrokeWidth(ol.O(2.8f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -114,7 +114,7 @@ public final class qe2 implements as7 {
         ArrayList W0;
         TLRPC.Dialog c;
         TLRPC.Dialog c2;
-        zg7 s1 = zg7.s1(k5.a(ygc.t0).a);
+        yg7 s1 = yg7.s1(k5.a(xgc.t0).a);
         SparseArray sparseArray = s1.w;
         if (iArr != null) {
             iArr[0] = 0;
@@ -122,11 +122,11 @@ public final class qe2 implements as7 {
             iArr[2] = i2;
         }
         if (i2 != 0) {
-            fg7 fg7Var = (fg7) s1.J0.get(i2);
-            if (fg7Var == null) {
+            eg7 eg7Var = (eg7) s1.J0.get(i2);
+            if (eg7Var == null) {
                 return null;
             }
-            W0 = fg7Var.k;
+            W0 = eg7Var.k;
         } else {
             W0 = s1.W0(i);
         }
@@ -142,7 +142,7 @@ public final class qe2 implements as7 {
         }
         if (i2 != 0) {
             for (int i4 = 0; i4 < s1.G0.size(); i4++) {
-                int i5 = ((fg7) s1.G0.get(i4)).a;
+                int i5 = ((eg7) s1.G0.get(i4)).a;
                 if (i2 != i5 && (c2 = c(j, i, i5, false, iArr)) != null) {
                     if (iArr != null) {
                         iArr[0] = 1;
@@ -218,7 +218,7 @@ public final class qe2 implements as7 {
         TLRPC.TL_forumTopic tL_forumTopic;
         int v02;
         Canvas canvas2 = canvas;
-        stb stbVar = this.k0;
+        rtb rtbVar = this.k0;
         if (this.b0 != wr1Var) {
             this.b0 = wr1Var;
             dm dmVar2 = this.l0;
@@ -234,13 +234,13 @@ public final class qe2 implements as7 {
             return;
         }
         float f17 = f < 0.2f ? 5.0f * f * f2 : f2;
-        xtb.q(0.0f, wr1Var.getMeasuredHeight() - M, this.c, wr1Var.getMeasuredHeight());
+        wtb.q(0.0f, wr1Var.getMeasuredHeight() - M, this.c, wr1Var.getMeasuredHeight());
         try {
-            if (this.m0 != null && (tL_forumTopic = this.I) != null && tL_forumTopic.id == 1 && (v02 = xtb.v0(xtb.rd, stbVar)) != this.n0) {
+            if (this.m0 != null && (tL_forumTopic = this.I) != null && tL_forumTopic.id == 1 && (v02 = wtb.v0(wtb.rd, rtbVar)) != this.n0) {
                 this.n0 = v02;
                 this.m0.a(v02);
             }
-            if (this.l0 == null || (v0 = xtb.v0(xtb.Zc, stbVar)) == this.o0) {
+            if (this.l0 == null || (v0 = wtb.v0(wtb.Zc, rtbVar)) == this.o0) {
                 f3 = 0.2f;
             } else {
                 this.o0 = v0;
@@ -249,18 +249,18 @@ public final class qe2 implements as7 {
                     this.l0.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
                 } catch (Exception e) {
                     e = e;
-                    ve4.g(e, true);
-                    int v03 = xtb.v0(!xtb.g1(stbVar) ? xtb.Ia : xtb.Zc, stbVar);
+                    ue4.g(e, true);
+                    int v03 = wtb.v0(!wtb.g1(rtbVar) ? wtb.Ia : wtb.Zc, rtbVar);
                     textPaint = this.f;
                     textPaint.setColor(v03);
                     paint = this.e;
                     paint.setColor(v03);
-                    this.h.setColor(xtb.v0(xtb.Me, stbVar));
+                    this.h.setColor(wtb.v0(wtb.Me, rtbVar));
                     alpha = d("paintChatActionBackground").getAlpha();
-                    alpha2 = xtb.h2.getAlpha();
+                    alpha2 = wtb.h2.getAlpha();
                     int alpha3 = textPaint.getAlpha();
                     int alpha4 = paint.getAlpha();
-                    xtb.h2.setAlpha((int) (alpha2 * f17));
+                    wtb.h2.setAlpha((int) (alpha2 * f17));
                     int i7 = (int) (alpha * f17);
                     d("paintChatActionBackground").setAlpha(i7);
                     i = (int) (alpha3 * f17);
@@ -297,7 +297,7 @@ public final class qe2 implements as7 {
                     f8 = 1.0f;
                     if (this.X) {
                     }
-                    float A2 = jg4.A(1.0f, f, ol.M(8.0f), f9 + ol.M(24.0f)) - (ol.M(36.0f) * this.L);
+                    float A2 = ig4.A(1.0f, f, ol.M(8.0f), f9 + ol.M(24.0f)) - (ol.M(36.0f) * this.L);
                     canvas2.save();
                     rectF4.inset(ol.M(1.0f), ol.M(1.0f));
                     canvas2.clipRect(rectF4);
@@ -331,7 +331,7 @@ public final class qe2 implements as7 {
                         rectF5.set(f23, M5, this.c - f23, this.s.getHeight() + M5);
                         rectF5.inset(-ol.M(8.0f), -ol.M(4.0f));
                         canvas2.drawRoundRect(rectF5, ol.M(15.0f), ol.M(15.0f), d("paintChatActionBackground"));
-                        if (stbVar == null ? stbVar.h() : xtb.b1()) {
+                        if (rtbVar == null ? rtbVar.h() : wtb.b1()) {
                         }
                         canvas2.save();
                         canvas2.translate((this.c - this.y) / 2.0f, M5);
@@ -351,7 +351,7 @@ public final class qe2 implements as7 {
                         float f25 = f10;
                         imageReceiver.i0(f4 - f24, i8, f25, f25);
                         if (this.Y) {
-                            ((p66) ((po2) imageReceiver.t()).b).i = f;
+                            ((o66) ((po2) imageReceiver.t()).b).i = f;
                         }
                         if (this.L > 0.0f) {
                         }
@@ -359,7 +359,7 @@ public final class qe2 implements as7 {
                         imageReceiver.setAlpha(1.0f);
                     }
                     d("paintChatActionBackground").setAlpha(i5);
-                    xtb.h2.setAlpha(i3);
+                    wtb.h2.setAlpha(i3);
                     textPaint3.setAlpha(alpha3);
                     paint2.setAlpha(alpha4);
                 }
@@ -368,17 +368,17 @@ public final class qe2 implements as7 {
             e = e2;
             f3 = 0.2f;
         }
-        int v032 = xtb.v0(!xtb.g1(stbVar) ? xtb.Ia : xtb.Zc, stbVar);
+        int v032 = wtb.v0(!wtb.g1(rtbVar) ? wtb.Ia : wtb.Zc, rtbVar);
         textPaint = this.f;
         textPaint.setColor(v032);
         paint = this.e;
         paint.setColor(v032);
-        this.h.setColor(xtb.v0(xtb.Me, stbVar));
+        this.h.setColor(wtb.v0(wtb.Me, rtbVar));
         alpha = d("paintChatActionBackground").getAlpha();
-        alpha2 = xtb.h2.getAlpha();
+        alpha2 = wtb.h2.getAlpha();
         int alpha32 = textPaint.getAlpha();
         int alpha42 = paint.getAlpha();
-        xtb.h2.setAlpha((int) (alpha2 * f17));
+        wtb.h2.setAlpha((int) (alpha2 * f17));
         int i72 = (int) (alpha * f17);
         d("paintChatActionBackground").setAlpha(i72);
         i = (int) (alpha32 * f17);
@@ -449,12 +449,12 @@ public final class qe2 implements as7 {
                 float f26 = this.d;
                 canvas2.drawRoundRect(rectF42, f26, f26, d("paintChatActionBackground"));
                 d("paintChatActionBackground").setAlpha(alpha5);
-                if (stbVar != null ? stbVar.h() : xtb.b1()) {
-                    int alpha6 = xtb.h2.getAlpha();
-                    xtb.h2.setAlpha((int) (alpha6 * f8));
+                if (rtbVar != null ? rtbVar.h() : wtb.b1()) {
+                    int alpha6 = wtb.h2.getAlpha();
+                    wtb.h2.setAlpha((int) (alpha6 * f8));
                     float f27 = this.d;
-                    canvas2.drawRoundRect(rectF42, f27, f27, xtb.h2);
-                    xtb.h2.setAlpha(alpha6);
+                    canvas2.drawRoundRect(rectF42, f27, f27, wtb.h2);
+                    wtb.h2.setAlpha(alpha6);
                 }
             } else {
                 this.r.reset();
@@ -489,11 +489,11 @@ public final class qe2 implements as7 {
                 this.r.rLineTo(0.0f, -(height - f30));
                 this.r.close();
                 canvas2.drawPath(this.r, d("paintChatActionBackground"));
-                if (stbVar != null ? stbVar.h() : xtb.b1()) {
-                    canvas2.drawPath(this.r, xtb.h2);
+                if (rtbVar != null ? rtbVar.h() : wtb.b1()) {
+                    canvas2.drawPath(this.r, wtb.h2);
                 }
             }
-            float A22 = jg4.A(1.0f, f, ol.M(8.0f), f9 + ol.M(24.0f)) - (ol.M(36.0f) * this.L);
+            float A22 = ig4.A(1.0f, f, ol.M(8.0f), f9 + ol.M(24.0f)) - (ol.M(36.0f) * this.L);
             canvas2.save();
             rectF42.inset(ol.M(1.0f), ol.M(1.0f));
             canvas2.clipRect(rectF42);
@@ -585,8 +585,8 @@ public final class qe2 implements as7 {
             rectF52.set(f232, M52, this.c - f232, this.s.getHeight() + M52);
             rectF52.inset(-ol.M(8.0f), -ol.M(4.0f));
             canvas2.drawRoundRect(rectF52, ol.M(15.0f), ol.M(15.0f), d("paintChatActionBackground"));
-            if (stbVar == null ? stbVar.h() : xtb.b1()) {
-                canvas2.drawRoundRect(rectF52, ol.M(15.0f), ol.M(15.0f), xtb.h2);
+            if (rtbVar == null ? rtbVar.h() : wtb.b1()) {
+                canvas2.drawRoundRect(rectF52, ol.M(15.0f), ol.M(15.0f), wtb.h2);
             }
             canvas2.save();
             canvas2.translate((this.c - this.y) / 2.0f, M52);
@@ -605,15 +605,15 @@ public final class qe2 implements as7 {
             imageReceiver.q0((int) f242);
             float f252 = f10;
             imageReceiver.i0(f4 - f242, i82, f252, f252);
-            if (this.Y && imageReceiver.t() != null && (imageReceiver.t() instanceof po2) && (((po2) imageReceiver.t()).b instanceof p66)) {
-                ((p66) ((po2) imageReceiver.t()).b).i = f;
+            if (this.Y && imageReceiver.t() != null && (imageReceiver.t() instanceof po2) && (((po2) imageReceiver.t()).b instanceof o66)) {
+                ((o66) ((po2) imageReceiver.t()).b).i = f;
             }
             if (this.L > 0.0f || !this.c0) {
                 imageReceiver.h(canvas2, null);
             } else {
                 float f43 = imageReceiver.L0;
                 float f44 = imageReceiver.M0;
-                canvas2.saveLayerAlpha(f43, f44, imageReceiver.N0 + f43, imageReceiver.O0 + f44, es7.d4, 31);
+                canvas2.saveLayerAlpha(f43, f44, imageReceiver.N0 + f43, imageReceiver.O0 + f44, ds7.d4, 31);
                 imageReceiver.h(canvas2, null);
                 float f45 = this.L;
                 a03 a03Var3 = a03Var;
@@ -644,7 +644,7 @@ public final class qe2 implements as7 {
                             f16 = 14.0f;
                         } else {
                             f16 = 14.0f;
-                            A = jg4.A(1.0f, f48, i12, i11 * f48);
+                            A = ig4.A(1.0f, f48, i12, i11 * f48);
                         }
                         a03Var3.e(A);
                         float f49 = a03Var3.B;
@@ -674,13 +674,13 @@ public final class qe2 implements as7 {
             imageReceiver.setAlpha(1.0f);
         }
         d("paintChatActionBackground").setAlpha(i5);
-        xtb.h2.setAlpha(i3);
+        wtb.h2.setAlpha(i3);
         textPaint3.setAlpha(alpha32);
         paint2.setAlpha(alpha42);
     }
 
     public final void b(Canvas canvas, int i, int i2) {
-        int v0 = xtb.v0(xtb.Ol, this.k0);
+        int v0 = wtb.v0(wtb.Ol, this.k0);
         TextPaint textPaint = this.h;
         textPaint.setColor(v0);
         Paint d = d("paintChatComposeBackground");
@@ -714,15 +714,15 @@ public final class qe2 implements as7 {
     }
 
     public final Paint d(String str) {
-        stb stbVar = this.k0;
-        Paint e = stbVar != null ? stbVar.e(str) : null;
-        return e != null ? e : xtb.T0(str);
+        rtb rtbVar = this.k0;
+        Paint e = rtbVar != null ? rtbVar.e(str) : null;
+        return e != null ? e : wtb.T0(str);
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         TLRPC.Dialog dialog;
-        if (this.a0 == 0 || (dialog = (TLRPC.Dialog) zg7.s1(this.f0).R.f(this.a0)) == null) {
+        if (this.a0 == 0 || (dialog = (TLRPC.Dialog) yg7.s1(this.f0).R.f(this.a0)) == null) {
             return;
         }
         int i3 = dialog.unread_count;
@@ -986,15 +986,15 @@ public final class qe2 implements as7 {
         this.b = iArr[2];
         this.S = false;
         int i = this.f0;
-        TLRPC.Chat M0 = zg7.s1(i).M0(Long.valueOf(-c.id));
+        TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(-c.id));
         this.H = M0;
         if (M0 == null) {
-            this.H = zg7.s1(i).M0(Long.valueOf(c.id));
+            this.H = yg7.s1(i).M0(Long.valueOf(c.id));
         }
-        oc0 oc0Var = new oc0((stb) null);
+        oc0 oc0Var = new oc0((rtb) null);
         oc0Var.p(this.H);
-        this.G.d0(dr5.a(1, this.H), "50_50", oc0Var, null, ygc.h(0).f(), 0);
-        zg7.s1(i).r0(c.id, 0, null);
+        this.G.d0(cr5.a(1, this.H), "50_50", oc0Var, null, xgc.h(0).f(), 0);
+        yg7.s1(i).r0(c.id, 0, null);
         int i2 = c.unread_count;
         this.d0.c(i2, false);
         this.c0 = i2 > 0;
@@ -1012,12 +1012,12 @@ public final class qe2 implements as7 {
         this.b = iArr[2];
         this.S = false;
         this.H = chat;
-        oc0 oc0Var = new oc0((stb) null);
+        oc0 oc0Var = new oc0((rtb) null);
         oc0Var.p(this.H);
-        this.G.d0(dr5.a(1, this.H), "50_50", oc0Var, null, ygc.h(0).f(), 0);
+        this.G.d0(cr5.a(1, this.H), "50_50", oc0Var, null, xgc.h(0).f(), 0);
         int i = this.f0;
-        zg7.s1(i).r0(-chat.id, 0, null);
-        TLRPC.Dialog S0 = zg7.s1(i).S0(-chat.id);
+        yg7.s1(i).r0(-chat.id, 0, null);
+        TLRPC.Dialog S0 = yg7.s1(i).S0(-chat.id);
         int i2 = S0 == null ? 0 : S0.unread_count;
         this.d0.c(i2, false);
         this.c0 = i2 > 0;
@@ -1041,7 +1041,7 @@ public final class qe2 implements as7 {
         imageReceiver.f();
         long j = -this.j0;
         int i = this.f0;
-        ArrayList l = zg7.s1(i).h4.l(j);
+        ArrayList l = yg7.s1(i).h4.l(j);
         if (l == null || l.size() <= 1) {
             tL_forumTopic = null;
         } else {
@@ -1061,7 +1061,7 @@ public final class qe2 implements as7 {
         this.S = false;
         this.I = tL_forumTopic;
         int i3 = tL_forumTopic.id;
-        stb stbVar = this.k0;
+        rtb rtbVar = this.k0;
         if (i3 == 1) {
             wr1 wr1Var3 = this.b0;
             if (wr1Var3 != null && (dmVar2 = this.l0) != null) {
@@ -1069,10 +1069,10 @@ public final class qe2 implements as7 {
             }
             this.l0 = null;
             Context context = this.U.getContext();
-            int i4 = xtb.rd;
-            jr4 d = kr4.d(context, 1.0f, xtb.v0(i4, stbVar), true);
+            int i4 = wtb.rd;
+            ir4 d = jr4.d(context, 1.0f, wtb.v0(i4, rtbVar), true);
             this.m0 = d != null ? d : null;
-            this.n0 = xtb.v0(i4, stbVar);
+            this.n0 = wtb.v0(i4, rtbVar);
             imageReceiver.g0(d);
         } else if (tL_forumTopic.icon_emoji_id != 0) {
             dm dmVar3 = this.l0;
@@ -1083,7 +1083,7 @@ public final class qe2 implements as7 {
                 }
                 dm dmVar5 = new dm(22, i, tL_forumTopic.icon_emoji_id);
                 this.l0 = dmVar5;
-                int v0 = xtb.v0(xtb.Zc, stbVar);
+                int v0 = wtb.v0(wtb.Zc, rtbVar);
                 this.o0 = v0;
                 dmVar5.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.SRC_IN));
             }
@@ -1098,7 +1098,7 @@ public final class qe2 implements as7 {
                 dmVar.o(wr1Var4);
             }
             this.l0 = null;
-            imageReceiver.g0(kr4.f(tL_forumTopic));
+            imageReceiver.g0(jr4.f(tL_forumTopic));
         }
         int i5 = tL_forumTopic.unread_count;
         this.d0.c(i5, false);

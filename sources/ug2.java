@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ug2 implements jj7, md, bc9, cc9 {
+public final /* synthetic */ class ug2 implements ij7, md, ac9, bc9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ rh2 b;
 
@@ -13,11 +13,11 @@ public final /* synthetic */ class ug2 implements jj7, md, bc9, cc9 {
         this.b = rh2Var;
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
         rh2 rh2Var = this.b;
         if (rh2Var.getParentActivity() != null) {
-            sc9 adapter = rh2Var.c.getAdapter();
+            rc9 adapter = rh2Var.c.getAdapter();
             nh2 nh2Var = rh2Var.a;
             if (adapter == nh2Var) {
                 return rh2Var.i0(nh2Var.E(i), false, view);
@@ -26,12 +26,12 @@ public final /* synthetic */ class ug2 implements jj7, md, bc9, cc9 {
         return false;
     }
 
-    @Override // bc9
+    @Override // ac9
     public final boolean f0(View view) {
         return false;
     }
 
-    @Override // bc9
+    @Override // ac9
     public final void h(float f, float f2, int i, View view) {
         this.b.s0(i, view);
     }
@@ -50,12 +50,12 @@ public final /* synthetic */ class ug2 implements jj7, md, bc9, cc9 {
         }
     }
 
-    @Override // jj7
+    @Override // ij7
     public final void run(long j) {
         this.b.t0(j);
     }
 
-    @Override // bc9
+    @Override // ac9
     public final void J(View view, float f, float f2) {
     }
 }

@@ -2,12 +2,12 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dl2 extends bad {
+public final class dl2 extends aad {
     public final ArrayList l;
-    public final wxb m;
-    public final rw6 n;
+    public final vxb m;
+    public final qw6 n;
     public bl2 o;
     public cl2 p;
     public long q;
@@ -15,17 +15,17 @@ public final class dl2 extends bad {
 
     public dl2(dy dyVar) {
         super((ph0) dyVar.c);
-        this.n = new rw6((qw6) dyVar.d);
+        this.n = new qw6((pw6) dyVar.d);
         this.l = new ArrayList();
-        this.m = new wxb();
+        this.m = new vxb();
     }
 
-    @Override // bad
-    public final void A(xxb xxbVar) {
+    @Override // aad
+    public final void A(wxb wxbVar) {
         if (this.p != null) {
             return;
         }
-        C(xxbVar);
+        C(wxbVar);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:31:0x0049  */
@@ -34,24 +34,24 @@ public final class dl2 extends bad {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void C(xxb xxbVar) {
+    public final void C(wxb wxbVar) {
         long j;
         long j2;
         long j3;
         int size;
         int i;
-        wxb wxbVar = this.m;
-        xxbVar.n(0, wxbVar);
-        long j4 = wxbVar.o;
+        vxb vxbVar = this.m;
+        wxbVar.n(0, vxbVar);
+        long j4 = vxbVar.o;
         ArrayList arrayList = this.l;
         boolean isEmpty = arrayList.isEmpty();
-        rw6 rw6Var = this.n;
+        qw6 qw6Var = this.n;
         long j5 = Long.MIN_VALUE;
-        if (isEmpty || this.o == null || rw6Var.e) {
-            j = rw6Var.b;
-            long j6 = rw6Var.d;
-            if (rw6Var.f) {
-                long j7 = wxbVar.k;
+        if (isEmpty || this.o == null || qw6Var.e) {
+            j = qw6Var.b;
+            long j6 = qw6Var.d;
+            if (qw6Var.f) {
+                long j7 = vxbVar.k;
                 j += j7;
                 if (j6 != Long.MIN_VALUE) {
                     j3 = j7 + j6;
@@ -85,7 +85,7 @@ public final class dl2 extends bad {
             }
         }
         try {
-            bl2 bl2Var = new bl2(xxbVar, j, j5, rw6Var.h);
+            bl2 bl2Var = new bl2(wxbVar, j, j5, qw6Var.h);
             this.o = bl2Var;
             n(bl2Var);
         } catch (cl2 e) {
@@ -96,15 +96,15 @@ public final class dl2 extends bad {
         }
     }
 
-    @Override // bad, ph0
-    public final boolean a(cx6 cx6Var) {
+    @Override // aad, ph0
+    public final boolean a(bx6 bx6Var) {
         ph0 ph0Var = this.k;
-        return ph0Var.a(cx6Var) && ph0Var.i().e.equals(cx6Var.e);
+        return ph0Var.a(bx6Var) && ph0Var.i().e.equals(bx6Var.e);
     }
 
     @Override // ph0
-    public final ux6 c(s37 s37Var, o17 o17Var, long j) {
-        al2 al2Var = new al2(this.k.c(s37Var, o17Var, j), !this.n.g, this.q, this.r, 0);
+    public final tx6 c(r37 r37Var, n17 n17Var, long j) {
+        al2 al2Var = new al2(this.k.c(r37Var, n17Var, j), !this.n.g, this.q, this.r, 0);
         this.l.add(al2Var);
         return al2Var;
     }
@@ -119,10 +119,10 @@ public final class dl2 extends bad {
     }
 
     @Override // ph0
-    public final void o(ux6 ux6Var) {
+    public final void o(tx6 tx6Var) {
         ArrayList arrayList = this.l;
-        w2f.p(arrayList.remove(ux6Var));
-        this.k.o(((al2) ux6Var).a);
+        v2f.p(arrayList.remove(tx6Var));
+        this.k.o(((al2) tx6Var).a);
         if (!arrayList.isEmpty() || this.n.e) {
             return;
         }

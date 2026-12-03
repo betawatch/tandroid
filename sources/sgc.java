@@ -1,38 +1,15 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class sgc extends rp5 {
-    public final String b;
-    public final String c;
-
-    public sgc(String str, String str2, String str3) {
-        super(str);
-        this.b = str2;
-        this.c = str3;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || sgc.class != obj.getClass()) {
-            return false;
-        }
-        sgc sgcVar = (sgc) obj;
-        return this.a.equals(sgcVar.a) && Objects.equals(this.b, sgcVar.b) && this.c.equals(sgcVar.c);
-    }
-
-    public final int hashCode() {
-        int j = wt2.j(527, 31, this.a);
-        String str = this.b;
-        return this.c.hashCode() + ((j + (str != null ? str.hashCode() : 0)) * 31);
-    }
-
-    @Override // rp5
-    public final String toString() {
-        return this.a + ": url=" + this.c;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class sgc extends cm {
+    @Override // cm, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        canvas.save();
+        canvas.translate(0.0f, ol.M(1.0f));
+        super.draw(canvas);
+        canvas.restore();
     }
 }

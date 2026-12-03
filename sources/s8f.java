@@ -1,146 +1,23 @@
 // default package
 
-import android.content.Context;
-import android.content.res.Resources;
-import android.net.Uri;
-import android.os.ParcelFileDescriptor;
-import android.os.Process;
-import android.os.StrictMode;
-import android.util.Log;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class s8f {
-    public static boolean a(File file, Resources resources, int i) {
-        InputStream inputStream;
-        try {
-            inputStream = resources.openRawResource(i);
-        } catch (Throwable th) {
-            th = th;
-            inputStream = null;
-        }
-        try {
-            boolean b = b(file, inputStream);
-            if (inputStream != null) {
-                try {
-                    inputStream.close();
-                } catch (IOException unused) {
-                }
-            }
-            return b;
-        } catch (Throwable th2) {
-            th = th2;
-            if (inputStream != null) {
-                try {
-                    inputStream.close();
-                } catch (IOException unused2) {
-                }
-            }
-            throw th;
-        }
-    }
+public final class s8f {
+    public final Float a;
 
-    public static boolean b(File file, InputStream inputStream) {
-        FileOutputStream fileOutputStream;
-        StrictMode.ThreadPolicy allowThreadDiskWrites = StrictMode.allowThreadDiskWrites();
-        FileOutputStream fileOutputStream2 = null;
-        try {
-            try {
-                fileOutputStream = new FileOutputStream(file, false);
-            } catch (IOException e) {
-                e = e;
-            }
-        } catch (Throwable th) {
-            th = th;
-        }
-        try {
-            byte[] bArr = new byte[1024];
-            while (true) {
-                int read = inputStream.read(bArr);
-                if (read != -1) {
-                    fileOutputStream.write(bArr, 0, read);
-                } else {
-                    try {
-                        break;
-                    } catch (IOException unused) {
-                    }
-                }
-            }
-            fileOutputStream.close();
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
+    public final boolean equals(Object obj) {
+        if (obj == this) {
             return true;
-        } catch (IOException e2) {
-            e = e2;
-            fileOutputStream2 = fileOutputStream;
-            Log.e("TypefaceCompatUtil", "Error copying resource contents to temp file: " + e.getMessage());
-            if (fileOutputStream2 != null) {
-                try {
-                    fileOutputStream2.close();
-                } catch (IOException unused2) {
-                }
-            }
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
-            return false;
-        } catch (Throwable th2) {
-            th = th2;
-            fileOutputStream2 = fileOutputStream;
-            if (fileOutputStream2 != null) {
-                try {
-                    fileOutputStream2.close();
-                } catch (IOException unused3) {
-                }
-            }
-            StrictMode.setThreadPolicy(allowThreadDiskWrites);
-            throw th;
         }
+        if (obj instanceof s8f) {
+            return p1f.a(null, null) && p1f.a(this.a, ((s8f) obj).a) && p1f.a(null, null);
+        }
+        return false;
     }
 
-    public static File c(Context context) {
-        File cacheDir = context.getCacheDir();
-        if (cacheDir == null) {
-            return null;
-        }
-        String str = ".font" + Process.myPid() + "-" + Process.myTid() + "-";
-        for (int i = 0; i < 100; i++) {
-            File file = new File(cacheDir, dn9.k(i, str));
-            if (file.createNewFile()) {
-                return file;
-            }
-        }
-        return null;
-    }
-
-    public static MappedByteBuffer d(Context context, Uri uri) {
-        ParcelFileDescriptor openFileDescriptor;
-        try {
-            openFileDescriptor = context.getContentResolver().openFileDescriptor(uri, "r", null);
-        } catch (IOException unused) {
-        }
-        if (openFileDescriptor == null) {
-            if (openFileDescriptor != null) {
-                openFileDescriptor.close();
-                return null;
-            }
-            return null;
-        }
-        try {
-            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
-            try {
-                FileChannel channel = fileInputStream.getChannel();
-                MappedByteBuffer map = channel.map(FileChannel.MapMode.READ_ONLY, 0L, channel.size());
-                fileInputStream.close();
-                openFileDescriptor.close();
-                return map;
-            } finally {
-            }
-        } finally {
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{null, this.a, null});
     }
 }

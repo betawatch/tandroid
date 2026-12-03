@@ -1,26 +1,55 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class adf {
-    public static String a(String str) {
-        int length = str.length();
-        int i = 0;
-        while (i < length) {
-            char charAt = str.charAt(i);
-            if (charAt >= 'a' && charAt <= 'z') {
-                char[] charArray = str.toCharArray();
-                while (i < length) {
-                    char c = charArray[i];
-                    if (c >= 'a' && c <= 'z') {
-                        charArray[i] = (char) (c ^ ' ');
-                    }
-                    i++;
+    public static String a(ood oodVar) {
+        String str;
+        StringBuilder sb = new StringBuilder(oodVar.size());
+        for (int i = 0; i < oodVar.size(); i++) {
+            int j = oodVar.j(i);
+            if (j == 34) {
+                str = "\\\"";
+            } else if (j == 39) {
+                str = "\\'";
+            } else if (j != 92) {
+                switch (j) {
+                    case 7:
+                        str = "\\a";
+                        break;
+                    case 8:
+                        str = "\\b";
+                        break;
+                    case 9:
+                        str = "\\t";
+                        break;
+                    case 10:
+                        str = "\\n";
+                        break;
+                    case 11:
+                        str = "\\v";
+                        break;
+                    case 12:
+                        str = "\\f";
+                        break;
+                    case 13:
+                        str = "\\r";
+                        break;
+                    default:
+                        if (j < 32 || j > 126) {
+                            sb.append('\\');
+                            sb.append((char) (((j >>> 6) & 3) + 48));
+                            sb.append((char) (((j >>> 3) & 7) + 48));
+                            j = (j & 7) + 48;
+                        }
+                        sb.append((char) j);
+                        continue;
                 }
-                return String.valueOf(charArray);
+            } else {
+                str = "\\\\";
             }
-            i++;
+            sb.append(str);
         }
-        return str;
+        return sb.toString();
     }
 }

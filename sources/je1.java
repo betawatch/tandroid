@@ -6,62 +6,62 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.RemoteException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class je1 extends c4 {
     public final String a;
     public final String b;
-    public final omd c;
-    public final kt7 d;
+    public final nmd c;
+    public final jt7 d;
     public final boolean e;
     public final boolean f;
-    public static final ji6 h = new ji6("CastMediaOptions", null);
-    public static final Parcelable.Creator<je1> CREATOR = new kcd((byte) 28);
+    public static final ii6 h = new ii6("CastMediaOptions", null);
+    public static final Parcelable.Creator<je1> CREATOR = new jcd((byte) 28);
 
-    public je1(String str, String str2, IBinder iBinder, kt7 kt7Var, boolean z, boolean z2) {
-        omd omdVar;
+    public je1(String str, String str2, IBinder iBinder, jt7 jt7Var, boolean z, boolean z2) {
+        nmd nmdVar;
         this.a = str;
         this.b = str2;
         if (iBinder == null) {
-            omdVar = null;
+            nmdVar = null;
         } else {
             IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.framework.media.IImagePicker");
-            omdVar = queryLocalInterface instanceof omd ? (omd) queryLocalInterface : new omd(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
+            nmdVar = queryLocalInterface instanceof nmd ? (nmd) queryLocalInterface : new nmd(iBinder, "com.google.android.gms.cast.framework.media.IImagePicker", (byte) 3);
         }
-        this.c = omdVar;
-        this.d = kt7Var;
+        this.c = nmdVar;
+        this.d = jt7Var;
         this.e = z;
         this.f = z2;
     }
 
     public final void b() {
-        omd omdVar = this.c;
-        if (omdVar != null) {
+        nmd nmdVar = this.c;
+        if (nmdVar != null) {
             try {
-                Parcel T = omdVar.T(omdVar.R(), 2);
-                vo5 T2 = zv7.T(T.readStrongBinder());
+                Parcel T = nmdVar.T(nmdVar.R(), 2);
+                uo5 T2 = yv7.T(T.readStrongBinder());
                 T.recycle();
-                if (zv7.U(T2) != null) {
+                if (yv7.U(T2) != null) {
                     throw new ClassCastException();
                 }
             } catch (RemoteException e) {
-                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", omd.class.getSimpleName());
+                h.a(e, "Unable to call %s on %s.", "getWrappedClientObject", nmd.class.getSimpleName());
             }
         }
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 2, this.a);
-        w4f.l(parcel, 3, this.b);
-        omd omdVar = this.c;
-        w4f.f(parcel, 4, omdVar == null ? null : omdVar.b);
-        w4f.k(parcel, 5, this.d, i);
-        w4f.q(parcel, 6, 4);
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.l(parcel, 3, this.b);
+        nmd nmdVar = this.c;
+        v4f.f(parcel, 4, nmdVar == null ? null : nmdVar.b);
+        v4f.k(parcel, 5, this.d, i);
+        v4f.q(parcel, 6, 4);
         parcel.writeInt(this.e ? 1 : 0);
-        w4f.q(parcel, 7, 4);
+        v4f.q(parcel, 7, 4);
         parcel.writeInt(this.f ? 1 : 0);
-        w4f.s(parcel, r);
+        v4f.s(parcel, r);
     }
 }

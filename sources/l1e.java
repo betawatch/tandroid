@@ -1,10 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class l1e {
-    public static final d16 a(d16 d16Var) {
-        d16Var.getClass();
-        return d16Var.d().c() ? d16Var : new zu7(d16Var);
+public final class l1e extends c4 {
+    public static final Parcelable.Creator<l1e> CREATOR = new z0e((byte) 1);
+    public final int a;
+    public final int b;
+
+    public l1e(int i, int i2) {
+        this.a = i;
+        this.b = i2;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        v4f.s(parcel, r);
     }
 }

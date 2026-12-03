@@ -14,20 +14,20 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class jc1 extends nw3 {
     public um0 d0;
     public gm0 e0;
-    public final /* synthetic */ stb f0;
+    public final /* synthetic */ rtb f0;
     public final /* synthetic */ qm0 g0;
     public final /* synthetic */ pc1 h0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jc1(pc1 pc1Var, Context context, psa psaVar, int i, w73 w73Var, stb stbVar, qm0 qm0Var) {
-        super(context, psaVar, null, i, true, w73Var);
+    public jc1(pc1 pc1Var, Context context, osa osaVar, int i, w73 w73Var, rtb rtbVar, qm0 qm0Var) {
+        super(context, osaVar, null, i, true, w73Var);
         this.h0 = pc1Var;
-        this.f0 = stbVar;
+        this.f0 = rtbVar;
         this.g0 = qm0Var;
     }
 
@@ -82,7 +82,7 @@ public final class jc1 extends nw3 {
         WindowInsets rootWindowInsets;
         View view = hw3Var;
         pc1 pc1Var = this.h0;
-        pjb pjbVar = pc1Var.d;
+        ojb ojbVar = pc1Var.d;
         RectF rectF = pc1Var.z0;
         rectF.set(0.0f, 0.0f, view.getWidth(), ol.M(29.0f) + view.getHeight());
         if (pc1Var.h0 != null) {
@@ -97,7 +97,7 @@ public final class jc1 extends nw3 {
                     i = roundedCorner2 == null ? 0 : roundedCorner2.getRadius();
                 }
                 gm0 c = pc1Var.h0.c(view, null, false);
-                c.q(i0e.i(this.f0));
+                c.q(h0e.i(this.f0));
                 this.e0 = c;
                 c.u(ol.M(29.0f), ol.M(29.0f), i, i2, true);
                 gm0 gm0Var = this.e0;
@@ -120,9 +120,9 @@ public final class jc1 extends nw3 {
                 this.d0 = um0Var;
             }
             pc1Var.h(um0Var, canvas, pc1Var.z0, ol.M(29.0f), false, 0.0f, -view.getY(), false);
-            pjbVar.m = ol.M(29.0f);
-            pjbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, ol.M(29.0f) + ((int) rectF.bottom));
-            pjbVar.draw(canvas);
+            ojbVar.m = ol.M(29.0f);
+            ojbVar.setBounds((int) rectF.left, (int) rectF.top, (int) rectF.right, ol.M(29.0f) + ((int) rectF.bottom));
+            ojbVar.draw(canvas);
             return;
         }
         Paint paint = pc1Var.e;
@@ -143,7 +143,7 @@ public final class jc1 extends nw3 {
             pc1Var.u0.setAlpha((int) (pc1Var.o0 * 255.0f * 0.95f));
             canvas.drawRoundRect(rectF, 0.0f, 0.0f, pc1Var.u0);
         }
-        paint.setAlpha((int) (pc1Var.u0 == null ? 128.0f : ol.V1(pc1Var.o0, 128, es7.i2) * 0.95f));
+        paint.setAlpha((int) (pc1Var.u0 == null ? 128.0f : ol.V1(pc1Var.o0, 128, ds7.i2) * 0.95f));
         canvas.drawRoundRect(rectF, 0.0f, 0.0f, paint);
     }
 

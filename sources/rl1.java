@@ -11,7 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class rl1 extends FrameLayout {
     public final TextView a;
@@ -22,13 +22,13 @@ public class rl1 extends FrameLayout {
     public boolean f;
     public final Drawable h;
     public final int n;
-    public final stb r;
+    public final rtb r;
 
-    public rl1(Context context, stb stbVar) {
+    public rl1(Context context, rtb rtbVar) {
         super(context);
         this.e = true;
         new SimpleDateFormat("d MMM yyyy");
-        this.r = stbVar;
+        this.r = rtbVar;
         TextPaint textPaint = new TextPaint();
         textPaint.setTextSize(14.0f);
         textPaint.setTypeface(ol.o());
@@ -37,48 +37,48 @@ public class rl1 extends FrameLayout {
         TextView textView = new TextView(context);
         this.a = textView;
         wt2.t(textView, 1, 15.0f);
-        addView(textView, tye.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
+        addView(textView, sye.d(-2, -2.0f, 8388627, 16.0f, 0.0f, measureText, 0.0f));
         TextView textView2 = new TextView(context);
         this.d = textView2;
         textView2.setTextSize(1, 15.0f);
         textView2.setTypeface(Typeface.DEFAULT_BOLD);
         textView2.setGravity(8388627);
-        addView(textView2, tye.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
+        addView(textView2, sye.d(-2, -2.0f, 8388627, 8.0f, 0.0f, 8.0f, 0.0f));
         TextView textView3 = new TextView(context);
         this.b = textView3;
         textView3.setTextSize(1, 13.0f);
         textView3.setTypeface(ol.o());
         textView3.setGravity(8388629);
-        addView(textView3, tye.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView3, sye.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
         TextView textView4 = new TextView(context);
         this.c = textView4;
         textView4.setTextSize(1, 13.0f);
         textView4.setTypeface(ol.o());
         textView4.setGravity(8388629);
-        addView(textView4, tye.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
+        addView(textView4, sye.d(-2, -2.0f, 8388629, 16.0f, 0.0f, 16.0f, 0.0f));
         textView4.setVisibility(8);
         textView2.setVisibility(8);
-        textView2.setText(pf6.M0(2131742331, null));
+        textView2.setText(of6.M0(2131742331, null));
         Drawable drawable = getContext().getDrawable(R.drawable.msg_zoomout_stats);
         this.h = drawable;
         textView2.setCompoundDrawablesWithIntrinsicBounds(drawable, (Drawable) null, (Drawable) null, (Drawable) null);
         textView2.setCompoundDrawablePadding(ol.M(4.0f));
         textView2.setPadding(ol.M(8.0f), ol.M(4.0f), ol.M(8.0f), ol.M(4.0f));
-        textView2.setBackground(xtb.H0(ol.M(3.0f), xtb.v0(xtb.Ii, stbVar)));
+        textView2.setBackground(wtb.H0(ol.M(3.0f), wtb.v0(wtb.Ii, rtbVar)));
         textView4.addOnLayoutChangeListener(new ql1(this, (byte) 0));
         a();
     }
 
     public final void a() {
-        int i = xtb.j5;
+        int i = wtb.j5;
         TextView textView = this.a;
-        stb stbVar = this.r;
-        vub.X(textView, i, stbVar);
-        vub.X(this.b, i, stbVar);
-        vub.X(this.c, i, stbVar);
-        int i2 = xtb.Wj;
-        vub.X(this.d, i2, stbVar);
-        vub.x(this, this.h, i2, stbVar, PorterDuff.Mode.SRC_IN);
+        rtb rtbVar = this.r;
+        uub.X(textView, i, rtbVar);
+        uub.X(this.b, i, rtbVar);
+        uub.X(this.c, i, rtbVar);
+        int i2 = wtb.Wj;
+        uub.X(this.d, i2, rtbVar);
+        uub.x(this, this.h, i2, rtbVar, PorterDuff.Mode.SRC_IN);
     }
 
     public final void b(long j, long j2) {
@@ -94,9 +94,9 @@ public class rl1 extends FrameLayout {
             j2 += 604800000;
         }
         if (j2 - j >= 86400000) {
-            format = pf6.D0().B0().format(new Date(j)) + " — " + pf6.D0().B0().format(new Date(j2));
+            format = of6.D0().B0().format(new Date(j)) + " — " + of6.D0().B0().format(new Date(j2));
         } else {
-            format = pf6.D0().B0().format(new Date(j));
+            format = of6.D0().B0().format(new Date(j));
         }
         textView.setText(format);
         textView.setVisibility(0);
@@ -106,12 +106,12 @@ public class rl1 extends FrameLayout {
         this.e = z;
         TextView textView = this.a;
         if (z) {
-            textView.setLayoutParams(tye.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
+            textView.setLayoutParams(sye.d(-2, -2.0f, 8388627, 16.0f, 0.0f, this.n, 0.0f));
             return;
         }
         this.c.setVisibility(8);
         this.b.setVisibility(8);
-        textView.setLayoutParams(tye.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
+        textView.setLayoutParams(sye.d(-2, -2.0f, 8388627, 16.0f, 0.0f, 16.0f, 0.0f));
         textView.requestLayout();
     }
 

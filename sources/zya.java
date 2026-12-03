@@ -1,102 +1,48 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
 import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import org.telegram.messenger.Utilities;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class zya extends woc {
-    public final /* synthetic */ q0b W;
+public final class zya extends LinearLayout {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ p0b b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public zya(q0b q0bVar, Context context) {
-        super(context, null);
-        this.W = q0bVar;
-    }
-
-    @Override // woc
-    public final void E(View view, float f) {
-        View view2;
-        v05 v05Var;
-        v05 v05Var2;
-        bza bzaVar;
-        bza bzaVar2;
-        bza bzaVar3;
-        if (getMeasuredWidth() <= 0) {
-            view.setTranslationX(f);
-            return;
-        }
-        float i = Utilities.i(f / getMeasuredWidth(), 1.0f, -1.0f);
-        q0b q0bVar = this.W;
-        view.setTranslationX(((-i) * 2.0f * q0bVar.s0) + f);
-        view.setPivotX(i <= 0.0f ? view.getMeasuredWidth() : 0.0f);
-        view.setCameraDistance(view.getMeasuredHeight() * 3.4f);
-        view.setScaleX(1.0f - Math.abs(0.25f * i));
-        view.setRotationY(i * 10.0f);
-        if (view instanceof FrameLayout) {
-            FrameLayout frameLayout = (FrameLayout) view;
-            if (frameLayout.getChildCount() > 0) {
-                view2 = frameLayout.getChildAt(0);
-                v05Var = q0bVar.T1;
-                if (v05Var != null && view2 == v05Var.P1 && (bzaVar3 = v05Var.V1) != null) {
-                    bzaVar3.invalidate();
-                }
-                if (view2 == q0bVar.P1 && (bzaVar2 = q0bVar.V1) != null) {
-                    bzaVar2.invalidate();
-                }
-                v05Var2 = q0bVar.U1;
-                if (v05Var2 == null && view2 == v05Var2.P1 && (bzaVar = v05Var2.V1) != null) {
-                    bzaVar.invalidate();
-                    return;
-                }
-                return;
-            }
-        }
-        view2 = null;
-        v05Var = q0bVar.T1;
-        if (v05Var != null) {
-            bzaVar3.invalidate();
-        }
-        if (view2 == q0bVar.P1) {
-            bzaVar2.invalidate();
-        }
-        v05Var2 = q0bVar.U1;
-        if (v05Var2 == null) {
-        }
-    }
-
-    /* JADX WARN: Type inference failed for: r1v1, types: [boolean] */
-    @Override // woc
-    public final void F() {
-        super.F();
-        int i = this.b;
-        q0b q0bVar = this.W;
-        if (i != q0bVar.w1(false)) {
-            ol.d3(new r88((byte) 19, (Object) this, this.b > q0bVar.w1(false)));
-        }
-    }
-
-    @Override // woc
-    public final boolean c(MotionEvent motionEvent) {
-        sza szaVar = this.W.S2;
-        return szaVar == null || szaVar.c(0);
+    public /* synthetic */ zya(p0b p0bVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = p0bVar;
     }
 
     @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        q0b q0bVar = this.W;
-        canvas.clipRect(q0bVar.s0, -getHeight(), getWidth() - q0bVar.s0, getHeight() << 1);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // woc
-    public final float getAvailableTranslationX() {
-        return Math.max(1, getMeasuredWidth() - (this.W.s0 << 1));
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        byte b = this.a;
+        p0b p0bVar = this.b;
+        switch (b) {
+            case 0:
+                if (p0bVar.S2.c(0)) {
+                    break;
+                }
+                break;
+            case 1:
+                if (p0bVar.S2.c(1)) {
+                    break;
+                }
+                break;
+            case 2:
+                if (p0bVar.S2.c(2)) {
+                    break;
+                }
+                break;
+            default:
+                if (p0bVar.S2.c(3)) {
+                    break;
+                }
+                break;
+        }
+        return super.dispatchTouchEvent(motionEvent);
     }
 }

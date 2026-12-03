@@ -1,40 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract /* synthetic */ class u66 {
-    public static final /* synthetic */ int[] a;
+public final class u66 {
+    private static final /* synthetic */ u66[] $VALUES;
+    public static final s66 Companion;
+    public static final u66 ON_ANY;
+    public static final u66 ON_CREATE;
+    public static final u66 ON_DESTROY;
+    public static final u66 ON_PAUSE;
+    public static final u66 ON_RESUME;
+    public static final u66 ON_START;
+    public static final u66 ON_STOP;
 
     static {
-        int[] iArr = new int[v66.values().length];
-        try {
-            iArr[v66.ON_CREATE.ordinal()] = 1;
-        } catch (NoSuchFieldError unused) {
+        u66 u66Var = new u66("ON_CREATE", 0);
+        ON_CREATE = u66Var;
+        u66 u66Var2 = new u66("ON_START", 1);
+        ON_START = u66Var2;
+        u66 u66Var3 = new u66("ON_RESUME", 2);
+        ON_RESUME = u66Var3;
+        u66 u66Var4 = new u66("ON_PAUSE", 3);
+        ON_PAUSE = u66Var4;
+        u66 u66Var5 = new u66("ON_STOP", 4);
+        ON_STOP = u66Var5;
+        u66 u66Var6 = new u66("ON_DESTROY", 5);
+        ON_DESTROY = u66Var6;
+        u66 u66Var7 = new u66("ON_ANY", 6);
+        ON_ANY = u66Var7;
+        $VALUES = new u66[]{u66Var, u66Var2, u66Var3, u66Var4, u66Var5, u66Var6, u66Var7};
+        Companion = new s66();
+    }
+
+    public static u66 valueOf(String str) {
+        return (u66) Enum.valueOf(u66.class, str);
+    }
+
+    public static u66[] values() {
+        return (u66[]) $VALUES.clone();
+    }
+
+    public final v66 a() {
+        switch (t66.a[ordinal()]) {
+            case 1:
+            case 2:
+                return v66.c;
+            case 3:
+            case 4:
+                return v66.d;
+            case 5:
+                return v66.e;
+            case 6:
+                return v66.a;
+            default:
+                throw new IllegalArgumentException(this + " has no target state");
         }
-        try {
-            iArr[v66.ON_STOP.ordinal()] = 2;
-        } catch (NoSuchFieldError unused2) {
-        }
-        try {
-            iArr[v66.ON_START.ordinal()] = 3;
-        } catch (NoSuchFieldError unused3) {
-        }
-        try {
-            iArr[v66.ON_PAUSE.ordinal()] = 4;
-        } catch (NoSuchFieldError unused4) {
-        }
-        try {
-            iArr[v66.ON_RESUME.ordinal()] = 5;
-        } catch (NoSuchFieldError unused5) {
-        }
-        try {
-            iArr[v66.ON_DESTROY.ordinal()] = 6;
-        } catch (NoSuchFieldError unused6) {
-        }
-        try {
-            iArr[v66.ON_ANY.ordinal()] = 7;
-        } catch (NoSuchFieldError unused7) {
-        }
-        a = iArr;
     }
 }

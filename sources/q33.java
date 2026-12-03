@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class q33 extends y23 {
     public final String d;
@@ -37,10 +37,10 @@ public final class q33 extends y23 {
                 } catch (Exception unused) {
                 }
             }
-            of6.i("requestJson must not be empty, and must be a valid JSON");
+            nf6.i("requestJson must not be empty, and must be a valid JSON");
             throw null;
         } catch (Exception unused2) {
-            of6.i("user.name must be defined in requestJson");
+            nf6.i("user.name must be defined in requestJson");
             throw null;
         }
     }

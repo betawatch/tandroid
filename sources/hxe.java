@@ -1,56 +1,38 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hxe extends c4 {
-    public static final Parcelable.Creator<hxe> CREATOR = new z9e((byte) 4);
-    public final String a;
-    public final int b;
-    public final int c;
-
-    public hxe(String str, int i, int i2) {
-        this.a = str;
-        this.b = i;
-        this.c = i2;
+public abstract class hxe {
+    public static final void a(a8c a8cVar, String str) {
+        a8cVar.l(a8cVar.b - 1, "Trailing comma before the end of JSON ".concat(str), "Trailing commas are non-complaint JSON and not allowed by default. Use 'allowTrailingCommas = true' in 'Json {}' builder to support them.");
+        throw null;
     }
 
-    public final boolean equals(Object obj) {
-        Object obj2;
-        String str;
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && hxe.class == obj.getClass()) {
-            hxe hxeVar = (hxe) obj;
-            if (this.b == hxeVar.b && this.c == hxeVar.c && ((str = this.a) == (obj2 = hxeVar.a) || (str != null && str.equals(obj2)))) {
-                return true;
+    public static final CharSequence b(int i, CharSequence charSequence) {
+        charSequence.getClass();
+        if (charSequence.length() >= 200) {
+            if (i != -1) {
+                int i2 = i - 30;
+                int i3 = i + 30;
+                String str = i2 <= 0 ? "" : ".....";
+                String str2 = i3 >= charSequence.length() ? "" : ".....";
+                StringBuilder sb = new StringBuilder(str);
+                if (i2 < 0) {
+                    i2 = 0;
+                }
+                int length = charSequence.length();
+                if (i3 > length) {
+                    i3 = length;
+                }
+                sb.append(charSequence.subSequence(i2, i3).toString());
+                sb.append(str2);
+                return sb.toString();
+            }
+            int length2 = charSequence.length() - 60;
+            if (length2 > 0) {
+                return "....." + charSequence.subSequence(length2, charSequence.length()).toString();
             }
         }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, Integer.valueOf(this.b), Integer.valueOf(this.c)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        return z00.k(wt2.p("WebIconParcelable{", this.b, "x", this.c, " - "), this.a, "}");
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 1, this.a);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        w4f.s(parcel, r);
+        return charSequence;
     }
 }

@@ -1,170 +1,144 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.content.SharedPreferences;
-import java.io.File;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.PhotoViewer;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Shader;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class cwb extends d6 {
-    public final /* synthetic */ nwb a;
+public final class cwb extends af0 {
+    public Drawable H;
+    public final boolean I;
+    public float J;
+    public float K;
+    public final /* synthetic */ mwb L;
 
-    public cwb(nwb nwbVar) {
-        this.a = nwbVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public cwb(mwb mwbVar, Activity activity) {
+        super(activity);
+        this.L = mwbVar;
+        this.I = true;
     }
 
-    @Override // d6
-    public final void b(int i) {
-        File file;
-        String b;
-        int i2;
-        nwb nwbVar = this.a;
-        if (i == -1) {
-            if (nwbVar.R0(true)) {
-                nwbVar.P0(false);
-                return;
-            }
-            return;
-        }
-        if (i >= 1 && i <= 3) {
-            nwbVar.d1(i, true);
-            return;
-        }
-        if (i == 4) {
-            if (nwbVar.x) {
-                xtb.t1(false);
-            }
-            vtb vtbVar = nwbVar.w;
-            TLRPC.TL_wallPaper tL_wallPaper = nwbVar.Y0;
-            vtbVar.o = tL_wallPaper != null ? tL_wallPaper.slug : "";
-            vtbVar.p = nwbVar.n1;
-            vtbVar.q = nwbVar.G1;
-            if (((int) vtbVar.j) == 0) {
-                vtbVar.j = 4294967296L;
-            }
-            if (((int) vtbVar.k) == 0) {
-                vtbVar.k = 4294967296L;
-            }
-            if (((int) vtbVar.l) == 0) {
-                vtbVar.l = 4294967296L;
-            }
-            if (((int) vtbVar.m) == 0) {
-                vtbVar.m = 4294967296L;
-            }
-            nwbVar.b1();
-            es7.e().n(nwbVar, es7.h4);
-            xtb.x1(nwbVar.g0, true, false, false, true, false);
-            xtb.o();
-            es7.e().k(es7.w4, nwbVar.g0, Boolean.valueOf(nwbVar.h0), null, -1);
-            nwbVar.finishFragment();
-            return;
-        }
-        if (i == 5) {
-            if (nwbVar.getParentActivity() != null) {
-                StringBuilder sb = new StringBuilder();
-                if (nwbVar.H1) {
-                    sb.append("blur");
-                }
-                if (nwbVar.G1) {
-                    if (sb.length() > 0) {
-                        sb.append("+");
-                    }
-                    sb.append("motion");
-                }
-                Object obj = nwbVar.D1;
-                if (obj instanceof TLRPC.TL_wallPaper) {
-                    StringBuilder sb2 = new StringBuilder("https://");
-                    i2 = ((e) nwbVar).currentAccount;
-                    sb2.append(zg7.s1(i2).N2);
-                    sb2.append("/bg/");
-                    sb2.append(((TLRPC.TL_wallPaper) obj).slug);
-                    b = sb2.toString();
-                    if (sb.length() > 0) {
-                        StringBuilder l = z00.l(b, "?mode=");
-                        l.append(sb.toString());
-                        b = l.toString();
-                    }
+    @Override // android.view.View
+    public Drawable getBackground() {
+        return this.H;
+    }
+
+    @Override // af0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        this.J = 0.0f;
+        this.K = 0.0f;
+        boolean z = this.I;
+        mwb mwbVar = this.L;
+        if (z) {
+            Drawable drawable = this.H;
+            if ((drawable instanceof ColorDrawable) || (drawable instanceof GradientDrawable) || (drawable instanceof ml7)) {
+                drawable.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                this.H.draw(canvas);
+            } else if (drawable instanceof BitmapDrawable) {
+                if (((BitmapDrawable) drawable).getTileModeX() == Shader.TileMode.REPEAT) {
+                    canvas.save();
+                    float f = 2.0f / ol.p;
+                    canvas.scale(f, f);
+                    this.H.setBounds(0, 0, (int) Math.ceil(getMeasuredWidth() / f), (int) Math.ceil(getMeasuredHeight() / f));
+                    this.H.draw(canvas);
+                    canvas.restore();
                 } else {
-                    if (!(obj instanceof o2d)) {
-                        boolean z = d21.a;
-                        return;
-                    }
-                    TLRPC.TL_wallPaper tL_wallPaper2 = nwbVar.Y0;
-                    o2d o2dVar = new o2d(tL_wallPaper2 != null ? tL_wallPaper2.slug : "c", nwbVar.b1, nwbVar.d1, nwbVar.e1, nwbVar.f1, nwbVar.j1, nwbVar.n1, nwbVar.G1);
-                    o2dVar.g = tL_wallPaper2;
-                    b = o2dVar.b();
+                    int measuredHeight = getMeasuredHeight();
+                    float max = Math.max(getMeasuredWidth() / this.H.getIntrinsicWidth(), measuredHeight / this.H.getIntrinsicHeight());
+                    int ceil = (int) Math.ceil(this.H.getIntrinsicWidth() * max * mwbVar.A1);
+                    int ceil2 = (int) Math.ceil(this.H.getIntrinsicHeight() * max * mwbVar.A1);
+                    int measuredWidth = (getMeasuredWidth() - ceil) / 2;
+                    int i = (measuredHeight - ceil2) / 2;
+                    this.K = i;
+                    this.H.setBounds(measuredWidth, i, ceil + measuredWidth, ceil2 + i);
+                    this.H.draw(canvas);
                 }
-                nwbVar.showDialog(new awb(this, nwbVar.getParentActivity(), b, b));
-                return;
-            }
-            return;
-        }
-        if (i != 6) {
-            if (i == 7) {
-                Object obj2 = nwbVar.D1;
-                if (!(obj2 instanceof p2d) || (file = ((p2d) obj2).e) == null) {
-                    return;
-                }
-                ls6 ls6Var = new ls6(0, file.getAbsolutePath(), 0, false, 0, 0);
-                ls6Var.b = false;
-                ls6Var.c = null;
-                ArrayList arrayList = new ArrayList();
-                arrayList.add(ls6Var);
-                PhotoViewer.r0().T1(nwbVar.getParentActivity(), null, null);
-                PhotoViewer.r0().o1(arrayList, 0, 3, false, new bwb(this, ls6Var), null);
-                return;
-            }
-            return;
-        }
-        if (mka.Q <= 3) {
-            mka.Q = 10;
-            SharedPreferences.Editor edit = zg7.e1().edit();
-            int i3 = mka.Q + 1;
-            mka.Q = i3;
-            edit.putInt("dayNightWallpaperSwitchHint", i3);
-            edit.apply();
-        }
-        boolean b2 = nwbVar.r1.b();
-        fwb fwbVar = nwbVar.r1;
-        if (fwbVar != null) {
-            if (!fwbVar.p()) {
-                nwbVar.l1();
-                return;
-            }
-            nwbVar.r1.E(true);
-            l79 l79Var = nwbVar.P1;
-            l79Var.h = true;
-            if (b2) {
-                l79Var.K(0);
-            } else {
-                l79Var.K(36);
-            }
-            nwbVar.P1.start();
-            if (nwbVar.O1) {
-                fwb fwbVar2 = nwbVar.r1;
-                if (fwbVar2 == null || !fwbVar2.b()) {
-                    nwbVar.T1.a(0.0f);
-                } else {
-                    nwbVar.T1.setVisibility(0);
-                    nwbVar.T1.a(nwbVar.p1);
-                }
-                ValueAnimator valueAnimator = nwbVar.R1;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    nwbVar.R1.cancel();
-                }
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(nwbVar.q1, nwbVar.r1.b() ? 1.0f : 0.0f);
-                nwbVar.R1 = ofFloat;
-                ofFloat.addUpdateListener(new dja(this, (byte) 27));
-                nwbVar.R1.addListener(new kfb(this, (byte) 3));
-                nwbVar.R1.setDuration(250L);
-                nwbVar.R1.setInterpolator(j63.f);
-                nwbVar.R1.start();
             }
         }
+        if (mwbVar.c2) {
+            if (!mwbVar.c.isFinished() && mwbVar.c.computeScrollOffset()) {
+                if (mwbVar.c.getStartX() < mwbVar.Y1 && mwbVar.c.getStartX() > 0) {
+                    mwbVar.Z1 = mwbVar.c.getCurrX();
+                }
+                mwbVar.X0();
+                invalidate();
+            }
+            canvas.save();
+            float f2 = -mwbVar.Z1;
+            this.J = f2;
+            canvas.translate(f2, 0.0f);
+            super.onDraw(canvas);
+            canvas.restore();
+        } else {
+            super.onDraw(canvas);
+        }
+        if (mwbVar.O1) {
+            float f3 = mwbVar.p1;
+            if (f3 > 0.0f) {
+                canvas.drawColor(lo2.o(-16777216, (int) (f3 * 255.0f * mwbVar.q1)));
+            }
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        mwb mwbVar = this.L;
+        d2d d2dVar = mwbVar.x1;
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        d2dVar.getClass();
+        float a = d2d.a(measuredWidth, measuredHeight);
+        mwbVar.A1 = a;
+        if (mwbVar.G1) {
+            setScaleX(a);
+            setScaleY(mwbVar.A1);
+        }
+        if (mwbVar.b == 2) {
+            getMeasuredWidth();
+            getMeasuredHeight();
+        }
+        int measuredWidth2 = getMeasuredWidth() + (getMeasuredHeight() << 16);
+        if (mwbVar.d2 != measuredWidth2) {
+            mwbVar.c2 = false;
+            if (mwbVar.E1 != null) {
+                int measuredHeight2 = (int) ((getMeasuredHeight() / mwbVar.E1.getHeight()) * r1.getWidth());
+                if (measuredHeight2 - getMeasuredWidth() > 100) {
+                    mwbVar.c2 = true;
+                    mwbVar.b2 = (int) ((mwbVar.E1.getHeight() / getMeasuredHeight()) * getMeasuredWidth());
+                    float measuredWidth3 = (measuredHeight2 - getMeasuredWidth()) / 2.0f;
+                    mwbVar.Z1 = measuredWidth3;
+                    mwbVar.a2 = measuredWidth3;
+                    mwbVar.Y1 = measuredWidth3 * 2.0f;
+                    u(measuredHeight2, getMeasuredHeight());
+                    this.w = true;
+                    mwbVar.X0();
+                }
+            }
+            if (!mwbVar.c2) {
+                u(-1, -1);
+                this.w = false;
+            }
+        }
+        mwbVar.d2 = measuredWidth2;
+    }
+
+    @Override // android.view.View
+    public void setBackground(Drawable drawable) {
+        this.H = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+        }
+    }
+
+    @Override // af0, android.view.View
+    public final boolean verifyDrawable(Drawable drawable) {
+        return this.H == drawable || super.verifyDrawable(drawable);
     }
 }

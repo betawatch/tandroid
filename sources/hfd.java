@@ -1,37 +1,61 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hfd implements jo {
-    public static final hfd c;
-    public final boolean a;
-    public final String b;
+public final class hfd extends m35 {
+    public final gfd F;
 
-    static {
-        qib qibVar = new qib((byte) 12, false);
-        qibVar.b = Boolean.FALSE;
-        c = new hfd(qibVar);
+    public hfd(Context context, Looper looper, yf4 yf4Var, gfd gfdVar, t35 t35Var, u35 u35Var) {
+        super(68, yf4Var, t35Var, u35Var, context, looper);
+        gfdVar = gfdVar == null ? gfd.c : gfdVar;
+        pib pibVar = new pib((byte) 12, false);
+        pibVar.b = Boolean.FALSE;
+        gfd gfdVar2 = gfd.c;
+        gfdVar.getClass();
+        pibVar.b = Boolean.valueOf(gfdVar.a);
+        pibVar.c = gfdVar.b;
+        pibVar.c = bfd.a();
+        this.F = new gfd(pibVar);
     }
 
-    public hfd(qib qibVar) {
-        this.a = ((Boolean) qibVar.b).booleanValue();
-        this.b = (String) qibVar.c;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // fh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        if (!(obj instanceof hfd)) {
-            return false;
-        }
-        hfd hfdVar = (hfd) obj;
-        return q1f.a(null, null) && this.a == hfdVar.a && q1f.a(this.b, hfdVar.b);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.credentials.internal.ICredentialsService");
+        return queryLocalInterface instanceof jfd ? (jfd) queryLocalInterface : new jfd(iBinder, "com.google.android.gms.auth.api.credentials.internal.ICredentialsService", (byte) 2);
     }
 
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{null, Boolean.valueOf(this.a), this.b});
+    @Override // fh0
+    public final Bundle h() {
+        gfd gfdVar = this.F;
+        gfdVar.getClass();
+        Bundle bundle = new Bundle();
+        bundle.putString("consumer_package", null);
+        bundle.putBoolean("force_save_dialog", gfdVar.a);
+        bundle.putString("log_session_id", gfdVar.b);
+        return bundle;
+    }
+
+    @Override // fh0
+    public final int i() {
+        return 12800000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.credentials.internal.ICredentialsService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.credentials.service.START";
     }
 }

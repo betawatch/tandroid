@@ -5,7 +5,7 @@ import android.text.TextWatcher;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.Components.ThemeEditorView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class a0 implements TextWatcher {
     public final /* synthetic */ int a;
@@ -48,25 +48,25 @@ public final class a0 implements TextWatcher {
         int b = b0Var.b();
         if (i4 == 2) {
             i = b & (-256);
-            i2 = intValue & es7.d4;
+            i2 = intValue & ds7.d4;
         } else if (i4 == 1) {
             i = b & (-65281);
-            i2 = (intValue & es7.d4) << 8;
+            i2 = (intValue & ds7.d4) << 8;
         } else {
             if (i4 != 0) {
                 if (i4 == 3) {
                     i = b & 16777215;
-                    i2 = (intValue & es7.d4) << 24;
+                    i2 = (intValue & ds7.d4) << 24;
                 }
                 b0Var.c(b);
                 for (i3 = 0; i3 < ThemeEditorView.this.e.size(); i3++) {
-                    ((xub) ThemeEditorView.this.e.get(i3)).e(b0Var.b(), false, true);
+                    ((wub) ThemeEditorView.this.e.get(i3)).e(b0Var.b(), false, true);
                 }
                 ThemeEditorView.this.c();
                 editorAlert.A1 = false;
             }
             i = b & (-16711681);
-            i2 = (intValue & es7.d4) << 16;
+            i2 = (intValue & ds7.d4) << 16;
         }
         b = i | i2;
         b0Var.c(b);

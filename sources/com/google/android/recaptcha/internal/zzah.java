@@ -3,9 +3,9 @@ package com.google.android.recaptcha.internal;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzah extends ulb implements av4 {
+final class zzah extends tlb implements zu4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -27,9 +27,9 @@ final class zzah extends ulb implements av4 {
         return new zzah(this.zze, this.zzf, this.zzg, wy2Var);
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzah) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzah) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:12:0x00b4  */
@@ -48,14 +48,14 @@ final class zzah extends ulb implements av4 {
         int i = this.zzd;
         sz2 sz2Var = sz2.a;
         if (i == 0) {
-            k4f.b(obj);
+            j4f.b(obj);
             zzxn zzxnVar = this.zze;
             if (!zzxnVar.zzU()) {
-                return new sj9(new rj9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new rj9(new qj9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzk = zzxnVar.zzk();
             if (zzk.zzi().zzn()) {
-                return new sj9(new rj9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
+                return new rj9(new qj9(new zzcg(zzce.zzb, zzcd.zzab, null, null, 12, null)));
             }
             zzaj zzajVar = this.zzf;
             zzajVar.zzb = zzk.zzi();
@@ -66,7 +66,7 @@ final class zzah extends ulb implements av4 {
                 zzhkVar = (zzhk) this.zzc;
                 it2 = (Iterator) this.zzb;
                 zzxpVar = (zzxp) this.zza;
-                k4f.b(obj);
+                j4f.b(obj);
                 this.zza = zzxpVar;
                 this.zzb = it2;
                 this.zzc = null;
@@ -79,10 +79,10 @@ final class zzah extends ulb implements av4 {
             }
             it = (Iterator) this.zzb;
             zzk = (zzxp) this.zza;
-            k4f.b(obj);
+            j4f.b(obj);
         }
         if (!it.hasNext()) {
-            return new sj9(gfc.a);
+            return new rj9(ffc.a);
         }
         zzar zzarVar = (zzar) it.next();
         zzhk zzhkVar2 = this.zzg;

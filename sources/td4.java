@@ -1,32 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class td4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ae4 b;
-    public final /* synthetic */ zd4 c;
+    public final /* synthetic */ yd4 b;
 
-    public /* synthetic */ td4(ae4 ae4Var, zd4 zd4Var, byte b) {
+    public /* synthetic */ td4(yd4 yd4Var, byte b) {
         this.a = b;
-        this.b = ae4Var;
-        this.c = zd4Var;
+        this.b = yd4Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        zd4 zd4Var = this.c;
-        ae4 ae4Var = this.b;
+        yd4 yd4Var = this.b;
         switch (b) {
             case 0:
-                ae4Var.k(zd4Var, null);
-                zd4Var.f.freeResources();
+                Runnable runnable = yd4Var.l;
+                if (runnable != null) {
+                    runnable.run();
+                    break;
+                }
                 break;
             default:
-                zd4Var.l = null;
-                ae4Var.H0.remove(zd4Var);
-                zd4Var.k = true;
+                Runnable runnable2 = yd4Var.l;
+                if (runnable2 != null) {
+                    runnable2.run();
+                    break;
+                }
                 break;
         }
     }

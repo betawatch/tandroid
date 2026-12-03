@@ -9,9 +9,9 @@ import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qf1 extends FrameLayout implements ptb {
+public final class qf1 extends FrameLayout implements otb {
     public final EditTextBoldCursor a;
     public final TextView b;
     public final /* synthetic */ wf1 c;
@@ -25,20 +25,20 @@ public final class qf1 extends FrameLayout implements ptb {
         EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(getContext());
         this.a = editTextBoldCursor;
         editTextBoldCursor.setTextSize(1, 17.0f);
-        vub.D(editTextBoldCursor, xtb.H6, null);
-        int i = xtb.G6;
-        vub.X(editTextBoldCursor, i, null);
+        uub.D(editTextBoldCursor, wtb.H6, null);
+        int i = wtb.G6;
+        uub.X(editTextBoldCursor, i, null);
         editTextBoldCursor.setBackgroundDrawable(null);
         editTextBoldCursor.setMaxLines(1);
         editTextBoldCursor.setLines(1);
         editTextBoldCursor.setPadding(0, 0, 0, 0);
         editTextBoldCursor.setSingleLine(true);
         byte b = 5;
-        editTextBoldCursor.setGravity((pf6.a0 ? 5 : 3) | 48);
+        editTextBoldCursor.setGravity((of6.a0 ? 5 : 3) | 48);
         editTextBoldCursor.setInputType(180224);
         editTextBoldCursor.setImeOptions(6);
-        editTextBoldCursor.setHint(pf6.M0(2131743289, null));
-        vub.l(editTextBoldCursor, 30, i, null);
+        editTextBoldCursor.setHint(of6.M0(2131743289, null));
+        uub.l(editTextBoldCursor, 30, i, null);
         editTextBoldCursor.setCursorSize(ol.M(19.0f));
         editTextBoldCursor.setCursorWidth(1.5f);
         editTextBoldCursor.setOnEditorActionListener(new j(this, (byte) 4));
@@ -57,12 +57,12 @@ public final class qf1 extends FrameLayout implements ptb {
         textView.setSingleLine(true);
         textView.setText(wf1Var.getMessagesController().N2 + "/");
         textView.setTextSize(1, 17.0f);
-        vub.X(textView, i, null);
-        textView.setGravity((pf6.a0 ? 5 : 3) | 48);
+        uub.X(textView, i, null);
+        textView.setGravity((of6.a0 ? 5 : 3) | 48);
         textView.setTranslationY(-ol.M(3.0f));
-        linearLayout.addView(textView, tye.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
-        linearLayout.addView(editTextBoldCursor, tye.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
-        addView(linearLayout, tye.e(-1, -1, 48));
+        linearLayout.addView(textView, sye.q(-2, -2, 0.0f, 16, 21, 15, 0, 15));
+        linearLayout.addView(editTextBoldCursor, sye.q(-2, -2, 1.0f, 16, 0, 15, 21, 15));
+        addView(linearLayout, sye.e(-1, -1, 48));
         if (j != 0) {
             editTextBoldCursor.setAlpha(0.6f);
             textView.setAlpha(0.6f);
@@ -74,17 +74,17 @@ public final class qf1 extends FrameLayout implements ptb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), TLObject.FLAG_30));
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         try {
-            this.a.setCursorColor(xtb.w0(null, xtb.G6, false));
+            this.a.setCursorColor(wtb.w0(null, wtb.G6, false));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

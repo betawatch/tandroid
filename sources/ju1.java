@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ju1 extends eo {
     public final /* synthetic */ byte b;
@@ -33,7 +33,7 @@ public final class ju1 extends eo {
         iu1 iu1Var = this.c;
         switch (b) {
             case 0:
-                ((p87) obj).e = f;
+                ((o87) obj).e = f;
                 View view = iu1Var.c.R.fragmentView;
                 if (view != null) {
                     view.invalidate();
@@ -41,7 +41,7 @@ public final class ju1 extends eo {
                 }
                 break;
             case 1:
-                ((p87) obj).g = f;
+                ((o87) obj).g = f;
                 View view2 = iu1Var.c.R.fragmentView;
                 if (view2 != null) {
                     view2.invalidate();
@@ -49,7 +49,7 @@ public final class ju1 extends eo {
                 }
                 break;
             default:
-                ((p87) obj).f = f;
+                ((o87) obj).f = f;
                 View view3 = iu1Var.c.R.fragmentView;
                 if (view3 != null) {
                     view3.invalidate();
@@ -63,11 +63,11 @@ public final class ju1 extends eo {
     public final Object get(Object obj) {
         switch (this.b) {
             case 0:
-                return Float.valueOf(((p87) obj).e);
+                return Float.valueOf(((o87) obj).e);
             case 1:
-                return Float.valueOf(((p87) obj).g);
+                return Float.valueOf(((o87) obj).g);
             default:
-                return Float.valueOf(((p87) obj).f);
+                return Float.valueOf(((o87) obj).f);
         }
     }
 }

@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class o30 implements DialogInterface.OnClickListener {
     public final /* synthetic */ byte a;
@@ -32,10 +32,10 @@ public final /* synthetic */ class o30 implements DialogInterface.OnClickListene
         Object obj = this.b;
         switch (b) {
             case 0:
-                uu9 uu9Var = (uu9) obj;
-                uu9Var.getClass();
-                lod.c.b(i == 0 ? b40.a : b40.b);
-                ((p30) uu9Var.c).g(2);
+                tu9 tu9Var = (tu9) obj;
+                tu9Var.getClass();
+                kod.c.b(i == 0 ? b40.a : b40.b);
+                ((p30) tu9Var.c).g(2);
                 break;
             case 1:
                 rl3 rl3Var = (rl3) obj;
@@ -58,43 +58,43 @@ public final /* synthetic */ class o30 implements DialogInterface.OnClickListene
                         }
                     }
                 } else {
-                    pj7 messagesStorage = rl3Var.getMessagesStorage();
-                    messagesStorage.a.c(new eh7(messagesStorage, i3, b2));
+                    oj7 messagesStorage = rl3Var.getMessagesStorage();
+                    messagesStorage.a.c(new dh7(messagesStorage, i3, b2));
                     break;
                 }
                 break;
             case 2:
-                rl6 rl6Var = (rl6) obj;
+                ql6 ql6Var = (ql6) obj;
                 if (i != 0) {
-                    ProfileActivity.m3(rl6Var.h0.getParentActivity(), false);
+                    ProfileActivity.m3(ql6Var.h0.getParentActivity(), false);
                     break;
                 } else {
                     d21.a = !d21.a;
                     a.b.getSharedPreferences("systemConfig", 0).edit().putBoolean("logsEnabled", d21.a).commit();
-                    b41.b0(rl6Var.h0).Q(R.raw.chats_infotip, 36, d21.a ? "Logs enabled." : "Logs disabled.").j();
+                    b41.b0(ql6Var.h0).Q(R.raw.chats_infotip, 36, d21.a ? "Logs enabled." : "Logs disabled.").j();
                     if (d21.a) {
-                        op8.q(a.s, new StringBuilder("app start time = "));
+                        np8.q(a.s, new StringBuilder("app start time = "));
                         try {
-                            ve4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
+                            ue4.b("buildVersion = " + a.b.getPackageManager().getPackageInfo(a.b.getPackageName(), 0).versionCode);
                             break;
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                             return;
                         }
                     }
                 }
                 break;
             case 3:
-                b68 b68Var = (b68) obj;
+                a68 a68Var = (a68) obj;
                 if (i != 0) {
                     if (i == 1) {
-                        b68Var.x = "female";
-                        b68Var.Z[4].setText(pf6.M0(2131747283, null));
+                        a68Var.x = "female";
+                        a68Var.Z[4].setText(of6.M0(2131747283, null));
                         break;
                     }
                 } else {
-                    b68Var.x = "male";
-                    b68Var.Z[4].setText(pf6.M0(2131747222, null));
+                    a68Var.x = "male";
+                    a68Var.Z[4].setText(of6.M0(2131747222, null));
                     break;
                 }
                 break;
@@ -103,18 +103,18 @@ public final /* synthetic */ class o30 implements DialogInterface.OnClickListene
                 break;
             default:
                 rn2 rn2Var = (rn2) obj;
-                g2d g2dVar = (g2d) rn2Var.e;
+                f2d f2dVar = (f2d) rn2Var.e;
                 Activity activity = (Activity) rn2Var.c;
                 try {
                     if (i != 0) {
                         if (i != 1) {
                             if (i != 2) {
                                 if (i == 3) {
-                                    g2dVar.b(null, null, false);
+                                    f2dVar.b(null, null, false);
                                     break;
                                 }
                             } else {
-                                g2dVar.a();
+                                f2dVar.a();
                                 break;
                             }
                         } else {
@@ -139,12 +139,12 @@ public final /* synthetic */ class o30 implements DialogInterface.OnClickListene
                             activity.startActivityForResult(intent, 10);
                             break;
                         } catch (Exception e2) {
-                            ve4.g(e2, true);
+                            ue4.g(e2, true);
                             return;
                         }
                     }
                 } catch (Exception e3) {
-                    ve4.g(e3, true);
+                    ue4.g(e3, true);
                 }
                 break;
         }

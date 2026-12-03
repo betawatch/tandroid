@@ -1,55 +1,167 @@
 // default package
 
-import android.graphics.Point;
-import android.view.View;
-import org.telegram.tgnet.ConnectionsManager;
-import org.webrtc.RendererCommon;
+import android.app.Activity;
+import android.view.MotionEvent;
+import android.view.VelocityTracker;
+import android.view.WindowInsets;
+import android.view.WindowManager;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.OrientationHelper;
+import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class ssc {
-    public float a;
-    public float b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public abstract class ssc extends FrameLayout {
+    public Activity a;
+    public boolean b;
+    public bo c;
+    public VelocityTracker d;
+    public boolean e;
+    public boolean f;
+    public float h;
+    public float n;
+    public boolean r;
 
-    public static float a(RendererCommon.ScalingType scalingType) {
-        int i = rsc.a[scalingType.ordinal()];
-        if (i == 1) {
-            return 1.0f;
-        }
-        if (i == 2) {
-            return 0.0f;
-        }
-        if (i == 3) {
-            return 0.5625f;
-        }
-        zf8.d();
-        return 0.0f;
+    public static WindowManager.LayoutParams a() {
+        WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
+        layoutParams.height = -1;
+        layoutParams.format = -2;
+        layoutParams.width = -1;
+        layoutParams.gravity = 51;
+        layoutParams.type = 99;
+        layoutParams.screenOrientation = 1;
+        ol.m(layoutParams);
+        layoutParams.flags = -2144665216;
+        return layoutParams;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0050, code lost:
-    
-        if ((r11 > 1.0f) == (r12 > 1.0f)) goto L31;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Point b(boolean z, int i, int i2, int i3, int i4) {
-        int defaultSize = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i);
-        int defaultSize2 = View.getDefaultSize(ConnectionsManager.DEFAULT_DATACENTER_ID, i2);
-        if (i3 == 0 || i4 == 0 || defaultSize == 0 || defaultSize2 == 0) {
-            return new Point(defaultSize, defaultSize2);
+    public final void b() {
+        c(330L);
+    }
+
+    public final void c(long j) {
+        if (this.f) {
+            return;
         }
-        float f = i3 / i4;
-        float f2 = defaultSize / defaultSize2;
-        Point displaySize = RendererCommon.getDisplaySize(((f > 1.0f ? 1 : (f == 1.0f ? 0 : -1)) > 0) == ((f2 > 1.0f ? 1 : (f2 == 1.0f ? 0 : -1)) > 0) ? this.a : this.b, f, defaultSize, defaultSize2);
-        if (!z) {
-            if (View.MeasureSpec.getMode(i) == 1073741824) {
-                displaySize.x = defaultSize;
+        this.f = true;
+        if (pqc.m1 != null) {
+            if (VoIPService.getSharedInstance() != null) {
+                int measuredHeight = pqc.m1.u0.getMeasuredHeight();
+                if (pqc.m1.D0 && !VoIPService.getSharedInstance().isConverting()) {
+                    pqc pqcVar = pqc.m1;
+                    grc.f(pqcVar.b, pqcVar.a, pqcVar.u0.getMeasuredWidth(), measuredHeight, 0);
+                    WindowInsets windowInsets = pqc.m1.r0;
+                    if (windowInsets != null) {
+                        grc.W = windowInsets.getSystemWindowInsetTop();
+                        pqc.m1.r0.getSystemWindowInsetBottom();
+                    }
+                }
             }
-            if (View.MeasureSpec.getMode(i2) != 1073741824) {
-            }
-            displaySize.y = defaultSize2;
+            pqc.m1.d0.d.e();
+            pqc.m1.e0.d.e();
+            pqc.m1.c0.e();
+            pqc.m1.b();
         }
-        return displaySize;
+        pqc.m1 = null;
+        hrc.c();
+        if (this.b) {
+            try {
+                ((WindowManager) this.a.getSystemService("window")).removeView(this);
+            } catch (Exception unused) {
+            }
+        } else {
+            this.c.d();
+            animate().translationY(getMeasuredHeight()).alpha(0.0f).setListener(new jfb(this, (byte) 23)).setDuration(j).setInterpolator(j63.f).start();
+        }
+    }
+
+    public final void d() {
+        if (getParent() != null) {
+            ol.L3(this.a);
+            WindowManager windowManager = (WindowManager) this.a.getSystemService("window");
+            setVisibility(8);
+            windowManager.removeView(this);
+            OrientationHelper.cameraRotationDisabled = false;
+        }
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return onTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        if (this.e) {
+            return;
+        }
+        this.e = true;
+        if (this.b) {
+            return;
+        }
+        setTranslationY(getMeasuredHeight());
+        setAlpha(0.0f);
+        animate().translationY(0.0f).alpha(1.0f).setDuration(330L).setInterpolator(j63.f).start();
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!this.b) {
+            if (motionEvent.getAction() == 0) {
+                this.h = motionEvent.getX();
+                this.n = motionEvent.getY();
+                VelocityTracker velocityTracker = this.d;
+                if (velocityTracker == null) {
+                    velocityTracker = VelocityTracker.obtain();
+                    this.d = velocityTracker;
+                }
+                velocityTracker.clear();
+                return false;
+            }
+            if (motionEvent.getAction() == 2) {
+                float x = motionEvent.getX() - this.h;
+                float y = motionEvent.getY() - this.n;
+                if (!this.r && Math.abs(y) > ol.a1(true, 0.4f) && Math.abs(y) / 3.0f > x) {
+                    this.n = motionEvent.getY();
+                    this.r = true;
+                    y = 0.0f;
+                }
+                if (this.r) {
+                    float f = y >= 0.0f ? y : 0.0f;
+                    VelocityTracker velocityTracker2 = this.d;
+                    if (velocityTracker2 == null) {
+                        velocityTracker2 = VelocityTracker.obtain();
+                        this.d = velocityTracker2;
+                    }
+                    velocityTracker2.addMovement(motionEvent);
+                    setTranslationY(f);
+                }
+                return this.r;
+            }
+            if (motionEvent.getAction() == 1 || motionEvent.getAction() == 3) {
+                float translationY = getTranslationY();
+                VelocityTracker velocityTracker3 = this.d;
+                if (velocityTracker3 == null) {
+                    velocityTracker3 = VelocityTracker.obtain();
+                    this.d = velocityTracker3;
+                }
+                velocityTracker3.computeCurrentVelocity(1000);
+                float xVelocity = this.d.getXVelocity();
+                float yVelocity = this.d.getYVelocity();
+                if (translationY >= getMeasuredHeight() / 3.0f || (xVelocity >= 3500.0f && xVelocity >= yVelocity)) {
+                    c(Math.max((int) ((200.0f / getMeasuredHeight()) * (getMeasuredHeight() - getTranslationY())), 50));
+                } else {
+                    animate().translationY(0.0f).start();
+                }
+                this.r = false;
+                return false;
+            }
+        }
+        return false;
+    }
+
+    public void setLockOnScreen(boolean z) {
+        this.b = z;
     }
 }

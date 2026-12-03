@@ -3,24 +3,24 @@
 import java.util.Iterator;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class nt3 {
     public final int a;
-    public final s37 b;
+    public final r37 b;
     public final CopyOnWriteArrayList c;
 
-    public nt3(CopyOnWriteArrayList copyOnWriteArrayList, int i, s37 s37Var) {
+    public nt3(CopyOnWriteArrayList copyOnWriteArrayList, int i, r37 r37Var) {
         this.c = copyOnWriteArrayList;
         this.a = i;
-        this.b = s37Var;
+        this.b = r37Var;
     }
 
     public final void a(gl2 gl2Var) {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
             mt3 mt3Var = (mt3) it.next();
-            hic.X(mt3Var.a, new dx2(this, mt3Var.b, gl2Var, (byte) 15));
+            gic.X(mt3Var.a, new dx2(this, mt3Var.b, gl2Var, (byte) 15));
         }
     }
 
@@ -28,7 +28,7 @@ public final class nt3 {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
             mt3 mt3Var = (mt3) it.next();
-            hic.X(mt3Var.a, new lt3(this, mt3Var.b, (byte) 1));
+            gic.X(mt3Var.a, new lt3(this, mt3Var.b, (byte) 1));
         }
     }
 
@@ -36,7 +36,7 @@ public final class nt3 {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
             mt3 mt3Var = (mt3) it.next();
-            hic.X(mt3Var.a, new le4((Object) this, (Object) mt3Var.b, i, (byte) 2));
+            gic.X(mt3Var.a, new ke4((Object) this, (Object) mt3Var.b, i, (byte) 2));
         }
     }
 
@@ -44,7 +44,7 @@ public final class nt3 {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
             mt3 mt3Var = (mt3) it.next();
-            hic.X(mt3Var.a, new dx2(this, mt3Var.b, exc, (byte) 14));
+            gic.X(mt3Var.a, new dx2(this, mt3Var.b, exc, (byte) 14));
         }
     }
 
@@ -52,7 +52,7 @@ public final class nt3 {
         Iterator it = this.c.iterator();
         while (it.hasNext()) {
             mt3 mt3Var = (mt3) it.next();
-            hic.X(mt3Var.a, new lt3(this, mt3Var.b, (byte) 0));
+            gic.X(mt3Var.a, new lt3(this, mt3Var.b, (byte) 0));
         }
     }
 }

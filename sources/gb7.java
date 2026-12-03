@@ -1,99 +1,172 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
-import org.telegram.ui.SecretMediaViewer;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class gb7 implements Runnable {
+public final /* synthetic */ class gb7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zg7 b;
-    public final /* synthetic */ am6 c;
-    public final /* synthetic */ am6 d;
+    public final /* synthetic */ yg7 b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ gb7(zg7 zg7Var, am6 am6Var, am6 am6Var2, byte b) {
+    public /* synthetic */ gb7(yg7 yg7Var, long j, byte b) {
         this.a = b;
-        this.b = zg7Var;
-        this.c = am6Var;
-        this.d = am6Var2;
+        this.b = yg7Var;
+        this.c = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b;
-        ArrayList arrayList;
-        byte b2 = 0;
-        switch (this.a) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        byte b = this.a;
+        long j = this.c;
+        yg7 yg7Var = this.b;
+        switch (b) {
             case 0:
-                zg7 zg7Var = this.b;
-                am6 am6Var = this.c;
-                am6 am6Var2 = this.d;
-                if (am6Var != null) {
-                    int i = 0;
-                    for (int m = am6Var.m(); i < m; m = m) {
-                        ArrayList arrayList2 = (ArrayList) am6Var.n(i);
-                        zg7Var.Y(arrayList2, null, null, am6Var.j(i), true, 0, !arrayList2.isEmpty() && ((Integer) arrayList2.get(0)).intValue() > 0, 0L, null, 0);
-                        i++;
-                    }
+                if (tLObject instanceof TLRPC.TL_channels_channelParticipants) {
+                    yg7Var.R3(j, (TLRPC.TL_channels_channelParticipants) tLObject);
+                    break;
                 }
-                if (am6Var2 != null) {
-                    boolean z = SecretMediaViewer.e() && SecretMediaViewer.d().s;
-                    t87 t87Var = z ? SecretMediaViewer.d().g0 : null;
-                    int m2 = am6Var2.m();
-                    int i2 = 0;
-                    while (i2 < m2) {
-                        long j = am6Var2.j(i2);
-                        ArrayList arrayList3 = (ArrayList) am6Var2.n(i2);
-                        if (z && t87Var != null && t87Var.K1 == zg7Var.currentAccount && t87.B0(t87Var.k) == j && arrayList3.contains(Integer.valueOf(t87Var.e1()))) {
-                            int e1 = t87Var.e1();
-                            arrayList3.remove(Integer.valueOf(e1));
-                            t87Var.I0 = true;
-                            long T = zg7Var.T(e1, j);
-                            arrayList = arrayList3;
-                            zg7 zg7Var2 = zg7Var;
-                            b = b2;
-                            zg7Var = zg7Var2;
-                            SecretMediaViewer.d().o1 = new i40((og0) zg7Var2, T, j, e1, (byte) 4);
-                            es7 notificationCenter = zg7Var.getNotificationCenter();
-                            Object[] objArr = new Object[1];
-                            objArr[b] = t87Var.k;
-                            notificationCenter.k(49, objArr);
-                        } else {
-                            b = b2;
-                            arrayList = arrayList3;
-                        }
-                        if (!arrayList.isEmpty()) {
-                            pj7 messagesStorage = zg7Var.getMessagesStorage();
-                            messagesStorage.a.c(new xi7(messagesStorage, arrayList, j, (byte) 2));
-                        }
-                        i2++;
-                        b2 = b;
-                    }
-                }
-                Utilities.d.c(new gb7(zg7Var, am6Var, am6Var2, (byte) 3));
                 break;
             case 1:
-                zg7 zg7Var3 = this.b;
-                am6 am6Var3 = this.c;
-                am6 am6Var4 = this.d;
-                zg7Var3.X = am6Var3;
-                zg7Var3.Y = am6Var4;
+                if (tL_error == null) {
+                    yg7Var.X3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
                 break;
             case 2:
-                zg7 zg7Var4 = this.b;
-                am6 am6Var5 = this.c;
-                am6 am6Var6 = this.d;
-                zg7Var4.M1 = true;
-                pj7 messagesStorage2 = zg7Var4.getMessagesStorage();
-                messagesStorage2.a.c(new uh7(messagesStorage2, am6Var5, am6Var6, b2));
+                if (tL_error == null) {
+                    yg7Var.X3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            case 3:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    yg7Var.V3(tL_messages_affectedMessages.pts, -1, tL_messages_affectedMessages.pts_count);
+                }
+                if (j != 0) {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            case 4:
+                if (j != 0) {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            case 5:
+                if (tL_error == null) {
+                    TLRPC.TL_messages_affectedMessages tL_messages_affectedMessages2 = (TLRPC.TL_messages_affectedMessages) tLObject;
+                    yg7Var.V3(tL_messages_affectedMessages2.pts, -1, tL_messages_affectedMessages2.pts_count);
+                }
+                if (j != 0) {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            case 6:
+                if (tL_error == null) {
+                    ol.d3(new xc7(yg7Var, tLObject, j));
+                    break;
+                }
+                break;
+            case 7:
+                if (j == 0) {
+                    yg7Var.getClass();
+                    break;
+                } else {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+            case 8:
+                if (j == 0) {
+                    yg7Var.getClass();
+                    break;
+                } else {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+            case 9:
+                if (j != 0) {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            case 10:
+                yg7Var.getMessagesStorage().r1(j);
+                break;
+            case 11:
+                if (tL_error == null) {
+                    yg7Var.X3((TLRPC.Updates) tLObject, false);
+                }
+                if (j != 0) {
+                    yg7Var.getMessagesStorage().r1(j);
+                    break;
+                }
+                break;
+            case 12:
+                if (tLObject != null) {
+                    TLRPC.TL_chatOnlines tL_chatOnlines = (TLRPC.TL_chatOnlines) tLObject;
+                    yg7 yg7Var2 = this.b;
+                    oj7 messagesStorage = yg7Var2.getMessagesStorage();
+                    int i = tL_chatOnlines.onlines;
+                    uq3 uq3Var = messagesStorage.a;
+                    long j2 = this.c;
+                    uq3Var.c(new lh7(messagesStorage, i, j2, (byte) 7));
+                    ol.d3(new yt6((Object) yg7Var2, j2, (Object) tL_chatOnlines, (byte) 2));
+                    break;
+                }
+                break;
+            case 13:
+                if (tL_error == null) {
+                    yg7Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    ol.e3(new vb7(yg7Var, j, (byte) 21), 1000L);
+                    break;
+                }
+                break;
+            case 14:
+                if (tL_error != null) {
+                    yg7Var.getClass();
+                    break;
+                } else {
+                    yg7Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    ol.e3(new vb7(yg7Var, j, (byte) 20), 1000L);
+                    break;
+                }
+            case 15:
+                if (j != 0) {
+                    yg7Var.getMessagesStorage().r1(j);
+                }
+                if (tLObject != null) {
+                    yg7Var.X3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
+                break;
+            case 16:
+                if (!(tLObject instanceof TLRPC.TL_boolTrue)) {
+                    if (tL_error != null && tL_error.code == 400) {
+                        yg7Var.d3(0, -j, true);
+                        break;
+                    }
+                } else {
+                    long j3 = -j;
+                    if (yg7Var.N0(j3) == null) {
+                        yg7Var.d3(0, j3, true);
+                        break;
+                    }
+                }
                 break;
             default:
-                zg7 zg7Var5 = this.b;
-                Utilities.d.c(new gb7(zg7Var5, this.c, this.d, (byte) 2));
-                zg7Var5.N1 = 0;
-                zg7Var5.O1 = null;
-                zg7Var5.P1 = null;
+                ol.d3(new xc7(yg7Var, j, tLObject));
                 break;
         }
     }

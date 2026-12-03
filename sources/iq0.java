@@ -10,7 +10,7 @@ import java.io.File;
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class iq0 {
     public Long a;
@@ -32,10 +32,10 @@ public final class iq0 {
         this.n = jq0Var;
         this.b = str;
         this.c = str2;
-        TLRPC.User X1 = zg7.s1(jq0Var.b).X1(Long.valueOf(jq0Var.c));
+        TLRPC.User X1 = yg7.s1(jq0Var.b).X1(Long.valueOf(jq0Var.c));
         DownloadManager.Request request = new DownloadManager.Request(Uri.parse(str));
-        request.setTitle(mhc.r(X1));
-        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : jg4.y("Downloading ", str2, "..."));
+        request.setTitle(lhc.r(X1));
+        request.setDescription(TextUtils.isEmpty(str2) ? "Downloading file..." : ig4.y("Downloading ", str2, "..."));
         request.setNotificationVisibility(0);
         request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, str2);
         this.a = Long.valueOf(jq0Var.d.enqueue(request));
@@ -118,7 +118,7 @@ public final class iq0 {
                     a();
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
             cursor.close();
             jq0Var.e();

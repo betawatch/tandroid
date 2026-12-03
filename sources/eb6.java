@@ -1,12 +1,16 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class eb6 extends wh6 {
-    public final byte d;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public eb6(int i) {
-        this.d = i;
+public final class eb6 {
+    public static iv5 a(long j, Object obj) {
+        iv5 iv5Var = (iv5) cgc.h(j, obj);
+        if (((t3) iv5Var).a) {
+            return iv5Var;
+        }
+        int size = iv5Var.size();
+        y19 j2 = ((y19) iv5Var).j(size == 0 ? 10 : size << 1);
+        cgc.o(j, obj, j2);
+        return j2;
     }
 }

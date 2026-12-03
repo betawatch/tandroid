@@ -1,27 +1,15 @@
 // default package
 
-import android.content.Context;
-import java.io.File;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
 public final class ku9 {
-    public final Context a;
-    public final pu5 b;
-    public File c;
-    public mu9 d;
-    public ru9 e;
-    public nu9 f;
-    public ou9 g;
-    public int h;
-    public boolean i = true;
-    public boolean j;
-    public co4 k;
-    public fqb l;
-    public o35 m;
+    public final lu9 a;
+    public final int b;
+    public final float c;
 
-    public ku9(Context context, pu5 pu5Var) {
-        this.a = context;
-        this.b = pu5Var;
+    public ku9(lu9 lu9Var, lu9 lu9Var2, int i, float f) {
+        this.a = lu9Var;
+        this.b = i;
+        this.c = f;
     }
 }

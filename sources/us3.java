@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.graphics.RenderNode;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class us3 {
     public final boolean a;
@@ -18,14 +18,14 @@ public final class us3 {
     public final RenderNode[] f;
     public long g;
     public final RectF h = new RectF();
-    public final nkb i = new nkb();
+    public final mkb i = new mkb();
     public final ArrayList j = new ArrayList();
     public int k;
     public int l;
     public Rect m;
 
     public us3(boolean z) {
-        boolean e = gc6.e(262144);
+        boolean e = fc6.e(262144);
         this.a = e;
         this.c = true;
         this.d = (e || z) ? (byte) 1 : (byte) 8;
@@ -49,7 +49,7 @@ public final class us3 {
 
     public final void b(Canvas canvas, int i) {
         if (!canvas.isHardwareAccelerated()) {
-            knb.c();
+            jnb.c();
             return;
         }
         boolean z = this.a;
@@ -112,7 +112,7 @@ public final class us3 {
         return ss3Var.c[r2.length - 1];
     }
 
-    public final void e(tm5 tm5Var, int i, int i2) {
+    public final void e(sm5 sm5Var, int i, int i2) {
         int i3 = 0;
         int i4 = 0;
         while (true) {
@@ -123,16 +123,16 @@ public final class us3 {
                 Rect rect = ts3Var.d;
                 RectF rectF = this.h;
                 rectF.set(rect);
-                nkb nkbVar = this.i;
-                nkbVar.a = 0L;
-                nkbVar.b = false;
-                tm5Var.a(nkbVar, rectF);
-                boolean z = nkbVar.b;
-                long j = z ? -1L : nkbVar.a;
+                mkb mkbVar = this.i;
+                mkbVar.a = 0L;
+                mkbVar.b = false;
+                sm5Var.a(mkbVar, rectF);
+                boolean z = mkbVar.b;
+                long j = z ? -1L : mkbVar.a;
                 if (z || ts3Var.e != j || !ts3Var.a.hasDisplayList()) {
                     ts3Var.e = j;
                     if (this.m != null) {
-                        knb.c();
+                        jnb.c();
                         return;
                     }
                     ts3 ts3Var2 = (ts3) arrayList.get(i3);
@@ -149,10 +149,10 @@ public final class us3 {
                     beginRecording.scale(f, f);
                     beginRecording.save();
                     beginRecording.translate(-rect.left, -rect.top);
-                    tm5Var.e(beginRecording, rectF);
+                    sm5Var.e(beginRecording, rectF);
                     beginRecording.restore();
                     if (this.m == null) {
-                        knb.c();
+                        jnb.c();
                         return;
                     }
                     ts3 ts3Var3 = (ts3) arrayList.get(this.l);
@@ -174,7 +174,7 @@ public final class us3 {
                 if (i4 <= 0) {
                     return;
                 }
-                long r = hw6.r(hw6.r(0L, i), i2);
+                long r = gw6.r(gw6.r(0L, i), i2);
                 int i7 = 0;
                 boolean z2 = false;
                 while (true) {
@@ -183,12 +183,12 @@ public final class us3 {
                         break;
                     }
                     RenderNode renderNode2 = renderNodeArr[i7];
-                    r = hw6.r(r, renderNode2.getUniqueId());
+                    r = gw6.r(r, renderNode2.getUniqueId());
                     for (int i8 = 0; i8 < this.k; i8++) {
                         ts3 ts3Var4 = (ts3) arrayList.get(i8);
                         RenderNode d = d(i7, i8);
                         Rect rect3 = ts3Var4.d;
-                        r = hw6.r(hw6.r(hw6.r(hw6.r(hw6.r(r, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
+                        r = gw6.r(gw6.r(gw6.r(gw6.r(gw6.r(r, rect3.left), rect3.top), rect3.right), rect3.bottom), d.getUniqueId());
                     }
                     if (!renderNode2.hasDisplayList()) {
                         z2 = true;
@@ -251,9 +251,9 @@ public final class us3 {
         }
     }
 
-    public final void h(o25 o25Var) {
+    public final void h(n25 n25Var) {
         ArrayList arrayList;
-        this.k = o25Var.b;
+        this.k = n25Var.b;
         while (true) {
             int i = this.k;
             arrayList = this.j;
@@ -264,7 +264,7 @@ public final class us3 {
             }
         }
         for (int i2 = 0; i2 < this.k; i2++) {
-            ((ts3) arrayList.get(i2)).a(o25Var.c(i2));
+            ((ts3) arrayList.get(i2)).a(n25Var.c(i2));
         }
     }
 }

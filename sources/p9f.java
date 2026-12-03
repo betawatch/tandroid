@@ -1,54 +1,59 @@
 // default package
 
-import java.nio.charset.StandardCharsets;
+import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class p9f {
-    public static int a(int i) {
-        int i2 = 0;
-        while (i > 0) {
-            i2++;
-            i >>>= 1;
-        }
-        return i2;
+    public static boolean a(int i, byte[] bArr) {
+        return ((bArr[i / 8] >> (7 - (i % 8))) & 1) != 0;
     }
 
-    public static gw8 b(d38 d38Var, boolean z, boolean z2) {
-        if (z) {
-            c(3, d38Var, false);
+    public static int b(byte[] bArr, int[] iArr) {
+        int i = 0;
+        if (a(0, bArr) && !a(1, bArr) && !a(2, bArr) && !a(3, bArr) && a(4, bArr) && !a(5, bArr) && !a(6, bArr)) {
+            int i2 = 271;
+            int i3 = 0;
+            while (i < 4) {
+                i3 = (i3 << 1) | (a(i2, bArr) ? 1 : 0);
+                i++;
+                i2++;
+            }
+            int i4 = i2 + (i3 << 3);
+            int i5 = i4 + 1;
+            if (a(i4, bArr)) {
+                int i6 = i4 + 2;
+                if (a(i5, bArr)) {
+                    i5 = i6;
+                } else {
+                    int i7 = i4 + 3;
+                    if (a(i6, bArr)) {
+                        i7 = i4 + 8;
+                    }
+                    int i8 = i7 + 1;
+                    if (a(i7, bArr)) {
+                        i8 = i7 + 3;
+                    }
+                    i5 = i8 + 3;
+                }
+            }
+            if (a(i5, bArr) && iArr.length > 0) {
+                return iArr[iArr.length - 1];
+            }
         }
-        d38Var.y((int) d38Var.r(), StandardCharsets.UTF_8);
-        long r = d38Var.r();
-        String[] strArr = new String[(int) r];
-        for (int i = 0; i < r; i++) {
-            strArr[i] = d38Var.y((int) d38Var.r(), StandardCharsets.UTF_8);
-        }
-        if (z2 && (d38Var.A() & 1) == 0) {
-            throw g38.a("framing bit expected to be set", null);
-        }
-        return new gw8(strArr, (byte) 22);
+        return -1;
     }
 
-    public static boolean c(int i, d38 d38Var, boolean z) {
-        if (d38Var.a() < 7) {
-            if (z) {
-                return false;
-            }
-            throw g38.a("too short header: " + d38Var.a(), null);
+    public static void c(int i, byte[] bArr) {
+        int i2 = i / 8;
+        bArr[i2] = (byte) (bArr[i2] | ((byte) (1 << (7 - (i % 8)))));
+    }
+
+    public static long d(int i, ByteBuffer byteBuffer) {
+        long j = 0;
+        for (int i2 = 0; i2 < i; i2++) {
+            j = (j << 8) | (byteBuffer.get() & 255);
         }
-        if (d38Var.A() != i) {
-            if (z) {
-                return false;
-            }
-            throw g38.a("expected header type " + Integer.toHexString(i), null);
-        }
-        if (d38Var.A() == 118 && d38Var.A() == 111 && d38Var.A() == 114 && d38Var.A() == 98 && d38Var.A() == 105 && d38Var.A() == 115) {
-            return true;
-        }
-        if (z) {
-            return false;
-        }
-        throw g38.a("expected characters 'vorbis'", null);
+        return j;
     }
 }

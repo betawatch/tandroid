@@ -1,19 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class p4f implements xv7 {
-    public static final p4f a = new p4f();
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)), 4)), 5)));
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class p4f {
+    public static h4f a(Object obj, Object obj2) {
+        h4f h4fVar = (h4f) obj;
+        h4f h4fVar2 = (h4f) obj2;
+        if (!h4fVar2.isEmpty()) {
+            if (!h4fVar.a) {
+                if (h4fVar.isEmpty()) {
+                    h4fVar = new h4f();
+                } else {
+                    h4f h4fVar3 = new h4f(h4fVar);
+                    h4fVar3.a = true;
+                    h4fVar = h4fVar3;
+                }
+            }
+            h4fVar.c();
+            if (!h4fVar2.isEmpty()) {
+                h4fVar.putAll(h4fVar2);
+            }
+        }
+        return h4fVar;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public static void b(Object obj, Object obj2) {
+        h4f h4fVar = (h4f) obj;
+        if (obj2 != null) {
+            qkc.c();
+            return;
         }
-        throw null;
+        if (h4fVar.isEmpty()) {
+            return;
+        }
+        Iterator it = h4fVar.entrySet().iterator();
+        if (it.hasNext()) {
+            Map.Entry entry = (Map.Entry) it.next();
+            entry.getKey();
+            entry.getValue();
+            throw new NoSuchMethodError();
+        }
     }
 }

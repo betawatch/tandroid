@@ -1,55 +1,51 @@
 // default package
 
-import android.os.IInterface;
-import android.os.Parcel;
-import com.google.android.gms.common.api.Status;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class mfd extends mad implements IInterface {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ pfd c;
+public final class mfd extends nfd {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ nfd w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mfd(pfd pfdVar, byte b) {
-        super("com.google.android.gms.auth.api.signin.internal.ISignInCallbacks", (byte) 2);
-        this.b = b;
-        this.c = pfdVar;
+    public mfd(nfd nfdVar, int i, int i2) {
+        super((byte) 1);
+        this.w = nfdVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    @Override // mad
-    public final boolean c(int i, Parcel parcel, Parcel parcel2) {
-        pfd pfdVar = this.c;
-        byte b = this.b;
-        switch (i) {
-            case 101:
-                gfd.b(parcel);
-                h7d.b();
-                return false;
-            case es7.m1 /* 102 */:
-                Status status = (Status) gfd.a(parcel, Status.CREATOR);
-                gfd.b(parcel);
-                switch (b) {
-                    case 0:
-                        pfdVar.a(status);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            case es7.n1 /* 103 */:
-                Status status2 = (Status) gfd.a(parcel, Status.CREATOR);
-                gfd.b(parcel);
-                switch (b) {
-                    case 1:
-                        pfdVar.a(status2);
-                        break;
-                    default:
-                        throw new UnsupportedOperationException();
-                }
-            default:
-                return false;
-        }
-        parcel2.writeNoException();
-        return true;
+    @Override // java.util.List
+    public final Object get(int i) {
+        maf.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // sad
+    public final int m() {
+        return this.w.n() + this.r + this.s;
+    }
+
+    @Override // sad
+    public final int n() {
+        return this.w.n() + this.r;
+    }
+
+    @Override // sad
+    public final Object[] o() {
+        return this.w.o();
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // nfd, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final nfd subList(int i, int i2) {
+        maf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

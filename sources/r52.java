@@ -3,7 +3,7 @@
 import android.location.Location;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r52 implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,16 +36,16 @@ public final /* synthetic */ class r52 implements Runnable {
                 ol.d3(new r52(c62Var, (byte) 7));
                 break;
             case 5:
-                wg6 wg6Var = c62Var.f0;
+                vg6 vg6Var = c62Var.f0;
                 c62Var.r0();
                 if (!c62Var.C0) {
-                    h45 h45Var = c62Var.V;
-                    if (h45Var != null && (location = c62Var.A0) != null) {
-                        location.setLatitude(((vn5) h45Var.d().b).a);
-                        c62Var.A0.setLongitude(((vn5) c62Var.V.d().b).b);
+                    g45 g45Var = c62Var.V;
+                    if (g45Var != null && (location = c62Var.A0) != null) {
+                        location.setLatitude(((un5) g45Var.d().b).a);
+                        c62Var.A0.setLongitude(((un5) c62Var.V.d().b).b);
                     }
-                    wg6Var.L(c62Var.A0);
-                    wg6Var.H();
+                    vg6Var.L(c62Var.A0);
+                    vg6Var.H();
                     break;
                 } else {
                     c62Var.C0 = false;

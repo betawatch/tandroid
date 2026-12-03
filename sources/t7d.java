@@ -1,38 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class t7d {
-    public final u6d a;
-    public final u7d[] b;
-    public final double c;
-    public final int d;
-    public final int e;
-    public final int f;
-    public final a8d g;
-    public final boolean h;
-    public final boolean i;
+    public final t6d a;
+    public final float[] b;
+    public final float[] c;
+    public final double d;
+    public final double e;
+    public final boolean f;
+    public final float[] g;
 
-    public t7d(u6d u6dVar, u7d[] u7dVarArr, double d, int i, int i2, float f, float f2, int i3, int i4, int i5, a8d a8dVar, boolean z, boolean z2) {
-        this.g = a8dVar;
-        this.h = z;
-        this.i = z2;
-        this.a = u6dVar;
-        this.b = u7dVarArr;
-        this.c = d;
-        this.d = i;
-        this.e = i2;
-        this.f = i5;
-    }
-
-    public final boolean a() {
-        if (this.a.e()) {
-            for (u7d u7dVar : this.b) {
-                if (u7dVar.a.e()) {
-                }
-            }
-            return true;
-        }
-        return false;
+    public t7d(t6d t6dVar, float[] fArr, float[] fArr2, double d, double d2, boolean z, float[] fArr3) {
+        this.a = t6dVar;
+        this.b = fArr;
+        this.c = fArr2;
+        this.d = d;
+        this.e = d2;
+        this.f = z;
+        this.g = fArr3;
     }
 }

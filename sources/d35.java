@@ -1,140 +1,500 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.regex.Pattern;
 import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class d35 {
-    public static final d35 E;
-    public static final d35 F;
-    public static final d35 G;
-    public static final d35 H;
-    public static final d35 I;
-    public static final d35 J;
-    public static final d35 K;
-    public static final d35 L;
-    public static final d35 M;
-    public static final d35 N;
-    public static final d35 O;
-    public static final d35 P;
-    public static final d35 Q;
-    public static final d35 R;
-    public static final d35 S;
-    public static final d35 T;
-    public static final /* synthetic */ d35[] U;
-    public static final d35 f;
-    public static final d35 h;
-    public static final d35 n;
-    public static final d35 r;
-    public static final d35 s;
-    public static final d35 w;
-    public static final d35 x;
-    public static final d35 y;
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final int e;
+public final class d35 extends FrameLayout implements fn6, sa4, otb {
+    public static final RectF c0 = new RectF();
+    public c35 E;
+    public TLRPC.TL_attachMenuBot F;
+    public final TextPaint G;
+    public boolean H;
+    public float I;
+    public boolean J;
+    public float K;
+    public boolean L;
+    public Drawable M;
+    public boolean N;
+    public boolean O;
+    public int P;
+    public long Q;
+    public boolean R;
+    public boolean S;
+    public boolean T;
+    public boolean U;
+    public int V;
+    public float W;
+    public final TextView a;
+    public TextPaint a0;
+    public final n79 b;
+    public oc0 b0;
+    public af0 c;
+    public rtb d;
+    public final Paint e;
+    public final tn f;
+    public final cn0 h;
+    public final cn0 n;
+    public final cn0 r;
+    public int s;
+    public int w;
+    public int x;
+    public boolean y;
 
-    /* JADX INFO: Fake field, exist only in values array */
-    d35 EF9;
-
-    /* JADX INFO: Fake field, exist only in values array */
-    d35 EF1;
-
-    static {
-        d35 d35Var = new d35("CONTACTS", 0, R.raw.tab_contacts);
-        f = d35Var;
-        d35 d35Var2 = new d35("NEWS", 1, R.raw.tab_news);
-        h = d35Var2;
-        d35 d35Var3 = new d35("CALLS", 2, R.raw.tab_calls);
-        n = d35Var3;
-        d35 d35Var4 = new d35("CHATS", 3, R.raw.tab_chats);
-        r = d35Var4;
-        d35 d35Var5 = new d35("SETTINGS", 4, R.raw.tab_settings);
-        s = d35Var5;
-        d35 d35Var6 = new d35(5, R.raw.tab_checklist, R.raw.tab_checklist_reverse, "CHECKLIST");
-        w = d35Var6;
-        d35 d35Var7 = new d35(6, R.raw.tab_colors, R.raw.tab_colors_reverse, "COLORS");
-        x = d35Var7;
-        d35 d35Var8 = new d35(7, R.raw.tab_files, R.raw.tab_files_reverse, "FILES");
-        y = d35Var8;
-        d35 d35Var9 = new d35(8, R.raw.tab_gallery, R.raw.tab_gallery_reverse, "GALLERY");
-        E = d35Var9;
-        d35 d35Var10 = new d35(9, R.raw.tab_gift, R.raw.tab_gift_reverse, "GIFT");
-        d35 d35Var11 = new d35(10, R.raw.tab_location, R.raw.tab_location_reverse, "LOCATION");
-        F = d35Var11;
-        d35 d35Var12 = new d35(11, R.raw.tab_sticker, R.raw.tab_sticker_reverse, "STICKER");
-        G = d35Var12;
-        d35 d35Var13 = new d35(12, R.raw.tab_emoji, R.raw.tab_emoji_reverse, "EMOJI");
-        H = d35Var13;
-        d35 d35Var14 = new d35(13, R.raw.tab_models, R.raw.tab_models_reverse, "MODELS");
-        I = d35Var14;
-        d35 d35Var15 = new d35(14, R.raw.tab_music, R.raw.tab_music_reverse, "MUSIC");
-        J = d35Var15;
-        d35 d35Var16 = new d35(15, R.raw.tab_poll, R.raw.tab_poll_reverse, "POLL");
-        K = d35Var16;
-        d35 d35Var17 = new d35(16, R.raw.tab_symbols, R.raw.tab_symbols_reverse, "SYMBOLS");
-        L = d35Var17;
-        d35 d35Var18 = new d35(17, R.raw.tab_reply, R.raw.tab_reply_reverse, "REPLIES");
-        M = d35Var18;
-        d35 d35Var19 = new d35(18, R.raw.tab_wallet, R.raw.tab_wallet_reverse, "WALLET");
-        d35 d35Var20 = new d35();
-        N = d35Var20;
-        d35 d35Var21 = new d35(20, R.raw.tab_article, R.raw.tab_article_reverse, "ARTICLE");
-        O = d35Var21;
-        d35 d35Var22 = new d35(21, R.raw.gram, R.raw.gram_reverse, "GRAM");
-        P = d35Var22;
-        d35 d35Var23 = new d35(22, R.raw.boosts, 25, 49, "BOOSTS");
-        Q = d35Var23;
-        d35 d35Var24 = new d35(23, R.raw.monetize, 19, 45, "MONETIZATION");
-        R = d35Var24;
-        d35 d35Var25 = new d35(24, R.raw.msg_stories_saved, 20, 40, "STORIES_SAVED");
-        S = d35Var25;
-        d35 d35Var26 = new d35("STORIES_ARCHIVE", 25, R.raw.msg_stories_archive);
-        T = d35Var26;
-        U = new d35[]{d35Var, d35Var2, d35Var3, d35Var4, d35Var5, d35Var6, d35Var7, d35Var8, d35Var9, d35Var10, d35Var11, d35Var12, d35Var13, d35Var14, d35Var15, d35Var16, d35Var17, d35Var18, d35Var19, d35Var20, d35Var21, d35Var22, d35Var23, d35Var24, d35Var25, d35Var26};
+    public d35(Context context) {
+        super(context);
+        this.e = new Paint(1);
+        this.h = new cn0(0, this, ho.a, 320L, false);
+        j63 j63Var = j63.h;
+        this.n = new cn0(1, this, j63Var, 380L, false);
+        this.r = new cn0(2, this, j63Var, 380L, false);
+        this.W = 1.0f;
+        n79 n79Var = new n79(context);
+        this.b = n79Var;
+        addView(n79Var, sye.d(44, 44.0f, 49, 0.0f, -6.0f, 0.0f, 0.0f));
+        n79Var.setColorFilter(new PorterDuffColorFilter(-16777216, PorterDuff.Mode.SRC_IN));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        textView.setTextSize(1, 12.0f);
+        textView.setSingleLine();
+        textView.setLines(1);
+        textView.setEllipsize(TextUtils.TruncateAt.END);
+        textView.setTypeface(ol.o());
+        textView.setGravity(17);
+        this.G = new TextPaint(textView.getPaint());
+        addView(textView, sye.d(-1, -2.0f, 49, 0.0f, 28.33f, 0.0f, 0.0f));
+        tn tnVar = new tn(false, false, false);
+        this.f = tnVar;
+        tnVar.x(ol.o());
+        tnVar.setCallback(this);
+        tnVar.b = 17;
+        tnVar.u(-1);
+        tnVar.w(ol.M(10.0f));
     }
 
-    public d35() {
-        this.c = R.drawable.tabs_link_24;
-        this.a = -1;
-        this.b = -1;
-        this.d = -1;
-        this.e = -1;
+    public static d35 c(Context context, rtb rtbVar, c35 c35Var, int i) {
+        d35 d35Var = new d35(context);
+        d35Var.d = rtbVar;
+        d35Var.E = c35Var;
+        d35Var.a.setText(of6.M0(i, null));
+        d35Var.b(false);
+        d35Var.b.setLayoutParams(sye.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        d35Var.x = wtb.v0(wtb.Tl, rtbVar);
+        d35Var.s = wtb.v0(wtb.Rl, rtbVar);
+        d35Var.w = wtb.v0(wtb.Sl, rtbVar);
+        d35Var.a();
+        return d35Var;
     }
 
-    public static d35 valueOf(String str) {
-        return (d35) Enum.valueOf(d35.class, str);
+    @Override // sa4
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
+        if (i == 0) {
+            a();
+        }
+        invalidate();
     }
 
-    public static d35[] values() {
-        return (d35[]) U.clone();
+    public final void a() {
+        int i = this.x;
+        int i2 = this.s;
+        cn0 cn0Var = this.h;
+        int f = lo2.f(cn0Var.e, i, i2);
+        int f2 = lo2.f(cn0Var.e, this.x, this.w);
+        PorterDuffColorFilter porterDuffColorFilter = new PorterDuffColorFilter(f, PorterDuff.Mode.SRC_IN);
+        af0 af0Var = this.c;
+        if (af0Var != null && this.N) {
+            af0Var.setColorFilter(porterDuffColorFilter);
+            this.c.invalidate();
+        }
+        this.b.setColorFilter(porterDuffColorFilter);
+        this.a.setTextColor(f2);
     }
 
-    public d35(int i, int i2, int i3, int i4, String str) {
-        this.a = i2;
-        this.b = i2;
-        this.d = i3;
-        this.e = i4;
-        this.c = -1;
+    @Override // otb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Tl));
+        hashSet.add(Integer.valueOf(wtb.Rl));
+        hashSet.add(Integer.valueOf(wtb.Sl));
     }
 
-    public d35(String str, int i, int i2) {
-        this.a = i2;
-        this.b = i2;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
+    /* JADX WARN: Code restructure failed: missing block: B:65:0x00e1, code lost:
+    
+        if (r0 == false) goto L61;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x00eb  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void b(boolean z) {
+        TLRPC.TL_attachMenuBotIcon tL_attachMenuBotIcon;
+        TLRPC.Document document;
+        boolean z2 = this.h.f;
+        TLRPC.TL_attachMenuBot tL_attachMenuBot = this.F;
+        boolean z3 = true;
+        if (tL_attachMenuBot != null) {
+            Pattern pattern = gw6.U1;
+            ArrayList<TLRPC.TL_attachMenuBotIcon> arrayList = tL_attachMenuBot.icons;
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                if (i >= size) {
+                    tL_attachMenuBotIcon = null;
+                    break;
+                }
+                TLRPC.TL_attachMenuBotIcon tL_attachMenuBotIcon2 = arrayList.get(i);
+                i++;
+                tL_attachMenuBotIcon = tL_attachMenuBotIcon2;
+                if (tL_attachMenuBotIcon.name.equals(z2 ? "android_active_animated" : "android_animated")) {
+                    break;
+                }
+            }
+            if (tL_attachMenuBotIcon == null) {
+                tL_attachMenuBotIcon = gw6.l0(this.F);
+                z3 = false;
+            }
+            if (tL_attachMenuBotIcon == null || (document = tL_attachMenuBotIcon.icon) == null) {
+                this.c.b();
+            } else if (this.Q != document.id) {
+                this.c.k(cr5.b(document), "24_24_lastframe", cr5.b(document), "24_24_lastframe", z3 ? null : mr3.f(document, wtb.a7, 1.0f, null), this.F);
+                this.Q = document.id;
+            }
+            a();
+            return;
+        }
+        c35 c35Var = this.E;
+        if (c35Var != null) {
+            int i2 = c35Var.c;
+            if (i2 != -1) {
+                this.b.setImageResource(i2);
+                a();
+                return;
+            }
+            if (!z && this.R) {
+                k79 animatedDrawable = this.b.getAnimatedDrawable();
+                if (this.S && this.T == z2 && animatedDrawable != null && !animatedDrawable.l0) {
+                    this.b.i();
+                    return;
+                }
+                c35 c35Var2 = this.E;
+                int i3 = z2 ? c35Var2.a : c35Var2.b;
+                this.b.a();
+                this.b.f(i3, 24, 24, null);
+                this.b.i();
+                k79 animatedDrawable2 = this.b.getAnimatedDrawable();
+                if (animatedDrawable2 != null) {
+                    int i4 = (int) (animatedDrawable2.e[0] * 0.99f);
+                    c35 c35Var3 = this.E;
+                    int i5 = c35Var3.d;
+                    if (i5 != -1) {
+                        if (z2) {
+                            i4 = i5;
+                            animatedDrawable2.h = false;
+                            animatedDrawable2.L(i4);
+                            if (i4 > 0) {
+                                animatedDrawable2.J(i4, false, false);
+                            }
+                        }
+                        i4 = 0;
+                        animatedDrawable2.h = false;
+                        animatedDrawable2.L(i4);
+                        if (i4 > 0) {
+                        }
+                    } else {
+                        if (c35Var3.a == c35Var3.b) {
+                        }
+                        animatedDrawable2.h = false;
+                        animatedDrawable2.L(i4);
+                        if (i4 > 0) {
+                        }
+                    }
+                }
+                this.P = i3;
+                this.O = z2;
+                this.S = true;
+                this.T = z2;
+                a();
+                return;
+            }
+            this.S = false;
+            int i6 = z2 ? c35Var.a : c35Var.b;
+            if (c35Var.d != -1) {
+                boolean z4 = this.O != z2;
+                if (this.P != i6) {
+                    this.P = i6;
+                    this.b.f(i6, 24, 24, null);
+                    z4 = true;
+                }
+                if (z4) {
+                    k79 animatedDrawable3 = this.b.getAnimatedDrawable();
+                    if (animatedDrawable3 == null) {
+                        return;
+                    }
+                    if (z2) {
+                        animatedDrawable3.L(this.E.d);
+                        if (animatedDrawable3.b0 >= this.E.e - 2) {
+                            animatedDrawable3.J(0, false, false);
+                        }
+                        int i7 = animatedDrawable3.b0;
+                        int i8 = this.E.d;
+                        if (i7 <= i8) {
+                            animatedDrawable3.start();
+                        } else {
+                            animatedDrawable3.I(i8);
+                        }
+                    } else {
+                        int i9 = animatedDrawable3.b0;
+                        c35 c35Var4 = this.E;
+                        if (i9 >= c35Var4.d - 1) {
+                            animatedDrawable3.L(c35Var4.e - 1);
+                            animatedDrawable3.start();
+                        } else {
+                            animatedDrawable3.L(0);
+                            animatedDrawable3.I(0);
+                        }
+                    }
+                }
+                this.O = z2;
+                return;
+            }
+            if (c35Var.a != c35Var.b) {
+                if (this.P != i6) {
+                    this.P = i6;
+                    this.b.f(i6, 24, 24, null);
+                    this.b.getAnimatedDrawable().h = false;
+                    n79 n79Var = this.b;
+                    if (!z) {
+                        n79Var.getAnimatedDrawable().P(true, 0.99f);
+                        return;
+                    } else {
+                        n79Var.getAnimatedDrawable().I(0);
+                        this.b.d();
+                        return;
+                    }
+                }
+                return;
+            }
+            if (this.b.getAnimatedDrawable() == null) {
+                this.b.f(this.E.a, 24, 24, null);
+            }
+            k79 animatedDrawable4 = this.b.getAnimatedDrawable();
+            if (animatedDrawable4 == null || this.O == z2) {
+                return;
+            }
+            this.O = z2;
+            if (z2) {
+                animatedDrawable4.h = false;
+                animatedDrawable4.I(0);
+                animatedDrawable4.L(animatedDrawable4.e[0]);
+            } else {
+                animatedDrawable4.h = true;
+                animatedDrawable4.I(animatedDrawable4.e[0]);
+                animatedDrawable4.L(0);
+            }
+            this.b.d();
+        }
     }
 
-    public d35(int i, int i2, int i3, String str) {
-        this.a = i2;
-        this.b = i3;
-        this.d = -1;
-        this.e = -1;
-        this.c = -1;
+    public final float d() {
+        float measureText = this.G.measureText(this.a.getText().toString());
+        return Math.min(ol.M(84.0f), (int) ((ol.S1(ol.O(16.0f), ol.M(8.0f), yze.a((measureText - ol.M(40.0f)) / ol.M(16.0f), 0.0f, 1.0f)) * 2.0f) + measureText));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float width = this.H ? this.I : getWidth();
+        float f = this.J ? this.K : this.h.e;
+        RectF rectF = c0;
+        Paint paint = this.e;
+        if (f > 0.0f && !this.L) {
+            paint.setColor(wtb.p1(ho.a.getInterpolation(f) * 0.09f, this.s));
+            rectF.set(0.0f, 0.0f, width, getHeight());
+            float min = Math.min(rectF.width(), rectF.height()) / 2.0f;
+            float a = yze.a(this.W, 0.0f, 1.0f) * ol.S1(0.6f, 1.0f, f);
+            canvas.save();
+            canvas.scale(a, a, rectF.centerX(), rectF.centerY());
+            canvas.drawRoundRect(rectF, min, min, paint);
+            canvas.restore();
+        }
+        float f2 = (this.y ? 1.0f : this.n.e) * this.W;
+        boolean z = f2 > 0.0f;
+        if (z) {
+            canvas.saveLayer(0.0f, 0.0f, width, getHeight(), null);
+        }
+        super.dispatchDraw(canvas);
+        if (f2 > 0.0f) {
+            canvas.save();
+            float O = ol.O(1.33f);
+            float O2 = ol.O(11.0f) + (width / 2.0f);
+            float O3 = ol.O(10.0f);
+            float O4 = ol.O(16.0f);
+            tn tnVar = this.f;
+            float max = Math.max(O4, tnVar.c() + ol.M(8.0f));
+            float O5 = ol.O(9.333f);
+            float O6 = ol.O(8.0f);
+            float f3 = max / 2.0f;
+            float f4 = O4 / 2.0f;
+            rectF.set((O2 - f3) - O, (O3 - f4) - O, f3 + O2 + O, f4 + O3 + O);
+            canvas.scale(f2, f2, O2, O3);
+            canvas.drawRoundRect(rectF, O5, O5, wtb.Gm);
+            rectF.inset(O, O);
+            if (this.y) {
+                if (this.M == null) {
+                    this.M = getContext().getResources().getDrawable(R.drawable.star).mutate();
+                }
+                gq8.d().f(0.0f, 0.0f, ol.M(96.0f), ol.M(16.0f));
+                canvas.drawRoundRect(rectF, O6, O6, gq8.d().e());
+                int O7 = (int) (O2 - ol.O(7.0f));
+                int O8 = (int) (O3 - ol.O(7.0f));
+                this.M.setBounds(O7, O8, ol.M(14.0f) + O7, ol.M(14.0f) + O8);
+                this.M.draw(canvas);
+            } else {
+                paint.setColor(lo2.f(this.r.e, wtb.w0(null, wtb.Yl, false), wtb.w0(null, wtb.r7, false)));
+                canvas.drawRoundRect(rectF, O6, O6, paint);
+                tnVar.p(rectF);
+                tnVar.draw(canvas);
+            }
+            canvas.restore();
+        }
+        if (z) {
+            canvas.restore();
+        }
+    }
+
+    public final void e(String str, boolean z, boolean z2) {
+        this.f.t(str, z2, true);
+        this.n.a(!TextUtils.isEmpty(str), z2);
+        this.r.a(z, z2);
+    }
+
+    public final void f(boolean z, boolean z2) {
+        this.h.a(z, z2);
+        b(z2);
+        this.a.setTypeface(z ? ol.o1("fonts/rextrabold.ttf") : ol.o());
+    }
+
+    public final void g() {
+        this.x = wtb.v0(wtb.Tl, this.d);
+        this.s = wtb.v0(wtb.Rl, this.d);
+        this.w = wtb.v0(wtb.Sl, this.d);
+        a();
+        invalidate();
+    }
+
+    public af0 getBackupImageView() {
+        return this.c;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (this.U) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(((int) d()) + this.V, TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
+        }
+    }
+
+    @Override // android.view.View
+    public final void onSizeChanged(int i, int i2, int i3, int i4) {
+        super.onSizeChanged(i, i2, i3, i4);
+        if (this.H) {
+            float measuredWidth = (this.I - getMeasuredWidth()) / 2.0f;
+            this.b.setTranslationX(measuredWidth);
+            this.a.setTranslationX(measuredWidth);
+        }
+    }
+
+    public void setAdditionalWidth(int i) {
+        this.V = i;
+        this.U = true;
+    }
+
+    public void setAttachScale(float f) {
+        TextView textView = this.a;
+        textView.setScaleX(f);
+        textView.setScaleY(f);
+        n79 n79Var = this.b;
+        n79Var.setScaleX(f);
+        n79Var.setScaleY(f);
+        af0 af0Var = this.c;
+        if (af0Var != null) {
+            af0Var.setScaleX(f);
+            this.c.setScaleY(f);
+        }
+        this.W = f;
+        invalidate();
+    }
+
+    public void setPremiumBadge(boolean z) {
+        this.y = z;
+    }
+
+    public void setSkipDrawSelector(boolean z) {
+        if (this.L != z) {
+            this.L = z;
+            invalidate();
+        }
+    }
+
+    public void setTabAnimation(c35 c35Var) {
+        this.E = c35Var;
+        this.F = null;
+        this.P = 0;
+        this.Q = 0L;
+        this.S = false;
+        this.b.a();
+        b(false);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.a.setText(charSequence);
+    }
+
+    public void setTextSizeDp(float f) {
+        float M = ol.M(f);
+        TextView textView = this.a;
+        if (textView.getTextSize() != M) {
+            textView.setTextSize(1, f);
+            this.G.setTextSize(M);
+        }
+    }
+
+    public void setVisualWidth(float f) {
+        this.H = true;
+        if (this.I != f) {
+            this.I = f;
+            float measuredWidth = (f - getMeasuredWidth()) / 2.0f;
+            this.b.setTranslationX(measuredWidth);
+            this.a.setTranslationX(measuredWidth);
+            invalidate();
+        }
+    }
+
+    @Override // otb
+    public final void updateColors() {
+        if (this.x == wtb.v0(wtb.Tl, this.d) && this.s == wtb.v0(wtb.Rl, this.d) && this.w == wtb.v0(wtb.Sl, this.d)) {
+            return;
+        }
+        g();
+    }
+
+    @Override // sa4
+    public final void G(float f, int i) {
     }
 }

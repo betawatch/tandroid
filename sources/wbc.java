@@ -1,46 +1,26 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class wbc implements lab {
-    public final /* synthetic */ TLRPC.InputStickerSet a;
-    public final /* synthetic */ bcc b;
+public final class wbc implements ValueAnimator.AnimatorUpdateListener {
+    public int a = 0;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ acc c;
 
-    public wbc(bcc bccVar, TLRPC.InputStickerSet inputStickerSet) {
-        this.b = bccVar;
-        this.a = inputStickerSet;
+    public wbc(acc accVar, int i) {
+        this.c = accVar;
+        this.b = i;
     }
 
-    @Override // lab
-    public final void a() {
-        bcc bccVar = this.b;
-        sc9 adapter = bccVar.n.getAdapter();
-        acc accVar = bccVar.s;
-        TLRPC.InputStickerSet inputStickerSet = this.a;
-        int i = 0;
-        if (adapter == accVar) {
-            while (i < accVar.e.size()) {
-                TLRPC.StickerSetCovered stickerSetCovered = (TLRPC.StickerSetCovered) accVar.e.get(i);
-                if (stickerSetCovered.set.id == inputStickerSet.id) {
-                    accVar.F(stickerSetCovered, null);
-                    return;
-                }
-                i++;
-            }
-            return;
-        }
-        uab uabVar = bccVar.w;
-        ArrayList arrayList = uabVar.F;
-        while (i < arrayList.size()) {
-            TLRPC.StickerSetCovered stickerSetCovered2 = (TLRPC.StickerSetCovered) arrayList.get(i);
-            if (stickerSetCovered2.set.id == inputStickerSet.id) {
-                uabVar.F(stickerSetCovered2, null);
-                return;
-            }
-            i++;
-        }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        int floatValue = (int) (((Float) valueAnimator.getAnimatedValue()).floatValue() * this.b);
+        acc accVar = this.c;
+        accVar.O = true;
+        accVar.n.scrollBy(0, floatValue - this.a);
+        accVar.O = false;
+        this.a = floatValue;
     }
 }

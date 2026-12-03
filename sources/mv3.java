@@ -15,10 +15,10 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class mv3 extends View {
-    public final nqb a;
+    public final mqb a;
     public final Drawable b;
     public final ImageReceiver c;
     public final Rect d;
@@ -32,16 +32,16 @@ public class mv3 extends View {
         ImageReceiver imageReceiver = new ImageReceiver(this);
         this.c = imageReceiver;
         imageReceiver.q0(ol.M(22.66f));
-        this.a = new nqb(str, 14.0f, ol.o());
+        this.a = new mqb(str, 14.0f, ol.o());
         Drawable e = z00.e(context, R.drawable.arrow_newchat);
         this.b = e;
         e.setColorFilter(new PorterDuffColorFilter(-1711276033, PorterDuff.Mode.SRC_IN));
     }
 
     public final void a(TLRPC.Photo photo, Object obj) {
-        TLRPC.PhotoSize x = qe4.x(photo.sizes, ol.M(48.0f), false, null, true);
-        TLRPC.PhotoSize x2 = qe4.x(photo.sizes, ol.M(24.0f), false, x, false);
-        this.c.Z(dr5.i(x, photo), "24_24", dr5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
+        TLRPC.PhotoSize x = pe4.x(photo.sizes, ol.M(48.0f), false, null, true);
+        TLRPC.PhotoSize x2 = pe4.x(photo.sizes, ol.M(24.0f), false, x, false);
+        this.c.Z(cr5.i(x, photo), "24_24", cr5.i(x2, photo), "24_24", null, 0L, null, obj, 0);
     }
 
     @Override // android.view.View

@@ -1,49 +1,32 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Bundle;
+import android.util.Log;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.SuccessContinuation;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ohd implements rid {
-    public final byte a;
+public final /* synthetic */ class ohd implements SuccessContinuation, vse, OnFailureListener {
+    public static final /* synthetic */ ohd a = new ohd();
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public ohd(int i) {
-        this.a = i;
+    @Override // vse
+    public final byte[] a(int i, int i2, byte[] bArr) {
+        return Arrays.copyOfRange(bArr, i, i2 + i);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final Class annotationType() {
-        return rid.class;
+    @Override // com.google.android.gms.tasks.OnFailureListener
+    public final void onFailure(Exception exc) {
+        Log.e("OptionalModuleUtils", "Failed to check feature availability", exc);
     }
 
-    @Override // java.lang.annotation.Annotation
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof rid)) {
-            return false;
-        }
-        rid ridVar = (rid) obj;
-        return this.a == ridVar.zza() && jid.a.equals(ridVar.zzb());
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final int hashCode() {
-        return (this.a ^ 14552422) + (jid.a.hashCode() ^ 2041407134);
-    }
-
-    @Override // java.lang.annotation.Annotation
-    public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jid.a + ')';
-    }
-
-    @Override // rid
-    public final int zza() {
-        return this.a;
-    }
-
-    @Override // rid
-    public final jid zzb() {
-        return jid.a;
+    @Override // com.google.android.gms.tasks.SuccessContinuation
+    public final Task then(Object obj) {
+        Bundle bundle = (Bundle) obj;
+        int i = dv9.h;
+        return (bundle == null || !bundle.containsKey("google.messenger")) ? Tasks.forResult(bundle) : Tasks.forResult(null);
     }
 }

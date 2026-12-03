@@ -15,36 +15,36 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stars;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class hn0 extends la {
-    public final stb d;
-    public mc9 f;
+    public final rtb d;
+    public lc9 f;
     public po0 h;
     public po0 n;
-    public fj5 r;
+    public ej5 r;
     public po0 s;
     public TLRPC.Chat w;
     public ArrayList e = new ArrayList();
     public final HashMap x = new HashMap();
 
-    public hn0(stb stbVar) {
-        this.d = stbVar;
+    public hn0(rtb rtbVar) {
+        this.d = rtbVar;
         jg2 jg2Var = new jg2(this, (byte) 5);
-        pj7 a0 = pj7.a0(ygc.t0);
+        oj7 a0 = oj7.a0(xgc.t0);
         a0.a.c(new w30(a0, jg2Var, (byte) 8));
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        int i = pd9Var.f;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        int i = od9Var.f;
         return i == 2 || i == 11 || i == 8 || i == 10 || i == 15 || i == 12 || i == 17 || i == 18;
     }
 
     public final int F(TLRPC.Chat chat) {
         Integer num;
         int i;
-        TLRPC.ChatFull N0 = zg7.s1(ygc.t0).N0(chat.id);
+        TLRPC.ChatFull N0 = yg7.s1(xgc.t0).N0(chat.id);
         if (N0 != null && (i = N0.participants_count) > 0) {
             return i;
         }
@@ -60,25 +60,25 @@ public final class hn0 extends la {
         }
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         return this.e.size();
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         return ((gn0) this.e.get(i)).a;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
+        int i2 = od9Var.f;
+        View view = od9Var.a;
         gn0 gn0Var = (gn0) this.e.get(i);
         if (i2 == 0) {
-            fj5 fj5Var = (fj5) view;
-            this.r = fj5Var;
-            fj5Var.setBoostViaGifsText(this.w);
+            ej5 ej5Var = (ej5) view;
+            this.r = ej5Var;
+            ej5Var.setBoostViaGifsText(this.w);
             this.r.setStars(gn0Var.g);
             return;
         }
@@ -89,56 +89,56 @@ public final class hn0 extends la {
             TLRPC.User user = (TLRPC.User) gn0Var.f;
             boolean z = gn0Var.b;
             af0 af0Var = mo0Var.c;
-            stb stbVar = mo0Var.a;
+            rtb rtbVar = mo0Var.a;
             cg0 cg0Var = mo0Var.d;
-            ura uraVar = mo0Var.e;
+            tra traVar = mo0Var.e;
             oc0 oc0Var = mo0Var.b;
             boolean z2 = mo0Var.s == b;
             mo0Var.s = b;
             if (b == 0) {
-                cg0Var.k(pf6.M0(2131753526, null));
-                mo0Var.setSubtitle(pf6.M0(2131753152, null));
-                vub.W(uraVar, xtb.r5, stbVar);
+                cg0Var.k(of6.M0(2131753526, null));
+                mo0Var.setSubtitle(of6.M0(2131753152, null));
+                uub.W(traVar, wtb.r5, rtbVar);
                 oc0Var.f(16);
                 oc0Var.h(-15292942, -15630089);
                 mo0Var.setDivider(true);
-                vub.Z(mo0Var, mo0Var.getContext(), R.drawable.greydivider_bottom, xtb.b7);
+                uub.Z(mo0Var, mo0Var.getContext(), R.drawable.greydivider_bottom, wtb.b7);
             } else if (b == 1) {
-                cg0Var.k(pf6.M0(2131753578, null));
+                cg0Var.k(of6.M0(2131753578, null));
                 if (i3 == 1 && user != null) {
-                    mo0Var.setSubtitle(mo0Var.e(z00.f(uraVar, mhc.r(user), false, null, 0)));
+                    mo0Var.setSubtitle(mo0Var.e(z00.f(traVar, lhc.r(user), false, null, 0)));
                 } else if (i3 > 0) {
-                    mo0Var.setSubtitle(mo0Var.e(pf6.G(i3, "Recipient", new Object[0])));
+                    mo0Var.setSubtitle(mo0Var.e(of6.G(i3, "Recipient", new Object[0])));
                 } else {
-                    mo0Var.setSubtitle(mo0Var.e(pf6.M0(2131753270, null)));
+                    mo0Var.setSubtitle(mo0Var.e(of6.M0(2131753270, null)));
                 }
-                vub.W(uraVar, xtb.n5, stbVar);
+                uub.W(traVar, wtb.n5, rtbVar);
                 oc0Var.f(6);
                 oc0Var.h(-3905294, -6923014);
                 mo0Var.setDivider(false);
-                vub.Z(mo0Var, mo0Var.getContext(), R.drawable.greydivider_top, xtb.b7);
+                uub.Z(mo0Var, mo0Var.getContext(), R.drawable.greydivider_top, wtb.b7);
             } else if (b == 2) {
-                cg0Var.k(pf6.M0(2131753317, null));
+                cg0Var.k(of6.M0(2131753317, null));
                 if (i3 == 1 && user != null) {
-                    mo0Var.setSubtitle(mo0Var.e(z00.f(uraVar, mhc.r(user), false, null, 0)));
+                    mo0Var.setSubtitle(mo0Var.e(z00.f(traVar, lhc.r(user), false, null, 0)));
                 } else if (i3 > 0) {
-                    mo0Var.setSubtitle(mo0Var.e(pf6.G(i3, "Recipient", new Object[0])));
+                    mo0Var.setSubtitle(mo0Var.e(of6.G(i3, "Recipient", new Object[0])));
                 } else {
-                    mo0Var.setSubtitle(mo0Var.e(pf6.M0(2131753152, null)));
+                    mo0Var.setSubtitle(mo0Var.e(of6.M0(2131753152, null)));
                 }
-                vub.W(uraVar, xtb.n5, stbVar);
+                uub.W(traVar, wtb.n5, rtbVar);
                 oc0Var.f(25);
                 oc0Var.h(-3905294, -6923014);
                 mo0Var.setDivider(true);
-                vub.Z(mo0Var, mo0Var.getContext(), R.drawable.greydivider_bottom, xtb.b7);
+                uub.Z(mo0Var, mo0Var.getContext(), R.drawable.greydivider_bottom, wtb.b7);
             } else if (b == 3) {
-                cg0Var.k(qqb.b(pf6.M0(2131753242, null)));
-                mo0Var.setSubtitle(pf6.M0(2131753152, null));
-                vub.W(uraVar, xtb.r5, stbVar);
+                cg0Var.k(pqb.b(of6.M0(2131753242, null)));
+                mo0Var.setSubtitle(of6.M0(2131753152, null));
+                uub.W(traVar, wtb.r5, rtbVar);
                 oc0Var.f(26);
                 oc0Var.h(-146917, -625593);
                 mo0Var.setDivider(false);
-                vub.Z(mo0Var, mo0Var.getContext(), R.drawable.greydivider_top, xtb.b7);
+                uub.Z(mo0Var, mo0Var.getContext(), R.drawable.greydivider_top, wtb.b7);
             }
             mo0Var.f.a(z, z2);
             af0Var.setImageDrawable(oc0Var);
@@ -146,26 +146,26 @@ public final class hn0 extends la {
             return;
         }
         if (i2 == 5) {
-            wsa wsaVar = (wsa) view;
+            vsa vsaVar = (vsa) view;
             List list = gn0Var.k;
             int i4 = gn0Var.i;
-            wsaVar.getClass();
+            vsaVar.getClass();
             String[] strArr = new String[list.size()];
             for (int i5 = 0; i5 < list.size(); i5++) {
                 strArr[i5] = String.valueOf((Integer) list.get(i5));
             }
-            wsaVar.a.b(i4, null, strArr);
-            wsaVar.setCallBack(this.h);
+            vsaVar.a.b(i4, null, strArr);
+            vsaVar.setCallBack(this.h);
             return;
         }
         if (i2 == 6) {
-            ((gj5) view).setText(gn0Var.c);
+            ((fj5) view).setText(gn0Var.c);
             return;
         }
         if (i2 == 7) {
-            frb frbVar = (frb) view;
-            frbVar.setText(gn0Var.c);
-            frbVar.setBackground(gn0Var.g);
+            erb erbVar = (erb) view;
+            erbVar.setText(gn0Var.c);
+            erbVar.setBackground(gn0Var.g);
             return;
         }
         switch (i2) {
@@ -176,10 +176,10 @@ public final class hn0 extends la {
                     TLRPC.Chat chat = gn0Var.e;
                     x92Var.f(chat, gn0Var.i, gn0Var.g, F(chat));
                 } else if (inputPeer instanceof TLRPC.TL_inputPeerChat) {
-                    TLRPC.Chat M0 = zg7.s1(ygc.t0).M0(Long.valueOf(inputPeer.chat_id));
+                    TLRPC.Chat M0 = yg7.s1(xgc.t0).M0(Long.valueOf(inputPeer.chat_id));
                     x92Var.f(M0, gn0Var.i, gn0Var.g, F(M0));
                 } else if (inputPeer instanceof TLRPC.TL_inputPeerChannel) {
-                    TLRPC.Chat M02 = zg7.s1(ygc.t0).M0(Long.valueOf(inputPeer.channel_id));
+                    TLRPC.Chat M02 = yg7.s1(xgc.t0).M0(Long.valueOf(inputPeer.channel_id));
                     x92Var.f(M02, gn0Var.i, gn0Var.g, F(M02));
                 }
                 x92Var.setChatDeleteListener(this.n);
@@ -188,39 +188,39 @@ public final class hn0 extends la {
                 ((db3) view).setDate(gn0Var.h);
                 break;
             case 11:
-                j38 j38Var = (j38) view;
+                i38 i38Var = (i38) view;
                 byte b2 = gn0Var.l;
                 boolean z3 = gn0Var.b;
                 boolean z4 = gn0Var.g;
                 List list2 = (List) gn0Var.f;
                 TLRPC.Chat chat2 = this.w;
-                cg0 cg0Var2 = j38Var.d;
-                j38Var.s = b2;
+                cg0 cg0Var2 = i38Var.d;
+                i38Var.s = b2;
                 boolean V = ne2.V(chat2);
                 if (b2 == 0) {
-                    cg0Var2.k(pf6.a0(null, null, V ? 2131753583 : 2131753584, new Object[0]));
+                    cg0Var2.k(of6.a0(null, null, V ? 2131753583 : 2131753584, new Object[0]));
                 } else if (b2 == 1) {
-                    cg0Var2.k(pf6.a0(null, null, V ? 2131753321 : 2131753322, new Object[0]));
+                    cg0Var2.k(of6.a0(null, null, V ? 2131753321 : 2131753322, new Object[0]));
                 }
-                j38Var.f.a(z3, false);
-                j38Var.setDivider(z4);
-                vub.W(j38Var.e, xtb.n5, j38Var.a);
+                i38Var.f.a(z3, false);
+                i38Var.setDivider(z4);
+                uub.W(i38Var.e, wtb.n5, i38Var.a);
                 if (list2.size() == 0) {
-                    j38Var.setSubtitle(j38Var.e(pf6.M0(2131753507, null)));
+                    i38Var.setSubtitle(i38Var.e(of6.M0(2131753507, null)));
                     break;
                 } else if (list2.size() <= 3) {
                     if (list2.size() == 1) {
-                        j38Var.setSubtitle(j38Var.e(pf6.a0("BoostingFromAllCountries1", null, 2131753506, ((TLRPC.TL_help_country) list2.get(0)).default_name)));
+                        i38Var.setSubtitle(i38Var.e(of6.a0("BoostingFromAllCountries1", null, 2131753506, ((TLRPC.TL_help_country) list2.get(0)).default_name)));
                         break;
                     } else if (list2.size() == 2) {
-                        j38Var.setSubtitle(j38Var.e(pf6.a0("BoostingFromAllCountries2", null, 2131753505, ((TLRPC.TL_help_country) list2.get(0)).default_name, ((TLRPC.TL_help_country) list2.get(1)).default_name)));
+                        i38Var.setSubtitle(i38Var.e(of6.a0("BoostingFromAllCountries2", null, 2131753505, ((TLRPC.TL_help_country) list2.get(0)).default_name, ((TLRPC.TL_help_country) list2.get(1)).default_name)));
                         break;
                     } else {
-                        j38Var.setSubtitle(j38Var.e(pf6.a0("BoostingFromAllCountries3", null, 2131753504, ((TLRPC.TL_help_country) list2.get(0)).default_name, ((TLRPC.TL_help_country) list2.get(1)).default_name, ((TLRPC.TL_help_country) list2.get(2)).default_name)));
+                        i38Var.setSubtitle(i38Var.e(of6.a0("BoostingFromAllCountries3", null, 2131753504, ((TLRPC.TL_help_country) list2.get(0)).default_name, ((TLRPC.TL_help_country) list2.get(1)).default_name, ((TLRPC.TL_help_country) list2.get(2)).default_name)));
                         break;
                     }
                 } else {
-                    j38Var.setSubtitle(j38Var.e(pf6.G(list2.size(), "BoostingFromCountriesCount", new Object[0])));
+                    i38Var.setSubtitle(i38Var.e(of6.G(list2.size(), "BoostingFromCountriesCount", new Object[0])));
                     break;
                 }
             case 12:
@@ -235,30 +235,30 @@ public final class hn0 extends la {
                 eu3Var.w = tLObject;
                 cg0 cg0Var3 = eu3Var.d;
                 if (i6 >= 12) {
-                    cg0Var3.k(pf6.G(1, "Years", new Object[0]));
+                    cg0Var3.k(of6.G(1, "Years", new Object[0]));
                 } else {
-                    cg0Var3.k(pf6.G(i6, "Months", new Object[0]));
+                    cg0Var3.k(of6.G(i6, "Months", new Object[0]));
                 }
                 StringBuilder sb = new StringBuilder();
                 sb.append(aj0.h().e(i7 > 0 ? j / i7 : j, charSequence.toString()));
                 sb.append(" x ");
                 sb.append(i7);
                 eu3Var.setSubtitle(sb.toString());
-                ura uraVar2 = eu3Var.s;
+                tra traVar2 = eu3Var.s;
                 aj0 h = aj0.h();
                 if (i7 <= 0) {
                     j = 0;
                 }
-                uraVar2.l(h.e(j, charSequence.toString()), false);
+                traVar2.l(h.e(j, charSequence.toString()), false);
                 eu3Var.setDivider(z5);
                 eu3Var.f.a(z6, false);
                 break;
             case 13:
-                qkb qkbVar = (qkb) view;
-                qkbVar.setText(gn0Var.c);
+                pkb pkbVar = (pkb) view;
+                pkbVar.setText(gn0Var.c);
                 int i8 = gn0Var.i;
-                un unVar = qkbVar.r;
-                String G = i8 > 0 ? pf6.G(i8, "BoostingBoostsCountTitle", Integer.valueOf(i8)) : "";
+                un unVar = pkbVar.r;
+                String G = i8 > 0 ? of6.G(i8, "BoostingBoostsCountTitle", Integer.valueOf(i8)) : "";
                 unVar.a();
                 unVar.c(G, true, true);
                 break;
@@ -266,12 +266,12 @@ public final class hn0 extends la {
                 ((no0) view).setGiveaway((TL_stories.PrepaidGiveaway) gn0Var.f);
                 break;
             case 15:
-                kmb kmbVar = (kmb) view;
+                jmb jmbVar = (jmb) view;
                 CharSequence charSequence2 = gn0Var.c;
                 boolean z7 = gn0Var.b;
                 boolean z8 = gn0Var.g;
-                kmbVar.L = gn0Var.l;
-                kmbVar.f(charSequence2, z7, z8);
+                jmbVar.L = gn0Var.l;
+                jmbVar.f(charSequence2, z7, z8);
                 break;
             case 16:
                 a64 a64Var = (a64) view;
@@ -279,131 +279,131 @@ public final class hn0 extends la {
                 a64Var.setAfterTextChangedListener(this.s);
                 break;
             case 17:
-                u0b u0bVar = (u0b) view;
+                t0b t0bVar = (t0b) view;
                 TLObject tLObject2 = gn0Var.m;
                 TL_stars.TL_starsGiveawayOption tL_starsGiveawayOption = tLObject2 != null ? (TL_stars.TL_starsGiveawayOption) tLObject2 : null;
                 int i9 = gn0Var.i;
                 long j2 = gn0Var.h;
                 boolean z9 = gn0Var.b;
-                TextView textView = u0bVar.f;
-                un unVar2 = u0bVar.e;
-                boolean z10 = u0bVar.r == tL_starsGiveawayOption;
-                u0bVar.a.a(z9, z10);
-                u0bVar.r = tL_starsGiveawayOption;
+                TextView textView = t0bVar.f;
+                un unVar2 = t0bVar.e;
+                boolean z10 = t0bVar.r == tL_starsGiveawayOption;
+                t0bVar.a.a(z9, z10);
+                t0bVar.r = tL_starsGiveawayOption;
                 if (z10) {
                     unVar2.a();
                 }
-                un unVar3 = u0bVar.d;
+                un unVar3 = t0bVar.d;
                 if (tL_starsGiveawayOption == null) {
-                    unVar3.c(u0bVar.h, false, true);
-                    unVar2.c(u0bVar.n, z10, true);
+                    unVar3.c(t0bVar.h, false, true);
+                    unVar2.c(t0bVar.n, z10, true);
                     textView.setText("");
                 } else {
-                    unVar3.c(pf6.H(' ', "GiveawayStars", (int) tL_starsGiveawayOption.stars), false, true);
-                    unVar2.c(pf6.H(',', "BoostingStarOptionPerUser", (int) j2), z10, true);
+                    unVar3.c(of6.H(' ', "GiveawayStars", (int) tL_starsGiveawayOption.stars), false, true);
+                    unVar2.c(of6.H(',', "BoostingStarOptionPerUser", (int) j2), z10, true);
                     textView.setText(aj0.h().e(tL_starsGiveawayOption.amount, tL_starsGiveawayOption.currency));
                 }
                 int i10 = i9 + 1;
-                u0bVar.s = i10;
+                t0bVar.s = i10;
                 if (!z10) {
-                    u0bVar.w.e(true, i10);
+                    t0bVar.w.e(true, i10);
                 }
-                u0bVar.invalidate();
+                t0bVar.invalidate();
                 break;
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         View view;
         Context context = viewGroup.getContext();
-        stb stbVar = this.d;
+        rtb rtbVar = this.d;
         switch (i) {
             case 2:
-                view = new mo0(context, stbVar);
+                view = new mo0(context, rtbVar);
                 break;
             case 3:
                 view = new View(context);
                 break;
             case 4:
-                int i2 = xtb.a7;
-                View fiaVar = new fia(context, xtb.v0(i2, stbVar), 0);
-                vub.h(i2, stbVar, fiaVar);
-                view = fiaVar;
+                int i2 = wtb.a7;
+                View eiaVar = new eia(context, wtb.v0(i2, rtbVar), 0);
+                uub.h(i2, rtbVar, eiaVar);
+                view = eiaVar;
                 break;
             case 5:
-                view = new wsa(context, stbVar);
+                view = new vsa(context, rtbVar);
                 break;
             case 6:
-                View gj5Var = new gj5(context, xtb.L6, 21, 15, 3, false, false, this.d);
-                vub.h(xtb.h5, stbVar, gj5Var);
-                view = gj5Var;
+                View fj5Var = new fj5(context, wtb.L6, 21, 15, 3, false, false, this.d);
+                uub.h(wtb.h5, rtbVar, fj5Var);
+                view = fj5Var;
                 break;
             case 7:
-                view = new frb(context, stbVar);
+                view = new erb(context, rtbVar);
                 break;
             case 8:
-                view = new oa(context, stbVar);
+                view = new oa(context, rtbVar);
                 break;
             case 9:
-                view = new x92(context, stbVar);
+                view = new x92(context, rtbVar);
                 break;
             case 10:
-                view = new db3(context, stbVar);
+                view = new db3(context, rtbVar);
                 break;
             case 11:
-                j38 j38Var = new j38(context, stbVar);
-                j38Var.c.setVisibility(8);
-                view = j38Var;
+                i38 i38Var = new i38(context, rtbVar);
+                i38Var.c.setVisibility(8);
+                view = i38Var;
                 break;
             case 12:
-                view = new eu3(context, stbVar);
+                view = new eu3(context, rtbVar);
                 break;
             case 13:
-                View qkbVar = new qkb(context, stbVar);
-                vub.h(xtb.h5, stbVar, qkbVar);
-                view = qkbVar;
+                View pkbVar = new pkb(context, rtbVar);
+                uub.h(wtb.h5, rtbVar, pkbVar);
+                view = pkbVar;
                 break;
             case 14:
-                view = new no0(context, stbVar);
+                view = new no0(context, rtbVar);
                 break;
             case 15:
-                kmb kmbVar = new kmb(context, stbVar);
-                kmbVar.setHeight(50);
-                view = kmbVar;
+                jmb jmbVar = new jmb(context, rtbVar);
+                jmbVar.setHeight(50);
+                view = jmbVar;
                 break;
             case 16:
-                view = new a64(context, stbVar);
+                view = new a64(context, rtbVar);
                 break;
             case 17:
-                view = new u0b(context, stbVar);
+                view = new t0b(context, rtbVar);
                 break;
             case 18:
-                p4b p4bVar = new p4b(context);
-                String M0 = pf6.M0(2131747550, null);
-                boolean z = p4bVar.c == -1;
-                p4bVar.c = -1;
-                un unVar = p4bVar.a;
+                o4b o4bVar = new o4b(context);
+                String M0 = of6.M0(2131747550, null);
+                boolean z = o4bVar.c == -1;
+                o4bVar.c = -1;
+                un unVar = o4bVar.a;
                 unVar.c(M0, z, true);
-                int i3 = xtb.o6;
-                xtb.u0(i3);
-                vub.U(unVar, i3, null);
+                int i3 = wtb.o6;
+                wtb.u0(i3);
+                uub.U(unVar, i3, null);
                 PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
-                ImageView imageView = p4bVar.b;
-                vub.s(imageView, i3, null, mode);
+                ImageView imageView = o4bVar.b;
+                uub.s(imageView, i3, null, mode);
                 if (z) {
                     imageView.animate().rotation(0.0f).setDuration(340L).setInterpolator(j63.h);
                 } else {
                     imageView.setRotation(0.0f);
                 }
-                p4bVar.d = false;
-                p4bVar.setWillNotDraw(true);
-                view = p4bVar;
+                o4bVar.d = false;
+                o4bVar.setWillNotDraw(true);
+                view = o4bVar;
                 break;
             default:
-                view = new fj5(context, stbVar);
+                view = new ej5(context, rtbVar);
                 break;
         }
-        return ny6.h(view, view, -1, -2);
+        return my6.h(view, view, -1, -2);
     }
 }

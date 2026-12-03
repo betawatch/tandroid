@@ -1,47 +1,46 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nze extends lde {
-    private static final nze zzb;
-    private int zzd;
-    private jee zze = xle.e;
-    private String zzf = "";
-    private boolean zzg;
+public abstract class nze {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        nze nzeVar = new nze();
-        zzb = nzeVar;
-        lde.k(nze.class, nzeVar);
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw m0f.b();
+            }
+            if (length > Integer.MAX_VALUE) {
+                throw m0f.a();
+            }
+        } catch (m0f e) {
+            throw new IllegalArgumentException(e);
+        }
     }
 
-    public static /* synthetic */ void n(nze nzeVar, boolean z) {
-        nzeVar.zzd |= 2;
-        nzeVar.zzg = z;
+    public static int a(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 
-    public static nze o() {
-        return zzb;
-    }
-
-    @Override // lde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static uye b(Object obj, Object obj2) {
+        uye uyeVar = (uye) ((xoe) obj);
+        qye qyeVar = (qye) uyeVar.d(5);
+        qyeVar.a(uyeVar);
+        xoe xoeVar = (xoe) obj2;
+        if (qyeVar.a.getClass().isInstance(xoeVar)) {
+            qyeVar.a((uye) xoeVar);
+            return qyeVar.e();
         }
-        if (i2 == 2) {
-            return new dme(zzb, "\u0004\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u001b\u0002ဈ\u0000\u0003ဇ\u0001", new Object[]{"zzd", "zze", dze.class, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new nze();
-        }
-        if (i2 == 4) {
-            return new nye(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        nf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
     }
 }

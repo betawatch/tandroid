@@ -1,81 +1,49 @@
 // default package
 
+import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.view.View;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ne8 extends FrameLayout {
-    public le8[] a;
-    public bs6[] b;
-    public int c;
-    public me8 d;
-    public Paint e;
+    private Path a;
+    public final float[] b;
+    public final RectF c;
+    public final Paint d;
 
-    public final void a(int i, bs6 bs6Var) {
-        this.b[i] = bs6Var;
-        le8[] le8VarArr = this.a;
-        if (bs6Var == null) {
-            le8VarArr[i].setVisibility(4);
-            return;
-        }
-        ls6 ls6Var = bs6Var.d;
-        le8 le8Var = le8VarArr[i];
-        af0 af0Var = le8Var.a;
-        af0Var.r();
-        if (ls6Var == null || ls6Var.I == null) {
-            af0Var.setImageDrawable(xtb.R4);
-        } else {
-            af0Var.s(ls6Var.J, ls6Var.K, true);
-            boolean z = ls6Var.b;
-            int i2 = ls6Var.C;
-            if (z) {
-                StringBuilder m = dn9.m(i2, "vthumb://", ":");
-                m.append(ls6Var.I);
-                af0Var.p(m.toString(), null, xtb.R4);
-            } else {
-                StringBuilder m2 = dn9.m(i2, "thumb://", ":");
-                m2.append(ls6Var.I);
-                af0Var.p(m2.toString(), null, xtb.R4);
-            }
-        }
-        le8Var.b.setText(bs6Var.c);
-        le8Var.c.setText(String.format("%d", Integer.valueOf(bs6Var.e.size())));
+    public ne8(Context context) {
+        super(context);
+        this.a = new Path();
+        this.b = new float[8];
+        this.c = new RectF();
+        this.d = new Paint(1);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        View[] viewArr = this.a;
-        int M = ol.P1() ? ((ol.M(490.0f) - ol.M(12.0f)) - (ol.M(4.0f) * (this.c - 1))) / this.c : ((ol.q.x - ol.M(12.0f)) - (ol.M(4.0f) * (this.c - 1))) / this.c;
-        for (int i3 = 0; i3 < this.c; i3++) {
-            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) viewArr[i3].getLayoutParams();
-            layoutParams.topMargin = ol.M(4.0f);
-            layoutParams.leftMargin = (ol.M(4.0f) + M) * i3;
-            layoutParams.width = M;
-            layoutParams.height = M;
-            layoutParams.gravity = 51;
-            viewArr[i3].setLayoutParams(layoutParams);
-        }
-        super.onMeasure(i, op8.E(4.0f, M, TLObject.FLAG_30));
-    }
-
-    public void setAlbumsCount(int i) {
-        int i2 = 0;
-        while (true) {
-            le8[] le8VarArr = this.a;
-            if (i2 >= le8VarArr.length) {
-                this.c = i;
-                return;
-            } else {
-                le8VarArr[i2].setVisibility(i2 < i ? 0 : 4);
-                i2++;
-            }
-        }
-    }
-
-    public void setDelegate(me8 me8Var) {
-        this.d = me8Var;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        float measuredWidth = getMeasuredWidth();
+        float measuredHeight = getMeasuredHeight();
+        RectF rectF = this.c;
+        rectF.set(0.0f, 0.0f, measuredWidth, measuredHeight);
+        float[] fArr = this.b;
+        fArr[3] = 0.0f;
+        fArr[2] = 0.0f;
+        fArr[1] = 0.0f;
+        fArr[0] = 0.0f;
+        float M = ol.M(4.0f);
+        fArr[7] = M;
+        fArr[6] = M;
+        fArr[5] = M;
+        fArr[4] = M;
+        this.a.reset();
+        this.a.addRoundRect(rectF, fArr, Path.Direction.CW);
+        this.a.close();
+        Paint paint = this.d;
+        paint.setColor(2130706432);
+        canvas.drawPath(this.a, paint);
     }
 }

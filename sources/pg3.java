@@ -1,22 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class pg3 {
-    public final t59 a;
+    public final s59 a;
     public final byte b;
     public final byte c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public pg3(t59 t59Var, int i, int i2) {
-        x2f.a(t59Var, "Null dependency anInterface.");
-        this.a = t59Var;
+    public pg3(s59 s59Var, int i, int i2) {
+        w2f.a(s59Var, "Null dependency anInterface.");
+        this.a = s59Var;
         this.b = i;
         this.c = i2;
     }
 
-    public static pg3 a(t59 t59Var) {
-        return new pg3(t59Var, 1, 0);
+    public static pg3 a(s59 s59Var) {
+        return new pg3(s59Var, 1, 0);
     }
 
     public static pg3 b(Class cls) {
@@ -50,7 +50,7 @@ public final class pg3 {
             str = "provider";
         } else {
             if (b2 != 2) {
-                b37.c(dn9.k(b2, "Unsupported injection: "));
+                a37.c(cn9.k(b2, "Unsupported injection: "));
                 return null;
             }
             str = "deferred";
@@ -59,6 +59,6 @@ public final class pg3 {
     }
 
     public pg3(int i, int i2, Class cls) {
-        this(t59.a(cls), i, i2);
+        this(s59.a(cls), i, i2);
     }
 }

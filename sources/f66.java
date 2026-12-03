@@ -1,32 +1,73 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class f66 implements f29 {
-    public static final Object c = new Object();
-    public volatile Object a = c;
-    public volatile f29 b;
+import java.util.logging.Logger;
 
-    public f66(f29 f29Var) {
-        this.b = f29Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class f66 {
+    public final Object a;
+    public final Object b;
+    public volatile Object c;
+
+    public f66(Class cls, byte b) {
+        switch (b) {
+            case 3:
+                this.b = new ra1();
+                this.a = cls.getName();
+                break;
+            default:
+                this.b = new Object();
+                this.a = cls.getName();
+                break;
+        }
     }
 
-    @Override // f29
-    public final Object get() {
-        Object obj;
-        Object obj2 = this.a;
-        Object obj3 = c;
-        if (obj2 != obj3) {
-            return obj2;
+    public final Logger a() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
         }
-        synchronized (this) {
-            obj = this.a;
-            if (obj == obj3) {
-                obj = this.b.get();
-                this.a = obj;
-                this.b = null;
+        synchronized (this.b) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
             }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
         }
-        return obj;
+    }
+
+    public final synchronized int[] b() {
+        if (((int[]) this.c) == null) {
+            this.c = ((ds8) this.a).b(this);
+        }
+        return (int[]) this.c;
+    }
+
+    public final Logger c() {
+        Logger logger = (Logger) this.c;
+        if (logger != null) {
+            return logger;
+        }
+        synchronized (((ra1) this.b)) {
+            Logger logger2 = (Logger) this.c;
+            if (logger2 != null) {
+                return logger2;
+            }
+            Logger logger3 = Logger.getLogger((String) this.a);
+            this.c = logger3;
+            return logger3;
+        }
+    }
+
+    public f66(String str, fw8 fw8Var, lu4 lu4Var, rz2 rz2Var) {
+        this.a = str;
+        this.b = new Object();
+    }
+
+    public f66(int[] iArr, ds8 ds8Var) {
+        this.b = iArr;
+        this.a = ds8Var;
     }
 }

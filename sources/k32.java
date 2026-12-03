@@ -11,9 +11,9 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBoxBase;
 import org.telegram.utils.code.highlight.PrismaHighlighter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k32 implements pra, qra, wx4, vw4, md, kic, e93, pic, ks2 {
+public final /* synthetic */ class k32 implements ora, pra, vx4, uw4, md, jic, e93, oic, ks2 {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ k32(byte b) {
@@ -58,13 +58,13 @@ public final /* synthetic */ class k32 implements pra, qra, wx4, vw4, md, kic, e
         throw new IllegalArgumentException(str + obj + obj2 + obj3);
     }
 
-    @Override // vw4
-    public final boolean c(ls6 ls6Var) {
+    @Override // uw4
+    public final boolean c(ks6 ks6Var) {
         switch (this.a) {
             case 5:
                 return false;
             default:
-                return ChatAttachAlertPhotoLayout.L1.containsValue(ls6Var);
+                return ChatAttachAlertPhotoLayout.L1.containsValue(ks6Var);
         }
     }
 
@@ -73,7 +73,7 @@ public final /* synthetic */ class k32 implements pra, qra, wx4, vw4, md, kic, e
         return new wx(a.b);
     }
 
-    @Override // qra
+    @Override // pra
     public final void d(Object obj, float f) {
         switch (this.a) {
             case 1:
@@ -117,8 +117,8 @@ public final /* synthetic */ class k32 implements pra, qra, wx4, vw4, md, kic, e
         }
     }
 
-    @Override // pic
-    public final Boolean e(cec cecVar, View view, Integer num, Float f, Float f2) {
+    @Override // oic
+    public final Boolean e(bec becVar, View view, Integer num, Float f, Float f2) {
         byte b = this.a;
         return Boolean.FALSE;
     }
@@ -128,13 +128,13 @@ public final /* synthetic */ class k32 implements pra, qra, wx4, vw4, md, kic, e
         return componentRegistrar.getComponents();
     }
 
-    @Override // kic
+    @Override // jic
     public final Object g(Integer num, Object obj) {
         Integer num2 = (Integer) obj;
-        return num.intValue() == 0 ? pf6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
+        return num.intValue() == 0 ? of6.H(',', "Stars", num2.intValue()) : String.valueOf(num2);
     }
 
-    @Override // pra
+    @Override // ora
     public final float get(Object obj) {
         switch (this.a) {
             case 0:
@@ -152,11 +152,11 @@ public final /* synthetic */ class k32 implements pra, qra, wx4, vw4, md, kic, e
         }
     }
 
-    @Override // wx4
+    @Override // vx4
     public final Object j(Object obj) {
         switch (this.a) {
             case 4:
-                rra rraVar = q32.c0;
+                qra qraVar = q32.c0;
                 return Boolean.FALSE;
             default:
                 return CheckBoxBase.I;

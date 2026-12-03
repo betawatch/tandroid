@@ -1,46 +1,44 @@
 // default package
 
+import android.view.DisplayCutout;
 import android.view.WindowInsets;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class w8d extends v8d {
-    public fu5 n;
-
-    public w8d(e9d e9dVar, WindowInsets windowInsets) {
-        super(e9dVar, windowInsets);
-        this.n = null;
+    public w8d(d9d d9dVar, WindowInsets windowInsets) {
+        super(d9dVar, windowInsets);
     }
 
-    @Override // b9d
-    public e9d b() {
-        return e9d.h(null, this.c.consumeStableInsets());
+    @Override // a9d
+    public d9d a() {
+        return d9d.h(null, this.c.consumeDisplayCutout());
     }
 
-    @Override // b9d
-    public e9d c() {
-        return e9d.h(null, this.c.consumeSystemWindowInsets());
-    }
-
-    @Override // b9d
-    public final fu5 i() {
-        fu5 fu5Var = this.n;
-        if (fu5Var != null) {
-            return fu5Var;
+    @Override // a9d
+    public dr3 e() {
+        DisplayCutout displayCutout = this.c.getDisplayCutout();
+        if (displayCutout == null) {
+            return null;
         }
-        WindowInsets windowInsets = this.c;
-        fu5 b = fu5.b(windowInsets.getStableInsetLeft(), windowInsets.getStableInsetTop(), windowInsets.getStableInsetRight(), windowInsets.getStableInsetBottom());
-        this.n = b;
-        return b;
+        return new dr3(displayCutout);
     }
 
-    @Override // b9d
-    public boolean n() {
-        return this.c.isConsumed();
+    @Override // u8d, a9d
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof w8d)) {
+            return false;
+        }
+        w8d w8dVar = (w8d) obj;
+        return Objects.equals(this.c, w8dVar.c) && Objects.equals(this.g, w8dVar.g) && u8d.B(this.h, w8dVar.h);
     }
 
-    @Override // b9d
-    public void s(fu5 fu5Var) {
-        this.n = fu5Var;
+    @Override // a9d
+    public int hashCode() {
+        return this.c.hashCode();
     }
 }

@@ -1,47 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class lta implements yj7 {
-    public final float a;
-    public final short b;
+import android.content.Context;
+import android.util.DisplayMetrics;
+import android.view.View;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public lta(float f, int i) {
-        this.a = f;
-        this.b = i;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class lta extends v86 {
+    public final /* synthetic */ twc r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public lta(twc twcVar, Context context) {
+        super(context);
+        this.r = twcVar;
     }
 
-    @Override // yj7
-    public final dr4 a() {
-        return null;
-    }
-
-    @Override // yj7
-    public final byte[] c() {
-        return null;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // v86, kd9
+    public final void g(View view, jd9 jd9Var) {
+        wa waVar = this.r.a;
+        if (waVar != null) {
+            zc9 layoutManager = waVar.getLayoutManager();
+            layoutManager.getClass();
+            int[] iArr = {0, zc9.y(view) - layoutManager.E()};
+            int i = iArr[0];
+            int i2 = iArr[1];
+            int m = m(Math.max(Math.abs(i), Math.abs(i2)));
+            if (m > 0) {
+                jd9Var.b(i, i2, m, this.j);
+            }
         }
-        if (obj == null || lta.class != obj.getClass()) {
-            return false;
-        }
-        lta ltaVar = (lta) obj;
-        return this.a == ltaVar.a && this.b == ltaVar.b;
     }
 
-    public final int hashCode() {
-        return ((Float.valueOf(this.a).hashCode() + 527) * 31) + this.b;
-    }
-
-    public final String toString() {
-        return "smta: captureFrameRate=" + this.a + ", svcTemporalLayerCount=" + ((int) this.b);
-    }
-
-    @Override // yj7
-    public final void b(ix6 ix6Var) {
+    @Override // v86
+    public final float l(DisplayMetrics displayMetrics) {
+        return 100.0f / displayMetrics.densityDpi;
     }
 }

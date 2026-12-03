@@ -15,9 +15,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class tx0 extends psa implements cz0 {
+public final class tx0 extends osa implements cz0 {
     public final Paint q0;
     public boolean r0;
     public final RectF s0;
@@ -36,35 +36,35 @@ public final class tx0 extends psa implements cz0 {
         this.t0 = new Path();
     }
 
-    @Override // psa, ptb
+    @Override // osa, otb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.d6));
-        hashSet.add(Integer.valueOf(xtb.a7));
-        hashSet.add(Integer.valueOf(xtb.G6));
-        hashSet.add(Integer.valueOf(xtb.u8));
-        hashSet.add(Integer.valueOf(xtb.G8));
-        hashSet.add(Integer.valueOf(xtb.E8));
-        hashSet.add(Integer.valueOf(xtb.F8));
-        hashSet.add(Integer.valueOf(xtb.I5));
+        hashSet.add(Integer.valueOf(wtb.d6));
+        hashSet.add(Integer.valueOf(wtb.a7));
+        hashSet.add(Integer.valueOf(wtb.G6));
+        hashSet.add(Integer.valueOf(wtb.u8));
+        hashSet.add(Integer.valueOf(wtb.G8));
+        hashSet.add(Integer.valueOf(wtb.E8));
+        hashSet.add(Integer.valueOf(wtb.F8));
+        hashSet.add(Integer.valueOf(wtb.I5));
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // osa, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         boolean z;
         Paint paint;
         ux0 ux0Var = this.u0;
-        e48 e48Var = ux0Var.u0;
+        d48 d48Var = ux0Var.u0;
         Rect rect = ux0Var.n;
         Rect rect2 = ux0Var.h;
         if (this.r0) {
             return;
         }
-        int visibility = e48Var.getVisibility();
+        int visibility = d48Var.getVisibility();
         Paint paint2 = this.q0;
         if (visibility != 0) {
             float f = ux0Var.h0;
             if (f < 1.0f && f > 0.0f) {
-                paint2.setColor(xtb.p1(ux0Var.S0, ux0Var.T));
+                paint2.setColor(wtb.p1(ux0Var.S0, ux0Var.T));
                 int i = rect2.left;
                 if (i > 0) {
                     canvas.drawRect(0.0f, 0.0f, i, getHeight(), paint2);
@@ -96,8 +96,8 @@ public final class tx0 extends psa implements cz0 {
         if (z) {
             canvas.restore();
         }
-        if (e48Var.getVisibility() != 0) {
-            paint2.setColor(xtb.p1(ux0Var.S0, ux0Var.T));
+        if (d48Var.getVisibility() != 0) {
+            paint2.setColor(wtb.p1(ux0Var.S0, ux0Var.T));
             int i2 = rect2.left;
             if (i2 > 0) {
                 paint = paint2;
@@ -115,7 +115,7 @@ public final class tx0 extends psa implements cz0 {
                 canvas.drawRect(0.0f, height - (f2 * ((qx0Var == null || qx0Var.getTotalHeight() <= 0) ? 1.0f - ux0Var.h0 : 1.0f)), getWidth(), getHeight(), paint);
             }
             if (rect2.right > 0) {
-                canvas.drawRect(ny6.B(1.0f, ux0Var.h0, rect2.right, getWidth()), 0.0f, getWidth(), getHeight(), paint);
+                canvas.drawRect(my6.B(1.0f, ux0Var.h0, rect2.right, getWidth()), 0.0f, getWidth(), getHeight(), paint);
             }
         }
     }
@@ -193,13 +193,13 @@ public final class tx0 extends psa implements cz0 {
         return rectF;
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // osa, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         setTag(R.id.bulletin_delegate_tag, new nz((byte) 2));
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // osa, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         super.onDetachedFromWindow();
         setTag(R.id.bulletin_delegate_tag, null);
@@ -228,7 +228,7 @@ public final class tx0 extends psa implements cz0 {
                 canvas2 = canvas;
             }
             if (!ux0Var.X) {
-                int v0 = xtb.v0(xtb.d6, ux0Var.G);
+                int v0 = wtb.v0(wtb.d6, ux0Var.G);
                 paint2.setColor(v0);
                 ux0Var.E.setFlickerViewColor(v0);
                 ow owVar = ux0Var.Z0;
@@ -278,14 +278,14 @@ public final class tx0 extends psa implements cz0 {
         }
     }
 
-    @Override // psa, ptb
+    @Override // osa, otb
     public final void updateColors() {
         int v0;
         ux0 ux0Var = this.u0;
         Paint paint = ux0Var.R;
         tx0 tx0Var = ux0Var.f;
         rx0 rx0Var = ux0Var.Y;
-        stb stbVar = ux0Var.G;
+        rtb rtbVar = ux0Var.G;
         if (rx0Var == null || tx0Var == null) {
             return;
         }
@@ -296,9 +296,9 @@ public final class tx0 extends psa implements cz0 {
             if (!ux0Var.W) {
                 int i = ux0Var.w0;
                 if (i < 0) {
-                    i = xtb.d6;
+                    i = wtb.d6;
                 }
-                int v02 = xtb.v0(i, stbVar);
+                int v02 = wtb.v0(i, rtbVar);
                 int i2 = ux0Var.S;
                 if (v02 != i2) {
                     ux0Var.S = v02;
@@ -307,18 +307,18 @@ public final class tx0 extends psa implements cz0 {
                     }
                 }
             }
-            if (ux0Var.J0 && ux0Var.n0 != null && (v0 = xtb.v0(xtb.a7, stbVar)) != ux0Var.T) {
+            if (ux0Var.J0 && ux0Var.n0 != null && (v0 = wtb.v0(wtb.a7, rtbVar)) != ux0Var.T) {
                 ux0Var.D(v0, false);
                 ux0Var.J0 = true;
             }
             if (ux0Var.a == ux0Var.b) {
-                int w0 = xtb.w0(null, xtb.zj, false);
+                int w0 = wtb.w0(null, wtb.zj, false);
                 ux0Var.b = w0;
                 ux0Var.a = w0;
             }
             int color = paint.getColor();
             if (!ux0Var.W) {
-                color = (((((((((((color * 31) + xtb.v0(xtb.G6, stbVar)) * 31) + xtb.v0(xtb.u8, stbVar)) * 31) + xtb.v0(xtb.G8, stbVar)) * 31) + xtb.v0(xtb.E8, stbVar)) * 31) + xtb.v0(xtb.F8, stbVar)) * 31) + xtb.v0(xtb.I5, stbVar);
+                color = (((((((((((color * 31) + wtb.v0(wtb.G6, rtbVar)) * 31) + wtb.v0(wtb.u8, rtbVar)) * 31) + wtb.v0(wtb.G8, rtbVar)) * 31) + wtb.v0(wtb.E8, rtbVar)) * 31) + wtb.v0(wtb.F8, rtbVar)) * 31) + wtb.v0(wtb.I5, rtbVar);
             }
             if (!ux0Var.K0 || color != ux0Var.L0) {
                 ux0Var.K0 = true;
@@ -328,7 +328,7 @@ public final class tx0 extends psa implements cz0 {
             ux0Var.J();
             tx0Var.invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

@@ -1,76 +1,42 @@
 // default package
 
-import android.content.Context;
-import android.content.Intent;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.ResolveInfo;
-import android.util.Log;
-import java.util.List;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hsf {
-    public final Context a;
-    public int b;
-    public byte c = 0;
-
-    public hsf(Context context) {
-        this.a = context;
+public final class hsf extends m35 {
+    @Override // fh0
+    public final /* synthetic */ IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService");
+        return queryLocalInterface instanceof tne ? (tne) queryLocalInterface : new tne(iBinder);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0049, code lost:
-    
-        if (r0.isEmpty() == false) goto L23;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final synchronized int a() {
-        byte b = this.c;
-        if (b != 0) {
-            return b;
-        }
-        Context context = this.a;
-        PackageManager packageManager = context.getPackageManager();
-        if (aad.a(context).a.getPackageManager().checkPermission("com.google.android.c2dm.permission.SEND", "com.google.android.gms") == -1) {
-            Log.e("Metadata", "Google Play services missing or without correct permission.");
-            return 0;
-        }
-        if (!o2f.a()) {
-            Intent intent = new Intent("com.google.android.c2dm.intent.REGISTER");
-            intent.setPackage("com.google.android.gms");
-            List<ResolveInfo> queryIntentServices = packageManager.queryIntentServices(intent, 0);
-            if (queryIntentServices != null) {
-            }
-        }
-        Intent intent2 = new Intent("com.google.iid.TOKEN_REQUEST");
-        intent2.setPackage("com.google.android.gms");
-        List<ResolveInfo> queryBroadcastReceivers = packageManager.queryBroadcastReceivers(intent2, 0);
-        if (queryBroadcastReceivers != null && !queryBroadcastReceivers.isEmpty()) {
-            r2 = 2;
-            this.c = r2;
-            return r2;
-        }
-        Log.w("Metadata", "Failed to resolve IID implementation package, falling back");
-        r2 = true == o2f.a() ? (byte) 2 : (byte) 1;
-        this.c = r2;
-        return r2;
+    @Override // fh0
+    public final ab4[] f() {
+        return rpd.b;
     }
 
-    public final synchronized int b() {
-        PackageInfo packageInfo;
-        if (this.b == 0) {
-            try {
-                packageInfo = aad.a(this.a).c(0, "com.google.android.gms");
-            } catch (PackageManager.NameNotFoundException e) {
-                Log.w("Metadata", "Failed to find package ".concat(e.toString()));
-                packageInfo = null;
-            }
-            if (packageInfo != null) {
-                this.b = packageInfo.versionCode;
-            }
-        }
-        return this.b;
+    @Override // fh0
+    public final int i() {
+        return 12451000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverApiService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START";
+    }
+
+    @Override // fh0
+    public final boolean x() {
+        return true;
     }
 }

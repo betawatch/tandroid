@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class k24 {
     public final int a;
@@ -8,13 +8,13 @@ public final class k24 {
     public final long c;
     public boolean e;
     public final /* synthetic */ byte g;
-    public final /* synthetic */ as7 h;
+    public final /* synthetic */ zr7 h;
     public boolean d = false;
     public long f = -1;
 
-    public k24(as7 as7Var, int i, long j, long j2, byte b) {
+    public k24(zr7 zr7Var, int i, long j, long j2, byte b) {
         this.g = b;
-        this.h = as7Var;
+        this.h = zr7Var;
         this.a = i;
         this.b = j;
         this.c = j2;
@@ -23,10 +23,10 @@ public final class k24 {
     public final void a() {
         boolean z;
         byte b = this.g;
-        as7 as7Var = this.h;
+        zr7 zr7Var = this.h;
         switch (b) {
             case 0:
-                r44 r44Var = (r44) as7Var;
+                r44 r44Var = (r44) zr7Var;
                 if (r44Var.u1 == null || r44Var.getVisibility() != 0 || !r44Var.L0) {
                     z = false;
                     break;
@@ -36,7 +36,7 @@ public final class k24 {
                 }
                 break;
             default:
-                z = ((p57) as7Var).N();
+                z = ((o57) zr7Var).N();
                 break;
         }
         this.d = z;
@@ -44,7 +44,7 @@ public final class k24 {
             return;
         }
         if (this.e) {
-            zg7.s1(this.a).O4(2, 0, this.b, this.c, null);
+            yg7.s1(this.a).O4(2, 0, this.b, this.c, null);
         }
         this.f = -1L;
     }
@@ -56,7 +56,7 @@ public final class k24 {
             } else if (System.currentTimeMillis() - this.f > 2000) {
                 this.e = true;
                 this.f = System.currentTimeMillis();
-                zg7.s1(this.a).O4(10, 0, this.b, this.c, null);
+                yg7.s1(this.a).O4(10, 0, this.b, this.c, null);
             }
         }
     }

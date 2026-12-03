@@ -2,9 +2,9 @@
 
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class df1 implements fkb {
+public abstract class df1 implements ekb {
     public final ArrayDeque a = new ArrayDeque();
     public final ArrayDeque b;
     public final ArrayDeque c;
@@ -34,14 +34,14 @@ public abstract class df1 implements fkb {
         this.g = j;
     }
 
-    @Override // fkb
+    @Override // ekb
     public final void b(long j) {
         this.e = j;
     }
 
     @Override // mb3
     public final Object d() {
-        w2f.p(this.d == null);
+        v2f.p(this.d == null);
         ArrayDeque arrayDeque = this.a;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -53,9 +53,9 @@ public abstract class df1 implements fkb {
 
     @Override // mb3
     public final void e(Object obj) {
-        kkb kkbVar = (kkb) obj;
-        w2f.f(kkbVar == this.d);
-        bf1 bf1Var = (bf1) kkbVar;
+        jkb jkbVar = (jkb) obj;
+        v2f.f(jkbVar == this.d);
+        bf1 bf1Var = (bf1) jkbVar;
         if (!bf1Var.isEndOfStream()) {
             long j = bf1Var.e;
             if (j != Long.MIN_VALUE) {
@@ -89,7 +89,7 @@ public abstract class df1 implements fkb {
                 break;
             }
             bf1 bf1Var = (bf1) arrayDeque2.poll();
-            String str = hic.a;
+            String str = gic.a;
             bf1Var.clear();
             arrayDeque.add(bf1Var);
         }
@@ -105,7 +105,7 @@ public abstract class df1 implements fkb {
 
     @Override // mb3
     /* renamed from: h, reason: merged with bridge method [inline-methods] */
-    public lkb c() {
+    public kkb c() {
         ArrayDeque arrayDeque = this.b;
         if (arrayDeque.isEmpty()) {
             return null;
@@ -116,7 +116,7 @@ public abstract class df1 implements fkb {
                 return null;
             }
             bf1 bf1Var = (bf1) arrayDeque2.peek();
-            String str = hic.a;
+            String str = gic.a;
             if (bf1Var.e > this.e) {
                 return null;
             }
@@ -124,23 +124,23 @@ public abstract class df1 implements fkb {
             boolean isEndOfStream = bf1Var2.isEndOfStream();
             ArrayDeque arrayDeque3 = this.a;
             if (isEndOfStream) {
-                lkb lkbVar = (lkb) arrayDeque.pollFirst();
-                lkbVar.addFlag(4);
+                kkb kkbVar = (kkb) arrayDeque.pollFirst();
+                kkbVar.addFlag(4);
                 bf1Var2.clear();
                 arrayDeque3.add(bf1Var2);
-                return lkbVar;
+                return kkbVar;
             }
             g(bf1Var2);
             if (i()) {
                 ef1 f = f();
-                lkb lkbVar2 = (lkb) arrayDeque.pollFirst();
+                kkb kkbVar2 = (kkb) arrayDeque.pollFirst();
                 long j = bf1Var2.e;
-                lkbVar2.timeUs = j;
-                lkbVar2.a = f;
-                lkbVar2.b = j;
+                kkbVar2.timeUs = j;
+                kkbVar2.a = f;
+                kkbVar2.b = j;
                 bf1Var2.clear();
                 arrayDeque3.add(bf1Var2);
-                return lkbVar2;
+                return kkbVar2;
             }
             bf1Var2.clear();
             arrayDeque3.add(bf1Var2);

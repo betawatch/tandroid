@@ -15,9 +15,9 @@ import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.k;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class bw extends FrameLayout implements yrb, ptb {
+public final class bw extends FrameLayout implements xrb, otb {
     public final /* synthetic */ o E;
     public int a;
     public final k b;
@@ -50,7 +50,7 @@ public final class bw extends FrameLayout implements yrb, ptb {
         zv zvVar = new zv(this);
         this.c = zvVar;
         kVar.setAdapter(zvVar);
-        int w0 = xtb.w0(null, xtb.d6, false);
+        int w0 = wtb.w0(null, wtb.d6, false);
         this.a = w0;
         ol.x3(kVar, w0);
         addView(kVar);
@@ -60,12 +60,12 @@ public final class bw extends FrameLayout implements yrb, ptb {
         setWillNotDraw(false);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.d6));
+        hashSet.add(Integer.valueOf(wtb.d6));
     }
 
-    @Override // yrb
+    @Override // xrb
     public final void k(ArrayList arrayList) {
         nw nwVar = this.f;
         if (nwVar != null) {
@@ -132,7 +132,7 @@ public final class bw extends FrameLayout implements yrb, ptb {
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
         accessibilityNodeInfo.setEnabled(true);
-        StringBuilder sb = new StringBuilder(pf6.M0(2131754851, null));
+        StringBuilder sb = new StringBuilder(of6.M0(2131754851, null));
         if (this.f != null) {
             sb.append(", ");
             sb.append(this.f.d.getText());
@@ -179,7 +179,7 @@ public final class bw extends FrameLayout implements yrb, ptb {
             if (n != null) {
                 int height = bwVar.f.d.getHeight() + ol.M(4.0f);
                 bwVar.s = height;
-                M = dn9.w(4.0f, height, M);
+                M = cn9.w(4.0f, height, M);
                 nw nwVar = bwVar.f;
                 nwVar.s = i4;
                 nwVar.w = bwVar.r;
@@ -189,7 +189,7 @@ public final class bw extends FrameLayout implements yrb, ptb {
             TL_iv.pageBlockSlideshow pageblockslideshow2 = bwVar.e;
             TL_iv.RichText richText2 = pageblockslideshow2.caption.credit;
             if (bwVar.y.H) {
-                alignment = g6b.a();
+                alignment = f6b.a();
             }
             nw n2 = o.n(oVar, bwVar, null, richText2, M2, 0, pageblockslideshow2, alignment, 0, bwVar.y);
             bwVar.h = n2;
@@ -219,18 +219,18 @@ public final class bw extends FrameLayout implements yrb, ptb {
         return o.i(oVar, this.y, motionEvent, this, this.h, this.n, this.r + this.s) || super.onTouchEvent(motionEvent);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         k kVar = this.b;
         if (kVar != null) {
             try {
-                int w0 = xtb.w0(null, xtb.d6, false);
+                int w0 = wtb.w0(null, wtb.d6, false);
                 if (w0 != this.a) {
                     this.a = w0;
                     ol.x3(kVar, w0);
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
     }

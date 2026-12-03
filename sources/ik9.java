@@ -3,618 +3,473 @@
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.Layout;
-import android.text.SpannableStringBuilder;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
+import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.MotionEvent;
+import android.view.TextureView;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.io.File;
+import android.widget.FrameLayout;
+import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.IntSupplier;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.RadialProgress2;
+import org.telegram.tgnet.tl.TL_iv;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.webrtc.FrameDecryptor;
+import org.webrtc.FrameEncryptor;
+import org.webrtc.NativeLifecycleLock;
+import org.webrtc.RtpParameters;
+import org.webrtc.RtpReceiver;
+import org.webrtc.RtpSender;
+import org.webrtc.RtpTransceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class ik9 extends kk9 implements ptb, yrb, uk9, as7, ks3 {
-    public final int E;
-    public int F;
-    public final int G;
-    public final int H;
-    public boolean I;
-    public int J;
-    public int K;
-    public int L;
-    public StaticLayout M;
-    public StaticLayout N;
-    public String O;
-    public sn9 P;
-    public t87 Q;
-    public TLRPC.Document R;
-    public byte S;
-    public boolean T;
-    public boolean U;
-    public final tk9 V;
-    public boolean W;
-    public final int n;
-    public final stb r;
-    public final Paint s;
-    public final TextPaint w;
-    public final RadialProgress2 x;
-    public final c4a y;
+public final /* synthetic */ class ik9 implements xv3, vk9, nic, ll3, md, a4a, hr9, zg0, km0, hr5, NativeLifecycleLock.NativePointerRunnable, NativeLifecycleLock.NativePointerCallable, NativeLifecycleLock.NativeDisposer, bc9, cg9, ac9, dcb, fi2, mj7 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
 
-    public ik9(int i, stb stbVar, Context context) {
-        super(context);
-        this.s = new Paint(1);
-        this.w = new TextPaint(1);
-        this.F = ol.M(16.0f);
-        int M = ol.M(10.0f);
-        this.G = M;
-        int M2 = ol.M(44.0f);
-        this.H = M2;
-        this.n = i;
-        this.r = stbVar;
-        setWillNotDraw(false);
-        this.E = ms3.q(i).k();
-        RadialProgress2 radialProgress2 = new RadialProgress2(this, stbVar);
-        this.x = radialProgress2;
-        radialProgress2.setCircleRadius(ol.M(24.0f));
-        int i2 = this.F;
-        radialProgress2.p(i2, M, i2 + M2, M2 + M);
-        c4a c4aVar = new c4a(this);
-        this.y = c4aVar;
-        c4aVar.h = new yt8(this, (byte) 7);
-        setMinimumHeight(ol.M(66.0f));
-        tk9 tk9Var = new tk9(context, stbVar, new gw8(this, (byte) 6));
-        this.V = tk9Var;
-        addView(tk9Var.a, tye.e(-2, -2, 51));
-        updateColors();
+    public /* synthetic */ ik9(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
     }
 
-    private TLRPC.Document getDisplayDocument() {
-        n47 n47Var;
-        jl0 jl0Var = this.a;
-        if (jl0Var == null || (n47Var = jl0Var.g) == null) {
-            return null;
+    @Override // hr5
+    public final void E(ImageReceiver imageReceiver, boolean z, boolean z2, boolean z3) {
+        qw9 qw9Var = (qw9) this.b;
+        if (!z || z2) {
+            return;
         }
-        TLRPC.Document document = n47Var.h;
-        return document != null ? document : n47Var.i;
+        qw9Var.a();
     }
 
-    private int getIconForCurrentState() {
-        if (!l()) {
-            byte b = this.S;
-            if (b == 1) {
-                return 1;
-            }
-            if (b == 2) {
-                return 2;
-            }
-            if (b != 3) {
-                return 0;
-            }
-        }
-        return 3;
+    @Override // ll3
+    public final boolean F() {
+        byte b = this.a;
+        return false;
     }
 
-    @Override // ks3
-    public final void B(boolean z) {
-        o(true);
+    @Override // mj7
+    public final void a(String str) {
+        wbb storiesController;
+        toa toaVar = ((sla) this.b).d;
+        storiesController = toaVar.getStoriesController();
+        storiesController.q(toaVar.m1, str, new mla(toaVar, (byte) 1));
     }
 
-    @Override // ks3
-    public final void O(String str) {
-        this.x.o(true, 1.0f);
-        o(true);
-    }
-
-    @Override // uk9
-    public final boolean a(int i, int i2) {
-        return this.V.f(i, i2);
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.lg));
-    }
-
-    @Override // uk9
+    @Override // fi2
     public final void b() {
-        this.V.i();
+        bka bkaVar = (bka) this.b;
+        float progress = 1.0f - (bkaVar.d.getProgress() * 0.143f);
+        af0 af0Var = bkaVar.a;
+        af0Var.setScaleX(progress);
+        af0Var.setScaleY(progress);
+        bkaVar.invalidate();
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        t87 t87Var;
-        t87 t87Var2 = this.Q;
-        if (t87Var2 == null || i2 != this.n) {
+    @Override // bc9
+    public final boolean c(int i, View view) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 21:
+                k1a k1aVar = (k1a) obj;
+                ly0 ly0Var = k1aVar.c;
+                s87 E = ly0Var.E(i);
+                k1a k1aVar2 = (k1a) ly0Var.d;
+                if (E == null) {
+                    return false;
+                }
+                if (!k1aVar.J.x0()) {
+                    k1aVar.J.i();
+                    ly0Var.m(0, k1aVar2.r);
+                }
+                if (k1aVar.J.x0()) {
+                    k1aVar.J.s(E, view, 0);
+                    if (!k1aVar.J.x0()) {
+                        ly0Var.m(0, k1aVar2.r);
+                    }
+                    lj4 lj4Var = k1aVar.K;
+                    int e1 = E.e1();
+                    lj4Var.a = s87.B0(E.k);
+                    lj4Var.b = e1;
+                }
+                return true;
+            default:
+                return ((u7a) obj).U0(i, view);
+        }
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerCallable
+    public final Object call(long j) {
+        Boolean lambda$setParameters$4;
+        Boolean lambda$setDirection$5;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 17:
+                lambda$setParameters$4 = RtpSender.lambda$setParameters$4((RtpParameters) obj, j);
+                return lambda$setParameters$4;
+            default:
+                lambda$setDirection$5 = RtpTransceiver.lambda$setDirection$5((RtpTransceiver.RtpTransceiverDirection) obj, j);
+                return lambda$setDirection$5;
+        }
+    }
+
+    public final void d(int i) {
+        jk9 jk9Var = (jk9) this.b;
+        jk9Var.c = i;
+        jk9Var.e(i);
+    }
+
+    @Override // org.webrtc.NativeLifecycleLock.NativeDisposer
+    public final void dispose(long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 18:
+                ((RtpSender) obj).lambda$dispose$8(j);
+                break;
+            default:
+                ((RtpTransceiver) obj).lambda$dispose$10(j);
+                break;
+        }
+    }
+
+    @Override // vk9
+    public final by5 e(ml9 ml9Var) {
+        return by5.K((gm9) ((fw8) this.b).b, ml9Var);
+    }
+
+    @Override // nic
+    public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
+        View view = (View) obj2;
+        if (((xn9[]) this.b)[0] == null || !(view instanceof tr9)) {
             return;
         }
-        if (i == es7.h2 || i == es7.f2 || i == es7.g2) {
-            o(true);
+        ((tr9) view).A();
+    }
+
+    @Override // ac9
+    public final boolean f0(View view) {
+        return false;
+    }
+
+    @Override // a4a
+    public final void g(float f) {
+        s87 s87Var = ((lp9) this.b).Z;
+        if (s87Var == null) {
             return;
         }
-        if (i == es7.e2) {
-            if (t87Var2.e1() != ((Integer) objArr[0]).intValue() || (t87Var = MediaController.y().v0) == null) {
-                return;
-            }
-            t87 t87Var3 = this.Q;
-            t87Var3.b0 = t87Var.b0;
-            t87Var3.i0 = t87Var.i0;
-            t87Var3.j0 = t87Var.j0;
-            p();
-        }
+        s87Var.b0 = f;
+        MediaController.y().j0(s87Var, f);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        this.V.c(canvas);
-    }
-
-    @Override // kk9
-    public final void e(int i) {
-        int M = ol.M(16.0f);
-        if (this.I) {
-            i = 0;
-        }
-        int i2 = M + i;
-        this.F = i2;
-        int i3 = this.H;
-        int i4 = this.G;
-        this.x.p(i2, i4, i2 + i3, i3 + i4);
-        requestLayout();
-        invalidate();
-    }
-
-    public final TLRPC.TL_documentAttributeAudio g() {
-        TLRPC.Document displayDocument = getDisplayDocument();
-        if (displayDocument == null) {
-            return null;
-        }
-        for (int i = 0; i < displayDocument.attributes.size(); i++) {
-            if (displayDocument.attributes.get(i) instanceof TLRPC.TL_documentAttributeAudio) {
-                return (TLRPC.TL_documentAttributeAudio) displayDocument.attributes.get(i);
-            }
-        }
-        return null;
-    }
-
-    @Override // uk9
-    public nl9 getCaptionEditText() {
-        return this.V.a;
-    }
-
-    @Override // ks3
-    public int getObserverTag() {
-        return this.E;
-    }
-
-    @Override // uk9
-    public jl0 getRow() {
-        return this.a;
-    }
-
-    @Override // ks3
-    public final void h(long j, long j2) {
-        this.x.o(true, Math.min(1.0f, j2 <= 0 ? 0.0f : j / j2));
-        if (this.S != 3) {
-            o(true);
-        }
-    }
-
-    public final void i(jl0 jl0Var, sn9 sn9Var) {
-        n47 n47Var;
-        this.a = jl0Var;
-        this.P = sn9Var;
-        if (jl0Var != null && jl0Var.g == null) {
-            jl0Var.g = new n47();
-        }
-        this.I = pf6.a0;
-        c(jl0Var);
-        this.V.b();
-        TLRPC.Document displayDocument = getDisplayDocument();
-        if (displayDocument != this.R) {
-            this.R = displayDocument;
-            this.Q = null;
-            this.O = null;
-            this.N = null;
-        }
-        if (j() && this.Q == null && displayDocument != null) {
-            TLRPC.TL_message tL_message = new TLRPC.TL_message();
-            tL_message.out = true;
-            tL_message.id = -Long.valueOf(displayDocument.id).hashCode();
-            tL_message.peer_id = new TLRPC.TL_peerUser();
-            TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
-            tL_message.from_id = tL_peerUser;
-            TLRPC.Peer peer = tL_message.peer_id;
-            int i = this.n;
-            long e = ygc.h(i).e();
-            peer.user_id = e;
-            tL_peerUser.user_id = e;
-            tL_message.date = (int) (System.currentTimeMillis() / 1000);
-            tL_message.message = "";
-            TLRPC.TL_messageMediaDocument tL_messageMediaDocument = new TLRPC.TL_messageMediaDocument();
-            tL_message.media = tL_messageMediaDocument;
-            tL_messageMediaDocument.flags |= 3;
-            tL_messageMediaDocument.document = displayDocument;
-            tL_message.flags |= 768;
-            jl0 jl0Var2 = this.a;
-            if (jl0Var2 != null && (n47Var = jl0Var2.g) != null && !TextUtils.isEmpty(n47Var.e)) {
-                tL_message.attachPath = this.a.g.e;
-            }
-            this.Q = new t87(i, tL_message, false, true);
-        }
-        n();
-        if (this.U) {
-            o(false);
-        }
-        requestLayout();
-        invalidate();
-    }
-
-    public final boolean j() {
-        n47 n47Var;
-        jl0 jl0Var = this.a;
-        return (jl0Var == null || (n47Var = jl0Var.g) == null || !n47Var.b()) ? false : true;
-    }
-
-    @Override // yrb
-    public final void k(ArrayList arrayList) {
-        this.V.e(arrayList);
-    }
-
-    public final boolean l() {
-        n47 n47Var;
-        jl0 jl0Var = this.a;
-        return (jl0Var == null || (n47Var = jl0Var.g) == null || !n47Var.a()) ? false : true;
-    }
-
-    public final void n() {
-        int M = ol.M(50.0f) + this.F;
-        int i = this.H;
-        this.J = M + i;
-        this.L = Math.max(0, (((getMeasuredWidth() > 0 ? getMeasuredWidth() : ol.q.x) - this.J) - ol.M(16.0f)) - (this.I ? this.c : 0));
-        t87 t87Var = this.Q;
-        String w1 = t87Var != null ? t87Var.w1(false) : g() != null ? g().performer : null;
-        t87 t87Var2 = this.Q;
-        String y1 = t87Var2 != null ? t87Var2.y1(false) : g() != null ? g().title : null;
-        boolean isEmpty = TextUtils.isEmpty(y1);
-        int i2 = this.G;
-        if (isEmpty && TextUtils.isEmpty(w1)) {
-            this.M = null;
-            this.K = ((i - ol.M(30.0f)) / 2) + i2;
-        } else {
-            SpannableStringBuilder spannableStringBuilder = (TextUtils.isEmpty(y1) || TextUtils.isEmpty(w1)) ? !TextUtils.isEmpty(y1) ? new SpannableStringBuilder(y1) : new SpannableStringBuilder(w1) : new SpannableStringBuilder(jg4.p(w1, " - ", y1));
-            if (!TextUtils.isEmpty(w1)) {
-                spannableStringBuilder.setSpan(new zdc(ol.o()), 0, w1.length(), 18);
-            }
-            float M2 = ol.M(16.0f);
-            TextPaint textPaint = this.w;
-            textPaint.setTextSize(M2);
-            this.M = new StaticLayout(TextUtils.ellipsize(spannableStringBuilder, textPaint, this.L, TextUtils.TruncateAt.END), textPaint, ol.M(50.0f) + this.L, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.K = ol.M(11.0f) + ((i - ol.M(30.0f)) / 2) + i2;
-        }
-        this.y.h(this.L, ol.M(30.0f));
-    }
-
-    public final void o(boolean z) {
-        File L;
-        n47 n47Var;
-        int i = xtb.Ze;
-        int i2 = xtb.af;
-        int i3 = xtb.ld;
-        int i4 = xtb.md;
-        RadialProgress2 radialProgress2 = this.x;
-        radialProgress2.g(i, i2, i3, i4);
-        radialProgress2.d = xtb.v0(xtb.se, this.r);
-        this.W = true;
-        boolean l = l();
-        int i5 = this.n;
-        if (l) {
-            ms3.q(i5).v(this);
-            radialProgress2.o(z, this.a.g.f);
-            radialProgress2.setIcon(3, false, z);
-            p();
-            return;
-        }
-        TLRPC.Document document = j() ? this.a.g.h : null;
-        String s = qe4.s(null, document);
-        jl0 jl0Var = this.a;
-        boolean z2 = (jl0Var == null || (n47Var = jl0Var.g) == null || TextUtils.isEmpty(n47Var.e) || !new File(this.a.g.e).exists()) ? false : true;
-        if (document == null) {
-            L = null;
-        } else {
-            qe4.H(i5);
-            L = qe4.L(document, null, true, true);
-        }
-        boolean z3 = z2 || (L != null && L.exists());
-        if (TextUtils.isEmpty(s)) {
-            radialProgress2.setIcon(4, false, false);
-            return;
-        }
-        if (z3) {
-            ms3.q(i5).v(this);
-            this.S = (!MediaController.y().G(this.Q) || MediaController.y().F()) ? (byte) 0 : (byte) 1;
-            radialProgress2.setIcon(getIconForCurrentState(), false, z);
-        } else {
-            ms3.q(i5).a(s, null, this);
-            if (qe4.H(i5).U(s)) {
-                this.S = (byte) 3;
-                Float s2 = cr5.z().s(s);
-                radialProgress2.o(z, s2 != null ? s2.floatValue() : 0.0f);
-                radialProgress2.setIcon(getIconForCurrentState(), true, z);
+    /* JADX WARN: Removed duplicated region for block: B:24:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x0125  */
+    @Override // ac9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void h(float f, float f2, int i, View view) {
+        long j;
+        d8a d8aVar = (d8a) this.b;
+        LinkedHashMap linkedHashMap = d8aVar.c2;
+        c8a c8aVar = d8aVar.P1;
+        HashSet hashSet = d8aVar.V1;
+        if (view instanceof pqb) {
+            linkedHashMap.clear();
+            d8aVar.Y0(true);
+        } else if (view instanceof o8a) {
+            o8a o8aVar = (o8a) view;
+            TLRPC.User user = o8aVar.getUser();
+            TLRPC.Chat chat = o8aVar.getChat();
+            long j2 = user != null ? user.id : -chat.id;
+            if (hashSet.contains(Long.valueOf(j2))) {
+                hashSet.remove(Long.valueOf(j2));
             } else {
-                this.S = (byte) 2;
-                radialProgress2.o(z, 0.0f);
-                radialProgress2.setIcon(getIconForCurrentState(), false, z);
+                hashSet.add(Long.valueOf(j2));
+                Long valueOf = Long.valueOf(j2);
+                if (user == null) {
+                    user = chat;
+                }
+                linkedHashMap.put(valueOf, user);
             }
-        }
-        p();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.U = true;
-        this.x.m(this);
-        this.y.s = this;
-        o(false);
-        int i = this.n;
-        es7.f(i).b(this, es7.h2);
-        es7.f(i).b(this, es7.f2);
-        es7.f(i).b(this, es7.g2);
-        es7.f(i).b(this, es7.e2);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.U = false;
-        int i = this.n;
-        ms3.q(i).v(this);
-        es7.f(i).n(this, es7.h2);
-        es7.f(i).n(this, es7.f2);
-        es7.f(i).n(this, es7.g2);
-        es7.f(i).n(this, es7.e2);
-    }
-
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        zrb textSelectionHelper;
-        if (getDisplayDocument() != null) {
-            this.x.draw(canvas);
-            int i = xtb.le;
-            stb stbVar = this.r;
-            int v0 = xtb.v0(i, stbVar);
-            int v02 = xtb.v0(xtb.me, stbVar);
-            int i2 = xtb.oe;
-            int v03 = xtb.v0(i2, stbVar);
-            int v04 = xtb.v0(i2, stbVar);
-            int v05 = xtb.v0(xtb.ne, stbVar);
-            c4a c4aVar = this.y;
-            c4aVar.f(v0, v02, v03, v04, v05);
-            if (!l()) {
-                canvas.save();
-                canvas.translate(this.J, this.K);
-                c4aVar.b(canvas);
-                canvas.restore();
-            }
-            int v06 = xtb.v0(xtb.ee, stbVar);
-            TextPaint textPaint = this.w;
-            textPaint.setColor(v06);
-            if (this.N != null) {
-                canvas.save();
-                canvas.translate(ol.M(54.0f) + this.F, ol.M(6.0f) + this.K);
-                this.N.draw(canvas);
-                canvas.restore();
-            }
-            if (this.M != null) {
-                textPaint.setColor(xtb.v0(xtb.G6, stbVar));
-                canvas.save();
-                canvas.translate(ol.M(54.0f) + this.F, this.K - ol.M(16.0f));
-                this.M.draw(canvas);
-                canvas.restore();
-            }
-            sn9 sn9Var = this.P;
-            if (sn9Var == null || (textSelectionHelper = sn9Var.a.getTextSelectionHelper()) == null || !textSelectionHelper.w() || !(getParent() instanceof RecyclerView)) {
+            if ((hashSet.size() == 11 && d8aVar.i2 == 1) || (hashSet.size() == lo0.g() + 1 && d8aVar.i2 == 2)) {
+                hashSet.remove(Long.valueOf(j2));
+                d8aVar.a1();
                 return;
             }
-            ((RecyclerView) getParent()).getClass();
-            int S = RecyclerView.S(this);
-            if (S < 0 || S <= textSelectionHelper.p0 || S > textSelectionHelper.s0) {
+            c8aVar.b(true, hashSet, new y7a(d8aVar, (byte) 1), null);
+            d8aVar.d1(true, false);
+            if (chat == null || ne2.t0(chat) || !hashSet.contains(Long.valueOf(j2))) {
+                j = 1;
+                if (chat != null) {
+                    d8aVar.T0();
+                }
+            } else {
+                Context context = d8aVar.n1.getContext();
+                rtb rtbVar = d8aVar.H0;
+                j = 1;
+                vt vtVar = new vt((Object) d8aVar, j2, (byte) 29);
+                y7a y7aVar = new y7a(d8aVar, (byte) 2);
+                AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rtbVar, context);
+                boolean V = ne2.V(chat);
+                String M0 = of6.M0(V ? 2131753382 : 2131753380, null);
+                pd pdVar = alertDialog$Builder.a;
+                pdVar.S = M0;
+                pdVar.U = of6.M0(V ? 2131753381 : 2131753379, null);
+                alertDialog$Builder.j(of6.M0(2131754479, "Add"), new o(atomicBoolean, y7aVar, (byte) 19));
+                alertDialog$Builder.g(of6.M0(2131752562, "Cancel"), new cx9((byte) 26));
+                alertDialog$Builder.i(new of(atomicBoolean, vtVar, (byte) 4));
+                alertDialog$Builder.o();
+            }
+            if (view instanceof f8a) {
                 return;
             }
-            canvas.drawRoundRect(ol.M(8.0f) + (this.I ? 0 : this.c), ol.M(2.0f), (getWidth() - (this.I ? this.c : 0)) - ol.M(8.0f), ol.M(64.0f), ol.M(8.0f), ol.M(8.0f), this.s);
+            long hashCode = ((f8a) view).getCountry().default_name.hashCode();
+            if (hashSet.contains(Long.valueOf(hashCode))) {
+                hashSet.remove(Long.valueOf(hashCode));
+            } else {
+                hashSet.add(Long.valueOf(hashCode));
+            }
+            if (hashSet.size() == lo0.i() + j && d8aVar.i2 == 3) {
+                hashSet.remove(Long.valueOf(hashCode));
+                d8aVar.a1();
+                return;
+            }
+            c8aVar.b(true, hashSet, new y7a(d8aVar, (byte) 3), d8aVar.b2);
+            if (TextUtils.isEmpty(d8aVar.e2)) {
+                d8aVar.d1(true, false);
+                return;
+            }
+            d8aVar.e2 = null;
+            c8aVar.setText("");
+            d8aVar.d1(false, false);
+            d8aVar.d1(true, true);
+            return;
+        }
+        j = 1;
+        if (view instanceof f8a) {
         }
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        boolean z2 = this.I;
-        int i5 = this.c;
-        int i6 = 0;
-        if (!z2) {
-            i6 = i5;
-            i5 = 0;
-        }
-        this.V.g(i6, i5, i3 - i, ol.M(66.0f));
-        n();
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        boolean z = this.I;
-        int i3 = this.c;
-        int i4 = 0;
-        if (!z) {
-            i4 = i3;
-            i3 = 0;
-        }
-        setMeasuredDimension(size, ol.M(66.0f) + this.V.h(i4, i3, size));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        int actionMasked = motionEvent.getActionMasked();
-        float x = motionEvent.getX();
-        float y = motionEvent.getY();
-        if (!l()) {
-            if (this.y.e(x - this.J, y - this.K, actionMasked)) {
-                if (actionMasked == 0) {
-                    getParent().requestDisallowInterceptTouchEvent(true);
+    @Override // dcb
+    public final void j(boolean z) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 26:
+                i9a i9aVar = (i9a) obj;
+                if (i9aVar != null) {
+                    i9aVar.c();
+                    break;
                 }
-                invalidate();
+                break;
+            default:
+                pbb pbbVar = (pbb) obj;
+                if (z) {
+                    pbbVar.p(30, false);
+                    break;
+                }
+                break;
+        }
+    }
+
+    public final void k(Canvas canvas) {
+        mw9 mw9Var = (mw9) this.b;
+        Paint paint = mw9Var.K;
+        RectF rectF = mw9Var.d;
+        mw9Var.d(canvas);
+        nw9 nw9Var = mw9Var.P;
+        FrameLayout frameLayout = nw9Var.h;
+        TextureView textureView = nw9Var.n;
+        if (frameLayout.getVisibility() != 0 || frameLayout.getWidth() <= 0) {
+            return;
+        }
+        canvas.save();
+        canvas.translate(frameLayout.getLeft(), frameLayout.getTop());
+        canvas.concat(frameLayout.getMatrix());
+        float M = (1.0f - nw9Var.U) * ol.M(12.0f);
+        rectF.set(0.0f, 0.0f, frameLayout.getWidth(), frameLayout.getHeight());
+        canvas.clipRect(rectF);
+        paint.setColor(-16777216);
+        canvas.drawRoundRect(rectF, M, M, paint);
+        if (textureView.isAvailable() && textureView.isAttachedToWindow()) {
+            canvas.translate(textureView.getLeft(), textureView.getTop());
+            canvas.concat(textureView.getMatrix());
+            textureView.draw(canvas);
+        }
+        canvas.restore();
+    }
+
+    @Override // km0
+    public final int l(rtb rtbVar, boolean z) {
+        return ((IntSupplier) this.b).getAsInt();
+    }
+
+    @Override // md
+    public final void n(pd pdVar, int i) {
+        ((pf7) this.b).run();
+    }
+
+    @Override // xv3
+    public final void o() {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 1:
+                al9 al9Var = (al9) obj;
+                ml9 ml9Var = al9Var.d;
+                jl0 jl0Var = al9Var.f;
+                if (jl0Var != null) {
+                    jl0Var.s = true;
+                    jl0Var.r = ml9Var.r2;
+                }
+                if (jl0Var != null) {
+                    TL_iv.PageBlock pageBlock = jl0Var.b;
+                    if (pageBlock instanceof TL_iv.pageBlockDetails) {
+                        ((TL_iv.pageBlockDetails) pageBlock).title = vr9.f(ml9Var.getText());
+                    }
+                }
+                gn9 gn9Var = al9Var.h;
+                if (gn9Var != null && al9Var.f != null) {
+                    gn9Var.a.d4();
+                    break;
+                }
+                break;
+            case 7:
+                ((yq9) obj).g();
+                break;
+            default:
+                gr9 gr9Var = (gr9) obj;
+                jl0 jl0Var2 = gr9Var.a;
+                if (jl0Var2 != null) {
+                    jl0Var2.s = true;
+                    jl0Var2.r = gr9Var.r.r2;
+                }
+                gr9Var.w();
+                fn9 fn9Var = gr9Var.F;
+                if (fn9Var != null && gr9Var.a != null) {
+                    fn9Var.a.d4();
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // cg9
+    public final void q(long j, c38 c38Var) {
+        f2e.a(j, c38Var, ((y4a) this.b).c);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x00a2, code lost:
+    
+        if (yg7.s1(k5.a(r3).a).C(r0, r24, null, null) != false) goto L22;
+     */
+    @Override // ll3
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean r(rl3 rl3Var, ArrayList arrayList, CharSequence charSequence, boolean z, boolean z2, int i, int i2, q5c q5cVar) {
+        long j;
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 4:
+                jo9 jo9Var = (jo9) obj;
+                if (arrayList.isEmpty() || ((nj7) arrayList.get(0)).a <= 0) {
+                    return false;
+                }
+                jo9Var.run(((nj7) arrayList.get(0)).a);
+                rl3Var.finishFragment();
                 return true;
-            }
-        }
-        if (actionMasked == 0) {
-            if (x >= this.F) {
-                int i = this.H;
-                if (x <= r0 + i) {
-                    if (y >= this.G && y <= r0 + i) {
-                        this.T = true;
-                        invalidate();
-                        return true;
-                    }
+            default:
+                yk3 yk3Var = (yk3) obj;
+                int i3 = yk3Var.K0;
+                ArrayList arrayList2 = new ArrayList();
+                HashMap hashMap = yk3Var.C0;
+                Iterator it = hashMap.keySet().iterator();
+                while (it.hasNext()) {
+                    arrayList2.add((s87) hashMap.get((lj4) it.next()));
                 }
-            }
-        } else if (actionMasked == 1) {
-            if (this.T) {
-                this.T = false;
-                playSoundEffect(0);
-                if (l()) {
-                    sn9 sn9Var = this.P;
-                    if (sn9Var != null) {
-                        jl0 jl0Var = this.a;
-                        yn9 yn9Var = sn9Var.a;
-                        ArrayList arrayList = yn9Var.t3;
-                        cp9 cp9Var = (cp9) yn9Var.h4.remove(jl0Var.g);
-                        if (cp9Var != null) {
-                            cp9Var.b();
+                hashMap.clear();
+                yk3Var.Q(false);
+                if (arrayList.size() > 1 || ((nj7) arrayList.get(0)).a == xgc.h(k5.a(i3).a).e() || charSequence != null) {
+                    for (int i4 = 0; i4 < arrayList.size(); i4++) {
+                        long j2 = ((nj7) arrayList.get(i4)).a;
+                        if (charSequence != null) {
+                            j = j2;
+                            cda.B(k5.a(i3).a).q0(ada.b(charSequence.toString(), j, null, null, null, true, null, null, null, true, 0, 0, null, false));
+                        } else {
+                            j = j2;
                         }
-                        int indexOf = arrayList.indexOf(jl0Var);
-                        if (indexOf >= 0) {
-                            lm9 lm9Var = yn9Var.R3;
-                            if (lm9Var != null) {
-                                lm9Var.d();
-                            }
-                            arrayList.remove(indexOf);
-                            yn9Var.g3.O(true);
-                            lm9 lm9Var2 = yn9Var.R3;
-                            if (lm9Var2 != null) {
-                                lm9Var2.h();
-                            }
-                        }
-                        yn9Var.p3.onContentChanged();
+                        cda.B(k5.a(i3).a).p0(arrayList2, j, false, false, true, 0, 0, null, -1, 0L, 0L, null);
                     }
-                } else if (this.Q != null) {
-                    TLRPC.Document document = j() ? this.a.g.h : null;
-                    byte b = this.S;
-                    RadialProgress2 radialProgress2 = this.x;
-                    if (b == 0) {
-                        ArrayList arrayList2 = new ArrayList();
-                        arrayList2.add(this.Q);
-                        if (MediaController.y().p0(arrayList2, this.Q, 0L, false, null, 0L)) {
-                            this.S = (byte) 1;
-                            radialProgress2.setIcon(getIconForCurrentState(), false, true);
-                            invalidate();
+                    rl3Var.finishFragment();
+                } else {
+                    long j3 = ((nj7) arrayList.get(0)).a;
+                    Bundle l = wt2.l("scrollToTopOnResume", true);
+                    if (!uh3.B(j3)) {
+                        if (uh3.D(j3)) {
+                            l.putLong("user_id", j3);
+                        } else {
+                            l.putLong("chat_id", -j3);
                         }
-                    } else if (b != 1) {
-                        int i2 = this.n;
-                        if (b == 2) {
-                            radialProgress2.o(false, 0.0f);
-                            qe4.H(i2).Z(document, this.Q, 1, 1);
-                            this.S = (byte) 3;
-                            radialProgress2.setIcon(getIconForCurrentState(), true, true);
-                            invalidate();
-                        } else if (b == 3) {
-                            qe4.H(i2).g(document);
-                            this.S = (byte) 2;
-                            radialProgress2.setIcon(getIconForCurrentState(), false, true);
-                            invalidate();
-                        }
-                    } else if (MediaController.y().T(this.Q, true)) {
-                        this.S = (byte) 0;
-                        radialProgress2.setIcon(getIconForCurrentState(), false, true);
-                        invalidate();
+                        break;
+                    } else {
+                        l.putInt("enc_id", (int) (j3 & 4294967295L));
                     }
+                    bw1 bw1Var = new bw1(l);
+                    rl3Var.presentFragment(bw1Var, true);
+                    bw1Var.cc(arrayList2);
                 }
-                invalidate();
                 return true;
-            }
-        } else if (actionMasked == 3) {
-            this.T = false;
-        }
-        return this.T || super.onTouchEvent(motionEvent);
-    }
-
-    public final void p() {
-        double d;
-        int i;
-        t87 t87Var;
-        if (!l() && (t87Var = this.Q) != null) {
-            c4a c4aVar = this.y;
-            if (!c4aVar.e) {
-                c4aVar.g(t87Var.b0);
-            }
-        }
-        if (l()) {
-            if (g() != null) {
-                d = g().duration;
-                i = (int) d;
-            }
-            i = 0;
-        } else if (this.Q == null || !MediaController.y().G(this.Q)) {
-            TLRPC.TL_documentAttributeAudio g = g();
-            if (g != null) {
-                d = g.duration;
-                i = (int) d;
-            }
-            i = 0;
-        } else {
-            i = this.Q.i0;
-        }
-        String h0 = ol.h0(i, false, false);
-        String str = this.O;
-        if (str == null || !str.equals(h0)) {
-            this.O = h0;
-            float M = ol.M(16.0f);
-            TextPaint textPaint = this.w;
-            textPaint.setTextSize(M);
-            this.N = new StaticLayout(h0, textPaint, (int) Math.ceil(textPaint.measureText(h0)), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-        }
-        invalidate();
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        RadialProgress2 radialProgress2;
-        int i = xtb.lg;
-        stb stbVar = this.r;
-        this.s.setColor(xtb.v0(i, stbVar));
-        tk9 tk9Var = this.V;
-        if (tk9Var != null) {
-            tk9Var.a();
-        }
-        try {
-            if (this.W && (radialProgress2 = this.x) != null) {
-                radialProgress2.d = xtb.v0(xtb.se, stbVar);
-            }
-            if (getBackground() instanceof em9) {
-                ((em9) getBackground()).a(xtb.v0(xtb.d6, stbVar));
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
         }
     }
 
-    @Override // ks3
-    public final void m(long j, long j2) {
+    @Override // org.webrtc.NativeLifecycleLock.NativePointerRunnable
+    public final void run(long j) {
+        byte b = this.a;
+        Object obj = this.b;
+        switch (b) {
+            case 15:
+                RtpReceiver.lambda$setFrameDecryptor$5((FrameDecryptor) obj, j);
+                break;
+            default:
+                RtpSender.lambda$setFrameEncryptor$7((FrameEncryptor) obj, j);
+                break;
+        }
+    }
+
+    @Override // ll3
+    public final boolean t(rl3 rl3Var) {
+        byte b = this.a;
+        return false;
+    }
+
+    @Override // a4a
+    public final void i(float f) {
+    }
+
+    @Override // hr5
+    public final void w(ImageReceiver imageReceiver) {
+    }
+
+    @Override // hr5
+    public final void H(int i, Drawable drawable) {
+    }
+
+    @Override // ac9
+    public final void J(View view, float f, float f2) {
     }
 }

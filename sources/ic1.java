@@ -2,14 +2,14 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ic1 extends zl0 {
     public final /* synthetic */ byte s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ic1(int i, stb stbVar) {
-        super(i, stbVar);
+    public /* synthetic */ ic1(int i, rtb rtbVar) {
+        super(i, rtbVar);
         this.s = (byte) 2;
     }
 
@@ -61,8 +61,8 @@ public final class ic1 extends zl0 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ic1(stb stbVar, int i, float f, byte b) {
-        super(stbVar, i, f);
+    public /* synthetic */ ic1(rtb rtbVar, int i, float f, byte b) {
+        super(rtbVar, i, f);
         this.s = b;
     }
 }

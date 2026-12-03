@@ -1,33 +1,64 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c4b implements mqa {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ v45 b;
+public final class c4b extends LinearLayout {
+    private final Path a;
+    public final /* synthetic */ Matrix b;
+    public final /* synthetic */ RadialGradient c;
+    public final /* synthetic */ Paint d;
+    public final /* synthetic */ bm e;
 
-    public /* synthetic */ c4b(v45 v45Var, byte b) {
-        this.a = b;
-        this.b = v45Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c4b(Context context, Matrix matrix, RadialGradient radialGradient, Paint paint, bm bmVar) {
+        super(context);
+        this.b = matrix;
+        this.c = radialGradient;
+        this.d = paint;
+        this.e = bmVar;
+        this.a = new Path();
     }
 
-    @Override // mqa
-    public final void d(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
-        byte b = this.a;
-        v45 v45Var = this.b;
-        switch (b) {
-            case 0:
-                mc9 mc9Var = (mc9) recyclerView;
-                rl0.a(mc9Var, canvas, rectF, mc9Var, v45Var);
-                break;
-            default:
-                mc9 mc9Var2 = (mc9) recyclerView;
-                rl0.a(mc9Var2, canvas, rectF, mc9Var2, v45Var);
-                break;
-        }
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float M = ol.M(10.0f);
+        RectF rectF = ol.P;
+        rectF.set(0.0f, ol.M(2.0f) + 1, getWidth(), getHeight() + M);
+        this.a.rewind();
+        this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.save();
+        canvas.clipPath(this.a);
+        Matrix matrix = this.b;
+        matrix.reset();
+        matrix.postTranslate(getWidth() / 2.0f, ol.M(100.0f));
+        this.c.setLocalMatrix(matrix);
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), this.d);
+        canvas.save();
+        canvas.translate(getWidth() / 2.0f, ol.M(100.0f));
+        owa.a(canvas, 0, this.e, getWidth(), ol.M(180.0f), 1.0f, 1.0f);
+        canvas.restore();
+        super.dispatchDraw(canvas);
+        canvas.restore();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.e.a();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.e.b();
     }
 }

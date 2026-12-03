@@ -1,63 +1,15 @@
 // default package
 
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Message;
-import android.util.Log;
-import java.util.ArrayList;
-import java.util.concurrent.atomic.AtomicInteger;
+import android.app.AlertDialog;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class med implements Handler.Callback {
-    public final yc9 a;
-    public final le9 n;
-    public final ArrayList b = new ArrayList();
-    public final ArrayList c = new ArrayList();
-    public final ArrayList d = new ArrayList();
-    public volatile boolean e = false;
-    public final AtomicInteger f = new AtomicInteger(0);
-    public boolean h = false;
-    public final Object r = new Object();
+public final class med extends kaf {
+    public final /* synthetic */ AlertDialog a;
+    public final /* synthetic */ opa b;
 
-    public med(Looper looper, yc9 yc9Var) {
-        this.a = yc9Var;
-        this.n = new le9(looper, this);
-    }
-
-    public final void a(v35 v35Var) {
-        v2f.h(v35Var);
-        synchronized (this.r) {
-            ArrayList arrayList = this.d;
-            if (arrayList.contains(v35Var)) {
-                String valueOf = String.valueOf(v35Var);
-                StringBuilder sb = new StringBuilder(valueOf.length() + 67);
-                sb.append("registerConnectionFailedListener(): listener ");
-                sb.append(valueOf);
-                sb.append(" is already registered");
-                Log.w("GmsClientEvents", sb.toString());
-            } else {
-                arrayList.add(v35Var);
-            }
-        }
-    }
-
-    @Override // android.os.Handler.Callback
-    public final boolean handleMessage(Message message) {
-        int i = message.what;
-        if (i != 1) {
-            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 34);
-            sb.append("Don't know how to handle message: ");
-            sb.append(i);
-            Log.wtf("GmsClientEvents", sb.toString(), new Exception());
-            return false;
-        }
-        u35 u35Var = (u35) message.obj;
-        synchronized (this.r) {
-            if (this.e && this.a.p() && this.b.contains(u35Var)) {
-                u35Var.onConnected(null);
-            }
-        }
-        return true;
+    public med(opa opaVar, AlertDialog alertDialog) {
+        this.a = alertDialog;
+        this.b = opaVar;
     }
 }

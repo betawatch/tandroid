@@ -1,47 +1,32 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.widget.FrameLayout;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bl6 implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ fl6 b;
+public final /* synthetic */ class bl6 implements View.OnClickListener {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ el6 b;
 
-    public /* synthetic */ bl6(fl6 fl6Var, byte b) {
-        this.a = b;
-        this.b = fl6Var;
+    public /* synthetic */ bl6(el6 el6Var) {
+        this.b = el6Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        fl6 fl6Var = this.b;
+        el6 el6Var = this.b;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fl6Var.d.setAlpha(floatValue);
-                fl6Var.e.setAlpha(floatValue);
-                fl6Var.f.setProgress(floatValue);
-                FrameLayout frameLayout = fl6Var.x;
-                frameLayout.setAlpha(floatValue);
-                float f = (floatValue * 0.5f) + 0.5f;
-                frameLayout.setScaleX(f);
-                frameLayout.setScaleY(f);
+                el6Var.a();
                 break;
             default:
-                fl6Var.getClass();
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fl6Var.f.setProgress(floatValue2);
-                fl6Var.d.setAlpha(floatValue2);
-                fl6Var.e.setAlpha(floatValue2);
-                FrameLayout frameLayout2 = fl6Var.x;
-                frameLayout2.setAlpha(floatValue2);
-                float f2 = (floatValue2 * 0.5f) + 0.5f;
-                frameLayout2.setScaleX(f2);
-                frameLayout2.setScaleY(f2);
+                el6Var.a();
                 break;
         }
+    }
+
+    public /* synthetic */ bl6(el6 el6Var, nz3 nz3Var) {
+        this.b = el6Var;
     }
 }

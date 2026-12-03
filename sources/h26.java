@@ -1,24 +1,46 @@
 // default package
 
-import android.content.Context;
+import android.app.Activity;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class h26 extends cz3 {
-    public final /* synthetic */ t26 z1;
+public final class h26 extends bw1 {
+    public final /* synthetic */ s26 Nd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h26(t26 t26Var, Context context, u16 u16Var) {
-        super(u16Var, context, false, false);
-        this.z1 = t26Var;
+    public h26(s26 s26Var) {
+        super(null);
+        this.Nd = s26Var;
     }
 
-    @Override // cz3
-    public final boolean z0(Integer num) {
-        if (num.intValue() != 6) {
-            return num.intValue() == 2;
-        }
-        fd1 fd1Var = this.z1.T1;
-        return fd1Var != null && fd1Var.c();
+    @Override // bw1
+    public final boolean X7() {
+        return false;
+    }
+
+    @Override // bw1, l02
+    public final long a() {
+        return 0L;
+    }
+
+    @Override // org.telegram.ui.ActionBar.e, su5
+    public final Activity getParentActivity() {
+        return ol.X(this.Nd.getContext());
+    }
+
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final rtb getResourceProvider() {
+        return this.Nd.K1;
+    }
+
+    @Override // bw1, l02
+    public final TLRPC.User i() {
+        return xgc.h(this.currentAccount).f();
+    }
+
+    @Override // bw1, org.telegram.ui.ActionBar.e
+    public final boolean isLightStatusBar() {
+        return false;
     }
 }

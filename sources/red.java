@@ -1,64 +1,35 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class red extends n35 {
-    public final hqb F;
+public final class red extends c4 {
+    public static final Parcelable.Creator<red> CREATOR = new jcd((byte) 14);
+    public final int a;
+    public final Account b;
+    public final int c;
+    public final GoogleSignInAccount d;
 
-    public red(Context context, Looper looper, zf4 zf4Var, hqb hqbVar, u35 u35Var, v35 v35Var) {
-        super(es7.s4, zf4Var, u35Var, v35Var, context, looper);
-        this.F = hqbVar;
+    public red(int i, Account account, int i2, GoogleSignInAccount googleSignInAccount) {
+        this.a = i;
+        this.b = account;
+        this.c = i2;
+        this.d = googleSignInAccount;
     }
 
-    @Override // fh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
-        }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
-        return queryLocalInterface instanceof jed ? (jed) queryLocalInterface : new jed(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
-    }
-
-    @Override // fh0
-    public final bb4[] f() {
-        return lpd.c;
-    }
-
-    @Override // fh0
-    public final Bundle h() {
-        hqb hqbVar = this.F;
-        hqbVar.getClass();
-        Bundle bundle = new Bundle();
-        String str = hqbVar.a;
-        if (str != null) {
-            bundle.putString("api", str);
-        }
-        return bundle;
-    }
-
-    @Override // fh0
-    public final int i() {
-        return 203400000;
-    }
-
-    @Override // fh0
-    public final String l() {
-        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
-    }
-
-    @Override // fh0
-    public final String n() {
-        return "com.google.android.gms.common.telemetry.service.START";
-    }
-
-    @Override // fh0
-    public final boolean p() {
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.k(parcel, 2, this.b, i);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c);
+        v4f.k(parcel, 4, this.d, i);
+        v4f.s(parcel, r);
     }
 }

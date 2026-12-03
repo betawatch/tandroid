@@ -10,7 +10,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vx2 implements ux2, xx2 {
     public static vx2 g;
@@ -28,12 +28,12 @@ public final class vx2 implements ux2, xx2 {
         byte b = vx2Var.c;
         if (b < 0) {
             Locale locale = Locale.US;
-            of6.i("source is out of range of [0, 5] (too low)");
+            nf6.i("source is out of range of [0, 5] (too low)");
             throw null;
         }
         if (b > 5) {
             Locale locale2 = Locale.US;
-            of6.i("source is out of range of [0, 5] (too high)");
+            nf6.i("source is out of range of [0, 5] (too high)");
             throw null;
         }
         this.c = b;
@@ -103,9 +103,9 @@ public final class vx2 implements ux2, xx2 {
         CopyOnWriteArrayList copyOnWriteArrayList = (CopyOnWriteArrayList) this.e;
         Iterator it = copyOnWriteArrayList.iterator();
         while (it.hasNext()) {
-            lp7 lp7Var = (lp7) it.next();
-            if (lp7Var.a.get() == null) {
-                copyOnWriteArrayList.remove(lp7Var);
+            kp7 kp7Var = (kp7) it.next();
+            if (kp7Var.a.get() == null) {
+                copyOnWriteArrayList.remove(kp7Var);
             }
         }
         synchronized (this.f) {
@@ -116,8 +116,8 @@ public final class vx2 implements ux2, xx2 {
             this.c = i;
             Iterator it2 = ((CopyOnWriteArrayList) this.e).iterator();
             while (it2.hasNext()) {
-                lp7 lp7Var2 = (lp7) it2.next();
-                lp7Var2.b.execute(new of7(lp7Var2, (byte) 7));
+                kp7 kp7Var2 = (kp7) it2.next();
+                kp7Var2.b.execute(new nf7(kp7Var2, (byte) 7));
             }
         }
     }
@@ -158,7 +158,7 @@ public final class vx2 implements ux2, xx2 {
         this.e = new CopyOnWriteArrayList();
         this.f = new Object();
         this.c = (byte) 0;
-        a.execute(new wc7(this, context, (byte) 28));
+        a.execute(new vc7(this, context, (byte) 28));
     }
 
     public /* synthetic */ vx2() {

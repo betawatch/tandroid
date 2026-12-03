@@ -2,19 +2,17 @@
 
 import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class b5d implements RequestTimeDelegate {
-    public final /* synthetic */ d5d a;
-    public final /* synthetic */ c5d b;
+public final class b5d {
+    public final dv2 a;
+    public final s29 b;
+    public final RequestTimeDelegate c;
+    public int d;
 
-    public /* synthetic */ b5d(d5d d5dVar, c5d c5dVar) {
-        this.a = d5dVar;
-        this.b = c5dVar;
-    }
-
-    @Override // org.telegram.tgnet.RequestTimeDelegate
-    public final void run(long j) {
-        ol.d3(new ebb(this.a, this.b, j, (byte) 15));
+    public b5d(dv2 dv2Var, s29 s29Var, RequestTimeDelegate requestTimeDelegate) {
+        this.a = dv2Var;
+        this.b = s29Var;
+        this.c = requestTimeDelegate;
     }
 }

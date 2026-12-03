@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ey3 extends x86 {
+public final class ey3 extends w86 {
     public final /* synthetic */ byte q;
     public final /* synthetic */ Object r;
 
@@ -15,7 +15,7 @@ public final class ey3 extends x86 {
         this.r = obj;
     }
 
-    @Override // x86, ld9
+    @Override // w86, kd9
     public final void e() {
         byte b = this.q;
         Object obj = this.r;
@@ -27,12 +27,12 @@ public final class ey3 extends x86 {
                 ((r44) obj).g0 = true;
                 break;
             case 4:
-                ((y6a) obj).y1 = true;
+                ((x6a) obj).y1 = true;
                 break;
         }
     }
 
-    @Override // x86
+    @Override // w86
     public final void i() {
         byte b = this.q;
         Object obj = this.r;
@@ -47,13 +47,13 @@ public final class ey3 extends x86 {
                 ((s24) obj).Q.g0 = false;
                 break;
             case 3:
-                ((m5a) obj).R.y1 = false;
+                ((l5a) obj).R.y1 = false;
                 break;
             case 4:
-                ((y6a) obj).y1 = false;
+                ((x6a) obj).y1 = false;
                 break;
             default:
-                ((m5a) obj).R.y1 = false;
+                ((l5a) obj).R.y1 = false;
                 break;
         }
     }

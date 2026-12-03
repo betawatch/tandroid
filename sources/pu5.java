@@ -1,91 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Matrix;
-import android.os.SystemClock;
-import android.view.TextureView;
-import android.view.View;
+import android.graphics.Canvas;
+import android.widget.FrameLayout;
+import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class pu5 extends TextureView {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+public final class pu5 extends tu5 {
+    public ImageReceiver a;
+    public float b;
+    public final /* synthetic */ r c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ pu5(byte b, Context context, Object obj) {
+    public pu5(r rVar, Context context) {
         super(context);
-        this.a = b;
-        this.b = obj;
+        this.c = rVar;
+        setWillNotDraw(false);
     }
 
-    @Override // android.view.View
-    public final void invalidate() {
-        su9 su9Var;
-        switch (this.a) {
-            case 0:
-                r rVar = (r) this.b;
-                if (!rVar.K0 && (su9Var = rVar.S) != null && su9Var.a == 3) {
-                    rVar.K0 = true;
-                    try {
-                        rVar.I0 = SystemClock.elapsedRealtimeNanos();
-                        rVar.B();
-                    } finally {
-                        rVar.K0 = false;
-                    }
-                }
-                super.invalidate();
-                return;
-            default:
-                super.invalidate();
-                return;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        r rVar = this.c;
+        FrameLayout frameLayout = rVar.y;
+        vt9 vt9Var = rVar.x;
+        ou5 ou5Var = rVar.E;
+        super.dispatchDraw(canvas);
+        if (this.a == null) {
+            return;
         }
+        float f = this.b;
+        if (f < 1.0f) {
+            this.b = Math.min(1.0f, f + 0.064f);
+            invalidate();
+        }
+        canvas.save();
+        canvas.translate(ou5Var.getLeft() + frameLayout.getLeft() + vt9Var.getLeft(), ou5Var.getTop() + frameLayout.getTop() + vt9Var.getTop());
+        if (this.a.N0 != ou5Var.getWidth()) {
+            float width = ou5Var.getWidth() / this.a.N0;
+            canvas.scale(width, width);
+        }
+        ImageReceiver imageReceiver = this.a;
+        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
+        float alpha = this.a.getAlpha();
+        this.a.setAlpha(this.b);
+        this.a.h(canvas, null);
+        this.a.setAlpha(alpha);
+        canvas.restore();
     }
 
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                View.MeasureSpec.getSize(i);
-                super.onMeasure(i, i2);
-                break;
-            case 2:
-                eva evaVar = (eva) this.b;
-                setMeasuredDimension(evaVar.g, evaVar.h);
-                break;
-            default:
-                super.onMeasure(i, i2);
-                break;
+    @Override // tu5
+    public final void setImageReceiver(ImageReceiver imageReceiver) {
+        if (this.a == null) {
+            this.b = 0.0f;
         }
-    }
-
-    @Override // android.view.TextureView
-    public final void setTransform(Matrix matrix) {
-        switch (this.a) {
-            case 1:
-                super.setTransform(matrix);
-                mi4 mi4Var = ((ce8) this.b).m0;
-                if (mi4Var != null) {
-                    int width = getWidth();
-                    int height = getHeight();
-                    vm0 vm0Var = mi4Var.J;
-                    if (vm0Var != null) {
-                        Matrix matrix2 = vm0Var.v;
-                        matrix.invert(matrix2);
-                        float f = width;
-                        float f2 = height;
-                        matrix2.preScale(f, f2);
-                        matrix2.postScale(1.0f / f, 1.0f / f2);
-                        vm0Var.c(matrix2);
-                        mi4Var.b(false, false, false);
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.setTransform(matrix);
-                break;
-        }
+        this.a = imageReceiver;
+        invalidate();
     }
 }

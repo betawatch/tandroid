@@ -1,12 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.view.TextureView;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public abstract class om5 extends scb {
+public abstract class om5 extends TextureView {
     @Override // android.view.View
-    public final void invalidate() {
-        if (nm5.c) {
-            nm5.b.add(this);
+    public void invalidate() {
+        if (mm5.c) {
+            mm5.b.add(this);
         } else {
             super.invalidate();
         }
@@ -14,8 +16,8 @@ public abstract class om5 extends scb {
 
     @Override // android.view.View
     public final void invalidate(int i, int i2, int i3, int i4) {
-        if (nm5.c) {
-            nm5.b.add(this);
+        if (mm5.c) {
+            mm5.b.add(this);
         } else {
             super.invalidate(i, i2, i3, i4);
         }

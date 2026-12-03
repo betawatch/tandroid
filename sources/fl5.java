@@ -1,18 +1,8 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.List;
+import java.io.IOException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class fl5 implements bj4 {
-    public final String a;
-    public final List b;
-    public final boolean c;
-
-    public fl5(String str, List list, boolean z) {
-        this.a = str;
-        this.b = DesugarCollections.unmodifiableList(list);
-        this.c = z;
-    }
+public final class fl5 extends IOException {
 }

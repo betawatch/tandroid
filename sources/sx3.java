@@ -15,7 +15,7 @@ import java.util.Map;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class sx3 {
     public static final HashMap a = new HashMap();
@@ -222,7 +222,7 @@ public abstract class sx3 {
                     try {
                         bitmap = uz3.a.h(b3, s2);
                     } catch (Exception e2) {
-                        ve4.g(e2, true);
+                        ue4.g(e2, true);
                         bitmap = null;
                     }
                     if (bitmap != null) {
@@ -290,7 +290,7 @@ public abstract class sx3 {
                         } catch (Exception e2) {
                             e = e2;
                             z = true;
-                            ve4.g(e, z);
+                            ue4.g(e, z);
                             if (iArr2 != null) {
                                 iArr2[0] = 0;
                             }
@@ -507,7 +507,7 @@ public abstract class sx3 {
     public static CharSequence n(CharSequence charSequence, Paint.FontMetricsInt fontMetricsInt, boolean z, int[] iArr, int i2, float f2, int i3) {
         int i4;
         int i5;
-        if (mka.P0 || charSequence == null || charSequence.length() == 0) {
+        if (lka.P0 || charSequence == null || charSequence.length() == 0) {
             return charSequence;
         }
         Spannable newSpannable = (z || !(charSequence instanceof Spannable)) ? Spannable.Factory.getInstance().newSpannable(charSequence) : (Spannable) charSequence;
@@ -517,7 +517,7 @@ public abstract class sx3 {
         }
         om[] omVarArr = (om[]) newSpannable.getSpans(0, newSpannable.length(), om.class);
         mo2[] mo2VarArr = (mo2[]) newSpannable.getSpans(0, newSpannable.length(), mo2.class);
-        int i6 = (mka.o() >= 2 ? 100 : 50) - i3;
+        int i6 = (lka.o() >= 2 ? 100 : 50) - i3;
         for (int i7 = 0; i7 < j2.size(); i7++) {
             try {
                 qx3 qx3Var = (qx3) j2.get(i7);
@@ -550,7 +550,7 @@ public abstract class sx3 {
                     newSpannable.setSpan(px3Var, qx3Var.a, qx3Var.b, 33);
                 }
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
             if (Build.VERSION.SDK_INT >= 29 && i7 + 1 >= i6) {
                 break;
@@ -562,20 +562,20 @@ public abstract class sx3 {
     public static CharSequence o(CharSequence charSequence, Paint.FontMetricsInt fontMetricsInt, int i2, Runnable runnable) {
         TLRPC.Document document;
         int i3;
-        if (mka.P0 || charSequence == null || charSequence.length() == 0) {
+        if (lka.P0 || charSequence == null || charSequence.length() == 0) {
             return charSequence;
         }
-        int i4 = ygc.t0;
+        int i4 = xgc.t0;
         TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
         tL_inputStickerSetShortName.short_name = "RestrictedEmoji";
-        TLRPC.TL_messages_stickerSet m0 = hw6.d0(i4).m0(tL_inputStickerSetShortName, 0, false, true, runnable == null ? null : new wl3(runnable, (byte) 5));
+        TLRPC.TL_messages_stickerSet m0 = gw6.d0(i4).m0(tL_inputStickerSetShortName, 0, false, true, runnable == null ? null : new wl3(runnable, (byte) 5));
         Spannable newSpannable = charSequence instanceof Spannable ? (Spannable) charSequence : Spannable.Factory.getInstance().newSpannable(charSequence.toString());
         ArrayList j2 = j(newSpannable, null);
         if (j2.isEmpty()) {
             return charSequence;
         }
         om[] omVarArr = (om[]) newSpannable.getSpans(0, newSpannable.length(), om.class);
-        int i5 = mka.o() >= 2 ? 100 : 50;
+        int i5 = lka.o() >= 2 ? 100 : 50;
         for (int i6 = 0; i6 < j2.size(); i6++) {
             try {
                 qx3 qx3Var = (qx3) j2.get(i6);
@@ -592,7 +592,7 @@ public abstract class sx3 {
                         TLRPC.Document document2 = arrayList.get(i7);
                         i7++;
                         document = document2;
-                        if (t87.V(document, null, null).contains(qx3Var.c)) {
+                        if (s87.V(document, null, null).contains(qx3Var.c)) {
                             break;
                         }
                     }
@@ -603,7 +603,7 @@ public abstract class sx3 {
                 omVar2.cacheType = i2;
                 newSpannable.setSpan(omVar2, qx3Var.a, qx3Var.b, 33);
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
             if (Build.VERSION.SDK_INT >= 29 && i6 + 1 >= i5) {
                 break;
@@ -617,7 +617,7 @@ public abstract class sx3 {
     }
 
     public static void q() {
-        SharedPreferences d1 = zg7.d1();
+        SharedPreferences d1 = yg7.d1();
         StringBuilder sb = new StringBuilder();
         for (Map.Entry entry : j.entrySet()) {
             if (sb.length() != 0) {
@@ -631,7 +631,7 @@ public abstract class sx3 {
     }
 
     public static void r() {
-        SharedPreferences d1 = zg7.d1();
+        SharedPreferences d1 = yg7.d1();
         StringBuilder sb = new StringBuilder();
         for (Map.Entry entry : h.entrySet()) {
             if (sb.length() != 0) {
@@ -653,7 +653,7 @@ public abstract class sx3 {
         }
         Collections.sort(arrayList, new b23((byte) 14));
         while (arrayList.size() > 48) {
-            jg4.v(1, arrayList);
+            ig4.v(1, arrayList);
         }
     }
 }

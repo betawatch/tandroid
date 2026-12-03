@@ -7,26 +7,26 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ox1 implements oj, b36, bdc {
+public final /* synthetic */ class ox1 implements oj, a36, adc {
     public final /* synthetic */ Object a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ as7 c;
+    public final /* synthetic */ zr7 c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ ox1(bw1 bw1Var, t87 t87Var, dda ddaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
-        this.c = ddaVar;
+    public /* synthetic */ ox1(bw1 bw1Var, s87 s87Var, cda cdaVar, TL_keyboard.KeyboardButtonProto keyboardButtonProto, TwoStepVerificationActivity twoStepVerificationActivity, boolean z) {
+        this.c = cdaVar;
         this.b = z;
-        this.d = t87Var;
+        this.d = s87Var;
         this.a = keyboardButtonProto;
         this.e = twoStepVerificationActivity;
         this.f = bw1Var;
     }
 
-    @Override // b36
+    @Override // a36
     public final void a(String str) {
         TLRPC.Chat chat;
         ProfileActivity profileActivity = (ProfileActivity) this.c;
@@ -36,13 +36,13 @@ public final /* synthetic */ class ox1 implements oj, b36, bdc {
         du duVar = (du) this.f;
         RectF rectF = ProfileActivity.Z6;
         strArr[0] = str;
-        zArr[0] = str != null && (!str.equals(str2) || str.equals("und")) && ((this.b && !pj9.c0().contains(str)) || ((chat = profileActivity.F2) != null && ((chat.has_link || ne2.t0(chat)) && ("uk".equals(str) || "ru".equals(str)))));
+        zArr[0] = str != null && (!str.equals(str2) || str.equals("und")) && ((this.b && !oj9.c0().contains(str)) || ((chat = profileActivity.F2) != null && ((chat.has_link || ne2.t0(chat)) && ("uk".equals(str) || "ru".equals(str)))));
         duVar.run();
     }
 
-    @Override // bdc
+    @Override // adc
     public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
-        ((dda) this.c).m0(this.b, (t87) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (bw1) this.f);
+        ((cda) this.c).m0(this.b, (s87) this.d, (TL_keyboard.KeyboardButtonProto) this.a, tL_inputCheckPasswordSRP, (TwoStepVerificationActivity) this.e, (bw1) this.f);
     }
 
     @Override // oj
@@ -50,17 +50,17 @@ public final /* synthetic */ class ox1 implements oj, b36, bdc {
         ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) this.c;
         TLRPC.Document document = (TLRPC.Document) this.d;
         String str = (String) this.a;
-        p87 p87Var = (p87) this.f;
+        o87 o87Var = (o87) this.f;
         int i3 = ChatActivityEnterView.Y7;
-        chatActivityEnterView.e(document, str, this.e, p87Var, this.b, z, i, i2);
+        chatActivityEnterView.e(document, str, this.e, o87Var, this.b, z, i, i2);
     }
 
-    public /* synthetic */ ox1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, p87 p87Var, boolean z) {
+    public /* synthetic */ ox1(ChatActivityEnterView chatActivityEnterView, TLRPC.Document document, String str, Object obj, o87 o87Var, boolean z) {
         this.c = chatActivityEnterView;
         this.d = document;
         this.a = str;
         this.e = obj;
-        this.f = p87Var;
+        this.f = o87Var;
         this.b = z;
     }
 

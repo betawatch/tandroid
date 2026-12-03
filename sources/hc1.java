@@ -9,7 +9,7 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hc1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,9 +40,9 @@ public final /* synthetic */ class hc1 implements Runnable {
                         valueAnimator.cancel();
                         pc1Var.q0 = null;
                     }
-                    qic qicVar = pc1Var.k0;
-                    if (qicVar != null) {
-                        qicVar.a(Boolean.valueOf(z));
+                    pic picVar = pc1Var.k0;
+                    if (picVar != null) {
+                        picVar.a(Boolean.valueOf(z));
                     }
                     pc1Var.d(z);
                     if (z) {
@@ -66,7 +66,7 @@ public final /* synthetic */ class hc1 implements Runnable {
                         valueAnimator2.setInterpolator(hb.w);
                         pc1Var.q0.setDuration(250L);
                     } else {
-                        valueAnimator2.setInterpolator(new ya4((byte) 1));
+                        valueAnimator2.setInterpolator(new xa4((byte) 1));
                         pc1Var.q0.setDuration(420L);
                     }
                     pc1Var.q0.start();
@@ -89,7 +89,7 @@ public final /* synthetic */ class hc1 implements Runnable {
                     if (!z) {
                         jc1Var.getEditText().j(false, true);
                         break;
-                    } else if (mka.o() >= 1 && !gc6.f()) {
+                    } else if (lka.o() >= 1 && !fc6.f()) {
                         Bitmap bitmap = pc1Var.r0;
                         if (bitmap == null) {
                             bitmap = Bitmap.createBitmap((int) (frameLayout.getWidth() / 12.0f), (int) (frameLayout.getHeight() / 12.0f), Bitmap.Config.ARGB_8888);

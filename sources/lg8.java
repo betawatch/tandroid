@@ -1,26 +1,19 @@
 // default package
 
-import org.telegram.ui.PhotoViewer;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class lg8 implements ph5 {
-    public final /* synthetic */ PhotoViewer a;
+public final class lg8 extends hsb {
+    public final /* synthetic */ byte q0;
 
-    public lg8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ lg8(zcb zcbVar, w73 w73Var, byte b) {
+        super(zcbVar, w73Var);
+        this.q0 = b;
     }
 
-    public final void a(int i) {
-        PhotoViewer photoViewer = this.a;
-        photoViewer.O4 = -1;
-        gr5 gr5Var = photoViewer.i5;
-        if (gr5Var != null) {
-            gr5Var.a();
-            photoViewer.i5 = null;
-        }
-        photoViewer.k5 = true;
-        photoViewer.K1(i);
-        photoViewer.k5 = false;
+    @Override // ksb
+    public final int n() {
+        byte b = this.q0;
+        return 0;
     }
 }

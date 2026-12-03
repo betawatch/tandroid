@@ -1,12 +1,27 @@
 // default package
 
-import android.graphics.Canvas;
+/* loaded from: classes.dex */
+public final class f0e implements x1e {
+    public x1e[] a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class f0e {
-    public abstract void b(Canvas canvas, w25 w25Var);
+    @Override // x1e
+    public final boolean zza(Class cls) {
+        for (x1e x1eVar : this.a) {
+            if (x1eVar.zza(cls)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
-    public void a() {
+    @Override // x1e
+    public final n5e zzb(Class cls) {
+        for (x1e x1eVar : this.a) {
+            if (x1eVar.zza(cls)) {
+                return x1eVar.zzb(cls);
+            }
+        }
+        String name = cls.getName();
+        throw new UnsupportedOperationException(name.length() != 0 ? "No factory is available for message type: ".concat(name) : new String("No factory is available for message type: "));
     }
 }

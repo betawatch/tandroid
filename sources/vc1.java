@@ -1,34 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class vc1 implements qic {
+public final /* synthetic */ class vc1 implements pic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ehb b;
+    public final /* synthetic */ dhb b;
 
-    public /* synthetic */ vc1(ehb ehbVar, byte b) {
+    public /* synthetic */ vc1(dhb dhbVar, byte b) {
         this.a = b;
-        this.b = ehbVar;
+        this.b = dhbVar;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
         byte b = this.a;
-        ehb ehbVar = this.b;
+        dhb dhbVar = this.b;
         Integer num = (Integer) obj;
         switch (b) {
             case 0:
-                ehbVar.setPeriod(num.intValue());
-                qic qicVar = ehbVar.B1;
-                if (qicVar != null) {
-                    qicVar.a(num);
+                dhbVar.setPeriod(num.intValue());
+                pic picVar = dhbVar.B1;
+                if (picVar != null) {
+                    picVar.a(num);
                     break;
                 }
                 break;
             default:
-                qic qicVar2 = ehbVar.C1;
-                if (qicVar2 != null) {
-                    qicVar2.a(num);
+                pic picVar2 = dhbVar.C1;
+                if (picVar2 != null) {
+                    picVar2.a(num);
                     break;
                 }
                 break;

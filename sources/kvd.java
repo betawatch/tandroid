@@ -1,88 +1,21 @@
 // default package
 
-import java.util.logging.Level;
-import java.util.logging.Logger;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class kvd implements iyd {
-    public static final Object d = new Object();
-    public static final g66 e = new g66(c0e.class, (byte) 3);
-    public static final boolean f;
-    public static final lcf h;
-    public volatile Object a;
-    public volatile wud b;
-    public volatile evd c;
+public final class kvd extends ap5 {
+    public final /* synthetic */ Boolean b;
+    public final /* synthetic */ TaskCompletionSource c;
 
-    static {
-        boolean z;
-        lcf cvdVar;
-        Throwable th;
-        Throwable th2;
-        try {
-            z = Boolean.parseBoolean(System.getProperty("guava.concurrent.generate_cancellation_cause", "false"));
-        } catch (SecurityException unused) {
-            z = false;
-        }
-        f = z;
-        String property = System.getProperty("java.runtime.name", "");
-        Throwable th3 = null;
-        if (property == null || property.contains("Android")) {
-            try {
-                cvdVar = new dvd();
-            } catch (Error | Exception e2) {
-                try {
-                    cvdVar = new bvd();
-                } catch (Error | Exception e3) {
-                    th3 = e3;
-                    cvdVar = new cvd();
-                }
-                th = th3;
-                th2 = e2;
-            }
-        } else {
-            try {
-                cvdVar = new bvd();
-            } catch (NoClassDefFoundError unused2) {
-                cvdVar = new cvd();
-            }
-        }
-        th = null;
-        th2 = null;
-        h = cvdVar;
-        if (th != null) {
-            g66 g66Var = e;
-            Logger c = g66Var.c();
-            Level level = Level.SEVERE;
-            c.logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "UnsafeAtomicHelper is broken!", th2);
-            g66Var.c().logp(level, "com.google.common.util.concurrent.AbstractFutureState", "<clinit>", "AtomicReferenceFieldUpdaterAtomicHelper is broken!", th);
-        }
+    public kvd(Boolean bool, TaskCompletionSource taskCompletionSource) {
+        this.b = bool;
+        this.c = taskCompletionSource;
     }
 
-    public final void a(evd evdVar) {
-        evdVar.a = null;
-        while (true) {
-            evd evdVar2 = this.c;
-            if (evdVar2 != evd.c) {
-                evd evdVar3 = null;
-                while (evdVar2 != null) {
-                    evd evdVar4 = evdVar2.b;
-                    if (evdVar2.a != null) {
-                        evdVar3 = evdVar2;
-                    } else if (evdVar3 != null) {
-                        evdVar3.b = evdVar4;
-                        if (evdVar3.a == null) {
-                            break;
-                        }
-                    } else if (h.g(this, evdVar2, evdVar4)) {
-                    }
-                    evdVar2 = evdVar4;
-                }
-                return;
-            }
-            return;
-        }
+    @Override // ap5
+    public final void T(Status status) {
+        p6f.a(status, this.b, this.c);
     }
-
-    public abstract Throwable d();
 }

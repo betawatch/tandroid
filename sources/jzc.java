@@ -1,74 +1,80 @@
 // default package
 
 import java.util.ArrayList;
-import org.telegram.ui.Wallet.c;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.ActionBar.ActionBarLayout;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class jzc implements jic {
+public final /* synthetic */ class jzc implements pic {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ nzc b;
+    public final /* synthetic */ mzc b;
     public final /* synthetic */ j11 c;
-    public final /* synthetic */ c d;
 
-    public /* synthetic */ jzc(nzc nzcVar, j11 j11Var, c cVar, byte b) {
+    public /* synthetic */ jzc(mzc mzcVar, j11 j11Var, byte b) {
         this.a = b;
-        this.b = nzcVar;
+        this.b = mzcVar;
         this.c = j11Var;
-        this.d = cVar;
     }
 
-    @Override // jic
-    public final void a(Object obj, Object obj2) {
+    @Override // pic
+    public final void a(Object obj) {
         byte b = this.a;
-        c cVar = this.d;
         j11 j11Var = this.c;
-        nzc nzcVar = this.b;
+        mzc mzcVar = this.b;
+        String str = (String) obj;
         switch (b) {
             case 0:
-                m65 m65Var = (m65) obj;
-                String str = (String) obj2;
                 j11Var.c(false);
-                if (m65Var != null) {
-                    vzc vzcVar = new vzc();
-                    vzcVar.h = true;
-                    ArrayList arrayList = vzcVar.a;
-                    arrayList.clear();
-                    if (!m65Var.d()) {
-                        arrayList.addAll(m65Var.f());
-                    }
-                    vzcVar.a0();
-                    vzcVar.f = new jmc(nzcVar, cVar, (byte) 29);
-                    nzcVar.presentFragment(vzcVar);
-                    break;
-                } else {
-                    b41.b0(nzcVar).f0(str != null ? str : "NULL_ERROR", false);
-                    break;
-                }
-            default:
-                j65 j65Var = (j65) obj;
-                String str2 = (String) obj2;
-                j11Var.c(false);
-                if (j65Var != null) {
-                    if (!nzcVar.f) {
-                        nzcVar.e.add(j65Var);
-                        vzc vzcVar2 = new vzc();
-                        m65 m65Var2 = j65Var.b;
-                        ArrayList arrayList2 = vzcVar2.a;
-                        arrayList2.clear();
-                        if (!m65Var2.d()) {
-                            arrayList2.addAll(m65Var2.f());
+                if (str == null) {
+                    qo5 parentLayout = mzcVar.getParentLayout();
+                    if (parentLayout != null) {
+                        ArrayList arrayList = new ArrayList(parentLayout.getFragmentStack());
+                        int size = arrayList.size();
+                        int i = 0;
+                        while (i < size) {
+                            Object obj2 = arrayList.get(i);
+                            i++;
+                            e eVar = (e) obj2;
+                            if ((eVar instanceof r0d) || (eVar instanceof uzc) || (eVar instanceof e1d) || (eVar instanceof mzc)) {
+                                ((ActionBarLayout) parentLayout).c0(eVar, false);
+                            }
                         }
-                        vzcVar2.a0();
-                        vzcVar2.f = new lyc(nzcVar, cVar, j65Var, (byte) 4);
-                        nzcVar.presentFragment(vzcVar2);
+                        mzcVar.finishFragment();
                         break;
                     } else {
-                        j65Var.close();
+                        mzcVar.finishFragment();
                         break;
                     }
                 } else {
-                    b41.b0(nzcVar).f0(str2 != null ? str2 : "NULL_ERROR", false);
+                    b41.b0(mzcVar).f0(str, false);
+                    break;
+                }
+                break;
+            default:
+                j11Var.c(false);
+                qo5 parentLayout2 = mzcVar.getParentLayout();
+                if (parentLayout2 != null) {
+                    ArrayList arrayList2 = new ArrayList(parentLayout2.getFragmentStack());
+                    int size2 = arrayList2.size();
+                    int i2 = 0;
+                    while (i2 < size2) {
+                        Object obj3 = arrayList2.get(i2);
+                        i2++;
+                        e eVar2 = (e) obj3;
+                        if ((eVar2 instanceof r0d) || (eVar2 instanceof uzc) || (eVar2 instanceof e1d)) {
+                            ((ActionBarLayout) parentLayout2).c0(eVar2, false);
+                        }
+                    }
+                }
+                if (str == null) {
+                    t31 I = b41.b0(mzcVar).I(R.raw.contact_check, of6.M0(2131742828, null), of6.M0(2131742826, null));
+                    I.j = 5000;
+                    I.j();
+                    break;
+                } else {
+                    b41.b0(mzcVar).f0(str, false);
                     break;
                 }
         }

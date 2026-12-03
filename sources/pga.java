@@ -1,69 +1,173 @@
 // default package
 
-import java.util.AbstractSet;
+import java.util.AbstractCollection;
+import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Collections;
 import java.util.Iterator;
+import java.util.List;
+import java.util.RandomAccess;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class pga extends AbstractSet {
-    public final /* synthetic */ vs5 a;
-    public final /* synthetic */ vs5 b;
+public class pga extends AbstractCollection implements Set {
+    public final Set a;
+    public final uo8 b;
 
-    public pga(vs5 vs5Var, vs5 vs5Var2) {
-        this.a = vs5Var;
-        this.b = vs5Var2;
+    public pga(Set set, uo8 uo8Var) {
+        this.a = set;
+        this.b = uo8Var;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean add(Object obj) {
-        throw new UnsupportedOperationException();
+        v2f.f(this.b.apply(obj));
+        return this.a.add(obj);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean addAll(Collection collection) {
-        throw new UnsupportedOperationException();
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            v2f.f(this.b.apply(it.next()));
+        }
+        return this.a.addAll(collection);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final void clear() {
-        throw new UnsupportedOperationException();
+        Set set = this.a;
+        boolean z = set instanceof RandomAccess;
+        uo8 uo8Var = this.b;
+        if (!z || !(set instanceof List)) {
+            Iterator it = set.iterator();
+            uo8Var.getClass();
+            while (it.hasNext()) {
+                if (uo8Var.apply(it.next())) {
+                    it.remove();
+                }
+            }
+            return;
+        }
+        List list = (List) set;
+        uo8Var.getClass();
+        int i = 0;
+        for (int i2 = 0; i2 < list.size(); i2++) {
+            Object obj = list.get(i2);
+            if (!uo8Var.apply(obj)) {
+                if (i2 > i) {
+                    try {
+                        list.set(i, obj);
+                    } catch (IllegalArgumentException unused) {
+                        xwe.c(list, uo8Var, i, i2);
+                        return;
+                    } catch (UnsupportedOperationException unused2) {
+                        xwe.c(list, uo8Var, i, i2);
+                        return;
+                    }
+                }
+                i++;
+            }
+        }
+        list.subList(i, list.size()).clear();
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        return this.a.contains(obj) && this.b.contains(obj);
+        boolean z;
+        Set set = this.a;
+        set.getClass();
+        try {
+            z = set.contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            z = false;
+        }
+        if (z) {
+            return this.b.apply(obj);
+        }
+        return false;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean containsAll(Collection collection) {
-        return this.a.containsAll(collection) && this.b.containsAll(collection);
+        Iterator it = collection.iterator();
+        while (it.hasNext()) {
+            if (!contains(it.next())) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        return l5f.a(this, obj);
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return l5f.c(this);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean isEmpty() {
-        return Collections.disjoint(this.b, this.a);
+        Iterator it = this.a.iterator();
+        uo8 uo8Var = this.b;
+        v2f.l(uo8Var, "predicate");
+        int i = 0;
+        while (true) {
+            if (!it.hasNext()) {
+                i = -1;
+                break;
+            }
+            if (uo8Var.apply(it.next())) {
+                break;
+            }
+            i++;
+        }
+        return !(i != -1);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     public final Iterator iterator() {
-        return new jy5(this);
+        Iterator it = this.a.iterator();
+        it.getClass();
+        uo8 uo8Var = this.b;
+        uo8Var.getClass();
+        return new iy5(it, uo8Var);
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean remove(Object obj) {
-        throw new UnsupportedOperationException();
+        return contains(obj) && this.a.remove(obj);
     }
 
-    @Override // java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean removeAll(Collection collection) {
-        throw new UnsupportedOperationException();
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean retainAll(Collection collection) {
-        throw new UnsupportedOperationException();
+        Iterator it = this.a.iterator();
+        boolean z = false;
+        while (it.hasNext()) {
+            Object next = it.next();
+            if (this.b.apply(next) && !collection.contains(next)) {
+                it.remove();
+                z = true;
+            }
+        }
+        return z;
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
@@ -71,10 +175,37 @@ public final class pga extends AbstractSet {
         Iterator it = this.a.iterator();
         int i = 0;
         while (it.hasNext()) {
-            if (this.b.contains(it.next())) {
+            if (this.b.apply(it.next())) {
                 i++;
             }
         }
         return i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray() {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            iy5 iy5Var = (iy5) it;
+            if (!iy5Var.hasNext()) {
+                return arrayList.toArray();
+            }
+            arrayList.add(iy5Var.next());
+        }
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final Object[] toArray(Object[] objArr) {
+        Iterator it = iterator();
+        ArrayList arrayList = new ArrayList();
+        while (true) {
+            iy5 iy5Var = (iy5) it;
+            if (iy5Var.hasNext()) {
+                arrayList.add(iy5Var.next());
+            } else {
+                return arrayList.toArray(objArr);
+            }
+        }
     }
 }

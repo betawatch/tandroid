@@ -16,9 +16,9 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.ProfileActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ko1 implements oj, bg3, bdc, md, sr5, udb, pz4, omb {
+public final /* synthetic */ class ko1 implements oj, bg3, adc, md, rr5, tdb, oz4, nmb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
@@ -33,7 +33,7 @@ public final /* synthetic */ class ko1 implements oj, bg3, bdc, md, sr5, udb, pz
         this.e = obj2;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void V(TLRPC.InputFile inputFile, TLRPC.InputFile inputFile2, double d, String str, TLRPC.PhotoSize photoSize, TLRPC.PhotoSize photoSize2, boolean z, TLRPC.VideoSize videoSize) {
         bw1 bw1Var = (bw1) this.c;
         TLRPC.FileLocation[] fileLocationArr = (TLRPC.FileLocation[]) this.d;
@@ -82,85 +82,85 @@ public final /* synthetic */ class ko1 implements oj, bg3, bdc, md, sr5, udb, pz
         }
     }
 
-    @Override // pz4
+    @Override // oz4
     public final void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z) {
-        q0b q0bVar = (q0b) this.c;
-        qz4 qz4Var = (qz4) this.d;
+        p0b p0bVar = (p0b) this.c;
+        pz4 pz4Var = (pz4) this.d;
         TL_stars.TL_starGiftUnique tL_starGiftUnique = (TL_stars.TL_starGiftUnique) this.e;
-        q0bVar.getClass();
-        if (qz4Var.B1) {
+        p0bVar.getClass();
+        if (pz4Var.B1) {
             return;
         }
-        q0bVar.Y0(tL_starGiftUnique, this.b, tL_textWithEntities, z, qz4Var);
+        p0bVar.Y0(tL_starGiftUnique, this.b, tL_textWithEntities, z, pz4Var);
     }
 
-    @Override // sr5
+    @Override // rr5
     public final boolean d() {
         return true;
     }
 
-    @Override // bdc
+    @Override // adc
     public final void g(TLRPC.TL_inputCheckPasswordSRP tL_inputCheckPasswordSRP) {
         e eVar = (e) this.c;
         TwoStepVerificationActivity twoStepVerificationActivity = (TwoStepVerificationActivity) this.d;
         ot0 ot0Var = (ot0) this.e;
         int currentAccount = eVar.getCurrentAccount();
-        boolean[] zArr = j55.a;
+        boolean[] zArr = i55.a;
         if (zArr[currentAccount]) {
             return;
         }
         zArr[currentAccount] = true;
-        j55.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, ot0Var, null);
+        i55.b(eVar, this.b, tL_inputCheckPasswordSRP, twoStepVerificationActivity, ot0Var, null);
     }
 
-    @Override // sr5
-    public final ii8 getCloseIntoObject() {
+    @Override // rr5
+    public final hi8 getCloseIntoObject() {
         return null;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final String getInitialSearchString() {
         return null;
     }
 
-    @Override // udb
+    @Override // tdb
     public final Bitmap h(BitmapFactory.Options options) {
-        tr8 tr8Var = (tr8) this.c;
-        wdb wdbVar = (wdb) this.d;
+        sr8 sr8Var = (sr8) this.c;
+        vdb vdbVar = (vdb) this.d;
         long j = this.b;
         String str = (String) this.e;
-        if (!wdbVar.K) {
+        if (!vdbVar.K) {
             return BitmapFactory.decodeFile(str, options);
         }
-        String str2 = wdbVar.N;
+        String str2 = vdbVar.N;
         if (str2 != null) {
             return BitmapFactory.decodeFile(str2, options);
         }
         try {
-            return MediaStore.Video.Thumbnails.getThumbnail(tr8Var.getContext().getContentResolver(), j, 1, options);
+            return MediaStore.Video.Thumbnails.getThumbnail(sr8Var.getContext().getContentResolver(), j, 1, options);
         } catch (Throwable unused) {
-            tr8Var.invalidate();
+            sr8Var.invalidate();
             return null;
         }
     }
 
-    @Override // omb
+    @Override // nmb
     public final Object m() {
         ya0 ya0Var = (ya0) this.c;
         Iterable iterable = (Iterable) this.d;
         qb0 qb0Var = (qb0) this.e;
-        nx9 nx9Var = (nx9) ya0Var.c;
-        nx9Var.getClass();
+        mx9 mx9Var = (mx9) ya0Var.c;
+        mx9Var.getClass();
         if (iterable.iterator().hasNext()) {
-            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(nx9.g(iterable));
-            SQLiteDatabase a = nx9Var.a();
+            String concat = "UPDATE events SET num_attempts = num_attempts + 1 WHERE _id in ".concat(mx9.g(iterable));
+            SQLiteDatabase a = mx9Var.a();
             a.beginTransaction();
             try {
                 a.compileStatement(concat).execute();
                 Cursor rawQuery = a.rawQuery("SELECT COUNT(*), transport_name FROM events WHERE num_attempts >= 16 GROUP BY transport_name", null);
                 while (rawQuery.moveToNext()) {
                     try {
-                        nx9Var.e(rawQuery.getInt(0), di6.f, rawQuery.getString(1));
+                        mx9Var.e(rawQuery.getInt(0), ci6.f, rawQuery.getString(1));
                     } catch (Throwable th) {
                         rawQuery.close();
                         throw th;
@@ -173,7 +173,7 @@ public final /* synthetic */ class ko1 implements oj, bg3, bdc, md, sr5, udb, pz
                 a.endTransaction();
             }
         }
-        nx9Var.c(new h12(((el2) ya0Var.g).e() + this.b, qb0Var));
+        mx9Var.c(new h12(((el2) ya0Var.g).e() + this.b, qb0Var));
         return null;
     }
 
@@ -193,11 +193,11 @@ public final /* synthetic */ class ko1 implements oj, bg3, bdc, md, sr5, udb, pz
                 if (ii2Var != null && ii2Var.b()) {
                     z = true;
                 }
-                ed5.l1(le2Var, z, j, runnable);
+                dd5.l1(le2Var, z, j, runnable);
                 break;
             default:
                 TLRPC.User user = (TLRPC.User) obj;
-                ProfileActivity profileActivity = ((mw8) obj3).b;
+                ProfileActivity profileActivity = ((lw8) obj3).b;
                 profileActivity.N1 = true;
                 Bundle l = wt2.l("scrollToTopOnResume", true);
                 long j2 = -j;
@@ -214,7 +214,7 @@ public final /* synthetic */ class ko1 implements oj, bg3, bdc, md, sr5, udb, pz
         }
     }
 
-    @Override // sr5
+    @Override // rr5
     public final boolean x() {
         return false;
     }
@@ -227,18 +227,18 @@ public final /* synthetic */ class ko1 implements oj, bg3, bdc, md, sr5, udb, pz
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ((bw1) obj3).R8((ArrayList) obj2, this.b, (wz9) obj, z, i);
+                ((bw1) obj3).R8((ArrayList) obj2, this.b, (vz9) obj, z, i);
                 break;
             default:
-                gr7 gr7Var = (gr7) obj3;
+                fr7 fr7Var = (fr7) obj3;
                 ArrayList arrayList = (ArrayList) obj2;
-                wz9 wz9Var = (wz9) obj;
+                vz9 vz9Var = (vz9) obj;
                 if (z) {
-                    dda B = dda.B(gr7Var.a.getCurrentAccount());
+                    cda B = cda.B(fr7Var.a.getCurrentAccount());
                     long j = this.b;
                     B.p0(arrayList, j, false, false, true, i, 0, null, -1, 0L, 0L, null);
-                    ol.e3(new er7(gr7Var, j, (byte) 2), 400L);
-                    wz9Var.dismiss();
+                    ol.e3(new dr7(fr7Var, j, (byte) 2), 400L);
+                    vz9Var.dismiss();
                     break;
                 }
                 break;
@@ -261,15 +261,15 @@ public final /* synthetic */ class ko1 implements oj, bg3, bdc, md, sr5, udb, pz
         this.b = j;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void J(float f) {
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void U() {
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void P(boolean z, boolean z2) {
     }
 }

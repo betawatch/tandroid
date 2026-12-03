@@ -1,755 +1,580 @@
 // default package
 
-import android.content.ContentProviderClient;
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.drm.DrmManagerClient;
-import android.media.MediaDrm;
-import android.media.MediaMetadataRetriever;
-import android.os.Parcel;
-import j$.util.DesugarCollections;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.concurrent.ExecutorService;
+import android.graphics.Color;
+import android.util.SparseIntArray;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class utb {
-    public static int A(int i, int i2, int i3) {
-        return tue.t(i) + i2 + i3;
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class utb {
+    public int a;
+    public vtb b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public boolean i;
+    public long j;
+    public long k;
+    public long l;
+    public long m;
+    public float p;
+    public boolean q;
+    public TLRPC.TL_theme r;
+    public TLRPC.TL_wallPaper s;
+    public int t;
+    public String u;
+    public String v;
+    public TLRPC.InputFile w;
+    public TLRPC.InputFile x;
+    public qtb y;
+    public boolean z;
+    public int n = 45;
+    public String o = "";
+    public final float[] A = new float[3];
 
-    public static float B(float f, float f2, float f3, float f4) {
-        return (f3 - (f * f2)) * f4;
-    }
-
-    public static float C(float f, float f2, float f3, float f4) {
-        return f * f2 * f3 * f4;
-    }
-
-    public static pnc a(snc sncVar, zj2 zj2Var, b43 b43Var) {
-        b43Var.getClass();
-        Class a = zj2Var.a();
-        a.getClass();
-        return sncVar.c(a, b43Var);
-    }
-
-    public static void b(v7c v7cVar, d38 d38Var, int i) {
-        v7cVar.b(d38Var, i, 0);
-    }
-
-    public static final void c(int i, Runnable runnable) {
-        ((le9) if9.I0().b).post(runnable);
-    }
-
-    public static int d(int i) {
-        if (i == 90) {
-            return 81;
-        }
-        if (i == 91) {
-            return 82;
-        }
-        if (i == 93) {
-            return 84;
-        }
-        if (i == 94) {
-            return 85;
-        }
-        switch (i) {
-            case 0:
-                return 1;
-            case 1:
-                return 2;
-            case 2:
-                return 3;
-            case 3:
-                return 4;
-            case 4:
-                return 5;
-            case 5:
-                return 6;
-            case 6:
-                return 7;
-            case 7:
-                return 8;
-            case 8:
-                return 9;
-            case 9:
-                return 10;
-            case 10:
-                return 11;
-            case 11:
-                return 12;
-            case 12:
-                return 13;
-            case 13:
-                return 14;
-            case 14:
-                return 15;
-            case 15:
-                return 16;
-            case 16:
-                return 17;
-            case 17:
-                return 18;
-            case 18:
-                return 19;
-            case 19:
-                return 20;
-            case 20:
-                return 21;
-            case 21:
-                return 22;
-            case 22:
-                return 23;
-            case 23:
-                return 24;
-            case 24:
-                return 25;
-            case 25:
-                return 26;
-            case 26:
-                return 27;
-            case 27:
-                return 28;
-            case 28:
-                return 29;
-            case 29:
-                return 30;
-            case es7.S /* 30 */:
-                return 31;
-            case 31:
-                return 32;
-            case 32:
-                return 33;
-            case 33:
-                return 34;
-            case 34:
-                return 35;
-            case 35:
-                return 36;
-            case 36:
-                return 37;
-            case 37:
-                return 38;
-            case 38:
-                return 39;
-            case 39:
-                return 40;
-            case 40:
-                return 41;
-            case 41:
-                return 42;
-            case 42:
-                return 43;
-            case 43:
-                return 44;
-            case 44:
-                return 45;
-            case 45:
-                return 46;
-            case 46:
-                return 47;
-            case 47:
-                return 48;
-            case 48:
-                return 49;
-            case 49:
-                return 50;
-            case 50:
-                return 51;
-            case es7.n0 /* 51 */:
-                return 52;
-            case es7.o0 /* 52 */:
-                return 53;
-            case es7.p0 /* 53 */:
-                return 54;
-            case es7.q0 /* 54 */:
-                return 55;
-            case es7.r0 /* 55 */:
-                return 56;
-            case 56:
-                return 57;
-            case es7.t0 /* 57 */:
-                return 58;
-            case es7.u0 /* 58 */:
-                return 59;
-            case es7.v0 /* 59 */:
-                return 60;
-            case es7.w0 /* 60 */:
-                return 61;
-            case es7.x0 /* 61 */:
-                return 62;
-            case es7.y0 /* 62 */:
-                return 63;
-            case es7.z0 /* 63 */:
-                return 64;
-            case 64:
-                return 65;
-            case 65:
-                return 66;
-            case es7.C0 /* 66 */:
-                return 67;
-            case es7.D0 /* 67 */:
-                return 68;
-            case es7.E0 /* 68 */:
-                return 69;
-            case es7.F0 /* 69 */:
-                return 70;
-            case es7.G0 /* 70 */:
-                return 71;
-            case es7.H0 /* 71 */:
-                return 72;
-            case es7.I0 /* 72 */:
-                return 73;
-            case es7.J0 /* 73 */:
-                return 74;
-            case es7.K0 /* 74 */:
-                return 75;
-            case es7.L0 /* 75 */:
-                return 76;
-            case es7.M0 /* 76 */:
-                return 77;
-            case es7.N0 /* 77 */:
-                return 78;
-            case es7.O0 /* 78 */:
-                return 79;
-            case es7.P0 /* 79 */:
-                return 80;
-            default:
-                switch (i) {
-                    case 96:
-                        return 87;
-                    case es7.h1 /* 97 */:
-                        return 88;
-                    case es7.i1 /* 98 */:
-                        return 89;
-                    case es7.j1 /* 99 */:
-                        return 90;
-                    case es7.k1 /* 100 */:
-                        return 91;
-                    case 101:
-                        return 92;
-                    case es7.m1 /* 102 */:
-                        return 83;
-                    case es7.n1 /* 103 */:
-                        return 86;
-                    case es7.o1 /* 104 */:
-                        return 93;
-                    case es7.p1 /* 105 */:
-                        return 94;
-                    case es7.q1 /* 106 */:
-                        return 95;
-                    case es7.r1 /* 107 */:
-                        return 96;
-                    case es7.s1 /* 108 */:
-                        return 97;
-                    case es7.t1 /* 109 */:
-                        return 98;
-                    case es7.u1 /* 110 */:
-                        return 99;
-                    case es7.v1 /* 111 */:
-                        return 100;
-                    case es7.w1 /* 112 */:
-                        return 101;
-                    case es7.x1 /* 113 */:
-                        return es7.m1;
-                    case es7.y1 /* 114 */:
-                        return es7.n1;
-                    case es7.z1 /* 115 */:
-                        return es7.o1;
-                    case es7.A1 /* 116 */:
-                        return es7.p1;
-                    case es7.B1 /* 117 */:
-                        return es7.q1;
-                    case es7.C1 /* 118 */:
-                        return es7.r1;
-                    case es7.D1 /* 119 */:
-                        return es7.s1;
-                    case es7.E1 /* 120 */:
-                        return es7.t1;
-                    case 121:
-                        return es7.u1;
-                    case es7.F1 /* 122 */:
-                        return es7.v1;
-                    case es7.G1 /* 123 */:
-                        return es7.w1;
-                    case es7.H1 /* 124 */:
-                        return es7.x1;
-                    case es7.I1 /* 125 */:
-                        return es7.y1;
-                    case es7.J1 /* 126 */:
-                        return es7.B1;
-                    case es7.K1 /* 127 */:
-                        return es7.D1;
-                    case 128:
-                        return es7.E1;
-                    case es7.M1 /* 129 */:
-                        return 121;
-                    case es7.N1 /* 130 */:
-                        return es7.F1;
-                    case es7.O1 /* 131 */:
-                        return es7.G1;
-                    case es7.P1 /* 132 */:
-                        return es7.H1;
-                    case es7.Q1 /* 133 */:
-                        return es7.I1;
-                    case 134:
-                        return es7.J1;
-                    case 135:
-                        return es7.K1;
-                    case es7.R1 /* 136 */:
-                        return 128;
-                    case es7.S1 /* 137 */:
-                        return es7.M1;
-                    case es7.T1 /* 138 */:
-                        return es7.N1;
-                    case es7.U1 /* 139 */:
-                        return es7.O1;
-                    case es7.V1 /* 140 */:
-                        return es7.P1;
-                    case es7.W1 /* 141 */:
-                        return es7.Q1;
-                    case es7.X1 /* 142 */:
-                        return 134;
-                    case es7.Y1 /* 143 */:
-                        return 135;
-                    case es7.Z1 /* 144 */:
-                        return es7.R1;
-                    case es7.a2 /* 145 */:
-                        return es7.z1;
-                    case es7.b2 /* 146 */:
-                        return es7.A1;
-                    case es7.c2 /* 147 */:
-                        return es7.C1;
-                    case es7.d2 /* 148 */:
-                        return es7.S1;
-                    case es7.e2 /* 149 */:
-                        return es7.T1;
-                    default:
-                        return 0;
+    public static int a(SparseIntArray sparseIntArray, int... iArr) {
+        int i = 0;
+        int i2 = 0;
+        int i3 = 0;
+        int i4 = 0;
+        for (int i5 = 0; i5 < iArr.length; i5++) {
+            if (sparseIntArray.indexOfKey(iArr[i5]) >= 0) {
+                try {
+                    int i6 = sparseIntArray.get(iArr[i5]);
+                    i2 += Color.red(i6);
+                    i3 += Color.green(i6);
+                    i4 += Color.blue(i6);
+                    i++;
+                } catch (Exception unused) {
                 }
+            }
+        }
+        if (i == 0) {
+            return 0;
+        }
+        return Color.argb(ds7.d4, i2 / i, i3 / i, i4 / i);
+    }
+
+    public static int c(SparseIntArray sparseIntArray, int i) {
+        int i2;
+        int indexOfKey = sparseIntArray.indexOfKey(i);
+        if (indexOfKey < 0 && (i2 = wtb.im.get(i, -1)) >= 0) {
+            indexOfKey = sparseIntArray.indexOfKey(i2);
+        }
+        return indexOfKey >= 0 ? sparseIntArray.valueAt(indexOfKey) : wtb.hm[i];
+    }
+
+    public static void g(SparseIntArray sparseIntArray) {
+        for (int i = wtb.qb; i < wtb.xb; i++) {
+            sparseIntArray.delete(i);
+            sparseIntArray.put(i, wtb.hm[i]);
+        }
+        for (int i2 = wtb.yb; i2 < wtb.Kc; i2++) {
+            sparseIntArray.delete(i2);
+            sparseIntArray.put(i2, wtb.hm[i2]);
+        }
+        for (int i3 = wtb.Lc; i3 < wtb.Tc; i3++) {
+            sparseIntArray.delete(i3);
+            sparseIntArray.put(i3, wtb.hm[i3]);
         }
     }
 
-    public static /* synthetic */ short e(int i) {
-        switch (i) {
-            case 1:
-                return (short) 0;
-            case 2:
-                return (short) 1;
-            case 3:
-                return (short) 2;
-            case 4:
-                return (short) 3;
-            case 5:
-                return (short) 4;
-            case 6:
-                return (short) 5;
-            case 7:
-                return (short) 6;
-            case 8:
-                return (short) 7;
-            case 9:
-                return (short) 8;
-            case 10:
-                return (short) 9;
-            case 11:
-                return (short) 10;
-            case 12:
-                return (short) 11;
-            case 13:
-                return (short) 12;
-            case 14:
-                return (short) 13;
-            case 15:
-                return (short) 14;
-            case 16:
-                return (short) 15;
-            case 17:
-                return (short) 16;
-            case 18:
-                return (short) 17;
-            case 19:
-                return (short) 18;
-            case 20:
-                return (short) 19;
-            case 21:
-                return (short) 20;
-            case 22:
-                return (short) 21;
-            case 23:
-                return (short) 22;
-            case 24:
-                return (short) 23;
-            case 25:
-                return (short) 24;
-            case 26:
-                return (short) 25;
-            case 27:
-                return (short) 26;
-            case 28:
-                return (short) 27;
-            case 29:
-                return (short) 28;
-            case es7.S /* 30 */:
-                return (short) 29;
-            case 31:
-                return (short) 30;
-            case 32:
-                return (short) 31;
-            case 33:
-                return (short) 32;
-            case 34:
-                return (short) 33;
-            case 35:
-                return (short) 34;
-            case 36:
-                return (short) 35;
-            case 37:
-                return (short) 36;
-            case 38:
-                return (short) 37;
-            case 39:
-                return (short) 38;
-            case 40:
-                return (short) 39;
-            case 41:
-                return (short) 40;
-            case 42:
-                return (short) 41;
-            case 43:
-                return (short) 42;
-            case 44:
-                return (short) 43;
-            case 45:
-                return (short) 44;
-            case 46:
-                return (short) 45;
-            case 47:
-                return (short) 46;
-            case 48:
-                return (short) 47;
-            case 49:
-                return (short) 48;
-            case 50:
-                return (short) 49;
-            case es7.n0 /* 51 */:
-                return (short) 50;
-            case es7.o0 /* 52 */:
-                return (short) 51;
-            case es7.p0 /* 53 */:
-                return (short) 52;
-            case es7.q0 /* 54 */:
-                return (short) 53;
-            case es7.r0 /* 55 */:
-                return (short) 54;
-            case 56:
-                return (short) 55;
-            case es7.t0 /* 57 */:
-                return (short) 56;
-            case es7.u0 /* 58 */:
-                return (short) 57;
-            case es7.v0 /* 59 */:
-                return (short) 58;
-            case es7.w0 /* 60 */:
-                return (short) 59;
-            case es7.x0 /* 61 */:
-                return (short) 60;
-            case es7.y0 /* 62 */:
-                return (short) 61;
-            case es7.z0 /* 63 */:
-                return (short) 62;
-            case 64:
-                return (short) 63;
-            case 65:
-                return (short) 64;
-            case es7.C0 /* 66 */:
-                return (short) 65;
-            case es7.D0 /* 67 */:
-                return (short) 66;
-            case es7.E0 /* 68 */:
-                return (short) 67;
-            case es7.F0 /* 69 */:
-                return (short) 68;
-            case es7.G0 /* 70 */:
-                return (short) 69;
-            case es7.H0 /* 71 */:
-                return (short) 70;
-            case es7.I0 /* 72 */:
-                return (short) 71;
-            case es7.J0 /* 73 */:
-                return (short) 72;
-            case es7.K0 /* 74 */:
-                return (short) 73;
-            case es7.L0 /* 75 */:
-                return (short) 74;
-            case es7.M0 /* 76 */:
-                return (short) 75;
-            case es7.N0 /* 77 */:
-                return (short) 76;
-            case es7.O0 /* 78 */:
-                return (short) 77;
-            case es7.P0 /* 79 */:
-                return (short) 78;
-            case 80:
-                return (short) 79;
-            case es7.R0 /* 81 */:
-                return (short) 90;
-            case es7.S0 /* 82 */:
-                return (short) 91;
-            case es7.T0 /* 83 */:
-                return (short) 102;
-            case es7.U0 /* 84 */:
-                return (short) 93;
-            case es7.V0 /* 85 */:
-                return (short) 94;
-            case es7.W0 /* 86 */:
-                return (short) 103;
-            case es7.X0 /* 87 */:
-                return (short) 96;
-            case es7.Y0 /* 88 */:
-                return (short) 97;
-            case es7.Z0 /* 89 */:
-                return (short) 98;
-            case es7.a1 /* 90 */:
-                return (short) 99;
-            case es7.b1 /* 91 */:
-                return (short) 100;
-            case es7.c1 /* 92 */:
-                return (short) 101;
-            case es7.d1 /* 93 */:
-                return (short) 104;
-            case es7.e1 /* 94 */:
-                return (short) 105;
-            case es7.f1 /* 95 */:
-                return (short) 106;
-            case 96:
-                return (short) 107;
-            case es7.h1 /* 97 */:
-                return (short) 108;
-            case es7.i1 /* 98 */:
-                return (short) 109;
-            case es7.j1 /* 99 */:
-                return (short) 110;
-            case es7.k1 /* 100 */:
-                return (short) 111;
-            case 101:
-                return (short) 112;
-            case es7.m1 /* 102 */:
-                return (short) 113;
-            case es7.n1 /* 103 */:
-                return (short) 114;
-            case es7.o1 /* 104 */:
-                return (short) 115;
-            case es7.p1 /* 105 */:
-                return (short) 116;
-            case es7.q1 /* 106 */:
-                return (short) 117;
-            case es7.r1 /* 107 */:
-                return (short) 118;
-            case es7.s1 /* 108 */:
-                return (short) 119;
-            case es7.t1 /* 109 */:
-                return (short) 120;
-            case es7.u1 /* 110 */:
-                return (short) 121;
-            case es7.v1 /* 111 */:
-                return (short) 122;
-            case es7.w1 /* 112 */:
-                return (short) 123;
-            case es7.x1 /* 113 */:
-                return (short) 124;
-            case es7.y1 /* 114 */:
-                return (short) 125;
-            case es7.z1 /* 115 */:
-                return (short) 145;
-            case es7.A1 /* 116 */:
-                return (short) 146;
-            case es7.B1 /* 117 */:
-                return (short) 126;
-            case es7.C1 /* 118 */:
-                return (short) 147;
-            case es7.D1 /* 119 */:
-                return (short) 127;
-            case es7.E1 /* 120 */:
-                return (short) 128;
-            case 121:
-                return (short) 129;
-            case es7.F1 /* 122 */:
-                return (short) 130;
-            case es7.G1 /* 123 */:
-                return (short) 131;
-            case es7.H1 /* 124 */:
-                return (short) 132;
-            case es7.I1 /* 125 */:
-                return (short) 133;
-            case es7.J1 /* 126 */:
-                return (short) 134;
-            case es7.K1 /* 127 */:
-                return (short) 135;
-            case 128:
-                return (short) 136;
-            case es7.M1 /* 129 */:
-                return (short) 137;
-            case es7.N1 /* 130 */:
-                return (short) 138;
-            case es7.O1 /* 131 */:
-                return (short) 139;
-            case es7.P1 /* 132 */:
-                return (short) 140;
-            case es7.Q1 /* 133 */:
-                return (short) 141;
-            case 134:
-                return (short) 142;
-            case 135:
-                return (short) 143;
-            case es7.R1 /* 136 */:
-                return (short) 144;
-            case es7.S1 /* 137 */:
-                return (short) 148;
-            case es7.T1 /* 138 */:
-                return (short) 149;
-            default:
-                throw null;
+    public final int b(int i, int i2) {
+        float[] fArr = this.A;
+        Color.colorToHSV(i2, fArr);
+        float f = fArr[0];
+        Color.colorToHSV(i, fArr);
+        float f2 = fArr[1];
+        if (f2 <= 0.0f) {
+            fArr[0] = f;
         }
+        fArr[1] = ttb.f(f2, 0.6f, 1.0f, 0.0f);
+        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.05f));
+        return Color.HSVToColor(30, fArr);
     }
 
-    public static float f(float f, float f2, float f3, float f4) {
-        return Math.max(f4, Math.min(f3, f + f2));
-    }
-
-    public static int g(int i, int i2, int i3) {
-        return l7e.b(i) + i2 + i3;
-    }
-
-    public static int h(int i, int i2, int i3, int i4) {
-        return l7e.b(i) + i2 + i3 + i4;
-    }
-
-    public static a61 i(int i, stb stbVar, Context context, boolean z) {
-        a61 a61Var = new a61(stbVar, context, z);
-        a61Var.setRoundRadius(i);
-        return a61Var;
-    }
-
-    public static ld4 j(int i, n17 n17Var) {
-        lrd lrdVar = new lrd(i);
-        HashMap hashMap = (HashMap) n17Var.c;
-        if (hashMap == null) {
-            hashMap = new HashMap();
-            n17Var.c = hashMap;
+    /* JADX WARN: Code restructure failed: missing block: B:103:0x052c, code lost:
+    
+        if (r14 < 85.0f) goto L210;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:106:0x0544  */
+    /* JADX WARN: Removed duplicated region for block: B:108:0x0547  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean d(SparseIntArray sparseIntArray, SparseIntArray sparseIntArray2) {
+        int valueAt;
+        int i;
+        float f;
+        int i2;
+        boolean M1;
+        int i3;
+        char c;
+        int valueAt2;
+        int valueAt3;
+        TLRPC.TL_theme tL_theme;
+        int i4;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        int i9;
+        int i10;
+        float[] N0 = wtb.N0(1);
+        float[] N02 = wtb.N0(2);
+        Color.colorToHSV(this.b.Y, N0);
+        Color.colorToHSV(this.c, N02);
+        boolean o = this.b.o();
+        if (this.c != this.b.Y || this.d != 0) {
+            int i11 = 0;
+            while (true) {
+                int[] iArr = wtb.hm;
+                if (i11 >= iArr.length) {
+                    break;
+                }
+                if (!wtb.jm.contains(Integer.valueOf(i11))) {
+                    int indexOfKey = sparseIntArray.indexOfKey(i11);
+                    if (indexOfKey < 0) {
+                        int i12 = wtb.im.get(i11, -1);
+                        if (i12 < 0 || sparseIntArray.indexOfKey(i12) < 0) {
+                            valueAt = iArr[i11];
+                        }
+                    } else {
+                        valueAt = sparseIntArray.valueAt(indexOfKey);
+                    }
+                    int D = wtb.D(N0, N02, valueAt, o, valueAt);
+                    if (D != valueAt) {
+                        sparseIntArray2.put(i11, D);
+                    }
+                }
+                i11++;
+            }
         }
-        hashMap.put(qtd.class, lrdVar);
-        return new ld4((String) n17Var.b, ((HashMap) n17Var.c) == null ? Collections.EMPTY_MAP : DesugarCollections.unmodifiableMap(new HashMap((HashMap) n17Var.c)));
-    }
-
-    public static String k(StringBuilder sb, String str, fc8 fc8Var) {
-        sb.append(str);
-        return fc8Var.f(sb.toString());
-    }
-
-    public static StringBuilder l(String str, String str2, String str3, String str4, String str5) {
-        StringBuilder sb = new StringBuilder(str);
-        sb.append(str2);
-        sb.append(str3);
-        sb.append(str4);
-        sb.append(str5);
-        return sb;
-    }
-
-    public static UnsupportedOperationException m(Parcel parcel) {
-        lsd.b(parcel);
-        return new UnsupportedOperationException();
-    }
-
-    public static HashMap n(Class cls, ohd ohdVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put(cls, ohdVar);
-        return hashMap;
-    }
-
-    public static HashMap o(Class cls, mid midVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put(cls, midVar);
-        return hashMap;
-    }
-
-    public static HashMap p(Class cls, lrd lrdVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put(cls, lrdVar);
-        return hashMap;
-    }
-
-    public static HashMap q(Class cls, mud mudVar) {
-        HashMap hashMap = new HashMap();
-        hashMap.put(cls, mudVar);
-        return hashMap;
-    }
-
-    public static ohd r(HashMap hashMap, int i) {
-        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
-        return new ohd(i);
-    }
-
-    public static mid s(HashMap hashMap, int i) {
-        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
-        return new mid(i);
-    }
-
-    public static lrd t(HashMap hashMap, int i) {
-        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
-        return new lrd(i);
-    }
-
-    public static mud u(HashMap hashMap, int i) {
-        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
-        return new mud(i);
-    }
-
-    public static void v(cr4 cr4Var, v7c v7cVar) {
-        v7cVar.g(new dr4(cr4Var));
-    }
-
-    public static /* synthetic */ void w(AutoCloseable autoCloseable) {
-        if (autoCloseable instanceof AutoCloseable) {
-            autoCloseable.close();
-            return;
-        }
-        if (autoCloseable instanceof ExecutorService) {
-            a3.k((ExecutorService) autoCloseable);
-            return;
-        }
-        if (autoCloseable instanceof TypedArray) {
-            ((TypedArray) autoCloseable).recycle();
-            return;
-        }
-        if (autoCloseable instanceof MediaMetadataRetriever) {
-            ((MediaMetadataRetriever) autoCloseable).release();
-            return;
-        }
-        if (autoCloseable instanceof MediaDrm) {
-            ((MediaDrm) autoCloseable).release();
-            return;
-        }
-        if (autoCloseable instanceof DrmManagerClient) {
-            ((DrmManagerClient) autoCloseable).release();
-        } else if (autoCloseable instanceof ContentProviderClient) {
-            ((ContentProviderClient) autoCloseable).release();
+        int i13 = this.e;
+        if ((i13 == 0 && this.c == 0) || this.f == 0) {
+            i = 1;
+            c = 2;
+            f = 0.705f;
+            i2 = 0;
+            i3 = 0;
         } else {
-            zf8.d();
+            if (i13 == 0) {
+                i13 = this.c;
+            }
+            int i14 = wtb.rb;
+            int i15 = sparseIntArray.get(i14);
+            if (i15 == 0) {
+                i15 = wtb.hm[i14];
+            }
+            int F0 = ol.F0(i13, wtb.D(N0, N02, i15, o, i15));
+            i = 1;
+            int F02 = ol.F0(i13, this.f);
+            char c2 = 2;
+            int i16 = this.g;
+            f = 0.705f;
+            int i17 = this.e;
+            i2 = 0;
+            int i18 = this.f;
+            if (i16 != 0) {
+                int x0 = ol.x0(ol.x0(i17, i18), this.g);
+                int i19 = this.h;
+                if (i19 != 0) {
+                    x0 = ol.x0(x0, i19);
+                }
+                M1 = ol.B(x0) > 0.705f;
+            } else {
+                M1 = wtb.M1(i17, i18);
+            }
+            i3 = (!M1 || F0 > 35000 || F02 > 35000) ? 0 : 1;
+            float[] N03 = wtb.N0(3);
+            float[] N04 = wtb.N0(4);
+            Color.colorToHSV(i15, N03);
+            Color.colorToHSV(i13, N04);
+            float min = Math.min((N03[1] * 1.5f) / N0[1], 1.0f);
+            N03[0] = (N04[0] - N03[0]) + N0[0];
+            N03[1] = (N04[1] * N0[1]) / N03[1];
+            float f2 = ((((N04[2] / N03[2]) + min) - 1.0f) * N0[2]) / min;
+            N03[2] = f2;
+            c = c2;
+            if (f2 >= 0.3f) {
+                i13 = Color.HSVToColor(ds7.d4, N03);
+                c = c2;
+            }
         }
+        int i20 = (i13 == 0 || (((i9 = this.b.Y) == 0 || i13 == i9) && ((i10 = this.c) == 0 || i10 == i13))) ? i2 : i;
+        if (i20 != 0 || this.d != 0) {
+            int i21 = this.d;
+            if (i21 != 0) {
+                Color.colorToHSV(i21, N02);
+            } else {
+                Color.colorToHSV(i13, N02);
+            }
+            for (int i22 = wtb.yb; i22 < wtb.Kc; i22++) {
+                int indexOfKey2 = sparseIntArray.indexOfKey(i22);
+                if (indexOfKey2 < 0) {
+                    int i23 = wtb.im.get(i22, -1);
+                    if (i23 < 0 || sparseIntArray.get(i23, -1) < 0) {
+                        valueAt3 = wtb.hm[i22];
+                    }
+                } else {
+                    valueAt3 = sparseIntArray.valueAt(indexOfKey2);
+                }
+                int D2 = wtb.D(N0, N02, valueAt3, o, valueAt3);
+                if (D2 != valueAt3) {
+                    sparseIntArray2.put(i22, D2);
+                }
+            }
+            int[] iArr2 = wtb.yl;
+            int length = iArr2.length;
+            for (int i24 = i2; i24 < length; i24++) {
+                int i25 = iArr2[i24];
+                int indexOfKey3 = sparseIntArray.indexOfKey(i25);
+                int valueAt4 = indexOfKey3 < 0 ? wtb.hm[i25] : sparseIntArray.valueAt(indexOfKey3);
+                int D3 = wtb.D(N0, N02, valueAt4, o, valueAt4);
+                if (D3 != valueAt4) {
+                    sparseIntArray2.put(i25, D3);
+                }
+            }
+            if (i20 != 0) {
+                Color.colorToHSV(i13, N02);
+                for (int i26 = wtb.qb; i26 < wtb.xb; i26++) {
+                    int indexOfKey4 = sparseIntArray.indexOfKey(i26);
+                    if (indexOfKey4 < 0) {
+                        int i27 = wtb.im.get(i26, -1);
+                        if (i27 < 0 || sparseIntArray.get(i27, -1) < 0) {
+                            valueAt2 = wtb.hm[i26];
+                        }
+                    } else {
+                        valueAt2 = sparseIntArray.valueAt(indexOfKey4);
+                    }
+                    int D4 = wtb.D(N0, N02, valueAt2, o, valueAt2);
+                    if (D4 != valueAt2) {
+                        sparseIntArray2.put(i26, D4);
+                    }
+                }
+            }
+        }
+        if (i3 == 0 && (i4 = this.f) != 0) {
+            int i28 = this.g;
+            int i29 = this.e;
+            if (i28 != 0) {
+                int x02 = ol.x0(ol.x0(i29, i4), this.g);
+                int i30 = this.h;
+                if (i30 != 0) {
+                    x02 = ol.x0(x02, i30);
+                }
+                i5 = ol.B(x02) > f ? i : i2;
+            } else {
+                i5 = wtb.M1(i29, i4);
+            }
+            if (i5 != 0) {
+                i8 = -14606047;
+                i6 = -11184811;
+                i7 = 1291845632;
+            } else {
+                i6 = -1118482;
+                i7 = 1308622847;
+                i8 = -1;
+            }
+            if (this.d == 0) {
+                sparseIntArray2.put(wtb.hc, i7);
+                sparseIntArray2.put(wtb.ic, i7);
+                sparseIntArray2.put(wtb.nc, i7);
+                sparseIntArray2.put(wtb.oc, i7);
+                sparseIntArray2.put(wtb.pc, i7);
+                sparseIntArray2.put(wtb.qc, i8);
+                sparseIntArray2.put(wtb.rc, i7);
+                sparseIntArray2.put(wtb.sc, i7);
+                sparseIntArray2.put(wtb.tc, i8);
+                sparseIntArray2.put(wtb.Yc, i8);
+                sparseIntArray2.put(wtb.Pb, i8);
+                sparseIntArray2.put(wtb.Qb, i8);
+                sparseIntArray2.put(wtb.Rb, i8);
+                sparseIntArray2.put(wtb.Sb, i8);
+                sparseIntArray2.put(wtb.Tb, i8);
+                sparseIntArray2.put(wtb.Xb, i8);
+                sparseIntArray2.put(wtb.Yb, i8);
+                sparseIntArray2.put(wtb.Mb, i8);
+                sparseIntArray2.put(wtb.Nb, i8);
+                sparseIntArray2.put(wtb.Ob, i8);
+                sparseIntArray2.put(wtb.Ib, i8);
+                sparseIntArray2.put(wtb.Jb, i8);
+                sparseIntArray2.put(wtb.kc, i8);
+                sparseIntArray2.put(wtb.wc, i8);
+                sparseIntArray2.put(wtb.Zb, i8);
+                sparseIntArray2.put(wtb.cc, i8);
+                sparseIntArray2.put(wtb.dc, i8);
+                sparseIntArray2.put(wtb.Ab, i8);
+                sparseIntArray2.put(wtb.Bb, i8);
+                sparseIntArray2.put(wtb.Cb, i8);
+                sparseIntArray2.put(wtb.Db, i8);
+                sparseIntArray2.put(wtb.Eb, i8);
+                sparseIntArray2.put(wtb.Fb, i8);
+                sparseIntArray2.put(wtb.Kb, i8);
+                sparseIntArray2.put(wtb.Lb, i8);
+                sparseIntArray2.put(wtb.jc, i8);
+                sparseIntArray2.put(wtb.ec, i8);
+                sparseIntArray2.put(wtb.lc, i6);
+                sparseIntArray2.put(wtb.mc, i6);
+                sparseIntArray2.put(wtb.ac, i6);
+                sparseIntArray2.put(wtb.bc, i6);
+                sparseIntArray2.put(wtb.xc, i6);
+                sparseIntArray2.put(wtb.yc, i6);
+                sparseIntArray2.put(wtb.Bc, i6);
+                sparseIntArray2.put(wtb.Cc, i6);
+                sparseIntArray2.put(wtb.Ec, i8);
+                sparseIntArray2.put(wtb.Fc, i8);
+                sparseIntArray2.put(wtb.uc, this.e);
+                sparseIntArray2.put(wtb.vc, this.e);
+                sparseIntArray2.put(wtb.Gb, this.e);
+                sparseIntArray2.put(wtb.Hb, this.e);
+            }
+            sparseIntArray2.put(wtb.Ub, i8);
+            sparseIntArray2.put(wtb.Vb, i8);
+            sparseIntArray2.put(wtb.Wb, i8);
+            sparseIntArray2.put(wtb.Wc, i8);
+        }
+        if (i3 != 0) {
+            int i31 = wtb.Ec;
+            if (ol.F0(-1, sparseIntArray2.indexOfKey(i31) >= 0 ? sparseIntArray2.get(i31) : i2) < 5000) {
+                i3 = i2;
+            }
+        }
+        int i32 = this.e;
+        if (i32 != 0 && this.f != 0) {
+            sparseIntArray2.put(wtb.rb, i32);
+            sparseIntArray2.put(wtb.ub, this.f);
+            int i33 = this.g;
+            if (i33 != 0) {
+                sparseIntArray2.put(wtb.vb, i33);
+                int i34 = this.h;
+                if (i34 != 0) {
+                    sparseIntArray2.put(wtb.wb, i34);
+                }
+            }
+            sparseIntArray2.put(wtb.Rc, this.i ? 1 : 0);
+        }
+        long j = this.j;
+        int i35 = (int) j;
+        if (i35 != 0) {
+            sparseIntArray2.put(wtb.Ee, i35);
+        } else if (j != 0) {
+            sparseIntArray2.delete(wtb.Ee);
+        }
+        long j2 = this.k;
+        int i36 = (int) j2;
+        if (i36 != 0) {
+            sparseIntArray2.put(wtb.Fe, i36);
+        } else if (j2 != 0) {
+            sparseIntArray2.delete(wtb.Fe);
+        }
+        long j3 = this.l;
+        int i37 = (int) j3;
+        if (i37 != 0) {
+            sparseIntArray2.put(wtb.Ge, i37);
+        } else if (j3 != 0) {
+            sparseIntArray2.delete(wtb.Ge);
+        }
+        long j4 = this.m;
+        int i38 = (int) j4;
+        if (i38 != 0) {
+            sparseIntArray2.put(wtb.He, i38);
+        } else if (j4 != 0) {
+            sparseIntArray2.delete(wtb.He);
+        }
+        int i39 = this.n;
+        if (i39 != 45) {
+            sparseIntArray2.put(wtb.Ie, i39);
+        }
+        int i40 = wtb.rb;
+        int i41 = sparseIntArray2.get(i40);
+        if (i41 == 0) {
+            i41 = wtb.x0(sparseIntArray2, i40, null);
+        }
+        int i42 = wtb.ra;
+        int i43 = sparseIntArray2.get(i42);
+        if (i43 == 0) {
+            i43 = wtb.x0(sparseIntArray2, i42, null);
+        }
+        if (this.c != this.b.Y || this.e != 0 || ((tL_theme = this.r) != null && tL_theme.emoticon != null)) {
+            int c3 = c(sparseIntArray2, wtb.Rb);
+            sparseIntArray2.put(wtb.La, (-16777216) | i41);
+            sparseIntArray2.put(wtb.Ma, c(sparseIntArray2, wtb.jc));
+            sparseIntArray2.put(wtb.Na, c(sparseIntArray2, wtb.Cb));
+            sparseIntArray2.put(wtb.Pa, c3);
+            sparseIntArray2.put(wtb.Qa, c(sparseIntArray2, wtb.Tb));
+            sparseIntArray2.put(wtb.Oa, wtb.p1(0.1f, c3));
+            sparseIntArray2.put(wtb.bb, c(sparseIntArray2, wtb.wc));
+            sparseIntArray2.put(wtb.cb, c(sparseIntArray2, wtb.Ec));
+            sparseIntArray2.put(wtb.db, c(sparseIntArray2, wtb.Gb));
+            sparseIntArray2.put(wtb.eb, c(sparseIntArray2, wtb.xc));
+            sparseIntArray2.put(wtb.fb, c(sparseIntArray2, wtb.zc));
+            sparseIntArray2.put(wtb.gb, c(sparseIntArray2, wtb.ll));
+            sparseIntArray2.put(wtb.Ya, c(sparseIntArray2, wtb.Jc));
+        }
+        TLRPC.TL_theme tL_theme2 = this.r;
+        if (tL_theme2 != null && tL_theme2.emoticon != null && !o) {
+            sparseIntArray2.delete(wtb.yd);
+            int a = a(sparseIntArray2, wtb.Fe, wtb.Ge, wtb.He);
+            if (a == 0) {
+                a = a(sparseIntArray2, wtb.Ee);
+            }
+            if (a == 0) {
+                a = this.c;
+            }
+            int b = b(i41, a);
+            sparseIntArray2.put(wtb.Pc, b);
+            sparseIntArray2.put(wtb.Sc, b);
+            sparseIntArray2.put(wtb.sb, wtb.v(i41, b));
+            int b2 = b(i43, this.c);
+            sparseIntArray2.put(wtb.sa, b2);
+            sparseIntArray2.put(wtb.Uc, wtb.v(i43, b2));
+        }
+        float[] fArr = this.A;
+        if (!o) {
+            sparseIntArray2.put(wtb.lg, h(i43, this.c));
+            sparseIntArray2.put(wtb.Mc, h(i41, this.c));
+            int i44 = wtb.Nc;
+            Color.colorToHSV(this.c, fArr);
+            float f3 = fArr[i2];
+            Color.colorToHSV(i41, fArr);
+            float f4 = fArr[i];
+            if (f4 > 0.0f) {
+                float f5 = fArr[i2];
+                if (f5 > 45.0f) {
+                }
+                fArr[i] = ttb.f(f4, 0.6f, 1.0f, 0.0f);
+                float f6 = fArr[c];
+                fArr[c] = Math.max(0.0f, Math.min(1.0f, f6 - (f6 <= 0.7f ? 0.25f : 0.125f)));
+                sparseIntArray2.put(i44, wtb.v(i41, Color.HSVToColor(ds7.d4, fArr)));
+            }
+            fArr[i2] = f3;
+            fArr[i] = ttb.f(f4, 0.6f, 1.0f, 0.0f);
+            float f62 = fArr[c];
+            fArr[c] = Math.max(0.0f, Math.min(1.0f, f62 - (f62 <= 0.7f ? 0.25f : 0.125f)));
+            sparseIntArray2.put(i44, wtb.v(i41, Color.HSVToColor(ds7.d4, fArr)));
+        }
+        Color.colorToHSV(wtb.x0(sparseIntArray2, wtb.n6, null), fArr);
+        float f7 = fArr[i2];
+        sparseIntArray2.put(wtb.Oc, f(i41, f7, o));
+        sparseIntArray2.put(wtb.ng, f(i43, f7, o));
+        int i45 = wtb.Xc;
+        int i46 = sparseIntArray2.get(i45);
+        if (i46 == 0) {
+            i46 = wtb.x0(sparseIntArray2, i45, null);
+        }
+        int i47 = wtb.Yc;
+        int i48 = sparseIntArray2.get(i47);
+        if (i48 == 0) {
+            i48 = wtb.x0(sparseIntArray2, i47, null);
+        }
+        sparseIntArray2.put(wtb.Ce, e(i46, i43, o));
+        sparseIntArray2.put(wtb.Dc, e(i48, i41, o));
+        int i49 = wtb.G8;
+        int i50 = sparseIntArray2.get(i49);
+        if (i50 == 0) {
+            i50 = wtb.x0(sparseIntArray2, i49, null);
+        }
+        int i51 = i2;
+        sparseIntArray2.put(wtb.H8, Color.argb(Color.alpha(i50), Math.max(i51, Color.red(i50) - 10), Math.max(i51, Color.green(i50) - 10), Math.max(i51, Color.blue(i50) - 10)));
+        int i52 = 64;
+        if (o) {
+            int i53 = wtb.ub;
+            if (sparseIntArray2.get(i53) != 0) {
+                Color.colorToHSV(a(sparseIntArray2, i53, wtb.vb, wtb.wb), fArr);
+                fArr[i] = Utilities.i(fArr[i] + 0.1f, 1.0f, 0.0f);
+                fArr[c] = Utilities.i(fArr[c] - 0.8f, 1.0f, 0.0f);
+                sparseIntArray2.put(wtb.hl, Color.HSVToColor(64, fArr));
+                wtb.f(sparseIntArray, sparseIntArray2, o);
+                wtb.e(sparseIntArray, sparseIntArray2, o);
+                return i3 ^ 1;
+            }
+        }
+        int i54 = wtb.hl;
+        Color.colorToHSV(i41, fArr);
+        if (o) {
+            fArr[i] = Utilities.i(fArr[i] - 0.08f, 1.0f, 0.0f);
+            fArr[c] = 0.03f;
+        } else {
+            float f8 = fArr[i];
+            if (f8 > 0.0f) {
+                float f9 = fArr[c];
+                if (f9 < 1.0f && f9 > 0.0f) {
+                    fArr[i] = ttb.f(f8, 0.28f, 1.0f, 0.0f);
+                    fArr[c] = ttb.f(fArr[c], -0.1f, 1.0f, 0.0f);
+                    i52 = 32;
+                }
+            }
+            fArr[c] = ttb.f(fArr[c], -0.2f, 1.0f, 0.0f);
+            i52 = 32;
+        }
+        sparseIntArray2.put(i54, Color.HSVToColor(i52, fArr));
+        wtb.f(sparseIntArray, sparseIntArray2, o);
+        wtb.e(sparseIntArray, sparseIntArray2, o);
+        return i3 ^ 1;
     }
 
-    public static void x(String str, int i, b41 b41Var, stb stbVar) {
-        b41Var.t(pf6.M0(i, str), stbVar).j();
+    public final int e(int i, int i2, boolean z) {
+        int f = lo2.f(0.25f, i, i2);
+        float[] fArr = this.A;
+        Color.colorToHSV(f, fArr);
+        fArr[1] = Math.max(0.0f, Math.min(1.0f, fArr[1] - 0.1f));
+        fArr[2] = ttb.f(fArr[2], z ? 0.1f : 0.0f, 1.0f, 0.0f);
+        return Color.HSVToColor(51, fArr);
     }
 
-    public static void y(HashMap hashMap) {
-        DesugarCollections.unmodifiableMap(new HashMap(hashMap));
+    public final int f(int i, float f, boolean z) {
+        if (z) {
+            return 520093695;
+        }
+        float[] fArr = this.A;
+        Color.colorToHSV(i, fArr);
+        if (fArr[1] > 0.0f) {
+            float f2 = fArr[2];
+            if (f2 < 1.0f && f2 > 0.0f) {
+                fArr[0] = yze.a(fArr[0] + 0.22f, 0.0f, 1.0f);
+                fArr[1] = yze.a(fArr[1] - 0.35f, 0.0f, 1.0f);
+                fArr[2] = yze.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+                return Color.HSVToColor(90, fArr);
+            }
+        }
+        fArr[0] = f;
+        fArr[1] = 0.2f;
+        fArr[2] = yze.a(fArr[2] - 0.65f, 0.0f, 1.0f);
+        return Color.HSVToColor(90, fArr);
     }
 
-    public static float z(float f, float f2, float f3, float f4) {
-        return ((f * f2) + f3) * f4;
+    /* JADX WARN: Code restructure failed: missing block: B:6:0x001f, code lost:
+    
+        if (r3 < 85.0f) goto L8;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:13:0x0030  */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x002d  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int h(int i, int i2) {
+        float[] fArr = this.A;
+        Color.colorToHSV(i2, fArr);
+        float f = fArr[0];
+        Color.colorToHSV(i, fArr);
+        float f2 = fArr[1];
+        if (f2 > 0.0f) {
+            float f3 = fArr[0];
+            if (f3 > 45.0f) {
+            }
+            fArr[1] = ttb.f(f2, fArr[2] <= 0.85f ? 0.25f : 0.45f, 1.0f, 0.0f);
+            fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.15f));
+            return Color.HSVToColor(80, fArr);
+        }
+        fArr[0] = f;
+        fArr[1] = ttb.f(f2, fArr[2] <= 0.85f ? 0.25f : 0.45f, 1.0f, 0.0f);
+        fArr[2] = Math.max(0.0f, Math.min(1.0f, fArr[2] - 0.15f));
+        return Color.HSVToColor(80, fArr);
     }
 }

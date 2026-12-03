@@ -3,7 +3,7 @@
 import android.media.VolumeProvider;
 import android.os.Build;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class r04 {
     public byte a;
@@ -23,24 +23,24 @@ public final class r04 {
     }
 
     public final int a(int i) {
-        gk7 gk7Var = (gk7) ((gk7) this.e).a.get(i);
+        fk7 fk7Var = (fk7) ((fk7) this.e).a.get(i);
         int i2 = 1;
         int i3 = 2;
         if (this.a == 2) {
-            if (gk7Var != null) {
-                this.e = gk7Var;
+            if (fk7Var != null) {
+                this.e = fk7Var;
                 this.c++;
             } else if (i == 65038) {
                 c();
             } else if (i != 65039) {
-                gk7 gk7Var2 = (gk7) this.e;
-                if (gk7Var2.b != null) {
+                fk7 fk7Var2 = (fk7) this.e;
+                if (fk7Var2.b != null) {
                     i3 = 3;
                     if (this.c != 1) {
-                        this.f = gk7Var2;
+                        this.f = fk7Var2;
                         c();
                     } else if (d()) {
-                        this.f = (gk7) this.e;
+                        this.f = (fk7) this.e;
                         c();
                     } else {
                         c();
@@ -50,11 +50,11 @@ public final class r04 {
                 }
             }
             i2 = i3;
-        } else if (gk7Var == null) {
+        } else if (fk7Var == null) {
             c();
         } else {
             this.a = (byte) 2;
-            this.e = gk7Var;
+            this.e = fk7Var;
             this.c = 1;
             i2 = i3;
         }
@@ -68,29 +68,29 @@ public final class r04 {
             r04Var = this;
         } else if (Build.VERSION.SDK_INT >= 30) {
             r04Var = this;
-            r04Var.e = new kuc(r04Var, this.a, this.b, this.c, (String) this.d);
+            r04Var.e = new juc(r04Var, this.a, this.b, this.c, (String) this.d);
         } else {
             r04Var = this;
-            r04Var.e = new luc(r04Var, r04Var.a, r04Var.b, r04Var.c);
+            r04Var.e = new kuc(r04Var, r04Var.a, r04Var.b, r04Var.c);
         }
         return (VolumeProvider) r04Var.e;
     }
 
     public final void c() {
         this.a = (byte) 1;
-        this.e = (gk7) this.d;
+        this.e = (fk7) this.d;
         this.c = 0;
     }
 
     public final boolean d() {
-        dk7 b = ((gk7) this.e).b.b();
+        ck7 b = ((fk7) this.e).b.b();
         int a = b.a(6);
         return !(a == 0 || b.b.get(a + b.a) == 0) || this.b == 65039;
     }
 
-    public r04(gk7 gk7Var) {
+    public r04(fk7 fk7Var) {
         this.a = (byte) 1;
-        this.d = gk7Var;
-        this.e = gk7Var;
+        this.d = fk7Var;
+        this.e = fk7Var;
     }
 }

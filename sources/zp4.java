@@ -1,427 +1,78 @@
 // default package
 
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class zp4 implements fa4 {
-    public final d38 a = new d38(4);
-    public final d38 b = new d38(9);
-    public final d38 c = new d38(11);
-    public final d38 d = new d38();
-    public final xz9 e;
-    public ha4 f;
-    public byte g;
-    public boolean h;
-    public long i;
-    public int j;
-    public short k;
-    public int l;
-    public long m;
-    public boolean n;
-    public w40 o;
-    public kmc p;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class zp4 implements pic {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ ty1 b;
+    public final /* synthetic */ qo5 c;
 
-    public zp4() {
-        xz9 xz9Var = new xz9(new qq3());
-        xz9Var.b = -9223372036854775807L;
-        xz9Var.c = new long[0];
-        xz9Var.d = new long[0];
-        this.e = xz9Var;
-        this.g = (byte) 1;
+    public /* synthetic */ zp4(ty1 ty1Var, qo5 qo5Var) {
+        this.b = ty1Var;
+        this.c = qo5Var;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:121:0x0296  */
-    /* JADX WARN: Removed duplicated region for block: B:73:0x039b  */
-    /* JADX WARN: Removed duplicated region for block: B:75:0x039f  */
-    /* JADX WARN: Removed duplicated region for block: B:78:0x03ab A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:80:0x0007 A[SYNTHETIC] */
-    /* JADX WARN: Type inference failed for: r2v45, types: [int, short] */
-    @Override // fa4
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0043  */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0050  */
+    /* JADX WARN: Removed duplicated region for block: B:26:0x0063  */
+    /* JADX WARN: Removed duplicated region for block: B:28:0x0049  */
+    @Override // pic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final int b(ga4 ga4Var, t21 t21Var) {
-        long j;
-        long j2;
-        short s;
-        long j3;
+    public final void a(Object obj) {
         boolean z;
-        boolean z2;
-        boolean z3;
-        String str;
-        byte b;
-        this.f.getClass();
-        while (true) {
-            byte b2 = this.g;
-            if (b2 == 1) {
-                d38 d38Var = this.b;
-                if (!((bd3) ga4Var).c(d38Var.a, 0, 9, true)) {
-                    return -1;
-                }
-                d38Var.N(0);
-                d38Var.O(4);
-                int A = d38Var.A();
-                boolean z4 = (A & 4) != 0;
-                boolean z5 = (A & 1) != 0;
-                if (z4 && this.o == null) {
-                    this.o = new w40(this.f.e0(8, 1));
-                }
-                if (z5 && this.p == null) {
-                    b = 2;
-                    this.p = new kmc(this.f.e0(9, 2));
-                } else {
-                    b = 2;
-                }
-                this.f.B();
-                this.j = d38Var.m() - 5;
-                this.g = b;
-            } else if (b2 == 2) {
-                ((bd3) ga4Var).l(this.j, false);
-                this.j = 0;
-                this.g = (byte) 3;
-            } else if (b2 == 3) {
-                d38 d38Var2 = this.c;
-                if (!((bd3) ga4Var).c(d38Var2.a, 0, 11, true)) {
-                    return -1;
-                }
-                d38Var2.N(0);
-                this.k = d38Var2.A();
-                this.l = d38Var2.D();
-                this.m = d38Var2.D();
-                this.m = ((d38Var2.A() << 24) | this.m) * 1000;
-                d38Var2.O(3);
-                this.g = (byte) 4;
-            } else {
-                if (b2 != 4) {
-                    knb.c();
-                    return 0;
-                }
-                boolean z6 = this.h;
-                xz9 xz9Var = this.e;
-                if (z6) {
-                    j = this.i + this.m;
-                } else if (xz9Var.b == -9223372036854775807L) {
-                    j2 = 0;
-                    s = this.k;
-                    if (s == 8 || this.o == null) {
-                        int i = 4;
-                        if (s == 9 || this.p == null) {
-                            j3 = -9223372036854775807L;
-                            if (s == 18 || this.n) {
-                                ((bd3) ga4Var).l(this.l, false);
-                                z = false;
-                                z2 = false;
-                            } else {
-                                d38 g = g((bd3) ga4Var);
-                                if (g.A() == 2 && "onMetaData".equals(xz9.j(g)) && g.a() != 0 && g.A() == 8) {
-                                    HashMap i2 = xz9.i(g);
-                                    Object obj = i2.get("duration");
-                                    if (obj instanceof Double) {
-                                        double doubleValue = ((Double) obj).doubleValue();
-                                        if (doubleValue > 0.0d) {
-                                            xz9Var.b = (long) (doubleValue * 1000000.0d);
-                                        }
-                                    }
-                                    Object obj2 = i2.get("keyframes");
-                                    if (obj2 instanceof Map) {
-                                        Map map = (Map) obj2;
-                                        Object obj3 = map.get("filepositions");
-                                        Object obj4 = map.get("times");
-                                        if ((obj3 instanceof List) && (obj4 instanceof List)) {
-                                            List list = (List) obj3;
-                                            List list2 = (List) obj4;
-                                            int size = list2.size();
-                                            xz9Var.c = new long[size];
-                                            xz9Var.d = new long[size];
-                                            for (int i3 = 0; i3 < size; i3++) {
-                                                Object obj5 = list.get(i3);
-                                                Object obj6 = list2.get(i3);
-                                                if (!(obj6 instanceof Double) || !(obj5 instanceof Double)) {
-                                                    xz9Var.c = new long[0];
-                                                    xz9Var.d = new long[0];
-                                                    break;
-                                                }
-                                                xz9Var.c[i3] = (long) (((Double) obj6).doubleValue() * 1000000.0d);
-                                                xz9Var.d[i3] = ((Double) obj5).longValue();
-                                            }
-                                        }
-                                    }
-                                }
-                                long j4 = xz9Var.b;
-                                if (j4 != -9223372036854775807L) {
-                                    this.f.m0(new ft5(j4, xz9Var.d, xz9Var.c));
-                                    this.n = true;
-                                }
-                                z2 = true;
-                                z = false;
-                            }
+        byte b = this.a;
+        qo5 qo5Var = this.c;
+        switch (b) {
+            case 0:
+                Integer num = (Integer) obj;
+                List fragmentStack = qo5Var.getFragmentStack();
+                boolean z2 = true;
+                e eVar = null;
+                for (int size = fragmentStack.size() - 1; size >= 0; size--) {
+                    eVar = (e) fragmentStack.get(size);
+                    if (!(eVar instanceof rl3) && !(eVar instanceof en6)) {
+                        if (z2) {
+                            eVar.finishFragment();
+                            z2 = false;
                         } else {
-                            if (!this.n) {
-                                this.f.m0(new nd0(-9223372036854775807L));
-                                this.n = true;
-                            }
-                            kmc kmcVar = this.p;
-                            d38 g2 = g((bd3) ga4Var);
-                            kmcVar.getClass();
-                            int A2 = g2.A();
-                            int i4 = (A2 >> 4) & 15;
-                            int i5 = A2 & 15;
-                            if (i5 != 7) {
-                                throw new qpb(dn9.k(i5, "Video format not supported: "));
-                            }
-                            kmcVar.g = i4;
-                            if (i4 != 5) {
-                                d38 d38Var3 = kmcVar.b;
-                                v7c v7cVar = (v7c) kmcVar.a;
-                                d38 d38Var4 = kmcVar.c;
-                                int A3 = g2.A();
-                                g2.f(3);
-                                byte[] bArr = g2.a;
-                                j3 = -9223372036854775807L;
-                                int i6 = g2.b;
-                                int i7 = i6 + 1;
-                                g2.b = i7;
-                                int i8 = ((bArr[i6] & 255) << 24) >> 8;
-                                g2.b = i6 + 2;
-                                int i9 = i8 | ((bArr[i7] & 255) << 8);
-                                g2.b = i6 + 3;
-                                long j5 = ((i9 | (bArr[r5] & 255)) * 1000) + j2;
-                                if (A3 == 0 && !kmcVar.e) {
-                                    byte[] bArr2 = new byte[g2.a()];
-                                    d38 d38Var5 = new d38(bArr2);
-                                    g2.k(0, g2.a(), bArr2);
-                                    jd0 a = jd0.a(d38Var5);
-                                    kmcVar.d = a.b;
-                                    cr4 cr4Var = new cr4();
-                                    cr4Var.r = jk7.n("video/x-flv");
-                                    cr4Var.s = jk7.n("video/avc");
-                                    cr4Var.k = a.l;
-                                    cr4Var.z = a.c;
-                                    cr4Var.A = a.d;
-                                    cr4Var.H = a.k;
-                                    cr4Var.v = a.a;
-                                    utb.v(cr4Var, v7cVar);
-                                    kmcVar.e = true;
-                                } else if (A3 == 1 && kmcVar.e) {
-                                    int i10 = kmcVar.g == 1 ? 1 : 0;
-                                    if (kmcVar.f || i10 != 0) {
-                                        byte[] bArr3 = d38Var4.a;
-                                        bArr3[0] = 0;
-                                        bArr3[1] = 0;
-                                        bArr3[2] = 0;
-                                        int i11 = 4 - kmcVar.d;
-                                        int i12 = 0;
-                                        while (g2.a() > 0) {
-                                            g2.k(i11, kmcVar.d, d38Var4.a);
-                                            d38Var4.N(0);
-                                            int E = d38Var4.E();
-                                            d38Var3.N(0);
-                                            v7cVar.e(i, d38Var3);
-                                            v7cVar.e(E, g2);
-                                            i12 = i12 + 4 + E;
-                                            i = 4;
-                                        }
-                                        ((v7c) kmcVar.a).a(j5, i10, i12, 0, null);
-                                        kmcVar.f = true;
-                                        z3 = true;
-                                        if (z3) {
-                                            z = true;
-                                            z2 = true;
-                                        }
-                                    }
-                                }
-                                z3 = false;
-                                if (z3) {
-                                }
-                            } else {
-                                j3 = -9223372036854775807L;
-                            }
-                            z = false;
-                            z2 = true;
+                            eVar.removeSelfFromStack();
                         }
+                    }
+                    e eVar2 = eVar;
+                    e eVar3 = !(eVar2 instanceof en6) ? ((en6) eVar2).N : eVar2;
+                    z = eVar3 instanceof rl3;
+                    ty1 ty1Var = this.b;
+                    if (z) {
+                        ty1Var.a(eVar2);
+                        break;
                     } else {
-                        if (!this.n) {
-                            this.f.m0(new nd0(-9223372036854775807L));
-                            this.n = true;
-                        }
-                        w40 w40Var = this.o;
-                        d38 g3 = g((bd3) ga4Var);
-                        v7c v7cVar2 = (v7c) w40Var.a;
-                        if (w40Var.b) {
-                            g3.O(1);
-                        } else {
-                            int A4 = g3.A();
-                            int i13 = (A4 >> 4) & 15;
-                            w40Var.d = i13;
-                            if (i13 == 2) {
-                                int i14 = w40.e[(A4 >> 2) & 3];
-                                cr4 cr4Var2 = new cr4();
-                                cr4Var2.r = jk7.n("video/x-flv");
-                                cr4Var2.s = jk7.n("audio/mpeg");
-                                cr4Var2.M = 1;
-                                cr4Var2.O = i14;
-                                utb.v(cr4Var2, v7cVar2);
-                                w40Var.c = true;
-                            } else {
-                                if (i13 == 7) {
-                                    str = "audio/g711-alaw";
-                                } else if (i13 == 8) {
-                                    str = "audio/g711-mlaw";
-                                } else if (i13 != 10) {
-                                    throw new qpb("Audio format not supported: " + w40Var.d);
-                                }
-                                cr4 cr4Var3 = new cr4();
-                                cr4Var3.r = jk7.n("video/x-flv");
-                                cr4Var3.s = jk7.n(str);
-                                cr4Var3.M = 1;
-                                cr4Var3.O = 8000;
-                                utb.v(cr4Var3, v7cVar2);
-                                w40Var.c = true;
-                            }
-                            w40Var.b = true;
-                        }
-                        v7c v7cVar3 = (v7c) w40Var.a;
-                        if (w40Var.d == 2) {
-                            int a2 = g3.a();
-                            v7cVar3.e(a2, g3);
-                            ((v7c) w40Var.a).a(j2, 1, a2, 0, null);
-                        } else {
-                            int A5 = g3.A();
-                            if (A5 == 0 && !w40Var.c) {
-                                int a3 = g3.a();
-                                byte[] bArr4 = new byte[a3];
-                                g3.k(0, a3, bArr4);
-                                h1 j6 = yo2.j(new ze1(a3, bArr4), false);
-                                cr4 cr4Var4 = new cr4();
-                                cr4Var4.r = jk7.n("video/x-flv");
-                                cr4Var4.s = jk7.n("audio/mp4a-latm");
-                                cr4Var4.k = j6.c;
-                                cr4Var4.M = j6.b;
-                                cr4Var4.O = j6.a;
-                                cr4Var4.v = Collections.singletonList(bArr4);
-                                utb.v(cr4Var4, v7cVar3);
-                                w40Var.c = true;
-                            } else if (w40Var.d != 10 || A5 == 1) {
-                                int a4 = g3.a();
-                                v7cVar3.e(a4, g3);
-                                ((v7c) w40Var.a).a(j2, 1, a4, 0, null);
-                            }
-                            z = false;
-                            z2 = true;
-                            j3 = -9223372036854775807L;
-                        }
-                        z = true;
-                        z2 = true;
-                        j3 = -9223372036854775807L;
+                        rl3 rl3Var = (rl3) eVar3;
+                        rl3Var.g3();
+                        ol.e3(new cp1(rl3Var, num, ty1Var, eVar2, (byte) 21), 80L);
+                        break;
                     }
-                    if (!this.h && z) {
-                        this.h = true;
-                        this.i = xz9Var.b != j3 ? -this.m : 0L;
-                    }
-                    this.j = 4;
-                    this.g = (byte) 2;
-                    if (!z2) {
-                        return 0;
-                    }
-                } else {
-                    j = this.m;
                 }
-                j2 = j;
-                s = this.k;
-                if (s == 8) {
+                e eVar22 = eVar;
+                if (!(eVar22 instanceof en6)) {
                 }
-                int i15 = 4;
-                if (s == 9) {
+                z = eVar3 instanceof rl3;
+                ty1 ty1Var2 = this.b;
+                if (z) {
                 }
-                j3 = -9223372036854775807L;
-                if (s == 18) {
-                }
-                ((bd3) ga4Var).l(this.l, false);
-                z = false;
-                z2 = false;
-                if (!this.h) {
-                    this.h = true;
-                    this.i = xz9Var.b != j3 ? -this.m : 0L;
-                }
-                this.j = 4;
-                this.g = (byte) 2;
-                if (!z2) {
-                }
-            }
+                break;
+            default:
+                this.b.a(qo5Var.getLastFragment());
+                break;
         }
     }
 
-    @Override // fa4
-    public final boolean c(ga4 ga4Var) {
-        d38 d38Var = this.a;
-        bd3 bd3Var = (bd3) ga4Var;
-        bd3Var.d(d38Var.a, 0, 3, false);
-        d38Var.N(0);
-        if (d38Var.D() == 4607062) {
-            bd3Var.d(d38Var.a, 0, 2, false);
-            d38Var.N(0);
-            if ((d38Var.H() & es7.Y3) == 0) {
-                bd3Var.d(d38Var.a, 0, 4, false);
-                d38Var.N(0);
-                int m = d38Var.m();
-                bd3Var.f = 0;
-                bd3Var.a(m, false);
-                bd3Var.d(d38Var.a, 0, 4, false);
-                d38Var.N(0);
-                if (d38Var.m() == 0) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-    @Override // fa4
-    public final void d(long j, long j2) {
-        if (j == 0) {
-            this.g = (byte) 1;
-            this.h = false;
-        } else {
-            this.g = (byte) 3;
-        }
-        this.j = 0;
-    }
-
-    @Override // fa4
-    public final List e() {
-        hs5 hs5Var = js5.b;
-        return te9.e;
-    }
-
-    @Override // fa4
-    public final void f(ha4 ha4Var) {
-        this.f = ha4Var;
-    }
-
-    public final d38 g(bd3 bd3Var) {
-        int i = this.l;
-        d38 d38Var = this.d;
-        byte[] bArr = d38Var.a;
-        if (i > bArr.length) {
-            d38Var.L(0, new byte[Math.max(bArr.length << 1, i)]);
-        } else {
-            d38Var.N(0);
-        }
-        d38Var.M(this.l);
-        bd3Var.c(d38Var.a, 0, this.l, false);
-        return d38Var;
-    }
-
-    @Override // fa4
-    public final fa4 a() {
-        return this;
-    }
-
-    @Override // fa4
-    public final void release() {
+    public /* synthetic */ zp4(qo5 qo5Var, ty1 ty1Var) {
+        this.c = qo5Var;
+        this.b = ty1Var;
     }
 }

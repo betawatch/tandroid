@@ -1,23 +1,29 @@
 // default package
 
 import android.media.metrics.LogSessionId;
+import android.os.Build;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class nl8 {
-    public LogSessionId a;
+    public static final nl8 c;
+    public final String a;
+    public final ml8 b;
 
-    public nl8() {
-        LogSessionId logSessionId;
-        logSessionId = LogSessionId.LOG_SESSION_ID_NONE;
-        this.a = logSessionId;
+    static {
+        new nl8("");
+        c = new nl8("preload");
     }
 
-    public final void a(LogSessionId logSessionId) {
-        LogSessionId logSessionId2;
-        LogSessionId logSessionId3 = this.a;
-        logSessionId2 = LogSessionId.LOG_SESSION_ID_NONE;
-        w2f.p(logSessionId3.equals(logSessionId2));
-        this.a = logSessionId;
+    public nl8(String str) {
+        this.a = str;
+        this.b = Build.VERSION.SDK_INT >= 31 ? new ml8() : null;
+    }
+
+    public final synchronized LogSessionId a() {
+        ml8 ml8Var;
+        ml8Var = this.b;
+        ml8Var.getClass();
+        return ml8Var.a;
     }
 }

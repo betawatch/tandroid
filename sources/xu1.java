@@ -3,7 +3,7 @@
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xu1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -23,7 +23,7 @@ public final /* synthetic */ class xu1 implements Runnable {
         lv1 lv1Var = this.b;
         switch (b) {
             case 0:
-                b41.b0(lv1Var.a).Q(R.raw.contact_check, 36, pf6.a0(null, null, 2131742380, chat.title)).k(true);
+                b41.b0(lv1Var.a).Q(R.raw.contact_check, 36, of6.a0(null, null, 2131742380, chat.title)).k(true);
                 break;
             case 1:
                 lv1Var.m(chat);

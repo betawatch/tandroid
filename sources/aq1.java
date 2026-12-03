@@ -5,7 +5,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aq1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class aq1 implements Runnable {
     public final void run() {
         ns1 ns1Var;
         ld2 ld2Var;
-        t87 primaryMessageObject;
+        s87 primaryMessageObject;
         TLRPC.Message message;
         byte b = this.a;
         bw1 bw1Var = this.b;
@@ -56,7 +56,7 @@ public final /* synthetic */ class aq1 implements Runnable {
                 bw1Var.F5();
                 break;
             case 3:
-                w3c f0 = w3c.f0(-bw1Var.l6, 0L);
+                v3c f0 = v3c.f0(-bw1Var.l6, 0L);
                 f0.E = bw1Var;
                 bw1Var.presentFragment(f0);
                 break;
@@ -87,7 +87,7 @@ public final /* synthetic */ class aq1 implements Runnable {
                 break;
             default:
                 if (bw1Var.getParentLayout() != null) {
-                    r5c.M0(bw1Var);
+                    q5c.M0(bw1Var);
                     break;
                 }
                 break;

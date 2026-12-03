@@ -7,39 +7,39 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class a31 extends o21 {
-    public final o79 a;
+    public final n79 a;
     public TextView b;
     public int c;
 
-    public a31(Context context, stb stbVar) {
-        super(context, stbVar);
-        o79 o79Var = new o79(context);
-        this.a = o79Var;
-        o79Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(o79Var, tye.h(56.0f, 48.0f, 8388627));
+    public a31(Context context, rtb rtbVar) {
+        super(context, rtbVar);
+        n79 n79Var = new n79(context);
+        this.a = n79Var;
+        n79Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(n79Var, sye.h(56.0f, 48.0f, 8388627));
         z21 z21Var = new z21(context, null, (byte) 0);
         z21Var.setDisablePaddingsOffset(true);
         this.b = z21Var;
-        es7.i(z21Var);
+        ds7.i(z21Var);
         this.b.setSingleLine();
         this.b.setTypeface(Typeface.SANS_SERIF);
         this.b.setTextSize(1, 15.0f);
         this.b.setEllipsize(TextUtils.TruncateAt.END);
         this.b.setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
-        addView(this.b, tye.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-        vub.G(this.b, xtb.xj, stbVar);
-        setTextColor(getThemedColor(xtb.yj));
-        setBackground(getThemedColor(xtb.wj));
+        addView(this.b, sye.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+        uub.G(this.b, wtb.xj, rtbVar);
+        setTextColor(getThemedColor(wtb.yj));
+        setBackground(getThemedColor(wtb.wj));
     }
 
     public final void g(int i, int i2, int i3, String... strArr) {
-        o79 o79Var = this.a;
-        o79Var.f(i, i2, i3, null);
+        n79 n79Var = this.a;
+        n79Var.f(i, i2, i3, null);
         for (String str : strArr) {
-            o79Var.h(this.c, str);
+            n79Var.h(this.c, str);
         }
     }
 
@@ -53,11 +53,11 @@ public class a31 extends o21 {
     }
 
     public final void i(TLRPC.Document document, String... strArr) {
-        o79 o79Var = this.a;
-        o79Var.setAutoRepeat(true);
-        o79Var.g(36, 36, document);
+        n79 n79Var = this.a;
+        n79Var.setAutoRepeat(true);
+        n79Var.g(36, 36, document);
         for (String str : strArr) {
-            o79Var.h(this.c, str);
+            n79Var.h(this.c, str);
         }
     }
 
@@ -68,7 +68,7 @@ public class a31 extends o21 {
     }
 
     public void setIconPaddingBottom(int i) {
-        this.a.setLayoutParams(tye.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
+        this.a.setLayoutParams(sye.i(56.0f, 48 - i, 8388627, 0.0f, 0.0f, 0.0f, i));
     }
 
     public void setTextColor(int i) {
@@ -76,8 +76,8 @@ public class a31 extends o21 {
         this.b.setTextColor(i);
     }
 
-    public a31(int i, int i2, stb stbVar, Context context) {
-        this(context, stbVar);
+    public a31(int i, int i2, rtb rtbVar, Context context) {
+        this(context, rtbVar);
         setBackground(i);
         setTextColor(i2);
     }

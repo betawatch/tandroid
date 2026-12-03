@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hd0 implements xa6, ug3 {
+public final class hd0 implements wa6, ug3 {
     public final ImageReceiver a;
     public final oc0 b;
     public long c;
@@ -17,7 +17,7 @@ public final class hd0 implements xa6, ug3 {
         ImageReceiver imageReceiver = new ImageReceiver(view);
         this.a = imageReceiver;
         imageReceiver.q0(id0Var.e / 2);
-        oc0 oc0Var = new oc0((stb) null);
+        oc0 oc0Var = new oc0((rtb) null);
         this.b = oc0Var;
         oc0Var.s(ol.M(22.0f));
     }
@@ -31,7 +31,7 @@ public final class hd0 implements xa6, ug3 {
         this.c = 0L;
     }
 
-    @Override // xa6
+    @Override // wa6
     public final int b(boolean z) {
         if (z) {
             return 0;
@@ -43,12 +43,12 @@ public final class hd0 implements xa6, ug3 {
         return (obj instanceof hd0) && this.c == ((hd0) obj).c;
     }
 
-    @Override // xa6
+    @Override // wa6
     public final int getHeight() {
         return this.e.e;
     }
 
-    @Override // xa6
+    @Override // wa6
     public final int getWidth() {
         return this.e.e;
     }

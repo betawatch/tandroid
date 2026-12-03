@@ -1,62 +1,39 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
+import android.graphics.RectF;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class y0b extends c89 {
-    public static final String d;
-    public static final String e;
-    public final int b;
-    public final float c;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class y0b implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b1b b;
 
-    static {
-        String str = hic.a;
-        d = "1";
-        e = "2";
+    public /* synthetic */ y0b(b1b b1bVar, byte b) {
+        this.a = b;
+        this.b = b1bVar;
     }
 
-    public y0b(int i, float f) {
-        boolean z = false;
-        w2f.e("maxStars must be a positive integer", i > 0);
-        if (f >= 0.0f && f <= i) {
-            z = true;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b1b b1bVar = this.b;
+        switch (b) {
+            case 0:
+                b1bVar.invalidate();
+                ol.d3(new y0b(b1bVar, (byte) 1));
+                break;
+            default:
+                a1b a1bVar = b1bVar.e;
+                if (a1bVar != null) {
+                    b1bVar.getVisibilityFactor();
+                    ProfileActivity profileActivity = ((ku8) a1bVar).b;
+                    RectF rectF = ProfileActivity.Z6;
+                    profileActivity.r.setTranslationX(profileActivity.g2(profileActivity.B6, profileActivity.D6));
+                    profileActivity.r.setTranslationY(profileActivity.h2(profileActivity.E6));
+                    break;
+                }
+                break;
         }
-        w2f.e("starRating is out of range [0, maxStars]", z);
-        this.b = i;
-        this.c = f;
-    }
-
-    @Override // c89
-    public final boolean b() {
-        return this.c != -1.0f;
-    }
-
-    @Override // c89
-    public final Bundle c() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(c89.a, 2);
-        bundle.putInt(d, this.b);
-        bundle.putFloat(e, this.c);
-        return bundle;
-    }
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof y0b)) {
-            return false;
-        }
-        y0b y0bVar = (y0b) obj;
-        return this.b == y0bVar.b && this.c == y0bVar.c;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
-    }
-
-    public y0b(int i) {
-        w2f.e("maxStars must be a positive integer", i > 0);
-        this.b = i;
-        this.c = -1.0f;
     }
 }

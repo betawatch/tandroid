@@ -6,9 +6,9 @@ import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class q71 extends View implements ptb {
+public final class q71 extends View implements otb {
     public Paint a;
     public Paint b;
     public float c;
@@ -24,20 +24,20 @@ public final class q71 extends View implements ptb {
         canvas.drawRoundRect(rectF, ol.M(3.0f), ol.M(3.0f), this.a);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         try {
             Paint paint = this.a;
-            int i = xtb.N6;
-            paint.setColor(xtb.w0(null, i, false));
-            this.b.setColor(xtb.p1(0.2f, xtb.w0(null, i, false)));
+            int i = wtb.N6;
+            paint.setColor(wtb.w0(null, i, false));
+            this.b.setColor(wtb.p1(0.2f, wtb.w0(null, i, false)));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

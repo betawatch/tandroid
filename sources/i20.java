@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class i20 extends FrameLayout {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final class i20 extends FrameLayout {
         switch (b) {
             case 0:
                 View[] viewArr = f30Var.c2;
-                int D = op8.D(248.0f, i3 - i, 4);
+                int D = np8.D(248.0f, i3 - i, 4);
                 for (int i5 = 0; i5 < 5; i5++) {
                     int M = (D * i5) + ol.M((i5 * 48) + 4);
                     int M2 = ol.M(9.0f);

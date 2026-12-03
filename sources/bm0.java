@@ -9,9 +9,9 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import java.lang.ref.WeakReference;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class bm0 extends f0e {
+public final class bm0 extends e0e {
     public final Paint a;
     public final Paint b;
     public final Matrix c;
@@ -29,13 +29,13 @@ public final class bm0 extends f0e {
         paint.setFilterBitmap(true);
     }
 
-    @Override // f0e
-    public final void b(Canvas canvas, w25 w25Var) {
-        x25 x25Var = (x25) gm0.w(w25Var);
+    @Override // e0e
+    public final void b(Canvas canvas, v25 v25Var) {
+        w25 w25Var = (w25) gm0.w(v25Var);
         gm0 gm0Var = this.f;
         fm0 fm0Var = gm0Var.S;
         int i = gm0Var.c;
-        Bitmap bitmap = x25Var.d;
+        Bitmap bitmap = w25Var.d;
         Object obj = this.d.get();
         Paint paint = this.a;
         if (bitmap != obj) {
@@ -54,7 +54,7 @@ public final class bm0 extends f0e {
             gm0Var.e0.c(canvas, 0);
         }
         if (this.e != null && bitmap != null && !bitmap.isRecycled() && i > 0) {
-            Matrix matrix = x25Var.b;
+            Matrix matrix = w25Var.b;
             Matrix matrix2 = this.c;
             matrix2.set(matrix);
             matrix2.postTranslate(-gm0Var.d, -gm0Var.e);
@@ -62,7 +62,7 @@ public final class bm0 extends f0e {
             paint.setAlpha(i);
             fm0Var.c(canvas, paint);
         }
-        int p1 = xtb.p1(i / 255.0f, gm0Var.y);
+        int p1 = wtb.p1(i / 255.0f, gm0Var.y);
         if (Color.alpha(p1) > 0) {
             Paint paint2 = this.b;
             paint2.setColor(p1);

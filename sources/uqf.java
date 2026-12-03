@@ -1,24 +1,29 @@
 // default package
 
-import java.io.Serializable;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum uqf {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(fpf.class, fpf.c),
-    s(Integer.class, null),
-    w(Object.class, null);
-
-    public final Class a;
-
-    uqf(Class cls, Serializable serializable) {
-        this.a = cls;
+public final class uqf extends mad implements wqf {
+    public final sqf Z(yv7 yv7Var, crf crfVar) {
+        sqf sqfVar;
+        Parcel obtain = Parcel.obtain();
+        obtain.writeInterfaceToken(this.c);
+        int i = fsd.a;
+        obtain.writeStrongBinder(yv7Var);
+        obtain.writeInt(1);
+        crfVar.writeToParcel(obtain, 0);
+        Parcel T = T(obtain, 1);
+        IBinder readStrongBinder = T.readStrongBinder();
+        if (readStrongBinder == null) {
+            sqfVar = null;
+        } else {
+            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter");
+            sqfVar = queryLocalInterface instanceof sqf ? (sqf) queryLocalInterface : new sqf(readStrongBinder, "com.google.mlkit.vision.segmentation.subject.aidls.ISubjectSegmenter", (byte) 8);
+        }
+        T.recycle();
+        return sqfVar;
     }
 }

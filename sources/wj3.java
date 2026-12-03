@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class wj3 extends cm3 {
     public final /* synthetic */ ql3 c0;
@@ -31,7 +31,7 @@ public final class wj3 extends cm3 {
         pd pdVar = new pd(3, null, rl3Var.getParentActivity());
         TLRPC.RequestPeerType requestPeerType = rl3Var.H;
         if (requestPeerType instanceof TLRPC.TL_requestPeerTypeBroadcast) {
-            Bundle j = ny6.j(0, "step");
+            Bundle j = my6.j(0, "step");
             Boolean bool = rl3Var.H.has_username;
             if (bool != null) {
                 j.putBoolean("forcePublic", bool.booleanValue());
@@ -48,9 +48,9 @@ public final class wj3 extends cm3 {
             Boolean bool3 = rl3Var.H.forum;
             bundle.putInt("chatType", (bool3 == null || !bool3.booleanValue()) ? 4 : 5);
             bundle.putBoolean("canToggleTopics", false);
-            sg5 sg5Var = new sg5(bundle);
-            sg5Var.Z = new ok3(rl3Var, pdVar);
-            rl3Var.presentFragment(sg5Var);
+            rg5 rg5Var = new rg5(bundle);
+            rg5Var.Z = new ok3(rl3Var, pdVar);
+            rl3Var.presentFragment(rg5Var);
         }
     }
 
@@ -58,7 +58,7 @@ public final class wj3 extends cm3 {
     public final void M(TLRPC.User user) {
         int i;
         i = ((e) this.d0).currentAccount;
-        zg7.s1(i).F3(null, user, null, 0, null, false, false);
+        yg7.s1(i).F3(null, user, null, 0, null, false, false);
     }
 
     @Override // cm3
@@ -66,14 +66,14 @@ public final class wj3 extends cm3 {
         return this.d0.T0 == 0;
     }
 
-    @Override // cm3, sc9
+    @Override // cm3, rc9
     public final void f() {
         b();
         int i = ql3.M;
         try {
             super.f();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
         rl3 rl3Var = this.d0;
         if (rl3Var.T0 == 15) {
@@ -86,15 +86,15 @@ public final class wj3 extends cm3 {
         int i;
         if (mh3Var.getMessage() != null) {
             rl3 rl3Var = this.d0;
-            q4c q4cVar = rl3Var.getMessagesController().h4;
+            p4c p4cVar = rl3Var.getMessagesController().h4;
             long j = -mh3Var.getDialogId();
             i = ((e) rl3Var).currentAccount;
-            TLRPC.TL_forumTopic f = q4cVar.f(j, t87.b2(i, mh3Var.getMessage().k, true, false));
+            TLRPC.TL_forumTopic f = p4cVar.f(j, s87.b2(i, mh3Var.getMessage().k, true, false));
             if (f != null) {
                 if (rl3Var.n2) {
                     rl3Var.k3(mh3Var.getDialogId(), f.id, false, null);
                 } else {
-                    kr4.n(rl3Var, -mh3Var.getDialogId(), f, 0);
+                    jr4.n(rl3Var, -mh3Var.getDialogId(), f, 0);
                 }
             }
         }

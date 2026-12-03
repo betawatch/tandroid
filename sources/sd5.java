@@ -3,36 +3,27 @@
 import org.telegram.messenger.voip.GroupCallMessage;
 import org.telegram.messenger.voip.GroupCallMessagesController;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class sd5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ GroupCallMessagesController b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ GroupCallMessage d;
+    public final /* synthetic */ GroupCallMessage b;
 
-    public /* synthetic */ sd5(GroupCallMessagesController groupCallMessagesController, long j, GroupCallMessage groupCallMessage, byte b) {
+    public /* synthetic */ sd5(GroupCallMessage groupCallMessage, byte b) {
         this.a = b;
-        this.b = groupCallMessagesController;
-        this.c = j;
-        this.d = groupCallMessage;
+        this.b = groupCallMessage;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        GroupCallMessage groupCallMessage = this.d;
-        long j = this.c;
-        GroupCallMessagesController groupCallMessagesController = this.b;
+        GroupCallMessage groupCallMessage = this.b;
         switch (b) {
             case 0:
-                groupCallMessagesController.lambda$processUpdate$0(j, groupCallMessage);
-                break;
-            case 1:
-                groupCallMessagesController.lambda$processUpdate$1(j, groupCallMessage);
+                groupCallMessage.notifyStateUpdate();
                 break;
             default:
-                groupCallMessagesController.lambda$processUpdate$2(j, groupCallMessage);
+                GroupCallMessagesController.lambda$sendCallMessage$4(groupCallMessage);
                 break;
         }
     }

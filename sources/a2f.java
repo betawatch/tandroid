@@ -1,82 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class a2f {
-    public static boolean a(int i, CharSequence charSequence) {
-        if (i >= charSequence.length()) {
+public final class a2f {
+    public final q1f a;
+    public final Integer b;
+
+    public /* synthetic */ a2f(ipb ipbVar) {
+        this.a = (q1f) ipbVar.b;
+        this.b = (Integer) ipbVar.c;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof a2f)) {
             return false;
         }
-        char charAt = charSequence.charAt(i);
-        switch (charAt) {
-            case '!':
-            case '\"':
-            case '#':
-            case '$':
-            case '%':
-            case '&':
-            case '\'':
-            case '(':
-            case ')':
-            case '*':
-            case '+':
-            case ',':
-            case '-':
-            case '.':
-            case '/':
-                return true;
-            default:
-                switch (charAt) {
-                    case es7.u0 /* 58 */:
-                    case es7.v0 /* 59 */:
-                    case es7.w0 /* 60 */:
-                    case es7.x0 /* 61 */:
-                    case es7.y0 /* 62 */:
-                    case es7.z0 /* 63 */:
-                    case '@':
-                        return true;
-                    default:
-                        switch (charAt) {
-                            case es7.b1 /* 91 */:
-                            case es7.c1 /* 92 */:
-                            case es7.d1 /* 93 */:
-                            case es7.e1 /* 94 */:
-                            case es7.f1 /* 95 */:
-                            case '`':
-                                return true;
-                            default:
-                                switch (charAt) {
-                                    case es7.G1 /* 123 */:
-                                    case es7.H1 /* 124 */:
-                                    case es7.I1 /* 125 */:
-                                    case es7.J1 /* 126 */:
-                                        return true;
-                                    default:
-                                        return false;
-                                }
-                        }
-                }
-        }
+        a2f a2fVar = (a2f) obj;
+        return p1f.a(this.a, a2fVar.a) && p1f.a(this.b, a2fVar.b) && p1f.a(null, null) && p1f.a(null, null);
     }
 
-    public static int b(char c, String str, int i, int i2) {
-        while (i < i2) {
-            if (str.charAt(i) != c) {
-                return i;
-            }
-            i++;
-        }
-        return i2;
-    }
-
-    public static int c(int i, int i2, CharSequence charSequence) {
-        while (i < i2) {
-            char charAt = charSequence.charAt(i);
-            if (charAt != '\t' && charAt != ' ') {
-                return i;
-            }
-            i++;
-        }
-        return i2;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
     }
 }

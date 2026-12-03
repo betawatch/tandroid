@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class of2 implements qic {
+public final /* synthetic */ class of2 implements pic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ eg2 b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class of2 implements qic {
         this.b = eg2Var;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
         byte b = this.a;
         eg2 eg2Var = this.b;
@@ -28,12 +28,12 @@ public final /* synthetic */ class of2 implements qic {
                 xh1 xh1Var = (xh1) obj;
                 if (eg2Var.getContext() != null) {
                     bw1 bw1Var = eg2Var.q1;
-                    j86 j86Var = new j86(22, eg2Var.a, eg2Var.H0, eg2Var.getContext(), bw1Var);
-                    j86Var.m1(xh1Var);
-                    j86Var.l1(eg2Var.U1, true);
-                    j86Var.n1(eg2Var.q1.a());
-                    j86Var.H2 = new nf2(eg2Var, (byte) 2);
-                    j86Var.show();
+                    i86 i86Var = new i86(22, eg2Var.a, eg2Var.H0, eg2Var.getContext(), bw1Var);
+                    i86Var.m1(xh1Var);
+                    i86Var.l1(eg2Var.U1, true);
+                    i86Var.n1(eg2Var.q1.a());
+                    i86Var.H2 = new nf2(eg2Var, (byte) 2);
+                    i86Var.show();
                     break;
                 }
                 break;

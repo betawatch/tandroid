@@ -2,22 +2,39 @@
 
 import android.net.Uri;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicLong;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ie6 {
-    public long a;
-    public m93 b;
-    public long c;
-    public Uri d;
-    public Map e = ye9.h;
-    public long f;
-    public long g;
+    public static final AtomicLong h = new AtomicLong();
+    public final long a;
+    public final m93 b;
+    public final Uri c;
+    public final Map d;
+    public final long e;
+    public final long f;
+    public final long g;
 
-    public ie6(long j, m93 m93Var, long j2) {
-        this.a = j;
-        this.b = m93Var;
-        this.d = m93Var.a;
-        this.c = j2;
+    public ie6(he6 he6Var) {
+        this.a = he6Var.a;
+        this.b = he6Var.b;
+        this.c = he6Var.d;
+        this.d = he6Var.e;
+        this.e = he6Var.c;
+        this.f = he6Var.f;
+        this.g = he6Var.g;
+    }
+
+    public final he6 a() {
+        he6 he6Var = new he6();
+        he6Var.a = this.a;
+        he6Var.b = this.b;
+        he6Var.d = this.c;
+        he6Var.e = this.d;
+        he6Var.c = this.e;
+        he6Var.f = this.f;
+        he6Var.g = this.g;
+        return he6Var;
     }
 }

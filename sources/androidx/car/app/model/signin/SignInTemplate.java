@@ -7,16 +7,16 @@ import j$.util.Objects;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class SignInTemplate implements iqb {
+public final class SignInTemplate implements hqb {
     private final List<Action> mActionList;
     private final ActionStrip mActionStrip;
     private final CarText mAdditionalText;
     private final Action mHeaderAction;
     private final CarText mInstructions;
     private final boolean mIsLoading;
-    private final sqa mSignInMethod;
+    private final rqa mSignInMethod;
     private final CarText mTitle;
 
     private SignInTemplate() {
@@ -62,10 +62,10 @@ public final class SignInTemplate implements iqb {
         return this.mInstructions;
     }
 
-    public sqa getSignInMethod() {
-        sqa sqaVar = this.mSignInMethod;
-        Objects.requireNonNull(sqaVar);
-        return sqaVar;
+    public rqa getSignInMethod() {
+        rqa rqaVar = this.mSignInMethod;
+        Objects.requireNonNull(rqaVar);
+        return rqaVar;
     }
 
     public CarText getTitle() {
@@ -84,7 +84,7 @@ public final class SignInTemplate implements iqb {
         return "SignInTemplate";
     }
 
-    public SignInTemplate(rqa rqaVar) {
+    public SignInTemplate(qqa qqaVar) {
         throw null;
     }
 }

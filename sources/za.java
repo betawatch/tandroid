@@ -3,17 +3,17 @@
 import android.content.Context;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class za extends di2 {
     public final /* synthetic */ byte d;
     public final /* synthetic */ ViewGroup e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public za(ow4 ow4Var, Context context, w73 w73Var) {
+    public za(nw4 nw4Var, Context context, w73 w73Var) {
         super(24, w73Var, context);
         this.d = (byte) 2;
-        this.e = ow4Var;
+        this.e = nw4Var;
     }
 
     @Override // android.view.View
@@ -31,14 +31,14 @@ public final class za extends di2 {
                 break;
             default:
                 super.invalidate();
-                ((ow4) viewGroup).invalidate();
+                ((nw4) viewGroup).invalidate();
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ za(ViewGroup viewGroup, Context context, stb stbVar, byte b) {
-        super(21, stbVar, context);
+    public /* synthetic */ za(ViewGroup viewGroup, Context context, rtb rtbVar, byte b) {
+        super(21, rtbVar, context);
         this.d = b;
         this.e = viewGroup;
     }

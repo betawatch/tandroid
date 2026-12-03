@@ -1,12 +1,12 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class tdf {
-    public static String a(yle yleVar) {
-        StringBuilder sb = new StringBuilder(yleVar.k());
-        for (int i = 0; i < yleVar.k(); i++) {
-            byte h = yleVar.h(i);
+    public static String a(h6e h6eVar) {
+        StringBuilder sb = new StringBuilder(h6eVar.j());
+        for (int i = 0; i < h6eVar.j(); i++) {
+            byte h = h6eVar.h(i);
             if (h == 34) {
                 sb.append("\\\"");
             } else if (h == 39) {

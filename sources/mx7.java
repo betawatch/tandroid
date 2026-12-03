@@ -1,38 +1,38 @@
 // default package
 
-import org.telegram.messenger.PushListenerController;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class mx7 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class mx7 implements DialogInterface.OnDismissListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ boolean[] b;
+    public final /* synthetic */ long c;
 
-    public /* synthetic */ mx7(int i, String str) {
-        this.c = i;
-        this.b = str;
+    public /* synthetic */ mx7(boolean[] zArr, long j, byte b) {
+        this.a = b;
+        this.b = zArr;
+        this.c = j;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.content.DialogInterface.OnDismissListener
+    public final void onDismiss(DialogInterface dialogInterface) {
         byte b = this.a;
-        int i = this.c;
-        String str = this.b;
+        long j = this.c;
+        boolean[] zArr = this.b;
         switch (b) {
             case 0:
-                t31 t = tx7.h().t(pf6.a0(null, null, i, str), null);
-                t.u = true;
-                t.j();
+                if (!zArr[0]) {
+                    sx7.g(j);
+                    break;
+                }
                 break;
             default:
-                PushListenerController.lambda$sendRegistrationToServer$1(str, i);
+                if (!zArr[0]) {
+                    sx7.g(j);
+                    break;
+                }
                 break;
         }
-    }
-
-    public /* synthetic */ mx7(String str, int i) {
-        this.b = str;
-        this.c = i;
     }
 }

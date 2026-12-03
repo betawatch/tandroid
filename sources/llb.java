@@ -1,104 +1,40 @@
 // default package
 
+import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Context;
-import android.view.ActionMode;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.View;
+import android.content.DialogInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class llb extends ActionMode {
-    public final Context a;
-    public final f9 b;
+public class llb extends rh3 {
+    public AlertDialog B0;
+    public DialogInterface.OnCancelListener C0;
+    public AlertDialog D0;
 
-    public llb(Context context, f9 f9Var) {
-        this.a = context;
-        this.b = f9Var;
+    @Override // rh3
+    public final Dialog P() {
+        AlertDialog alertDialog = this.B0;
+        if (alertDialog != null) {
+            return alertDialog;
+        }
+        this.s0 = false;
+        AlertDialog alertDialog2 = this.D0;
+        if (alertDialog2 != null) {
+            return alertDialog2;
+        }
+        Context n = n();
+        u2f.h(n);
+        AlertDialog create = new AlertDialog.Builder(n).create();
+        this.D0 = create;
+        return create;
     }
 
-    @Override // android.view.ActionMode
-    public final void finish() {
-        this.b.b();
-    }
-
-    @Override // android.view.ActionMode
-    public final View getCustomView() {
-        return this.b.c();
-    }
-
-    @Override // android.view.ActionMode
-    public final Menu getMenu() {
-        return new b77(this.a, this.b.d());
-    }
-
-    @Override // android.view.ActionMode
-    public final MenuInflater getMenuInflater() {
-        return this.b.e();
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getSubtitle() {
-        return this.b.f();
-    }
-
-    @Override // android.view.ActionMode
-    public final Object getTag() {
-        return this.b.b;
-    }
-
-    @Override // android.view.ActionMode
-    public final CharSequence getTitle() {
-        return this.b.g();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean getTitleOptionalHint() {
-        return this.b.a;
-    }
-
-    @Override // android.view.ActionMode
-    public final void invalidate() {
-        this.b.h();
-    }
-
-    @Override // android.view.ActionMode
-    public final boolean isTitleOptional() {
-        return this.b.i();
-    }
-
-    @Override // android.view.ActionMode
-    public final void setCustomView(View view) {
-        this.b.l(view);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(CharSequence charSequence) {
-        this.b.n(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTag(Object obj) {
-        this.b.b = obj;
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(CharSequence charSequence) {
-        this.b.p(charSequence);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitleOptionalHint(boolean z) {
-        this.b.q(z);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setSubtitle(int i) {
-        this.b.m(i);
-    }
-
-    @Override // android.view.ActionMode
-    public final void setTitle(int i) {
-        this.b.o(i);
+    @Override // rh3, android.content.DialogInterface.OnCancelListener
+    public final void onCancel(DialogInterface dialogInterface) {
+        DialogInterface.OnCancelListener onCancelListener = this.C0;
+        if (onCancelListener != null) {
+            onCancelListener.onCancel(dialogInterface);
+        }
     }
 }

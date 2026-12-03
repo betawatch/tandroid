@@ -1,25 +1,69 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class gl8 {
-    public final dn4 a;
+public interface gl8 {
+    void A(int i, hl8 hl8Var, hl8 hl8Var2);
 
-    public gl8(dn4 dn4Var) {
-        this.a = dn4Var;
-    }
+    void B(jx6 jx6Var);
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj instanceof gl8) {
-            return this.a.equals(((gl8) obj).a);
-        }
-        return false;
-    }
+    void C(jx6 jx6Var);
 
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
+    void D(wxb wxbVar, int i);
+
+    void E(f84 f84Var);
+
+    void F(f84 f84Var);
+
+    void G(se9 se9Var);
+
+    void H(int i, boolean z);
+
+    void J(tk8 tk8Var);
+
+    void K(el8 el8Var);
+
+    void L(zj7 zj7Var);
+
+    void M(int i, int i2);
+
+    void P(boolean z);
+
+    void a(hmc hmcVar);
+
+    void b(int i);
+
+    void c(fl8 fl8Var);
+
+    void d(boolean z);
+
+    void e(int i);
+
+    void f(int i);
+
+    void g(int i);
+
+    void i(boolean z);
+
+    void l(n00 n00Var);
+
+    void m(z7c z7cVar);
+
+    void o(boolean z);
+
+    void onRenderedFirstFrame();
+
+    void p(int i, boolean z);
+
+    void q(float f);
+
+    void r(int i, bx6 bx6Var);
+
+    void t(int i);
+
+    void v(boolean z);
+
+    void x(m63 m63Var);
+
+    void z(c8c c8cVar);
 }

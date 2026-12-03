@@ -1,48 +1,80 @@
 // default package
 
-import java.io.InputStream;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class w79 extends g61 {
-    public final long d;
+public final class w79 {
+    public final long a;
+    public final long b;
+    public final String c;
+    public int d;
 
-    public w79(InputStream inputStream, long j, long j2) {
-        super(inputStream, j);
-        this.d = j + j2;
+    public w79(long j, long j2, String str) {
+        this.c = str == null ? "" : str;
+        this.a = j;
+        this.b = j2;
     }
 
-    public final long e() {
-        return this.d - this.b;
-    }
-
-    @Override // g61, java.io.FilterInputStream, java.io.InputStream
-    public final int read(byte[] bArr, int i, int i2) {
-        long j = this.b;
-        long j2 = i2 + j;
-        long j3 = this.d;
-        if (j2 <= j3 || (i2 = (int) (j3 - j)) != 0) {
-            return super.read(bArr, i, i2);
+    public final w79 a(w79 w79Var, String str) {
+        w79 w79Var2;
+        long j;
+        String c = z8f.c(str, this.c);
+        if (w79Var == null) {
+            return null;
         }
-        return -1;
+        long j2 = w79Var.b;
+        if (!c.equals(z8f.c(str, w79Var.c))) {
+            return null;
+        }
+        long j3 = this.b;
+        if (j3 != -1) {
+            j = j2;
+            long j4 = this.a;
+            w79Var2 = null;
+            if (j4 + j3 == w79Var.a) {
+                return new w79(j4, j != -1 ? j3 + j : -1L, c);
+            }
+        } else {
+            w79Var2 = null;
+            j = j2;
+        }
+        if (j != -1) {
+            long j5 = w79Var.a;
+            if (j5 + j == this.a) {
+                return new w79(j5, j3 != -1 ? j + j3 : -1L, c);
+            }
+        }
+        return w79Var2;
     }
 
-    @Override // g61, java.io.FilterInputStream, java.io.InputStream
-    public final long skip(long j) {
-        long j2 = this.b;
-        long j3 = j2 + j;
-        long j4 = this.d;
-        if (j3 > j4) {
-            j = (int) (j4 - j2);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
-        return super.skip(j);
+        if (obj != null && w79.class == obj.getClass()) {
+            w79 w79Var = (w79) obj;
+            if (this.a == w79Var.a && this.b == w79Var.b && this.c.equals(w79Var.c)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override // g61, java.io.FilterInputStream, java.io.InputStream
-    public final int read() {
-        if (this.b == this.d) {
-            return -1;
+    public final int hashCode() {
+        int i = this.d;
+        if (i != 0) {
+            return i;
         }
-        return super.read();
+        int hashCode = this.c.hashCode() + ((((527 + ((int) this.a)) * 31) + ((int) this.b)) * 31);
+        this.d = hashCode;
+        return hashCode;
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("RangedUri(referenceUri=");
+        sb.append(this.c);
+        sb.append(", start=");
+        sb.append(this.a);
+        sb.append(", length=");
+        return my6.p(sb, this.b, ")");
     }
 }

@@ -6,7 +6,7 @@ import android.text.TextPaint;
 import android.text.style.ImageSpan;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class px3 extends ImageSpan {
     public Paint.FontMetricsInt a;
@@ -38,7 +38,7 @@ public final class px3 extends ImageSpan {
     @Override // android.text.style.DynamicDrawableSpan, android.text.style.ReplacementSpan
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
         boolean z;
-        this.n = ny6.d(this.b, this.c, 2.0f, f);
+        this.n = my6.d(this.b, this.c, 2.0f, f);
         this.r = ((i5 - i3) / 2.0f) + i3;
         boolean z2 = true;
         this.h = true;
@@ -62,7 +62,7 @@ public final class px3 extends ImageSpan {
             canvas.restore();
         }
         if (z) {
-            getDrawable().setAlpha(es7.d4);
+            getDrawable().setAlpha(ds7.d4);
         }
     }
 

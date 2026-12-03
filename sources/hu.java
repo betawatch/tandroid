@@ -2,7 +2,7 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class hu extends j11 {
     public final /* synthetic */ byte d = 1;
@@ -10,9 +10,9 @@ public final class hu extends j11 {
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object g;
 
-    public hu(lv1 lv1Var, t87 t87Var, ld2 ld2Var) {
+    public hu(lv1 lv1Var, s87 s87Var, ld2 ld2Var) {
         this.g = lv1Var;
-        this.e = t87Var;
+        this.e = s87Var;
         this.f = ld2Var;
     }
 
@@ -20,9 +20,9 @@ public final class hu extends j11 {
     public final void b() {
         switch (this.d) {
             case 0:
-                sm5 sm5Var = (sm5) this.e;
-                sm5Var.c.m(sm5Var.w, true);
-                View view = sm5Var.s;
+                rm5 rm5Var = (rm5) this.e;
+                rm5Var.c.m(rm5Var.w, true);
+                View view = rm5Var.s;
                 if (view != null) {
                     view.invalidate();
                 }
@@ -57,21 +57,21 @@ public final class hu extends j11 {
         Object obj3 = this.g;
         switch (b) {
             case 0:
-                oa6 oa6Var = (oa6) obj3;
-                sm5 sm5Var = (sm5) obj2;
-                sm5Var.getClass();
-                ka6 ka6Var = sm5Var.c;
+                na6 na6Var = (na6) obj3;
+                rm5 rm5Var = (rm5) obj2;
+                rm5Var.getClass();
+                ja6 ja6Var = rm5Var.c;
                 nw nwVar = (nw) obj;
-                sm5Var.s = nwVar != null ? nwVar.b : null;
-                ka6Var.m(sm5Var.w, true);
+                rm5Var.s = nwVar != null ? nwVar.b : null;
+                ja6Var.m(rm5Var.w, true);
                 if (nwVar != null) {
-                    sm5Var.w = ka6.j(nwVar.d, oa6Var.i, 0.0f);
-                    int w0 = xtb.w0(null, xtb.Ce, false);
-                    sm5Var.w.g(xtb.p1(0.8f, w0), xtb.p1(1.3f, w0), xtb.p1(1.0f, w0), xtb.p1(4.0f, w0));
-                    sm5Var.w.x.setStrokeWidth(ol.O(1.25f));
-                    ka6Var.b(sm5Var.w, nwVar);
+                    rm5Var.w = ja6.j(nwVar.d, na6Var.i, 0.0f);
+                    int w0 = wtb.w0(null, wtb.Ce, false);
+                    rm5Var.w.g(wtb.p1(0.8f, w0), wtb.p1(1.3f, w0), wtb.p1(1.0f, w0), wtb.p1(4.0f, w0));
+                    rm5Var.w.x.setStrokeWidth(ol.O(1.25f));
+                    ja6Var.b(rm5Var.w, nwVar);
                 }
-                View view = sm5Var.s;
+                View view = rm5Var.s;
                 if (view != null) {
                     view.invalidate();
                 }
@@ -79,7 +79,7 @@ public final class hu extends j11 {
                 break;
             default:
                 bw1 bw1Var = ((lv1) obj3).a;
-                bw1Var.pc = ((t87) obj2).e1();
+                bw1Var.pc = ((s87) obj2).e1();
                 bw1Var.qc = 0;
                 bw1Var.rc = null;
                 ((ld2) obj).invalidate();
@@ -87,9 +87,9 @@ public final class hu extends j11 {
         }
     }
 
-    public hu(sm5 sm5Var, nw nwVar, oa6 oa6Var) {
-        this.e = sm5Var;
+    public hu(rm5 rm5Var, nw nwVar, na6 na6Var) {
+        this.e = rm5Var;
         this.f = nwVar;
-        this.g = oa6Var;
+        this.g = na6Var;
     }
 }

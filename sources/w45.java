@@ -1,405 +1,152 @@
 // default package
 
-import android.app.Activity;
-import android.app.Dialog;
-import android.content.Context;
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
-import android.util.Pair;
-import android.util.SparseIntArray;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.TextView;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.ActionBarLayout;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.ActionBar.e;
+import android.graphics.drawable.GradientDrawable;
+import android.view.animation.PathInterpolator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class w45 extends e {
-    public as0 E;
-    public int F;
-    public v86 G;
-    public boolean H;
-    public boolean I;
-    public int J;
-    public int K;
-    public final Paint L;
-    public int M;
-    public boolean N;
-    public int O;
-    public int P;
-    public int Q;
-    public int R;
-    public final t45 a;
-    public final t45 b;
-    public mc9 c;
-    public Drawable d;
-    public x0b e;
-    public boolean f;
-    public boolean h;
-    public float n;
-    public int r;
-    public v45 s;
-    public float w;
-    public final Canvas x;
-    public float y;
+public final class w45 extends Drawable {
+    public static final PathInterpolator i = new PathInterpolator(0.42f, 0.0f, 0.58f, 1.0f);
+    public final PathInterpolator a;
+    public final GradientDrawable b;
+    public final byte e;
+    public final int[] f;
+    public int g;
+    public final Paint c = new Paint(1);
+    public final Rect d = new Rect();
+    public int h = ds7.d4;
 
-    public w45() {
-        super(null);
-        int i = xtb.Gk;
-        int i2 = xtb.Hk;
-        int i3 = xtb.Ik;
-        int i4 = xtb.Jk;
-        this.a = new t45(i, i2, i3, i4, null, (byte) 0);
-        t45 t45Var = new t45(i, i2, i3, i4, null, (byte) 1);
-        this.b = t45Var;
-        this.x = new Canvas(Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888));
-        this.F = -1;
-        this.H = true;
-        this.L = new Paint();
-        t45Var.n = true;
-        this.Q = -1;
+    /* JADX WARN: Multi-variable type inference failed */
+    public w45(int i2) {
+        GradientDrawable gradientDrawable = new GradientDrawable();
+        this.b = gradientDrawable;
+        this.a = i;
+        this.f = new int[8];
+        this.e = i2;
+        if (i2 == 1) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
+        } else if (i2 == 2) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);
+        } else if (i2 == 4) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.RIGHT_LEFT);
+        } else if (i2 == 8) {
+            gradientDrawable.setOrientation(GradientDrawable.Orientation.BOTTOM_TOP);
+        }
+        b(0);
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public View createView(Context context) {
-        this.hasOwnBackground = true;
-        Rect rect = new Rect();
-        Drawable mutate = context.getDrawable(R.drawable.sheet_shadow_round).mutate();
-        this.d = mutate;
-        int themedColor = getThemedColor(xtb.h5);
-        this.P = themedColor;
-        mutate.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
-        this.d.getPadding(rect);
-        ro5 ro5Var = this.parentLayout;
-        this.J = (ro5Var == null || !((ActionBarLayout) ro5Var).T0) ? ol.m : 0;
-        this.s = new v45(this, getParentActivity());
-        if (this.simpleActionBar == null) {
-            ro5 ro5Var2 = this.parentLayout;
-            if (ro5Var2 != null && ((ActionBarLayout) ro5Var2).T0) {
-                this.actionBar.setOccupyStatusBar(false);
-            }
-            this.actionBar.setAddToContainer(false);
+    public static void a(PathInterpolator pathInterpolator, int i2, int[] iArr) {
+        int length = iArr.length - 1;
+        int alpha = Color.alpha(i2);
+        for (int i3 = length; i3 >= 0; i3--) {
+            iArr[i3] = lo2.o(i2, (int) (pathInterpolator.getInterpolation((length - i3) / length) * alpha));
         }
-        this.c = new mc9(context, null);
-        v86 l0 = l0(context);
-        this.G = l0;
-        this.c.setLayoutManager(l0);
-        v86 v86Var = this.G;
-        if (v86Var instanceof mg4) {
-            ((mg4) v86Var).R = true;
-        }
-        sc9 k0 = k0();
-        this.c.setAdapter(k0);
-        boolean z = k0 instanceof lfc;
-        mc9 mc9Var = this.c;
-        if (z) {
-            y22 y22Var = new y22(this, (byte) 2);
-            int M = ol.M(12.0f);
-            float M2 = ol.M(16.0f);
-            mc9Var.getClass();
-            SparseIntArray sparseIntArray = new SparseIntArray();
-            Pair pair = new Pair(new r(mc9Var, y22Var, sparseIntArray, (byte) 3), new y22(sparseIntArray, (byte) 7));
-            mc9Var.A1((ric) pair.first, (ric) pair.second, M, M2, true);
-        } else {
-            mc9Var.setSections(true);
-        }
-        this.c.setClipToPadding(false);
-        this.c.j(new gq2(this, (byte) 16));
-        this.E = new as0(context);
-        v45 v45Var = this.s;
-        x0b m0 = m0();
-        this.e = m0;
-        v45Var.addView(m0, tye.c(-2.0f, -1));
-        this.s.addView(this.E, tye.c(-2.0f, -1));
-        i0();
-        this.s.addView(p0());
-        this.fragmentView = this.s;
-        ep2 ep2Var = new ep2(this, (byte) 21);
-        bra braVar = this.simpleActionBar;
-        if (braVar != null) {
-            braVar.setBackground(null);
-            this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-            this.simpleActionBar.setActionBarMenuOnItemClick(ep2Var);
-            this.simpleActionBar.setForceSkipTouches(true);
-        } else {
-            this.actionBar.setBackground(null);
-            this.actionBar.setCastShadows(false);
-            this.actionBar.setBackButtonImage(R.drawable.ic_ab_back);
-            this.actionBar.setActionBarMenuOnItemClick(ep2Var);
-            this.actionBar.setForceSkipTouches(true);
-        }
-        x0();
-        return this.fragmentView;
     }
 
-    @Override // org.telegram.ui.ActionBar.e
-    public final ArrayList getThemeDescriptions() {
-        return v5f.a(new r10(this, (byte) 7), xtb.Ck, xtb.Dk, xtb.Ek, xtb.Fk, xtb.Gk, xtb.Hk, xtb.Ik, xtb.Jk, xtb.Kk, xtb.Mk, xtb.Nk, xtb.Lk, xtb.Qk);
-    }
-
-    public void h0() {
-        mc9 mc9Var = this.c;
-        if (mc9Var == null || this.G == null || this.Q < 0) {
+    public final void b(int i2) {
+        if (this.g == i2) {
             return;
         }
-        int i = this.R;
-        mc9Var.L(0);
-        this.G.g1(this.Q, i);
-        this.Q = -1;
+        this.g = i2;
+        PathInterpolator pathInterpolator = this.a;
+        int[] iArr = this.f;
+        a(pathInterpolator, i2, iArr);
+        this.b.setColors(iArr);
+        this.c.setColor(wtb.p1(this.h / 255.0f, this.g));
     }
 
-    public void i0() {
-        this.s.addView(this.c, tye.c(-1.0f, -1));
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isActionBarCrossfadeEnabled() {
-        return false;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isLightStatusBar() {
-        return this.N && !xtb.I.o();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public boolean isSwipeBackEnabled(MotionEvent motionEvent) {
-        return true;
-    }
-
-    public final void j0(String str, CharSequence charSequence, FrameLayout frameLayout, fp0 fp0Var) {
-        as0 as0Var = this.E;
-        FrameLayout frameLayout2 = (FrameLayout) as0Var.e;
-        ((TextView) as0Var.b).setText(str);
-        na6 na6Var = (na6) as0Var.c;
-        na6Var.setText(charSequence);
-        na6Var.setMaxWidth(fk5.a(na6Var.getText(), na6Var.getPaint()));
-        FrameLayout frameLayout3 = (FrameLayout) as0Var.d;
-        if (frameLayout != null) {
-            frameLayout3.removeAllViews();
-            frameLayout3.addView(frameLayout, tye.e(-1, -2, 1));
-            frameLayout3.setClickable(frameLayout.isClickable());
-        } else {
-            frameLayout3.setClickable(false);
+    public final void c(int i2, int i3) {
+        Rect rect = this.d;
+        if (rect.left == 0 && rect.top == i2 && rect.right == 0 && rect.bottom == i3) {
+            return;
         }
-        if (fp0Var != null) {
-            frameLayout2.removeAllViews();
-            frameLayout2.addView(fp0Var, tye.e(-1, -2, 1));
-            frameLayout2.setClickable(fp0Var.isClickable());
-        } else {
-            frameLayout2.setClickable(false);
-        }
-        as0Var.requestLayout();
+        rect.set(0, i2, 0, i3);
+        onBoundsChange(getBounds());
     }
 
-    public abstract sc9 k0();
-
-    public v86 l0(Context context) {
-        return this.H ? new mg4((ol.M(68.0f) + this.J) - ol.M(16.0f), this.c) : new v86();
-    }
-
-    public x0b m0() {
-        return new vb(getParentActivity(), (byte) 3);
-    }
-
-    public boolean n0() {
-        return !(this instanceof f5b);
-    }
-
-    public View o0(Context context) {
-        tb tbVar = new tb((byte) 14, (Activity) context, this);
-        tbVar.setTag(-33024);
-        return tbVar;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onDialogDismiss(Dialog dialog) {
-        super.onDialogDismiss(dialog);
-        y0(false);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onInsets(int i, int i2, int i3, int i4) {
-        this.c.setPadding(0, 0, 0, i4);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onPause() {
-        super.onPause();
-        x0b x0bVar = this.e;
-        if (x0bVar != null) {
-            x0bVar.setPaused(true);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public void onResume() {
-        super.onResume();
-        this.e.setPaused(false);
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final void onThemeColorsChanged() {
-        super.onThemeColorsChanged();
-        try {
-            int themedColor = getThemedColor(xtb.h5);
-            Drawable drawable = this.d;
-            if (drawable != null && themedColor != this.P) {
-                this.P = themedColor;
-                drawable.setColorFilter(new PorterDuffColorFilter(themedColor, PorterDuff.Mode.MULTIPLY));
+    /* JADX WARN: Removed duplicated region for block: B:10:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:13:? A[RETURN, SYNTHETIC] */
+    @Override // android.graphics.drawable.Drawable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void draw(Canvas canvas) {
+        Canvas canvas2;
+        GradientDrawable gradientDrawable;
+        int i2;
+        int i3;
+        int i4;
+        int i5;
+        Rect bounds = getBounds();
+        if (!bounds.isEmpty()) {
+            Paint paint = this.c;
+            Rect rect = this.d;
+            byte b = this.e;
+            if (b == 1 && (i5 = rect.left) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(bounds.left, bounds.top, Math.min(bounds.right, r2 + i5), bounds.bottom, paint);
+            } else if (b == 2 && (i4 = rect.top) > 0) {
+                float f = bounds.left;
+                int i6 = bounds.top;
+                float f2 = i6;
+                float f3 = bounds.right;
+                float min = Math.min(bounds.bottom, i6 + i4);
+                canvas2 = canvas;
+                canvas2.drawRect(f, f2, f3, min, paint);
+            } else if (b == 4 && (i3 = rect.right) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(Math.max(bounds.left, bounds.right - i3), bounds.top, bounds.right, bounds.bottom, paint);
+            } else if (b == 8 && (i2 = rect.bottom) > 0) {
+                canvas2 = canvas;
+                canvas2.drawRect(bounds.left, Math.max(bounds.top, bounds.bottom - i2), bounds.right, bounds.bottom, paint);
             }
-            x0b x0bVar = this.e;
-            if (x0bVar == null || x0bVar.a == null || this.s == null) {
+            gradientDrawable = this.b;
+            if (gradientDrawable.getBounds().isEmpty()) {
+                gradientDrawable.draw(canvas2);
                 return;
             }
-            x0();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
-    }
-
-    public final FrameLayout p0() {
-        bra braVar = this.simpleActionBar;
-        return braVar != null ? braVar : this.actionBar;
-    }
-
-    public float q0() {
-        return 0.0f;
-    }
-
-    public View r0() {
-        return this.c;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final Dialog showDialog(Dialog dialog) {
-        Dialog showDialog = super.showDialog(dialog);
-        y0(showDialog != null);
-        return showDialog;
-    }
-
-    public void u0() {
-        View view;
-        int i;
-        mc9 mc9Var = this.c;
-        if (mc9Var == null || mc9Var.getChildCount() <= 0) {
             return;
         }
-        int i2 = 0;
-        while (true) {
-            if (i2 >= this.c.getChildCount()) {
-                view = null;
-                i = -1;
-                break;
-            }
-            view = this.c.getChildAt(i2);
-            this.c.getClass();
-            i = RecyclerView.S(view);
-            if (i >= 0 && view.getTop() < Integer.MAX_VALUE) {
-                view.getTop();
-                break;
-            }
-            i2++;
-        }
-        if (view != null) {
-            this.Q = i;
-            this.R = view.getTop();
+        canvas2 = canvas;
+        gradientDrawable = this.b;
+        if (gradientDrawable.getBounds().isEmpty()) {
         }
     }
 
-    public final Paint v0(float f, float f2) {
-        int measuredWidth = this.s.getMeasuredWidth();
-        int measuredHeight = this.s.getMeasuredHeight();
-        t45 t45Var = this.b;
-        t45Var.d(0, (-f) - ((this.s.getMeasuredWidth() * 0.1f) * this.n), 0, measuredWidth, -f2, measuredHeight);
-        return t45Var.f;
+    @Override // android.graphics.drawable.Drawable
+    public final int getAlpha() {
+        return this.h;
     }
 
-    public final void w0() {
-        if (this.s.getMeasuredWidth() == 0 || this.s.getMeasuredHeight() == 0 || this.E == null) {
-            return;
-        }
-        int measuredWidth = this.s.getMeasuredWidth();
-        int measuredHeight = this.s.getMeasuredHeight();
-        t45 t45Var = this.a;
-        t45Var.d(0, 0.0f, 0, measuredWidth, 0.0f, measuredHeight);
-        Canvas canvas = this.x;
-        canvas.save();
-        canvas.scale(100.0f / this.s.getMeasuredWidth(), 100.0f / this.s.getMeasuredHeight());
-        canvas.drawRect(0.0f, 0.0f, this.s.getMeasuredWidth(), this.s.getMeasuredHeight(), t45Var.f);
-        canvas.restore();
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -3;
     }
 
-    public final void x0() {
-        if (this.E != null) {
-            if (this.actionBar == null && this.simpleActionBar == null) {
-                return;
-            }
-            this.L.setColor(getThemedColor(xtb.h5));
-            if (this.actionBar != null) {
-                int w0 = xtb.w0(null, xtb.Kk, false);
-                if (w0 != this.O) {
-                    this.O = w0;
-                    this.actionBar.L(w0, false);
-                }
-                int o = lo2.o(w0, 60);
-                a aVar = this.actionBar;
-                if (aVar.q0 != o) {
-                    aVar.K(o, false);
-                }
-            }
-            this.e.a.g();
-            as0 as0Var = this.E;
-            if (as0Var != null) {
-                boolean z = this.N;
-                TextView textView = (TextView) as0Var.b;
-                if (z) {
-                    int i = xtb.G6;
-                    textView.setTextColor(xtb.w0(null, i, false));
-                    ((na6) this.E.c).setTextColor(xtb.w0(null, i, false));
-                    ((na6) this.E.c).setLinkTextColor(xtb.w0(null, xtb.Xc, false));
-                } else {
-                    int i2 = xtb.Kk;
-                    textView.setTextColor(xtb.w0(null, i2, false));
-                    ((na6) this.E.c).setTextColor(xtb.w0(null, i2, false));
-                    ((na6) this.E.c).setLinkTextColor(xtb.w0(null, xtb.Xc, false));
-                }
-            }
-            w0();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        int i2 = rect.left;
+        Rect rect2 = this.d;
+        this.b.setBounds(i2 + rect2.left, rect.top + rect2.top, rect.right - rect2.right, rect.bottom - rect2.bottom);
     }
 
-    public final void y0(boolean z) {
-        if (z != this.f) {
-            this.f = z;
-            this.e.setPaused(z);
-            this.s.invalidate();
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i2) {
+        this.h = i2;
+        this.b.setAlpha(i2);
+        this.c.setColor(wtb.p1(this.h / 255.0f, this.g));
     }
 
-    public boolean z0() {
-        return this instanceof f5b;
-    }
-
-    public void s0(boolean z) {
-    }
-
-    public void t0(float f) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
+        this.b.setColorFilter(colorFilter);
+        this.c.setColorFilter(colorFilter);
     }
 }

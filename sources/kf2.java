@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kf2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,17 +29,17 @@ public final /* synthetic */ class kf2 implements Runnable {
                     lf2Var.n1 = 1.0f;
                     lf2Var.setWillNotDraw(false);
                     mf2Var.b = lf2Var;
-                    int M = ol.M(4.0f) + (pf6.a0 ? (byte) 0 : b3);
+                    int M = ol.M(4.0f) + (of6.a0 ? (byte) 0 : b3);
                     int M2 = ol.M(4.0f);
                     int M3 = ol.M(4.0f);
-                    if (!pf6.a0) {
+                    if (!of6.a0) {
                         b3 = 0;
                     }
                     lf2Var.setPadding(M, M2, M3 + b3, ol.M(b2));
-                    mf2Var.b.setDelegate(new ls9(mf2Var, (byte) 21));
+                    mf2Var.b.setDelegate(new ks9(mf2Var, (byte) 21));
                     mf2Var.b.setClipChildren(false);
                     mf2Var.b.setClipToPadding(false);
-                    mf2Var.addView(mf2Var.b, tye.e(-2, b2 + 70, 5));
+                    mf2Var.addView(mf2Var.b, sye.e(-2, b2 + 70, 5));
                 }
                 mf2Var.c(false);
                 if (!mf2Var.b.isEnabled()) {

@@ -1,13 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class r73 {
-    public final t59 a;
+    public final s59 a;
     public final boolean b;
 
-    public r73(t59 t59Var, boolean z) {
-        this.a = t59Var;
+    public r73(s59 s59Var, boolean z) {
+        this.a = s59Var;
         this.b = z;
     }
 

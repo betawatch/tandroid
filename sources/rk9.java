@@ -1,60 +1,25 @@
 // default package
 
-import android.graphics.Rect;
-import android.text.Layout;
-import org.telegram.tgnet.tl.TL_iv;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public interface rk9 {
+    void B1();
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class rk9 implements jsb {
-    public final /* synthetic */ Layout a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ tk9 d;
+    yrb E0();
 
-    public rk9(tk9 tk9Var, Layout layout, int i, int i2) {
-        this.d = tk9Var;
-        this.a = layout;
-        this.b = i;
-        this.c = i2;
-    }
+    void L0(CharSequence charSequence);
 
-    @Override // jsb
-    public final Layout a() {
-        return this.a;
-    }
+    xrb S0();
 
-    @Override // jsb
-    public final Rect c() {
-        return null;
-    }
+    jl0 Y0();
 
-    @Override // jsb
-    public final CharSequence getPrefix() {
-        return null;
-    }
+    boolean d1();
 
-    @Override // jsb
-    public final int getRow() {
-        return 0;
-    }
+    void e(ml9 ml9Var);
 
-    @Override // jsb
-    public final CharSequence getText() {
-        TL_iv.PageBlock pageBlock;
-        TL_iv.PageCaption pageCaption;
-        TL_iv.RichText richText;
-        jl0 Y0 = this.d.c.Y0();
-        return (Y0 == null || (pageBlock = Y0.b) == null || (pageCaption = pageBlock.caption) == null || (richText = pageCaption.text) == null) ? "" : wr9.r(richText, null, true);
-    }
+    void f2();
 
-    @Override // jsb
-    public final int getX() {
-        return this.b;
-    }
+    void o1(int i, int i2);
 
-    @Override // jsb
-    public final int getY() {
-        return this.c;
-    }
+    void q();
 }

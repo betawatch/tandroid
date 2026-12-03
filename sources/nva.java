@@ -1,249 +1,112 @@
 // default package
 
-import android.os.Looper;
-import android.util.AndroidRuntimeException;
-import android.view.Choreographer;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class nva {
-    public static final qu3 o = new qu3((byte) 1);
-    public static final qu3 p = new qu3((byte) 2);
-    public static final qu3 q = new qu3((byte) 3);
-    public static final qu3 r = new qu3((byte) 4);
-    public static final qu3 s = new qu3((byte) 5);
-    public static final qu3 t = new qu3((byte) 6);
-    public static final qu3 u = new qu3((byte) 7);
-    public static final qu3 v = new qu3((byte) 0);
-    public float a;
-    public float b;
+    public double a;
+    public double b;
     public boolean c;
-    public final Object d;
-    public final nn4 e;
-    public boolean f;
-    public float g;
-    public float h;
-    public long i;
-    public float j;
-    public final ArrayList k;
-    public final ArrayList l;
-    public ova m;
-    public float n;
+    public double d;
+    public double e;
+    public double f;
+    public double g;
+    public double h;
+    public double i;
+    public final s1 j;
 
-    public nva(Object obj, nn4 nn4Var, int i) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
+    public nva() {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
         this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = obj;
-        this.e = nn4Var;
-        if (nn4Var == s || nn4Var == t || nn4Var == u) {
-            this.j = 0.1f;
-            return;
-        }
-        if (nn4Var == v) {
-            this.j = 0.00390625f;
-        } else if (nn4Var == q || nn4Var == r) {
-            this.j = 0.00390625f;
+        this.i = Double.MAX_VALUE;
+        this.j = new s1();
+    }
+
+    public final void a(float f) {
+        if (f < 0.0f) {
+            nf6.i("Damping ratio must be non-negative");
         } else {
-            this.j = 1.0f;
+            this.b = f;
+            this.c = false;
         }
     }
 
-    public final void a(ru3 ru3Var) {
-        ArrayList arrayList = this.k;
-        if (arrayList.contains(ru3Var)) {
-            return;
-        }
-        arrayList.add(ru3Var);
-    }
-
-    public final void b(su3 su3Var) {
-        if (this.f) {
-            rkc.e("Error: Update listeners must be added beforethe animation.");
-            return;
-        }
-        ArrayList arrayList = this.l;
-        if (arrayList.contains(su3Var)) {
-            return;
-        }
-        arrayList.add(su3Var);
-    }
-
-    public final void c(float f) {
-        if (this.f) {
-            this.n = f;
-            return;
-        }
-        ova ovaVar = this.m;
-        if (ovaVar == null) {
-            ovaVar = new ova(f);
-            this.m = ovaVar;
-        }
-        ovaVar.i = f;
-        h();
-    }
-
-    public final void d() {
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be canceled on the main thread");
-        }
-        if (this.f) {
-            e(true);
-        }
-    }
-
-    public final void e(boolean z) {
-        ArrayList arrayList;
-        int i = 0;
-        this.f = false;
-        ThreadLocal threadLocal = ao.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new ao());
-        }
-        ao aoVar = (ao) threadLocal.get();
-        aoVar.a.remove(this);
-        ArrayList arrayList2 = aoVar.b;
-        int indexOf = arrayList2.indexOf(this);
-        if (indexOf >= 0) {
-            arrayList2.set(indexOf, null);
-            aoVar.e = true;
-        }
-        this.i = 0L;
-        this.c = false;
-        while (true) {
-            arrayList = this.k;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((ru3) arrayList.get(i)).a(this, z, this.b, this.a);
-            }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void f(float f) {
-        if (f > 0.0f) {
-            this.j = f;
+    public final void b(float f) {
+        if (f <= 0.0f) {
+            nf6.i("Spring stiffness constant must be positive.");
         } else {
-            of6.i("Minimum visible change must be positive.");
+            this.a = Math.sqrt(f);
+            this.c = false;
         }
     }
 
-    public final void g(float f) {
-        ArrayList arrayList;
-        this.e.b(this.d, f);
-        int i = 0;
-        while (true) {
-            arrayList = this.l;
-            if (i >= arrayList.size()) {
-                break;
-            }
-            if (arrayList.get(i) != null) {
-                ((su3) arrayList.get(i)).a(this, this.b, this.a);
-            }
-            i++;
-        }
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            if (arrayList.get(size) == null) {
-                arrayList.remove(size);
-            }
-        }
-    }
-
-    public final void h() {
-        ova ovaVar = this.m;
-        if (ovaVar == null) {
-            rkc.e("Incomplete SpringAnimation: Either final position or a spring force needs to be set.");
-            return;
-        }
-        double d = (float) ovaVar.i;
-        if (d > this.g) {
-            rkc.e("Final position of the spring cannot be greater than the max value.");
-            return;
-        }
-        if (d < this.h) {
-            rkc.e("Final position of the spring cannot be less than the min value.");
-            return;
-        }
-        double abs = Math.abs(this.j * 0.75f);
-        ovaVar.d = abs;
-        ovaVar.e = abs * 62.5d;
-        if (Looper.myLooper() != Looper.getMainLooper()) {
-            throw new AndroidRuntimeException("Animations may only be started on the main thread");
-        }
-        boolean z = this.f;
-        if (z || z) {
-            return;
-        }
-        this.f = true;
+    public final s1 c(double d, double d2, long j) {
+        double sin;
+        double cos;
         if (!this.c) {
-            this.b = this.e.a(this.d);
-        }
-        float f = this.b;
-        if (f > this.g || f < this.h) {
-            of6.i("Starting value need to be in between min value and max value");
-            return;
-        }
-        ThreadLocal threadLocal = ao.f;
-        if (threadLocal.get() == null) {
-            threadLocal.set(new ao());
-        }
-        ao aoVar = (ao) threadLocal.get();
-        ArrayList arrayList = aoVar.b;
-        if (arrayList.size() == 0) {
-            o17 o17Var = aoVar.d;
-            if (o17Var == null) {
-                o17Var = new o17(aoVar.c);
-                aoVar.d = o17Var;
+            if (this.i == Double.MAX_VALUE) {
+                jnb.g("Error: Final position of the spring must be set before the animation starts");
+                return null;
             }
-            ((Choreographer) o17Var.c).postFrameCallback((zn) o17Var.d);
+            double d3 = this.b;
+            if (d3 > 1.0d) {
+                double d4 = this.a;
+                this.f = (Math.sqrt((d3 * d3) - 1.0d) * d4) + ((-d3) * d4);
+                double d5 = this.b;
+                double d6 = this.a;
+                this.g = ((-d5) * d6) - (Math.sqrt((d5 * d5) - 1.0d) * d6);
+            } else if (d3 >= 0.0d && d3 < 1.0d) {
+                this.h = Math.sqrt(1.0d - (d3 * d3)) * this.a;
+            }
+            this.c = true;
         }
-        if (arrayList.contains(this)) {
-            return;
+        double d7 = j / 1000.0d;
+        double d8 = d - this.i;
+        double d9 = this.b;
+        if (d9 > 1.0d) {
+            double d10 = this.g;
+            double d11 = ((d10 * d8) - d2) / (d10 - this.f);
+            double d12 = d8 - d11;
+            sin = (Math.pow(2.718281828459045d, this.f * d7) * d11) + (Math.pow(2.718281828459045d, d10 * d7) * d12);
+            double d13 = this.g;
+            double pow = Math.pow(2.718281828459045d, d13 * d7) * d12 * d13;
+            double d14 = this.f;
+            cos = (Math.pow(2.718281828459045d, d14 * d7) * d11 * d14) + pow;
+        } else if (d9 == 1.0d) {
+            double d15 = this.a;
+            double d16 = (d15 * d8) + d2;
+            double d17 = (d16 * d7) + d8;
+            double pow2 = Math.pow(2.718281828459045d, (-d15) * d7) * d17;
+            double pow3 = Math.pow(2.718281828459045d, (-this.a) * d7) * d17;
+            double d18 = -this.a;
+            cos = (Math.pow(2.718281828459045d, d18 * d7) * d16) + (pow3 * d18);
+            sin = pow2;
+        } else {
+            double d19 = 1.0d / this.h;
+            double d20 = this.a;
+            double d21 = ((d9 * d20 * d8) + d2) * d19;
+            sin = ((Math.sin(this.h * d7) * d21) + (Math.cos(this.h * d7) * d8)) * Math.pow(2.718281828459045d, (-d9) * d20 * d7);
+            double d22 = this.a;
+            double d23 = this.b;
+            double d24 = (-d22) * sin * d23;
+            double pow4 = Math.pow(2.718281828459045d, (-d23) * d22 * d7);
+            double d25 = this.h;
+            double sin2 = Math.sin(d25 * d7) * (-d25) * d8;
+            double d26 = this.h;
+            cos = (((Math.cos(d26 * d7) * d21 * d26) + sin2) * pow4) + d24;
         }
-        arrayList.add(this);
+        float f = (float) (sin + this.i);
+        s1 s1Var = this.j;
+        s1Var.a = f;
+        s1Var.b = (float) cos;
+        return s1Var;
     }
 
-    public nva(Object obj, nn4 nn4Var, float f) {
-        this(obj, nn4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-        this.m = new ova(f);
-    }
-
-    public nva(pn4 pn4Var) {
-        this.a = 0.0f;
-        this.b = Float.MAX_VALUE;
+    public nva(float f) {
+        this.a = 38.72983346207417d;
+        this.b = 0.5d;
         this.c = false;
-        this.f = false;
-        this.g = Float.MAX_VALUE;
-        this.h = -3.4028235E38f;
-        this.i = 0L;
-        this.k = new ArrayList();
-        this.l = new ArrayList();
-        this.d = null;
-        this.e = new fn(pn4Var, (byte) 1);
-        this.j = 1.0f;
-        this.m = null;
-        this.n = Float.MAX_VALUE;
-    }
-
-    public nva(Object obj, nn4 nn4Var) {
-        this(obj, nn4Var, 0);
-        this.m = null;
-        this.n = Float.MAX_VALUE;
+        this.j = new s1();
+        this.i = f;
     }
 }

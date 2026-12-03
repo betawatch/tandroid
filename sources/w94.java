@@ -3,7 +3,7 @@
 import java.util.Collections;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class w94 {
     public static volatile w94 a;
@@ -17,7 +17,7 @@ public final class w94 {
 
     public static w94 a() {
         w94 w94Var;
-        y19 y19Var = y19.c;
+        x19 x19Var = x19.c;
         w94 w94Var2 = a;
         if (w94Var2 != null) {
             return w94Var2;

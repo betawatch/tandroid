@@ -1,15 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class tpb {
-    public cf9 a;
-    public boolean b;
-    public bb4[] c;
-    public char d;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-    public final sdd a() {
-        v2f.a("execute parameter required", this.a != null);
-        return new sdd(this, this.c, this.b, this.d);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class tpb {
+    public final ab4[] a;
+    public final boolean b;
+    public final char c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public tpb(ab4[] ab4VarArr, boolean z, int i) {
+        this.a = ab4VarArr;
+        boolean z2 = false;
+        if (ab4VarArr != null && z) {
+            z2 = true;
+        }
+        this.b = z2;
+        this.c = i;
     }
+
+    public static spb b() {
+        spb spbVar = new spb();
+        spbVar.b = true;
+        spbVar.d = (char) 0;
+        return spbVar;
+    }
+
+    public abstract void c(m35 m35Var, TaskCompletionSource taskCompletionSource);
 }

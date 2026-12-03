@@ -1,41 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tjf extends dqf {
-    private static final tjf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private boolean zzg;
-    private boolean zzh;
-    private int zzi;
-    private int zzj;
-
-    static {
-        tjf tjfVar = new tjf();
-        zzb = tjfVar;
-        dqf.e(tjf.class, tjfVar);
-    }
-
-    @Override // dqf
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new asf(zzb, "\u0001\u0006\u0000\u0001\u0001\u0006\u0006\u0000\u0000\u0000\u0001င\u0000\u0002᠌\u0001\u0003ဇ\u0002\u0004ဇ\u0003\u0005᠌\u0004\u0006ဆ\u0005", new Object[]{"zzd", "zze", "zzf", lhe.r, "zzg", "zzh", "zzi", xgf.r, "zzj"});
-        }
-        if (i2 == 3) {
-            return new tjf();
-        }
-        if (i2 == 4) {
-            return new dke(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
-    }
+public abstract class tjf {
 }

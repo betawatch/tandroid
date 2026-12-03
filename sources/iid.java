@@ -1,15 +1,20 @@
 // default package
 
-import android.os.IBinder;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class iid extends nad {
-    public iid(IBinder iBinder) {
-        super(iBinder, "com.google.android.gms.cast.internal.ICastDeviceController", (byte) 3);
+public final class iid {
+    public static final iid a;
+    public static final /* synthetic */ iid[] b;
+
+    static {
+        iid iidVar = new iid("DEFAULT", 0);
+        a = iidVar;
+        b = new iid[]{iidVar, new iid("SIGNED", 1), new iid("FIXED", 2)};
     }
 
-    public final void Z() {
-        W(R(), 1);
+    public static iid[] values() {
+        return (iid[]) b.clone();
     }
 }

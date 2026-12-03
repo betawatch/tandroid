@@ -1,64 +1,166 @@
 // default package
 
-import java.util.List;
-import java.util.ListIterator;
+import android.os.Bundle;
+import android.os.Parcel;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vhd extends d3 implements ListIterator {
-    public final /* synthetic */ m3 e;
+public abstract class vhd extends lad {
+    public final /* synthetic */ byte b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vhd(m3 m3Var, int i) {
-        super(m3Var, ((List) m3Var.c).listIterator(i), (byte) 0);
-        this.e = m3Var;
-    }
-
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        m3 m3Var = this.e;
-        boolean isEmpty = m3Var.isEmpty();
-        b();
-        ((ListIterator) this.b).add(obj);
-        ((uid) m3Var.h).d++;
-        if (isEmpty) {
-            m3Var.k();
+    public vhd(byte b) {
+        super("com.google.android.gms.cast.internal.IBundleCallback", (byte) 4);
+        this.b = b;
+        switch (b) {
+            case 1:
+                super("com.google.android.gms.cast.internal.ICastDeviceControllerListener", (byte) 4);
+                break;
+            default:
+                break;
         }
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        b();
-        return ((ListIterator) this.b).hasPrevious();
+    public abstract void T(is isVar, String str, String str2, boolean z);
+
+    public abstract void U(Bundle bundle);
+
+    public abstract void V(int i);
+
+    public abstract void W(int i);
+
+    public abstract void X(int i);
+
+    public abstract void Y(kgd kgdVar);
+
+    public abstract void Z(int i);
+
+    public void a0(String str, byte[] bArr) {
+        kqd.H.b("IGNORING: Receive (type=binary, ns=%s) <%d bytes>", str, Integer.valueOf(bArr.length));
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        b();
-        return ((ListIterator) this.b).nextIndex();
+    public abstract void c0(wgd wgdVar);
+
+    @Override // lad
+    public final boolean d(int i, Parcel parcel, Parcel parcel2) {
+        switch (this.b) {
+            case 0:
+                if (i == 1) {
+                    Bundle bundle = (Bundle) srd.a(parcel, Bundle.CREATOR);
+                    srd.b(parcel);
+                    U(bundle);
+                    break;
+                }
+                break;
+            default:
+                switch (i) {
+                    case 1:
+                        int readInt = parcel.readInt();
+                        srd.b(parcel);
+                        d0(readInt);
+                        break;
+                    case 2:
+                        is isVar = (is) srd.a(parcel, is.CREATOR);
+                        String readString = parcel.readString();
+                        String readString2 = parcel.readString();
+                        boolean z = parcel.readInt() != 0;
+                        srd.b(parcel);
+                        T(isVar, readString, readString2, z);
+                        break;
+                    case 3:
+                        int readInt2 = parcel.readInt();
+                        srd.b(parcel);
+                        V(readInt2);
+                        break;
+                    case 4:
+                        parcel.readString();
+                        parcel.readDouble();
+                        int i2 = srd.a;
+                        parcel.readInt();
+                        srd.b(parcel);
+                        g0();
+                        break;
+                    case 5:
+                        String readString3 = parcel.readString();
+                        String readString4 = parcel.readString();
+                        srd.b(parcel);
+                        i0(readString3, readString4);
+                        break;
+                    case 6:
+                        String readString5 = parcel.readString();
+                        byte[] createByteArray = parcel.createByteArray();
+                        srd.b(parcel);
+                        a0(readString5, createByteArray);
+                        break;
+                    case 7:
+                        int readInt3 = parcel.readInt();
+                        srd.b(parcel);
+                        X(readInt3);
+                        break;
+                    case 8:
+                        int readInt4 = parcel.readInt();
+                        srd.b(parcel);
+                        Z(readInt4);
+                        break;
+                    case 9:
+                        int readInt5 = parcel.readInt();
+                        srd.b(parcel);
+                        W(readInt5);
+                        break;
+                    case 10:
+                        parcel.readString();
+                        long readLong = parcel.readLong();
+                        int readInt6 = parcel.readInt();
+                        srd.b(parcel);
+                        f0(readInt6, readLong);
+                        break;
+                    case 11:
+                        parcel.readString();
+                        long readLong2 = parcel.readLong();
+                        srd.b(parcel);
+                        e0(readLong2);
+                        break;
+                    case 12:
+                        kgd kgdVar = (kgd) srd.a(parcel, kgd.CREATOR);
+                        srd.b(parcel);
+                        Y(kgdVar);
+                        break;
+                    case 13:
+                        wgd wgdVar = (wgd) srd.a(parcel, wgd.CREATOR);
+                        srd.b(parcel);
+                        c0(wgdVar);
+                        break;
+                    case 14:
+                        int readInt7 = parcel.readInt();
+                        srd.b(parcel);
+                        b0(readInt7);
+                        break;
+                    case 15:
+                        int readInt8 = parcel.readInt();
+                        srd.b(parcel);
+                        h0(readInt8);
+                        break;
+                }
+                break;
+        }
+        return true;
     }
 
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        b();
-        return ((ListIterator) this.b).previous();
+    public abstract void d0(int i);
+
+    public abstract void e0(long j);
+
+    public abstract void f0(int i, long j);
+
+    public void g0() {
+        kqd.H.b("Deprecated callback: \"onStatusReceived\"", new Object[0]);
     }
 
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        b();
-        return ((ListIterator) this.b).previousIndex();
+    public abstract void i0(String str, String str2);
+
+    public void b0(int i) {
     }
 
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        b();
-        ((ListIterator) this.b).set(obj);
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public vhd(m3 m3Var) {
-        super(m3Var, (byte) 0);
-        this.e = m3Var;
+    public void h0(int i) {
     }
 }

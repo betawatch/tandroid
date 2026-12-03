@@ -1,46 +1,42 @@
 // default package
 
+import android.content.Context;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class poc implements bc9, cc9 {
-    public final /* synthetic */ voc a;
+public final class poc extends v86 {
+    public final /* synthetic */ eh2 r;
 
-    public /* synthetic */ poc(voc vocVar) {
-        this.a = vocVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public poc(eh2 eh2Var, Context context) {
+        super(context);
+        this.r = eh2Var;
     }
 
-    @Override // cc9
-    public final boolean c(int i, View view) {
-        kic kicVar = this.a.b;
-        if (kicVar == null) {
-            return false;
-        }
-        return ((Boolean) kicVar.g(Integer.valueOf(((toc) view).a.a), view)).booleanValue();
-    }
-
-    @Override // bc9
-    public final boolean f0(View view) {
-        return false;
-    }
-
-    @Override // bc9
-    public final void h(float f, float f2, int i, View view) {
-        voc vocVar = this.a;
-        uoc uocVar = vocVar.E;
-        if (uocVar == null || uocVar.b()) {
-            toc tocVar = (toc) view;
-            if (i != vocVar.G || vocVar.E == null) {
-                kic kicVar = vocVar.m0;
-                if (kicVar == null || !((Boolean) kicVar.g(Integer.valueOf(tocVar.a.a), Integer.valueOf(i))).booleanValue()) {
-                    vocVar.e(tocVar.a.a, i);
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
+    
+        if ((ol.M(21.0f) + r6.getRight()) > ((uoc) r5.r.J).getMeasuredWidth()) goto L12;
+     */
+    @Override // v86, kd9
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void g(View view, jd9 jd9Var) {
+        int j = j(o(), view);
+        if (j > 0 || (j == 0 && view.getLeft() - ol.M(21.0f) < 0)) {
+            j += ol.M(60.0f);
+        } else {
+            if (j >= 0) {
+                if (j == 0) {
                 }
             }
+            j -= ol.M(60.0f);
         }
-    }
-
-    @Override // bc9
-    public final void J(View view, float f, float f2) {
+        int k = k(p(), view);
+        int max = Math.max(ds7.J2, m((int) Math.sqrt((k * k) + (j * j))));
+        if (max > 0) {
+            jd9Var.b(-j, -k, max, this.j);
+        }
     }
 }

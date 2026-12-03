@@ -1,19 +1,27 @@
 // default package
 
-import java.util.LinkedHashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class uf4 {
-    public static final LinkedHashSet d = new LinkedHashSet();
-    public static final Object e = new Object();
-    public final fea a;
-    public final mu4 b;
-    public final ku4 c;
+public final class uf4 extends xy2 {
+    public wf4 a;
+    public df4 b;
+    public boolean c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ wf4 e;
+    public int f;
 
-    public uf4(fea feaVar, mu4 mu4Var, ku4 ku4Var) {
-        this.a = feaVar;
-        this.b = mu4Var;
-        this.c = ku4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uf4(wf4 wf4Var, xy2 xy2Var) {
+        super(xy2Var);
+        this.e = wf4Var;
+    }
+
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.a(null, this);
     }
 }

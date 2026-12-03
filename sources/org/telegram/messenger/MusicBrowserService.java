@@ -8,14 +8,14 @@ import android.service.media.MediaBrowserService;
 import android.widget.Toast;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class MusicBrowserService extends MediaBrowserService {
     @Override // android.service.media.MediaBrowserService, android.app.Service
     public final void onCreate() {
         super.onCreate();
         a.v();
-        setSessionToken((MediaSession.Token) ((b17) bqb.a(this).b.b).c.b);
+        setSessionToken((MediaSession.Token) ((a17) aqb.a(this).b.b).c.b);
     }
 
     @Override // android.service.media.MediaBrowserService
@@ -24,8 +24,8 @@ public class MusicBrowserService extends MediaBrowserService {
             return null;
         }
         if (1000 != i && Process.myUid() != i) {
-            HashSet hashSet = pz7.a;
-            if (i != 1000 && i != Process.myUid() && !pz7.a.contains(str)) {
+            HashSet hashSet = oz7.a;
+            if (i != 1000 && i != Process.myUid() && !oz7.a.contains(str)) {
                 PackageManager packageManager = getPackageManager();
                 try {
                     if (packageManager.checkPermission("android.permission.MEDIA_CONTENT_CONTROL", str) != 0) {
@@ -38,11 +38,11 @@ public class MusicBrowserService extends MediaBrowserService {
                 }
             }
         }
-        bqb.a(this).getClass();
-        if (bqb.b()) {
+        aqb.a(this).getClass();
+        if (aqb.b()) {
             return null;
         }
-        bqb.a(this).getClass();
+        aqb.a(this).getClass();
         Bundle bundle2 = new Bundle();
         bundle2.putBoolean("android.media.browse.CONTENT_STYLE_SUPPORTED", true);
         bundle2.putInt("android.media.browse.CONTENT_STYLE_BROWSABLE_HINT", 2);
@@ -52,13 +52,13 @@ public class MusicBrowserService extends MediaBrowserService {
 
     @Override // android.service.media.MediaBrowserService
     public final void onLoadChildren(String str, MediaBrowserService.Result result) {
-        bqb a = bqb.a(this);
+        aqb a = aqb.a(this);
         a.getClass();
-        if (!bqb.b()) {
+        if (!aqb.b()) {
             result.detach();
-            a.c(str, new aq6(result, (byte) 16));
+            a.c(str, new zp6(result, (byte) 16));
         } else {
-            Toast.makeText(getApplicationContext(), pf6.M0(2131751067, null), 1).show();
+            Toast.makeText(getApplicationContext(), of6.M0(2131751067, null), 1).show();
             stopSelf();
             result.detach();
         }

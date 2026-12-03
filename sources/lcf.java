@@ -1,33 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class lcf {
-    public wud a(c0e c0eVar) {
-        return (wud) bvd.d.getAndSet(c0eVar, wud.d);
-    }
+public final class lcf {
+    public final String a;
+    public final String b;
+    public final String c;
+    public final String d;
+    public final rqd e;
+    public final String f;
+    public final Boolean g;
+    public final Boolean h;
+    public final Boolean i;
+    public final Integer j;
+    public final Integer k;
 
-    public evd b(c0e c0eVar) {
-        return (evd) bvd.c.getAndSet(c0eVar, evd.c);
-    }
-
-    public void c(evd evdVar, evd evdVar2) {
-        bvd.b.lazySet(evdVar, evdVar2);
-    }
-
-    public void d(evd evdVar, Thread thread) {
-        bvd.a.lazySet(evdVar, thread);
-    }
-
-    public boolean e(c0e c0eVar, wud wudVar, wud wudVar2) {
-        return ncf.a(bvd.d, c0eVar, wudVar, wudVar2);
-    }
-
-    public boolean f(kvd kvdVar, Object obj, Object obj2) {
-        return ncf.a(bvd.e, kvdVar, obj, obj2);
-    }
-
-    public boolean g(kvd kvdVar, evd evdVar, evd evdVar2) {
-        return ncf.a(bvd.c, kvdVar, evdVar, evdVar2);
+    public /* synthetic */ lcf(w3f w3fVar) {
+        this.a = w3fVar.a;
+        this.b = w3fVar.b;
+        this.c = w3fVar.c;
+        this.d = w3fVar.d;
+        this.e = (rqd) w3fVar.k;
+        this.f = w3fVar.e;
+        this.g = w3fVar.f;
+        this.h = w3fVar.g;
+        this.i = w3fVar.h;
+        this.j = w3fVar.i;
+        this.k = w3fVar.j;
     }
 }

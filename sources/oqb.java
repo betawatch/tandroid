@@ -1,21 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class oqb extends ym6 {
-    public String g;
+import android.graphics.Canvas;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-    public oqb(String str) {
-        this.g = str;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class oqb extends FrameLayout {
+    public TextView a;
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
     }
 
-    @Override // ym6
-    public final void a(bxd bxdVar) {
-        bxdVar.o(this);
+    public void setTextColor(int i) {
+        this.a.setTextColor(i);
     }
 
-    @Override // ym6
-    public final String f() {
-        return "literal=" + this.g;
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
     }
 }

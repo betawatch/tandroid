@@ -1,23 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class l9f implements xv7 {
-    public static final l9f a = new l9f();
-    public static final ld4 b = new ld4("isForegroundConfidenceMaskEnabled", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("isForegroundBitmapEnabled", z00.n(utb.p(qtd.class, new lrd(2))));
-    public static final ld4 d = new ld4("isMultipleSubjectsEnabled", z00.n(utb.p(qtd.class, new lrd(3))));
-    public static final ld4 e = new ld4("isSubjectConfidenceMaskEnabled", z00.n(utb.p(qtd.class, new lrd(4))));
-    public static final ld4 f = new ld4("isSubjectBitmapEnabled", z00.n(utb.p(qtd.class, new lrd(5))));
+import org.telegram.ui.Dictation.DictationAsr;
 
-    @Override // o54
-    public final void a(Object obj, Object obj2) {
-        wnf wnfVar = (wnf) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, wnfVar.a);
-        yv7Var.a(c, wnfVar.b);
-        yv7Var.a(d, wnfVar.c);
-        yv7Var.a(e, wnfVar.d);
-        yv7Var.a(f, wnfVar.e);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public abstract class l9f {
+    public static boolean a() {
+        return yg7.e1().getBoolean("asr_live_text", true) && DictationAsr.J();
     }
 }

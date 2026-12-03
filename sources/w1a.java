@@ -1,33 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class w1a extends spe {
-    public final /* synthetic */ a2a a;
+public final class w1a {
+    public ea9 a;
+    public int b;
+    public String c;
+    public int d;
 
-    public w1a(a2a a2aVar) {
-        this.a = a2aVar;
-    }
-
-    @Override // spe
-    public final boolean a(int i, int i2) {
-        a2a a2aVar = this.a;
-        return ((x1a) a2aVar.n.get(i)).equals(a2aVar.r.get(i2));
-    }
-
-    @Override // spe
-    public final boolean b(int i, int i2) {
-        a2a a2aVar = this.a;
-        return ((x1a) a2aVar.n.get(i)).a.h == ((x1a) a2aVar.r.get(i2)).a.h;
-    }
-
-    @Override // spe
-    public final int c() {
-        return this.a.r.size();
-    }
-
-    @Override // spe
-    public final int d() {
-        return this.a.n.size();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof w1a)) {
+            return false;
+        }
+        w1a w1aVar = (w1a) obj;
+        return this.b == w1aVar.b && this.a.h == w1aVar.a.h && this.d == w1aVar.d;
     }
 }

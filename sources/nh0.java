@@ -1,15 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class nh0 extends eq6 {
+public abstract class nh0 extends dq6 {
     public int[] E;
     public final long w;
     public final long x;
     public aj2 y;
 
-    public nh0(g93 g93Var, m93 m93Var, dr4 dr4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
-        super(g93Var, m93Var, dr4Var, i, obj, j, j2, j5, null);
+    public nh0(g93 g93Var, m93 m93Var, cr4 cr4Var, int i, Object obj, long j, long j2, long j3, long j4, long j5) {
+        super(g93Var, m93Var, cr4Var, i, obj, j, j2, j5, null);
         this.w = j3;
         this.x = j4;
     }

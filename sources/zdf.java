@@ -1,73 +1,38 @@
 // default package
 
-import java.util.ArrayList;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zdf extends dqf {
-    private static final hqf zzb = new tnd();
-    private static final zdf zzd;
-    private int zze;
-    private sef zzf;
-    private njf zzg;
-    private lqf zzh = zrf.d;
-    private gqf zzi = eqf.d;
-
-    static {
-        zdf zdfVar = new zdf();
-        zzd = zdfVar;
-        dqf.e(zdf.class, zdfVar);
-    }
-
-    public static wdf l() {
-        return (wdf) zzd.j();
-    }
-
-    public static /* synthetic */ void m(zdf zdfVar, sef sefVar) {
-        zdfVar.zzf = sefVar;
-        zdfVar.zze |= 1;
-    }
-
-    public static void n(zdf zdfVar, ArrayList arrayList) {
-        lqf lqfVar = zdfVar.zzi;
-        if (!((tof) lqfVar).a) {
-            int size = lqfVar.size();
-            int i = size == 0 ? 10 : size << 1;
-            eqf eqfVar = (eqf) lqfVar;
-            if (i < eqfVar.c) {
-                zf8.d();
-                return;
+public abstract class zdf {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = kef.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    nf6.i(cn9.k(i2, "negative size: "));
+                    return;
+                }
+                a = kef.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
             }
-            zdfVar.zzi = new eqf(Arrays.copyOf(eqfVar.b, i), eqfVar.c, true);
-        }
-        int size2 = arrayList.size();
-        int i2 = 0;
-        while (i2 < size2) {
-            Object obj = arrayList.get(i2);
-            i2++;
-            ((eqf) zdfVar.zzi).zzh(((tcf) obj).a);
+            throw new IndexOutOfBoundsException(a);
         }
     }
 
-    @Override // dqf
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : kef.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
         }
-        if (i2 == 2) {
-            return new asf(zzd, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0002\u0000\u0001ဉ\u0000\u0002ဉ\u0001\u0003\u001b\u0004ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", hjf.class, "zzi", raf.E});
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return kef.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 3) {
-            return new zdf();
+        if (i2 >= 0) {
+            return kef.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 == 4) {
-            return new wdf(zzd);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzd;
+        nf6.i(cn9.k(i2, "negative size: "));
+        return null;
     }
 }

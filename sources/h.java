@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.tl.TL_aicompose;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h implements qic {
+public final /* synthetic */ class h implements pic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ b1 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class h implements qic {
         this.b = b1Var;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
         byte b = this.a;
         int i = 0;
@@ -24,9 +24,9 @@ public final /* synthetic */ class h implements qic {
             case 0:
                 TL_aicompose.AiComposeTone aiComposeTone = (TL_aicompose.AiComposeTone) obj;
                 a1 a1Var = b1Var.q2;
-                fk5 fk5Var = b1Var.u2;
-                if (fk5Var != null) {
-                    fk5Var.f(true);
+                ek5 ek5Var = b1Var.u2;
+                if (ek5Var != null) {
+                    ek5Var.f(true);
                 }
                 if (!(aiComposeTone instanceof u0)) {
                     if (aiComposeTone != null) {
@@ -66,9 +66,9 @@ public final /* synthetic */ class h implements qic {
                             i++;
                         }
                         int i3 = i2 + 1;
-                        boolean p = ygc.h(b1Var.a).p();
+                        boolean p = xgc.h(b1Var.a).p();
                         int i4 = b1Var.a;
-                        if (i3 <= (p ? zg7.s1(i4).l4.e0.f() : zg7.s1(i4).l4.d0.f())) {
+                        if (i3 <= (p ? yg7.s1(i4).l4.f0.f() : yg7.s1(i4).l4.e0.f())) {
                             s0 s0Var = new s0(b1Var.getContext(), b1Var.H0);
                             s0Var.b2 = new h(b1Var, b2);
                             s0Var.show();
@@ -89,7 +89,7 @@ public final /* synthetic */ class h implements qic {
                 TL_aicompose.AiComposeTone aiComposeTone2 = (TL_aicompose.AiComposeTone) obj;
                 b1Var.n2.b.add(0, aiComposeTone2);
                 b1Var.q1();
-                new b41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, pf6.a0(null, null, 2131754953, aiComposeTone2.title), pf6.M0(2131754954, null)).j();
+                new b41(b1Var.z2, b1Var.H0).p(aiComposeTone2.emoji_id, of6.a0(null, null, 2131754953, aiComposeTone2.title), of6.M0(2131754954, null)).j();
                 break;
             case 2:
                 TL_aicompose.AiComposeTone aiComposeTone3 = (TL_aicompose.AiComposeTone) obj;
@@ -114,9 +114,9 @@ public final /* synthetic */ class h implements qic {
                 int intValue = ((Integer) obj).intValue();
                 a1 a1Var2 = b1Var.p2;
                 if (a1Var2.getSelectedTab() != intValue) {
-                    fk5 fk5Var2 = b1Var.u2;
-                    if (fk5Var2 != null) {
-                        fk5Var2.f(true);
+                    ek5 ek5Var2 = b1Var.u2;
+                    if (ek5Var2 != null) {
+                        ek5Var2.f(true);
                     }
                     a1Var2.c(intValue, true);
                     b1Var.g1();

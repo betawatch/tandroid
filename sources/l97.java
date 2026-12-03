@@ -1,60 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.view.View;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class l97 extends pc2 {
-    public int W;
-    public Runnable X;
-    public final /* synthetic */ p97 Y;
+public final class l97 implements zb9 {
+    public final /* synthetic */ o97 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l97(p97 p97Var, ru ruVar, stb stbVar) {
-        super(null, ruVar, stbVar);
-        this.Y = p97Var;
-        this.W = -1;
+    public l97(o97 o97Var) {
+        this.a = o97Var;
     }
 
-    @Override // pc2, yd3
-    public final void N() {
-        super.N();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            ol.r(runnable);
+    @Override // zb9
+    public final void c(int i, View view) {
+        o97 o97Var = this.a;
+        if (o97Var.a != 1 || o97Var.r.f.size() <= 1) {
+            return;
         }
-        k97 k97Var = new k97(this, (byte) 0);
-        this.X = k97Var;
-        ol.d3(k97Var);
-        p97 p97Var = this.Y;
-        if (p97Var.W) {
-            p97Var.W = false;
-            ol.d3(new k97(this, (byte) 1));
+        int e1 = ((s87) o97Var.r.f.get(i)).e1();
+        boolean z = o97Var.r.g.get(e1, false);
+        boolean z2 = !z;
+        if (o97Var.r.g.size() == 1 && z) {
+            return;
         }
-    }
-
-    @Override // pc2
-    public final void V() {
-        v97 v97Var = this.Y.d0;
-        ol.r(v97Var.E);
-        v97Var.E.run();
-        if (this.W == -1) {
-            this.W = es7.f(v97Var.x).p(null, this.W, false);
+        u87 u87Var = o97Var.r;
+        if (z) {
+            u87Var.g.delete(e1);
+        } else {
+            u87Var.g.put(e1, z2);
         }
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            ol.r(runnable);
-            this.X = null;
+        if (view instanceof ld2) {
+            ((ld2) view).o3(z2, z2, true);
         }
-    }
-
-    @Override // pc2, yd3, xc9
-    public final void g() {
-        super.g();
-        Runnable runnable = this.X;
-        if (runnable != null) {
-            ol.r(runnable);
-        }
-        k97 k97Var = new k97(this, (byte) 2);
-        this.X = k97Var;
-        ol.d3(k97Var);
+        o97Var.l(true);
     }
 }

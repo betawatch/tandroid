@@ -3,9 +3,9 @@
 import android.util.SparseIntArray;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class r94 extends m95 {
+public class r94 extends l95 {
     public final boolean Q;
     public final SparseIntArray R;
     public final SparseIntArray S;
@@ -21,34 +21,34 @@ public class r94 extends m95 {
         this.Q = z;
     }
 
-    public static gsa A1(gsa gsaVar) {
-        if (gsaVar == null) {
+    public static fsa A1(fsa fsaVar) {
+        if (fsaVar == null) {
             return null;
         }
-        float f = gsaVar.a;
+        float f = fsaVar.a;
         float f2 = 100.0f;
         if (f == 0.0f) {
-            gsaVar.a = 100.0f;
+            fsaVar.a = 100.0f;
             f = 100.0f;
         }
-        float f3 = gsaVar.b;
+        float f3 = fsaVar.b;
         if (f3 == 0.0f) {
-            gsaVar.b = 100.0f;
+            fsaVar.b = 100.0f;
         } else {
             f2 = f3;
         }
         float f4 = f / f2;
         if (f4 <= 4.0f && f4 >= 0.2f) {
-            return gsaVar;
+            return fsaVar;
         }
         float max = Math.max(f, f2);
-        gsaVar.a = max;
-        gsaVar.b = max;
-        return gsaVar;
+        fsaVar.a = max;
+        fsaVar.b = max;
+        return fsaVar;
     }
 
-    public gsa B1(int i) {
-        return new gsa(100.0f, 100.0f);
+    public fsa B1(int i) {
+        return new fsa(100.0f, 100.0f);
     }
 
     public final boolean C1(int i) {
@@ -56,17 +56,17 @@ public class r94 extends m95 {
         return this.S.get(i, ConnectionsManager.DEFAULT_DATACENTER_ID) != Integer.MAX_VALUE;
     }
 
-    @Override // m95, ad9
-    public final int H(dj2 dj2Var, md9 md9Var) {
-        return md9Var.b();
+    @Override // l95, zc9
+    public final int H(dj2 dj2Var, ld9 ld9Var) {
+        return ld9Var.b();
     }
 
-    @Override // m95, ad9
-    public final int u(dj2 dj2Var, md9 md9Var) {
+    @Override // l95, zc9
+    public final int u(dj2 dj2Var, ld9 ld9Var) {
         return 1;
     }
 
-    @Override // m95, v86, ad9
+    @Override // l95, u86, zc9
     public final boolean x0() {
         return false;
     }
@@ -105,7 +105,7 @@ public class r94 extends m95 {
         int i6 = 0;
         int i7 = i3;
         while (i5 < i4) {
-            gsa A1 = i5 < z3 ? A1(B1(i5)) : null;
+            fsa A1 = i5 < z3 ? A1(B1(i5)) : null;
             if (A1 == null) {
                 z = i6 != 0 ? true : z2;
                 i = M;

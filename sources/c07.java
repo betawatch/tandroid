@@ -1,16 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class c07 {
-    public final i07 a;
-    public final b07 b;
-    public a07 c = a07.c;
-    public int d;
-    public long e;
+public final /* synthetic */ class c07 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ d07 b;
 
-    public c07(i07 i07Var, b07 b07Var) {
-        this.a = i07Var;
-        this.b = b07Var;
+    public /* synthetic */ c07(d07 d07Var, byte b) {
+        this.a = b;
+        this.b = d07Var;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        this.b.m();
     }
 }

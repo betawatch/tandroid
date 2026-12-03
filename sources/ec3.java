@@ -5,7 +5,7 @@ import android.media.AudioFormat;
 import android.media.AudioManager;
 import android.os.Build;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ec3 {
     public final Context a;
@@ -15,11 +15,11 @@ public final class ec3 {
         this.a = context == null ? null : context.getApplicationContext();
     }
 
-    public final i10 a(n00 n00Var, dr4 dr4Var) {
+    public final i10 a(n00 n00Var, cr4 cr4Var) {
         Boolean bool;
         boolean booleanValue;
-        dr4Var.getClass();
-        int i = dr4Var.P;
+        cr4Var.getClass();
+        int i = cr4Var.P;
         n00Var.getClass();
         int i2 = Build.VERSION.SDK_INT;
         if (i2 < 29 || i == -1) {
@@ -40,15 +40,15 @@ public final class ec3 {
             }
             booleanValue = bool.booleanValue();
         }
-        String str = dr4Var.t;
+        String str = cr4Var.t;
         str.getClass();
-        int c = jk7.c(str, dr4Var.l);
-        if (c == 0 || i2 < hic.s(c)) {
+        int c = ik7.c(str, cr4Var.l);
+        if (c == 0 || i2 < gic.s(c)) {
             return i10.d;
         }
-        int i3 = dr4Var.O;
+        int i3 = cr4Var.O;
         if (i3 == -1) {
-            i3 = hic.t(dr4Var.N);
+            i3 = gic.t(cr4Var.N);
         }
         if (i3 == 0) {
             return i10.d;

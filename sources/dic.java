@@ -1,214 +1,262 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
-import android.content.Context;
-import android.graphics.Point;
-import android.text.TextUtils;
-import android.util.Property;
-import android.view.View;
-import android.view.ViewGroup;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.UsersSelectActivity;
+import java.nio.charset.Charset;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class dic extends ViewGroup {
-    public AnimatorSet a;
-    public boolean b;
-    public final ArrayList c;
-    public ug5 d;
-    public ug5 e;
-    public final /* synthetic */ UsersSelectActivity f;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class dic {
+    public final /* synthetic */ byte a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dic(UsersSelectActivity usersSelectActivity, Context context) {
-        super(context);
-        this.f = usersSelectActivity;
-        this.c = new ArrayList();
+    public /* synthetic */ dic(byte b) {
+        this.a = b;
     }
 
-    public final void a(ug5 ug5Var, boolean z) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.Q.add(ug5Var);
-        long uid = ug5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x++;
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0049  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final String a(int i, int i2, byte[] bArr) {
+        switch (this.a) {
+            case 0:
+                if ((i | i2 | ((bArr.length - i) - i2)) < 0) {
+                    throw new ArrayIndexOutOfBoundsException(String.format("buffer length=%d, index=%d, size=%d", Integer.valueOf(bArr.length), Integer.valueOf(i), Integer.valueOf(i2)));
+                }
+                int i3 = i + i2;
+                char[] cArr = new char[i2];
+                int i4 = 0;
+                while (i < i3) {
+                    byte b = bArr[i];
+                    if (b < 0) {
+                        while (i < i3) {
+                            int i5 = i + 1;
+                            byte b2 = bArr[i];
+                            if (b2 >= 0) {
+                                int i6 = i4 + 1;
+                                cArr[i4] = (char) b2;
+                                while (i5 < i3) {
+                                    byte b3 = bArr[i5];
+                                    if (b3 >= 0) {
+                                        i5++;
+                                        cArr[i6] = (char) b3;
+                                        i6++;
+                                    } else {
+                                        i4 = i6;
+                                        i = i5;
+                                    }
+                                }
+                                i4 = i6;
+                                i = i5;
+                            } else if (b2 < -32) {
+                                if (i5 >= i3) {
+                                    throw vv5.a();
+                                }
+                                i += 2;
+                                byte b4 = bArr[i5];
+                                int i7 = i4 + 1;
+                                if (b2 < -62 || c9f.a(b4)) {
+                                    throw vv5.a();
+                                }
+                                cArr[i4] = (char) (((b2 & 31) << 6) | (b4 & 63));
+                                i4 = i7;
+                            } else if (b2 < -16) {
+                                if (i5 >= i3 - 1) {
+                                    throw vv5.a();
+                                }
+                                int i8 = i + 2;
+                                byte b5 = bArr[i5];
+                                i += 3;
+                                byte b6 = bArr[i8];
+                                int i9 = i4 + 1;
+                                if (c9f.a(b5) || ((b2 == -32 && b5 < -96) || ((b2 == -19 && b5 >= -96) || c9f.a(b6)))) {
+                                    throw vv5.a();
+                                }
+                                cArr[i4] = (char) (((b2 & 15) << 12) | ((b5 & 63) << 6) | (b6 & 63));
+                                i4 = i9;
+                            } else {
+                                if (i5 >= i3 - 2) {
+                                    throw vv5.a();
+                                }
+                                byte b7 = bArr[i5];
+                                int i10 = i + 3;
+                                byte b8 = bArr[i + 2];
+                                i += 4;
+                                byte b9 = bArr[i10];
+                                int i11 = i4 + 1;
+                                if (c9f.a(b7) || (((b7 + 112) + (b2 << 28)) >> 30) != 0 || c9f.a(b8) || c9f.a(b9)) {
+                                    throw vv5.a();
+                                }
+                                int i12 = ((b2 & 7) << 18) | ((b7 & 63) << 12) | ((b8 & 63) << 6) | (b9 & 63);
+                                cArr[i4] = (char) ((i12 >>> 10) + 55232);
+                                cArr[i11] = (char) ((i12 & 1023) + 56320);
+                                i4 += 2;
+                            }
+                        }
+                        return new String(cArr, 0, i4);
+                    }
+                    i++;
+                    cArr[i4] = (char) b;
+                    i4++;
+                }
+                while (i < i3) {
+                }
+                return new String(cArr, 0, i4);
+            default:
+                Charset charset = jv5.a;
+                String str = new String(bArr, i, i2, charset);
+                if (str.indexOf(65533) < 0 || Arrays.equals(str.getBytes(charset), Arrays.copyOfRange(bArr, i, i2 + i))) {
+                    return str;
+                }
+                throw vv5.a();
         }
-        usersSelectActivity.P.k(uid, ug5Var);
-        l7 l7Var = usersSelectActivity.c;
-        l7Var.u(false, TextUtils.isEmpty(l7Var.getText()));
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null && animatorSet.isRunning()) {
-            this.a.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        if (z) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            this.a = animatorSet2;
-            animatorSet2.addListener(new kfb(this, (byte) 16));
-            this.a.setDuration(150L);
-            this.d = ug5Var;
-            ArrayList arrayList = this.c;
-            arrayList.clear();
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ug5, Float>) View.SCALE_X, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ug5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(this.d, (Property<ug5, Float>) View.ALPHA, 0.0f, 1.0f));
-        }
-        addView(ug5Var);
     }
 
-    public final void b(ug5 ug5Var) {
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.w = true;
-        long uid = ug5Var.getUid();
-        if (uid > -9223372036854775801L) {
-            usersSelectActivity.x--;
-        }
-        usersSelectActivity.P.l(uid);
-        usersSelectActivity.Q.remove(ug5Var);
-        ug5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = this.a;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            this.a.cancel();
-        }
-        this.b = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        this.a = animatorSet2;
-        animatorSet2.addListener(new aj8((Object) this, (Object) ug5Var, (byte) 20));
-        this.a.setDuration(150L);
-        this.e = ug5Var;
-        ArrayList arrayList = this.c;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ug5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ug5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.e, (Property<ug5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        Property property;
-        Property property2;
-        ArrayList arrayList;
-        int D;
+    /* JADX WARN: Removed duplicated region for block: B:79:0x017f  */
+    /* JADX WARN: Removed duplicated region for block: B:81:0x0183  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final int b(String str, byte[] bArr, int i, int i2) {
         int i3;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - ol.M(26.0f);
-        int M2 = ol.M(10.0f);
-        int M3 = ol.M(10.0f);
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            property = View.TRANSLATION_Y;
-            property2 = View.TRANSLATION_X;
-            arrayList = this.c;
-            if (i4 >= childCount) {
-                break;
-            }
-            View childAt = getChildAt(i4);
-            if (childAt instanceof ug5) {
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), TLObject.FLAG_30));
-                if (childAt != this.e && childAt.getMeasuredWidth() + i5 > M) {
-                    M2 = dn9.w(8.0f, childAt.getMeasuredHeight(), M2);
-                    i5 = 0;
-                }
-                if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = dn9.w(8.0f, childAt.getMeasuredHeight(), M3);
-                    i6 = 0;
-                }
-                int M4 = ol.M(13.0f) + i5;
-                if (!this.b) {
-                    ug5 ug5Var = this.e;
-                    if (childAt == ug5Var) {
-                        childAt.setTranslationX(ol.M(13.0f) + i6);
-                        childAt.setTranslationY(M3);
-                    } else if (ug5Var != null) {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property2, f));
+        char charAt;
+        int i4;
+        int i5;
+        char charAt2;
+        char c = 2048;
+        char c2 = 128;
+        char c3 = 55296;
+        switch (this.a) {
+            case 0:
+                int length = str.length();
+                int i6 = i2 + i;
+                int i7 = 0;
+                while (i7 < length) {
+                    int i8 = i7 + i;
+                    if (i8 < i6 && (charAt = str.charAt(i7)) < 128) {
+                        bArr[i8] = (byte) charAt;
+                        i7++;
+                    }
+                    if (i7 != length) {
+                        return i + length;
+                    }
+                    int i9 = i + i7;
+                    while (i7 < length) {
+                        char charAt3 = str.charAt(i7);
+                        if (charAt3 < 128 && i9 < i6) {
+                            bArr[i9] = (byte) charAt3;
+                            i9++;
+                        } else if (charAt3 < 2048 && i9 <= i6 - 2) {
+                            int i10 = i9 + 1;
+                            bArr[i9] = (byte) ((charAt3 >>> 6) | 960);
+                            i9 += 2;
+                            bArr[i10] = (byte) ((charAt3 & '?') | 128);
                         } else {
-                            i3 = 1;
+                            if ((charAt3 >= 55296 && 57343 >= charAt3) || i9 > i6 - 3) {
+                                if (i9 > i6 - 4) {
+                                    if (55296 <= charAt3 && charAt3 <= 57343 && ((i3 = i7 + 1) == str.length() || !Character.isSurrogatePair(charAt3, str.charAt(i3)))) {
+                                        throw new eic(i7, length);
+                                    }
+                                    g7d.m(charAt3, i9);
+                                    return 0;
+                                }
+                                int i11 = i7 + 1;
+                                if (i11 != str.length()) {
+                                    char charAt4 = str.charAt(i11);
+                                    if (Character.isSurrogatePair(charAt3, charAt4)) {
+                                        int codePoint = Character.toCodePoint(charAt3, charAt4);
+                                        bArr[i9] = (byte) ((codePoint >>> 18) | ds7.O3);
+                                        bArr[i9 + 1] = (byte) (((codePoint >>> 12) & 63) | 128);
+                                        int i12 = i9 + 3;
+                                        bArr[i9 + 2] = (byte) (((codePoint >>> 6) & 63) | 128);
+                                        i9 += 4;
+                                        bArr[i12] = (byte) ((codePoint & 63) | 128);
+                                        i7 = i11;
+                                    } else {
+                                        i7 = i11;
+                                    }
+                                }
+                                throw new eic(i7 - 1, length);
+                            }
+                            bArr[i9] = (byte) ((charAt3 >>> '\f') | 480);
+                            int i13 = i9 + 2;
+                            bArr[i9 + 1] = (byte) (((charAt3 >>> 6) & 63) | 128);
+                            i9 += 3;
+                            bArr[i13] = (byte) ((charAt3 & '?') | 128);
                         }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) property, fArr));
+                        i7++;
+                    }
+                    return i9;
+                }
+                if (i7 != length) {
+                }
+                break;
+            default:
+                long j = i;
+                long j2 = i2 + j;
+                int length2 = str.length();
+                if (length2 > i2 || bArr.length - i2 < i) {
+                    throw new ArrayIndexOutOfBoundsException("Failed writing " + str.charAt(length2 - 1) + " at index " + (i + i2));
+                }
+                int i14 = 0;
+                while (i14 < length2 && (charAt2 = str.charAt(i14)) < 128) {
+                    cgc.j(bArr, j, (byte) charAt2);
+                    i14++;
+                    j++;
+                }
+                if (i14 != length2) {
+                    while (i14 < length2) {
+                        char charAt5 = str.charAt(i14);
+                        if (charAt5 >= c2 || j >= j2) {
+                            if (charAt5 >= c || j > j2 - 2) {
+                                i4 = i14;
+                                if ((charAt5 >= c3 && 57343 >= charAt5) || j > j2 - 3) {
+                                    if (j > j2 - 4) {
+                                        if (55296 <= charAt5 && charAt5 <= 57343 && ((i5 = i4 + 1) == length2 || !Character.isSurrogatePair(charAt5, str.charAt(i5)))) {
+                                            throw new eic(i4, length2);
+                                        }
+                                        throw new ArrayIndexOutOfBoundsException("Failed writing " + charAt5 + " at index " + j);
+                                    }
+                                    i14 = i4 + 1;
+                                    if (i14 != length2) {
+                                        char charAt6 = str.charAt(i14);
+                                        if (Character.isSurrogatePair(charAt5, charAt6)) {
+                                            int codePoint2 = Character.toCodePoint(charAt5, charAt6);
+                                            cgc.j(bArr, j, (byte) ((codePoint2 >>> 18) | ds7.O3));
+                                            cgc.j(bArr, j + 1, (byte) (((codePoint2 >>> 12) & 63) | 128));
+                                            long j3 = j + 3;
+                                            cgc.j(bArr, j + 2, (byte) (((codePoint2 >>> 6) & 63) | 128));
+                                            j += 4;
+                                            cgc.j(bArr, j3, (byte) ((codePoint2 & 63) | 128));
+                                        }
+                                    } else {
+                                        i14 = i4;
+                                    }
+                                    throw new eic(i14 - 1, length2);
+                                }
+                                cgc.j(bArr, j, (byte) ((charAt5 >>> '\f') | 480));
+                                long j4 = j + 2;
+                                cgc.j(bArr, j + 1, (byte) (((charAt5 >>> 6) & 63) | c2));
+                                j += 3;
+                                cgc.j(bArr, j4, (byte) ((charAt5 & '?') | 128));
+                            } else {
+                                i4 = i14;
+                                long j5 = j + 1;
+                                cgc.j(bArr, j, (byte) ((charAt5 >>> 6) | 960));
+                                j += 2;
+                                cgc.j(bArr, j5, (byte) ((charAt5 & '?') | c2));
+                            }
+                            i14 = i4;
+                        } else {
+                            cgc.j(bArr, j, (byte) charAt5);
+                            j++;
                         }
-                    } else {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
+                        i14++;
+                        c = 2048;
+                        c2 = 128;
+                        c3 = 55296;
                     }
                 }
-                if (childAt != this.e) {
-                    i5 = dn9.w(9.0f, childAt.getMeasuredWidth(), i5);
-                }
-                i6 = dn9.w(9.0f, childAt.getMeasuredWidth(), i6);
-            }
-            i4++;
+                return (int) j;
         }
-        if (ol.P1()) {
-            D = ol.M(372.0f) / 3;
-        } else {
-            Point point = ol.q;
-            D = op8.D(158.0f, Math.min(point.x, point.y), 3);
-        }
-        if (M - i5 < D) {
-            M2 += ol.M(40.0f);
-            i5 = 0;
-        }
-        if (M - i6 < D) {
-            M3 += ol.M(40.0f);
-        }
-        UsersSelectActivity usersSelectActivity = this.f;
-        usersSelectActivity.c.measure(View.MeasureSpec.makeMeasureSpec(M - i5, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), TLObject.FLAG_30));
-        if (!this.b) {
-            int M5 = ol.M(42.0f) + M3;
-            int M6 = ol.M(16.0f) + i5;
-            usersSelectActivity.S = M2;
-            if (this.a != null) {
-                int M7 = ol.M(42.0f) + M2;
-                if (usersSelectActivity.E != M7) {
-                    arrayList.add(ObjectAnimator.ofInt(usersSelectActivity, "containerHeight", M7));
-                }
-                float f3 = M6;
-                if (usersSelectActivity.c.getTranslationX() != f3) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<l7, Float>) property2, f3));
-                }
-                float translationY = usersSelectActivity.c.getTranslationY();
-                float f4 = usersSelectActivity.S;
-                if (translationY != f4) {
-                    arrayList.add(ObjectAnimator.ofFloat(usersSelectActivity.c, (Property<l7, Float>) property, f4));
-                }
-                usersSelectActivity.c.setAllowDrawCursor(false);
-                this.a.playTogether(arrayList);
-                this.a.start();
-                this.b = true;
-            } else {
-                usersSelectActivity.E = M5;
-                usersSelectActivity.c.setTranslationX(M6);
-                usersSelectActivity.c.setTranslationY(usersSelectActivity.S);
-            }
-        } else if (this.a != null && !usersSelectActivity.w && this.e == null) {
-            l7 l7Var = usersSelectActivity.c;
-            l7Var.bringPointIntoView(l7Var.getSelectionStart());
-        }
-        setMeasuredDimension(size, usersSelectActivity.E);
     }
 }

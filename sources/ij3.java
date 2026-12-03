@@ -6,9 +6,9 @@ import android.graphics.RectF;
 import android.widget.FrameLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ij3 implements tm5 {
+public final /* synthetic */ class ij3 implements sm5 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ e b;
     public final /* synthetic */ FrameLayout c;
@@ -21,13 +21,13 @@ public final /* synthetic */ class ij3 implements tm5 {
         this.d = obj;
     }
 
-    @Override // tm5
-    public final void a(nkb nkbVar, RectF rectF) {
+    @Override // sm5
+    public final void a(mkb mkbVar, RectF rectF) {
         byte b = this.a;
-        nkbVar.b = true;
+        mkbVar.b = true;
     }
 
-    @Override // tm5
+    @Override // sm5
     public final void e(Canvas canvas, RectF rectF) {
         Canvas canvas2;
         RectF rectF2;
@@ -50,7 +50,7 @@ public final /* synthetic */ class ij3 implements tm5 {
                     if (ql3Var != null && ql3Var.getVisibility() == 0 && ql3Var.getAlpha() > 0.0f) {
                         float t3 = rl3Var.t3();
                         if (ql3Var.G != null && t3 > 0.0f) {
-                            if (!zoc.b(ql3Var.a, kl3Var, pointF)) {
+                            if (!yoc.b(ql3Var.a, kl3Var, pointF)) {
                                 break;
                             } else {
                                 canvas.save();
@@ -85,20 +85,20 @@ public final /* synthetic */ class ij3 implements tm5 {
                 }
                 break;
             default:
-                p7b p7bVar = (p7b) eVar;
+                o7b o7bVar = (o7b) eVar;
                 rd rdVar = (rd) obj;
-                o6b o6bVar = p7bVar.T;
-                if (o6bVar != null) {
-                    rl0.a(o6bVar, canvas, rectF, o6bVar, frameLayout);
+                n6b n6bVar = o7bVar.T;
+                if (n6bVar != null) {
+                    rl0.a(n6bVar, canvas, rectF, n6bVar, frameLayout);
                 }
-                uh1 uh1Var = p7bVar.j0;
+                uh1 uh1Var = o7bVar.j0;
                 if (uh1Var != null) {
-                    mc9 mc9Var = uh1Var.G;
-                    rl0.a(mc9Var, canvas, rectF, mc9Var, frameLayout);
+                    lc9 lc9Var = uh1Var.G;
+                    rl0.a(lc9Var, canvas, rectF, lc9Var, frameLayout);
                 }
-                jk1 jk1Var = p7bVar.k0;
-                if (jk1Var != null && jk1Var.getParent() == p7bVar.i0 && p7bVar.k0.getVisibility() == 0) {
-                    p7bVar.k0.d(canvas, rectF, rdVar);
+                jk1 jk1Var = o7bVar.k0;
+                if (jk1Var != null && jk1Var.getParent() == o7bVar.i0 && o7bVar.k0.getVisibility() == 0) {
+                    o7bVar.k0.d(canvas, rectF, rdVar);
                     break;
                 }
                 break;

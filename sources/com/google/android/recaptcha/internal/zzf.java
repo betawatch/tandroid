@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzf extends ulb implements av4 {
+final class zzf extends tlb implements zu4 {
     int zza;
     final /* synthetic */ long zzb;
     final /* synthetic */ zzg zzc;
@@ -24,9 +24,9 @@ final class zzf extends ulb implements av4 {
         return zzfVar;
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzf) create((zzgr) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzf) create((zzgr) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x002f, code lost:
@@ -47,23 +47,23 @@ final class zzf extends ulb implements av4 {
         sz2 sz2Var = sz2.a;
         try {
             if (i == 0) {
-                k4f.b(obj);
+                j4f.b(obj);
                 zzgr zzgrVar = (zzgr) this.zze;
                 long j = this.zzb;
                 zze zzeVar = new zze(zzgrVar, this.zzc, this.zzd, null);
                 this.zza = 1;
-                a = c7f.a(j, zzeVar, this);
+                a = b7f.a(j, zzeVar, this);
             } else {
                 if (i != 1) {
                     zzcg zzcgVar = (zzcg) this.zze;
-                    k4f.b(obj);
+                    j4f.b(obj);
                     throw zzcgVar;
                 }
-                k4f.b(obj);
+                j4f.b(obj);
                 a = obj;
             }
-            Object obj2 = ((sj9) a).a;
-            k4f.b(obj2);
+            Object obj2 = ((rj9) a).a;
+            j4f.b(obj2);
             return (zzxx) obj2;
         } catch (Exception e) {
             zzcg zza = zzh.zza(e, new zzcg(zzce.zzb, zzcd.zzaa, e.getMessage(), null, 8, null));

@@ -1,161 +1,189 @@
 // default package
 
+import android.util.SparseIntArray;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ad7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zg7 b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ int e;
-    public final /* synthetic */ ArrayList f;
+    public final /* synthetic */ yg7 b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ ArrayList d;
+    public final /* synthetic */ boolean e;
+    public final /* synthetic */ TLRPC.TL_messages_peerDialogs f;
+    public final /* synthetic */ zl6 h;
+    public final /* synthetic */ TLRPC.TL_messages_dialogs n;
 
-    public /* synthetic */ ad7(zg7 zg7Var, long j, int i, long j2, ArrayList arrayList, byte b) {
+    public /* synthetic */ ad7(yg7 yg7Var, int i, ArrayList arrayList, boolean z, TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs, zl6 zl6Var, TLRPC.TL_messages_dialogs tL_messages_dialogs, byte b) {
         this.a = b;
-        this.b = zg7Var;
-        this.c = j;
-        this.e = i;
-        this.d = j2;
-        this.f = arrayList;
+        this.b = yg7Var;
+        this.c = i;
+        this.d = arrayList;
+        this.e = z;
+        this.f = tL_messages_peerDialogs;
+        this.h = zl6Var;
+        this.n = tL_messages_dialogs;
     }
 
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:24:0x0075  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0165  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x0162  */
     @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
     public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.f;
-        zg7 zg7Var = this.b;
-        switch (b) {
+        boolean z;
+        int i;
+        int i2;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        int i3;
+        switch (this.a) {
             case 0:
-                long j = this.c;
-                long j2 = this.d;
-                int i = this.e;
-                if (j != 0) {
-                    int B = zg7Var.getMessagesController().h4.B(i, j2, j, true);
-                    if (B >= 0) {
-                        zg7Var.getMessagesStorage().j2(B, j2, j, true);
-                        zg7Var.getNotificationCenter().k(es7.c5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(B), arrayList);
-                        break;
-                    }
-                } else {
-                    TLRPC.Dialog dialog = (TLRPC.Dialog) zg7Var.R.f(j2);
-                    if (dialog != null) {
-                        int i2 = dialog.unread_poll_votes_count + i;
-                        dialog.unread_poll_votes_count = i2;
-                        if (i2 < 0) {
-                            dialog.unread_poll_votes_count = 0;
-                        }
-                        zg7Var.getMessagesStorage().j2(dialog.unread_poll_votes_count, j2, 0L, false);
-                        zg7Var.getNotificationCenter().k(es7.c5, Long.valueOf(j2), Long.valueOf(j), Integer.valueOf(dialog.unread_poll_votes_count), arrayList);
-                        break;
-                    } else {
-                        zg7Var.getMessagesStorage().S1(j2, i, true, false);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                long j3 = this.c;
-                long j4 = this.d;
-                int i3 = this.e;
-                if (j3 != 0) {
-                    int C = zg7Var.getMessagesController().h4.C(i3, j4, j3, true);
-                    if (C >= 0) {
-                        zg7Var.getMessagesStorage().k2(C, j4, j3, true);
-                        if (zg7Var.u2(j4) || zg7Var.A2(j4) || j4 > 0) {
-                            zg7Var.getNotificationCenter().k(es7.b5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(C), arrayList);
-                            break;
-                        }
-                    }
-                } else {
-                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) zg7Var.R.f(j4);
-                    if (dialog2 != null) {
-                        int i4 = dialog2.unread_reactions_count + i3;
-                        dialog2.unread_reactions_count = i4;
-                        if (i4 < 0) {
-                            dialog2.unread_reactions_count = 0;
-                        }
-                        zg7Var.getMessagesStorage().k2(dialog2.unread_reactions_count, j4, 0L, false);
-                        if (zg7Var.u2(j4) || zg7Var.A2(j4) || j4 > 0) {
-                            zg7Var.getNotificationCenter().k(es7.b5, Long.valueOf(j4), Long.valueOf(j3), Integer.valueOf(dialog2.unread_reactions_count), arrayList);
-                            break;
-                        }
-                    } else {
-                        zg7Var.getMessagesStorage().S1(j4, i3, true, true);
-                        break;
-                    }
-                }
-                break;
-            case 2:
-                q4c q4cVar = zg7Var.getMessagesController().h4;
-                int i5 = this.e;
-                long j5 = this.c;
-                long j6 = this.d;
-                q4cVar.C(i5, j5, j6, false);
-                zg7Var.getMessagesStorage().k2(i5, j5, j6, false);
-                zg7Var.getNotificationCenter().k(es7.b5, Long.valueOf(j5), Long.valueOf(j6), Integer.valueOf(i5), arrayList);
-                break;
-            case 3:
-                q4c q4cVar2 = zg7Var.getMessagesController().h4;
-                int i6 = this.e;
-                long j7 = this.c;
-                long j8 = this.d;
-                q4cVar2.B(i6, j7, j8, false);
-                zg7Var.getMessagesStorage().j2(i6, j7, j8, false);
-                zg7Var.getNotificationCenter().k(es7.c5, Long.valueOf(j7), Long.valueOf(j8), Integer.valueOf(i6), arrayList);
-                break;
-            case 4:
-                am6 am6Var = zg7Var.R;
-                long j9 = this.c;
-                TLRPC.Dialog dialog3 = (TLRPC.Dialog) am6Var.f(j9);
-                int i7 = this.e;
-                if (dialog3 != null) {
-                    dialog3.unread_poll_votes_count = i7;
-                    pj7 messagesStorage = zg7Var.getMessagesStorage();
-                    long j10 = this.d;
-                    messagesStorage.j2(i7, j9, j10, false);
-                    zg7Var.getNotificationCenter().k(es7.c5, Long.valueOf(j9), Long.valueOf(j10), Integer.valueOf(i7), arrayList);
-                    break;
-                } else {
-                    zg7Var.getMessagesStorage().S1(j9, i7, false, false);
-                    break;
-                }
-            case 5:
-                q4c q4cVar3 = zg7Var.getMessagesController().h4;
-                int i8 = this.e;
-                long j11 = this.c;
-                long j12 = this.d;
-                q4cVar3.C(i8, j11, j12, false);
-                zg7Var.getMessagesStorage().k2(i8, j11, j12, false);
-                zg7Var.getNotificationCenter().k(es7.b5, Long.valueOf(j11), Long.valueOf(j12), Integer.valueOf(i8), arrayList);
+                ol.d3(new ad7(this.b, this.c, this.d, this.e, this.f, this.h, this.n, (byte) 1));
                 break;
             default:
-                am6 am6Var2 = zg7Var.R;
-                long j13 = this.c;
-                TLRPC.Dialog dialog4 = (TLRPC.Dialog) am6Var2.f(j13);
-                int i9 = this.e;
-                if (dialog4 != null) {
-                    dialog4.unread_reactions_count = i9;
-                    pj7 messagesStorage2 = zg7Var.getMessagesStorage();
-                    long j14 = this.d;
-                    messagesStorage2.k2(i9, j13, j14, false);
-                    zg7Var.getNotificationCenter().k(es7.b5, Long.valueOf(j13), Long.valueOf(j14), Integer.valueOf(i9), arrayList);
-                    break;
-                } else {
-                    zg7Var.getMessagesStorage().S1(j13, i9, false, true);
-                    break;
+                yg7 yg7Var = this.b;
+                ArrayList arrayList3 = yg7Var.y;
+                zl6 zl6Var = yg7Var.R;
+                SparseIntArray sparseIntArray = yg7Var.h2;
+                int i4 = this.c;
+                sparseIntArray.delete(i4);
+                ArrayList arrayList4 = this.d;
+                yg7Var.n(arrayList4);
+                ArrayList W0 = yg7Var.W0(i4);
+                int i5 = 0;
+                int i6 = 0;
+                boolean z2 = false;
+                int i7 = this.e;
+                while (i5 < W0.size()) {
+                    TLRPC.Dialog dialog = (TLRPC.Dialog) W0.get(i5);
+                    if (!(dialog instanceof TLRPC.TL_dialogFolder)) {
+                        if (uh3.B(dialog.id)) {
+                            if (i7 < arrayList4.size()) {
+                                arrayList4.add(i7, dialog);
+                            } else {
+                                arrayList4.add(dialog);
+                            }
+                            i7++;
+                        } else if (dialog.pinned) {
+                            i6 = Math.max(dialog.pinnedNum, i6);
+                            dialog.pinned = false;
+                            dialog.pinnedNum = 0;
+                            i7++;
+                            z2 = true;
+                        } else if (dialog.id != yg7Var.s2) {
+                            ArrayList arrayList5 = new ArrayList();
+                            if (arrayList4.isEmpty()) {
+                                TLRPC.TL_messages_peerDialogs tL_messages_peerDialogs = this.f;
+                                yg7Var.i4(tL_messages_peerDialogs.users, false);
+                                yg7Var.b4(tL_messages_peerDialogs.chats, false);
+                                ArrayList arrayList6 = new ArrayList();
+                                ArrayList arrayList7 = new ArrayList();
+                                int size = arrayList4.size();
+                                int i8 = 0;
+                                z = false;
+                                ArrayList arrayList8 = arrayList4;
+                                while (i8 < size) {
+                                    TLRPC.Dialog dialog2 = (TLRPC.Dialog) arrayList8.get(i8);
+                                    dialog2.pinnedNum = (size - i8) + i6;
+                                    ArrayList arrayList9 = arrayList7;
+                                    arrayList5.add(Long.valueOf(dialog2.id));
+                                    TLRPC.Dialog dialog3 = (TLRPC.Dialog) zl6Var.f(dialog2.id);
+                                    if (dialog3 != null) {
+                                        dialog3.pinned = true;
+                                        dialog3.pinnedNum = dialog2.pinnedNum;
+                                        arrayList6.add(Long.valueOf(dialog2.id));
+                                        arrayList7 = arrayList9;
+                                        arrayList7.add(Integer.valueOf(dialog2.pinnedNum));
+                                        arrayList = arrayList8;
+                                        i = size;
+                                        i2 = i8;
+                                    } else {
+                                        i = size;
+                                        arrayList7 = arrayList9;
+                                        i2 = i8;
+                                        zl6Var.k(dialog2.id, dialog2);
+                                        ArrayList arrayList10 = (ArrayList) this.h.f(dialog2.id);
+                                        yg7Var.S.k(dialog2.id, arrayList10);
+                                        if (arrayList10 != null) {
+                                            int i9 = 0;
+                                            arrayList8 = arrayList8;
+                                            while (i9 < arrayList10.size()) {
+                                                s87 s87Var = (s87) arrayList10.get(i9);
+                                                if (s87Var != null) {
+                                                    i3 = i9;
+                                                    if (s87Var.k.peer_id.channel_id == 0) {
+                                                        yg7Var.V.put(s87Var.e1(), s87Var);
+                                                        yg7Var.O = Math.min(yg7Var.O, s87Var.k.date);
+                                                        long j = s87Var.k.random_id;
+                                                        if (j != 0) {
+                                                            arrayList2 = arrayList8;
+                                                            yg7Var.T.k(j, s87Var);
+                                                        }
+                                                    }
+                                                    arrayList2 = arrayList8;
+                                                } else {
+                                                    arrayList2 = arrayList8;
+                                                    i3 = i9;
+                                                }
+                                                i9 = i3 + 1;
+                                                arrayList8 = arrayList2;
+                                            }
+                                        }
+                                        arrayList = arrayList8;
+                                        yg7Var.j4.c(dialog2.id);
+                                        z = true;
+                                    }
+                                    i8 = i2 + 1;
+                                    size = i;
+                                    arrayList8 = arrayList;
+                                    z2 = true;
+                                }
+                                oj7 messagesStorage = yg7Var.getMessagesStorage();
+                                messagesStorage.a.c(new hi7(messagesStorage, arrayList6, arrayList7, (byte) 1));
+                            } else {
+                                z = false;
+                            }
+                            if (z2) {
+                                if (z) {
+                                    arrayList3.clear();
+                                    int m = zl6Var.m();
+                                    for (int i10 = 0; i10 < m; i10++) {
+                                        TLRPC.Dialog dialog4 = (TLRPC.Dialog) zl6Var.n(i10);
+                                        if (yg7Var.u0.h(dialog4.id) < 0) {
+                                            arrayList3.add(dialog4);
+                                        }
+                                    }
+                                }
+                                yg7Var.g5(null);
+                                yg7Var.getNotificationCenter().k(3, new Object[0]);
+                            }
+                            oj7 messagesStorage2 = yg7Var.getMessagesStorage();
+                            messagesStorage2.a.c(new ii7(messagesStorage2, arrayList5, i4));
+                            yg7Var.getMessagesStorage().e1(this.n, 1);
+                            yg7Var.getUserConfig().x(i4, true);
+                            yg7Var.getUserConfig().u(false);
+                            break;
+                        }
+                    }
+                    i5++;
+                    i7 = i7;
                 }
+                ArrayList arrayList52 = new ArrayList();
+                if (arrayList4.isEmpty()) {
+                }
+                if (z2) {
+                }
+                oj7 messagesStorage22 = yg7Var.getMessagesStorage();
+                messagesStorage22.a.c(new ii7(messagesStorage22, arrayList52, i4));
+                yg7Var.getMessagesStorage().e1(this.n, 1);
+                yg7Var.getUserConfig().x(i4, true);
+                yg7Var.getUserConfig().u(false);
         }
-    }
-
-    public /* synthetic */ ad7(zg7 zg7Var, long j, long j2, int i, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = zg7Var;
-        this.c = j;
-        this.d = j2;
-        this.e = i;
-        this.f = arrayList;
     }
 }

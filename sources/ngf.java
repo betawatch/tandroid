@@ -1,42 +1,121 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.content.ComponentName;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Message;
+import android.util.Log;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ngf extends n35 {
-    @Override // fh0
-    public final IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public final /* synthetic */ class ngf implements Handler.Callback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+
+    public /* synthetic */ ngf(Object obj, byte b) {
+        this.a = b;
+        this.b = obj;
+    }
+
+    private final boolean a(Message message) {
+        int i = message.arg1;
+        if (Log.isLoggable("MessengerIpcClient", 3)) {
+            StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 30);
+            sb.append("Received response to request: ");
+            sb.append(i);
+            Log.d("MessengerIpcClient", sb.toString());
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastService");
-        return queryLocalInterface instanceof yid ? (yid) queryLocalInterface : new yid(iBinder, "com.google.android.gms.cast.internal.ICastService", (byte) 3);
+        tif tifVar = (tif) this.b;
+        synchronized (tifVar) {
+            SparseArray sparseArray = tifVar.e;
+            lmf lmfVar = (lmf) sparseArray.get(i);
+            if (lmfVar == null) {
+                StringBuilder sb2 = new StringBuilder(String.valueOf(i).length() + 39);
+                sb2.append("Received response for unknown request: ");
+                sb2.append(i);
+                Log.w("MessengerIpcClient", sb2.toString());
+                return true;
+            }
+            sparseArray.remove(i);
+            tifVar.d();
+            Bundle data = message.getData();
+            if (data.getBoolean("unsupported", false)) {
+                lmfVar.c(new s40("Not supported by GmsCore", null));
+                return true;
+            }
+            switch (lmfVar.e) {
+                case 0:
+                    if (data.getBoolean("ack", false)) {
+                        lmfVar.b(null);
+                        return true;
+                    }
+                    lmfVar.c(new s40("Invalid response to one way request", null));
+                    return true;
+                default:
+                    Bundle bundle = data.getBundle("data");
+                    if (bundle == null) {
+                        bundle = Bundle.EMPTY;
+                    }
+                    lmfVar.b(bundle);
+                    return true;
+            }
+        }
     }
 
-    @Override // fh0
-    public final bb4[] f() {
-        return wpd.e;
-    }
-
-    @Override // fh0
-    public final int i() {
-        return 12451000;
-    }
-
-    @Override // fh0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastService";
-    }
-
-    @Override // fh0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // fh0
-    public final boolean x() {
-        return true;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        switch (this.a) {
+            case 0:
+                return a(message);
+            default:
+                int i = message.what;
+                if (i == 0) {
+                    rkf rkfVar = (rkf) this.b;
+                    synchronized (rkfVar.a) {
+                        fef fefVar = (fef) message.obj;
+                        pgf pgfVar = (pgf) rkfVar.a.get(fefVar);
+                        if (pgfVar != null && pgfVar.a.isEmpty()) {
+                            if (pgfVar.c) {
+                                fef fefVar2 = pgfVar.e;
+                                rkf rkfVar2 = pgfVar.h;
+                                rkfVar2.c.removeMessages(1, fefVar2);
+                                rkfVar2.d.L(rkfVar2.b, pgfVar);
+                                pgfVar.c = false;
+                                pgfVar.b = (byte) 2;
+                            }
+                            rkfVar.a.remove(fefVar);
+                        }
+                    }
+                } else {
+                    if (i != 1) {
+                        return false;
+                    }
+                    rkf rkfVar3 = (rkf) this.b;
+                    synchronized (rkfVar3.a) {
+                        fef fefVar3 = (fef) message.obj;
+                        pgf pgfVar2 = (pgf) rkfVar3.a.get(fefVar3);
+                        if (pgfVar2 != null && pgfVar2.b == 3) {
+                            String valueOf = String.valueOf(fefVar3);
+                            StringBuilder sb = new StringBuilder(valueOf.length() + 47);
+                            sb.append("Timeout waiting for ServiceConnection callback ");
+                            sb.append(valueOf);
+                            Log.e("GmsClientSupervisor", sb.toString(), new Exception());
+                            ComponentName componentName = pgfVar2.f;
+                            if (componentName == null) {
+                                fefVar3.getClass();
+                                componentName = null;
+                            }
+                            if (componentName == null) {
+                                String str = fefVar3.b;
+                                u2f.h(str);
+                                componentName = new ComponentName(str, "unknown");
+                            }
+                            pgfVar2.onServiceDisconnected(componentName);
+                        }
+                    }
+                }
+                return true;
+        }
     }
 }

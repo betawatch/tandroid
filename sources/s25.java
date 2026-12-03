@@ -1,20 +1,35 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.NinePatch;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class s25 {
-    public final NinePatch a;
-    public final Bitmap b;
-    public final int c;
-    public final int d;
+    public byte a;
+    public final int[] b = new int[8];
+    public float c;
+    public float d;
+    public int e;
+    public int f;
+    public int g;
+    public int h;
+    public int i;
+    public boolean j;
+    public boolean k;
+    public int l;
+    public int m;
+    public int n;
+    public int o;
+    public int p;
+    public int q;
 
-    public s25(NinePatch ninePatch, Bitmap bitmap, int i, int i2) {
-        this.a = ninePatch;
-        this.b = bitmap;
-        this.c = i;
-        this.d = i2;
+    public static long b(int i, long j) {
+        return (j ^ i) * 1099511628211L;
+    }
+
+    public final long a() {
+        long b = b(this.a, -3750763034362895579L);
+        for (int i : this.b) {
+            b = b(i, b);
+        }
+        return b(this.q, b(this.p, b(this.o, b(this.n, b(this.m, b(this.l, b(this.k ? -1 : this.i, b(this.j ? -1 : this.h, b(Float.floatToIntBits(this.d), b(Float.floatToIntBits(this.c), b))))))))));
     }
 }

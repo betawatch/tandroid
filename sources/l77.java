@@ -4,21 +4,23 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class l77 extends om {
-    public final /* synthetic */ o77 a;
+    public final /* synthetic */ n77 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public l77(o77 o77Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
+    public l77(n77 n77Var, TLRPC.Document document, Paint.FontMetricsInt fontMetricsInt) {
         super(document, fontMetricsInt);
-        this.a = o77Var;
+        this.a = n77Var;
     }
 
     @Override // om, android.text.style.ReplacementSpan
     public final void draw(Canvas canvas, CharSequence charSequence, int i, int i2, float f, int i3, int i4, int i5, Paint paint) {
-        int i6 = i5 + i3;
-        int i7 = this.measuredSize;
-        this.a.c.set((int) f, (i6 - i7) / 2, (int) (f + i7), (i6 + i7) / 2);
+        n77 n77Var = this.a;
+        int i6 = n77Var.E;
+        int i7 = i5 + i3;
+        int i8 = this.measuredSize;
+        n77Var.c.set((int) f, np8.g(i7, i8, 2, i6), (int) (f + i8), ((i7 + i8) / 2) + i6);
     }
 }

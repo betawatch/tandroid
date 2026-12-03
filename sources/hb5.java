@@ -1,48 +1,11 @@
 // default package
 
-import android.os.Bundle;
-import org.telegram.messenger.voip.GroupCallMessage;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.ProfileActivity;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hb5 implements nd5 {
-    public final /* synthetic */ ed5 a;
+public final class hb5 {
+    public final /* synthetic */ dd5 a;
 
-    public hb5(ed5 ed5Var) {
-        this.a = ed5Var;
-    }
-
-    public final void a(GroupCallMessage groupCallMessage) {
-        e Q = LaunchActivity.Q();
-        if (Q == null) {
-            return;
-        }
-        boolean z = Q instanceof ProfileActivity;
-        ed5 ed5Var = this.a;
-        if (z && ((ProfileActivity) Q).a() == groupCallMessage.fromId) {
-            ed5Var.dismiss();
-            return;
-        }
-        int A0 = ed5Var.A0();
-        Bundle bundle = new Bundle();
-        long j = groupCallMessage.fromId;
-        if (j > 0) {
-            bundle.putLong("user_id", j);
-        } else {
-            bundle.putLong("chat_id", -j);
-        }
-        boolean z2 = true;
-        if (groupCallMessage.fromId == ygc.h(ed5Var.j1.a).e()) {
-            bundle.putBoolean("my_profile", true);
-        }
-        ProfileActivity profileActivity = new ProfileActivity(bundle, null);
-        if (A0 > 0 && A0 != Integer.MAX_VALUE) {
-            z2 = false;
-        }
-        Q.presentFragment(profileActivity, false, z2);
-        ed5Var.dismiss();
+    public hb5(dd5 dd5Var) {
+        this.a = dd5Var;
     }
 }

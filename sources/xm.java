@@ -4,7 +4,7 @@ import android.text.Spanned;
 import android.text.style.ReplacementSpan;
 import java.util.Comparator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xm implements Comparator {
     public final /* synthetic */ byte a;
@@ -29,12 +29,12 @@ public final /* synthetic */ class xm implements Comparator {
                 spanStart2 = spanned.getSpanStart((zl2) obj);
                 break;
             case 2:
-                spanStart = spanned.getSpanStart((esb) obj2);
-                spanStart2 = spanned.getSpanStart((esb) obj);
+                spanStart = spanned.getSpanStart((dsb) obj2);
+                spanStart2 = spanned.getSpanStart((dsb) obj);
                 break;
             default:
-                spanStart = spanned.getSpanStart((qp9) obj2);
-                spanStart2 = spanned.getSpanStart((qp9) obj);
+                spanStart = spanned.getSpanStart((pp9) obj2);
+                spanStart2 = spanned.getSpanStart((pp9) obj);
                 break;
         }
         return spanStart - spanStart2;

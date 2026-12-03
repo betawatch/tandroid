@@ -9,7 +9,7 @@ import android.view.WindowManager;
 import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class m21 extends Dialog {
     public final l21 a;
@@ -22,8 +22,8 @@ public final class m21 extends Dialog {
         this.a = l21Var;
         setContentView(l21Var, new ViewGroup.LayoutParams(-1, -1));
         ah0 ah0Var = new ah0(this, (byte) 18);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(l21Var, ah0Var);
+        WeakHashMap weakHashMap = jnc.a;
+        bnc.i(l21Var, ah0Var);
         int i = Build.VERSION.SDK_INT;
         if (i >= 30) {
             l21Var.setSystemUiVisibility(1792);
@@ -47,7 +47,7 @@ public final class m21 extends Dialog {
                 attributes.layoutInDisplayCutoutMode = 1;
             }
             window.setAttributes(attributes);
-            ol.j3(this, ol.B(xtb.w0(null, xtb.a7, false)) > 0.721f);
+            ol.j3(this, ol.B(wtb.w0(null, wtb.a7, false)) > 0.721f);
         } catch (Exception unused) {
         }
     }

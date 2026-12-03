@@ -1,31 +1,26 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
+import android.os.Parcel;
 
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hye extends n35 {
-    @Override // fh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+public abstract class hye extends lad implements n3f {
+    public hye() {
+        super("com.google.android.gms.location.internal.IFusedLocationProviderCallback", (byte) 8);
+    }
+
+    @Override // lad
+    public final boolean e(Parcel parcel, int i) {
+        if (i != 1) {
+            if (i != 2) {
+                return false;
+            }
+            zze();
+            return true;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.clearcut.internal.IClearcutLoggerService");
-        return queryLocalInterface instanceof sgf ? (sgf) queryLocalInterface : new sgf(iBinder);
-    }
-
-    @Override // fh0
-    public final int i() {
-        return 11925000;
-    }
-
-    @Override // fh0
-    public final String l() {
-        return "com.google.android.gms.clearcut.internal.IClearcutLoggerService";
-    }
-
-    @Override // fh0
-    public final String n() {
-        return "com.google.android.gms.clearcut.service.START";
+        ehe eheVar = (ehe) asd.a(parcel, ehe.CREATOR);
+        asd.b(parcel);
+        t(eheVar);
+        return true;
     }
 }

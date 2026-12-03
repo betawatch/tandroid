@@ -22,7 +22,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_payments;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class x31 implements Runnable {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final /* synthetic */ class x31 implements Runnable {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void run() {
-        lfc lfcVar;
+        kfc kfcVar;
         byte b = this.a;
         int i = -1;
         byte b2 = 0;
@@ -67,7 +67,7 @@ public final /* synthetic */ class x31 implements Runnable {
                 TL_account.connectedBots connectedbots = tLObject instanceof TL_account.connectedBots ? (TL_account.connectedBots) tLObject : null;
                 w41Var.c = connectedbots;
                 if (connectedbots != null) {
-                    zg7.s1(w41Var.a).i4(w41Var.c.users, false);
+                    yg7.s1(w41Var.a).i4(w41Var.c.users, false);
                 }
                 w41Var.b = System.currentTimeMillis();
                 w41Var.f = true;
@@ -99,13 +99,13 @@ public final /* synthetic */ class x31 implements Runnable {
                         i3++;
                     }
                 }
-                pd9 L = b71Var.b.L(i3);
+                od9 L = b71Var.b.L(i3);
                 if (L != null) {
                     View view = L.a;
-                    k16 k16Var = new k16(b71Var, b71Var.getParentActivity());
-                    k16Var.h(true);
-                    k16Var.setParentWindow(qj.N(b71Var, k16Var, view, view.getMeasuredWidth() / 2.0f, view.getMeasuredHeight() / 2.0f));
-                    k16Var.setCallback(new y61(b71Var, s61Var, b2));
+                    j16 j16Var = new j16(b71Var, b71Var.getParentActivity());
+                    j16Var.h(true);
+                    j16Var.setParentWindow(qj.N(b71Var, j16Var, view, view.getMeasuredWidth() / 2.0f, view.getMeasuredHeight() / 2.0f));
+                    j16Var.setCallback(new y61(b71Var, s61Var, b2));
                     break;
                 }
                 break;
@@ -113,9 +113,9 @@ public final /* synthetic */ class x31 implements Runnable {
                 ((x71) obj2).p0((pd) obj);
                 break;
             case 5:
-                u39 u39Var = new u39((Context) obj2, pf6.M0(2131748916, null), ((String[]) obj)[0], pf6.M0(2131746223, null), false);
-                u39Var.y0();
-                u39Var.show();
+                t39 t39Var = new t39((Context) obj2, of6.M0(2131748916, null), ((String[]) obj)[0], of6.M0(2131746223, null), false);
+                t39Var.y0();
+                t39Var.show();
                 break;
             case 6:
                 ((x91) obj2).b.d0(((TLRPC.Message) z00.g(1, ((fa1) obj).c)).id, 100);
@@ -128,9 +128,9 @@ public final /* synthetic */ class x31 implements Runnable {
                 break;
             case 9:
                 lb1 lb1Var = (lb1) obj2;
-                o17 o17Var = (o17) obj;
-                RectF rectF = (RectF) o17Var.c;
-                PointF[] pointFArr = (PointF[]) o17Var.d;
+                n17 n17Var = (n17) obj;
+                RectF rectF = (RectF) n17Var.c;
+                PointF[] pointFArr = (PointF[]) n17Var.d;
                 RectF rectF2 = lb1Var.L;
                 PointF[] pointFArr2 = lb1Var.H;
                 RectF rectF3 = lb1Var.M;
@@ -205,12 +205,12 @@ public final /* synthetic */ class x31 implements Runnable {
                 break;
             case 11:
                 lb1 lb1Var3 = (lb1) obj2;
-                hm7 hm7Var = (hm7) obj;
-                lb1Var3.h.setText(hm7Var.p);
+                gm7 gm7Var = (gm7) obj;
+                lb1Var3.h.setText(gm7Var.p);
                 lb1Var3.h.animate().setDuration(200L).alpha(1.0f).setInterpolator(j63.f).start();
                 kb1 kb1Var2 = lb1Var3.O;
                 if (kb1Var2 != null) {
-                    kb1Var2.v0(hm7Var);
+                    kb1Var2.v0(gm7Var);
                 }
                 ol.e3(new db1(lb1Var3, (byte) 4), 1200L);
                 break;
@@ -221,7 +221,7 @@ public final /* synthetic */ class x31 implements Runnable {
                 ((CameraView) obj2).lambda$enableDualInternal$1((Handler) obj);
                 break;
             case 14:
-                ((tc1) obj2).removeView((fk5) obj);
+                ((tc1) obj2).removeView((ek5) obj);
                 break;
             case 15:
                 fd1 fd1Var = (fd1) obj2;
@@ -241,7 +241,7 @@ public final /* synthetic */ class x31 implements Runnable {
             case 18:
                 xg1 xg1Var = (xg1) obj2;
                 xg1Var.getClass();
-                b41.b0(xg1Var).Q(R.raw.ic_ban, 36, ol.T2(pf6.a0(null, null, 2131745771, mhc.k((TLRPC.User) obj, true)))).k(false);
+                b41.b0(xg1Var).Q(R.raw.ic_ban, 36, ol.T2(of6.a0(null, null, 2131745771, lhc.k((TLRPC.User) obj, true)))).k(false);
                 xg1Var.Z0();
                 break;
             case 19:
@@ -273,13 +273,13 @@ public final /* synthetic */ class x31 implements Runnable {
             case 23:
                 xi1 xi1Var = (xi1) obj2;
                 xi1Var.getClass();
-                xi1Var.presentFragment(p7b.e0((TLRPC.Chat) obj, true));
+                xi1Var.presentFragment(o7b.e0((TLRPC.Chat) obj, true));
                 break;
             case 24:
                 List list = (List) obj;
                 vi1 vi1Var = ((ui1) obj2).b;
                 int i7 = vi1Var.a;
-                nub nubVar = vi1Var.d;
+                mub mubVar = vi1Var.d;
                 ArrayList arrayList2 = vi1Var.c;
                 if (list != null && !list.isEmpty()) {
                     vi1Var.n = true;
@@ -288,8 +288,8 @@ public final /* synthetic */ class x31 implements Runnable {
                     if (vi1Var.w != null && vi1Var.f) {
                         arrayList2.add(0, new dg2(h14.a(i7)));
                     }
-                    stb stbVar = vi1Var.b;
-                    int b3 = stbVar != null ? stbVar.b() : xtb.I.o();
+                    rtb rtbVar = vi1Var.b;
+                    int b3 = rtbVar != null ? rtbVar.b() : wtb.I.o();
                     for (int i8 = 1; i8 < list.size(); i8++) {
                         h14 h14Var = (h14) list.get(i8);
                         dg2 dg2Var = new dg2(h14Var);
@@ -309,16 +309,16 @@ public final /* synthetic */ class x31 implements Runnable {
                     if (ti1Var != null) {
                         ti1Var.f();
                     }
-                    nubVar.animate().alpha(1.0f).setDuration(150L).start();
+                    mubVar.animate().alpha(1.0f).setDuration(150L).start();
                     boolean z2 = vi1Var.n;
-                    ln4 ln4Var = vi1Var.e;
+                    kn4 kn4Var = vi1Var.e;
                     if (z2) {
-                        ol.U3(ln4Var, false, 1.0f, true, true);
+                        ol.U3(kn4Var, false, 1.0f, true, true);
                     } else {
-                        ol.U3(ln4Var, true, 1.0f, true, true);
+                        ol.U3(kn4Var, true, 1.0f, true, true);
                     }
-                    if (i >= 0 && (nubVar.getLayoutManager() instanceof v86)) {
-                        ((v86) nubVar.getLayoutManager()).g1(i, (ol.q.x - ol.M(83.0f)) / 2);
+                    if (i >= 0 && (mubVar.getLayoutManager() instanceof u86)) {
+                        ((u86) mubVar.getLayoutManager()).g1(i, (ol.q.x - ol.M(83.0f)) / 2);
                         break;
                     }
                 }
@@ -343,7 +343,7 @@ public final /* synthetic */ class x31 implements Runnable {
                         kb kbVar = new kb(hj1Var.getParentActivity(), new bj1(hj1Var, b2), false, 0);
                         kbVar.a(tL_messages_chats.chats.get(i11), i11 == tL_messages_chats.chats.size() - 1);
                         arrayList3.add(kbVar);
-                        hj1Var.N.addView(kbVar, tye.o(-1, 72));
+                        hj1Var.N.addView(kbVar, sye.o(-1, 72));
                         i11++;
                     }
                     hj1Var.n0();
@@ -360,9 +360,9 @@ public final /* synthetic */ class x31 implements Runnable {
                 if (tL_premium_boostsStatus != null) {
                     jk1Var.r0 = tL_premium_boostsStatus.level;
                 }
-                qfc qfcVar = jk1Var.X0;
-                if (qfcVar != null && (lfcVar = qfcVar.g3) != null) {
-                    lfcVar.O(true);
+                pfc pfcVar = jk1Var.X0;
+                if (pfcVar != null && (kfcVar = pfcVar.g3) != null) {
+                    kfcVar.O(true);
                     break;
                 }
                 break;

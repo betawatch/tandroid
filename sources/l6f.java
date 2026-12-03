@@ -1,19 +1,87 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class l6f implements xv7 {
-    public static final l6f a = new l6f();
-    public static final ld4 b = new ld4("errorCode", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("durationMs", z00.n(utb.p(qtd.class, new lrd(2))));
-    public static final ld4 d = new ld4("subjectSegmenterOptions", z00.n(utb.p(qtd.class, new lrd(3))));
+import org.telegram.tgnet.ConnectionsManager;
 
-    @Override // o54
-    public final void a(Object obj, Object obj2) {
-        umf umfVar = (umf) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, umfVar.a);
-        yv7Var.a(c, umfVar.b);
-        yv7Var.a(d, umfVar.c);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class l6f {
+    /* JADX WARN: Removed duplicated region for block: B:40:0x0092  */
+    /* JADX WARN: Removed duplicated region for block: B:47:0x00d0  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static final long a(String str, long j, long j2, long j3) {
+        String str2;
+        Long l;
+        boolean z;
+        int i = xmb.a;
+        try {
+            str2 = System.getProperty(str);
+        } catch (SecurityException unused) {
+            str2 = null;
+        }
+        if (str2 == null) {
+            return j;
+        }
+        str2.getClass();
+        int length = str2.length();
+        if (length != 0) {
+            int i2 = 0;
+            char charAt = str2.charAt(0);
+            long j4 = -9223372036854775807L;
+            if (ov5.b(charAt, 48) < 0) {
+                z = true;
+                if (length != 1) {
+                    if (charAt == '+') {
+                        z = false;
+                        i2 = 1;
+                    } else if (charAt == '-') {
+                        j4 = Long.MIN_VALUE;
+                        i2 = 1;
+                    }
+                }
+            } else {
+                z = false;
+            }
+            long j5 = 0;
+            long j6 = -256204778801521550L;
+            while (i2 < length) {
+                int digit = Character.digit((int) str2.charAt(i2), 10);
+                if (digit >= 0) {
+                    if (j5 < j6) {
+                        if (j6 == -256204778801521550L) {
+                            j6 = j4 / 10;
+                            if (j5 < j6) {
+                            }
+                        }
+                    }
+                    long j7 = j5 * 10;
+                    int i3 = length;
+                    int i4 = i2;
+                    long j8 = digit;
+                    if (j7 >= j4 + j8) {
+                        j5 = j7 - j8;
+                        i2 = i4 + 1;
+                        length = i3;
+                    }
+                }
+            }
+            l = z ? Long.valueOf(j5) : Long.valueOf(-j5);
+            if (l != null) {
+                throw new IllegalStateException(("System property '" + str + "' has unrecognized value '" + str2 + '\'').toString());
+            }
+            long longValue = l.longValue();
+            if (j2 <= longValue && longValue <= j3) {
+                return longValue;
+            }
+            throw new IllegalStateException(("System property '" + str + "' should be in range " + j2 + ".." + j3 + ", but is '" + longValue + '\'').toString());
+        }
+        l = null;
+        if (l != null) {
+        }
+    }
+
+    public static int b(int i, int i2, String str) {
+        return (int) a(str, i, 1L, (i2 & 8) != 0 ? ConnectionsManager.DEFAULT_DATACENTER_ID : 2097150);
     }
 }

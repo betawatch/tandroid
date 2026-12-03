@@ -1,43 +1,25 @@
 // default package
 
-import android.os.Handler;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class qs9 implements Runnable {
+public final /* synthetic */ class qs9 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ at9 b;
-    public final /* synthetic */ mu9 c;
-    public final /* synthetic */ long d;
+    public final /* synthetic */ xc9 b;
 
-    public /* synthetic */ qs9(at9 at9Var, mu9 mu9Var, long j, byte b) {
+    public /* synthetic */ qs9(xc9 xc9Var, byte b) {
         this.a = b;
-        this.b = at9Var;
-        this.c = mu9Var;
-        this.d = j;
+        this.b = xc9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    public final void a(Exception exc) {
+        byte b = this.a;
+        xc9 xc9Var = this.b;
+        switch (b) {
             case 0:
-                at9 at9Var = this.b;
-                at9Var.c.post(new qs9(at9Var, this.c, this.d, (byte) 1));
+                ((su9) xc9Var.b).i.post(new iu9(xc9Var, exc, (byte) 0));
                 break;
             default:
-                at9 at9Var2 = this.b;
-                mu9 mu9Var = this.c;
-                long j = this.d;
-                if (at9Var2.U && at9Var2.F == mu9Var) {
-                    at9Var2.j.b("camera switch first preview frame: path=DUAL_ACTIVE, totalElapsedMs=" + at9.x(j));
-                    tu9 tu9Var = (tu9) at9Var2.k.b;
-                    Handler handler = tu9Var.i;
-                    co4 co4Var = tu9Var.d;
-                    Objects.requireNonNull(co4Var);
-                    handler.post(new ua9(co4Var, (byte) 21));
-                    break;
-                }
+                ((su9) xc9Var.b).i.post(new iu9(xc9Var, exc, (byte) 1));
                 break;
         }
     }

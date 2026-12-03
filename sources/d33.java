@@ -9,27 +9,27 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class d33 extends lc9 {
+public final class d33 extends kc9 {
     public final /* synthetic */ e33 c;
 
     public d33(e33 e33Var) {
         this.c = e33Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return pd9Var.f == 3;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        return od9Var.f == 3;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         e33 e33Var = this.c;
         return e33Var.Q1 ? e33Var.P1.size() + 3 : e33Var.R1 ? 2 : 1;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         if (i == 0) {
             return 0;
@@ -40,85 +40,85 @@ public final class d33 extends lc9 {
         return 1;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
         TLObject M0;
         String str;
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
+        int i2 = od9Var.f;
+        View view = od9Var.a;
         if (i2 != 3) {
             if (i2 != 2) {
                 if (i2 == 1) {
-                    ((grb) view).setText(ol.F2(ol.O2(pf6.M0(2131743068, null), xtb.L6, 0, new be2(this, (byte) 21), null), true, ol.M(1.0f), ol.M(1.0f)));
+                    ((frb) view).setText(ol.F2(ol.O2(of6.M0(2131743068, null), wtb.L6, 0, new be2(this, (byte) 21), null), true, ol.M(1.0f), ol.M(1.0f)));
                     return;
                 }
                 return;
             } else {
-                gj5 gj5Var = (gj5) view;
-                gj5Var.setTextSize(15.0f);
-                gj5Var.setPadding(0, 0, 0, ol.M(2.0f));
-                gj5Var.setText(pf6.M0(2131743081, null).replace(":", ""));
+                fj5 fj5Var = (fj5) view;
+                fj5Var.setTextSize(15.0f);
+                fj5Var.setPadding(0, 0, 0, ol.M(2.0f));
+                fj5Var.setText(of6.M0(2131743081, null).replace(":", ""));
                 return;
             }
         }
         e33 e33Var = this.c;
         TLRPC.Peer peer = (TLRPC.Peer) e33Var.P1.get(i - 3);
-        long B1 = t87.B1(peer);
+        long B1 = s87.B1(peer);
         int i3 = e33Var.a;
         if (B1 > 0) {
-            M0 = zg7.s1(i3).X1(Long.valueOf(B1));
-            str = pf6.M0(2131742987, null);
+            M0 = yg7.s1(i3).X1(Long.valueOf(B1));
+            str = of6.M0(2131742987, null);
         } else {
-            M0 = zg7.s1(i3).M0(Long.valueOf(-B1));
+            M0 = yg7.s1(i3).M0(Long.valueOf(-B1));
             str = null;
         }
-        vg5 vg5Var = (vg5) view;
-        vg5Var.e(M0, null, str, i != b() - 1);
-        vg5Var.c(peer == e33Var.U1, false);
+        ug5 ug5Var = (ug5) view;
+        ug5Var.e(M0, null, str, i != b() - 1);
+        ug5Var.c(peer == e33Var.U1, false);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Type inference failed for: r15v5, types: [android.view.ViewGroup, android.widget.LinearLayout, u1] */
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         FrameLayout frameLayout;
         Context context = viewGroup.getContext();
         e33 e33Var = this.c;
         if (i == 1) {
-            grb grbVar = new grb(context);
-            vub.h(xtb.a7, e33Var.H0, grbVar);
-            grbVar.setTopPadding(17);
-            grbVar.setBottomPadding(17);
-            frameLayout = grbVar;
+            frb frbVar = new frb(context);
+            uub.h(wtb.a7, e33Var.H0, frbVar);
+            frbVar.setTopPadding(17);
+            frbVar.setBottomPadding(17);
+            frameLayout = frbVar;
         } else if (i == 2) {
-            frameLayout = new gj5(context, 22);
+            frameLayout = new fj5(context, 22);
         } else if (i != 3) {
             boolean z = e33Var.S1;
             ?? u1Var = new u1((byte) 5, context, false);
             u1Var.setOrientation(1);
-            o79 o79Var = new o79(context);
-            o79Var.setAutoRepeat(true);
-            o79Var.f(R.raw.utyan_schedule, es7.w1, es7.w1, null);
-            o79Var.d();
-            u1Var.addView(o79Var, tye.t(es7.w1, es7.w1, 49, 0, 24, 0, 0));
+            n79 n79Var = new n79(context);
+            n79Var.setAutoRepeat(true);
+            n79Var.f(R.raw.utyan_schedule, ds7.w1, ds7.w1, null);
+            n79Var.d();
+            u1Var.addView(n79Var, sye.t(ds7.w1, ds7.w1, 49, 0, 24, 0, 0));
             TextView textView = new TextView(context);
             textView.setTypeface(ol.o());
-            textView.setText(z ? pf6.a0(null, null, 2131744546, new Object[0]) : pf6.a0(null, null, 2131744543, new Object[0]));
+            textView.setText(z ? of6.a0(null, null, 2131744546, new Object[0]) : of6.a0(null, null, 2131744543, new Object[0]));
             textView.setTextSize(1, 20.0f);
-            vub.X(textView, xtb.G6, null);
-            u1Var.addView(textView, tye.t(-2, -2, 1, 0, 14, 0, 7));
+            uub.X(textView, wtb.G6, null);
+            u1Var.addView(textView, sye.t(-2, -2, 1, 0, 14, 0, 7));
             TextView textView2 = new TextView(context);
             textView2.setTextSize(1, 14.0f);
             textView2.setGravity(1);
-            vub.X(textView2, xtb.j5, null);
-            textView2.setText(z ? pf6.a0(null, null, 2131743096, new Object[0]) : pf6.a0(null, null, 2131742971, new Object[0]));
+            uub.X(textView2, wtb.j5, null);
+            textView2.setText(z ? of6.a0(null, null, 2131743096, new Object[0]) : of6.a0(null, null, 2131742971, new Object[0]));
             textView2.setLineSpacing(textView2.getLineSpacingExtra(), textView2.getLineSpacingMultiplier() * 1.1f);
-            u1Var.addView(textView2, tye.t(-2, -2, 1, 28, 0, 28, 17));
+            u1Var.addView(textView2, sye.t(-2, -2, 1, 28, 0, 28, 17));
             frameLayout = u1Var;
         } else {
-            frameLayout = new vg5(context, 1, 0, false);
+            frameLayout = new ug5(context, 1, 0, false);
         }
-        frameLayout.setLayoutParams(new bd9(-1, -2));
-        return new wb9(frameLayout);
+        frameLayout.setLayoutParams(new ad9(-1, -2));
+        return new vb9(frameLayout);
     }
 }

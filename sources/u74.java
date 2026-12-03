@@ -9,7 +9,7 @@ import java.io.InputStream;
 import java.nio.ByteOrder;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class u74 extends InputStream implements DataInput {
     public static final ByteOrder e = ByteOrder.LITTLE_ENDIAN;
@@ -41,7 +41,7 @@ public class u74 extends InputStream implements DataInput {
                 }
                 skip = dataInputStream.read(this.d, 0, Math.min(TLObject.FLAG_13, i3));
                 if (skip == -1) {
-                    throw new EOFException(jg4.n(i, "Reached EOF while skipping ", " bytes."));
+                    throw new EOFException(ig4.n(i, "Reached EOF while skipping ", " bytes."));
                 }
             }
             i2 += skip;

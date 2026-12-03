@@ -1,13 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class icc {
     public final String a;
-    public final byte[] b;
+    public final int b;
+    public final short c;
+    public int d;
+    public String e;
 
-    public icc(String str, byte[] bArr) {
-        this.a = str;
-        this.b = bArr;
+    /* JADX WARN: Multi-variable type inference failed */
+    public icc(int i, int i2, int i3) {
+        this.a = i != Integer.MIN_VALUE ? cq1.n(i, "/") : "";
+        this.b = i2;
+        this.c = i3;
+        this.d = TLObject.FLAG_31;
+        this.e = "";
+    }
+
+    public final void a() {
+        int i = this.d;
+        this.d = i == Integer.MIN_VALUE ? this.b : i + this.c;
+        this.e = this.a + this.d;
+    }
+
+    public final void b() {
+        if (this.d != Integer.MIN_VALUE) {
+            return;
+        }
+        jnb.g("generateNewId() must be called before retrieving ids.");
+    }
+
+    public icc(int i, int i2) {
+        this(TLObject.FLAG_31, i, i2);
     }
 }

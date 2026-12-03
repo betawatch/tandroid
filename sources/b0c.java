@@ -1,63 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Locale;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum b0c extends q2c {
+public enum b0c extends p2c {
     public b0c() {
-        super("TagName", 9);
+        super("RcdataLessthanSign", 10);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0034, code lost:
-    
-        r0 = jl1.c(r2, r14.h, r0, r3 - r0);
-     */
-    @Override // q2c
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        char c;
-        jl1Var.b();
-        int i = jl1Var.e;
-        int i2 = jl1Var.c;
-        char[] cArr = jl1Var.a;
-        while (true) {
-            int i3 = jl1Var.e;
-            if (i3 >= i2 || (c = cArr[i3]) == '\t' || c == '\n' || c == '\r' || c == '\f' || c == ' ' || c == '/' || c == '>' || c == 0) {
-                break;
-            } else {
-                jl1Var.e = i3 + 1;
-            }
-        }
-        String str = "";
-        a0cVar.i.y(str);
-        char d = jl1Var.d();
-        if (d == 0) {
-            a0cVar.i.y(q2c.J0);
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        if (jl1Var.m('/')) {
+            zzbVar.e();
+            zzbVar.a(p2c.w);
             return;
         }
-        if (d != ' ') {
-            if (d == '/') {
-                a0cVar.c = q2c.f0;
-                return;
-            }
-            l0c l0cVar = q2c.a;
-            if (d == '>') {
-                a0cVar.k();
-                a0cVar.c = l0cVar;
-                return;
-            }
-            if (d == 65535) {
-                a0cVar.l(this);
-                a0cVar.c = l0cVar;
-                return;
-            } else if (d != '\t' && d != '\n' && d != '\f' && d != '\r') {
-                vzb vzbVar = a0cVar.i;
-                vzbVar.getClass();
-                vzbVar.y(String.valueOf(d));
+        if (jl1Var.o() && zzbVar.o != null) {
+            String str = "</" + zzbVar.o;
+            Locale locale = Locale.ENGLISH;
+            String lowerCase = str.toLowerCase(locale);
+            String upperCase = str.toUpperCase(locale);
+            if (jl1Var.p(lowerCase) <= -1 && jl1Var.p(upperCase) <= -1) {
+                uzb d = zzbVar.d(false);
+                String str2 = zzbVar.o;
+                d.e = str2;
+                d.f = str2 != null ? str2.toLowerCase(locale) : "";
+                zzbVar.i = d;
+                zzbVar.k();
+                jl1Var.q();
+                zzbVar.c = p2c.a;
                 return;
             }
         }
-        a0cVar.c = q2c.X;
+        zzbVar.h("<");
+        zzbVar.c = p2c.c;
     }
 }

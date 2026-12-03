@@ -1,7 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.app.RemoteInput;
+import android.os.Build;
+import android.os.Bundle;
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public interface cf9 {
-    void accept(Object obj, Object obj2);
+public final class cf9 {
+    public final String a;
+    public final Bundle b;
+    public final HashSet c;
+
+    public cf9(String str, Bundle bundle, HashSet hashSet) {
+        this.a = str;
+        this.b = bundle;
+        this.c = hashSet;
+    }
+
+    public static RemoteInput[] a(cf9[] cf9VarArr) {
+        if (cf9VarArr == null) {
+            return null;
+        }
+        RemoteInput[] remoteInputArr = new RemoteInput[cf9VarArr.length];
+        for (int i = 0; i < cf9VarArr.length; i++) {
+            cf9 cf9Var = cf9VarArr[i];
+            cf9Var.getClass();
+            RemoteInput.Builder addExtras = new RemoteInput.Builder("extra_voice_reply").setLabel(cf9Var.a).setChoices(null).setAllowFreeFormInput(true).addExtras(cf9Var.b);
+            if (Build.VERSION.SDK_INT >= 26) {
+                Iterator it = cf9Var.c.iterator();
+                while (it.hasNext()) {
+                    g10.j(addExtras, (String) it.next());
+                }
+            }
+            if (Build.VERSION.SDK_INT >= 29) {
+                ds.s(addExtras);
+            }
+            remoteInputArr[i] = addExtras.build();
+        }
+        return remoteInputArr;
+    }
 }

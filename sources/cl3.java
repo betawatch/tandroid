@@ -8,16 +8,16 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class cl3 implements sr5 {
+public final class cl3 implements rr5 {
     public final /* synthetic */ rl3 a;
 
     public cl3(rl3 rl3Var) {
         this.a = rl3Var;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void J(float f) {
         t31 t31Var = this.a.k4;
         if (t31Var != null) {
@@ -25,10 +25,10 @@ public final class cl3 implements sr5 {
         }
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void P(boolean z, boolean z2) {
-        stb stbVar;
-        stb stbVar2;
+        rtb rtbVar;
+        rtb rtbVar2;
         rl3 rl3Var = this.a;
         t31 t31Var = rl3Var.k4;
         if (t31Var != null) {
@@ -36,37 +36,37 @@ public final class cl3 implements sr5 {
             rl3Var.k4 = null;
         }
         Activity parentActivity = rl3Var.getParentActivity();
-        stbVar = ((e) rl3Var).resourceProvider;
-        k31 k31Var = new k31(parentActivity, stbVar);
+        rtbVar = ((e) rl3Var).resourceProvider;
+        k31 k31Var = new k31(parentActivity, rtbVar);
         j31 j31Var = new j31(k31Var, parentActivity);
         k31Var.b = j31Var;
         j31Var.setWillNotDraw(false);
-        k31Var.addView(j31Var, tye.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
+        k31Var.addView(j31Var, sye.i(32.0f, 32.0f, 8388627, 12.0f, 8.0f, 12.0f, 8.0f));
         af0 af0Var = new af0(parentActivity);
         k31Var.c = af0Var;
         af0Var.setRoundRadius(ol.M(14.0f));
-        j31Var.addView(af0Var, tye.e(28, 28, 17));
+        j31Var.addView(af0Var, sye.e(28, 28, 17));
         un unVar = new un(parentActivity, false, false, false);
         k31Var.d = unVar;
         unVar.setTypeface(Typeface.SANS_SERIF);
         unVar.setTextSize(ol.M(15.0f));
         unVar.setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
-        k31Var.addView(unVar, tye.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
-        k31Var.setTextColor(k31Var.getThemedColor(xtb.yj));
-        k31Var.setBackground(k31Var.getThemedColor(xtb.wj));
+        k31Var.addView(unVar, sye.i(-2.0f, 18.0f, 8388627, 56.0f, 0.0f, 8.0f, 0.0f));
+        k31Var.setTextColor(k31Var.getThemedColor(wtb.yj));
+        k31Var.setBackground(k31Var.getThemedColor(wtb.wj));
         if (z) {
             af0Var.setImageBitmap(rl3Var.h4.r);
         } else {
             af0Var.setImageBitmap(PhotoViewer.r0().B4.n());
         }
         Activity parentActivity2 = rl3Var.getParentActivity();
-        stbVar2 = ((e) rl3Var).resourceProvider;
-        r31 r31Var = new r31(stbVar2, parentActivity2, true);
-        r31Var.e(pf6.M0(2131743201, null));
+        rtbVar2 = ((e) rl3Var).resourceProvider;
+        r31 r31Var = new r31(rtbVar2, parentActivity2, true);
+        r31Var.e(of6.M0(2131743201, null));
         r31Var.b = new bf3(this, (byte) 8);
         k31Var.setButton(r31Var);
         k31Var.getButton().setVisibility(8);
-        unVar.c(pf6.M0(z2 ? 2131742336 : 2131742338, null), true, true);
+        unVar.c(of6.M0(z2 ? 2131742336 : 2131742338, null), true, true);
         t31 b = b41.b0(rl3Var).b(k31Var, -1);
         rl3Var.k4 = b;
         b.s = false;
@@ -76,7 +76,7 @@ public final class cl3 implements sr5 {
         t31Var2.j();
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void V(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, final String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, final boolean z, final TLRPC.VideoSize videoSize) {
         ol.d3(new Runnable() { // from class: bl3
             @Override // java.lang.Runnable
@@ -117,47 +117,47 @@ public final class cl3 implements sr5 {
         });
     }
 
-    @Override // sr5
+    @Override // rr5
     public final boolean d() {
         return true;
     }
 
-    @Override // sr5
-    public final ii8 getCloseIntoObject() {
+    @Override // rr5
+    public final hi8 getCloseIntoObject() {
         rl3 rl3Var = this.a;
         t31 t31Var = rl3Var.k4;
         if (t31Var == null) {
             return null;
         }
         k31 k31Var = (k31) t31Var.e;
-        ii8 ii8Var = new ii8();
+        hi8 hi8Var = new hi8();
         int[] iArr = new int[2];
         af0 af0Var = k31Var.c;
         af0 af0Var2 = k31Var.c;
         af0Var.getLocationInWindow(iArr);
-        ii8Var.b = iArr[0];
-        ii8Var.c = iArr[1];
-        ii8Var.d = rl3Var.fragmentView;
+        hi8Var.b = iArr[0];
+        hi8Var.c = iArr[1];
+        hi8Var.d = rl3Var.fragmentView;
         ImageReceiver imageReceiver = af0Var2.getImageReceiver();
-        ii8Var.a = imageReceiver;
-        ii8Var.e = imageReceiver.p();
-        ii8Var.i = 0;
-        ii8Var.h = ii8Var.a.X0;
-        ii8Var.k = af0Var2.getScaleX();
-        return ii8Var;
+        hi8Var.a = imageReceiver;
+        hi8Var.e = imageReceiver.p();
+        hi8Var.i = 0;
+        hi8Var.h = hi8Var.a.X0;
+        hi8Var.k = af0Var2.getScaleX();
+        return hi8Var;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final String getInitialSearchString() {
         return null;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final boolean x() {
         return true;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void U() {
     }
 }

@@ -1,138 +1,154 @@
 // default package
 
+import android.os.Bundle;
+import android.os.Parcel;
+import android.os.RemoteException;
+import android.text.TextUtils;
 import android.util.Log;
-import com.google.android.gms.cast.MediaInfo;
-import java.util.regex.Pattern;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.scilab.forge.jlatexmath.TeXSymbolParser;
+import com.google.android.gms.cast.CastDevice;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ald extends zod {
-    public final /* synthetic */ byte r;
-    public final /* synthetic */ ff9 s;
-    public final /* synthetic */ Object t;
+public final class ald extends a07 {
+    public static final ii6 b = new ii6("MediaRouterCallback", null);
+    public final ujd a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ald(ff9 ff9Var, int[] iArr) {
-        super(ff9Var, true);
-        this.r = (byte) 0;
-        this.s = ff9Var;
-        this.t = iArr;
+    public ald(ujd ujdVar) {
+        u2f.h(ujdVar);
+        this.a = ujdVar;
     }
 
-    @Override // zod
-    public final void n() {
-        byte b = this.r;
-        Object obj = this.t;
-        ff9 ff9Var = this.s;
-        switch (b) {
-            case 0:
-                kkd kkdVar = ff9Var.c;
-                rkd o = o();
-                int[] iArr = (int[]) obj;
-                kkdVar.getClass();
-                JSONObject jSONObject = new JSONObject();
-                long l = kkdVar.l();
-                try {
-                    jSONObject.put("requestId", l);
-                    jSONObject.put(TeXSymbolParser.TYPE_ATTR, "QUEUE_GET_ITEMS");
-                    jSONObject.put("mediaSessionId", kkdVar.p());
-                    JSONArray jSONArray = new JSONArray();
-                    for (int i : iArr) {
-                        jSONArray.put(i);
-                    }
-                    jSONObject.put("itemIds", jSONArray);
-                } catch (JSONException unused) {
-                }
-                kkdVar.n(l, jSONObject.toString());
-                kkdVar.s.a(l, o);
-                break;
-            case 1:
-                kkd kkdVar2 = ff9Var.c;
-                rkd o2 = o();
-                hx6 hx6Var = (hx6) obj;
-                kkdVar2.getClass();
-                MediaInfo mediaInfo = hx6Var.a;
-                ay6 ay6Var = hx6Var.b;
-                if (mediaInfo != null || ay6Var != null) {
-                    long[] jArr = hx6Var.f;
-                    JSONObject jSONObject2 = new JSONObject();
-                    try {
-                        MediaInfo mediaInfo2 = hx6Var.a;
-                        if (mediaInfo2 != null) {
-                            jSONObject2.put("media", mediaInfo2.b());
-                        }
-                        if (ay6Var != null) {
-                            jSONObject2.put("queueData", ay6Var.b());
-                        }
-                        jSONObject2.putOpt("autoplay", hx6Var.c);
-                        long j = hx6Var.d;
-                        if (j != -1) {
-                            Pattern pattern = qe1.a;
-                            jSONObject2.put("currentTime", j / 1000.0d);
-                        }
-                        jSONObject2.put("playbackRate", hx6Var.e);
-                        jSONObject2.putOpt("credentials", hx6Var.r);
-                        jSONObject2.putOpt("credentialsType", hx6Var.s);
-                        jSONObject2.putOpt("atvCredentials", hx6Var.w);
-                        jSONObject2.putOpt("atvCredentialsType", hx6Var.x);
-                        if (jArr != null) {
-                            JSONArray jSONArray2 = new JSONArray();
-                            for (int i2 = 0; i2 < jArr.length; i2++) {
-                                jSONArray2.put(i2, jArr[i2]);
-                            }
-                            jSONObject2.put("activeTrackIds", jSONArray2);
-                        }
-                        jSONObject2.putOpt("customData", hx6Var.n);
-                        jSONObject2.put("requestId", hx6Var.y);
-                    } catch (JSONException e) {
-                        ji6 ji6Var = hx6.E;
-                        Log.e(ji6Var.a, ji6Var.d("Error transforming MediaLoadRequestData into JSONObject", e));
-                        jSONObject2 = new JSONObject();
-                    }
-                    long l2 = kkdVar2.l();
-                    try {
-                        jSONObject2.put("requestId", l2);
-                        jSONObject2.put(TeXSymbolParser.TYPE_ATTR, "LOAD");
-                    } catch (JSONException unused2) {
-                    }
-                    kkdVar2.n(l2, jSONObject2.toString());
-                    kkdVar2.j.a(l2, o2);
-                    break;
-                } else {
-                    of6.i("MediaInfo and MediaQueueData should not be both null");
-                    break;
-                }
-            default:
-                kkd kkdVar3 = ff9Var.c;
-                rkd o3 = o();
-                kkdVar3.getClass();
-                JSONObject jSONObject3 = new JSONObject();
-                long l3 = kkdVar3.l();
-                long j2 = ((p07) obj).a;
-                try {
-                    jSONObject3.put("requestId", l3);
-                    jSONObject3.put(TeXSymbolParser.TYPE_ATTR, "SEEK");
-                    jSONObject3.put("mediaSessionId", kkdVar3.p());
-                    Pattern pattern2 = qe1.a;
-                    jSONObject3.put("currentTime", j2 / 1000.0d);
-                } catch (JSONException unused3) {
-                }
-                kkdVar3.n(l3, jSONObject3.toString());
-                kkdVar3.g = Long.valueOf(j2);
-                kkdVar3.m.a(l3, new qib(kkdVar3, o3, (byte) 13));
-                break;
+    @Override // a07
+    public final void d(f07 f07Var) {
+        try {
+            ujd ujdVar = this.a;
+            String str = f07Var.c;
+            Bundle bundle = f07Var.s;
+            Parcel R = ujdVar.R();
+            R.writeString(str);
+            srd.c(R, bundle);
+            ujdVar.V(R, 1);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteAdded", ujd.class.getSimpleName());
         }
     }
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ald(ff9 ff9Var, Object obj, byte b) {
-        super(ff9Var, false);
-        this.r = b;
-        this.s = ff9Var;
-        this.t = obj;
+    @Override // a07
+    public final void e(f07 f07Var) {
+        try {
+            ujd ujdVar = this.a;
+            String str = f07Var.c;
+            Bundle bundle = f07Var.s;
+            Parcel R = ujdVar.R();
+            R.writeString(str);
+            srd.c(R, bundle);
+            ujdVar.V(R, 2);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteChanged", ujd.class.getSimpleName());
+        }
+    }
+
+    @Override // a07
+    public final void f(f07 f07Var) {
+        try {
+            ujd ujdVar = this.a;
+            String str = f07Var.c;
+            Bundle bundle = f07Var.s;
+            Parcel R = ujdVar.R();
+            R.writeString(str);
+            srd.c(R, bundle);
+            ujdVar.V(R, 3);
+        } catch (RemoteException e) {
+            b.a(e, "Unable to call %s on %s.", "onRouteRemoved", ujd.class.getSimpleName());
+        }
+    }
+
+    @Override // a07
+    public final void h(h07 h07Var, f07 f07Var, int i) {
+        CastDevice b2;
+        String str;
+        CastDevice b3;
+        ujd ujdVar = this.a;
+        Integer valueOf = Integer.valueOf(i);
+        String str2 = f07Var.c;
+        ii6 ii6Var = b;
+        Log.i(ii6Var.a, ii6Var.d("onRouteSelected with reason = %d, routeId = %s", valueOf, str2));
+        if (f07Var.l != 1) {
+            return;
+        }
+        if (str2 != null) {
+            try {
+                if (str2.endsWith("-groupRoute") && (b2 = CastDevice.b(f07Var.s)) != null) {
+                    String str3 = b2.a;
+                    if (str3.startsWith("__cast_nearby__")) {
+                        str3 = str3.substring(16);
+                    }
+                    h07.b();
+                    ArrayList arrayList = h07.c().j;
+                    int size = arrayList.size();
+                    int i2 = 0;
+                    while (i2 < size) {
+                        Object obj = arrayList.get(i2);
+                        i2++;
+                        f07 f07Var2 = (f07) obj;
+                        str = f07Var2.c;
+                        if (str != null && !str.endsWith("-groupRoute") && (b3 = CastDevice.b(f07Var2.s)) != null) {
+                            String str4 = b3.a;
+                            if (str4.startsWith("__cast_nearby__")) {
+                                str4 = str4.substring(16);
+                            }
+                            if (TextUtils.equals(str4, str3)) {
+                                ii6Var.b("routeId is changed from %s to %s", str2, str);
+                                break;
+                            }
+                        }
+                    }
+                }
+            } catch (RemoteException e) {
+                ii6Var.a(e, "Unable to call %s on %s.", "onRouteSelected", ujd.class.getSimpleName());
+                return;
+            }
+        }
+        str = str2;
+        Parcel T = ujdVar.T(ujdVar.R(), 7);
+        int readInt = T.readInt();
+        T.recycle();
+        Bundle bundle = f07Var.s;
+        if (readInt < 220400000) {
+            Parcel R = ujdVar.R();
+            R.writeString(str);
+            srd.c(R, bundle);
+            ujdVar.V(R, 4);
+            return;
+        }
+        Parcel R2 = ujdVar.R();
+        R2.writeString(str);
+        R2.writeString(str2);
+        srd.c(R2, bundle);
+        ujdVar.V(R2, 8);
+    }
+
+    @Override // a07
+    public final void j(h07 h07Var, f07 f07Var, int i) {
+        Integer valueOf = Integer.valueOf(i);
+        String str = f07Var.c;
+        ii6 ii6Var = b;
+        Log.i(ii6Var.a, ii6Var.d("onRouteUnselected with reason = %d, routeId = %s", valueOf, str));
+        if (f07Var.l != 1) {
+            ii6Var.b("skip route unselection for non-cast route", new Object[0]);
+            return;
+        }
+        try {
+            ujd ujdVar = this.a;
+            Bundle bundle = f07Var.s;
+            Parcel R = ujdVar.R();
+            R.writeString(str);
+            srd.c(R, bundle);
+            R.writeInt(i);
+            ujdVar.V(R, 6);
+        } catch (RemoteException e) {
+            ii6Var.a(e, "Unable to call %s on %s.", "onRouteUnselected", ujd.class.getSimpleName());
+        }
     }
 }

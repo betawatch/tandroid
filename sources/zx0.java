@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zx0 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ kra b;
+    public final /* synthetic */ jra b;
 
-    public /* synthetic */ zx0(kra kraVar, byte b) {
+    public /* synthetic */ zx0(jra jraVar, byte b) {
         this.a = b;
-        this.b = kraVar;
+        this.b = jraVar;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        kra kraVar = this.b;
+        jra jraVar = this.b;
         switch (b) {
             case 0:
-                kraVar.a(true);
+                jraVar.a(true);
                 break;
             case 1:
-                kraVar.a(true);
+                jraVar.a(true);
                 break;
             case 2:
-                if (!kraVar.I && kraVar.W) {
-                    kraVar.c();
+                if (!jraVar.I && jraVar.W) {
+                    jraVar.c();
                     break;
                 }
                 break;
             default:
-                kraVar.a(true);
+                jraVar.a(true);
                 break;
         }
     }

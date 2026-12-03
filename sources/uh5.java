@@ -1,55 +1,41 @@
 // default package
 
-import java.io.Serializable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class uh5 {
-    public static final byte[] f = {0, 0, 1};
-    public int a;
-    public int b;
+    public final u7c a;
+    public boolean b;
     public boolean c;
-    public byte d;
-    public Serializable e;
+    public boolean d;
+    public int e;
+    public int f;
+    public long g;
+    public long h;
 
-    public final aa0 a() {
-        String str;
-        if (this.d == 7 && (str = (String) this.e) != null) {
-            return new aa0(this.a, this.b, str, this.c);
-        }
-        StringBuilder sb = new StringBuilder();
-        if (((String) this.e) == null) {
-            sb.append(" processName");
-        }
-        if ((this.d & 1) == 0) {
-            sb.append(" pid");
-        }
-        if ((this.d & 2) == 0) {
-            sb.append(" importance");
-        }
-        if ((this.d & 4) == 0) {
-            sb.append(" defaultProcess");
-        }
-        knb.g(wt2.o("Missing required properties:", sb));
-        return null;
+    public uh5(u7c u7cVar) {
+        this.a = u7cVar;
     }
 
-    /* JADX WARN: Type inference failed for: r0v4, types: [byte[], java.io.Serializable] */
-    public final void b(int i, int i2, byte[] bArr) {
+    public final void a(int i, int i2, byte[] bArr) {
         if (this.c) {
-            int i3 = i2 - i;
-            byte[] bArr2 = (byte[]) this.e;
-            int length = bArr2.length;
-            int i4 = this.a + i3;
-            byte[] bArr3 = bArr2;
-            if (length < i4) {
-                ?? copyOf = Arrays.copyOf(bArr2, i4 << 1);
-                this.e = copyOf;
-                bArr3 = copyOf;
+            int i3 = this.f;
+            int i4 = (i + 1) - i3;
+            if (i4 >= i2) {
+                this.f = (i2 - i) + i3;
+            } else {
+                this.d = ((bArr[i4] & 192) >> 6) == 0;
+                this.c = false;
             }
-            System.arraycopy(bArr, i, bArr3, this.a, i3);
-            this.a += i3;
+        }
+    }
+
+    public final void b(int i, long j, boolean z) {
+        v2f.p(this.h != -9223372036854775807L);
+        if (this.e == 182 && z && this.b) {
+            this.a.a(this.h, this.d ? 1 : 0, (int) (j - this.g), i, null);
+        }
+        if (this.e != 179) {
+            this.g = j;
         }
     }
 }

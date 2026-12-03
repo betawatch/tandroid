@@ -10,9 +10,9 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class u43 implements abd {
+public final class u43 implements zad {
     public final Context a;
 
     public u43(Context context) {
@@ -24,10 +24,10 @@ public final class u43 implements abd {
         if (obj.equals("androidx.credentials.TYPE_CLEAR_RESTORE_CREDENTIAL")) {
             return u43Var.d();
         }
-        if (obj instanceof jy4) {
-            Iterator it = ((jy4) obj).a.iterator();
+        if (obj instanceof iy4) {
+            Iterator it = ((iy4) obj).a.iterator();
             while (it.hasNext()) {
-                if (((h43) it.next()) instanceof ly4) {
+                if (((h43) it.next()) instanceof ky4) {
                     return u43Var.d();
                 }
             }
@@ -49,7 +49,7 @@ public final class u43 implements abd {
         return null;
     }
 
-    @Override // ebd
+    @Override // dbd
     public final Object a() {
         return this.a;
     }
@@ -61,7 +61,7 @@ public final class u43 implements abd {
     public final i43 d() {
         String string;
         Context context = this.a;
-        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), es7.P1);
+        PackageInfo packageInfo = context.getPackageManager().getPackageInfo(context.getPackageName(), ds7.P1);
         ArrayList arrayList = new ArrayList();
         ServiceInfo[] serviceInfoArr = packageInfo.services;
         if (serviceInfoArr != null) {

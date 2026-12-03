@@ -1,46 +1,34 @@
 // default package
 
-import android.view.View;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mm7 implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ rm7 b;
+public final class mm7 extends g8a {
+    public final /* synthetic */ byte n;
 
-    public /* synthetic */ mm7(rm7 rm7Var, byte b) {
-        this.a = b;
-        this.b = rm7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ mm7(Context context, rtb rtbVar, byte b) {
+        super(context, rtbVar);
+        this.n = b;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        byte b = this.a;
-        rm7 rm7Var = this.b;
-        switch (b) {
+    @Override // g8a
+    public final int getHeaderHeight() {
+        switch (this.n) {
             case 0:
-                qm7 qm7Var = rm7Var.h2;
-                HashSet hashSet = rm7Var.U1;
-                if (hashSet.size() != 0 && qm7Var != null) {
-                    ArrayList arrayList = new ArrayList();
-                    for (TLRPC.User user : rm7Var.Z1.values()) {
-                        if (hashSet.contains(Long.valueOf(user.id))) {
-                            arrayList.add(Long.valueOf(user.id));
-                        }
-                    }
-                    qm7Var.a(arrayList);
-                    rm7Var.dismiss();
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
                     break;
                 }
-                break;
             default:
-                rm7Var.U1.clear();
-                rm7Var.P1.d.b(true);
-                rm7Var.W0(true, false);
-                break;
+                if (getResources().getConfiguration().orientation != 2) {
+                    break;
+                } else {
+                    break;
+                }
         }
+        return ol.M(54.0f);
     }
 }

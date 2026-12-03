@@ -11,9 +11,9 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class hw1 extends FrameLayout implements ta4, ptb {
+public class hw1 extends FrameLayout implements sa4, otb {
     public static final int[] J = {R.drawable.msg_search, R.drawable.input_gift_s, R.drawable.input_message, R.drawable.msg_help, R.drawable.msg_help};
     public static final int[] K = {0};
     public static final int[] L = {1, 2, 3, 4};
@@ -29,7 +29,7 @@ public class hw1 extends FrameLayout implements ta4, ptb {
     public gw1 d;
     public final FrameLayout e;
     public final HashSet f;
-    public final stb h;
+    public final rtb h;
     public final im0 n;
     public final yl0 r;
     public boolean s;
@@ -37,7 +37,7 @@ public class hw1 extends FrameLayout implements ta4, ptb {
     public final cn0 x;
     public final cn0 y;
 
-    public hw1(Context context, stb stbVar, yl0 yl0Var, im0 im0Var) {
+    public hw1(Context context, rtb rtbVar, yl0 yl0Var, im0 im0Var) {
         super(context);
         this.a = new dy[5];
         this.b = new View.OnClickListener[5];
@@ -50,18 +50,18 @@ public class hw1 extends FrameLayout implements ta4, ptb {
         this.I = 0;
         this.n = im0Var;
         this.r = yl0Var;
-        this.h = stbVar;
+        this.h = rtbVar;
         FrameLayout frameLayout = new FrameLayout(context);
         this.e = frameLayout;
         frameLayout.setClipToOutline(true);
         float M2 = ol.M(22.0f);
-        fj fjVar = aoc.a;
-        frameLayout.setOutlineProvider(new ync(0, M2));
-        addView(frameLayout, tye.e(-1, 44, 16));
+        fj fjVar = znc.a;
+        frameLayout.setOutlineProvider(new xnc(0, M2));
+        addView(frameLayout, sye.e(-1, 44, 16));
     }
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    @Override // sa4
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         if (i == 99) {
             invalidate();
             return;
@@ -83,10 +83,10 @@ public class hw1 extends FrameLayout implements ta4, ptb {
         }
     }
 
-    @Override // ta4
+    @Override // sa4
     public final void G(float f, int i) {
         dy dyVar;
-        fk5 fk5Var;
+        ek5 ek5Var;
         if (i == 99 || i == 100) {
             invalidate();
         }
@@ -107,7 +107,7 @@ public class hw1 extends FrameLayout implements ta4, ptb {
                     final bw1 bw1Var = fm1Var.b;
                     switch (b2) {
                         case 26:
-                            if (bw1Var.Y0 == null && !z && (((fk5Var = bw1Var.a1) == null || !fk5Var.W) && hk5.h.c())) {
+                            if (bw1Var.Y0 == null && !z && (((ek5Var = bw1Var.a1) == null || !ek5Var.W) && gk5.h.c())) {
                                 ol.e3(new Runnable() { // from class: ym1
                                     @Override // java.lang.Runnable
                                     public final void run() {
@@ -119,24 +119,24 @@ public class hw1 extends FrameLayout implements ta4, ptb {
                                                 if (bw1Var2.getParentActivity() != null) {
                                                     float f2 = bw1Var2.w.f(2).d / ol.p;
                                                     float width = ((dw1Var2.getWidth() / 2.0f) + (bw1Var2.m1.getWidth() - (dw1Var2.getX() + dw1Var2.getWidth()))) / ol.p;
-                                                    fk5 fk5Var2 = new fk5(bw1Var2.getParentActivity(), 3);
-                                                    bw1Var2.a1 = fk5Var2;
-                                                    fk5Var2.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
+                                                    ek5 ek5Var2 = new ek5(bw1Var2.getParentActivity(), 3);
+                                                    bw1Var2.a1 = ek5Var2;
+                                                    ek5Var2.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
                                                     bw1Var2.a1.l(bw1Var2.L);
                                                     bw1Var2.a1.q(false);
-                                                    fk5 fk5Var3 = bw1Var2.a1;
-                                                    String M0 = pf6.M0(2131744063, null);
-                                                    if (fk5Var3.getMeasuredWidth() < 0) {
-                                                        fk5Var3.H = M0;
+                                                    ek5 ek5Var3 = bw1Var2.a1;
+                                                    String M0 = of6.M0(2131744063, null);
+                                                    if (ek5Var3.getMeasuredWidth() < 0) {
+                                                        ek5Var3.H = M0;
                                                     } else {
-                                                        fk5Var3.I.t(M0, !pf6.a0, true);
+                                                        ek5Var3.I.t(M0, !of6.a0, true);
                                                     }
                                                     bw1Var2.a1.o(1.0f, (-width) + 7.33f);
-                                                    bw1Var2.m1.addView(bw1Var2.a1, tye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
-                                                    fk5 fk5Var4 = bw1Var2.a1;
-                                                    fk5Var4.r0 = new in1(bw1Var2, (byte) 26);
-                                                    fk5Var4.w();
-                                                    hk5.f.b();
+                                                    bw1Var2.m1.addView(bw1Var2.a1, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
+                                                    ek5 ek5Var4 = bw1Var2.a1;
+                                                    ek5Var4.r0 = new in1(bw1Var2, (byte) 26);
+                                                    ek5Var4.w();
+                                                    gk5.f.b();
                                                     break;
                                                 }
                                                 break;
@@ -144,18 +144,18 @@ public class hw1 extends FrameLayout implements ta4, ptb {
                                                 if (bw1Var2.getParentActivity() != null) {
                                                     float f3 = bw1Var2.w.f(2).d / ol.p;
                                                     float width2 = ((dw1Var2.getWidth() / 2.0f) + (bw1Var2.m1.getWidth() - (dw1Var2.getX() + dw1Var2.getWidth()))) / ol.p;
-                                                    fk5 fk5Var5 = new fk5(bw1Var2.getParentActivity(), 3);
-                                                    bw1Var2.Y0 = fk5Var5;
-                                                    fk5Var5.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
+                                                    ek5 ek5Var5 = new ek5(bw1Var2.getParentActivity(), 3);
+                                                    bw1Var2.Y0 = ek5Var5;
+                                                    ek5Var5.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
                                                     bw1Var2.Y0.l(bw1Var2.L);
                                                     bw1Var2.Y0.q(false);
-                                                    bw1Var2.Y0.u(pf6.M0(2131750202, null));
+                                                    bw1Var2.Y0.u(of6.M0(2131750202, null));
                                                     bw1Var2.Y0.o(1.0f, (-width2) + 7.33f);
-                                                    bw1Var2.m1.addView(bw1Var2.Y0, tye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
-                                                    fk5 fk5Var6 = bw1Var2.Y0;
-                                                    fk5Var6.r0 = new in1(bw1Var2, (byte) 10);
-                                                    fk5Var6.w();
-                                                    hk5.h.b();
+                                                    bw1Var2.m1.addView(bw1Var2.Y0, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
+                                                    ek5 ek5Var6 = bw1Var2.Y0;
+                                                    ek5Var6.r0 = new in1(bw1Var2, (byte) 10);
+                                                    ek5Var6.w();
+                                                    gk5.h.b();
                                                     break;
                                                 }
                                                 break;
@@ -166,7 +166,7 @@ public class hw1 extends FrameLayout implements ta4, ptb {
                             }
                             break;
                         default:
-                            if (bw1Var.a1 == null && !z && hk5.f.c()) {
+                            if (bw1Var.a1 == null && !z && gk5.f.c()) {
                                 final byte b3 = 0;
                                 ol.e3(new Runnable() { // from class: ym1
                                     @Override // java.lang.Runnable
@@ -179,24 +179,24 @@ public class hw1 extends FrameLayout implements ta4, ptb {
                                                 if (bw1Var2.getParentActivity() != null) {
                                                     float f2 = bw1Var2.w.f(2).d / ol.p;
                                                     float width = ((dw1Var2.getWidth() / 2.0f) + (bw1Var2.m1.getWidth() - (dw1Var2.getX() + dw1Var2.getWidth()))) / ol.p;
-                                                    fk5 fk5Var2 = new fk5(bw1Var2.getParentActivity(), 3);
-                                                    bw1Var2.a1 = fk5Var2;
-                                                    fk5Var2.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
+                                                    ek5 ek5Var2 = new ek5(bw1Var2.getParentActivity(), 3);
+                                                    bw1Var2.a1 = ek5Var2;
+                                                    ek5Var2.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
                                                     bw1Var2.a1.l(bw1Var2.L);
                                                     bw1Var2.a1.q(false);
-                                                    fk5 fk5Var3 = bw1Var2.a1;
-                                                    String M0 = pf6.M0(2131744063, null);
-                                                    if (fk5Var3.getMeasuredWidth() < 0) {
-                                                        fk5Var3.H = M0;
+                                                    ek5 ek5Var3 = bw1Var2.a1;
+                                                    String M0 = of6.M0(2131744063, null);
+                                                    if (ek5Var3.getMeasuredWidth() < 0) {
+                                                        ek5Var3.H = M0;
                                                     } else {
-                                                        fk5Var3.I.t(M0, !pf6.a0, true);
+                                                        ek5Var3.I.t(M0, !of6.a0, true);
                                                     }
                                                     bw1Var2.a1.o(1.0f, (-width) + 7.33f);
-                                                    bw1Var2.m1.addView(bw1Var2.a1, tye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
-                                                    fk5 fk5Var4 = bw1Var2.a1;
-                                                    fk5Var4.r0 = new in1(bw1Var2, (byte) 26);
-                                                    fk5Var4.w();
-                                                    hk5.f.b();
+                                                    bw1Var2.m1.addView(bw1Var2.a1, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f2 + 50.0f));
+                                                    ek5 ek5Var4 = bw1Var2.a1;
+                                                    ek5Var4.r0 = new in1(bw1Var2, (byte) 26);
+                                                    ek5Var4.w();
+                                                    gk5.f.b();
                                                     break;
                                                 }
                                                 break;
@@ -204,18 +204,18 @@ public class hw1 extends FrameLayout implements ta4, ptb {
                                                 if (bw1Var2.getParentActivity() != null) {
                                                     float f3 = bw1Var2.w.f(2).d / ol.p;
                                                     float width2 = ((dw1Var2.getWidth() / 2.0f) + (bw1Var2.m1.getWidth() - (dw1Var2.getX() + dw1Var2.getWidth()))) / ol.p;
-                                                    fk5 fk5Var5 = new fk5(bw1Var2.getParentActivity(), 3);
-                                                    bw1Var2.Y0 = fk5Var5;
-                                                    fk5Var5.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
+                                                    ek5 ek5Var5 = new ek5(bw1Var2.getParentActivity(), 3);
+                                                    bw1Var2.Y0 = ek5Var5;
+                                                    ek5Var5.setPadding(ol.M(7.33f), 0, ol.M(7.33f), 0);
                                                     bw1Var2.Y0.l(bw1Var2.L);
                                                     bw1Var2.Y0.q(false);
-                                                    bw1Var2.Y0.u(pf6.M0(2131750202, null));
+                                                    bw1Var2.Y0.u(of6.M0(2131750202, null));
                                                     bw1Var2.Y0.o(1.0f, (-width2) + 7.33f);
-                                                    bw1Var2.m1.addView(bw1Var2.Y0, tye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
-                                                    fk5 fk5Var6 = bw1Var2.Y0;
-                                                    fk5Var6.r0 = new in1(bw1Var2, (byte) 10);
-                                                    fk5Var6.w();
-                                                    hk5.h.b();
+                                                    bw1Var2.m1.addView(bw1Var2.Y0, sye.d(-1, 100.0f, 87, 0.0f, 0.0f, 0.0f, f3 + 50.0f));
+                                                    ek5 ek5Var6 = bw1Var2.Y0;
+                                                    ek5Var6.r0 = new in1(bw1Var2, (byte) 10);
+                                                    ek5Var6.w();
+                                                    gk5.h.b();
                                                     break;
                                                 }
                                                 break;
@@ -354,18 +354,18 @@ public class hw1 extends FrameLayout implements ta4, ptb {
                     cn0 cn0Var = new cn0((i << 16) | 1, this, j63.h, 300L, false);
                     dw1 d = dw1.d(getContext(), this.n, this.r, this.h, J[i], 48);
                     if (i == 1) {
-                        d.setContentDescription(pf6.M0(2131746451, null));
+                        d.setContentDescription(of6.M0(2131746451, null));
                     } else if (i == 2) {
-                        d.setContentDescription(pf6.M0(2131752299, null));
+                        d.setContentDescription(of6.M0(2131752299, null));
                     } else if (i == 0) {
-                        d.setContentDescription(pf6.M0(2131745551, null));
+                        d.setContentDescription(of6.M0(2131745551, null));
                     } else if (i == 3) {
-                        d.setContentDescription(pf6.M0(2131752853, null));
+                        d.setContentDescription(of6.M0(2131752853, null));
                     }
-                    e5f.b(d, 0.13f, 2.0f);
+                    d5f.b(d, 0.13f, 2.0f);
                     d.setVisibility(8);
                     d.setOnClickListener(new ib(this, i, b));
-                    addView(d, tye.c(56.0f, 56));
+                    addView(d, sye.c(56.0f, 56));
                     dyVarArr[i] = new dy(d, cn0Var);
                     a();
                 }
@@ -470,7 +470,7 @@ public class hw1 extends FrameLayout implements ta4, ptb {
         d(false);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         for (dy dyVar : this.a) {
             if (dyVar != null) {
@@ -479,7 +479,7 @@ public class hw1 extends FrameLayout implements ta4, ptb {
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,35 +1,19 @@
 // default package
 
-import android.os.Bundle;
-import com.google.android.gms.tasks.TaskCompletionSource;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class k3f extends whd {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ TaskCompletionSource d;
+public final class k3f extends dye {
+    public final byte[] c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ k3f(TaskCompletionSource taskCompletionSource, byte b) {
-        super((byte) 0);
-        this.c = b;
-        this.d = taskCompletionSource;
+    public k3f(byte[] bArr) {
+        super(Arrays.copyOfRange(bArr, 0, 25));
+        this.c = bArr;
     }
 
-    @Override // whd
-    public final void U(Bundle bundle) {
-        byte b = this.c;
-        TaskCompletionSource taskCompletionSource = this.d;
-        switch (b) {
-            case 0:
-                taskCompletionSource.setResult(bundle);
-                break;
-            case 1:
-                taskCompletionSource.setResult(bundle);
-                break;
-            default:
-                taskCompletionSource.setResult(bundle);
-                break;
-        }
+    @Override // dye
+    public final byte[] T() {
+        return this.c;
     }
 }

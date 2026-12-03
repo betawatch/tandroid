@@ -11,15 +11,15 @@ import java.util.WeakHashMap;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class AlertDialogLayout extends q86 {
+public class AlertDialogLayout extends p86 {
     public AlertDialogLayout(Context context) {
         super(context, null, 0);
     }
 
     public static int i(View view) {
-        WeakHashMap weakHashMap = knc.a;
+        WeakHashMap weakHashMap = jnc.a;
         int minimumHeight = view.getMinimumHeight();
         if (minimumHeight > 0) {
             return minimumHeight;
@@ -34,7 +34,7 @@ public class AlertDialogLayout extends q86 {
     }
 
     /* JADX WARN: Removed duplicated region for block: B:25:0x009f  */
-    @Override // q86, android.view.ViewGroup, android.view.View
+    @Override // p86, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -49,7 +49,7 @@ public class AlertDialogLayout extends q86 {
         int measuredHeight = getMeasuredHeight();
         int childCount = getChildCount();
         int gravity = getGravity();
-        int i8 = gravity & es7.w1;
+        int i8 = gravity & ds7.w1;
         int i9 = gravity & 8388615;
         int paddingTop = i8 != 16 ? i8 != 80 ? getPaddingTop() : ((getPaddingTop() + i4) - i2) - measuredHeight : (((i4 - i2) - measuredHeight) / 2) + getPaddingTop();
         Drawable dividerDrawable = getDividerDrawable();
@@ -59,39 +59,39 @@ public class AlertDialogLayout extends q86 {
             if (childAt != null && childAt.getVisibility() != 8) {
                 int measuredWidth = childAt.getMeasuredWidth();
                 int measuredHeight2 = childAt.getMeasuredHeight();
-                p86 p86Var = (p86) childAt.getLayoutParams();
-                int i11 = ((LinearLayout.LayoutParams) p86Var).gravity;
+                o86 o86Var = (o86) childAt.getLayoutParams();
+                int i11 = ((LinearLayout.LayoutParams) o86Var).gravity;
                 if (i11 < 0) {
                     i11 = i9;
                 }
-                WeakHashMap weakHashMap = knc.a;
+                WeakHashMap weakHashMap = jnc.a;
                 int absoluteGravity = Gravity.getAbsoluteGravity(i11, getLayoutDirection()) & 7;
                 if (absoluteGravity == 1) {
-                    g = op8.g(paddingRight2, measuredWidth, 2, paddingLeft) + ((LinearLayout.LayoutParams) p86Var).leftMargin;
-                    i5 = ((LinearLayout.LayoutParams) p86Var).rightMargin;
+                    g = np8.g(paddingRight2, measuredWidth, 2, paddingLeft) + ((LinearLayout.LayoutParams) o86Var).leftMargin;
+                    i5 = ((LinearLayout.LayoutParams) o86Var).rightMargin;
                 } else if (absoluteGravity != 5) {
-                    i6 = ((LinearLayout.LayoutParams) p86Var).leftMargin + paddingLeft;
+                    i6 = ((LinearLayout.LayoutParams) o86Var).leftMargin + paddingLeft;
                     if (h(i10)) {
                         paddingTop += intrinsicHeight;
                     }
-                    int i12 = paddingTop + ((LinearLayout.LayoutParams) p86Var).topMargin;
+                    int i12 = paddingTop + ((LinearLayout.LayoutParams) o86Var).topMargin;
                     childAt.layout(i6, i12, measuredWidth + i6, i12 + measuredHeight2);
-                    paddingTop = measuredHeight2 + ((LinearLayout.LayoutParams) p86Var).bottomMargin + i12;
+                    paddingTop = measuredHeight2 + ((LinearLayout.LayoutParams) o86Var).bottomMargin + i12;
                 } else {
                     g = paddingRight - measuredWidth;
-                    i5 = ((LinearLayout.LayoutParams) p86Var).rightMargin;
+                    i5 = ((LinearLayout.LayoutParams) o86Var).rightMargin;
                 }
                 i6 = g - i5;
                 if (h(i10)) {
                 }
-                int i122 = paddingTop + ((LinearLayout.LayoutParams) p86Var).topMargin;
+                int i122 = paddingTop + ((LinearLayout.LayoutParams) o86Var).topMargin;
                 childAt.layout(i6, i122, measuredWidth + i6, i122 + measuredHeight2);
-                paddingTop = measuredHeight2 + ((LinearLayout.LayoutParams) p86Var).bottomMargin + i122;
+                paddingTop = measuredHeight2 + ((LinearLayout.LayoutParams) o86Var).bottomMargin + i122;
             }
         }
     }
 
-    @Override // q86, android.view.View
+    @Override // p86, android.view.View
     public final void onMeasure(int i, int i2) {
         int i3;
         int i4;
@@ -180,12 +180,12 @@ public class AlertDialogLayout extends q86 {
             while (i13 < childCount) {
                 View childAt3 = alertDialogLayout.getChildAt(i13);
                 if (childAt3.getVisibility() != 8) {
-                    p86 p86Var = (p86) childAt3.getLayoutParams();
-                    if (((LinearLayout.LayoutParams) p86Var).width == -1) {
-                        int i14 = ((LinearLayout.LayoutParams) p86Var).height;
-                        ((LinearLayout.LayoutParams) p86Var).height = childAt3.getMeasuredHeight();
+                    o86 o86Var = (o86) childAt3.getLayoutParams();
+                    if (((LinearLayout.LayoutParams) o86Var).width == -1) {
+                        int i14 = ((LinearLayout.LayoutParams) o86Var).height;
+                        ((LinearLayout.LayoutParams) o86Var).height = childAt3.getMeasuredHeight();
                         alertDialogLayout.measureChildWithMargins(childAt3, makeMeasureSpec, 0, i12, 0);
-                        ((LinearLayout.LayoutParams) p86Var).height = i14;
+                        ((LinearLayout.LayoutParams) o86Var).height = i14;
                     }
                 }
                 i13++;

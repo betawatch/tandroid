@@ -1,70 +1,47 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.util.TypedValue;
-import android.view.ContextThemeWrapper;
-import android.widget.ProgressBar;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class j0f {
-    public static ContextThemeWrapper a(Context context, boolean z) {
-        ContextThemeWrapper contextThemeWrapper = new ContextThemeWrapper(context, g(context, !z ? R.attr.dialogTheme : R.attr.alertDialogTheme));
-        return g(contextThemeWrapper, R.attr.mediaRouteTheme) != 0 ? new ContextThemeWrapper(contextThemeWrapper, e(contextThemeWrapper)) : contextThemeWrapper;
-    }
-
-    public static int b(Context context) {
-        return lo2.g(-1, f(context, R.attr.colorPrimary)) >= 3.0d ? -1 : -570425344;
-    }
-
-    public static float c(Context context) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(android.R.attr.disabledAlpha, typedValue, true)) {
-            return typedValue.getFloat();
+    public static el8 a(el8 el8Var, el8 el8Var2) {
+        if (el8Var != null) {
+            cn4 cn4Var = el8Var.a;
+            if (el8Var2 != null) {
+                dl8 dl8Var = new dl8();
+                for (int i = 0; i < cn4Var.a.size(); i++) {
+                    if (el8Var2.a(cn4Var.a(i))) {
+                        dl8Var.a.b(cn4Var.a(i));
+                    }
+                }
+                return dl8Var.b();
+            }
         }
-        return 0.5f;
+        return el8.b;
     }
 
-    public static Drawable d(Context context, int i) {
-        TypedArray obtainStyledAttributes = context.obtainStyledAttributes(new int[]{i});
-        Drawable a = wxd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        if (h(context)) {
-            a.setTint(context.getColor(R.color.mr_dynamic_dialog_icon_light));
+    public static void b(il8 il8Var, u07 u07Var) {
+        int i = u07Var.b;
+        long j = u07Var.c;
+        is5 is5Var = u07Var.a;
+        if (i == -1) {
+            if (il8Var.m0(20)) {
+                il8Var.N0(is5Var);
+                return;
+            } else {
+                if (is5Var.isEmpty()) {
+                    return;
+                }
+                il8Var.D0((bx6) is5Var.get(0));
+                return;
+            }
         }
-        obtainStyledAttributes.recycle();
-        return a;
-    }
-
-    public static int e(Context context) {
-        return h(context) ? b(context) == -570425344 ? R.style.Theme_MediaRouter_Light : R.style.Theme_MediaRouter_Light_DarkControlPanel : b(context) == -570425344 ? R.style.Theme_MediaRouter_LightControlPanel : R.style.Theme_MediaRouter;
-    }
-
-    public static int f(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        context.getTheme().resolveAttribute(i, typedValue, true);
-        return typedValue.resourceId != 0 ? context.getResources().getColor(typedValue.resourceId) : typedValue.data;
-    }
-
-    public static int g(Context context, int i) {
-        TypedValue typedValue = new TypedValue();
-        if (context.getTheme().resolveAttribute(i, typedValue, true)) {
-            return typedValue.resourceId;
-        }
-        return 0;
-    }
-
-    public static boolean h(Context context) {
-        TypedValue typedValue = new TypedValue();
-        return context.getTheme().resolveAttribute(R.attr.isLightTheme, typedValue, true) && typedValue.data != 0;
-    }
-
-    public static void i(Context context, ProgressBar progressBar) {
-        if (progressBar.isIndeterminate()) {
-            progressBar.getIndeterminateDrawable().setColorFilter(context.getColor(h(context) ? R.color.mr_cast_progressbar_progress_and_thumb_light : R.color.mr_cast_progressbar_progress_and_thumb_dark), PorterDuff.Mode.SRC_IN);
+        if (il8Var.m0(20)) {
+            il8Var.T(is5Var, u07Var.b, j);
+        } else {
+            if (is5Var.isEmpty()) {
+                return;
+            }
+            il8Var.r((bx6) is5Var.get(0), j);
         }
     }
 }

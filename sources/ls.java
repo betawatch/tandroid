@@ -2,28 +2,28 @@
 
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ls extends v86 {
+public final class ls extends u86 {
     public final /* synthetic */ byte I;
 
     public ls(xg1 xg1Var) {
         this.I = (byte) 2;
     }
 
-    @Override // v86
-    public final int V0(md9 md9Var) {
+    @Override // u86
+    public final int V0(ld9 ld9Var) {
         switch (this.I) {
             case 4:
                 return 5000;
             case 12:
                 return ol.M(4000.0f);
             default:
-                return super.V0(md9Var);
+                return super.V0(ld9Var);
         }
     }
 
-    @Override // v86, ad9
+    @Override // u86, zc9
     public final boolean e() {
         switch (this.I) {
             case 7:
@@ -33,26 +33,26 @@ public final class ls extends v86 {
         }
     }
 
-    @Override // ad9
-    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+    @Override // zc9
+    public final void u0(RecyclerView recyclerView, ld9 ld9Var, int i) {
         switch (this.I) {
             case 2:
-                x86 x86Var = new x86(recyclerView.getContext(), 0);
-                x86Var.a = i;
-                v0(x86Var);
+                w86 w86Var = new w86(recyclerView.getContext(), 0);
+                w86Var.a = i;
+                v0(w86Var);
                 break;
             case 11:
-                ug8 ug8Var = new ug8(recyclerView.getContext());
-                ug8Var.a = i;
-                v0(ug8Var);
+                tg8 tg8Var = new tg8(recyclerView.getContext());
+                tg8Var.a = i;
+                v0(tg8Var);
                 break;
             default:
-                super.u0(recyclerView, md9Var, i);
+                super.u0(recyclerView, ld9Var, i);
                 break;
         }
     }
 
-    @Override // v86, ad9
+    @Override // u86, zc9
     public final boolean x0() {
         switch (this.I) {
             case 0:

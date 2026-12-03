@@ -1,34 +1,37 @@
 // default package
 
-import java.util.Arrays;
+import j$.util.Objects;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class edd {
-    public final to a;
-    public final bb4 b;
+public final class edd implements dh0 {
+    public final m35 a;
+    public final to b;
+    public qm5 c;
+    public Set d;
+    public boolean e;
+    public final /* synthetic */ w35 f;
 
-    public /* synthetic */ edd(to toVar, bb4 bb4Var) {
-        this.a = toVar;
-        this.b = bb4Var;
+    public edd(w35 w35Var, m35 m35Var, to toVar) {
+        Objects.requireNonNull(w35Var);
+        this.f = w35Var;
+        this.c = null;
+        this.d = null;
+        this.e = false;
+        this.a = m35Var;
+        this.b = toVar;
     }
 
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof edd)) {
-            return false;
+    @Override // dh0
+    public final void a(ru2 ru2Var) {
+        this.f.y.post(new cxd((Object) this, (Object) ru2Var, false, (byte) 12));
+    }
+
+    public final void b(ru2 ru2Var) {
+        cdd cddVar = (cdd) this.f.s.get(this.b);
+        if (cddVar != null) {
+            cddVar.k(ru2Var);
         }
-        edd eddVar = (edd) obj;
-        return q1f.a(this.a, eddVar.a) && q1f.a(this.b, eddVar.b);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
-    }
-
-    public final String toString() {
-        tp4 tp4Var = new tp4(this);
-        tp4Var.a(this.a, "key");
-        tp4Var.a(this.b, "feature");
-        return tp4Var.toString();
     }
 }

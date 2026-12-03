@@ -4,31 +4,31 @@ import android.content.Context;
 import android.widget.TextView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class p42 extends t8b {
+public final class p42 extends s8b {
     public final /* synthetic */ byte L = 1;
     public final /* synthetic */ Object M;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p42(r5c r5cVar, Context context, ln4 ln4Var) {
-        super(context, ln4Var, 0, null);
-        this.M = r5cVar;
+    public p42(q5c q5cVar, Context context, kn4 kn4Var) {
+        super(context, kn4Var, 0, null);
+        this.M = q5cVar;
     }
 
-    @Override // t8b
+    @Override // s8b
     public final void e(boolean z, boolean z2) {
         switch (this.L) {
             case 2:
                 super.e(z, z2);
-                r5c r5cVar = (r5c) this.M;
-                u3c u3cVar = r5cVar.n;
+                q5c q5cVar = (q5c) this.M;
+                t3c t3cVar = q5cVar.n;
                 if (!z2) {
-                    ((TextView) u3cVar.d).animate().cancel();
-                    ((TextView) r5cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
+                    ((TextView) t3cVar.d).animate().cancel();
+                    ((TextView) q5cVar.n.d).setAlpha(z ? 0.0f : 1.0f);
                     break;
                 } else {
-                    ((TextView) u3cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
+                    ((TextView) t3cVar.d).animate().alpha(z ? 0.0f : 1.0f).start();
                     break;
                 }
             default:
@@ -51,8 +51,8 @@ public final class p42 extends t8b {
     public final void onMeasure(int i, int i2) {
         switch (this.L) {
             case 1:
-                k9a k9aVar = ((g9a) this.M).d;
-                super.onMeasure(i, op8.f(k9aVar.e, k9aVar.n - k9aVar.r.getPaddingTop(), TLObject.FLAG_30));
+                j9a j9aVar = ((f9a) this.M).d;
+                super.onMeasure(i, np8.f(j9aVar.e, j9aVar.n - j9aVar.r.getPaddingTop(), TLObject.FLAG_30));
                 break;
             default:
                 super.onMeasure(i, i2);
@@ -73,14 +73,14 @@ public final class p42 extends t8b {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p42(int i, w73 w73Var, g9a g9aVar, Context context) {
+    public p42(int i, w73 w73Var, f9a f9aVar, Context context) {
         super(context, null, i, w73Var);
-        this.M = g9aVar;
+        this.M = f9aVar;
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public p42(c52 c52Var, Context context, ln4 ln4Var, stb stbVar) {
-        super(context, ln4Var, 1, stbVar);
+    public p42(c52 c52Var, Context context, kn4 kn4Var, rtb rtbVar) {
+        super(context, kn4Var, 1, rtbVar);
         this.M = c52Var;
     }
 }

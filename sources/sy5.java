@@ -1,25 +1,7 @@
 // default package
 
-import java.util.regex.Pattern;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class sy5 extends qt5 {
-    public static final Pattern e = Pattern.compile("(\\${2})([\\s\\S]+?)\\1");
-
-    @Override // qt5
-    public final ym6 b() {
-        String a = a(e);
-        if (a == null) {
-            return null;
-        }
-        ty5 ty5Var = new ty5();
-        ty5Var.g = wt2.n(2, 2, a);
-        return ty5Var;
-    }
-
-    @Override // qt5
-    public final char c() {
-        return '$';
-    }
+public final class sy5 extends f73 {
+    public String g;
 }

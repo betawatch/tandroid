@@ -2,10 +2,10 @@
 
 import android.media.MediaFormat;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class p84 implements ukc, rl8 {
-    public ukc a;
+public final class p84 implements tkc, ql8 {
+    public tkc a;
     public p84 b;
 
     public final void a() {
@@ -15,11 +15,11 @@ public final class p84 implements ukc, rl8 {
         }
     }
 
-    @Override // ukc
-    public final void b(long j, long j2, dr4 dr4Var, MediaFormat mediaFormat) {
-        ukc ukcVar = this.a;
-        if (ukcVar != null) {
-            ukcVar.b(j, j2, dr4Var, mediaFormat);
+    @Override // tkc
+    public final void b(long j, long j2, cr4 cr4Var, MediaFormat mediaFormat) {
+        tkc tkcVar = this.a;
+        if (tkcVar != null) {
+            tkcVar.b(j, j2, cr4Var, mediaFormat);
         }
     }
 
@@ -30,10 +30,10 @@ public final class p84 implements ukc, rl8 {
         }
     }
 
-    @Override // rl8
+    @Override // ql8
     public final void d(int i, Object obj) {
         if (i == 7) {
-            this.a = (ukc) obj;
+            this.a = (tkc) obj;
             return;
         }
         if (i == 8) {
@@ -42,7 +42,7 @@ public final class p84 implements ukc, rl8 {
             if (i != 10000 || obj == null) {
                 return;
             }
-            rkc.c();
+            qkc.c();
         }
     }
 }

@@ -21,9 +21,9 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.tgnet.tl.TL_stories;
 import org.xml.sax.Attributes;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, fd2, ot5, wz8, yl0, lha, a43 {
+public final class gl2 implements iz2, v5d, js2, zae, v8c, a40, zz1, f40, c29, fd2, nt5, vz8, yl0, kha, a43 {
     public final /* synthetic */ byte a;
     public static final /* synthetic */ gl2 b = new gl2(1);
     public static final String[] c = new String[0];
@@ -199,7 +199,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         return -1.0f;
     }
 
-    @Override // wz8
+    @Override // vz8
     public final void D() {
         Log.d("ProfileInstaller", "DIAGNOSTIC_PROFILE_IS_COMPRESSED");
     }
@@ -240,7 +240,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final ij8 J1() {
+    public final hj8 J1() {
         return null;
     }
 
@@ -269,7 +269,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         return 0;
     }
 
-    @Override // w5d
+    @Override // v5d
     public final String[] O0() {
         return c;
     }
@@ -290,7 +290,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final boolean R1(t87 t87Var) {
+    public final boolean R1(s87 s87Var) {
         return true;
     }
 
@@ -321,7 +321,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
 
     @Override // js2
     public final Object X(rn2 rn2Var) {
-        return new qsd((u4e) rn2Var.b(u4e.class), (r74) rn2Var.b(r74.class));
+        return new psd((t4e) rn2Var.b(t4e.class), (r74) rn2Var.b(r74.class));
     }
 
     @Override // fd2
@@ -334,7 +334,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         return null;
     }
 
-    @Override // w8c
+    @Override // v8c
     public final Object apply(Object obj) {
         return (byte[]) obj;
     }
@@ -354,7 +354,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         return false;
     }
 
-    @Override // w5d
+    @Override // v5d
     public final WebViewProviderBoundaryInterface createWebView(WebView webView) {
         throw new UnsupportedOperationException("This should never happen, if this method was called it means we're trying to reach into WebView APK code on an incompatible device. This most likely means the current method is being called too early, or is being called on start-up rather than lazily");
     }
@@ -374,22 +374,22 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         return true;
     }
 
-    @Override // ot5
-    public final nt5 g1(tp4 tp4Var) {
-        return new pt5(tp4Var);
+    @Override // nt5
+    public final mt5 g1(sp4 sp4Var) {
+        return new ot5(sp4Var);
     }
 
-    @Override // e29
+    @Override // d29
     public final Object get() {
-        return wic.a;
+        return vic.a;
     }
 
-    @Override // w5d
+    @Override // v5d
     public final StaticsBoundaryInterface getStatics() {
         throw new UnsupportedOperationException("This should never happen, if this method was called it means we're trying to reach into WebView APK code on an incompatible device. This most likely means the current method is being called too early, or is being called on start-up rather than lazily");
     }
 
-    @Override // wz8
+    @Override // vz8
     public final void i(int i, Serializable serializable) {
         String str;
         switch (i) {
@@ -443,7 +443,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
                 break;
             default:
                 if (i2 != 1 && i2 != 2) {
-                    of6.i("Output must be 2 or 1 channels");
+                    nf6.i("Output must be 2 or 1 channels");
                     break;
                 } else {
                     int min = Math.min(shortBuffer.remaining() / i, shortBuffer2.remaining() / i2);
@@ -455,7 +455,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
                             shortBuffer2.put(s2);
                             shortBuffer2.put(s3);
                         } else if (i2 == 1) {
-                            shortBuffer2.put(rdf.z3(s2, s3));
+                            shortBuffer2.put(qdf.z3(s2, s3));
                         }
                     }
                     break;
@@ -479,12 +479,12 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final /* synthetic */ boolean j1(t87 t87Var) {
-        return cq1.a(t87Var);
+    public final /* synthetic */ boolean j1(s87 s87Var) {
+        return cq1.a(s87Var);
     }
 
     @Override // fd2
-    public final boolean j2(ld2 ld2Var, t87 t87Var) {
+    public final boolean j2(ld2 ld2Var, s87 s87Var) {
         return false;
     }
 
@@ -504,7 +504,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final asb l2() {
+    public final zrb l2() {
         return null;
     }
 
@@ -543,8 +543,8 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         }
     }
 
-    @Override // lha
-    public final uga t0(raf rafVar, JSONObject jSONObject) {
+    @Override // kha
+    public final tga t0(qaf qafVar, JSONObject jSONObject) {
         jSONObject.optInt("settings_version", 0);
         int optInt = jSONObject.optInt("cache_duration", 3600);
         double optDouble = jSONObject.optDouble("on_demand_upload_rate_per_minute", 10.0d);
@@ -552,7 +552,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         int optInt2 = jSONObject.optInt("on_demand_backoff_step_duration_seconds", 60);
         d40 d40Var = jSONObject.has("session") ? new d40(jSONObject.getJSONObject("session").optInt("max_custom_exception_events", 8)) : new d40(new JSONObject().optInt("max_custom_exception_events", 8));
         JSONObject jSONObject2 = jSONObject.getJSONObject("features");
-        return new uga(jSONObject.has("expires_at") ? jSONObject.optLong("expires_at") : (optInt * 1000) + System.currentTimeMillis(), d40Var, new h10(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false)), optDouble, optDouble2, optInt2);
+        return new tga(jSONObject.has("expires_at") ? jSONObject.optLong("expires_at") : (optInt * 1000) + System.currentTimeMillis(), d40Var, new h10(jSONObject2.optBoolean("collect_reports", true), jSONObject2.optBoolean("collect_anrs", false), jSONObject2.optBoolean("collect_build_ids", false)), optDouble, optDouble2, optInt2);
     }
 
     @Override // fd2
@@ -600,7 +600,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
         return false;
     }
 
-    @Override // abe
+    @Override // zae
     public final Object zza() {
         throw new IllegalStateException();
     }
@@ -782,7 +782,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final void T(t87 t87Var) {
+    public final void T(s87 s87Var) {
     }
 
     @Override // fd2
@@ -810,7 +810,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final void d0(t87 t87Var) {
+    public final void d0(s87 s87Var) {
     }
 
     @Override // fd2
@@ -842,7 +842,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final void n1(q87 q87Var) {
+    public final void n1(p87 p87Var) {
     }
 
     @Override // zz1
@@ -870,7 +870,7 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final void M1(ld2 ld2Var, r88 r88Var) {
+    public final void M1(ld2 ld2Var, q88 q88Var) {
     }
 
     @Override // fd2
@@ -1002,6 +1002,6 @@ public final class gl2 implements iz2, w5d, js2, abe, w8c, a40, zz1, f40, d29, f
     }
 
     @Override // fd2
-    public final void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void t1(s87 s87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

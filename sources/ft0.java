@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.tgnet.tl.TL_keyboard;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ft0 implements fd2 {
     @Override // fd2
@@ -27,7 +27,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final ij8 J1() {
+    public final hj8 J1() {
         return null;
     }
 
@@ -67,7 +67,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final boolean R1(t87 t87Var) {
+    public final boolean R1(s87 s87Var) {
         return true;
     }
 
@@ -122,12 +122,12 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final /* synthetic */ boolean j1(t87 t87Var) {
-        return cq1.a(t87Var);
+    public final /* synthetic */ boolean j1(s87 s87Var) {
+        return cq1.a(s87Var);
     }
 
     @Override // fd2
-    public final boolean j2(ld2 ld2Var, t87 t87Var) {
+    public final boolean j2(ld2 ld2Var, s87 s87Var) {
         return false;
     }
 
@@ -142,7 +142,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final asb l2() {
+    public final zrb l2() {
         return null;
     }
 
@@ -254,7 +254,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final void T(t87 t87Var) {
+    public final void T(s87 s87Var) {
     }
 
     @Override // fd2
@@ -274,7 +274,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final void d0(t87 t87Var) {
+    public final void d0(s87 s87Var) {
     }
 
     @Override // fd2
@@ -302,7 +302,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final void n1(q87 q87Var) {
+    public final void n1(p87 p87Var) {
     }
 
     @Override // fd2
@@ -322,7 +322,7 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final void M1(ld2 ld2Var, r88 r88Var) {
+    public final void M1(ld2 ld2Var, q88 q88Var) {
     }
 
     @Override // fd2
@@ -430,6 +430,6 @@ public final class ft0 implements fd2 {
     }
 
     @Override // fd2
-    public final void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void t1(s87 s87Var, String str, String str2, String str3, String str4, int i, int i2) {
     }
 }

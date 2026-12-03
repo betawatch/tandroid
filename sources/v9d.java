@@ -1,32 +1,15 @@
 // default package
 
 import android.content.Intent;
-import android.os.Binder;
-import android.os.Process;
-import android.util.Log;
 import com.google.android.gms.tasks.TaskCompletionSource;
-import com.google.firebase.messaging.FirebaseMessagingService;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class v9d extends Binder {
-    public final if9 a;
+public final class v9d {
+    public final Intent a;
+    public final TaskCompletionSource b = new TaskCompletionSource();
 
-    public v9d(if9 if9Var) {
-        this.a = if9Var;
-    }
-
-    public final void a(w9d w9dVar) {
-        if (Binder.getCallingUid() != Process.myUid()) {
-            throw new SecurityException("Binding only allowed within app");
-        }
-        if (Log.isLoggable("FirebaseMessaging", 3)) {
-            Log.d("FirebaseMessaging", "service received new intent via bind strategy");
-        }
-        Intent intent = w9dVar.a;
-        FirebaseMessagingService firebaseMessagingService = (FirebaseMessagingService) this.a.b;
-        TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
-        firebaseMessagingService.a.execute(new dx2(firebaseMessagingService, intent, taskCompletionSource, (byte) 21));
-        taskCompletionSource.getTask().addOnCompleteListener(new pc((byte) 1), new ezb(w9dVar, (byte) 25));
+    public v9d(Intent intent) {
+        this.a = intent;
     }
 }

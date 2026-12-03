@@ -1,32 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class zec implements hz2, iz2 {
-    public static final zec a = new zec();
-
-    @Override // jz2
-    public final Object fold(Object obj, av4 av4Var) {
-        return av4Var.invoke(obj, this);
-    }
-
-    @Override // jz2
-    public final hz2 get(iz2 iz2Var) {
-        return kke.a(this, iz2Var);
-    }
-
-    @Override // jz2
-    public final jz2 minusKey(iz2 iz2Var) {
-        return kke.b(this, iz2Var);
-    }
-
-    @Override // jz2
-    public final jz2 plus(jz2 jz2Var) {
-        return kke.c(this, jz2Var);
-    }
-
-    @Override // hz2
-    public final iz2 getKey() {
-        return this;
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public interface zec {
+    void i();
 }

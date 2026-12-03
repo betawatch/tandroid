@@ -1,47 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.os.Build;
-import android.util.Log;
-import android.widget.PopupWindow;
-import java.lang.reflect.Method;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class v67 extends qb6 implements g67 {
-    public static final Method U;
-    public ls9 T;
+public interface v67 {
+    boolean C(c67 c67Var);
 
-    static {
-        try {
-            if (Build.VERSION.SDK_INT <= 28) {
-                U = PopupWindow.class.getDeclaredMethod("setTouchModal", Boolean.TYPE);
-            }
-        } catch (NoSuchMethodException unused) {
-            Log.i("MenuPopupWindow", "Could not find method setTouchModal() on PopupWindow. Oh well.");
-        }
-    }
-
-    @Override // g67
-    public final void g(d67 d67Var, h67 h67Var) {
-        ls9 ls9Var = this.T;
-        if (ls9Var != null) {
-            ls9Var.g(d67Var, h67Var);
-        }
-    }
-
-    @Override // g67
-    public final void o(d67 d67Var, h67 h67Var) {
-        ls9 ls9Var = this.T;
-        if (ls9Var != null) {
-            ls9Var.o(d67Var, h67Var);
-        }
-    }
-
-    @Override // qb6
-    public final wt3 q(Context context, boolean z) {
-        u67 u67Var = new u67(context, z);
-        u67Var.setHoverListener(this);
-        return u67Var;
-    }
+    void f(c67 c67Var, boolean z);
 }

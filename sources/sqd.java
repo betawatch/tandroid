@@ -1,51 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class sqd extends znd {
-    public static final sqd r = new sqd(0, new Object[0]);
-    public final transient Object[] h;
-    public final transient int n;
+public final class sqd {
+    public final Object a;
+    public final Object b;
+    public final Object c;
 
-    public sqd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
+    public sqd(Object obj, Object obj2, Object obj3) {
+        this.a = obj;
+        this.b = obj2;
+        this.c = obj3;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        agf.a(i, this.n);
-        Object obj = this.h[i];
-        obj.getClass();
-        return obj;
-    }
-
-    @Override // znd, jkd
-    public final int h(Object[] objArr) {
-        Object[] objArr2 = this.h;
-        int i = this.n;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // jkd
-    public final int i() {
-        return this.n;
-    }
-
-    @Override // jkd
-    public final int j() {
-        return 0;
-    }
-
-    @Override // jkd
-    public final Object[] k() {
-        return this.h;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.n;
+    public final IllegalArgumentException a() {
+        Object obj = this.a;
+        return new IllegalArgumentException(my6.o(String.valueOf(obj), "=", String.valueOf(this.c), ttb.l("Multiple entries with same key: ", String.valueOf(obj), "=", String.valueOf(this.b), " and ")));
     }
 }

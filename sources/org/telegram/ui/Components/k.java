@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class k extends n94 {
     public final /* synthetic */ l o;
@@ -51,7 +51,7 @@ public final class k extends n94 {
             RectF rectF = chatActivityEnterView.G4;
             rect.set((int) rectF.left, (int) rectF.top, (int) rectF.right, (int) rectF.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(pf6.M0(chatActivityEnterView.d5 > 0.5f ? 2131754923 : 2131754926, null));
+            v4Var.o(of6.M0(chatActivityEnterView.d5 > 0.5f ? 2131754923 : 2131754926, null));
             return;
         }
         if (i == 4) {
@@ -59,7 +59,7 @@ public final class k extends n94 {
             RectF rectF2 = lVar.K;
             rect2.set((int) rectF2.left, (int) rectF2.top, (int) rectF2.right, (int) rectF2.bottom);
             v4Var.h(chatActivityEnterView.I4);
-            v4Var.o(pf6.M0(chatActivityEnterView.P ? 2131754930 : 2131754931, null));
+            v4Var.o(of6.M0(chatActivityEnterView.P ? 2131754930 : 2131754931, null));
         }
     }
 }

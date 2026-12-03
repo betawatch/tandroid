@@ -18,7 +18,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ty0 {
     private final Path A;
@@ -42,8 +42,8 @@ public final class ty0 {
     public final Bitmap r;
     public final Drawable s;
     public int t;
-    public final nqb u;
-    public nqb v;
+    public final mqb u;
+    public mqb v;
     public float w;
     public final float[] x;
     private final Path y;
@@ -55,7 +55,7 @@ public final class ty0 {
         Paint paint = new Paint(1);
         this.i = paint;
         this.j = new Paint(3);
-        eg0 f0 = xtb.f0(822083583, 1, -1);
+        eg0 f0 = wtb.f0(822083583, 1, -1);
         this.l = f0;
         this.t = -1;
         this.x = new float[8];
@@ -76,7 +76,7 @@ public final class ty0 {
         this.r = vy0Var.F;
         String b = vy0Var.b();
         textPaint = wy0.getTextPaint();
-        this.u = new nqb(sx3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, ol.o());
+        this.u = new mqb(sx3.m(b, textPaint.getFontMetricsInt(), false, null, 0), 17.0f, ol.o());
         int i = vy0Var.q;
         this.n = i;
         this.p = ol.B(i) < 0.721f;
@@ -110,7 +110,7 @@ public final class ty0 {
         paint.setColor(f5);
         float f6 = f2 * 255.0f;
         paint.setAlpha((int) f6);
-        paint.setShadowLayer(ol.M(2.33f), 0.0f, ol.M(1.0f), xtb.p1(f2, TLObject.FLAG_28));
+        paint.setShadowLayer(ol.M(2.33f), 0.0f, ol.M(1.0f), wtb.p1(f2, TLObject.FLAG_28));
         float[] fArr = this.x;
         fArr[3] = f;
         fArr[2] = f;
@@ -131,7 +131,7 @@ public final class ty0 {
         } else {
             canvas.save();
             canvas.clipPath(this.y);
-            int p1 = xtb.p1(0.07f * f2 * this.w, ol.B(f5) > 0.721f ? -16777216 : -1);
+            int p1 = wtb.p1(0.07f * f2 * this.w, ol.B(f5) > 0.721f ? -16777216 : -1);
             Paint paint2 = this.h;
             paint2.setColor(p1);
             float f8 = rectF.left;
@@ -157,7 +157,7 @@ public final class ty0 {
         eg0Var.setBounds(M, i3, M2, M3);
         if (this.k != f11) {
             this.k = f11;
-            xtb.F1(eg0Var, f11, false);
+            wtb.F1(eg0Var, f11, false);
         }
         eg0Var.draw(canvas);
         canvas.restore();
@@ -204,23 +204,23 @@ public final class ty0 {
                 i2 = intrinsicHeight - ol.M(2.0f);
             }
         }
-        nqb nqbVar = this.v;
-        if (nqbVar != null) {
-            nqbVar.p = (int) ((rectF.width() - ol.M(100.0f)) - r6);
+        mqb mqbVar = this.v;
+        if (mqbVar != null) {
+            mqbVar.p = (int) ((rectF.width() - ol.M(100.0f)) - r6);
             f4 = 1.0f;
-            nqbVar.c(rectF.left + ol.M(60.0f) + i2, rectF.centerY(), jg4.z(1.0f, this.w, f2, f3), f10, canvas);
+            mqbVar.c(rectF.left + ol.M(60.0f) + i2, rectF.centerY(), ig4.z(1.0f, this.w, f2, f3), f10, canvas);
         } else {
             f4 = 1.0f;
         }
         float width2 = rectF.width() - ol.M(100.0f);
-        nqb nqbVar2 = this.u;
-        nqbVar2.p = (int) (width2 - r6);
+        mqb mqbVar2 = this.u;
+        mqbVar2.p = (int) (width2 - r6);
         float M6 = rectF.left + ol.M(60.0f) + i2;
         float centerY = rectF.centerY();
         if (this.v != null) {
             f4 = this.w;
         }
-        nqbVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
+        mqbVar2.c(M6, centerY, f3 * f4 * f2, f10, canvas);
     }
 
     public final float b() {

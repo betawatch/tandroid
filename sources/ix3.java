@@ -16,29 +16,29 @@ import java.util.HashMap;
 import org.telegram.messenger.BringAppForegroundService;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ix3 implements w4d {
+public final class ix3 implements v4d {
     public final /* synthetic */ lx3 a;
 
     public ix3(lx3 lx3Var) {
         this.a = lx3Var;
     }
 
-    @Override // w4d
-    public final void a(boolean z, s4d s4dVar, float f, boolean z2) {
+    @Override // v4d
+    public final void a(boolean z, r4d r4dVar, float f, boolean z2) {
         if (!z) {
             if (a.x) {
                 try {
                     this.a.o1.startService(new Intent(a.b, (Class<?>) BringAppForegroundService.class));
                 } catch (Throwable th) {
-                    ve4.g(th, true);
+                    ue4.g(th, true);
                 }
             }
             lx3 lx3Var = this.a;
             if (z2) {
                 lx3Var.setOnShowListener(lx3Var.H1);
-                jb9 B0 = this.a.B0(false, f);
+                ib9 B0 = this.a.B0(false, f);
                 TextureView textureView = this.a.i1.getTextureView();
                 ImageView textureImageView = this.a.i1.getTextureImageView();
                 float f2 = B0.c / textureView.getLayoutParams().width;
@@ -75,7 +75,7 @@ public final class ix3 implements w4d {
                     lx3Var5.o1.setRequestedOrientation(i);
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         if (this.a.k1.getVisibility() == 0) {
@@ -89,14 +89,14 @@ public final class ix3 implements w4d {
                 this.a.k1.setAlpha(1.0f);
                 this.a.k1.setVisibility(4);
             }
-            s4dVar.run();
+            r4dVar.run();
             this.a.E();
             return;
         }
         TextureView textureView2 = lx3Var6.i1.getTextureView();
         View controlsView = this.a.i1.getControlsView();
         ImageView textureImageView2 = this.a.i1.getTextureImageView();
-        jb9 B02 = this.a.B0(true, f);
+        ib9 B02 = this.a.B0(true, f);
         float width = B02.c / textureView2.getWidth();
         AnimatorSet animatorSet = new AnimatorSet();
         Property property = View.SCALE_X;
@@ -118,11 +118,11 @@ public final class ix3 implements w4d {
         animatorSet.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4, ofFloat5, ofFloat6, ofFloat7, ofFloat8, ofFloat9, ofInt, ObjectAnimator.ofFloat(frameLayout, (Property<FrameLayout, Float>) property5, 0.0f), ObjectAnimator.ofFloat(controlsView, (Property<View, Float>) property5, 0.0f));
         animatorSet.setInterpolator(new DecelerateInterpolator());
         animatorSet.setDuration(250L);
-        animatorSet.addListener(new v5(this, s4dVar, (byte) 19));
+        animatorSet.addListener(new v5(this, r4dVar, (byte) 19));
         animatorSet.start();
     }
 
-    @Override // w4d
+    @Override // v4d
     public final TextureView b(View view, boolean z, float f, int i, boolean z2) {
         lx3 lx3Var = this.a;
         Activity activity = lx3Var.o1;
@@ -138,7 +138,7 @@ public final class ix3 implements w4d {
                 activity.setRequestedOrientation(lx3Var.B1);
                 return null;
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 return null;
             }
         }
@@ -162,12 +162,12 @@ public final class ix3 implements w4d {
             lx3Var.b.setSystemUiVisibility(1028);
             return null;
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return null;
         }
     }
 
-    @Override // w4d
+    @Override // v4d
     public final void c() {
         lx3 lx3Var = this.a;
         if (lx3Var.i1.f()) {
@@ -175,7 +175,7 @@ public final class ix3 implements w4d {
         }
     }
 
-    @Override // w4d
+    @Override // v4d
     public final void e() {
         lx3 lx3Var = this.a;
         hx3 hx3Var = lx3Var.h1;
@@ -183,12 +183,12 @@ public final class ix3 implements w4d {
         lx3Var.p1.setVisibility(0);
         lx3Var.q1.setVisibility(4);
         hx3Var.setKeepScreenOn(true);
-        z4d z4dVar = lx3Var.i1;
-        z4dVar.setVisibility(4);
-        z4dVar.getControlsView().setVisibility(4);
-        z4dVar.getTextureView().setVisibility(4);
-        if (z4dVar.getTextureImageView() != null) {
-            z4dVar.getTextureImageView().setVisibility(4);
+        y4d y4dVar = lx3Var.i1;
+        y4dVar.setVisibility(4);
+        y4dVar.getControlsView().setVisibility(4);
+        y4dVar.getTextureView().setVisibility(4);
+        if (y4dVar.getTextureImageView() != null) {
+            y4dVar.getTextureImageView().setVisibility(4);
         }
         lx3Var.i1.g(null, null, null, null, false);
         HashMap hashMap = new HashMap();
@@ -196,14 +196,14 @@ public final class ix3 implements w4d {
         try {
             hx3Var.loadUrl(lx3Var.A1, hashMap);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // w4d
+    @Override // v4d
     public final TextureView f(View view, boolean z, int i, int i2, boolean z2) {
         lx3 lx3Var = this.a;
-        z4d z4dVar = lx3Var.i1;
+        y4d y4dVar = lx3Var.i1;
         int[] iArr = lx3Var.u1;
         if (z) {
             view.setTranslationY(0.0f);
@@ -216,11 +216,11 @@ public final class ix3 implements w4d {
             return null;
         }
         lx3Var.E1 = true;
-        z4dVar.getAspectRatioView().getLocationInWindow(iArr);
+        y4dVar.getAspectRatioView().getLocationInWindow(iArr);
         iArr[0] = iArr[0] - lx3Var.M();
         iArr[1] = (int) (iArr[1] - lx3Var.b.getTranslationY());
-        TextureView textureView2 = z4dVar.getTextureView();
-        ImageView textureImageView = z4dVar.getTextureImageView();
+        TextureView textureView2 = y4dVar.getTextureView();
+        ImageView textureImageView = y4dVar.getTextureImageView();
         AnimatorSet animatorSet = new AnimatorSet();
         Property property = View.SCALE_X;
         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(textureImageView, (Property<ImageView, Float>) property, 1.0f);
@@ -237,36 +237,36 @@ public final class ix3 implements w4d {
         return null;
     }
 
-    @Override // w4d
-    public final void g(z4d z4dVar, boolean z) {
+    @Override // v4d
+    public final void g(y4d y4dVar, boolean z) {
         Activity activity = this.a.o1;
         if (z) {
             try {
                 activity.getWindow().addFlags(128);
                 return;
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 return;
             }
         }
         try {
             activity.getWindow().clearFlags(128);
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
-    @Override // w4d
+    @Override // v4d
     public final ViewGroup h() {
         return this.a.c;
     }
 
-    @Override // w4d
+    @Override // v4d
     public final boolean i() {
         return true;
     }
 
-    @Override // w4d
+    @Override // v4d
     public final void d(float f) {
     }
 }

@@ -1,26 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class nkb {
-    public static final nkb c = new nkb(-9223372036854775807L, false);
-    public long a;
-    public boolean b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public interface nkb {
+    void E(byte[] bArr, int i, int i2, mkb mkbVar, kv2 kv2Var);
 
-    public nkb(long j, boolean z) {
-        this.a = j;
-        this.b = z;
-    }
+    int K();
 
-    public final void a(long j) {
-        this.a = hw6.r(this.a, j);
-    }
+    void reset();
 
-    public final void b(boolean z) {
-        a(z ? 1L : 0L);
-    }
-
-    public final void c(float f) {
-        a(Float.floatToIntBits(f));
-    }
+    dkb s(int i, int i2, byte[] bArr);
 }

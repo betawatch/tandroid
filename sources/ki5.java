@@ -1,41 +1,52 @@
 // default package
 
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.util.SparseArray;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ki5 implements ina {
-    @Override // ina
-    public final boolean Y() {
-        return false;
+public final class ki5 extends toa {
+    public final /* synthetic */ ni5 x2;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ki5(ni5 ni5Var, Context context, loa loaVar, ni5 ni5Var2, ji5 ji5Var, rtb rtbVar) {
+        super(context, 0L, loaVar, 0, null, null, null, 8, 0, ni5Var2, ji5Var, 0, rtbVar, null);
+        this.x2 = ni5Var;
     }
 
-    @Override // ina
-    public final mc9 e() {
-        return null;
+    @Override // toa
+    public final int getInitialTab() {
+        return 8;
     }
 
-    @Override // ina
-    public final TLRPC.Chat f() {
-        return null;
+    @Override // toa
+    public final String getStoriesHashtag() {
+        return this.x2.b;
     }
 
-    @Override // ina
-    public final boolean g(TLRPC.ChatParticipant chatParticipant, boolean z, boolean z2, View view) {
-        return false;
+    @Override // toa
+    public final String getStoriesHashtagUsername() {
+        return this.x2.c;
     }
 
-    @Override // ina
-    public final boolean u() {
+    @Override // toa
+    public final boolean q0() {
         return true;
     }
 
-    @Override // ina
-    public final void K() {
+    @Override // toa
+    public final void J0(SparseArray sparseArray) {
     }
 
-    @Override // ina
-    public final void W() {
+    @Override // toa
+    public final void R0(boolean z) {
+    }
+
+    @Override // toa
+    public final void T0(float f) {
+    }
+
+    @Override // toa
+    public final void l1(boolean z) {
     }
 }

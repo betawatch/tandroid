@@ -9,7 +9,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class x02 extends wm {
     public gm0 s;
@@ -26,7 +26,7 @@ public final class x02 extends wm {
         if (gm0Var != null) {
             gm0Var.updateColors();
         }
-        xtb.w0(null, xtb.d6, false);
+        wtb.w0(null, wtb.d6, false);
         invalidate();
     }
 
@@ -45,14 +45,14 @@ public final class x02 extends wm {
             gm0Var.draw(canvas2);
         }
         FragmentContextView fragmentContextView3 = this.y;
-        za6 za6Var = this.c;
+        ya6 ya6Var = this.c;
         if (fragmentContextView3 == null || !((currentStyle = fragmentContextView3.getCurrentStyle()) == 3 || currentStyle == 1)) {
             z = false;
         } else {
             int entriesCount = getEntriesCount();
             boolean z2 = false;
             for (int i = 0; i < entriesCount; i++) {
-                wa6 i2 = za6Var.i(i);
+                va6 i2 = ya6Var.i(i);
                 float paddingTop = getPaddingTop() + i2.b().top;
                 View view = ((vm) i2.a).a;
                 float c = i2.c();
@@ -76,16 +76,16 @@ public final class x02 extends wm {
         int entriesCount2 = getEntriesCount();
         int i4 = 0;
         while (i4 < entriesCount2) {
-            wa6 i5 = za6Var.i(i4);
+            va6 i5 = ya6Var.i(i4);
             float paddingTop2 = getPaddingTop() + i5.b().top;
             View view2 = ((vm) i5.a).a;
             float min = Math.min(1.0f, i5.c.a) * i5.c();
             if (min > 0.0f && (!z || (fragmentContextView = this.y) == null || (fragmentContextView != view2 && fragmentContextView.getParent() != view2))) {
-                int alpha = xtb.j0.getAlpha();
-                xtb.j0.setAlpha((int) (alpha * min));
+                int alpha = wtb.j0.getAlpha();
+                wtb.j0.setAlpha((int) (alpha * min));
                 float f = 1.0f - min;
-                canvas2.drawLine(getPaddingLeft() + (ol.M(16.0f) * f), paddingTop2, getWidth() - ((ol.M(16.0f) * f) + getPaddingRight()), paddingTop2, xtb.j0);
-                xtb.j0.setAlpha(alpha);
+                canvas2.drawLine(getPaddingLeft() + (ol.M(16.0f) * f), paddingTop2, getWidth() - ((ol.M(16.0f) * f) + getPaddingRight()), paddingTop2, wtb.j0);
+                wtb.j0.setAlpha(alpha);
             }
             i4++;
             canvas2 = canvas;

@@ -7,14 +7,14 @@ import android.util.Log;
 import android.util.SparseArray;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class xf0 extends b43 {
-    public final vmd b;
+    public final umd b;
 
-    public xf0(vmd vmdVar) {
+    public xf0(umd umdVar) {
         super((byte) 2);
-        this.b = vmdVar;
+        this.b = umdVar;
     }
 
     @Override // b43
@@ -26,23 +26,23 @@ public final class xf0 extends b43 {
     public final SparseArray h(no3 no3Var) {
         wf0[] wf0VarArr;
         if (no3Var == null) {
-            of6.i("No frame supplied.");
+            nf6.i("No frame supplied.");
             return null;
         }
-        dof b = dof.b(no3Var);
+        cof b = cof.b(no3Var);
         Bitmap bitmap = (Bitmap) no3Var.d;
-        vmd vmdVar = this.b;
+        umd umdVar = this.b;
         if (bitmap != null) {
-            if (vmdVar.k()) {
+            if (umdVar.k()) {
                 try {
-                    zv7 zv7Var = new zv7(bitmap);
-                    igf igfVar = (igf) vmdVar.m();
-                    v2f.h(igfVar);
-                    Parcel a = igfVar.a();
-                    int i = oyd.a;
-                    a.writeStrongBinder(zv7Var);
-                    oyd.a(a, b);
-                    Parcel S = igfVar.S(a, 2);
+                    yv7 yv7Var = new yv7(bitmap);
+                    hgf hgfVar = (hgf) umdVar.m();
+                    u2f.h(hgfVar);
+                    Parcel a = hgfVar.a();
+                    int i = nyd.a;
+                    a.writeStrongBinder(yv7Var);
+                    nyd.a(a, b);
+                    Parcel S = hgfVar.S(a, 2);
                     wf0[] wf0VarArr2 = (wf0[]) S.createTypedArray(wf0.CREATOR);
                     S.recycle();
                     wf0VarArr = wf0VarArr2;
@@ -54,22 +54,22 @@ public final class xf0 extends b43 {
                 wf0VarArr = new wf0[0];
             }
             if (wf0VarArr == null) {
-                of6.i("Internal barcode detector error; check logcat output.");
+                nf6.i("Internal barcode detector error; check logcat output.");
                 return null;
             }
         } else {
             ByteBuffer v = no3Var.v();
-            v2f.h(v);
-            if (vmdVar.k()) {
+            u2f.h(v);
+            if (umdVar.k()) {
                 try {
-                    zv7 zv7Var2 = new zv7(v);
-                    igf igfVar2 = (igf) vmdVar.m();
-                    v2f.h(igfVar2);
-                    Parcel a2 = igfVar2.a();
-                    int i2 = oyd.a;
-                    a2.writeStrongBinder(zv7Var2);
-                    oyd.a(a2, b);
-                    Parcel S2 = igfVar2.S(a2, 1);
+                    yv7 yv7Var2 = new yv7(v);
+                    hgf hgfVar2 = (hgf) umdVar.m();
+                    u2f.h(hgfVar2);
+                    Parcel a2 = hgfVar2.a();
+                    int i2 = nyd.a;
+                    a2.writeStrongBinder(yv7Var2);
+                    nyd.a(a2, b);
+                    Parcel S2 = hgfVar2.S(a2, 1);
                     wf0[] wf0VarArr3 = (wf0[]) S2.createTypedArray(wf0.CREATOR);
                     S2.recycle();
                     wf0VarArr = wf0VarArr3;

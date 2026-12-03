@@ -1,66 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLRPC;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class r89 extends sc9 {
-    public final /* synthetic */ int c;
-    public final /* synthetic */ Context d;
-    public final /* synthetic */ stb e;
-    public final /* synthetic */ boolean f;
-    public final /* synthetic */ y89 h;
+public final class r89 extends ed9 {
+    public final /* synthetic */ u86 a;
+    public final /* synthetic */ x89 b;
 
-    public r89(y89 y89Var, int i, Context context, stb stbVar, boolean z) {
-        this.h = y89Var;
-        this.c = i;
-        this.d = context;
-        this.e = stbVar;
-        this.f = z;
+    public r89(x89 x89Var, u86 u86Var) {
+        this.b = x89Var;
+        this.a = u86Var;
     }
 
-    @Override // sc9
-    public final int b() {
-        y89 y89Var = this.h;
-        return y89Var.n.size() + ((y89Var.I.isEmpty() || zg7.s1(this.c).L3()) ? 0 : 1);
-    }
-
-    @Override // sc9
-    public final int d(int i) {
-        return i < this.h.n.size() ? 0 : 1;
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        if (pd9Var.f == 0) {
-            ((n89) pd9Var.a).setUserReaction((TLRPC.MessagePeerReaction) this.h.n.get(i));
-        }
-    }
-
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        FrameLayout n89Var;
-        if (i != 0) {
-            y89 y89Var = this.h;
-            o77 o77Var = y89Var.K;
-            if (o77Var == null) {
-                y89Var.e();
-            } else if (o77Var.getParent() != null) {
-                ((ViewGroup) y89Var.K.getParent()).removeView(y89Var.K);
+    @Override // ed9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        int loadCount;
+        x89 x89Var = this.b;
+        if (x89Var.x && x89Var.y && !x89Var.w) {
+            int M0 = this.a.M0();
+            int b = x89Var.f.b() - 1;
+            loadCount = x89Var.getLoadCount();
+            if (M0 >= b - loadCount) {
+                x89Var.c();
             }
-            Context context = this.d;
-            n89Var = new FrameLayout(context);
-            View view = new View(context);
-            vub.i(view, vub.K(0.06f, xtb.E8), this.e);
-            n89Var.addView(view, tye.c(8.0f, -1));
-            n89Var.addView(y89Var.K, tye.d(-1, -1.0f, 0, 0.0f, 8.0f, 0.0f, 0.0f));
-        } else {
-            n89Var = new n89(0, this.c, this.e, this.d, true, this.f);
         }
-        return new wb9(n89Var);
     }
 }

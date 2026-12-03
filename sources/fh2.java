@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fh2 extends yd3 {
     public final bo F = new bo((int[]) null);
@@ -21,11 +21,11 @@ public final class fh2 extends yd3 {
     }
 
     @Override // yd3
-    public final void P(pd9 pd9Var) {
+    public final void P(od9 od9Var) {
         this.G.c.invalidate();
     }
 
-    @Override // yd3, xc9
+    @Override // yd3, wc9
     public final void m() {
         boolean isEmpty = this.p.isEmpty();
         boolean isEmpty2 = this.r.isEmpty();

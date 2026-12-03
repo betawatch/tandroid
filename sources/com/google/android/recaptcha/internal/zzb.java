@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzb extends ulb implements av4 {
+final class zzb extends tlb implements zu4 {
     int zza;
     final /* synthetic */ zzg zzb;
     final /* synthetic */ String zzc;
@@ -24,9 +24,9 @@ final class zzb extends ulb implements av4 {
         return zzbVar;
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzb) create((zzhk) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzb) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x004b, code lost:
@@ -54,7 +54,7 @@ final class zzb extends ulb implements av4 {
             obj = zzgVar.zza(str, this);
         }
         if (i == 0) {
-            k4f.b(obj);
+            j4f.b(obj);
             zzhkVar = (zzhk) this.zze;
             zzg zzgVar2 = this.zzb;
             String str2 = this.zzc;
@@ -69,15 +69,15 @@ final class zzb extends ulb implements av4 {
         }
         if (i != 1) {
             if (i != 2) {
-                k4f.b(obj);
-                return new sj9(obj);
+                j4f.b(obj);
+                return new rj9(obj);
             }
-            k4f.b(obj);
+            j4f.b(obj);
             obj = (zzxx) obj;
-            return new sj9(obj);
+            return new rj9(obj);
         }
         zzhkVar = (zzhk) this.zze;
-        k4f.b(obj);
+        j4f.b(obj);
         this.zze = null;
         this.zza = 2;
         obj = ((zzhf) obj).zza(zzhkVar, this);

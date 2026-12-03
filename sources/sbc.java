@@ -1,67 +1,33 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.util.SparseArray;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class sbc extends lg4 {
-    public final /* synthetic */ bcc Y;
+public final class sbc extends kp {
+    public final /* synthetic */ acc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sbc(bcc bccVar, int i, rbc rbcVar) {
-        super(5, i, rbcVar);
-        this.Y = bccVar;
+    public sbc(acc accVar) {
+        this.c = accVar;
     }
 
-    @Override // lg4
-    public final boolean A1() {
-        bcc bccVar = this.Y;
-        return bccVar.n.getAdapter() == bccVar.w;
-    }
-
-    @Override // v86
-    public final boolean X0() {
-        return pf6.a0;
-    }
-
-    @Override // m95, v86, ad9
-    public final int n0(int i, dj2 dj2Var, md9 md9Var) {
-        int i2;
-        View m;
-        bcc bccVar = this.Y;
-        if (bccVar.O) {
-            return super.n0(i, dj2Var, md9Var);
-        }
-        int i3 = 0;
-        if (bccVar.M != null) {
-            return 0;
-        }
-        if (bccVar.N) {
-            while (true) {
-                i2 = 1;
-                if (i3 >= r()) {
-                    break;
-                }
-                rbc rbcVar = bccVar.n;
-                View q = q(i3);
-                rbcVar.getClass();
-                int S = RecyclerView.S(q);
-                if (S < 1) {
-                    i2 = S;
-                    break;
-                }
-                i3++;
+    @Override // kp
+    public final int i(int i) {
+        acc accVar = this.c;
+        rc9 adapter = accVar.n.getAdapter();
+        zbc zbcVar = accVar.s;
+        if (adapter == zbcVar) {
+            if ((zbcVar.d.get(i) instanceof Integer) || i >= zbcVar.x) {
+                return zbcVar.w;
             }
-            if (i2 == 0 && (m = bccVar.r.m(i2)) != null && m.getTop() - i > ol.M(58.0f)) {
-                i = m.getTop() - ol.M(58.0f);
-            }
+            return 1;
         }
-        return super.n0(i, dj2Var, md9Var);
-    }
-
-    @Override // m95, v86, ad9
-    public final boolean x0() {
-        return false;
+        tab tabVar = accVar.w;
+        SparseArray sparseArray = tabVar.s;
+        if (i == tabVar.E || !(sparseArray.get(i) == null || (sparseArray.get(i) instanceof TLRPC.Document))) {
+            return tabVar.e.a();
+        }
+        return 1;
     }
 }

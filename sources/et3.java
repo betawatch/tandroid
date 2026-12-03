@@ -12,36 +12,36 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.ActionBarLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class et3 extends FrameLayout {
-    public ro5 a;
+    public qo5 a;
     public ActionBarLayout b;
     public boolean c;
     public final Paint d;
-    public e9d e;
-    public fu5 f;
-    public fu5 h;
+    public d9d e;
+    public eu5 f;
+    public eu5 h;
 
     public et3(Activity activity) {
         super(activity);
         this.d = new Paint(1);
-        fu5 fu5Var = fu5.e;
-        this.f = fu5Var;
-        this.h = fu5Var;
+        eu5 eu5Var = eu5.e;
+        this.f = eu5Var;
+        this.h = eu5Var;
         dv2 dv2Var = new dv2(this, (byte) 28);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(this, dv2Var);
+        WeakHashMap weakHashMap = jnc.a;
+        bnc.i(this, dv2Var);
         setSystemUiVisibility(1280);
     }
 
     @Override // android.view.ViewGroup
     public final void addView(View view, int i, ViewGroup.LayoutParams layoutParams) {
         super.addView(view, i, layoutParams);
-        e9d e9dVar = this.e;
-        if (e9dVar != null) {
+        d9d d9dVar = this.e;
+        if (d9dVar != null) {
             if ((view instanceof ActionBarLayout) || view.getTag() == null) {
-                knc.b(view, e9dVar);
+                jnc.b(view, d9dVar);
             }
         }
     }
@@ -80,7 +80,7 @@ public final class et3 extends FrameLayout {
                 try {
                     childAt.layout(layoutParams.leftMargin, layoutParams.topMargin + getPaddingTop(), layoutParams.leftMargin + childAt.getMeasuredWidth(), layoutParams.topMargin + childAt.getMeasuredHeight() + getPaddingTop());
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     boolean z2 = d21.a;
                     throw e;
                 }
@@ -94,9 +94,9 @@ public final class et3 extends FrameLayout {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         setMeasuredDimension(size, size2);
-        fu5 fu5Var = this.f;
-        int i3 = (size - fu5Var.a) - fu5Var.c;
-        int i4 = (size2 - fu5Var.b) - fu5Var.d;
+        eu5 eu5Var = this.f;
+        int i3 = (size - eu5Var.a) - eu5Var.c;
+        int i4 = (size2 - eu5Var.b) - eu5Var.d;
         Point point = ol.q;
         point.x = i3;
         point.y = i4;
@@ -145,7 +145,7 @@ public final class et3 extends FrameLayout {
         }
     }
 
-    public void setParentActionBarLayout(ro5 ro5Var) {
-        this.a = ro5Var;
+    public void setParentActionBarLayout(qo5 qo5Var) {
+        this.a = qo5Var;
     }
 }

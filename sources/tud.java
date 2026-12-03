@@ -1,23 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tud implements Runnable {
-    public final c0e a;
-    public final iyd b;
+public final class tud extends Throwable {
+    public final /* synthetic */ byte a;
 
-    public tud(c0e c0eVar, iyd iydVar) {
-        this.a = c0eVar;
-        this.b = iydVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ tud(String str, byte b) {
+        super(str);
+        this.a = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        if (this.a.a == this) {
-            iyd iydVar = this.b;
-            if (kvd.h.f(this.a, this, c0e.h(iydVar))) {
-                c0e.j(this.a);
-            }
-        }
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        byte b = this.a;
+        return this;
     }
 }

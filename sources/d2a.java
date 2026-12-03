@@ -1,62 +1,33 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextUtils;
-import android.text.TextWatcher;
+import androidx.appcompat.widget.SearchView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class d2a implements TextWatcher {
-    public final o20 a;
-    public final l7 b;
-    public String c;
-    public boolean d;
-    public boolean e;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class d2a implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ SearchView b;
 
-    public d2a(l7 l7Var, o20 o20Var) {
-        this.a = o20Var;
-        this.b = l7Var;
+    public /* synthetic */ d2a(SearchView searchView, byte b) {
+        this.a = b;
+        this.b = searchView;
     }
 
-    public final void a() {
-        this.e = true;
-    }
-
-    @Override // android.text.TextWatcher
-    public final void afterTextChanged(Editable editable) {
-        String obj = editable.toString();
-        boolean isEmpty = TextUtils.isEmpty(this.c);
-        boolean isEmpty2 = TextUtils.isEmpty(obj);
-        if (isEmpty && !isEmpty2) {
-            b(true);
-        }
-        this.c = obj;
-        this.a.l(this.b);
-        if (isEmpty || !isEmpty2 || this.e) {
-            return;
-        }
-        b(false);
-    }
-
-    public final void b(boolean z) {
-        if (this.d != z) {
-            o20 o20Var = this.a;
-            if (o20Var.c()) {
-                if (z) {
-                    o20Var.i();
-                } else {
-                    o20Var.h();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        SearchView searchView = this.b;
+        switch (b) {
+            case 0:
+                searchView.r();
+                break;
+            default:
+                u63 u63Var = searchView.i0;
+                if (u63Var instanceof blb) {
+                    u63Var.b(null);
+                    break;
                 }
-                this.d = z;
-            }
+                break;
         }
-    }
-
-    @Override // android.text.TextWatcher
-    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-    }
-
-    @Override // android.text.TextWatcher
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
     }
 }

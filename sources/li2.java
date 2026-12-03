@@ -2,25 +2,25 @@
 
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class li2 extends fz5 {
+public final class li2 extends ez5 {
     public final vb1 e;
 
     public li2(vb1 vb1Var) {
         this.e = vb1Var;
     }
 
-    @Override // fz5
+    @Override // ez5
     public final boolean k() {
         return true;
     }
 
-    @Override // fz5
+    @Override // ez5
     public final void l(Throwable th) {
         Unsafe unsafe;
         Unsafe unsafe2;
-        pz5 j = j();
+        oz5 j = j();
         vb1 vb1Var = this.e;
         Throwable p = vb1Var.p(j);
         if (vb1Var.w()) {
@@ -28,14 +28,14 @@ public final class li2 extends fz5 {
             long j2 = zq3.n;
             loop0: while (true) {
                 Object objectVolatile = qx.a.getObjectVolatile(zq3Var, j2);
-                iu5 iu5Var = rdc.b;
-                if (pv5.a(objectVolatile, iu5Var)) {
+                hu5 hu5Var = qdc.b;
+                if (ov5.a(objectVolatile, hu5Var)) {
                     do {
                         unsafe = qx.a;
-                        if (unsafe.compareAndSwapObject(zq3Var, zq3.n, iu5Var, p)) {
+                        if (unsafe.compareAndSwapObject(zq3Var, zq3.n, hu5Var, p)) {
                             return;
                         }
-                    } while (unsafe.getObjectVolatile(zq3Var, j2) == iu5Var);
+                    } while (unsafe.getObjectVolatile(zq3Var, j2) == hu5Var);
                 } else {
                     if (objectVolatile instanceof Throwable) {
                         return;

@@ -1,57 +1,6 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class wjd extends cjd {
-    public final transient qid r;
-    public final transient Object[] s;
-    public final transient int w;
-
-    public wjd(qid qidVar, Object[] objArr, int i) {
-        super((byte) 2);
-        this.r = qidVar;
-        this.s = objArr;
-        this.w = i;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.r.get(key))) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        cid cidVar = this.n;
-        if (cidVar == null) {
-            cidVar = new sjd(this);
-            this.n = cidVar;
-        }
-        return cidVar.listIterator(0);
-    }
-
-    @Override // tad
-    public final int p(Object[] objArr) {
-        cid cidVar = this.n;
-        if (cidVar == null) {
-            cidVar = new sjd(this);
-            this.n = cidVar;
-        }
-        return cidVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.w;
-    }
+public final class wjd extends Exception {
 }

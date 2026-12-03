@@ -1,43 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class itf extends qid {
-    public final transient Object[] e;
+public final class itf extends c4 {
+    public static final Parcelable.Creator<itf> CREATOR = new dgd((byte) 6);
+    public final int a;
+    public final boolean b;
+    public final boolean c;
 
-    public itf(Object[] objArr) {
-        super((byte) 5);
-        this.e = objArr;
+    public itf(int i, boolean z, boolean z2) {
+        this.a = i;
+        this.b = z;
+        this.c = z2;
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
-    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
-    @Override // qid, java.util.Map
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object get(Object obj) {
-        Object obj2;
-        if (obj != null) {
-            Object[] objArr = this.e;
-            Object obj3 = objArr[0];
-            obj3.getClass();
-            if (obj3.equals(obj)) {
-                obj2 = objArr[1];
-                obj2.getClass();
-                if (obj2 != null) {
-                    return null;
-                }
-                return obj2;
-            }
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        obj2 = null;
-        if (obj2 != null) {
+        if (!(obj instanceof itf)) {
+            return false;
         }
+        itf itfVar = (itf) obj;
+        return this.a == itfVar.a && this.b == itfVar.b && this.c == itfVar.c;
     }
 
-    @Override // java.util.Map
-    public final int size() {
-        return 1;
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Integer.valueOf(this.a), Boolean.valueOf(this.b), Boolean.valueOf(this.c)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

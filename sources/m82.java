@@ -9,24 +9,24 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class m82 extends fn8 {
+public final class m82 extends en8 {
     public final /* synthetic */ p30 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public m82(p30 p30Var, Context context, int i, i82 i82Var, stb stbVar) {
-        super(context, i, i82Var, stbVar);
+    public m82(p30 p30Var, Context context, int i, i82 i82Var, rtb rtbVar) {
+        super(context, i, i82Var, rtbVar);
         this.G = p30Var;
         ((o82) p30Var.e).L.getChildCount();
     }
 
-    @Override // fn8
+    @Override // en8
     public final boolean f() {
         o82 o82Var = (o82) this.G.e;
-        nub nubVar = o82Var.L;
-        View G = nubVar.G(this);
-        pd9 U = G == null ? null : nubVar.U(G);
+        mub mubVar = o82Var.L;
+        View G = mubVar.G(this);
+        od9 U = G == null ? null : mubVar.U(G);
         if (U != null) {
             int b = U.b();
             int i = o82Var.b0;
@@ -37,20 +37,20 @@ public final class m82 extends fn8 {
         return true;
     }
 
-    @Override // fn8
-    public final boolean g(fn8 fn8Var) {
+    @Override // en8
+    public final boolean g(en8 en8Var) {
         int b;
         o82 o82Var = (o82) this.G.e;
-        nub nubVar = o82Var.L;
-        View G = nubVar.G(fn8Var);
-        pd9 U = G == null ? null : nubVar.U(G);
+        mub mubVar = o82Var.L;
+        View G = mubVar.G(en8Var);
+        od9 U = G == null ? null : mubVar.U(G);
         if (U == null || (b = U.b()) == -1) {
             return false;
         }
         return o82Var.a0[b - o82Var.F0];
     }
 
-    @Override // fn8
+    @Override // en8
     public final void h(oz ozVar, ActionMode actionMode) {
         o82 o82Var = (o82) this.G.e;
         if (o82Var.J && ozVar.isFocused() && ozVar.hasSelection()) {
@@ -61,52 +61,52 @@ public final class m82 extends fn8 {
         }
     }
 
-    @Override // fn8
-    public final void i(fn8 fn8Var, boolean z) {
+    @Override // en8
+    public final void i(en8 en8Var, boolean z) {
         int b;
         o82 o82Var = (o82) this.G.e;
         if (z && o82Var.o0 && !o82Var.n0) {
             Arrays.fill(o82Var.a0, false);
             for (int i = o82Var.F0; i < o82Var.F0 + o82Var.b0; i++) {
-                pd9 L = o82Var.L.L(i);
+                od9 L = o82Var.L.L(i);
                 if (L != null) {
                     View view = L.a;
-                    if (view instanceof fn8) {
-                        ((fn8) view).r.a(false, true);
+                    if (view instanceof en8) {
+                        ((en8) view).r.a(false, true);
                     }
                 }
             }
         }
-        super.i(fn8Var, z);
-        nub nubVar = o82Var.L;
-        View G = nubVar.G(fn8Var);
-        pd9 U = G == null ? null : nubVar.U(G);
+        super.i(en8Var, z);
+        mub mubVar = o82Var.L;
+        View G = mubVar.G(en8Var);
+        od9 U = G == null ? null : mubVar.U(G);
         if (U != null && (b = U.b()) != -1) {
             o82Var.a0[b - o82Var.F0] = z;
         }
         o82Var.h0();
     }
 
-    @Override // fn8
+    @Override // en8
     public final void j(boolean z) {
         o82 o82Var = (o82) this.G.e;
         j63 j63Var = o82.E1;
         o82Var.p0(this, z);
     }
 
-    @Override // fn8
-    public final void k(fn8 fn8Var) {
+    @Override // en8
+    public final void k(en8 en8Var) {
         o82 o82Var = (o82) this.G.e;
         j63 j63Var = o82.E1;
-        o82Var.q0(fn8Var);
+        o82Var.q0(en8Var);
     }
 
-    @Override // fn8
+    @Override // en8
     public final void l(oz ozVar) {
         ((o82) this.G.e).d.A0(ozVar, true);
     }
 
-    @Override // fn8
+    @Override // en8
     public final boolean m(ArrayList arrayList) {
         o82 o82Var = (o82) this.G.e;
         if (!arrayList.isEmpty()) {
@@ -135,7 +135,7 @@ public final class m82 extends fn8 {
         return false;
     }
 
-    @Override // fn8
+    @Override // en8
     public final boolean p() {
         return ((o82) this.G.e).o0;
     }

@@ -1,19 +1,9 @@
 // default package
 
-import java.util.Arrays;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class kg7 {
-    public long a;
-    public long b;
-    public byte[] c;
-
-    public final boolean equals(Object obj) {
-        if (!(obj instanceof kg7)) {
-            return false;
-        }
-        kg7 kg7Var = (kg7) obj;
-        return this.a == kg7Var.a && this.b == kg7Var.b && Arrays.equals(this.c, kg7Var.c);
-    }
+public interface kg7 {
+    boolean b(TLRPC.TL_error tL_error);
 }

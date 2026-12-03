@@ -6,16 +6,16 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class db2 extends grb {
+public final class db2 extends frb {
     public final /* synthetic */ jb2 E;
     public ValueAnimator x;
     public int y;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public db2(jb2 jb2Var, Context context, stb stbVar) {
-        super(12, stbVar, context);
+    public db2(jb2 jb2Var, Context context, rtb rtbVar) {
+        super(12, rtbVar, context);
         this.E = jb2Var;
         this.y = -1;
     }
@@ -53,29 +53,29 @@ public final class db2 extends grb {
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r7v0, types: [db2, grb, java.lang.Object] */
+    /* JADX WARN: Type inference failed for: r7v0, types: [db2, frb, java.lang.Object] */
     /* JADX WARN: Type inference failed for: r8v0, types: [java.lang.CharSequence] */
     /* JADX WARN: Type inference failed for: r8v1, types: [java.lang.CharSequence] */
     /* JADX WARN: Type inference failed for: r8v3, types: [android.text.SpannableStringBuilder] */
-    @Override // grb
+    @Override // frb
     public final void setText(CharSequence charSequence) {
-        stb stbVar;
+        rtb rtbVar;
         if (charSequence != 0) {
             charSequence = ol.T2(charSequence.toString());
             int indexOf = charSequence.toString().indexOf(10);
             jb2 jb2Var = this.E;
             if (indexOf >= 0) {
                 charSequence.replace(indexOf, indexOf + 1, " ");
-                int i = xtb.p7;
-                stbVar = ((e) jb2Var).resourceProvider;
-                charSequence.setSpan(new ar4(i, stbVar), 0, indexOf, 33);
+                int i = wtb.p7;
+                rtbVar = ((e) jb2Var).resourceProvider;
+                charSequence.setSpan(new zq4(i, rtbVar), 0, indexOf, 33);
             }
-            zdc[] zdcVarArr = (zdc[]) charSequence.getSpans(0, charSequence.length(), zdc.class);
+            ydc[] ydcVarArr = (ydc[]) charSequence.getSpans(0, charSequence.length(), ydc.class);
             l7 l7Var = jb2Var.b;
             String obj = (l7Var == null || l7Var.getText() == null) ? "" : jb2Var.b.getText().toString();
-            for (int i2 = 0; i2 < zdcVarArr.length; i2++) {
-                charSequence.setSpan(new r1((Object) this, (Object) obj, (byte) 4), charSequence.getSpanStart(zdcVarArr[i2]), charSequence.getSpanEnd(zdcVarArr[i2]), 33);
-                charSequence.removeSpan(zdcVarArr[i2]);
+            for (int i2 = 0; i2 < ydcVarArr.length; i2++) {
+                charSequence.setSpan(new r1((Object) this, (Object) obj, (byte) 4), charSequence.getSpanStart(ydcVarArr[i2]), charSequence.getSpanEnd(ydcVarArr[i2]), 33);
+                charSequence.removeSpan(ydcVarArr[i2]);
             }
         }
         super.setText(charSequence);

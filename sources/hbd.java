@@ -1,31 +1,37 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class hbd {
-    public static final /* synthetic */ int a = 0;
+public final class hbd {
+    public final byte a;
+    public final long b;
 
-    static {
-        hbd.class.getClassLoader();
+    /* JADX WARN: Multi-variable type inference failed */
+    public hbd(int i, long j) {
+        this.a = i;
+        this.b = j;
     }
 
-    public static Parcelable a(Parcel parcel) {
-        Parcelable.Creator creator = Bundle.CREATOR;
-        if (parcel.readInt() == 0) {
-            return null;
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
         }
-        return (Parcelable) creator.createFromParcel(parcel);
+        if (!(obj instanceof hbd)) {
+            return false;
+        }
+        hbd hbdVar = (hbd) obj;
+        return this.a == hbdVar.a && this.b == hbdVar.b;
     }
 
-    public static void b(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(dn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
-        }
+    public final int hashCode() {
+        long j = this.b;
+        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
+        sb.append((int) this.a);
+        sb.append(", eventTimestamp=");
+        return my6.p(sb, this.b, "}");
     }
 }

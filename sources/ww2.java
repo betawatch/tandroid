@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.a;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ww2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final /* synthetic */ class ww2 implements Runnable {
      */
     /* JADX WARN: Code restructure failed: missing block: B:54:0x01a8, code lost:
     
-        ve4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
+        ue4.b("performWriteContactsToPhoneBookInternal " + (java.lang.System.currentTimeMillis() - r17));
      */
     /* JADX WARN: Code restructure failed: missing block: B:55:0x01bf, code lost:
     
@@ -65,7 +65,7 @@ public final /* synthetic */ class ww2 implements Runnable {
                         if (!(a.b.checkSelfPermission("android.permission.WRITE_CONTACTS") == 0)) {
                             return;
                         }
-                        SharedPreferences sharedPreferences = zg7.s1(ix2Var.currentAccount).Y3;
+                        SharedPreferences sharedPreferences = yg7.s1(ix2Var.currentAccount).Y3;
                         boolean z = sharedPreferences.getBoolean("contacts_updated_v7", false);
                         boolean z2 = !z;
                         if (!z) {
@@ -75,13 +75,13 @@ public final /* synthetic */ class ww2 implements Runnable {
                         Cursor query = contentResolver.query(ContactsContract.RawContacts.CONTENT_URI, new String[]{"_id", "sync2", "account_name"}, "account_type=?", new String[]{account.type}, "deleted ASC");
                         try {
                             try {
-                                am6 am6Var = new am6();
+                                zl6 zl6Var = new zl6();
                                 if (query == null) {
                                     j = currentTimeMillis;
                                     cursor = query;
                                     break;
                                 } else {
-                                    am6 am6Var2 = new am6();
+                                    zl6 zl6Var2 = new zl6();
                                     ArrayList arrayList2 = new ArrayList();
                                     while (query.moveToNext()) {
                                         long j2 = query.getLong(i);
@@ -90,13 +90,13 @@ public final /* synthetic */ class ww2 implements Runnable {
                                             long j3 = query.getLong(1);
                                             if (j3 != 0) {
                                                 if (account.name.equals(query.getString(2))) {
-                                                    if (!z || am6Var2.h(j3) >= 0) {
+                                                    if (!z || zl6Var2.h(j3) >= 0) {
                                                         arrayList2.add(Long.valueOf(j2));
                                                     } else {
-                                                        am6Var2.k(j3, Long.valueOf(j2));
+                                                        zl6Var2.k(j3, Long.valueOf(j2));
                                                     }
                                                 }
-                                                am6Var.k(j3, Long.valueOf(j2));
+                                                zl6Var.k(j3, Long.valueOf(j2));
                                             }
                                             currentTimeMillis = j;
                                             i = 0;
@@ -104,7 +104,7 @@ public final /* synthetic */ class ww2 implements Runnable {
                                             e = e;
                                             cursor = query;
                                             try {
-                                                ve4.g(e, true);
+                                                ue4.g(e, true);
                                                 break;
                                             } catch (Throwable th) {
                                                 th = th;
@@ -118,14 +118,14 @@ public final /* synthetic */ class ww2 implements Runnable {
                                     j = currentTimeMillis;
                                     query.close();
                                     try {
-                                        ve4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + am6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + ix2Var.currentAccount);
+                                        ue4.b("performWriteContactsToPhoneBookInternal contacts array " + arrayList.size() + " " + z2 + " bookContactsSize=" + zl6Var.m() + " toDelete=" + arrayList2.size() + " currentAccount=" + ix2Var.currentAccount);
                                         if (!arrayList2.isEmpty()) {
-                                            ix2Var.k(contentResolver, account, arrayList2, am6Var2, am6Var);
+                                            ix2Var.k(contentResolver, account, arrayList2, zl6Var2, zl6Var);
                                         }
                                         ArrayList arrayList3 = null;
                                         for (int i2 = 0; i2 < arrayList.size(); i2++) {
                                             TLRPC.TL_contact tL_contact = (TLRPC.TL_contact) arrayList.get(i2);
-                                            if (!z || am6Var.h(tL_contact.user_id) < 0) {
+                                            if (!z || zl6Var.h(tL_contact.user_id) < 0) {
                                                 if (arrayList3 == null) {
                                                     arrayList3 = new ArrayList();
                                                 }
@@ -145,7 +145,7 @@ public final /* synthetic */ class ww2 implements Runnable {
                                     } catch (Exception e2) {
                                         e = e2;
                                         cursor = null;
-                                        ve4.g(e, true);
+                                        ue4.g(e, true);
                                     }
                                 }
                             } catch (Throwable th2) {

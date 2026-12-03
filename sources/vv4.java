@@ -2,75 +2,37 @@
 
 import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.view.GestureDetector;
-import android.view.MotionEvent;
-import java.security.SecureRandom;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class vv4 implements GestureDetector.OnGestureListener {
+public final class vv4 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ aw4 b;
+    public final /* synthetic */ zv4 b;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public vv4(aw4 aw4Var, int i) {
-        this.b = aw4Var;
-        this.a = i;
+    public /* synthetic */ vv4(zv4 zv4Var, byte b) {
+        this.a = b;
+        this.b = zv4Var;
     }
 
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onDown(MotionEvent motionEvent) {
-        aw4 aw4Var = this.b;
-        ValueAnimator valueAnimator = aw4Var.d0;
-        if (valueAnimator != null) {
-            valueAnimator.removeAllListeners();
-            aw4Var.d0.cancel();
-            aw4Var.d0 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        ValueAnimator valueAnimator;
+        byte b = this.a;
+        zv4 zv4Var = this.b;
+        switch (b) {
+            case 0:
+                AnimatorSet animatorSet = zv4Var.e0;
+                if ((animatorSet != null && animatorSet.isRunning()) || ((valueAnimator = zv4Var.d0) != null && valueAnimator.isRunning())) {
+                    zv4Var.j(zv4Var.M);
+                    break;
+                } else {
+                    zv4Var.n();
+                    break;
+                }
+                break;
+            default:
+                zv4Var.l();
+                break;
         }
-        AnimatorSet animatorSet = aw4Var.e0;
-        if (animatorSet != null) {
-            animatorSet.removeAllListeners();
-            aw4Var.e0.cancel();
-            aw4Var.e0 = null;
-        }
-        ol.r(aw4Var.f0);
-        aw4Var.a = true;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        return false;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onLongPress(MotionEvent motionEvent) {
-        this.b.g();
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
-        qv4 qv4Var = this.b.b;
-        if (this.a == 4) {
-            qv4Var.d -= f * 0.5f;
-            qv4Var.i -= f2 * 0.05f;
-            return true;
-        }
-        qv4Var.d = (f * 0.5f) + qv4Var.d;
-        qv4Var.i = (f2 * 0.05f) + qv4Var.i;
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final boolean onSingleTapUp(MotionEvent motionEvent) {
-        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
-        SecureRandom secureRandom = Utilities.b;
-        ol.e3(new uv4(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
-        return true;
-    }
-
-    @Override // android.view.GestureDetector.OnGestureListener
-    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

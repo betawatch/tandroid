@@ -1,82 +1,36 @@
 // default package
 
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
-import android.text.TextUtils;
-import android.transition.TransitionSet;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashMap;
+import android.animation.ValueAnimator;
+import android.view.WindowManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class drc extends LinearLayout {
-    public HashMap a;
-    public ArrayList b;
-    public ArrayList c;
-    public TransitionSet d;
-    public boolean e;
-    public boolean f;
-    public Runnable h;
-    public mpc n;
-    public TextPaint r;
+public final class drc implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ grc b;
 
-    public final void a(int i, String str, String str2) {
-        HashMap hashMap = this.a;
-        if (hashMap.get(str2) != null) {
-            return;
-        }
-        crc crcVar = new crc(getContext(), this.n, i);
-        crcVar.a = str2;
-        int M = ol.q.x - ol.M(120.0f);
-        TextView textView = crcVar.c;
-        StaticLayout c = g6b.c(str, textView.getPaint(), M, Layout.Alignment.ALIGN_NORMAL, 0.0f, TextUtils.TruncateAt.END, M, 10, true);
-        if (c != null) {
-            M = 0;
-            for (int i2 = 0; i2 < c.getLineCount(); i2++) {
-                M = (int) Math.max(M, Math.ceil(c.getLineWidth(i2)));
-            }
-        }
-        textView.setMaxWidth(M);
-        textView.setText(str);
-        crcVar.b.setImageResource(i);
-        hashMap.put(str2, crcVar);
-        if (this.e) {
-            this.b.add(crcVar);
-        } else {
-            this.f = true;
-            addView(crcVar, tye.t(-2, -2, 1, 4, 0, 0, 4));
-        }
+    public /* synthetic */ drc(grc grcVar, byte b) {
+        this.a = b;
+        this.b = grcVar;
     }
 
-    public final CharSequence b(String str) {
-        return str == null ? "" : TextUtils.ellipsize(str, this.r, ol.M(300.0f), TextUtils.TruncateAt.END);
-    }
-
-    public final void c(String str) {
-        crc crcVar = (crc) this.a.remove(str);
-        this.n.m.remove(crcVar);
-        if (crcVar != null) {
-            if (!this.e) {
-                this.f = true;
-                removeView(crcVar);
-            } else {
-                if (this.b.remove(crcVar)) {
-                    return;
-                }
-                this.c.add(crcVar);
-            }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        grc grcVar = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams = grcVar.d;
+                layoutParams.x = (int) floatValue;
+                ol.O3(grcVar.c, grcVar.a, layoutParams);
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                WindowManager.LayoutParams layoutParams2 = grcVar.d;
+                layoutParams2.y = (int) floatValue2;
+                ol.O3(grcVar.c, grcVar.a, layoutParams2);
+                break;
         }
-    }
-
-    public int getChildsHight() {
-        int childCount = getChildCount();
-        return dn9.y(32.0f, childCount, childCount > 0 ? ol.M(16.0f) : 0);
-    }
-
-    public void setOnViewsUpdated(Runnable runnable) {
-        this.h = runnable;
     }
 }

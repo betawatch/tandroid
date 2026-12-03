@@ -1,15 +1,19 @@
 // default package
 
-import android.graphics.drawable.BitmapDrawable;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class yq5 {
-    public final BitmapDrawable a;
-    public final String b;
+public final class yq5 extends TLRPC.PhotoSize {
+    public final TLRPC.Photo a;
+    public final TLRPC.TL_inputPhoto b;
 
-    public yq5(String str, BitmapDrawable bitmapDrawable) {
-        this.b = str;
-        this.a = bitmapDrawable;
+    public yq5(TLRPC.Photo photo) {
+        this.a = photo;
+        TLRPC.TL_inputPhoto tL_inputPhoto = new TLRPC.TL_inputPhoto();
+        tL_inputPhoto.id = photo.id;
+        tL_inputPhoto.file_reference = photo.file_reference;
+        tL_inputPhoto.access_hash = photo.access_hash;
+        this.b = tL_inputPhoto;
     }
 }

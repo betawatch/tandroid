@@ -1,39 +1,62 @@
 // default package
 
-import android.text.TextUtils;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class kw4 extends rw4 {
-    public final /* synthetic */ sw4 y;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class kw4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ lw4 b;
+    public final /* synthetic */ nw4 c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public kw4(sw4 sw4Var) {
-        super(sw4Var);
-        this.y = sw4Var;
+    public /* synthetic */ kw4(lw4 lw4Var, nw4 nw4Var, byte b) {
+        this.a = b;
+        this.b = lw4Var;
+        this.c = nw4Var;
     }
 
-    @Override // rw4
-    public final void F(boolean z) {
-        sw4 sw4Var = this.y;
-        r7 r7Var = sw4Var.H;
-        if (r7Var != null) {
-            r7Var.setShowSearchProgress(z);
-        }
-        sw4Var.s.e(z, true);
-    }
-
-    @Override // sc9
-    public final void f() {
-        super.f();
-        boolean isEmpty = TextUtils.isEmpty(this.f);
-        t8b t8bVar = this.y.s;
-        if (isEmpty) {
-            t8bVar.setStickerType(11);
-            t8bVar.d.setText(pf6.M0(2131745475, null));
-        } else {
-            t8bVar.setStickerType(1);
-            t8bVar.d.setText(pf6.a0(null, null, 2131747884, this.f));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        nw4 nw4Var = this.c;
+        lw4 lw4Var = this.b;
+        switch (b) {
+            case 0:
+                ru ruVar = lw4Var.c.d;
+                ruVar.getClass();
+                int S = RecyclerView.S(nw4Var);
+                if (S != -1) {
+                    zb9 zb9Var = ruVar.U0;
+                    if (zb9Var == null) {
+                        ac9 ac9Var = ruVar.V0;
+                        if (ac9Var != null) {
+                            ac9Var.h(0.0f, 0.0f, S, nw4Var);
+                            break;
+                        }
+                    } else {
+                        zb9Var.c(S, nw4Var);
+                        break;
+                    }
+                }
+                break;
+            default:
+                ru ruVar2 = lw4Var.c.d;
+                ruVar2.getClass();
+                int S2 = RecyclerView.S(nw4Var);
+                if (S2 != -1) {
+                    bc9 bc9Var = ruVar2.W0;
+                    if (bc9Var == null) {
+                        cc9 cc9Var = ruVar2.X0;
+                        if (cc9Var != null) {
+                            cc9Var.h(0.0f, 0.0f, S2, nw4Var);
+                            break;
+                        }
+                    } else {
+                        bc9Var.c(S2, nw4Var);
+                        break;
+                    }
+                }
+                break;
         }
     }
 }

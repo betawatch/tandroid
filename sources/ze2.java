@@ -4,7 +4,7 @@ import android.os.Bundle;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ze2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -45,7 +45,7 @@ public final /* synthetic */ class ze2 implements Runnable {
                             String str = user.first_name;
                             a31 a31Var = new a31(bw1Var.getParentActivity(), bw1Var.Da);
                             a31Var.h(R.raw.ic_admin, "Shield");
-                            dn9.r("UserAddedAsAdminHint", null, 2131743409, new Object[]{str}, a31Var.b);
+                            cn9.r("UserAddedAsAdminHint", null, 2131743409, new Object[]{str}, a31Var.b);
                             t31.g(bw1Var, a31Var, 1500).j();
                             break;
                         }

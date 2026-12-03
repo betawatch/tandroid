@@ -1,52 +1,84 @@
 // default package
 
+import android.util.SparseIntArray;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class tn6 implements s96 {
-    public final /* synthetic */ co6 a;
+public final class tn6 extends rpe {
+    public int a;
+    public int b;
+    public int c;
+    public int d;
+    public int e;
+    public int f;
+    public int g;
+    public final SparseIntArray h = new SparseIntArray();
+    public final SparseIntArray i = new SparseIntArray();
+    public final ArrayList j = new ArrayList();
+    public final ArrayList k = new ArrayList();
+    public final /* synthetic */ bo6 l;
 
-    public tn6(co6 co6Var) {
-        this.a = co6Var;
+    public tn6(bo6 bo6Var) {
+        this.l = bo6Var;
     }
 
-    @Override // s96
-    public final void a(TLRPC.TL_chatInviteExported tL_chatInviteExported) {
-        this.a.j0(tL_chatInviteExported);
-    }
-
-    @Override // s96
-    public final void b(TLRPC.TL_chatInviteExported tL_chatInviteExported, TLObject tLObject) {
-        co6 co6Var = this.a;
-        ArrayList arrayList = co6Var.j0;
-        if (tLObject instanceof TLRPC.TL_messages_exportedChatInvite) {
-            TLRPC.TL_chatInviteExported tL_chatInviteExported2 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvite) tLObject).invite;
-            co6Var.f0(tL_chatInviteExported2);
-            for (int i = 0; i < arrayList.size(); i++) {
-                if (((TLRPC.TL_chatInviteExported) arrayList.get(i)).link.equals(tL_chatInviteExported.link)) {
-                    if (!tL_chatInviteExported2.revoked) {
-                        arrayList.set(i, tL_chatInviteExported2);
-                        co6Var.o0(true);
-                        return;
-                    } else {
-                        un6 l0 = co6Var.l0();
-                        arrayList.remove(i);
-                        co6Var.k0.add(0, tL_chatInviteExported2);
-                        co6Var.n0(l0);
-                        return;
-                    }
-                }
-            }
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
     }
 
-    @Override // s96
-    public final void c(TLObject tLObject) {
-        if (tLObject instanceof TLRPC.TL_chatInviteExported) {
-            ol.e3(new x96(this, tLObject, (byte) 27), 200L);
+    @Override // rpe
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
+    }
+
+    @Override // rpe
+    public final boolean b(int i, int i2) {
+        int i3;
+        int i4;
+        int i5 = this.b;
+        bo6 bo6Var = this.l;
+        if (((i >= i5 && i < this.c) || (i >= this.d && i < this.e)) && ((i2 >= (i4 = bo6Var.E) && i2 < bo6Var.F) || (i2 >= bo6Var.I && i2 < bo6Var.J))) {
+            TLRPC.TL_chatInviteExported tL_chatInviteExported = (i2 < i4 || i2 >= bo6Var.F) ? (TLRPC.TL_chatInviteExported) bo6Var.k0.get(i2 - bo6Var.I) : (TLRPC.TL_chatInviteExported) bo6Var.j0.get(i2 - i4);
+            int i6 = this.b;
+            return ((i < i6 || i >= this.c) ? (TLRPC.TL_chatInviteExported) this.k.get(i - this.d) : (TLRPC.TL_chatInviteExported) this.j.get(i - i6)).link.equals(tL_chatInviteExported.link);
         }
+        int i7 = this.f;
+        if (i >= i7 && i < this.g && i2 >= (i3 = bo6Var.V) && i2 < bo6Var.W) {
+            return i - i7 == i2 - i3;
+        }
+        int i8 = this.h.get(i, -1);
+        return i8 >= 0 && i8 == this.i.get(i2, -1);
+    }
+
+    @Override // rpe
+    public final int c() {
+        return this.l.Y;
+    }
+
+    @Override // rpe
+    public final int d() {
+        return this.a;
+    }
+
+    public final void e(SparseIntArray sparseIntArray) {
+        sparseIntArray.clear();
+        bo6 bo6Var = this.l;
+        f(1, bo6Var.r, sparseIntArray);
+        f(2, bo6Var.s, sparseIntArray);
+        f(3, bo6Var.w, sparseIntArray);
+        f(4, bo6Var.x, sparseIntArray);
+        f(5, bo6Var.y, sparseIntArray);
+        f(6, bo6Var.M, sparseIntArray);
+        f(7, bo6Var.O, sparseIntArray);
+        f(8, bo6Var.P, sparseIntArray);
+        f(9, bo6Var.R, sparseIntArray);
+        f(10, bo6Var.S, sparseIntArray);
+        f(11, bo6Var.T, sparseIntArray);
+        f(12, bo6Var.Q, sparseIntArray);
+        f(13, bo6Var.G, sparseIntArray);
     }
 }

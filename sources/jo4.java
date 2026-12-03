@@ -1,38 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class jo4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qo4 b;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-    public /* synthetic */ jo4(qo4 qo4Var, byte b) {
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final class jo4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ po4 b;
+
+    public /* synthetic */ jo4(po4 po4Var, byte b) {
         this.a = b;
-        this.b = qo4Var;
+        this.b = po4Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        qo4 qo4Var = this.b;
+        po4 po4Var = this.b;
         switch (b) {
             case 0:
-                qo4Var.t();
-                if (qo4Var.b.g()) {
-                    ol.e3(this, 500L);
-                    break;
-                }
+                po4Var.a.c(false, true);
                 break;
             default:
-                if (!qo4Var.b.D()) {
-                    qo4Var.x = false;
-                    qo4Var.q(false);
-                    qo4Var.z = false;
-                    break;
-                } else {
-                    ol.e3(this, 1500L);
-                    break;
-                }
+                po4Var.y = null;
+                break;
         }
     }
 }

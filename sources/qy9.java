@@ -1,46 +1,40 @@
 // default package
 
-import j$.util.Objects;
+import android.app.Activity;
+import android.graphics.Canvas;
+import org.telegram.ui.SaveToGallerySettingsActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qy9 extends ka {
-    public final sy9 c;
-    public final String d;
+public final class qy9 extends un {
+    public boolean s;
+    public final tm w;
+    public final /* synthetic */ SaveToGallerySettingsActivity x;
 
-    public qy9(int i, String str) {
-        super(i, false);
-        this.d = str;
-        this.c = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qy9(SaveToGallerySettingsActivity saveToGallerySettingsActivity, Activity activity) {
+        super(activity, true, true, false);
+        this.x = saveToGallerySettingsActivity;
+        this.w = new tm(this);
+        getDrawable().K = true;
     }
 
-    public final boolean equals(Object obj) {
-        sy9 sy9Var;
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || qy9.class != obj.getClass()) {
-            return false;
-        }
-        qy9 qy9Var = (qy9) obj;
-        if (this.a != qy9Var.a) {
-            return false;
-        }
-        String str = this.d;
-        if (str != null) {
-            return Objects.equals(str, qy9Var.d);
-        }
-        sy9 sy9Var2 = this.c;
-        return sy9Var2 == null || (sy9Var = qy9Var.c) == null || sy9Var2.d == sy9Var.d;
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f = this.s ? 1.0f : 0.0f;
+        tm tmVar = this.w;
+        tmVar.e(false, f);
+        int i = wtb.y6;
+        SaveToGallerySettingsActivity saveToGallerySettingsActivity = this.x;
+        setTextColor(lo2.f(tmVar.c, saveToGallerySettingsActivity.getThemedColor(i), saveToGallerySettingsActivity.getThemedColor(wtb.n6)));
+        super.dispatchDraw(canvas);
     }
 
-    public qy9(sy9 sy9Var) {
-        super(2, false);
-        this.c = sy9Var;
-    }
-
-    public qy9(int i) {
-        super(i, false);
-        this.c = null;
+    public final void e(boolean z, boolean z2) {
+        if (this.s != z) {
+            this.s = z;
+            this.w.e(z2, z ? 1.0f : 0.0f);
+            invalidate();
+        }
     }
 }

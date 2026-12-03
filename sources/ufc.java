@@ -1,23 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ufc extends mz2 {
-    public static final ufc c = new ufc();
+public abstract class ufc implements Iterator {
+    public final /* synthetic */ byte a;
 
-    @Override // mz2
-    public final void c(jz2 jz2Var, Runnable runnable) {
-        pe3.d.c.b(runnable, true);
-    }
-
-    @Override // mz2
-    public final mz2 e(int i) {
-        gze.a(i);
-        return i >= wpb.d ? this : super.e(i);
-    }
-
-    @Override // mz2
-    public final String toString() {
-        return "Dispatchers.IO";
+    @Override // java.util.Iterator
+    public final void remove() {
+        switch (this.a) {
+            case 0:
+                throw new UnsupportedOperationException();
+            case 1:
+                throw new UnsupportedOperationException();
+            case 2:
+                throw new UnsupportedOperationException();
+            case 3:
+                throw new UnsupportedOperationException();
+            case 4:
+                throw new UnsupportedOperationException();
+            case 5:
+                throw new UnsupportedOperationException();
+            case 6:
+                throw new UnsupportedOperationException();
+            case 7:
+                throw new UnsupportedOperationException();
+            case 8:
+                throw new UnsupportedOperationException();
+            case 9:
+                throw new UnsupportedOperationException();
+            case 10:
+                throw new UnsupportedOperationException();
+            case 11:
+                throw new UnsupportedOperationException();
+            default:
+                throw new UnsupportedOperationException();
+        }
     }
 }

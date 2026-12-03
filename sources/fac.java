@@ -1,27 +1,47 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class fac implements b36, a36 {
-    public final /* synthetic */ zac a;
-    public final /* synthetic */ t87 b;
-    public final /* synthetic */ t21 c;
-    public final /* synthetic */ pq2 d;
+public final /* synthetic */ class fac implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yac b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ s87 d;
+    public final /* synthetic */ long e;
+    public final /* synthetic */ int f;
 
-    public /* synthetic */ fac(zac zacVar, t87 t87Var, t21 t21Var, pq2 pq2Var) {
-        this.a = zacVar;
-        this.b = t87Var;
-        this.c = t21Var;
-        this.d = pq2Var;
+    public /* synthetic */ fac(yac yacVar, String str, s87 s87Var, long j, int i, byte b) {
+        this.a = b;
+        this.b = yacVar;
+        this.c = str;
+        this.d = s87Var;
+        this.e = j;
+        this.f = i;
     }
 
-    @Override // b36
-    public final void a(String str) {
-        ol.d3(new m2b(this.a, this.b, str, this.c, this.d, (byte) 8));
-    }
-
-    @Override // a36
-    public final void l(Exception exc) {
-        ol.d3(new aya((Object) this.a, (Object) this.b, (Object) this.c, (Object) this.d, (byte) 17));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        switch (b) {
+            case 0:
+                yac yacVar = this.b;
+                s87 s87Var = this.d;
+                long j = this.e;
+                int i = this.f;
+                jye.b(str, new jac(yacVar, s87Var, j, i), new jac(yacVar, s87Var, j, i), false);
+                break;
+            default:
+                if (str == null) {
+                    str = "und";
+                }
+                s87 s87Var2 = this.d;
+                s87Var2.k.originalLanguage = str;
+                yac yacVar2 = this.b;
+                yacVar2.getMessagesStorage().Z1(this.e, s87Var2.k);
+                yacVar2.w.remove(Integer.valueOf(this.f));
+                yacVar2.e(s87Var2);
+                break;
+        }
     }
 }

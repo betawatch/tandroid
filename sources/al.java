@@ -2,14 +2,14 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class al implements View.OnLayoutChangeListener {
-    public final /* synthetic */ mc9 a;
+    public final /* synthetic */ lc9 a;
     public final /* synthetic */ Runnable b;
 
-    public al(mc9 mc9Var, Runnable runnable) {
-        this.a = mc9Var;
+    public al(lc9 lc9Var, Runnable runnable) {
+        this.a = lc9Var;
         this.b = runnable;
     }
 

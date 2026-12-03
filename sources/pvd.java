@@ -1,14 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class pvd {
-    public static final bb4 a;
-    public static final bb4[] b;
+public final class pvd extends ufc {
+    public static final Object c = new Object();
+    public Object b;
 
-    static {
-        bb4 bb4Var = new bb4("register", -1, 1L, true);
-        a = bb4Var;
-        b = new bb4[]{bb4Var, new bb4("unregister", -1, 1L, true)};
+    public pvd(Object obj) {
+        super((byte) 10);
+        this.b = obj;
+    }
+
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        return this.b != c;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        Object obj = this.b;
+        Object obj2 = c;
+        if (obj != obj2) {
+            this.b = obj2;
+            return obj;
+        }
+        u95.m();
+        return null;
     }
 }

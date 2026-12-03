@@ -1,140 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextUtils;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.List;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.Canvas;
+import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class l89 extends FrameLayout {
-    public final ln4 a;
-    public final TextView b;
-    public final gd0 c;
-    public final ImageView d;
-    public final af0 e;
-    public final int f;
-    public boolean h;
-    public final ArrayList n;
-    public final ArrayList r;
-    public final t87 s;
-    public int w;
-    public lv2 x;
+public final class l89 extends af0 {
+    public final /* synthetic */ boolean H;
+    public final /* synthetic */ m89 I;
 
-    public l89(Context context, int i, t87 t87Var) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    /* JADX WARN: Multi-variable type inference failed */
+    public l89(m89 m89Var, Context context, int i) {
         super(context);
-        this.n = new ArrayList();
-        this.r = new ArrayList();
-        this.f = i;
-        this.s = t87Var;
-        ln4 ln4Var = new ln4(context, null);
-        this.a = ln4Var;
-        ln4Var.e(xtb.G8, xtb.i6, -1);
-        ln4Var.setViewType(13);
-        ln4Var.setIsSingleCell(false);
-        addView(ln4Var, tye.c(-1.0f, -2));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        vub.X(textView, xtb.E8, null);
-        textView.setTextSize(1, 16.0f);
-        textView.setLines(1);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        addView(textView, tye.i(-2.0f, -2.0f, 8388627, 40.0f, 0.0f, 62.0f, 0.0f));
-        gd0 gd0Var = new gd0(context, false);
-        this.c = gd0Var;
-        gd0Var.setStyle(11);
-        gd0Var.setAvatarsTextSize(ol.M(22.0f));
-        addView(gd0Var, tye.i(56.0f, -1.0f, 8388629, 0.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView = new ImageView(context);
-        this.d = imageView;
-        addView(imageView, tye.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        Drawable mutate = context.getDrawable(R.drawable.msg_reactions).mutate();
-        vub.x(this, mutate, xtb.F8, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        imageView.setVisibility(8);
-        af0 af0Var = new af0(context);
-        this.e = af0Var;
-        addView(af0Var, tye.i(24.0f, 24.0f, 8388627, 11.0f, 0.0f, 0.0f, 0.0f));
-        textView.setAlpha(0.0f);
-        gd0Var.setAlpha(0.0f);
-        setBackground(xtb.L0(false));
+        this.I = m89Var;
+        this.H = i;
     }
 
-    public final void a() {
-        int i = this.f;
-        zg7 s1 = zg7.s1(i);
-        TLRPC.TL_messages_getMessageReactionsList tL_messages_getMessageReactionsList = new TLRPC.TL_messages_getMessageReactionsList();
-        t87 t87Var = this.s;
-        tL_messages_getMessageReactionsList.peer = s1.j1(t87.B0(t87Var.k));
-        tL_messages_getMessageReactionsList.id = t87Var.e1();
-        tL_messages_getMessageReactionsList.limit = 3;
-        tL_messages_getMessageReactionsList.reaction = null;
-        tL_messages_getMessageReactionsList.offset = null;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReactionsList, new g55(this, (byte) 24), 64);
-    }
-
-    public List<k89> getSeenUsers() {
-        return this.n;
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        int i = this.f;
-        zg7 s1 = zg7.s1(i);
-        t87 t87Var = this.s;
-        TLRPC.Chat M0 = s1.M0(Long.valueOf(t87Var.x0()));
-        TLRPC.ChatFull N0 = s1.N0(t87Var.x0());
-        if (M0 == null || !t87Var.O3() || !t87Var.p4() || t87Var.Y2() || t87Var.n4() || t87Var.m4() || t87Var.k.media_unread || t87Var.E4() || ConnectionsManager.getInstance(i).getCurrentTime() - t87Var.k.date >= 604800 || ((!ne2.n0(M0) && ne2.T(M0)) || N0 == null || N0.participants_count > zg7.s1(i).l4.W0.f() || (t87Var.k.action instanceof TLRPC.TL_messageActionChatJoinedByRequest))) {
-            a();
-            return;
+    @Override // af0, android.view.View
+    public final void onDraw(Canvas canvas) {
+        m89 m89Var = this.I;
+        o92 o92Var = m89Var.F;
+        y97 y97Var = m89.I;
+        if (!this.H) {
+            super.onDraw(canvas);
+        } else {
+            o92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
+            mcb.h(m89Var.E, canvas, getImageReceiver(), o92Var);
         }
-        TLRPC.TL_messages_getMessageReadParticipants tL_messages_getMessageReadParticipants = new TLRPC.TL_messages_getMessageReadParticipants();
-        tL_messages_getMessageReadParticipants.msg_id = t87Var.e1();
-        tL_messages_getMessageReadParticipants.peer = zg7.s1(i).j1(t87.B0(t87Var.k));
-        TLRPC.Peer peer = t87Var.k.from_id;
-        ConnectionsManager.getInstance(i).sendRequest(tL_messages_getMessageReadParticipants, new sc7((Object) this, peer != null ? peer.user_id : 0L, (Object) M0, (byte) 14), 64);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int i3 = this.w;
-        if (i3 > 0) {
-            i = View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30);
-        }
-        ln4 ln4Var = this.a;
-        if (ln4Var.getVisibility() != 0) {
-            super.onMeasure(i, i2);
-            return;
-        }
-        this.h = true;
-        ln4Var.setVisibility(8);
-        super.onMeasure(i, i2);
-        ln4Var.getLayoutParams().width = getMeasuredWidth();
-        ln4Var.setVisibility(0);
-        this.h = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.h) {
-            return;
-        }
-        super.requestLayout();
-    }
-
-    public void setSeenCallback(lv2 lv2Var) {
-        this.x = lv2Var;
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return this.I.F.a(this, motionEvent);
     }
 }

@@ -1,53 +1,15 @@
 // default package
 
-import android.os.Parcel;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vif extends nad {
-    public final vo5 Z(zv7 zv7Var, String str, int i) {
-        Parcel R = R();
-        wrd.b(R, zv7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 2);
-        vo5 T = zv7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
+public final class vif {
+    public final String a;
+    public long b;
+    public int c;
+    public long d;
+    public long e;
 
-    public final vo5 a0(zv7 zv7Var, String str, int i) {
-        Parcel R = R();
-        wrd.b(R, zv7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        Parcel P = P(R, 4);
-        vo5 T = zv7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final vo5 b0(zv7 zv7Var, String str, boolean z, long j) {
-        Parcel R = R();
-        wrd.b(R, zv7Var);
-        R.writeString(str);
-        R.writeInt(z ? 1 : 0);
-        R.writeLong(j);
-        Parcel P = P(R, 7);
-        vo5 T = zv7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
-    }
-
-    public final vo5 c0(zv7 zv7Var, String str, int i, zv7 zv7Var2) {
-        Parcel R = R();
-        wrd.b(R, zv7Var);
-        R.writeString(str);
-        R.writeInt(i);
-        wrd.b(R, zv7Var2);
-        Parcel P = P(R, 8);
-        vo5 T = zv7.T(P.readStrongBinder());
-        P.recycle();
-        return T;
+    public vif(String str) {
+        this.a = str;
     }
 }

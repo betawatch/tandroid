@@ -8,7 +8,7 @@ import android.graphics.RectF;
 import android.text.TextPaint;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class o12 extends View {
     public final /* synthetic */ byte a;
@@ -27,13 +27,13 @@ public final class o12 extends View {
             case 0:
                 super.draw(canvas);
                 w22 w22Var = this.b;
-                k25 k25Var = w22Var.c1;
-                if (k25Var != null) {
+                j25 j25Var = w22Var.c1;
+                if (j25Var != null) {
                     canvas.save();
                     canvas.translate(-getLeft(), -getTop());
                     w22Var.b4.a(canvas, w22Var.f3);
                     canvas.translate(getLeft(), getTop());
-                    k25Var.draw(canvas);
+                    j25Var.draw(canvas);
                     w22Var.d1.draw(canvas);
                     canvas.restore();
                     break;
@@ -64,16 +64,16 @@ public final class o12 extends View {
                 TextPaint textPaint = w22Var.S1;
                 int max = Math.max(ol.M(16.0f) + ((int) Math.ceil(textPaint.measureText(format))), ol.M(24.0f));
                 int measuredWidth = getMeasuredWidth() / 2;
-                int i = xtb.C5;
-                stb stbVar = w22Var.a;
-                textPaint.setColor(lo2.o(xtb.v0(i, stbVar), (int) (((w22Var.e2 * 0.42d) + 0.58d) * Color.alpha(r6))));
+                int i = wtb.C5;
+                rtb rtbVar = w22Var.a;
+                textPaint.setColor(lo2.o(wtb.v0(i, rtbVar), (int) (((w22Var.e2 * 0.42d) + 0.58d) * Color.alpha(r6))));
                 Paint paint = w22Var.U1;
-                paint.setColor(xtb.v0(xtb.h5, stbVar));
+                paint.setColor(wtb.v0(wtb.h5, rtbVar));
                 RectF rectF = w22Var.T1;
                 int i2 = max / 2;
                 rectF.set(measuredWidth - i2, 0.0f, i2 + measuredWidth, getMeasuredHeight());
                 canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), paint);
-                paint.setColor(xtb.v0(xtb.W9, stbVar));
+                paint.setColor(wtb.v0(wtb.W9, rtbVar));
                 rectF.set(ol.M(2.0f) + r8, ol.M(2.0f), r4 - ol.M(2.0f), getMeasuredHeight() - ol.M(2.0f));
                 canvas.drawRoundRect(rectF, ol.M(10.0f), ol.M(10.0f), paint);
                 canvas.drawText(format, measuredWidth - (r3 / 2), ol.M(16.2f), textPaint);

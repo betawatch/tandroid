@@ -1,154 +1,215 @@
 // default package
 
+import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.text.TextPaint;
+import android.text.TextUtils;
 import android.view.MotionEvent;
 import android.view.View;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.widget.FrameLayout;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class u97 extends View implements ptb {
-    public final tn a;
-    public final stb b;
-    public final q97 c;
-    public boolean d;
-    public boolean e;
-    public final String f;
-    public final String h;
-    public final int n;
+public abstract class u97 extends FrameLayout {
+    public final y87 E;
+    public final ArrayList F;
+    public final q97 G;
+    public final im0 H;
+    public TLRPC.Peer a;
+    public final boolean b;
+    public final bw1 c;
+    public final w87 d;
+    public final s97 e;
+    public final z87 f;
+    public ValueAnimator h;
+    public final TLRPC.User n;
+    public final TLRPC.Chat r;
+    public boolean s;
+    public boolean w;
+    public final int x;
+    public boolean y;
 
-    public u97(Context context, int i, String str, int i2, String str2, stb stbVar) {
+    public u97(Context context, bw1 bw1Var, im0 im0Var, w87 w87Var, TLRPC.User user, TLRPC.Chat chat, int i, q97 q97Var, int i2, final boolean z) {
         super(context);
-        this.d = true;
-        this.f = str;
-        this.h = str2;
-        this.b = stbVar;
-        int i3 = xtb.i6;
-        eg0 f0 = xtb.f0(xtb.v0(i3, stbVar), 2, -1);
-        rub M = vub.M(i3);
-        setBackground(f0);
-        vub.j(this, f0, null, M, stbVar);
-        tn tnVar = new tn(true, true, true);
-        this.a = tnVar;
-        tnVar.n(0.35f, 300L, j63.h);
-        tnVar.w(ol.M(16.0f));
-        tnVar.u(xtb.v0(xtb.E8, stbVar));
-        tnVar.setCallback(this);
-        tnVar.q(!pf6.a0);
-        if (pf6.a0) {
-            tnVar.b = 5;
-        }
-        float M2 = ol.M(77.0f);
-        TextPaint textPaint = tnVar.a;
-        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
-        this.n = max;
-        tnVar.N = max;
-        q97 q97Var = new q97((byte) 0);
-        l79 l79Var = new l79(i, ol.M(24.0f), ol.M(24.0f));
-        q97Var.c = l79Var;
-        l79Var.M(this);
-        l79Var.E(true);
-        l79Var.h = true;
-        l79Var.F(0);
-        l79 l79Var2 = new l79(i2, ol.M(24.0f), ol.M(24.0f));
-        q97Var.d = l79Var2;
-        l79Var2.M(this);
-        l79Var2.E(true);
-        l79Var2.h = true;
-        l79Var2.F(0);
-        q97Var.e = l79Var;
-        this.c = q97Var;
-        vub.x(this, q97Var, xtb.F8, stbVar, PorterDuff.Mode.SRC_IN);
-    }
-
-    public final void a(boolean z, boolean z2) {
-        if (this.d || z != this.e) {
-            this.e = z;
-            String str = z ? this.f : this.h;
-            boolean z3 = z2 && !pf6.a0;
-            tn tnVar = this.a;
-            tnVar.t(str, z3, true);
-            q97 q97Var = this.c;
-            l79 l79Var = (l79) q97Var.d;
-            l79 l79Var2 = (l79) q97Var.c;
-            q97Var.b = z;
-            if (z2) {
-                q97Var.e = z ? l79Var2 : l79Var;
-                l79Var2.H(0);
-                l79Var.H(0);
-                ((l79) q97Var.e).start();
-            } else {
-                if (z) {
-                    l79Var = l79Var2;
+        this.E = new y87(this, (byte) 0);
+        this.F = new ArrayList(10);
+        this.b = z;
+        this.c = bw1Var;
+        this.x = i;
+        this.H = im0Var;
+        this.n = user;
+        this.r = chat;
+        this.d = w87Var;
+        this.G = q97Var;
+        this.f = new z87(this, context, q97Var);
+        s97 s97Var = new s97(context, q97Var);
+        this.e = s97Var;
+        gm0 c = im0Var.c(s97Var, null, false);
+        c.q(h0e.k(q97Var));
+        c.S.e = true;
+        c.r(ol.M(8.0f));
+        c.s(ol.M(16.0f));
+        s97Var.setBackground(c);
+        int i3 = 0;
+        for (int i4 = 0; i4 < 3; i4++) {
+            if (i4 == 0 && w87Var.a != null) {
+                this.e.a(0, of6.M0(2131748290, null));
+            } else if (i4 != 1 || w87Var.b == null || z) {
+                if (i4 == 2 && w87Var.c != null && !z) {
+                    this.e.a(2, of6.M0(2131748293, null));
                 }
-                q97Var.e = l79Var;
-                l79Var.H(l79Var.e[0] - 1);
+            } else {
+                this.e.a(1, of6.M0(2131748294, null));
             }
-            this.d = false;
-            setContentDescription(tnVar.i);
-        }
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.E8));
-    }
-
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        boolean z = pf6.a0;
-        tn tnVar = this.a;
-        q97 q97Var = this.c;
-        if (z) {
-            q97Var.setBounds(getMeasuredWidth() - ol.M(41.0f), op8.D(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - ol.M(17.0f), (ol.M(24.0f) + getMeasuredHeight()) / 2);
-            tnVar.setBounds(0, 0, getMeasuredWidth() - ol.M(59.0f), getMeasuredHeight());
-        } else {
-            q97Var.setBounds(ol.M(17.0f), op8.D(24.0f, getMeasuredHeight(), 2), ol.M(41.0f), (ol.M(24.0f) + getMeasuredHeight()) / 2);
-            tnVar.setBounds(ol.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
-        }
-        tnVar.draw(canvas);
-        q97Var.draw(canvas);
-    }
-
-    public boolean getState() {
-        return this.e;
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        int mode = View.MeasureSpec.getMode(i);
-        int i3 = this.n;
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), TLObject.FLAG_30));
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        if (getVisibility() != 0 || getAlpha() < 0.5f) {
-            return false;
-        }
-        return super.onTouchEvent(motionEvent);
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        try {
-            tn tnVar = this.a;
-            if (tnVar != null) {
-                tnVar.u(xtb.v0(xtb.E8, this.b));
-                invalidate();
+            if (i4 == i2) {
+                i3 = this.e.a.size() - 1;
             }
-        } catch (Exception e) {
-            ve4.g(e, true);
+        }
+        this.f.setAdapter(new a97(this, context));
+        this.f.setPosition(i3);
+        this.e.setSelectedTab(i3);
+        addView(this.e, sye.e(-1, 66, 87));
+        addView(this.f, sye.d(-1, -1.0f, ds7.D1, 0.0f, 0.0f, 0.0f, 66.0f));
+        this.e.setOnTabClick(new wl3(this, (byte) 27));
+        setOnTouchListener(new View.OnTouchListener() { // from class: x87
+            @Override // android.view.View.OnTouchListener
+            public final boolean onTouch(View view, MotionEvent motionEvent) {
+                if (motionEvent.getAction() == 1 && !z) {
+                    u97.this.a(true);
+                }
+                return true;
+            }
+        });
+        this.s = true;
+        setAlpha(0.0f);
+        setScaleX(0.95f);
+        setScaleY(0.95f);
+        animate().alpha(1.0f).scaleX(1.0f).setDuration(250L).setInterpolator(pc2.V).scaleY(1.0f);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x007e, code lost:
+    
+        if (r3.k != null) goto L40;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0089, code lost:
+    
+        r5 = false;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:39:0x0087, code lost:
+    
+        if (r3.l == null) goto L38;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void a(boolean z) {
+        int i;
+        if (this.s) {
+            byte b = 0;
+            this.s = false;
+            animate().alpha(0.0f).scaleX(0.95f).scaleY(0.95f).setDuration(250L).setInterpolator(pc2.V).setListener(new zh4((byte) 13, this, z));
+            int i2 = 0;
+            while (true) {
+                View[] viewArr = this.f.e;
+                if (i2 >= viewArr.length) {
+                    break;
+                }
+                View view = viewArr[i2];
+                if (view instanceof o97) {
+                    o97 o97Var = (o97) view;
+                    if (o97Var.a == 0) {
+                        o97Var.k();
+                        break;
+                    }
+                }
+                i2++;
+            }
+            lt1 lt1Var = (lt1) this;
+            bw1 bw1Var = lt1Var.I;
+            qv1 qv1Var = null;
+            bw1Var.eb = null;
+            bw1Var.p5();
+            w87 w87Var = bw1Var.x5;
+            if (w87Var != null) {
+                qv1 qv1Var2 = bw1Var.D5;
+                if (qv1Var2 == null) {
+                    qv1Var2 = w87Var.d;
+                    bw1Var.D5 = qv1Var2;
+                }
+                qv1 qv1Var3 = w87Var.d;
+                if (qv1Var3 == null) {
+                    bw1Var.D5 = null;
+                } else {
+                    qv1Var = qv1Var2;
+                }
+                if (qv1Var != null && qv1Var.m && qv1Var3 != null && qv1Var3.m) {
+                    boolean z2 = true;
+                    if (!qv1Var3.g) {
+                        if (!qv1Var3.h) {
+                            z2 = true ^ TextUtils.isEmpty(qv1Var3.i);
+                        }
+                        if (z2) {
+                            qv1 qv1Var4 = bw1Var.x5.d;
+                            bw1Var.D5 = qv1Var4;
+                            qv1Var4.f = false;
+                            if (bw1Var.hc == 2) {
+                                bw1Var.ec(bw1Var.F5, qv1Var4);
+                            }
+                        }
+                    }
+                }
+                qv1 qv1Var5 = bw1Var.D5;
+                if (qv1Var5 != null) {
+                    qv1Var5.f = false;
+                    w87 w87Var2 = bw1Var.x5;
+                    qv1Var5.b = w87Var2.e;
+                    qv1Var5.c = w87Var2.f;
+                    qv1Var5.f();
+                    if (bw1Var.hc == 2) {
+                        bw1Var.ec(bw1Var.F5, bw1Var.D5);
+                    }
+                } else {
+                    ArrayList arrayList = new ArrayList();
+                    u87 u87Var = bw1Var.x5.b;
+                    if (u87Var != null) {
+                        u87Var.b(arrayList);
+                    }
+                    bw1Var.D6();
+                }
+            }
+            if (bw1Var.Tb && z) {
+                ol.e3(new kt1(lt1Var, b), 50L);
+                bw1Var.Tb = false;
+            }
+            Activity parentActivity = bw1Var.getParentActivity();
+            i = ((e) bw1Var).classGuid;
+            ol.W2(parentActivity, i);
         }
     }
 
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.a || super.verifyDrawable(drawable);
+    public abstract void b();
+
+    public abstract void c(boolean z);
+
+    public void setSendAsPeer(TLRPC.Peer peer) {
+        this.a = peer;
+        int i = 0;
+        while (true) {
+            View[] viewArr = this.f.e;
+            if (i >= viewArr.length) {
+                return;
+            }
+            View view = viewArr[i];
+            if (view != null) {
+                o97 o97Var = (o97) view;
+                if (o97Var.a == 1) {
+                    o97Var.i();
+                }
+            }
+            i++;
+        }
     }
 }

@@ -1,26 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ma0 {
     public final Integer a;
     public final Object b;
-    public final wr8 c;
+    public final vr8 c;
     public final gb0 d;
 
-    public ma0(Integer num, Object obj, wr8 wr8Var, gb0 gb0Var) {
+    public ma0(Integer num, Object obj, vr8 vr8Var, gb0 gb0Var) {
         this.a = num;
         if (obj == null) {
-            h7d.j("Null payload");
+            g7d.j("Null payload");
             throw null;
         }
         this.b = obj;
-        this.c = wr8Var;
+        this.c = vr8Var;
         this.d = gb0Var;
     }
 
     public static ma0 a(Object obj) {
-        return new ma0(null, obj, wr8.a, null);
+        return new ma0(null, obj, vr8.a, null);
     }
 
     public final boolean equals(Object obj) {

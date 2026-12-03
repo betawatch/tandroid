@@ -7,7 +7,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.r;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ou1 extends hb {
     public final /* synthetic */ pu1 x;
@@ -24,7 +24,7 @@ public final class ou1 extends hb {
         boolean z2;
         boolean z3;
         bw1 bw1Var = this.x.H0;
-        ro5 parentLayout = bw1Var.getParentLayout();
+        qo5 parentLayout = bw1Var.getParentLayout();
         if (bw1Var.ob) {
             return false;
         }
@@ -54,7 +54,7 @@ public final class ou1 extends hb {
     @Override // hb
     public final void e(float f, float f2, boolean z) {
         a aVar;
-        fk5 fk5Var;
+        ek5 ek5Var;
         pu1 pu1Var = this.x;
         bw1 bw1Var = pu1Var.H0;
         if (bw1Var.getParentLayout() == null || !((ActionBarLayout) bw1Var.getParentLayout()).n) {
@@ -68,13 +68,13 @@ public final class ou1 extends hb {
                 if (ht1Var != null) {
                     ht1Var.setTranslationY(bw1Var.V9 + (bw1Var.D1 != null ? r1.getCurrentHeight() : 0));
                 }
-                fk5 fk5Var2 = bw1Var.L1;
-                if (fk5Var2 != null) {
-                    fk5Var2.setTranslationY(f);
+                ek5 ek5Var2 = bw1Var.L1;
+                if (ek5Var2 != null) {
+                    ek5Var2.setTranslationY(f);
                 }
-                fk5 fk5Var3 = bw1Var.K1;
-                if (fk5Var3 != null) {
-                    fk5Var3.setTranslationY(f);
+                ek5 ek5Var3 = bw1Var.K1;
+                if (ek5Var3 != null) {
+                    ek5Var3.setTranslationY(f);
                 }
                 FrameLayout frameLayout = bw1Var.f1;
                 if (frameLayout != null) {
@@ -114,15 +114,15 @@ public final class ou1 extends hb {
                     rl3Var.u5();
                 }
             }
-            fk5 fk5Var4 = bw1Var.H2;
-            if (fk5Var4 != null && fk5Var4.W) {
-                fk5Var4.y(bw1Var.a0.getAudioVideoButtonContainer(), false);
+            ek5 ek5Var4 = bw1Var.H2;
+            if (ek5Var4 != null && ek5Var4.W) {
+                ek5Var4.y(bw1Var.a0.getAudioVideoButtonContainer(), false);
             }
             hs1 hs1Var = bw1Var.m2;
-            if (hs1Var == null || (fk5Var = hs1Var.B0) == null) {
+            if (hs1Var == null || (ek5Var = hs1Var.B0) == null) {
                 return;
             }
-            fk5Var.z();
+            ek5Var.z();
         }
     }
 
@@ -135,11 +135,11 @@ public final class ou1 extends hb {
             ow1Var.run();
             ns1Var.v0 = null;
         }
-        fk5 fk5Var = bw1Var.H2;
-        if (fk5Var == null || !fk5Var.W) {
+        ek5 ek5Var = bw1Var.H2;
+        if (ek5Var == null || !ek5Var.W) {
             return;
         }
-        fk5Var.y(bw1Var.a0.getAudioVideoButtonContainer(), false);
+        ek5Var.y(bw1Var.a0.getAudioVideoButtonContainer(), false);
     }
 
     @Override // hb
@@ -159,13 +159,13 @@ public final class ou1 extends hb {
                 ns1Var.a0.run();
             }
         }
-        fk5 fk5Var = bw1Var.u2;
-        if (fk5Var != null) {
-            fk5Var.f(false);
+        ek5 ek5Var = bw1Var.u2;
+        if (ek5Var != null) {
+            ek5Var.f(false);
         }
-        fk5 fk5Var2 = bw1Var.P1;
-        if (fk5Var2 != null) {
-            fk5Var2.f(true);
+        ek5 ek5Var2 = bw1Var.P1;
+        if (ek5Var2 != null) {
+            ek5Var2.f(true);
         }
     }
 

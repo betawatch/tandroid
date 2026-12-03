@@ -1,7 +1,51 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class jld {
-    public static final String[] a = {"Hello", "Привіт", "Привет", "Bonjour", "Hola", "Ciao", "Olá", "여보세요", "你好", "Salve", "Sveiki", "Halo", "გამარჯობა", "Hallå", "Salam", "Tere", "Dia dhuit", "こんにちは", "Сайн уу", "Bongu", "Ahoj", "γεια", "Zdravo", "नमस्ते", "Habari", "Hallo", "ជំរាបសួរ", "مرحبًا", "ನಮಸ್ಕಾರ", "Салам", "Silav li wir", "سڵاو", "Kif inti", "Talofa", "Thobela", "हॅलो", "ሰላም", "Здраво", "ഹലോ", "ہیلو", "ꯍꯦꯜꯂꯣ", "Alô", "வணக்கம்", "Mhoro", "Moni", "Alo", "สวัสดี", "Salom", "Բարեւ"};
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class jld extends lld {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ lld r;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jld(lld lldVar, int i, int i2) {
+        super((byte) 0);
+        this.r = lldVar;
+        this.h = i;
+        this.n = i2;
+    }
+
+    @Override // java.util.List
+    public final Object get(int i) {
+        zdf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // ikd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override // ikd
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override // ikd
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // lld, java.util.List
+    /* renamed from: l */
+    public final lld subList(int i, int i2) {
+        zdf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
+    }
 }

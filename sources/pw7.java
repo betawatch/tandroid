@@ -1,38 +1,17 @@
 // default package
 
-import android.window.BackEvent;
-import android.window.OnBackAnimationCallback;
+import android.window.OnBackInvokedCallback;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class pw7 implements OnBackAnimationCallback {
-    public final /* synthetic */ mu4 a;
-    public final /* synthetic */ mu4 b;
-    public final /* synthetic */ ku4 c;
-    public final /* synthetic */ ku4 d;
+public final class pw7 {
+    public static final pw7 a = new pw7();
 
-    public pw7(mu4 mu4Var, mu4 mu4Var2, ku4 ku4Var, ku4 ku4Var2) {
-        this.a = mu4Var;
-        this.b = mu4Var2;
-        this.c = ku4Var;
-        this.d = ku4Var2;
-    }
-
-    public final void onBackCancelled() {
-        this.d.invoke();
-    }
-
-    public final void onBackInvoked() {
-        this.c.invoke();
-    }
-
-    public final void onBackProgressed(BackEvent backEvent) {
-        backEvent.getClass();
-        this.b.invoke(new ee0(backEvent));
-    }
-
-    public final void onBackStarted(BackEvent backEvent) {
-        backEvent.getClass();
-        this.a.invoke(new ee0(backEvent));
+    public final OnBackInvokedCallback a(lu4 lu4Var, lu4 lu4Var2, ju4 ju4Var, ju4 ju4Var2) {
+        lu4Var.getClass();
+        lu4Var2.getClass();
+        ju4Var.getClass();
+        ju4Var2.getClass();
+        return new ow7(lu4Var, lu4Var2, ju4Var, ju4Var2);
     }
 }

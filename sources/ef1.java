@@ -5,32 +5,32 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ef1 implements ekb {
+public final class ef1 implements dkb {
     public final List a;
 
     public ef1(ArrayList arrayList) {
         this.a = DesugarCollections.unmodifiableList(arrayList);
     }
 
-    @Override // ekb
+    @Override // dkb
     public final int a(long j) {
         return j < 0 ? 0 : -1;
     }
 
-    @Override // ekb
+    @Override // dkb
     public final long d(int i) {
-        w2f.f(i == 0);
+        v2f.f(i == 0);
         return 0L;
     }
 
-    @Override // ekb
+    @Override // dkb
     public final List f(long j) {
         return j >= 0 ? this.a : Collections.EMPTY_LIST;
     }
 
-    @Override // ekb
+    @Override // dkb
     public final int g() {
         return 1;
     }

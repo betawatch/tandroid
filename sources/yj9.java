@@ -1,28 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class yj9 extends fz5 {
-    public final gz5 e;
+public final class yj9 extends ez5 {
+    public final vb1 e;
 
-    public yj9(gz5 gz5Var) {
-        this.e = gz5Var;
+    public yj9(vb1 vb1Var) {
+        this.e = vb1Var;
     }
 
-    @Override // fz5
+    @Override // ez5
     public final boolean k() {
         return false;
     }
 
-    @Override // fz5
+    @Override // ez5
     public final void l(Throwable th) {
-        Object v = j().v();
-        boolean z = v instanceof or2;
-        gz5 gz5Var = this.e;
-        if (z) {
-            gz5Var.resumeWith(k4f.a(((or2) v).a));
-        } else {
-            gz5Var.resumeWith(wld.a(v));
-        }
+        this.e.resumeWith(ffc.a);
     }
 }

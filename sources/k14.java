@@ -7,9 +7,9 @@ import android.util.Pair;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class k14 implements a25, cc9, f0a, ta4 {
+public final /* synthetic */ class k14 implements z15, bc9, e0a, sa4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ r44 b;
 
@@ -18,12 +18,12 @@ public final /* synthetic */ class k14 implements a25, cc9, f0a, ta4 {
         this.b = r44Var;
     }
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    @Override // sa4
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         this.b.S();
     }
 
-    @Override // f0a
+    @Override // e0a
     public final void a(int i) {
         int i2;
         e44 e44Var;
@@ -47,13 +47,13 @@ public final /* synthetic */ class k14 implements a25, cc9, f0a, ta4 {
                             x34Var.g1(i2, -ol.M(4.0f));
                         }
                         if (i == r44Var.t0) {
-                            ArrayList arrayList = zg7.s1(i3).y3;
+                            ArrayList arrayList = yg7.s1(i3).y3;
                             if (!arrayList.isEmpty()) {
                                 z34Var.a((String) arrayList.get(0), true);
                             }
                         }
                     } else {
-                        ArrayList arrayList2 = zg7.s1(i3).y3;
+                        ArrayList arrayList2 = yg7.s1(i3).y3;
                         r44Var.k0.H((String) arrayList2.get(i - r44Var.u0));
                         int i4 = i - r44Var.u0;
                         if (i4 > 0) {
@@ -126,7 +126,7 @@ public final /* synthetic */ class k14 implements a25, cc9, f0a, ta4 {
                             break;
                         }
                     } else {
-                        r44Var.u1.g(new bcc(r44Var.getContext(), new m24(r44Var), r44Var.y1, r44Var.z1, r44Var.A1, null, r44Var.a2));
+                        r44Var.u1.g(new acc(r44Var.getContext(), new m24(r44Var), r44Var.y1, r44Var.z1, r44Var.A1, null, r44Var.a2));
                         break;
                     }
                 }
@@ -134,7 +134,7 @@ public final /* synthetic */ class k14 implements a25, cc9, f0a, ta4 {
         }
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
         String str;
         int i2;
@@ -147,7 +147,7 @@ public final /* synthetic */ class k14 implements a25, cc9, f0a, ta4 {
             a44 a44Var = (a44) view;
             if (a44Var.c) {
                 View G = e34Var.G(view);
-                pd9 U = G != null ? e34Var.U(G) : null;
+                od9 U = G != null ? e34Var.U(G) : null;
                 if (U != null && U.b() <= r44Var.getRecentEmoji().size()) {
                     r44Var.u1.n();
                 }
@@ -251,20 +251,20 @@ public final /* synthetic */ class k14 implements a25, cc9, f0a, ta4 {
         return false;
     }
 
-    @Override // a25
+    @Override // z15
     public final void o(int i) {
         r44 r44Var = this.b;
         us3 us3Var = r44Var.k2;
         if (Build.VERSION.SDK_INT < 31 || us3Var == null) {
             return;
         }
-        if (b0e.a(i, 4)) {
+        if (a0e.a(i, 4)) {
             us3Var.h(r44Var.n2.e());
         }
         us3Var.e(r44Var.l2, r44Var.getWidth(), r44Var.getHeight());
     }
 
-    @Override // ta4
+    @Override // sa4
     public final void G(float f, int i) {
     }
 }

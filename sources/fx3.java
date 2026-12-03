@@ -5,7 +5,7 @@ import android.content.Context;
 import android.view.OrientationEventListener;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fx3 extends OrientationEventListener {
     public final /* synthetic */ byte a;
@@ -21,7 +21,7 @@ public final class fx3 extends OrientationEventListener {
     @Override // android.view.OrientationEventListener
     public final void onOrientationChanged(int i) {
         Activity activity;
-        gh8 gh8Var;
+        fh8 fh8Var;
         Activity activity2;
         byte b;
         byte b2 = this.a;
@@ -29,8 +29,8 @@ public final class fx3 extends OrientationEventListener {
         switch (b2) {
             case 0:
                 lx3 lx3Var = (lx3) obj;
-                z4d z4dVar = lx3Var.i1;
-                if (lx3Var.v1 != null && z4dVar.getVisibility() == 0 && (activity = lx3Var.o1) != null && z4dVar.U && lx3Var.C1) {
+                y4d y4dVar = lx3Var.i1;
+                if (lx3Var.v1 != null && y4dVar.getVisibility() == 0 && (activity = lx3Var.o1) != null && y4dVar.U && lx3Var.C1) {
                     if (i >= 240 && i <= 300) {
                         lx3Var.D1 = true;
                         break;
@@ -46,7 +46,7 @@ public final class fx3 extends OrientationEventListener {
                 break;
             default:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
-                if (photoViewer.W3 != null && (gh8Var = photoViewer.z2) != null && gh8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
+                if (photoViewer.W3 != null && (fh8Var = photoViewer.z2) != null && fh8Var.getVisibility() == 0 && (activity2 = photoViewer.E) != null && (b = photoViewer.Y3) != 0) {
                     if (b != 1) {
                         if (i > 0 && (i >= 330 || i <= 30)) {
                             photoViewer.Z3 = true;

@@ -1,30 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ll7 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nl7 b;
+public final class ll7 {
+    public float a;
+    public float b;
+    public float c;
+    public float d;
+    public float e;
+    public boolean f;
 
-    public /* synthetic */ ll7(nl7 nl7Var, byte b) {
-        this.a = b;
-        this.b = nl7Var;
+    public final void a(float f, float f2, float f3, float f4) {
+        this.a = f;
+        this.d = f3;
+        this.b = f - Math.max(0.0f, Math.min(f2, Math.max(0.0f, f3 - f4)));
+        this.c = Math.max(f, f3);
+        this.f = this.b <= f4 + 0.5f;
+        this.e = 0.0f;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        nl7 nl7Var = this.b;
-        switch (b) {
-            case 0:
-                nl7Var.z();
-                break;
-            case 1:
-                nl7Var.a();
-                break;
-            default:
-                nl7Var.o(true);
-                break;
+    public final float b() {
+        if (this.f) {
+            return this.c;
         }
+        float f = this.b;
+        return ((this.c - f) * this.e) + f;
     }
 }

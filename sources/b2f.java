@@ -1,30 +1,19 @@
 // default package
 
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class b2f {
-    public final r1f a;
-    public final Integer b;
+public final class b2f implements wv7 {
+    public static final b2f a = new b2f();
 
-    public /* synthetic */ b2f(jpb jpbVar) {
-        this.a = (r1f) jpbVar.b;
-        this.b = (Integer) jpbVar.c;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
     }
 
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (!(obj instanceof b2f)) {
-            return false;
-        }
-        b2f b2fVar = (b2f) obj;
-        return q1f.a(this.a, b2fVar.a) && q1f.a(this.b, b2fVar.b) && q1f.a(null, null) && q1f.a(null, null);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, null, null});
+        throw null;
     }
 }

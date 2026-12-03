@@ -3,11 +3,11 @@
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class xc0 {
     public final wc0 a = new wc0(this, 0);
-    public final es7 b = es7.f(ygc.t0);
+    public final ds7 b = ds7.f(xgc.t0);
     public final TLObject c;
     public final int d;
     public final int e;
@@ -21,7 +21,7 @@ public abstract class xc0 {
     }
 
     public void a() {
-        zg7.s1(ygc.t0).d3(this.d, ((TLRPC.Chat) this.c).id, false);
+        yg7.s1(xgc.t0).d3(this.d, ((TLRPC.Chat) this.c).id, false);
     }
 
     public void b(Object... objArr) {

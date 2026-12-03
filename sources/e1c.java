@@ -1,66 +1,48 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum e1c extends q2c {
+public enum e1c extends p2c {
     public e1c() {
-        super("BeforeAttributeValue", 36);
+        super("AttributeValue_doubleQuoted", 37);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, jl1 jl1Var) {
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        String g = jl1Var.g(p2c.G0);
+        int length = g.length();
+        uzb uzbVar = zzbVar.i;
+        if (length > 0) {
+            uzbVar.w(g);
+        } else {
+            uzbVar.j = true;
+        }
         char d = jl1Var.d();
-        i1c i1cVar = q2c.d0;
         if (d == 0) {
-            a0cVar.m(this);
-            a0cVar.i.v((char) 65533);
-            a0cVar.c = i1cVar;
+            zzbVar.m(this);
+            zzbVar.i.v((char) 65533);
             return;
         }
-        if (d != ' ') {
-            if (d == '\"') {
-                a0cVar.c = q2c.b0;
+        if (d == '\"') {
+            zzbVar.c = p2c.e0;
+            return;
+        }
+        if (d != '&') {
+            if (d != 65535) {
+                zzbVar.i.v(d);
+                return;
+            } else {
+                zzbVar.l(this);
+                zzbVar.c = p2c.a;
                 return;
             }
-            if (d != '`') {
-                l0c l0cVar = q2c.a;
-                if (d == 65535) {
-                    a0cVar.l(this);
-                    a0cVar.k();
-                    a0cVar.c = l0cVar;
-                    return;
-                }
-                if (d == '\t' || d == '\n' || d == '\f' || d == '\r') {
-                    return;
-                }
-                if (d == '&') {
-                    jl1Var.q();
-                    a0cVar.c = i1cVar;
-                    return;
-                }
-                if (d == '\'') {
-                    a0cVar.c = q2c.c0;
-                    return;
-                }
-                switch (d) {
-                    case es7.w0 /* 60 */:
-                    case es7.x0 /* 61 */:
-                        break;
-                    case es7.y0 /* 62 */:
-                        a0cVar.m(this);
-                        a0cVar.k();
-                        a0cVar.c = l0cVar;
-                        break;
-                    default:
-                        jl1Var.q();
-                        a0cVar.c = i1cVar;
-                        break;
-                }
-                return;
-            }
-            a0cVar.m(this);
-            a0cVar.i.v(d);
-            a0cVar.c = i1cVar;
+        }
+        int[] c = zzbVar.c('\"', true);
+        uzb uzbVar2 = zzbVar.i;
+        if (c != null) {
+            uzbVar2.x(c);
+        } else {
+            uzbVar2.v('&');
         }
     }
 }

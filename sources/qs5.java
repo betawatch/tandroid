@@ -2,35 +2,53 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qs5 extends vfc {
-    public int b;
-    public Object c;
-    public final /* synthetic */ vfc d;
+public final class qs5 extends bs5 {
+    public tv7 a;
+    public boolean b;
 
-    public qs5(vfc vfcVar) {
-        super((byte) 0);
-        this.d = vfcVar;
+    @Override // bs5
+    public final bs5 a(Object obj) {
+        c(1, obj);
+        return this;
     }
 
-    @Override // java.util.Iterator
-    public final boolean hasNext() {
-        return this.b > 0 || this.d.hasNext();
-    }
-
-    @Override // java.util.Iterator
-    public final Object next() {
-        int i = this.b;
-        if (i <= 0) {
-            tv7 tv7Var = (tv7) this.d.next();
-            this.c = tv7Var.a;
-            i = tv7Var.a();
-            this.b = i;
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x001f, code lost:
+    
+        r3 = -1;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i, Object obj) {
+        int i2;
+        Objects.requireNonNull(this.a);
+        if (i == 0) {
+            return;
         }
-        this.b = i - 1;
-        Object obj = this.c;
-        Objects.requireNonNull(obj);
-        return obj;
+        if (this.b) {
+            tv7 tv7Var = this.a;
+            tv7 tv7Var2 = new tv7();
+            tv7Var2.d(tv7Var.c);
+            if (tv7Var.c != 0) {
+                i2 = 0;
+                while (i2 != -1) {
+                    v2f.j(i2, tv7Var.c);
+                    Object obj2 = tv7Var.a[i2];
+                    v2f.j(i2, tv7Var.c);
+                    tv7Var2.e(tv7Var.b[i2], obj2);
+                    i2++;
+                    if (i2 >= tv7Var.c) {
+                    }
+                }
+                this.a = tv7Var2;
+            }
+            i2 = -1;
+        }
+        this.b = false;
+        obj.getClass();
+        tv7 tv7Var3 = this.a;
+        tv7Var3.e(tv7Var3.b(obj) + i, obj);
     }
 }

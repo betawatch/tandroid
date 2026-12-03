@@ -12,15 +12,15 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class dw1 extends FrameLayout implements ta4, ptb {
+public final class dw1 extends FrameLayout implements sa4, otb {
     public final cn0 a;
     public final cn0 b;
     public ImageView c;
     public ImageView d;
     public sj2 e;
-    public stb f;
+    public rtb f;
     public float h;
     public int n;
     public gm0 r;
@@ -33,43 +33,43 @@ public final class dw1 extends FrameLayout implements ta4, ptb {
         this.h = 1.0f;
     }
 
-    public static dw1 c(im0 im0Var, lr1 lr1Var, stb stbVar, Context context) {
-        int i = xtb.Nl;
-        int v0 = xtb.v0(i, stbVar);
+    public static dw1 c(im0 im0Var, lr1 lr1Var, rtb rtbVar, Context context) {
+        int i = wtb.Nl;
+        int v0 = wtb.v0(i, rtbVar);
         dw1 dw1Var = new dw1(context);
-        dw1Var.f = stbVar;
+        dw1Var.f = rtbVar;
         dw1Var.setBlurredBackgroundDrawable(im0Var.c(dw1Var, lr1Var, false));
         dw1Var.setIconColor(v0);
         int M = ol.M(22.0f);
-        int p1 = xtb.p1(0.15f, v0);
+        int p1 = wtb.p1(0.15f, v0);
         int M2 = ol.M(6.0f);
-        eg0 W = xtb.W(M, p1, M2, M2, M2, M2);
-        rub K = vub.K(0.15f, i);
+        eg0 W = wtb.W(M, p1, M2, M2, M2, M2);
+        qub K = uub.K(0.15f, i);
         dw1Var.setBackground(W);
-        vub.j(dw1Var, W, null, K, stbVar);
+        uub.j(dw1Var, W, null, K, rtbVar);
         return dw1Var;
     }
 
-    public static dw1 d(Context context, im0 im0Var, yl0 yl0Var, stb stbVar, int i, int i2) {
-        int i3 = xtb.Nl;
-        int v0 = xtb.v0(i3, stbVar);
+    public static dw1 d(Context context, im0 im0Var, yl0 yl0Var, rtb rtbVar, int i, int i2) {
+        int i3 = wtb.Nl;
+        int v0 = wtb.v0(i3, rtbVar);
         dw1 dw1Var = new dw1(context);
-        dw1Var.f = stbVar;
+        dw1Var.f = rtbVar;
         dw1Var.setBlurredBackgroundDrawable(im0Var.c(dw1Var, yl0Var, false));
         dw1Var.f(i, i2);
         dw1Var.setIconColor(v0);
         int M = ol.M(22.0f);
-        int p1 = xtb.p1(0.15f, v0);
+        int p1 = wtb.p1(0.15f, v0);
         int M2 = ol.M(6.0f);
-        eg0 W = xtb.W(M, p1, M2, M2, M2, M2);
-        rub K = vub.K(0.15f, i3);
+        eg0 W = wtb.W(M, p1, M2, M2, M2, M2);
+        qub K = uub.K(0.15f, i3);
         dw1Var.setBackground(W);
-        vub.j(dw1Var, W, null, K, stbVar);
+        uub.j(dw1Var, W, null, K, rtbVar);
         return dw1Var;
     }
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    @Override // sa4
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         if (i == 0) {
             a();
             b();
@@ -132,7 +132,7 @@ public final class dw1 extends FrameLayout implements ta4, ptb {
             ImageView imageView = new ImageView(getContext());
             this.c = imageView;
             imageView.setScaleType(ImageView.ScaleType.CENTER);
-            addView(this.c, tye.e(i2, i2, 17));
+            addView(this.c, sye.e(i2, i2, 17));
             a();
         }
         this.c.setImageResource(i);
@@ -182,32 +182,32 @@ public final class dw1 extends FrameLayout implements ta4, ptb {
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         gm0 gm0Var = this.r;
         if (gm0Var != null) {
             gm0Var.updateColors();
             invalidate();
         }
-        int v0 = xtb.v0(xtb.Nl, this.f);
+        int v0 = wtb.v0(wtb.Nl, this.f);
         if (this.c != null && v0 != this.n) {
             setIconColor(v0);
         }
         int M = ol.M(22.0f);
-        int p1 = xtb.p1(0.15f, v0);
+        int p1 = wtb.p1(0.15f, v0);
         if (getBackground() instanceof RippleDrawable) {
-            xtb.F1(getBackground(), p1, true);
+            wtb.F1(getBackground(), p1, true);
         } else {
             int M2 = ol.M(6.0f);
-            setBackground(xtb.W(M, p1, M2, M2, M2, M2));
+            setBackground(wtb.W(M, p1, M2, M2, M2, M2));
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    @Override // ta4
+    @Override // sa4
     public final void G(float f, int i) {
     }
 }

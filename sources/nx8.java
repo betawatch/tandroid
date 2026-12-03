@@ -1,130 +1,57 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.DataAutoDownloadActivity;
-import org.telegram.ui.DataSettingsActivity;
-import org.telegram.ui.NotificationsCustomSettingsActivity;
-import org.telegram.ui.PremiumPreviewFragment;
-import org.telegram.ui.ProxyListActivity;
-import org.telegram.ui.ThemeActivity;
+import org.telegram.messenger.Utilities;
+import org.telegram.tgnet.SerializedData;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class nx8 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e b;
+public final class nx8 {
+    public final String a;
+    public final Runnable b;
+    public final String c;
+    public final String[] d;
+    public final int e;
+    public final short f;
+    public int g;
+    public String h;
 
-    public /* synthetic */ nx8(e eVar, byte b) {
-        this.a = b;
-        this.b = eVar;
+    /* JADX WARN: Multi-variable type inference failed */
+    public nx8(int i, String str, String str2, String str3, String str4, int i2, Runnable runnable) {
+        this.f = i;
+        this.a = str;
+        this.c = str2;
+        this.b = runnable;
+        this.e = i2;
+        if (str3 != null) {
+            if (str4 != null) {
+                this.d = new String[]{str3, str4};
+            } else {
+                this.d = new String[]{str3};
+            }
+        }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        e eVar = this.b;
-        switch (b) {
-            case 0:
-                eVar.presentFragment(new x71());
-                break;
-            case 1:
-                eVar.presentFragment(new x71());
-                break;
-            case 2:
-                eVar.presentFragment(new za3());
-                break;
-            case 3:
-                eVar.presentFragment(new NotificationsCustomSettingsActivity(1, new ArrayList(), null, true));
-                break;
-            case 4:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 5:
-                eVar.presentFragment(new DataAutoDownloadActivity(0));
-                break;
-            case 6:
-                eVar.presentFragment(new DataAutoDownloadActivity(1));
-                break;
-            case 7:
-                eVar.presentFragment(new DataAutoDownloadActivity(2));
-                break;
-            case 8:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 9:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 10:
-                dq8 dq8Var = new dq8(eVar, 3, false);
-                dq8Var.A0();
-                eVar.showDialog(dq8Var);
-                break;
-            case 11:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 12:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 13:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 14:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 15:
-                eVar.presentFragment(new NotificationsCustomSettingsActivity(0, new ArrayList(), null, true));
-                break;
-            case 16:
-                eVar.presentFragment(new ProxyListActivity());
-                break;
-            case 17:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 18:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 19:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 20:
-                eVar.presentFragment(new DataSettingsActivity());
-                break;
-            case 21:
-                dq8 dq8Var2 = new dq8(eVar, 4, false);
-                dq8Var2.A0();
-                eVar.showDialog(dq8Var2);
-                break;
-            case 22:
-                eVar.presentFragment(new ywc());
-                break;
-            case 23:
-                ywc.N0(eVar.getContext(), eVar.getResourceProvider());
-                break;
-            case 24:
-                qj.q0(7, null, eVar);
-                break;
-            case 25:
-                qj.q0(8, null, eVar);
-                break;
-            case 26:
-                ThemeActivity themeActivity = new ThemeActivity(0);
-                themeActivity.V0 = true;
-                eVar.presentFragment(themeActivity);
-                break;
-            case 27:
-                dn9.o(1, eVar);
-                break;
-            case 28:
-                eVar.presentFragment(new PremiumPreviewFragment(0, "summarize_limit"));
-                break;
-            default:
-                if (b41.a(eVar)) {
-                    b41.b0(eVar).I(R.raw.contact_check, pf6.M0(2131742787, null), pf6.M0(2131742786, null)).j();
-                    break;
-                }
-                break;
-        }
+    public final boolean equals(Object obj) {
+        return (obj instanceof nx8) && this.f == ((nx8) obj).f;
+    }
+
+    public final String toString() {
+        SerializedData serializedData = new SerializedData();
+        serializedData.writeInt32(this.g);
+        serializedData.writeInt32(1);
+        serializedData.writeInt32(this.f);
+        return Utilities.f(serializedData.toByteArray());
+    }
+
+    public nx8(int i, String str, String str2, int i2, Runnable runnable) {
+        this(i, str, null, str2, null, i2, runnable);
+    }
+
+    public nx8(int i, String str, String str2, String str3, int i2, Runnable runnable) {
+        this(i, str, str2, str3, null, i2, runnable);
+    }
+
+    public nx8(int i, String str, int i2, Runnable runnable) {
+        this(i, str, null, null, null, i2, runnable);
     }
 }

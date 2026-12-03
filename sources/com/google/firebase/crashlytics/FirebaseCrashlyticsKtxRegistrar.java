@@ -3,10 +3,10 @@ package com.google.firebase.crashlytics;
 import com.google.firebase.components.ComponentRegistrar;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class FirebaseCrashlyticsKtxRegistrar implements ComponentRegistrar {
-    public static final gl4 Companion = new gl4();
+    public static final fl4 Companion = new fl4();
 
     @Override // com.google.firebase.components.ComponentRegistrar
     public List<vr2> getComponents() {

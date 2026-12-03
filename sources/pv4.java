@@ -1,485 +1,218 @@
 // default package
 
-import android.app.Application;
-import android.content.Intent;
-import android.os.IBinder;
-import android.os.RemoteException;
-import android.util.Log;
-import android.util.SparseArray;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import androidx.sharetarget.ShortcutInfoCompatSaverImpl;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.atomic.AtomicReference;
-import org.telegram.messenger.WearAuthListenerService;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.opengl.GLES20;
+import android.opengl.GLSurfaceView;
+import android.opengl.GLUtils;
+import android.opengl.Matrix;
+import javax.microedition.khronos.egl.EGLConfig;
+import javax.microedition.khronos.opengles.GL10;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class pv4 implements Runnable {
-    public final /* synthetic */ byte a;
-    public Object b;
-    public final Object c;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class pv4 implements GLSurfaceView.Renderer {
+    public final boolean D;
+    public final byte E;
+    public boolean F;
+    public float G;
+    public int a;
+    public int b;
+    public hp5 c;
+    public float l;
+    public final Context q;
+    public Bitmap r;
+    public float s;
+    public float t;
+    public float u;
+    public float v;
+    public boolean w;
+    public int x;
+    public int y;
+    public float d = 0.0f;
+    public float e = 0.0f;
+    public volatile float f = 0.0f;
+    public volatile float g = 0.0f;
+    public volatile float h = 1.0f;
+    public float i = 0.0f;
+    public volatile float j = 0.0f;
+    public float k = 0.0f;
+    public final float[] m = new float[16];
+    public final float[] n = new float[16];
+    public final float[] o = new float[16];
+    public final float[] p = new float[16];
+    public int z = wtb.Mk;
+    public int A = wtb.Nk;
+    public final int B = wtb.Wk;
+    public final int C = wtb.Xk;
 
-    public /* synthetic */ pv4(si0 si0Var, jv2 jv2Var, iv2 iv2Var) {
-        this.a = (byte) 17;
-        this.b = si0Var;
-        this.c = jv2Var;
-    }
-
-    private final void a() {
-        IBinder iBinder = (IBinder) this.c;
-        uif uifVar = (uif) this.b;
-        synchronized (uifVar) {
-            if (iBinder == null) {
-                uifVar.b("Null service connection");
-                return;
-            }
-            try {
-                uifVar.c = new qib(iBinder);
-                uifVar.a = (byte) 2;
-                ((ScheduledExecutorService) uifVar.f.c).execute(new bye(uifVar, (byte) 1));
-            } catch (RemoteException e) {
-                uifVar.b(e.getMessage());
-            }
+    /* JADX WARN: Multi-variable type inference failed */
+    public pv4(Context context, int i, int i2) {
+        this.l = 0.0f;
+        this.q = context;
+        this.D = i;
+        this.E = i2;
+        if (i2 == 2) {
+            this.l = 1.0f;
         }
+        b();
     }
 
-    private final void b() {
-        mmf mmfVar = (mmf) this.c;
-        uif uifVar = (uif) this.b;
-        int i = mmfVar.a;
-        synchronized (uifVar) {
-            SparseArray sparseArray = uifVar.e;
-            mmf mmfVar2 = (mmf) sparseArray.get(i);
-            if (mmfVar2 != null) {
-                StringBuilder sb = new StringBuilder(String.valueOf(i).length() + 20);
-                sb.append("Timing out request: ");
-                sb.append(i);
-                Log.w("MessengerIpcClient", sb.toString());
-                sparseArray.remove(i);
-                mmfVar2.c(new s40("Timed out waiting for response", null));
-                uifVar.d();
-            }
+    public static int a(int i, String str) {
+        int[] iArr = new int[1];
+        int glCreateShader = GLES20.glCreateShader(i);
+        if (glCreateShader == 0) {
+            return 0;
         }
+        GLES20.glShaderSource(glCreateShader, str);
+        GLES20.glCompileShader(glCreateShader);
+        GLES20.glGetShaderiv(glCreateShader, 35713, iArr, 0);
+        if (iArr[0] != 0) {
+            return glCreateShader;
+        }
+        throw new RuntimeException("Could not compile program: " + GLES20.glGetShaderInfoLog(glCreateShader) + " " + str);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0049, code lost:
-    
-        r1 = r1 | java.lang.Thread.interrupted();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x004b, code lost:
-    
-        ((java.lang.Runnable) r10.b).run();
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0073, code lost:
-    
-        r0 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0074, code lost:
-    
-        r10.b = null;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x0076, code lost:
-    
-        throw r0;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:21:0x0053, code lost:
-    
-        r3 = move-exception;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:22:0x0054, code lost:
-    
-        aea.f.log(java.util.logging.Level.SEVERE, "Exception while executing runnable " + ((java.lang.Runnable) r10.b), (java.lang.Throwable) r3);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:30:?, code lost:
-    
-        return;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void c() {
+    public final void b() {
+        int i = wtb.h5;
         boolean z = false;
-        boolean z2 = false;
-        while (true) {
-            try {
-                synchronized (((aea) this.c).b) {
-                    if (!z) {
-                        aea aeaVar = (aea) this.c;
-                        if (aeaVar.c != 4) {
-                            aeaVar.d++;
-                            aeaVar.c = 4;
-                            z = true;
-                        }
-                    }
-                    Runnable runnable = (Runnable) ((aea) this.c).b.poll();
-                    this.b = runnable;
-                    if (runnable == null) {
-                        ((aea) this.c).c = 1;
-                    }
+        this.w = lo2.h(wtb.w0(null, i, false)) < 0.5d;
+        this.x = lo2.f(this.l, wtb.w0(null, this.z, false), wtb.w0(null, this.B, false));
+        this.y = lo2.f(this.l, wtb.w0(null, this.A, false), wtb.w0(null, this.C, false));
+        if (this.D && lo2.h(wtb.w0(null, i, false)) < 0.5d) {
+            z = true;
+        }
+        this.F = z;
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onDrawFrame(GL10 gl10) {
+        GLES20.glClear(16640);
+        GLES20.glEnable(2929);
+        Matrix.setLookAtM(this.o, 0, 0.0f, this.E == 4 ? 40.0f : 0.0f, 100.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f);
+        Matrix.setIdentityM(this.p, 0);
+        Matrix.translateM(this.p, 0, 0.0f, this.e, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.i) - this.j, 1.0f, 0.0f, 0.0f);
+        Matrix.rotateM(this.p, 0, (-this.d) - this.f, 0.0f, 1.0f, 0.0f);
+        Matrix.multiplyMM(this.m, 0, this.o, 0, this.p, 0);
+        float[] fArr = this.m;
+        Matrix.multiplyMM(fArr, 0, this.n, 0, fArr, 0);
+        hp5 hp5Var = this.c;
+        if (hp5Var != null) {
+            hp5Var.b = (float) Math.toRadians(this.d + this.f);
+            this.c.c = (float) Math.toRadians(this.i + this.j);
+            this.c.d = (float) Math.toRadians(this.g);
+            this.c.e = this.h;
+            hp5 hp5Var2 = this.c;
+            hp5Var2.getClass();
+            hp5Var2.J = this.w;
+            hp5Var2.E = this.x;
+            hp5Var2.F = this.y;
+            float[] fArr2 = this.m;
+            float[] fArr3 = this.p;
+            int i = this.a;
+            int i2 = this.b;
+            float f = this.s;
+            float f2 = this.u;
+            float f3 = this.t;
+            float f4 = this.v;
+            float f5 = this.k;
+            float f6 = this.l;
+            float f7 = this.G;
+            if (hp5Var2.a != null) {
+                float min = Math.min(1.0f, (Math.max(0.0f, Math.min(f7, 0.1f)) / 0.22f) + hp5Var2.z);
+                hp5Var2.z = min;
+                rn3 rn3Var = hp5Var2.a;
+                rn3Var.B = hp5Var2.e;
+                rn3Var.C = (byte) 0;
+                rn3Var.c(i, i2, hp5Var2.b, hp5Var2.c, hp5Var2.d, f7, min * hp5Var2.A, f5, false);
+                return;
+            }
+            if (hp5Var2.Z != null) {
+                GLES20.glBindTexture(3553, hp5Var2.o);
+                GLUtils.texImage2D(3553, 0, hp5Var2.Z, 0);
+                hp5Var2.Z = null;
+            }
+            GLES20.glUniform1i(hp5Var2.l, 0);
+            GLES20.glUniform1f(hp5Var2.s, hp5Var2.x);
+            GLES20.glUniform1f(hp5Var2.t, hp5Var2.z);
+            GLES20.glUniform1f(hp5Var2.v, f5);
+            GLES20.glUniform1f(hp5Var2.w, f6);
+            GLES20.glUniformMatrix4fv(hp5Var2.g, 1, false, fArr2, 0);
+            GLES20.glUniformMatrix4fv(hp5Var2.h, 1, false, fArr3, 0);
+            GLES20.glUniform1f(hp5Var2.K, hp5Var2.B);
+            GLES20.glUniform1f(hp5Var2.L, hp5Var2.C);
+            GLES20.glUniform1f(hp5Var2.M, hp5Var2.D);
+            GLES20.glUniform1f(hp5Var2.P, hp5Var2.G);
+            GLES20.glUniform3f(hp5Var2.N, Color.red(hp5Var2.E) / 255.0f, Color.green(hp5Var2.E) / 255.0f, Color.blue(hp5Var2.E) / 255.0f);
+            GLES20.glUniform3f(hp5Var2.O, Color.red(hp5Var2.F) / 255.0f, Color.green(hp5Var2.F) / 255.0f, Color.blue(hp5Var2.F) / 255.0f);
+            GLES20.glUniform3f(hp5Var2.Q, Color.red(hp5Var2.H) / 255.0f, Color.green(hp5Var2.H) / 255.0f, Color.blue(hp5Var2.H) / 255.0f);
+            GLES20.glUniform3f(hp5Var2.R, Color.red(hp5Var2.I) / 255.0f, Color.green(hp5Var2.I) / 255.0f, Color.blue(hp5Var2.I) / 255.0f);
+            GLES20.glUniform2f(hp5Var2.S, i, i2);
+            GLES20.glUniform4f(hp5Var2.T, f, f2, f3, f4);
+            GLES20.glUniform1i(hp5Var2.W, hp5Var2.J ? 1 : 0);
+            float f8 = hp5Var2.d0 + f7;
+            hp5Var2.d0 = f8;
+            GLES20.glUniform1f(hp5Var2.X, f8);
+            for (int i3 = 0; i3 < hp5Var2.a0; i3++) {
+                int i4 = i3 * 3;
+                GLES20.glBindBuffer(34962, hp5Var2.c0[i4]);
+                GLES20.glVertexAttribPointer(hp5Var2.q, 2, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, hp5Var2.c0[i4 + 1]);
+                GLES20.glVertexAttribPointer(hp5Var2.r, 3, 5126, false, 0, 0);
+                GLES20.glBindBuffer(34962, hp5Var2.c0[i4 + 2]);
+                GLES20.glVertexAttribPointer(hp5Var2.p, 3, 5126, false, 0, 0);
+                GLES20.glUniform1i(hp5Var2.U, i3);
+                GLES20.glUniform1i(hp5Var2.V, hp5Var2.b0);
+                GLES20.glDrawArrays(4, 0, hp5Var2.y[i3] / 3);
+            }
+            float f9 = hp5Var2.z;
+            if (f9 < 1.0f) {
+                float f10 = f9 + 0.07272727f;
+                hp5Var2.z = f10;
+                if (f10 > 1.0f) {
+                    hp5Var2.z = 1.0f;
                 }
-                if (!z2) {
-                    return;
-                }
-                this.b = null;
-            } finally {
-                if (z2) {
-                    Thread.currentThread().interrupt();
-                }
+            }
+            float f11 = hp5Var2.x + 5.0E-4f;
+            hp5Var2.x = f11;
+            if (f11 > 1.0f) {
+                hp5Var2.x = f11 - 1.0f;
             }
         }
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        b67 b67Var;
-        boolean z;
-        byte b = 9;
-        Throwable th = null;
-        int i = 0;
-        switch (this.a) {
-            case 0:
-                ov4 ov4Var = (ov4) this.c;
-                vb6 vb6Var = (vb6) this.b;
-                if (vb6Var instanceof u2) {
-                    u2 u2Var = (u2) vb6Var;
-                    if (u2Var instanceof p2) {
-                        Object obj = u2Var.a;
-                        if (obj instanceof k2) {
-                            th = ((k2) obj).a;
-                        }
-                    }
-                    if (th != null) {
-                        ov4Var.k(th);
-                        return;
-                    }
-                }
-                try {
-                    ov4Var.onSuccess(eue.a(vb6Var));
-                    return;
-                } catch (ExecutionException e) {
-                    ov4Var.k(e.getCause());
-                    return;
-                } catch (Throwable th2) {
-                    ov4Var.k(th2);
-                    return;
-                }
-            case 1:
-                y8 y8Var = (y8) this.b;
-                b9 b9Var = (b9) this.c;
-                d67 d67Var = b9Var.c;
-                if (d67Var != null && (b67Var = d67Var.e) != null) {
-                    b67Var.Q1(d67Var);
-                }
-                View view = (View) b9Var.n;
-                if (view != null && view.getWindowToken() != null) {
-                    if (!y8Var.b()) {
-                        if (y8Var.e != null) {
-                            y8Var.d(0, 0, false, false);
-                        }
-                    }
-                    b9Var.J = y8Var;
-                }
-                b9Var.L = null;
-                return;
-            case 2:
-                ((Application) this.b).unregisterActivityLifecycleCallbacks((o9) this.c);
-                return;
-            case 3:
-                kk0 kk0Var = ((zj0) this.c).m0;
-                wzd wzdVar = kk0Var.c;
-                if (wzdVar == null) {
-                    wzdVar = new hk0();
-                    kk0Var.c = wzdVar;
-                }
-                wzdVar.c((ek0) this.b);
-                return;
-            case 4:
-                bw1 bw1Var = ((mu1) this.c).b;
-                if (this == bw1Var.b6) {
-                    bw1Var.ub((CharSequence) this.b, false);
-                    bw1Var.b6 = null;
-                    return;
-                }
-                return;
-            case 5:
-                tqb tqbVar = (tqb) this.b;
-                boolean z2 = tqbVar.d.h;
-                tqbVar.setChecked(!z2);
-                rh2 rh2Var = ((nh2) this.c).d;
-                TLRPC.TL_chatBannedRights tL_chatBannedRights = rh2Var.E;
-                tL_chatBannedRights.send_media = z2;
-                tL_chatBannedRights.send_gifs = z2;
-                tL_chatBannedRights.send_inline = z2;
-                tL_chatBannedRights.send_games = z2;
-                tL_chatBannedRights.send_photos = z2;
-                tL_chatBannedRights.send_videos = z2;
-                tL_chatBannedRights.send_stickers = z2;
-                tL_chatBannedRights.send_audios = z2;
-                tL_chatBannedRights.send_docs = z2;
-                tL_chatBannedRights.send_voices = z2;
-                tL_chatBannedRights.send_roundvideos = z2;
-                tL_chatBannedRights.embed_links = z2;
-                tL_chatBannedRights.send_polls = z2;
-                tL_chatBannedRights.send_reactions = z2;
-                ol.W3(rh2Var.c);
-                lh2 A0 = rh2Var.A0();
-                rh2Var.F0();
-                rh2Var.D0(A0);
-                return;
-            case 6:
-                yd3 yd3Var = (yd3) this.c;
-                ArrayList arrayList = (ArrayList) this.b;
-                int size = arrayList.size();
-                while (i < size) {
-                    Object obj2 = arrayList.get(i);
-                    i++;
-                    wd3 wd3Var = (wd3) obj2;
-                    yd3Var.B(wd3Var);
-                    yd3Var.x.add(wd3Var);
-                }
-                arrayList.clear();
-                yd3Var.v.remove(arrayList);
-                return;
-            case 7:
-                ((t31) this.b).j();
-                ((wx3) this.c).F = null;
-                return;
-            case 8:
-                ey5 ey5Var = (ey5) this.b;
-                pd9 pd9Var = ey5Var.e;
-                iy5 iy5Var = (iy5) this.c;
-                RecyclerView recyclerView = iy5Var.I;
-                if (recyclerView == null || !recyclerView.H || ey5Var.w || pd9Var.b() == -1) {
-                    return;
-                }
-                xc9 itemAnimator = iy5Var.I.getItemAnimator();
-                if (itemAnimator == null || !itemAnimator.k()) {
-                    ArrayList arrayList2 = iy5Var.G;
-                    int size2 = arrayList2.size();
-                    while (i < size2) {
-                        if (((ey5) arrayList2.get(i)).x) {
-                            i++;
-                        }
-                    }
-                    iy5Var.y.r(pd9Var);
-                    return;
-                }
-                iy5Var.I.post(this);
-                return;
-            case 9:
-                ArrayList arrayList3 = (ArrayList) this.b;
-                for (int i2 = 0; i2 < arrayList3.size(); i2++) {
-                    if (arrayList3.get(i2) != null && ((dg2) arrayList3.get(i2)).a != null) {
-                        ((dg2) arrayList3.get(i2)).a.m(0);
-                    }
-                }
-                ol.d3(new mr6(this, arrayList3, b));
-                return;
-            case 10:
-                ((rq4) this.b).accept(this.c);
-                return;
-            case 11:
-                try {
-                    c();
-                    return;
-                } catch (Error e2) {
-                    synchronized (((aea) this.c).b) {
-                        ((aea) this.c).c = 1;
-                        throw e2;
-                    }
-                }
-            case 12:
-                dj9 dj9Var = (dj9) this.c;
-                try {
-                    ((dj9) this.b).get();
-                    dj9Var.k(null);
-                    return;
-                } catch (Exception e3) {
-                    dj9Var.l(e3);
-                    return;
-                }
-            case 13:
-                ShortcutInfoCompatSaverImpl shortcutInfoCompatSaverImpl = (ShortcutInfoCompatSaverImpl) this.c;
-                shortcutInfoCompatSaverImpl.b.clear();
-                bt btVar = shortcutInfoCompatSaverImpl.c;
-                Iterator it = ((vs) btVar.values()).iterator();
-                while (it.hasNext()) {
-                    ((vb6) it.next()).cancel(false);
-                }
-                btVar.clear();
-                shortcutInfoCompatSaverImpl.h((dj9) this.b);
-                return;
-            case 14:
-                if (((dj9) this.b).a instanceof u3) {
-                    return;
-                }
-                try {
-                    ((Runnable) this.c).run();
-                    ((dj9) this.b).k(null);
-                    return;
-                } catch (Exception e4) {
-                    ((dj9) this.b).l(e4);
-                    return;
-                }
-            case 15:
-                yb6 yb6Var = (yb6) this.b;
-                xb6 xb6Var = (xb6) this.c;
-                wb6 wb6Var = yb6Var.b;
-                if (wb6Var != null) {
-                    xb6Var.R(wb6Var.a);
-                    return;
-                }
-                return;
-            case 16:
-                si0 si0Var = (si0) this.b;
-                ej0 ej0Var = (ej0) this.c;
-                aj0 aj0Var = (aj0) si0Var.f.c;
-                dj0 dj0Var = si0Var.f;
-                if (aj0Var != null) {
-                    ((aj0) dj0Var.c).m(ej0Var, null, null);
-                    return;
-                } else {
-                    hsd.h("BillingClient", "No valid listener is set in BroadcastManager");
-                    return;
-                }
-            case 17:
-                si0 si0Var2 = (si0) this.b;
-                jv2 jv2Var = (jv2) this.c;
-                ej0 ej0Var2 = avd.i;
-                si0Var2.y(24, 4, ej0Var2);
-                jv2Var.d(ej0Var2);
-                return;
-            case 18:
-                si0 si0Var3 = (si0) this.b;
-                r39 r39Var = (r39) this.c;
-                ej0 ej0Var3 = avd.i;
-                si0Var3.y(24, 9, ej0Var3);
-                dqd dqdVar = pqd.b;
-                r39Var.a(ej0Var3, xsd.e);
-                return;
-            case 19:
-                ((bod) this.b).V((a07) this.c);
-                return;
-            case 20:
-                lqd lqdVar = ((eqd) this.b).c;
-                lgd lgdVar = (lgd) this.c;
-                ji6 ji6Var = lqd.H;
-                String str = lgdVar.a;
-                if (qe1.d(str, lqdVar.v)) {
-                    z = false;
-                } else {
-                    lqdVar.v = str;
-                    z = true;
-                }
-                lqd.H.b("hasChanged=%b, mFirstApplicationStatusUpdate=%b", Boolean.valueOf(z), Boolean.valueOf(lqdVar.o));
-                ctf ctfVar = lqdVar.E;
-                if (ctfVar != null && (z || lqdVar.o)) {
-                    ctfVar.d();
-                }
-                lqdVar.o = false;
-                return;
-            case 21:
-                a();
-                return;
-            case 22:
-                b();
-                return;
-            case 23:
-                WearAuthListenerService wearAuthListenerService = ((pgd) this.c).c;
-                qge qgeVar = (qge) this.b;
-                String str2 = qgeVar.b;
-                String str3 = qgeVar.d;
-                byte[] bArr = qgeVar.c;
-                if ("/tg-wear-auth/offer".equals(str2)) {
-                    try {
-                        Intent intent = new Intent(wearAuthListenerService, (Class<?>) LaunchActivity.class);
-                        intent.addFlags(268566528);
-                        wearAuthListenerService.startActivity(intent);
-                    } catch (Exception e5) {
-                        ve4.e("wear-auth: failed to pop LaunchActivity", e5);
-                    }
-                }
-                ol.d3(new lyc(bArr, str2, str3));
-                return;
-            case 24:
-                qk4 qk4Var = (qk4) this.b;
-                AtomicReference atomicReference = (AtomicReference) qk4Var.d;
-                v2f.k(((Thread) atomicReference.getAndSet(Thread.currentThread())) == null);
-                try {
-                    ((Runnable) this.c).run();
-                    atomicReference.set(null);
-                    qk4Var.N();
-                    return;
-                } catch (Throwable th3) {
-                    try {
-                        atomicReference.set(null);
-                        qk4Var.N();
-                    } catch (Throwable th4) {
-                        th3.addSuppressed(th4);
-                    }
-                    throw th3;
-                }
-            default:
-                god godVar = (god) this.b;
-                WearAuthListenerService wearAuthListenerService2 = ((pgd) this.c).c;
-                godVar.b(wearAuthListenerService2);
-                godVar.b(wearAuthListenerService2.n);
-                return;
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceChanged(GL10 gl10, int i, int i2) {
+        this.a = i;
+        this.b = i2;
+        GLES20.glViewport(0, 0, i, i2);
+        Matrix.perspectiveM(this.n, 0, this.E == 4 ? 12.0f : 53.13f, i / i2, 1.0f, 200.0f);
+    }
+
+    @Override // android.opengl.GLSurfaceView.Renderer
+    public final void onSurfaceCreated(GL10 gl10, EGLConfig eGLConfig) {
+        GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
+        hp5 hp5Var = this.c;
+        if (hp5Var != null) {
+            rn3 rn3Var = hp5Var.a;
+            if (rn3Var != null) {
+                rn3Var.b();
+                hp5Var.a = null;
+            } else {
+                GLES20.glDeleteProgram(hp5Var.f);
+            }
         }
-    }
-
-    public final String toString() {
-        byte b = this.a;
-        Object obj = this.c;
-        switch (b) {
-            case 0:
-                no3 no3Var = new no3(pv4.class.getSimpleName(), (byte) 23);
-                tp4 tp4Var = new tp4((byte) 12);
-                ((tp4) no3Var.d).c = tp4Var;
-                no3Var.d = tp4Var;
-                tp4Var.b = (ov4) obj;
-                return no3Var.toString();
-            case 11:
-                Runnable runnable = (Runnable) this.b;
-                if (runnable != null) {
-                    return "SequentialExecutorWorker{running=" + runnable + "}";
-                }
-                StringBuilder sb = new StringBuilder("SequentialExecutorWorker{state=");
-                int i = ((aea) obj).c;
-                sb.append(i != 1 ? i != 2 ? i != 3 ? i != 4 ? "null" : "RUNNING" : "QUEUED" : "QUEUING" : "IDLE");
-                sb.append("}");
-                return sb.toString();
-            default:
-                return super.toString();
+        hp5 hp5Var2 = new hp5(this.q, this.E);
+        this.c = hp5Var2;
+        Bitmap bitmap = this.r;
+        if (bitmap != null && hp5Var2.a == null) {
+            hp5Var2.Z = bitmap;
         }
-    }
-
-    public /* synthetic */ pv4(Object obj, Object obj2, byte b) {
-        this.a = b;
-        this.b = obj;
-        this.c = obj2;
-    }
-
-    public /* synthetic */ pv4(Object obj, Object obj2, boolean z, byte b) {
-        this.a = b;
-        this.c = obj;
-        this.b = obj2;
-    }
-
-    public pv4(aea aeaVar) {
-        this.a = (byte) 11;
-        this.c = aeaVar;
-    }
-
-    public pv4(iy5 iy5Var, ey5 ey5Var, int i) {
-        this.a = (byte) 8;
-        this.c = iy5Var;
-        this.b = ey5Var;
+        if (this.F) {
+            hp5Var2.B = 1.0f;
+            hp5Var2.C = 0.2f;
+        }
     }
 }

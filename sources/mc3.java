@@ -1,30 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class mc3 {
     public final m41 a;
-    public final fh9 b;
+    public final eh9 b;
     public final uh0 c;
     public final i83 d;
     public final long e;
     public final long f;
 
-    public mc3(long j, fh9 fh9Var, uh0 uh0Var, m41 m41Var, long j2, i83 i83Var) {
+    public mc3(long j, eh9 eh9Var, uh0 uh0Var, m41 m41Var, long j2, i83 i83Var) {
         this.e = j;
-        this.b = fh9Var;
+        this.b = eh9Var;
         this.c = uh0Var;
         this.f = j2;
         this.a = m41Var;
         this.d = i83Var;
     }
 
-    public final mc3 a(long j, fh9 fh9Var) {
+    public final mc3 a(long j, eh9 eh9Var) {
         long w;
         i83 b = this.b.b();
-        i83 b2 = fh9Var.b();
+        i83 b2 = eh9Var.b();
         if (b == null || b2 == null || !b.H() || b.W(j) == 0 || b2.W(j) == 0) {
-            return new mc3(j, fh9Var, this.c, this.a, this.f, b2);
+            return new mc3(j, eh9Var, this.c, this.a, this.f, b2);
         }
         long W = b.W(j);
         long Q = b.Q();
@@ -43,7 +43,7 @@ public final class mc3 {
             }
             w = f2 < f ? j4 - (b2.w(f, j) - Q) : (b.w(f2, j) - Q2) + j4;
         }
-        return new mc3(j, fh9Var, this.c, this.a, w, b2);
+        return new mc3(j, eh9Var, this.c, this.a, w, b2);
     }
 
     public final long b(long j) {

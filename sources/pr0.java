@@ -12,7 +12,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class pr0 extends Drawable implements yy {
     public final Paint a;
@@ -41,23 +41,23 @@ public final class pr0 extends Drawable implements yy {
         paint2.setColor(-1);
         Drawable mutate = context.getResources().getDrawable(R.drawable.filled_location).mutate();
         this.f = mutate;
-        int w0 = xtb.w0(null, xtb.L5, false);
+        int w0 = wtb.w0(null, wtb.L5, false);
         this.h = w0;
         mutate.setColorFilter(new PorterDuffColorFilter(w0, PorterDuff.Mode.SRC_IN));
-        oc0 oc0Var = new oc0((stb) null);
+        oc0 oc0Var = new oc0((rtb) null);
         oc0Var.q(user);
         imageReceiver.U(user, oc0Var, null);
         imageReceiver.q0(ol.M(25.0f));
-        oc0 oc0Var2 = new oc0((stb) null);
+        oc0 oc0Var2 = new oc0((rtb) null);
         oc0Var2.q(user2);
         imageReceiver2.U(user2, oc0Var2, null);
         imageReceiver2.q0(ol.M(25.0f));
     }
 
     @Override // yy
-    public final void a(o79 o79Var) {
-        this.e.p0(o79Var);
-        this.d.p0(o79Var);
+    public final void a(n79 n79Var) {
+        this.e.p0(n79Var);
+        this.d.p0(n79Var);
     }
 
     @Override // yy
@@ -75,8 +75,8 @@ public final class pr0 extends Drawable implements yy {
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
         Rect bounds = getBounds();
-        int i = xtb.L5;
-        int w0 = xtb.w0(null, i, false);
+        int i = wtb.L5;
+        int w0 = wtb.w0(null, i, false);
         Paint paint = this.b;
         paint.setColor(w0);
         float M = ol.M(136.0f) / 2.0f;
@@ -90,7 +90,7 @@ public final class pr0 extends Drawable implements yy {
         float M4 = ol.M(16.0f) + bounds.centerY();
         canvas.drawCircle(centerX, M4, ol.M(14.0f), paint);
         canvas.drawCircle(centerX, M4, ol.M(12.0f), this.c);
-        int w02 = xtb.w0(null, i, false);
+        int w02 = wtb.w0(null, i, false);
         int i2 = this.h;
         Drawable drawable = this.f;
         if (w02 != i2) {

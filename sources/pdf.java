@@ -1,57 +1,39 @@
 // default package
 
-import java.math.RoundingMode;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class pdf {
-    public static int a(int i, int i2) {
-        RoundingMode roundingMode = RoundingMode.CEILING;
-        roundingMode.getClass();
+public final class pdf extends cqf {
+    private static final gqf zzb = new rnd();
+    private static final pdf zzd;
+    private int zze;
+    private String zzf = "";
+    private String zzg = "";
+    private fqf zzh = dqf.d;
+
+    static {
+        pdf pdfVar = new pdf();
+        zzd = pdfVar;
+        cqf.e(pdf.class, pdfVar);
+    }
+
+    @Override // cqf
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
         if (i2 == 0) {
-            throw new ArithmeticException("/ by zero");
+            return (byte) 1;
         }
-        int i3 = i / i2;
-        int i4 = i - (i2 * i3);
-        if (i4 == 0) {
-            return i3;
+        if (i2 == 2) {
+            return new zrf(zzd, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0001\u0000\u0001ဈ\u0000\u0002ဈ\u0001\u0003ࠞ", new Object[]{"zze", "zzf", "zzg", "zzh", qaf.E});
         }
-        int i5 = ((i ^ i2) >> 31) | 1;
-        switch (bje.a[roundingMode.ordinal()]) {
-            case 1:
-                throw new ArithmeticException("mode was UNNECESSARY, but rounding was necessary");
-            case 2:
-                return i3;
-            case 3:
-                if (i5 >= 0) {
-                    return i3;
-                }
-                break;
-            case 4:
-                break;
-            case 5:
-                if (i5 <= 0) {
-                    return i3;
-                }
-                break;
-            case 6:
-            case 7:
-            case 8:
-                int abs = Math.abs(i4);
-                int abs2 = abs - (Math.abs(i2) - abs);
-                if (abs2 == 0) {
-                    RoundingMode roundingMode2 = RoundingMode.HALF_UP;
-                    RoundingMode roundingMode3 = RoundingMode.HALF_EVEN;
-                    return i3;
-                }
-                if (abs2 <= 0) {
-                    return i3;
-                }
-                break;
-            default:
-                v95.g();
-                return 0;
+        if (i2 == 3) {
+            return new pdf();
         }
-        return i3 + i5;
+        if (i2 == 4) {
+            return new cke(zzd);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzd;
     }
 }

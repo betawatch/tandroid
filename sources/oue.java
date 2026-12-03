@@ -1,59 +1,22 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class oue extends hgd {
-    public zbe b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public abstract class oue {
+    public abstract void b();
 
-    @Override // hgd
-    public final void T(moe moeVar) {
-        String str;
-        int i = moeVar.a;
-        switch (i) {
-            case 4000:
-                str = "TARGET_NODE_NOT_CONNECTED";
-                break;
-            case 4001:
-                str = "DUPLICATE_LISTENER";
-                break;
-            case 4002:
-                str = "UNKNOWN_LISTENER";
-                break;
-            case 4003:
-                str = "DATA_ITEM_TOO_LARGE";
-                break;
-            case 4004:
-                str = "INVALID_TARGET_NODE";
-                break;
-            case 4005:
-                str = "ASSET_UNAVAILABLE";
-                break;
-            case 4006:
-                str = "DUPLICATE_CAPABILITY";
-                break;
-            case 4007:
-                str = "UNKNOWN_CAPABILITY";
-                break;
-            case 4008:
-                str = "WIFI_CREDENTIAL_SYNC_NO_CREDENTIAL_FETCHED";
-                break;
-            case 4009:
-                str = "UNSUPPORTED_BY_TARGET";
-                break;
-            case 4010:
-                str = "ACCOUNT_KEY_CREATION_FAILED";
-                break;
-            default:
-                str = i4e.a(i);
-                break;
-        }
-        vde vdeVar = new vde(new Status(i, str, null, null), moeVar.b);
-        zbe zbeVar = this.b;
-        if (zbeVar != null) {
-            zbeVar.a(vdeVar);
-            this.b = null;
-        }
+    public abstract void c(Canvas canvas);
+
+    public boolean d() {
+        return false;
+    }
+
+    public abstract void e(float f);
+
+    public void a(Rect rect, RectF rectF) {
     }
 }

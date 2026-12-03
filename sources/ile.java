@@ -1,17 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ile {
-    public static final uy2 a(jz2 jz2Var) {
-        if (jz2Var.get(kj5.c) == null) {
-            jz2Var = jz2Var.plus(new dz5());
-        }
-        return new uy2(jz2Var);
+public final class ile implements wv7 {
+    public static final ile a = new ile();
+
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)), 3)), 4)), 5)));
     }
 
-    public static final Object b(av4 av4Var, wy2 wy2Var) {
-        tz9 tz9Var = new tz9(wy2Var, wy2Var.getContext());
-        return w8f.a(tz9Var, tz9Var, av4Var);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class e53 extends c4 {
-    public static final Parcelable.Creator<e53> CREATOR = new vkd((byte) 0);
+    public static final Parcelable.Creator<e53> CREATOR = new ukd((byte) 0);
     public final String a;
     public final String b;
 
@@ -24,7 +24,7 @@ public final class e53 extends c4 {
             return false;
         }
         e53 e53Var = (e53) obj;
-        return q1f.a(this.a, e53Var.a) && q1f.a(this.b, e53Var.b);
+        return p1f.a(this.a, e53Var.a) && p1f.a(this.b, e53Var.b);
     }
 
     public final int hashCode() {
@@ -33,9 +33,9 @@ public final class e53 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 1, this.a);
-        w4f.l(parcel, 2, this.b);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 1, this.a);
+        v4f.l(parcel, 2, this.b);
+        v4f.s(parcel, r);
     }
 }

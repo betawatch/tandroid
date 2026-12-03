@@ -7,7 +7,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pt0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -40,32 +40,32 @@ public final /* synthetic */ class pt0 implements RequestDelegate {
                 ol.d3(new hg2((qg2) obj3, tLObject, this.b, this.c, (String) obj2, (rc) obj));
                 break;
             case 2:
-                s47 s47Var = (s47) obj3;
-                s47Var.getClass();
-                ol.d3(new qt0(s47Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (u47) obj));
+                r47 r47Var = (r47) obj3;
+                r47Var.getClass();
+                ol.d3(new qt0(r47Var, tL_error, tLObject, (TLRPC.TL_chatInviteImporter) obj2, this.c, this.b, (t47) obj));
                 break;
             case 3:
-                zg7 zg7Var = (zg7) obj3;
-                am6 am6Var = (am6) obj2;
-                vg7 vg7Var = (vg7) obj;
+                yg7 yg7Var = (yg7) obj3;
+                zl6 zl6Var = (zl6) obj2;
+                ug7 ug7Var = (ug7) obj;
                 TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers = null;
                 if (tLObject != null) {
                     TLRPC.TL_channels_sendAsPeers tL_channels_sendAsPeers2 = (TLRPC.TL_channels_sendAsPeers) tLObject;
                     if (!tL_channels_sendAsPeers2.peers.isEmpty()) {
-                        ol.d3(new wc7(zg7Var, tL_channels_sendAsPeers2, (byte) 3));
+                        ol.d3(new vc7(yg7Var, tL_channels_sendAsPeers2, (byte) 3));
                         tL_channels_sendAsPeers = tL_channels_sendAsPeers2;
                     }
                 }
-                ol.d3(new st0((Object) zg7Var, (Object) tL_channels_sendAsPeers, (Object) am6Var, this.b, (Object) vg7Var, this.c, (byte) 4));
+                ol.d3(new st0((Object) yg7Var, (Object) tL_channels_sendAsPeers, (Object) zl6Var, this.b, (Object) ug7Var, this.c, (byte) 4));
                 break;
             case 4:
-                ol.d3(new st0((xbb) obj3, tL_error, this.c, this.b, (qic) obj2, (stb) obj));
+                ol.d3(new st0((wbb) obj3, tL_error, this.c, this.b, (pic) obj2, (rtb) obj));
                 break;
             case 5:
-                ol.d3(new st0((q4c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (k40) obj));
+                ol.d3(new st0((p4c) obj3, tLObject, this.c, this.b, (HashSet) obj2, (k40) obj));
                 break;
             default:
-                ol.d3(new qt0((zac) obj3, (vac) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
+                ol.d3(new qt0((yac) obj3, (uac) obj2, tLObject, this.c, tL_error, this.b, (HashSet) obj));
                 break;
         }
     }
@@ -88,12 +88,12 @@ public final /* synthetic */ class pt0 implements RequestDelegate {
         this.f = rcVar;
     }
 
-    public /* synthetic */ pt0(zg7 zg7Var, am6 am6Var, long j, vg7 vg7Var, boolean z) {
+    public /* synthetic */ pt0(yg7 yg7Var, zl6 zl6Var, long j, ug7 ug7Var, boolean z) {
         this.a = (byte) 3;
-        this.d = zg7Var;
-        this.e = am6Var;
+        this.d = yg7Var;
+        this.e = zl6Var;
         this.b = j;
-        this.f = vg7Var;
+        this.f = ug7Var;
         this.c = z;
     }
 

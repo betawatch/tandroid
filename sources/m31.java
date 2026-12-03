@@ -10,7 +10,7 @@ import android.text.TextPaint;
 import android.view.View;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public class m31 extends View {
     public final Paint a;
@@ -26,7 +26,7 @@ public class m31 extends View {
     public long w;
     public final RectF x;
 
-    public m31(Context context, stb stbVar) {
+    public m31(Context context, rtb rtbVar) {
         super(context);
         this.r = 1.0f;
         this.x = new RectF();
@@ -39,7 +39,7 @@ public class m31 extends View {
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(ol.M(2.0f));
         paint.setStrokeCap(Paint.Cap.ROUND);
-        setColor(xtb.v0(xtb.yj, stbVar));
+        setColor(wtb.v0(wtb.yj, rtbVar));
     }
 
     @Override // android.view.View
@@ -94,7 +94,7 @@ public class m31 extends View {
                 textPaint.setAlpha((int) (alpha * f4));
             }
             canvas.save();
-            canvas.translate(rectF.centerX() - (this.e / 2.0f), ny6.B(1.0f, this.r, ol.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - ol.M(0.5f));
+            canvas.translate(rectF.centerX() - (this.e / 2.0f), my6.B(1.0f, this.r, ol.M(10.0f), rectF.centerY() - (this.f.getHeight() / 2.0f)) - ol.M(0.5f));
             this.f.draw(canvas);
             if (this.r != 1.0f) {
                 textPaint.setAlpha(alpha);

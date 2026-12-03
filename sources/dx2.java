@@ -29,7 +29,7 @@ import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.ExternalActionActivity;
 import org.webrtc.EglRenderer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class dx2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -108,8 +108,8 @@ public final /* synthetic */ class dx2 implements Runnable {
                     i = 1;
                     ix2Var.getMessagesStorage().m2(arrayList, true);
                 }
-                es7 notificationCenter = ix2Var.getNotificationCenter();
-                int i6 = zg7.s5;
+                ds7 notificationCenter = ix2Var.getNotificationCenter();
+                int i6 = yg7.s5;
                 Object[] objArr = new Object[i];
                 objArr[0] = 4;
                 notificationCenter.k(2, objArr);
@@ -121,7 +121,7 @@ public final /* synthetic */ class dx2 implements Runnable {
                 u03 u03Var = (u03) zd1Var.f;
                 u03Var.getClass();
                 try {
-                    ((qk4) u03Var.d.d).H(str2, str3);
+                    ((pk4) u03Var.d.d).H(str2, str3);
                     return;
                 } catch (IllegalArgumentException e) {
                     Context context = u03Var.a;
@@ -132,11 +132,11 @@ public final /* synthetic */ class dx2 implements Runnable {
                     return;
                 }
             case 2:
-                grb grbVar = (grb) this.b;
+                frb frbVar = (frb) this.b;
                 CharSequence charSequence = (CharSequence) this.c;
-                stb stbVar = (stb) this.d;
-                grbVar.setText(charSequence);
-                vub.X(grbVar.getTextView(), xtb.B6, stbVar);
+                rtb rtbVar = (rtb) this.d;
+                frbVar.setText(charSequence);
+                uub.X(frbVar.getTextView(), wtb.B6, rtbVar);
                 return;
             case 3:
                 rl3 rl3Var = (rl3) this.b;
@@ -160,24 +160,24 @@ public final /* synthetic */ class dx2 implements Runnable {
             case 5:
                 il3 il3Var = (il3) this.b;
                 boolean[] zArr = (boolean[]) this.c;
-                fg7 fg7Var = (fg7) this.d;
+                eg7 eg7Var = (eg7) this.d;
                 boolean z2 = zArr[0];
                 rl3 rl3Var3 = il3Var.b;
                 if (z2) {
-                    rl3Var3.presentFragment(new dh4(fg7Var, null));
+                    rl3Var3.presentFragment(new ch4(eg7Var, null));
                     return;
                 } else {
-                    th4.V0(rl3Var3, fg7Var, null);
+                    sh4.V0(rl3Var3, eg7Var, null);
                     return;
                 }
             case 6:
                 im3 im3Var = (im3) this.b;
-                pj7 pj7Var = (pj7) this.c;
+                oj7 oj7Var = (oj7) this.c;
                 hm3 hm3Var = (hm3) this.d;
                 ArrayList arrayList3 = new ArrayList();
                 ArrayList arrayList4 = new ArrayList();
                 try {
-                    SQLiteCursor queryFinalized = pj7Var.b.queryFinalized("SELECT uid, time, offset FROM popular_bots ORDER BY pos", new Object[0]);
+                    SQLiteCursor queryFinalized = oj7Var.b.queryFinalized("SELECT uid, time, offset FROM popular_bots ORDER BY pos", new Object[0]);
                     str = null;
                     while (queryFinalized.next()) {
                         try {
@@ -191,11 +191,11 @@ public final /* synthetic */ class dx2 implements Runnable {
                                     sQLiteCursor = queryFinalized;
                                     z = true;
                                     try {
-                                        ve4.g(e, z);
+                                        ue4.g(e, z);
                                         if (sQLiteCursor != null) {
                                             sQLiteCursor.dispose();
                                         }
-                                        ol.d3(new he7((Object) im3Var, (Object) arrayList3, j, (Object) str, (Object) hm3Var, (byte) 6));
+                                        ol.d3(new ge7((Object) im3Var, (Object) arrayList3, j, (Object) str, (Object) hm3Var, (byte) 6));
                                         return;
                                     } catch (Throwable th) {
                                         th = th;
@@ -219,7 +219,7 @@ public final /* synthetic */ class dx2 implements Runnable {
                         }
                     }
                     queryFinalized.dispose();
-                    ArrayList k0 = pj7Var.k0(arrayList4);
+                    ArrayList k0 = oj7Var.k0(arrayList4);
                     int size2 = arrayList4.size();
                     int i7 = 0;
                     while (i7 < size2) {
@@ -262,14 +262,14 @@ public final /* synthetic */ class dx2 implements Runnable {
                     th = th3;
                     sQLiteCursor = null;
                 }
-                ol.d3(new he7((Object) im3Var, (Object) arrayList3, j, (Object) str, (Object) hm3Var, (byte) 6));
+                ol.d3(new ge7((Object) im3Var, (Object) arrayList3, j, (Object) str, (Object) hm3Var, (byte) 6));
                 return;
             case 7:
                 qn3 qn3Var = (qn3) this.b;
                 HashSet hashSet = (HashSet) this.c;
                 gn3 gn3Var = (gn3) this.d;
                 int i10 = qn3Var.t0;
-                zg7 s1 = zg7.s1(i10);
+                yg7 s1 = yg7.s1(i10);
                 Iterator it = hashSet.iterator();
                 while (it.hasNext()) {
                     Pair pair = (Pair) it.next();
@@ -277,7 +277,7 @@ public final /* synthetic */ class dx2 implements Runnable {
                     Long l = (Long) pair.second;
                     long longValue2 = l.longValue();
                     ConcurrentHashMap concurrentHashMap = booleanValue ? s1.Q : s1.P;
-                    pj7 a0 = pj7.a0(i10);
+                    oj7 a0 = oj7.a0(i10);
                     try {
                         sQLiteDatabase = a0.b;
                     } catch (Exception e5) {
@@ -334,7 +334,7 @@ public final /* synthetic */ class dx2 implements Runnable {
                 ol.d3(gn3Var);
                 return;
             case 8:
-                ((on3) this.b).a((am6) this.d, (ArrayList) this.c);
+                ((on3) this.b).a((zl6) this.d, (ArrayList) this.c);
                 return;
             case 9:
                 ao3 ao3Var = (ao3) this.b;
@@ -402,7 +402,7 @@ public final /* synthetic */ class dx2 implements Runnable {
                 ((EglRenderer) this.b).lambda$removeRenderListener$3((CountDownLatch) this.c, (EglRenderer.RenderListener) this.d);
                 return;
             case 18:
-                ((wx3) this.b).o((TLRPC.TL_messages_stickerSet) ((TLObject) this.c), (t87) this.d);
+                ((wx3) this.b).o((TLRPC.TL_messages_stickerSet) ((TLObject) this.c), (s87) this.d);
                 return;
             case 19:
                 qy3 qy3Var = (qy3) this.b;
@@ -437,24 +437,24 @@ public final /* synthetic */ class dx2 implements Runnable {
                 return;
             case 20:
                 f43 f43Var = (f43) this.b;
-                wqe wqeVar = (wqe) this.c;
+                vqe vqeVar = (vqe) this.c;
                 ThreadPoolExecutor threadPoolExecutor = (ThreadPoolExecutor) this.d;
                 try {
-                    pq4 a = voe.a(f43Var.a);
+                    oq4 a = uoe.a(f43Var.a);
                     if (a == null) {
                         throw new RuntimeException("EmojiCompat font provider not available on this device.");
                     }
-                    oq4 oq4Var = (oq4) a.a;
-                    synchronized (oq4Var.c) {
+                    nq4 nq4Var = (nq4) a.a;
+                    synchronized (nq4Var.c) {
                         try {
-                            oq4Var.e = threadPoolExecutor;
+                            nq4Var.e = threadPoolExecutor;
                         } finally {
                         }
                     }
-                    a.a.b(new lz3(wqeVar, threadPoolExecutor));
+                    a.a.b(new lz3(vqeVar, threadPoolExecutor));
                     return;
                 } catch (Throwable th6) {
-                    wqeVar.a(th6);
+                    vqeVar.a(th6);
                     threadPoolExecutor.shutdown();
                     return;
                 }
@@ -476,7 +476,7 @@ public final /* synthetic */ class dx2 implements Runnable {
                 try {
                     pdVar.dismiss();
                     if ("APP_VERSION_OUTDATED".equals(tL_error.text)) {
-                        pd u0 = qj.u0(externalActionActivity, pf6.M0(2131743461, null), true);
+                        pd u0 = qj.u0(externalActionActivity, of6.M0(2131743461, null), true);
                         if (u0 != null) {
                             u0.setOnDismissListener(new of(externalActionActivity, tL_error, (byte) 9));
                         } else {
@@ -492,24 +492,24 @@ public final /* synthetic */ class dx2 implements Runnable {
                     }
                     return;
                 } catch (Exception e7) {
-                    ve4.g(e7, true);
+                    ue4.g(e7, true);
                     return;
                 }
             case 23:
-                pj7 pj7Var2 = (pj7) this.b;
+                oj7 oj7Var2 = (oj7) this.b;
                 ArrayList arrayList12 = (ArrayList) this.c;
-                qac qacVar = (qac) this.d;
+                pac pacVar = (pac) this.d;
                 ArrayList arrayList13 = new ArrayList();
                 try {
                     try {
-                        SQLiteDatabase sQLiteDatabase2 = pj7Var2.b;
+                        SQLiteDatabase sQLiteDatabase2 = oj7Var2.b;
                         ArrayList arrayList14 = new ArrayList();
                         int size4 = arrayList12.size();
                         int i12 = 0;
                         while (i12 < size4) {
                             Object obj4 = arrayList12.get(i12);
                             i12++;
-                            arrayList14.add(Long.valueOf(((qa4) obj4).b));
+                            arrayList14.add(Long.valueOf(((pa4) obj4).b));
                             arrayList13.add(null);
                         }
                         sQLiteCursor4 = sQLiteDatabase2.queryFinalized("SELECT data FROM fact_checks WHERE hash IN (" + TextUtils.join(", ", arrayList14) + ")", new Object[0]);
@@ -520,7 +520,7 @@ public final /* synthetic */ class dx2 implements Runnable {
                                 if (TLdeserialize != null) {
                                     int i13 = -1;
                                     while (i4 < arrayList12.size()) {
-                                        if (TLdeserialize.hash == ((qa4) arrayList12.get(i4)).b) {
+                                        if (TLdeserialize.hash == ((pa4) arrayList12.get(i4)).b) {
                                             i13 = i4;
                                         }
                                         i4++;
@@ -533,12 +533,12 @@ public final /* synthetic */ class dx2 implements Runnable {
                         }
                         sQLiteCursor4.dispose();
                     } catch (Exception e8) {
-                        ve4.g(e8, true);
+                        ue4.g(e8, true);
                         if (sQLiteCursor4 != null) {
                             sQLiteCursor4.dispose();
                         }
                     }
-                    ol.d3(new c24(qacVar, arrayList13, (byte) 10));
+                    ol.d3(new c24(pacVar, arrayList13, (byte) 10));
                     return;
                 } catch (Throwable th7) {
                     if (sQLiteCursor4 != null) {
@@ -547,69 +547,69 @@ public final /* synthetic */ class dx2 implements Runnable {
                     throw th7;
                 }
             case 24:
-                zd4 zd4Var = (zd4) this.b;
+                yd4 yd4Var = (yd4) this.b;
                 int[] iArr = (int[]) this.c;
-                qd4 qd4Var = (qd4) this.d;
-                zd4Var.l = null;
-                zd4Var.k = true;
+                pd4 pd4Var = (pd4) this.d;
+                yd4Var.l = null;
+                yd4Var.k = true;
                 int i14 = iArr[0] - 1;
                 iArr[0] = i14;
                 if (i14 == 0) {
-                    qd4Var.run();
+                    pd4Var.run();
                     return;
                 }
                 return;
             case 25:
-                ae4 ae4Var = (ae4) this.b;
+                zd4 zd4Var = (zd4) this.b;
                 File[] fileArr = (File[]) this.c;
                 CountDownLatch countDownLatch = (CountDownLatch) this.d;
-                if (ae4Var.Y != 3 || ae4Var.z) {
-                    fileArr[0] = ae4Var.J0;
+                if (zd4Var.Y != 3 || zd4Var.z) {
+                    fileArr[0] = zd4Var.J0;
                 } else {
-                    fileArr[0] = ae4Var.L0;
+                    fileArr[0] = zd4Var.L0;
                 }
                 countDownLatch.countDown();
                 return;
             case 26:
-                qe4 qe4Var = (qe4) this.b;
+                pe4 pe4Var = (pe4) this.b;
                 TLRPC.Document document = (TLRPC.Document) this.c;
                 Object obj5 = this.d;
                 if (document == null) {
-                    ConcurrentHashMap concurrentHashMap2 = ag4.I;
+                    ConcurrentHashMap concurrentHashMap2 = zf4.I;
                 } else {
-                    Integer num = (Integer) ag4.J.get(Long.valueOf(document.id));
+                    Integer num = (Integer) zf4.J.get(Long.valueOf(document.id));
                     if (num != null) {
                         b2 = num.intValue();
                     }
                 }
-                qe4Var.a0(document, null, null, null, null, obj5, null, 0L, b2, qe4.N, 0L, false, 0);
+                pe4Var.a0(document, null, null, null, null, obj5, null, 0L, b2, pe4.N, 0L, false, 0);
                 return;
             case 27:
-                qe4 qe4Var2 = (qe4) this.b;
-                se4 se4Var = (se4) this.c;
-                ae4 ae4Var2 = (ae4) this.d;
-                if (((ArrayList) se4Var.d).remove(ae4Var2)) {
-                    qe4Var2.w.remove(ae4Var2.r);
-                    se4Var.b(ae4Var2.j);
+                pe4 pe4Var2 = (pe4) this.b;
+                re4 re4Var = (re4) this.c;
+                zd4 zd4Var2 = (zd4) this.d;
+                if (((ArrayList) re4Var.d).remove(zd4Var2)) {
+                    pe4Var2.w.remove(zd4Var2.r);
+                    re4Var.b(zd4Var2.j);
                     return;
                 }
                 return;
             case 28:
-                bf4 bf4Var = (bf4) this.b;
+                af4 af4Var = (af4) this.b;
                 File file = (File) this.c;
-                af4 af4Var = (af4) this.d;
-                bf4Var.c();
+                ze4 ze4Var = (ze4) this.d;
+                af4Var.c();
                 try {
                     try {
-                        sQLitePreparedStatement = bf4Var.c.executeFast("REPLACE INTO paths_by_dialog_id VALUES(?, ?, ?, ?)");
+                        sQLitePreparedStatement = af4Var.c.executeFast("REPLACE INTO paths_by_dialog_id VALUES(?, ?, ?, ?)");
                         sQLitePreparedStatement.requery();
                         sQLitePreparedStatement.bindString(1, file.getPath().replace("'", "").replace("\"", ""));
-                        sQLitePreparedStatement.bindLong(2, af4Var.a);
-                        sQLitePreparedStatement.bindInteger(3, af4Var.b);
-                        sQLitePreparedStatement.bindInteger(4, af4Var.c);
+                        sQLitePreparedStatement.bindLong(2, ze4Var.a);
+                        sQLitePreparedStatement.bindInteger(3, ze4Var.b);
+                        sQLitePreparedStatement.bindInteger(4, ze4Var.c);
                         sQLitePreparedStatement.step();
                     } catch (Exception e9) {
-                        ve4.g(e9, true);
+                        ue4.g(e9, true);
                         if (sQLitePreparedStatement == null) {
                             return;
                         }
@@ -623,20 +623,20 @@ public final /* synthetic */ class dx2 implements Runnable {
                     throw th8;
                 }
             default:
-                hi4 hi4Var = (hi4) this.b;
+                gi4 gi4Var = (gi4) this.b;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) this.c;
                 TLObject tLObject2 = (TLObject) this.d;
-                hi4Var.getClass();
-                hi4.x0(tL_error2, hi4Var, b41.b0(hi4Var));
+                gi4Var.getClass();
+                gi4.x0(tL_error2, gi4Var, b41.b0(gi4Var));
                 if (tLObject2 instanceof TL_chatlists.TL_chatlists_exportedChatlistInvite) {
-                    zg7.e1().edit().putBoolean("n_0", true).apply();
-                    hi4Var.getMessagesController().j3(true, null);
+                    yg7.e1().edit().putBoolean("n_0", true).apply();
+                    gi4Var.getMessagesController().j3(true, null);
                     TL_chatlists.TL_chatlists_exportedChatlistInvite tL_chatlists_exportedChatlistInvite = (TL_chatlists.TL_chatlists_exportedChatlistInvite) tLObject2;
-                    dh4 dh4Var = new dh4(hi4Var.r, tL_chatlists_exportedChatlistInvite.invite);
-                    dh4Var.y = new hh4(hi4Var, b2);
-                    dh4Var.x = new hh4(hi4Var, b);
-                    hi4Var.presentFragment(dh4Var);
-                    ol.e3(new c24(hi4Var, tL_chatlists_exportedChatlistInvite, (byte) 29), 200L);
+                    ch4 ch4Var = new ch4(gi4Var.r, tL_chatlists_exportedChatlistInvite.invite);
+                    ch4Var.y = new gh4(gi4Var, b2);
+                    ch4Var.x = new gh4(gi4Var, b);
+                    gi4Var.presentFragment(ch4Var);
+                    ol.e3(new c24(gi4Var, tL_chatlists_exportedChatlistInvite, (byte) 29), 200L);
                     return;
                 }
                 return;

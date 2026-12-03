@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class jg7 {
-    public final int a;
-    public final int b;
-
-    public jg7(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
+    public long a;
+    public long b;
+    public byte[] c;
 
     public final boolean equals(Object obj) {
         if (!(obj instanceof jg7)) {
             return false;
         }
         jg7 jg7Var = (jg7) obj;
-        return this.a == jg7Var.a && this.b == jg7Var.b;
+        return this.a == jg7Var.a && this.b == jg7Var.b && Arrays.equals(this.c, jg7Var.c);
     }
 }

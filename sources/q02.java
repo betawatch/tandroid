@@ -12,7 +12,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class q02 {
     public final e a;
@@ -42,7 +42,7 @@ public final class q02 {
                 e eVar = this.a;
                 TLRPC.Chat chat = this.b;
                 if (i == -1 && chat != null) {
-                    zg7 messagesController = eVar.getMessagesController();
+                    yg7 messagesController = eVar.getMessagesController();
                     long j = chat.id;
                     i = messagesController.Y3.getInt("chatPendingRequests" + j, 0);
                     this.l = i;
@@ -68,7 +68,7 @@ public final class q02 {
             FrameLayout frameLayout = new FrameLayout(eVar.getParentActivity());
             this.d = frameLayout;
             final byte b = 0;
-            frameLayout.setBackground(xtb.L0(false));
+            frameLayout.setBackground(wtb.L0(false));
             this.d.setOnClickListener(new View.OnClickListener(this) { // from class: m02
                 public final /* synthetic */ q02 b;
 
@@ -101,7 +101,7 @@ public final class q02 {
             LinearLayout linearLayout = new LinearLayout(eVar.getParentActivity());
             this.f = linearLayout;
             linearLayout.setOrientation(0);
-            this.d.addView(this.f, tye.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
+            this.d.addView(this.f, sye.d(-1, -1.0f, 48, 0.0f, 0.0f, 100.0f, 0.0f));
             n02 n02Var = new n02(0 == true ? 1 : 0, eVar.getParentActivity(), 0 == true ? 1 : 0);
             this.e = n02Var;
             n02Var.setAvatarsTextSize(ol.M(18.0f));
@@ -109,30 +109,30 @@ public final class q02 {
             for (int i = 0; i < fd0Var.c.length; i++) {
                 fd0Var.j(0, 0, null);
             }
-            this.f.addView(this.e, tye.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
+            this.f.addView(this.e, sye.d(-2, -1.0f, 48, 8.0f, 0.0f, 10.0f, 0.0f));
             TextView textView = new TextView(eVar.getParentActivity());
             this.g = textView;
             textView.setEllipsize(TextUtils.TruncateAt.END);
             this.g.setGravity(16);
             this.g.setSingleLine();
             this.g.setText((CharSequence) null);
-            vub.X(this.g, xtb.We, eVar.getResourceProvider());
+            uub.X(this.g, wtb.We, eVar.getResourceProvider());
             this.g.setTypeface(ol.o());
-            this.f.addView(this.g, tye.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
+            this.f.addView(this.g, sye.d(-1, -1.0f, 48, 0.0f, 0.0f, 0.0f, 0.0f));
             this.h = new ImageView(eVar.getParentActivity());
-            int i2 = xtb.x7;
+            int i2 = wtb.x7;
             int themedColor = eVar.getThemedColor(i2);
             final byte b2 = 1;
-            eg0 f0 = xtb.f0(436207615 & themedColor, 1, ol.M(14.0f));
+            eg0 f0 = wtb.f0(436207615 & themedColor, 1, ol.M(14.0f));
             int i3 = themedColor >>> 24;
             ImageView imageView = this.h;
             if (i3 == 255) {
-                vub.R(imageView, f0, null, vub.g(i2, 25), eVar.getResourceProvider());
+                uub.R(imageView, f0, null, uub.g(i2, 25), eVar.getResourceProvider());
             } else {
                 imageView.setBackground(f0);
             }
-            vub.s(this.h, xtb.Ue, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
-            this.h.setContentDescription(pf6.M0(2131751998, null));
+            uub.s(this.h, wtb.Ue, eVar.getResourceProvider(), PorterDuff.Mode.MULTIPLY);
+            this.h.setContentDescription(of6.M0(2131751998, null));
             this.h.setImageResource(R.drawable.miniplayer_close);
             this.h.setScaleType(ImageView.ScaleType.CENTER);
             this.h.setOnClickListener(new View.OnClickListener(this) { // from class: m02
@@ -164,7 +164,7 @@ public final class q02 {
                     }
                 }
             });
-            this.d.addView(this.h, tye.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
+            this.d.addView(this.h, sye.d(36, -1.0f, 53, 0.0f, 0.0f, 4.0f, 0.0f));
             TLRPC.ChatFull chatFull = this.j;
             if (chatFull != null) {
                 c(chatFull.requests_pending, chatFull.recent_requesters, false);
@@ -188,7 +188,7 @@ public final class q02 {
             }
             if (this.k != i) {
                 this.k = i;
-                this.g.setText(pf6.G(i, "JoinUsersRequests", new Object[0]));
+                this.g.setText(of6.G(i, "JoinUsersRequests", new Object[0]));
                 a(true, z);
                 if (list == null || list.isEmpty()) {
                     return;

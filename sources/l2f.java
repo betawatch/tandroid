@@ -1,64 +1,15 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.List;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class l2f extends lde {
-    private static final l2f zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private long zzg;
-    private boolean zzh;
-    private int zzi;
+public interface l2f extends List {
+    Object d(int i);
 
-    static {
-        l2f l2fVar = new l2f();
-        zzb = l2fVar;
-        lde.k(l2f.class, l2fVar);
-    }
+    void e(zte zteVar);
 
-    public static /* synthetic */ void n(l2f l2fVar, boolean z) {
-        l2fVar.zzd |= 8;
-        l2fVar.zzh = z;
-    }
+    List zzd();
 
-    public static /* synthetic */ void o(l2f l2fVar, int i) {
-        l2fVar.zzd |= 16;
-        l2fVar.zzi = i;
-    }
-
-    public static /* synthetic */ void p(l2f l2fVar, long j) {
-        l2fVar.zzd |= 4;
-        l2fVar.zzg = j;
-    }
-
-    public static /* synthetic */ void q(l2f l2fVar) {
-        l2fVar.zzd |= 2;
-        l2fVar.zzf = true;
-    }
-
-    public static d2f r() {
-        return (d2f) zzb.f();
-    }
-
-    @Override // lde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new dme(zzb, "\u0004\u0005\u0000\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001င\u0000\u0002ဇ\u0001\u0003ဂ\u0002\u0004ဇ\u0003\u0005င\u0004", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", "zzi"});
-        }
-        if (i2 == 3) {
-            return new l2f();
-        }
-        if (i2 == 4) {
-            return new d2f(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
-    }
+    l2f zze();
 }

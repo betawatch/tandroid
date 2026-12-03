@@ -9,7 +9,7 @@ import android.os.SystemClock;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class cc1 extends Drawable {
     public static final ac1 H = new ac1((byte) 0);
@@ -45,7 +45,7 @@ public final class cc1 extends Drawable {
     public int A = -1;
     public float E = 1.0f;
     public final ss0 F = new ss0(this, 19);
-    public int G = es7.d4;
+    public int G = ds7.d4;
 
     public cc1() {
         bc1 bc1Var = new bc1();
@@ -70,7 +70,7 @@ public final class cc1 extends Drawable {
     }
 
     public static int e(int i) {
-        return i != 0 ? i != 1 ? i != 3 ? xtb.w0(null, xtb.Sh, false) : lo2.f(0.5f, lo2.f(0.5f, xtb.w0(null, xtb.Zh, false), xtb.w0(null, xtb.ai, false)), xtb.w0(null, xtb.bi, false)) : lo2.f(0.5f, xtb.w0(null, xtb.Qh, false), xtb.w0(null, xtb.Rh, false)) : lo2.f(0.5f, xtb.w0(null, xtb.Oh, false), xtb.w0(null, xtb.Ph, false));
+        return i != 0 ? i != 1 ? i != 3 ? wtb.w0(null, wtb.Sh, false) : lo2.f(0.5f, lo2.f(0.5f, wtb.w0(null, wtb.Zh, false), wtb.w0(null, wtb.ai, false)), wtb.w0(null, wtb.bi, false)) : lo2.f(0.5f, wtb.w0(null, wtb.Qh, false), wtb.w0(null, wtb.Rh, false)) : lo2.f(0.5f, wtb.w0(null, wtb.Oh, false), wtb.w0(null, wtb.Ph, false));
     }
 
     public final void a(int i) {
@@ -107,7 +107,7 @@ public final class cc1 extends Drawable {
         float f7 = (f5 * f6) + f4;
         float f8 = 1.0f;
         float f9 = 0.0f;
-        float z = utb.z(f6, 1.0f, 0.0f, this.d * bc1Var.e);
+        float z = ttb.z(f6, 1.0f, 0.0f, this.d * bc1Var.e);
         float[] fArr = bc1Var.u;
         float[] fArr2 = bc1Var.v;
         float[] fArr3 = bc1Var.w;
@@ -130,7 +130,7 @@ public final class cc1 extends Drawable {
                     float f13 = (fArr[i6 == 0 ? i2 - 1 : i6 - 1] + fArr[i7 == i2 ? 0 : i7]) * 0.5f;
                     float f14 = f9;
                     float f15 = fArr[i6];
-                    fArr2[i6] = jg4.A(f13, f15, f11, f15);
+                    fArr2[i6] = ig4.A(f13, f15, f11, f15);
                     i6 = i7;
                     f8 = f12;
                     f9 = f14;
@@ -270,7 +270,7 @@ public final class cc1 extends Drawable {
         long elapsedRealtime = SystemClock.elapsedRealtime();
         long min = (this.u || this.E < 1.0f) ? Math.min(40L, Math.max(0L, elapsedRealtime - this.t)) : 0L;
         this.t = elapsedRealtime;
-        boolean e = gc6.e(512);
+        boolean e = fc6.e(512);
         bc1 bc1Var = this.r;
         bc1 bc1Var2 = this.q;
         if (e && min > 0) {
@@ -313,8 +313,8 @@ public final class cc1 extends Drawable {
         float f7 = 1.0f - (this.v * 0.7f);
         float f8 = bc1Var2.f;
         float f9 = this.e;
-        float z = utb.z((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
-        float z2 = utb.z((float) Math.sin(this.s + bc1Var.b), 0.5f, 0.5f, f9 * bc1Var.f * f7);
+        float z = ttb.z((float) Math.sin(this.s), 0.5f, 0.5f, f8 * f9 * f7);
+        float z2 = ttb.z((float) Math.sin(this.s + bc1Var.b), 0.5f, 0.5f, f9 * bc1Var.f * f7);
         c(canvas, this.q, exactCenterX, exactCenterY, z);
         c(canvas, this.r, exactCenterX, exactCenterY, z2);
         if (this.E < 1.0f) {
@@ -324,7 +324,7 @@ public final class cc1 extends Drawable {
 
     public final void f(float f) {
         this.w = f;
-        if (gc6.e(512)) {
+        if (fc6.e(512)) {
             float f2 = this.w - this.v;
             this.x = f2 / (((f2 > 0.0f ? 400.0f : 500.0f) * 0.55f) + 100.0f);
         }
@@ -334,7 +334,7 @@ public final class cc1 extends Drawable {
         if (i != this.A || this.E < 1.0f) {
             this.A = i;
             int e = e(i);
-            if (z && this.B != 0 && gc6.e(512)) {
+            if (z && this.B != 0 && fc6.e(512)) {
                 this.C = this.B;
                 this.D = e;
                 this.E = 0.0f;

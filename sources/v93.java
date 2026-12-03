@@ -6,9 +6,9 @@ import java.util.Set;
 import java.util.concurrent.CancellationException;
 import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class v93 extends ulb implements av4 {
+public final class v93 extends tlb implements zu4 {
     public final /* synthetic */ byte a;
     public /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -26,7 +26,7 @@ public final class v93 extends ulb implements av4 {
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                v93 v93Var = new v93((a6b) obj2, wy2Var, (byte) 0);
+                v93 v93Var = new v93((z5b) obj2, wy2Var, (byte) 0);
                 v93Var.b = obj;
                 return v93Var;
             case 1:
@@ -34,7 +34,7 @@ public final class v93 extends ulb implements av4 {
                 v93Var2.b = obj;
                 return v93Var2;
             case 2:
-                v93 v93Var3 = new v93((mu4) obj2, wy2Var, (byte) 2);
+                v93 v93Var3 = new v93((lu4) obj2, wy2Var, (byte) 2);
                 v93Var3.b = obj;
                 return v93Var3;
             default:
@@ -44,21 +44,21 @@ public final class v93 extends ulb implements av4 {
         }
     }
 
-    @Override // av4
+    @Override // zu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                return ((v93) create((a6b) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((v93) create((z5b) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 1:
-                ((v93) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
-                return gfcVar;
+                ((v93) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
+                return ffcVar;
             case 2:
-                ((v93) create((tn7) obj, (wy2) obj2)).invokeSuspend(gfcVar);
-                return gfcVar;
+                ((v93) create((sn7) obj, (wy2) obj2)).invokeSuspend(ffcVar);
+                return ffcVar;
             default:
-                return ((v93) create((tn7) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((v93) create((sn7) obj, (wy2) obj2)).invokeSuspend(ffcVar);
         }
     }
 
@@ -68,60 +68,60 @@ public final class v93 extends ulb implements av4 {
         long j;
         int intVolatile;
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         boolean z = false;
         Object obj2 = this.c;
         switch (b) {
             case 0:
-                k4f.b(obj);
-                a6b a6bVar = (a6b) this.b;
-                if ((a6bVar instanceof j83) && a6bVar.a <= ((a6b) obj2).a) {
+                j4f.b(obj);
+                z5b z5bVar = (z5b) this.b;
+                if ((z5bVar instanceof j83) && z5bVar.a <= ((z5b) obj2).a) {
                     z = true;
                 }
                 return Boolean.valueOf(z);
             case 1:
-                k4f.b(obj);
+                j4f.b(obj);
                 jz2 c = ((rz2) this.b).c();
                 wr2 wr2Var = (wr2) obj2;
                 try {
-                    dxb dxbVar = new dxb();
-                    dxbVar.f = dxe.c(dxe.b(c), true, dxbVar);
+                    cxb cxbVar = new cxb();
+                    cxbVar.f = cxe.c(cxe.b(c), true, cxbVar);
                     try {
                         do {
                             unsafe = qx.a;
-                            j = dxb.h;
-                            intVolatile = unsafe.getIntVolatile(dxbVar, j);
+                            j = cxb.h;
+                            intVolatile = unsafe.getIntVolatile(cxbVar, j);
                             if (intVolatile != 0) {
                                 if (intVolatile != 2 && intVolatile != 3) {
-                                    dxb.n(intVolatile);
+                                    cxb.n(intVolatile);
                                     throw null;
                                 }
                             }
                             wr2Var.invoke();
-                            return gfcVar;
-                        } while (!unsafe.compareAndSwapInt(dxbVar, j, intVolatile, 0));
+                            return ffcVar;
+                        } while (!unsafe.compareAndSwapInt(cxbVar, j, intVolatile, 0));
                         wr2Var.invoke();
-                        return gfcVar;
+                        return ffcVar;
                     } finally {
-                        dxbVar.m();
+                        cxbVar.m();
                     }
                 } catch (InterruptedException e) {
                     throw new CancellationException("Blocking call was interrupted due to parent cancellation").initCause(e);
                 }
             case 2:
-                k4f.b(obj);
-                ((mu4) obj2).invoke((tn7) this.b);
-                return gfcVar;
+                j4f.b(obj);
+                ((lu4) obj2).invoke((sn7) this.b);
+                return ffcVar;
             default:
-                k4f.b(obj);
-                Set keySet = ((tn7) this.b).a().keySet();
+                j4f.b(obj);
+                Set keySet = ((sn7) this.b).a().keySet();
                 ArrayList arrayList = new ArrayList(ln2.c(keySet, 10));
                 Iterator it = keySet.iterator();
                 while (it.hasNext()) {
-                    arrayList.add(((fp8) it.next()).a);
+                    arrayList.add(((ep8) it.next()).a);
                 }
                 Set set = (Set) obj2;
-                if (set != fpa.a) {
+                if (set != epa.a) {
                     if (!set.isEmpty()) {
                         Iterator it2 = set.iterator();
                         while (it2.hasNext()) {

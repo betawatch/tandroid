@@ -7,9 +7,9 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class g34 extends FrameLayout implements ptb {
+public final class g34 extends FrameLayout implements otb {
     public int a;
     public boolean b;
     public final FrameLayout c;
@@ -19,23 +19,23 @@ public final class g34 extends FrameLayout implements ptb {
     public g34(r44 r44Var, Context context) {
         super(context);
         this.d = r44Var;
-        uub uubVar = vub.a;
+        tub tubVar = uub.a;
         un unVar = new un(getContext(), false, false, false);
         unVar.b(0.3f, 250L, j63.h);
         unVar.setTextSize(ol.M(14.0f));
         unVar.setTypeface(ol.o());
-        int i = xtb.Ji;
-        stb stbVar = r44Var.a2;
-        vub.U(unVar, i, stbVar);
+        int i = wtb.Ji;
+        rtb rtbVar = r44Var.a2;
+        uub.U(unVar, i, rtbVar);
         unVar.setGravity(17);
         FrameLayout frameLayout = new FrameLayout(getContext());
         this.c = frameLayout;
-        frameLayout.setBackground(otb.e(r44Var.x(xtb.Fi), 8.0f));
-        frameLayout.addView(unVar, tye.e(-1, -2, 17));
-        addView(frameLayout, tye.c(-1.0f, -1));
-        up8 up8Var = new up8(stbVar, getContext(), false);
-        up8Var.setIcon(R.raw.unlock_icon);
-        addView(up8Var, tye.c(-1.0f, -1));
+        frameLayout.setBackground(ntb.e(r44Var.x(wtb.Fi), 8.0f));
+        frameLayout.addView(unVar, sye.e(-1, -2, 17));
+        addView(frameLayout, sye.c(-1.0f, -1));
+        tp8 tp8Var = new tp8(rtbVar, getContext(), false);
+        tp8Var.setIcon(R.raw.unlock_icon);
+        addView(tp8Var, sye.c(-1.0f, -1));
     }
 
     @Override // android.widget.FrameLayout, android.view.View
@@ -44,25 +44,25 @@ public final class g34 extends FrameLayout implements ptb {
         super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(getPaddingBottom() + getPaddingTop() + ol.M(44.0f), TLObject.FLAG_30));
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         try {
-            int x = this.d.x(xtb.Fi);
+            int x = this.d.x(wtb.Fi);
             FrameLayout frameLayout = this.c;
-            if (frameLayout != null && (x != this.a || this.b != xtb.I.o())) {
-                this.b = xtb.I.o();
+            if (frameLayout != null && (x != this.a || this.b != wtb.I.o())) {
+                this.b = wtb.I.o();
                 this.a = x;
-                xtb.F1(frameLayout.getBackground(), x, false);
-                xtb.F1(frameLayout.getBackground(), otb.b(x), true);
+                wtb.F1(frameLayout.getBackground(), x, false);
+                wtb.F1(frameLayout.getBackground(), ntb.b(x), true);
                 frameLayout.invalidate();
             }
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -16,10 +16,10 @@ import java.util.List;
 import java.util.UUID;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class j64 extends FrameLayout {
-    public static final List r0 = Arrays.asList(-90, 0, 90, Integer.valueOf(es7.J2));
+    public static final List r0 = Arrays.asList(-90, 0, 90, Integer.valueOf(ds7.J2));
     public boolean E;
     public boolean F;
     public boolean G;
@@ -199,9 +199,9 @@ public abstract class j64 extends FrameLayout {
     }
 
     public i64 a() {
-        b99 b99Var = new b99(this, getContext(), (byte) 0);
-        b99Var.r = new RectF();
-        return b99Var;
+        a99 a99Var = new a99(this, getContext(), (byte) 0);
+        a99Var.r = new RectF();
+        return a99Var;
     }
 
     public final float b() {
@@ -230,8 +230,8 @@ public abstract class j64 extends FrameLayout {
                 ol.r(this.K);
                 e(f7, f8);
                 if (z) {
-                    float a = yze.a(f, f2, f3, f4);
-                    float a2 = yze.a(this.b, this.c, this.d, this.e);
+                    float a = xze.a(f, f2, f3, f4);
+                    float a2 = xze.a(this.b, this.c, this.d, this.e);
                     if (a2 > 0.0f) {
                         j(a / a2);
                     }
@@ -268,11 +268,11 @@ public abstract class j64 extends FrameLayout {
                 }
                 h64 h64Var5 = this.H;
                 if (h64Var5 != null) {
-                    h64Var5.B(dn9.x((float) getHeight(), 2.0f, scaleX, this.I.y) < ((float) ol.M(66.0f)));
+                    h64Var5.B(cn9.x((float) getHeight(), 2.0f, scaleX, this.I.y) < ((float) ol.M(66.0f)));
                     this.H.d(z00.B((float) getHeight(), 2.0f, scaleX, this.I.y) > ((float) (((View) getParent()).getHeight() - ol.M(114.0f))));
                 }
                 h64 h64Var6 = this.H;
-                boolean z2 = (h64Var6 == null || h64Var6.o()) && !z && yze.a(f5, f6, ((float) ((View) getParent()).getWidth()) / 2.0f, (float) (((View) getParent()).getHeight() - ol.M(76.0f))) < ((float) ol.M(32.0f));
+                boolean z2 = (h64Var6 == null || h64Var6.o()) && !z && xze.a(f5, f6, ((float) ((View) getParent()).getWidth()) / 2.0f, (float) (((View) getParent()).getHeight() - ol.M(76.0f))) < ((float) ol.M(32.0f));
                 if (this.F != z2) {
                     ValueAnimator valueAnimator = this.q0;
                     if (valueAnimator != null) {
@@ -342,7 +342,7 @@ public abstract class j64 extends FrameLayout {
         canvas.scale(a, a, getWidth() / 2.0f, getHeight() / 2.0f);
         if (getParent() instanceof View) {
             View view = (View) getParent();
-            if (this instanceof zu9) {
+            if (this instanceof yu9) {
                 float f = this.p0;
                 canvas.scale(f, f, getWidth() / 2.0f, getHeight() / 2.0f);
             } else {
@@ -571,8 +571,8 @@ public abstract class j64 extends FrameLayout {
         return getScaleX();
     }
 
-    public jb9 getSelectionBounds() {
-        return new jb9(0.0f, 0.0f, 0.0f, 0.0f);
+    public ib9 getSelectionBounds() {
+        return new ib9(0.0f, 0.0f, 0.0f, 0.0f);
     }
 
     public float getStickyPaddingBottom() {
@@ -639,7 +639,7 @@ public abstract class j64 extends FrameLayout {
         float f3 = f * f2;
         this.j0 = f3;
         float i = Utilities.i(Math.max(f3, 0.1f), getMaxScale(), getMinScale());
-        if (!(this instanceof c99)) {
+        if (!(this instanceof b99)) {
             if ((i >= getMaxScale() || i <= getMinScale()) != (f2 >= getMaxScale() || f2 <= getMinScale())) {
                 try {
                     performHapticFeedback(3, 1);

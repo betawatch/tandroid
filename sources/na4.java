@@ -1,75 +1,60 @@
 // default package
 
-import android.app.Activity;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.text.SpannableStringBuilder;
-import android.view.ActionMode;
-import android.view.Menu;
-import org.telegram.messenger.beta.R;
+import android.view.KeyEvent;
+import android.view.View;
+import android.widget.TextView;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class na4 extends zv3 {
-    public final sl f2;
-    public int g2;
-    public final tn h2;
-    public final /* synthetic */ int i2;
-    public final /* synthetic */ stb j2;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class na4 implements TextView.OnEditorActionListener {
+    public final /* synthetic */ ma4 a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ s87 c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ pd[] e;
+    public final /* synthetic */ View f;
+    public final /* synthetic */ qa4 g;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public na4(Activity activity, stb stbVar, int i, stb stbVar2) {
-        super(activity, stbVar);
-        this.i2 = i;
-        this.j2 = stbVar2;
-        this.f2 = new sl(this);
-        tn tnVar = new tn(false, true, true);
-        this.h2 = tnVar;
-        tnVar.n(0.2f, 160L, j63.h);
-        tnVar.w(ol.M(15.33f));
-        tnVar.setCallback(this);
-        tnVar.b = 5;
+    public na4(qa4 qa4Var, ma4 ma4Var, int i, s87 s87Var, boolean z, pd[] pdVarArr, View view) {
+        this.g = qa4Var;
+        this.a = ma4Var;
+        this.b = i;
+        this.c = s87Var;
+        this.d = z;
+        this.e = pdVarArr;
+        this.f = view;
     }
 
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        int a = this.f2.a(xtb.v0(this.g2 < 0 ? xtb.p7 : xtb.P5, this.j2), false);
-        tn tnVar = this.h2;
-        tnVar.u(a);
-        tnVar.setBounds(getScrollX(), 0, getWidth() + getScrollX(), getHeight());
-        tnVar.draw(canvas);
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor
-    public final void o(ActionMode actionMode, Menu menu) {
-        if (menu.findItem(R.id.menu_bold) != null) {
-            return;
+    @Override // android.widget.TextView.OnEditorActionListener
+    public final boolean onEditorAction(TextView textView, int i, KeyEvent keyEvent) {
+        if (i != 6) {
+            return false;
         }
-        menu.removeItem(android.R.id.shareText);
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pf6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new zdc(ol.o()), 0, spannableStringBuilder.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 6, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(pf6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new zdc(ol.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 7, spannableStringBuilder2);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_link, 8, pf6.M0(2131751701, null));
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 9, pf6.M0(2131746051, null));
-    }
-
-    @Override // org.telegram.ui.Components.EditTextBoldCursor, dw3, android.widget.TextView
-    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
-        super.onTextChanged(charSequence, i, i2, i3);
-        tn tnVar = this.h2;
-        if (tnVar != null) {
-            this.g2 = this.i2 - charSequence.length();
-            tnVar.a();
-            tnVar.t(this.g2 > 4 ? "" : String.valueOf(this.g2), true, true);
+        ma4 ma4Var = this.a;
+        if (ma4Var.getText().toString().length() > this.b) {
+            ol.A3(ma4Var);
+            return true;
         }
-    }
-
-    @Override // android.widget.TextView, android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return drawable == this.h2 || super.verifyDrawable(drawable);
+        TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
+        CharSequence[] charSequenceArr = {ma4Var.getText()};
+        qa4 qa4Var = this.g;
+        tL_textWithEntities.entities = gw6.d0(qa4Var.a).Y(charSequenceArr, true, true);
+        CharSequence charSequence = charSequenceArr[0];
+        tL_textWithEntities.text = charSequence == null ? "" : charSequence.toString();
+        qa4Var.a(this.c, tL_textWithEntities, this.d);
+        pd[] pdVarArr = this.e;
+        pd pdVar = pdVarArr[0];
+        if (pdVar != null) {
+            pdVar.dismiss();
+        }
+        if (pdVarArr[0] == qa4.i) {
+            qa4.i = null;
+        }
+        View view = this.f;
+        if (view != null) {
+            view.requestFocus();
+        }
+        return true;
     }
 }

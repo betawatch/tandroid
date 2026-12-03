@@ -1,25 +1,27 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class up4 extends xy2 {
-    public pp4 a;
-    public /* synthetic */ Object b;
-    public int c;
-    public final /* synthetic */ pp4 d;
-    public Object e;
+public final class up4 implements fp4 {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ yd9 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public up4(pp4 pp4Var, wy2 wy2Var) {
-        super(wy2Var);
-        this.d = pp4Var;
+    public /* synthetic */ up4(yd9 yd9Var, byte b) {
+        this.a = b;
+        this.b = yd9Var;
     }
 
-    @Override // ng0
-    public final Object invokeSuspend(Object obj) {
-        this.b = obj;
-        this.c |= TLObject.FLAG_31;
-        return this.d.c(null, this);
+    @Override // fp4
+    public final Object c(Object obj, wy2 wy2Var) {
+        byte b = this.a;
+        yd9 yd9Var = this.b;
+        switch (b) {
+            case 0:
+                yd9Var.a = obj;
+                throw new j1(this);
+            default:
+                yd9Var.a = obj;
+                throw new j1(this);
+        }
     }
 }

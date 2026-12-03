@@ -2,15 +2,15 @@ package org.telegram.ui.Stories.recorder;
 
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public class FfmpegAudioWaveformLoader {
-    private jic onChunkReceived;
+    private iic onChunkReceived;
     private volatile boolean running = true;
 
-    public FfmpegAudioWaveformLoader(String str, int i, jic jicVar) {
-        this.onChunkReceived = jicVar;
-        Utilities.h.c(new fj7((Object) this, (Object) str, i, (byte) 25));
+    public FfmpegAudioWaveformLoader(String str, int i, iic iicVar) {
+        this.onChunkReceived = iicVar;
+        Utilities.h.c(new ej7((Object) this, (Object) str, i, (byte) 25));
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -28,7 +28,7 @@ public class FfmpegAudioWaveformLoader {
     }
 
     private void receiveChunk(short[] sArr, int i) {
-        ol.d3(new fj7((Object) this, (Object) sArr, i, (byte) 26));
+        ol.d3(new ej7((Object) this, (Object) sArr, i, (byte) 26));
     }
 
     public void destroy() {

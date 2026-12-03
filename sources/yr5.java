@@ -1,39 +1,41 @@
 // default package
 
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class yr5 extends wp {
-    public final se9 E() {
-        if (this.b == 0) {
-            return se9.r;
+public abstract class yr5 extends ms5 {
+    public static yr5 g(HashMap hashMap) {
+        Set entrySet = hashMap.entrySet();
+        xr5 xr5Var = new xr5(entrySet != null ? entrySet.size() : 4);
+        xr5Var.G(entrySet);
+        return xr5Var.E();
+    }
+
+    @Override // ms5
+    /* renamed from: f */
+    public final cs5 values() {
+        re9 re9Var = ((re9) this).n;
+        us5 us5Var = re9Var.b;
+        if (us5Var != null) {
+            return us5Var;
         }
-        return new se9(this.b, (Object[]) this.c);
+        ve9 d = re9Var.d();
+        re9Var.b = d;
+        return d;
     }
 
-    public final void F(r7c r7cVar, String str) {
-        super.x(r7cVar, str);
-    }
-
-    public final void G(Set set) {
-        super.y(set);
-    }
-
-    @Override // wp
-    public final ns5 f() {
-        throw new UnsupportedOperationException("Not supported for bimaps");
-    }
-
-    @Override // wp
-    public final wp x(Object obj, Object obj2) {
-        super.x(obj, obj2);
-        return this;
-    }
-
-    @Override // wp
-    public final wp y(Set set) {
-        super.y(set);
-        return this;
+    @Override // ms5, java.util.Map
+    public final Collection values() {
+        re9 re9Var = ((re9) this).n;
+        us5 us5Var = re9Var.b;
+        if (us5Var != null) {
+            return us5Var;
+        }
+        ve9 d = re9Var.d();
+        re9Var.b = d;
+        return d;
     }
 }

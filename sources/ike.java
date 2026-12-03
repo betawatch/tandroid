@@ -1,53 +1,7 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ike extends c4 {
-    public static final Parcelable.Creator<ike> CREATOR = new z9e((byte) 13);
-    public final String a;
-    public final String b;
-    public final int c;
-    public final boolean d;
-
-    public ike(int i, String str, String str2, boolean z) {
-        this.a = str;
-        this.b = str2;
-        this.c = i;
-        this.d = z;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof ike) {
-            return ((ike) obj).a.equals(this.a);
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return this.a.hashCode();
-    }
-
-    public final String toString() {
-        StringBuilder l = utb.l("Node{", this.b, ", id=", this.a, ", hops=");
-        l.append(this.c);
-        l.append(", isNearby=");
-        l.append(this.d);
-        l.append("}");
-        return l.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 2, this.a);
-        w4f.l(parcel, 3, this.b);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        w4f.s(parcel, r);
-    }
+public abstract class ike {
+    public static final /* synthetic */ int a = 0;
 }

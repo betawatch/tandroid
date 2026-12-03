@@ -1,34 +1,11 @@
 // default package
 
-import android.content.Context;
-import com.google.android.datatransport.cct.CctBackendFactory;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class bk7 {
-    public final em4 a;
-    public final o17 b;
-    public final HashMap c;
+public final class bk7 extends rb3 {
+    public long r;
 
-    public bk7(Context context, o17 o17Var) {
-        em4 em4Var = new em4(context, (byte) 11);
-        this.c = new HashMap();
-        this.a = em4Var;
-        this.b = o17Var;
-    }
-
-    public final synchronized cbc a(String str) {
-        if (this.c.containsKey(str)) {
-            return (cbc) this.c.get(str);
-        }
-        CctBackendFactory l = this.a.l(str);
-        if (l == null) {
-            return null;
-        }
-        o17 o17Var = this.b;
-        cbc create = l.create(new la0((Context) o17Var.b, (el2) o17Var.c, (el2) o17Var.d, str));
-        this.c.put(str, create);
-        return create;
+    public bk7() {
+        super(1, 0);
     }
 }

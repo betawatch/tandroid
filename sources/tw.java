@@ -16,9 +16,9 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class tw extends mc9 {
+public final class tw extends lc9 {
     public final /* synthetic */ byte f3 = 2;
     public final Object g3;
     public final /* synthetic */ KeyEvent.Callback h3;
@@ -43,7 +43,7 @@ public final class tw extends mc9 {
         }
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         byte b = this.f3;
         KeyEvent.Callback callback = this.h3;
@@ -92,7 +92,7 @@ public final class tw extends mc9 {
                             }
                         }
                         if (i < i2) {
-                            paint.setColor(xtb.p1(e, xtb.v0(xtb.Ce, this.o2)));
+                            paint.setColor(wtb.p1(e, wtb.v0(wtb.Ce, this.o2)));
                             canvas.drawRect(0.0f, i, getMeasuredWidth(), i2, paint);
                         }
                         invalidate();
@@ -103,7 +103,7 @@ public final class tw extends mc9 {
         }
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         switch (this.f3) {
             case 1:
@@ -115,7 +115,7 @@ public final class tw extends mc9 {
         return super.dispatchTouchEvent(motionEvent);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         switch (this.f3) {
             case 2:
@@ -144,7 +144,7 @@ public final class tw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.f3) {
             case 2:
@@ -158,7 +158,7 @@ public final class tw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         MotionEvent motionEvent2;
         m8 m8Var;
@@ -189,7 +189,7 @@ public final class tw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         byte b = this.f3;
         KeyEvent.Callback callback = this.h3;
@@ -209,7 +209,7 @@ public final class tw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         switch (this.f3) {
             case 2:
@@ -223,7 +223,7 @@ public final class tw extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         m8 m8Var;
         switch (this.f3) {
@@ -240,8 +240,8 @@ public final class tw extends mc9 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tw(o04 o04Var, Context context, stb stbVar) {
-        super(context, stbVar);
+    public tw(o04 o04Var, Context context, rtb rtbVar) {
+        super(context, rtbVar);
         this.h3 = o04Var;
         this.g3 = new Paint(1);
     }

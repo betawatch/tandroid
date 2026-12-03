@@ -2,18 +2,18 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class xe0 extends qt5 {
-    public static final Pattern e = fp6.m;
+public final class xe0 extends pt5 {
+    public static final Pattern e = ep6.m;
 
-    @Override // qt5
-    public final ym6 b() {
+    @Override // pt5
+    public final xm6 b() {
         int i = this.d + 1;
         this.d = i;
-        fp6 fp6Var = this.a;
-        fp6Var.g = i;
-        if (fp6Var.d() == '\n') {
+        ep6 ep6Var = this.a;
+        ep6Var.g = i;
+        if (ep6Var.d() == '\n') {
             s44 s44Var = new s44((byte) 1);
             this.d++;
             return s44Var;
@@ -25,15 +25,15 @@ public final class xe0 extends qt5 {
                 String str2 = this.c;
                 int i3 = this.d;
                 this.a.getClass();
-                oqb oqbVar = new oqb(str2.substring(i3, i3 + 1));
+                nqb nqbVar = new nqb(str2.substring(i3, i3 + 1));
                 this.d++;
-                return oqbVar;
+                return nqbVar;
             }
         }
         return e("\\");
     }
 
-    @Override // qt5
+    @Override // pt5
     public final char c() {
         return '\\';
     }

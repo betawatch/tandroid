@@ -14,22 +14,22 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class r91 implements View.OnClickListener {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ r91(v33 v33Var, pw9 pw9Var, a61 a61Var) {
+    public /* synthetic */ r91(v33 v33Var, ow9 ow9Var, a61 a61Var) {
         this.a = (byte) 23;
-        this.b = pw9Var;
+        this.b = ow9Var;
     }
 
     @Override // android.view.View.OnClickListener
     public final void onClick(View view) {
         CameraSessionWrapper cameraSession;
-        ro5 ro5Var;
-        ro5 ro5Var2;
+        qo5 qo5Var;
+        qo5 qo5Var2;
         byte b = this.a;
         byte b2 = 2;
         final byte b3 = 0;
@@ -37,13 +37,13 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
         Object obj = this.b;
         switch (b) {
             case 0:
-                ((fj7) obj).run();
+                ((ej7) obj).run();
                 break;
             case 1:
-                o79 o79Var = (o79) ((gp0) obj).e;
-                if (!o79Var.b()) {
-                    o79Var.setProgress(0.0f);
-                    o79Var.d();
+                n79 n79Var = (n79) ((gp0) obj).e;
+                if (!n79Var.b()) {
+                    n79Var.setProgress(0.0f);
+                    n79Var.d();
                     break;
                 }
                 break;
@@ -89,7 +89,7 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                 break;
             case 4:
                 tc1 tc1Var = (tc1) obj;
-                zg7.e1().edit().putInt("aihintshown", 3).apply();
+                yg7.e1().edit().putInt("aihintshown", 3).apply();
                 b1 b1Var = new b1(tc1Var.getContext(), new w73());
                 b1Var.k1(tc1Var.f.getText());
                 b1Var.a2 = new jg2(tc1Var, (byte) 12);
@@ -97,10 +97,10 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                 b1Var.show();
                 break;
             case 5:
-                ((ehb) obj).B();
+                ((dhb) obj).B();
                 break;
             case 6:
-                ((rd7) obj).run();
+                ((qd7) obj).run();
                 break;
             case 7:
                 ((xi1) obj).A0();
@@ -116,10 +116,10 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                 break;
             case 9:
                 bw1 bw1Var2 = ((lv1) obj).a;
-                ro5Var = ((e) bw1Var2).parentLayout;
-                if (ro5Var != null) {
-                    ro5Var2 = ((e) bw1Var2).parentLayout;
-                    ((ActionBarLayout) ro5Var2).p();
+                qo5Var = ((e) bw1Var2).parentLayout;
+                if (qo5Var != null) {
+                    qo5Var2 = ((e) bw1Var2).parentLayout;
+                    ((ActionBarLayout) qo5Var2).p();
                     break;
                 }
                 break;
@@ -133,9 +133,9 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
             case 12:
                 j92 j92Var = (j92) obj;
                 j92Var.W(true, 0, 0, 0L, false);
-                ta7 ta7Var = j92Var.l0;
-                if (ta7Var != null) {
-                    ta7Var.f(true);
+                sa7 sa7Var = j92Var.l0;
+                if (sa7Var != null) {
+                    sa7Var.f(true);
                     j92Var.l0 = null;
                     break;
                 }
@@ -166,7 +166,7 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                         }
                         int i4 = i3;
                         xg1 xg1Var = ok2Var.r1.a;
-                        zg7 messagesController = xg1Var.getMessagesController();
+                        yg7 messagesController = xg1Var.getMessagesController();
                         TLRPC.Chat chat = xg1Var.f;
                         messagesController.U4(b3, -chat.id);
                         TLRPC.ChatFull N0 = xg1Var.getMessagesController().N0(chat.id);
@@ -217,7 +217,7 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                     a61 a61Var = nq2Var.n1;
                     if (!a61Var.R) {
                         a61Var.setLoading(true);
-                        zg7 s1 = zg7.s1(nq2Var.a);
+                        yg7 s1 = yg7.s1(nq2Var.a);
                         bq2 bq2Var = new bq2(nq2Var, b2);
                         TLRPC.TL_channels_getAdminedPublicChannels tL_channels_getAdminedPublicChannels = new TLRPC.TL_channels_getAdminedPublicChannels();
                         tL_channels_getAdminedPublicChannels.for_community_peer = true;
@@ -233,12 +233,12 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                 ((m23) obj).run();
                 break;
             case 23:
-                pw9 pw9Var = (pw9) obj;
-                nfb nfbVar = (nfb) pw9Var.b;
-                v33[] v33VarArr = (v33[]) pw9Var.c;
-                nfbVar.a0.w1 = true;
+                ow9 ow9Var = (ow9) obj;
+                mfb mfbVar = (mfb) ow9Var.b;
+                v33[] v33VarArr = (v33[]) ow9Var.c;
+                mfbVar.a0.w1 = true;
                 v33VarArr[0].dismiss();
-                nfbVar.h(true);
+                mfbVar.h(true);
                 break;
             case 24:
                 d73 d73Var = (d73) obj;
@@ -248,13 +248,13 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                 }
                 break;
             case 25:
-                ((uqb[]) obj)[0].setChecked(!r0.e.h);
+                ((tqb[]) obj)[0].setChecked(!r0.e.h);
                 break;
             case 26:
-                ((ky0) ((sfd) obj).a).w0.run();
+                ((ky0) ((rfd) obj).a).w0.run();
                 break;
             case 27:
-                dn9.o(3, (e) obj);
+                cn9.o(3, (e) obj);
                 break;
             case 28:
                 ((lg3) obj).Y0(true);
@@ -262,11 +262,11 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
             default:
                 final bh3 bh3Var = (bh3) obj;
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(bh3Var.getContext());
-                String M0 = pf6.M0(2131752055, null);
+                String M0 = of6.M0(2131752055, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M0;
-                pdVar.U = pf6.M0(2131752053, null);
-                alertDialog$Builder.g(pf6.M0(2131752562, null), new md() { // from class: zg3
+                pdVar.U = of6.M0(2131752053, null);
+                alertDialog$Builder.g(of6.M0(2131752562, null), new md() { // from class: zg3
                     @Override // md
                     public final void n(pd pdVar2, int i5) {
                         byte b5 = b3;
@@ -277,13 +277,13 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                                 break;
                             default:
                                 bh3Var2.dismiss();
-                                n17 n17Var = bh3Var2.Q1;
-                                ((x71) n17Var.c).f0(bh3Var2.P1, bh3Var2.S1, bh3Var2.X1);
+                                m17 m17Var = bh3Var2.Q1;
+                                ((x71) m17Var.c).f0(bh3Var2.P1, bh3Var2.S1, bh3Var2.X1);
                                 break;
                         }
                     }
                 });
-                alertDialog$Builder.j(pf6.M0(2131752058, null), new md() { // from class: zg3
+                alertDialog$Builder.j(of6.M0(2131752058, null), new md() { // from class: zg3
                     @Override // md
                     public final void n(pd pdVar2, int i5) {
                         byte b5 = b4;
@@ -294,8 +294,8 @@ public final /* synthetic */ class r91 implements View.OnClickListener {
                                 break;
                             default:
                                 bh3Var2.dismiss();
-                                n17 n17Var = bh3Var2.Q1;
-                                ((x71) n17Var.c).f0(bh3Var2.P1, bh3Var2.S1, bh3Var2.X1);
+                                m17 m17Var = bh3Var2.Q1;
+                                ((x71) m17Var.c).f0(bh3Var2.P1, bh3Var2.S1, bh3Var2.X1);
                                 break;
                         }
                     }

@@ -1,29 +1,18 @@
 // default package
 
-import com.google.android.recaptcha.internal.zzqv;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
+import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract /* synthetic */ class u5f {
-    public static int a(int i, int i2, int i3) {
-        return (tue.m(i) * i2) + i3;
-    }
-
-    public static int b(int i, int i2, int i3, int i4) {
-        return tue.t(i) + i2 + i3 + i4;
-    }
-
-    public static int c(int i, int i2, long j, ArrayList arrayList) {
-        arrayList.add(Long.valueOf(j));
-        return i + i2;
-    }
-
-    public static int d(int i, int i2, int i3) {
-        return zzqv.zzA(i) + i2 + i3;
-    }
-
-    public static int e(int i, int i2, int i3) {
-        return ppf.o(i) + i2 + i3;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public abstract class u5f {
+    public static ArrayList a(vub vubVar, int... iArr) {
+        ArrayList arrayList = new ArrayList(iArr.length);
+        for (int i : iArr) {
+            arrayList.add(new wub((View) null, 0, (Class[]) null, (Paint) null, (Drawable[]) null, vubVar, i));
+        }
+        return arrayList;
     }
 }

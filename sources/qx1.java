@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.graphics.Bitmap;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class qx1 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -74,9 +74,9 @@ public final class qx1 extends AnimatorListenerAdapter {
                     recordCircle.P = false;
                     recordCircle.invalidate();
                 }
-                f1b f1bVar = chatActivityEnterView.L5;
-                if (f1bVar != null) {
-                    f1bVar.a();
+                e1b e1bVar = chatActivityEnterView.L5;
+                if (e1bVar != null) {
+                    e1bVar.a();
                 }
                 Bitmap bitmap = chatActivityEnterView.O5;
                 if (bitmap != null) {

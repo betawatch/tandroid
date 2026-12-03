@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class b22 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -63,25 +63,25 @@ public final class b22 extends AnimatorListenerAdapter {
                     c22Var.b(k22Var, 1.0f);
                     w22Var.i2.b(0.0f);
                     final float M = ol.M(78.0f);
-                    nva nvaVar = new nva(new pn4(M));
-                    ova ovaVar = new ova(0.0f);
-                    nvaVar.m = ovaVar;
-                    ovaVar.a(0.75f);
-                    nvaVar.m.b(500.0f);
-                    nvaVar.b(new su3() { // from class: z12
+                    mva mvaVar = new mva(new on4(M));
+                    nva nvaVar = new nva(0.0f);
+                    mvaVar.m = nvaVar;
+                    nvaVar.a(0.75f);
+                    mvaVar.m.b(500.0f);
+                    mvaVar.b(new su3() { // from class: z12
                         @Override // su3
-                        public final void a(nva nvaVar2, float f, float f2) {
+                        public final void a(mva mvaVar2, float f, float f2) {
                             xyVar.o = f / M;
                             ((w22) b22.this.e).d.invalidate();
                         }
                     });
                     final sr0 sr0Var = (sr0) obj2;
                     final k22 k22Var2 = (k22) obj;
-                    nvaVar.a(new ru3() { // from class: a22
+                    mvaVar.a(new ru3() { // from class: a22
                         @Override // ru3
-                        public final void a(nva nvaVar2, boolean z, float f, float f2) {
+                        public final void a(mva mvaVar2, boolean z, float f, float f2) {
                             w22 w22Var2 = (w22) b22.this.e;
-                            if (w22Var2.z2 != nvaVar2) {
+                            if (w22Var2.z2 != mvaVar2) {
                                 return;
                             }
                             xy xyVar2 = xyVar;
@@ -95,27 +95,27 @@ public final class b22 extends AnimatorListenerAdapter {
                             w22Var2.u1();
                         }
                     });
-                    w22Var.z2 = nvaVar;
-                    nvaVar.h();
+                    w22Var.z2 = mvaVar;
+                    mvaVar.h();
                     break;
                 }
                 break;
             case 1:
-                pd9 pd9Var = (pd9) obj3;
+                od9 od9Var = (od9) obj3;
                 pc2 pc2Var = (pc2) obj4;
                 View view = (View) obj2;
                 if (view instanceof ld2) {
                     ((ld2) view).getTransitionParams().i = false;
                 }
                 ((ViewPropertyAnimator) obj).setListener(null);
-                if (pc2Var.y.remove(pd9Var)) {
-                    pc2Var.u(pd9Var);
+                if (pc2Var.y.remove(od9Var)) {
+                    pc2Var.u(od9Var);
                     pc2Var.G();
                     break;
                 }
                 break;
             case 2:
-                ((pd9) obj2).a.setAlpha(1.0f);
+                ((od9) obj2).a.setAlpha(1.0f);
                 ((AnimatorSet) obj).removeAllListeners();
                 qj3 qj3Var = (qj3) obj4;
                 vm3 vm3Var = (vm3) obj3;
@@ -135,11 +135,11 @@ public final class b22 extends AnimatorListenerAdapter {
                 view2.setTranslationY(0.0f);
                 view2.setScaleX(1.0f);
                 view2.setScaleY(1.0f);
-                gk4 gk4Var = (gk4) obj4;
-                pd9 pd9Var2 = (pd9) obj3;
-                gk4Var.d(pd9Var2);
-                gk4Var.A.remove(pd9Var2);
-                gk4Var.G();
+                fk4 fk4Var = (fk4) obj4;
+                od9 od9Var2 = (od9) obj3;
+                fk4Var.d(od9Var2);
+                fk4Var.A.remove(od9Var2);
+                fk4Var.G();
                 break;
             case 4:
                 Runnable runnable = (Runnable) obj;
@@ -176,17 +176,17 @@ public final class b22 extends AnimatorListenerAdapter {
                     break;
                 }
             case 5:
-                ((uoa) obj4).L1 = false;
+                ((toa) obj4).L1 = false;
                 View view3 = (View) obj3;
                 if (view3.getParent() != null) {
-                    ((ona) obj2).removeView(view3);
+                    ((nna) obj2).removeView(view3);
                     ((Bitmap) obj).recycle();
                     break;
                 }
                 break;
             default:
-                hsc hscVar = (hsc) obj4;
-                TextView[] textViewArr = hscVar.a;
+                gsc gscVar = (gsc) obj4;
+                TextView[] textViewArr = gscVar.a;
                 View view4 = (View) obj3;
                 view4.setVisibility(8);
                 view4.setAlpha(1.0f);
@@ -203,16 +203,16 @@ public final class b22 extends AnimatorListenerAdapter {
                 if (runnable2 != null) {
                     runnable2.run();
                 }
-                hscVar.f = false;
-                CharSequence charSequence = hscVar.e;
+                gscVar.f = false;
+                CharSequence charSequence = gscVar.e;
                 if (charSequence != null) {
                     if (charSequence.equals("timer")) {
-                        hscVar.e(true);
+                        gscVar.e(true);
                     } else {
-                        textViewArr[1].setText(hscVar.e);
-                        hscVar.a(textViewArr[0], textViewArr[1], new iqc(this, (byte) 8));
+                        textViewArr[1].setText(gscVar.e);
+                        gscVar.a(textViewArr[0], textViewArr[1], new hqc(this, (byte) 8));
                     }
-                    hscVar.e = null;
+                    gscVar.e = null;
                     break;
                 }
                 break;

@@ -31,7 +31,7 @@ import com.google.android.gms.tasks.Tasks;
 import java.util.List;
 import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class ds {
     public static int a(MediaCodecInfo.VideoCapabilities videoCapabilities, int i, int i2, double d) {
@@ -48,28 +48,28 @@ public abstract class ds {
                     i3 = 1;
                     break;
                 }
-                if (of6.e(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
+                if (nf6.e(supportedPerformancePoints.get(i4)).covers(performancePoint)) {
                     i3 = 2;
                     break;
                 }
                 i4++;
             }
-            if (i3 == 1 && d0f.a == null) {
+            if (i3 == 1 && c0f.a == null) {
                 int i5 = Build.VERSION.SDK_INT;
                 if (i5 < 37) {
                     int d2 = d(true);
                     if (i5 < 35) {
-                        d0f.a = Boolean.valueOf(z);
+                        c0f.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     } else {
-                        d0f.a = Boolean.valueOf(z);
+                        c0f.a = Boolean.valueOf(z);
                         if (!z) {
                         }
                     }
                 }
                 z = false;
-                d0f.a = Boolean.valueOf(z);
+                c0f.a = Boolean.valueOf(z);
                 if (!z) {
                 }
             }
@@ -80,9 +80,9 @@ public abstract class ds {
 
     public static int b(Context context, String str) {
         if (str != null) {
-            return (Build.VERSION.SDK_INT >= 33 || !TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) ? context.checkPermission(str, Process.myPid(), Process.myUid()) : new jt7(context).a() ? 0 : -1;
+            return (Build.VERSION.SDK_INT >= 33 || !TextUtils.equals("android.permission.POST_NOTIFICATIONS", str)) ? context.checkPermission(str, Process.myPid(), Process.myUid()) : new it7(context).a() ? 0 : -1;
         }
-        h7d.j("permission must be non-null");
+        g7d.j("permission must be non-null");
         return 0;
     }
 
@@ -94,17 +94,17 @@ public abstract class ds {
         MediaCodecInfo.VideoCapabilities videoCapabilities;
         List<MediaCodecInfo.VideoCapabilities.PerformancePoint> supportedPerformancePoints;
         try {
-            cr4 cr4Var = new cr4();
-            cr4Var.s = jk7.n("video/avc");
-            dr4 dr4Var = new dr4(cr4Var);
-            if (dr4Var.t != null) {
-                te9 g = vq6.g(dr4Var, z, false);
+            br4 br4Var = new br4();
+            br4Var.s = ik7.n("video/avc");
+            cr4 cr4Var = new cr4(br4Var);
+            if (cr4Var.t != null) {
+                se9 g = uq6.g(cr4Var, z, false);
                 for (int i = 0; i < g.d; i++) {
-                    if (((mq6) g.get(i)).d != null && (videoCapabilities = ((mq6) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
+                    if (((lq6) g.get(i)).d != null && (videoCapabilities = ((lq6) g.get(i)).d.getVideoCapabilities()) != null && (supportedPerformancePoints = videoCapabilities.getSupportedPerformancePoints()) != null && !supportedPerformancePoints.isEmpty()) {
                         wl1.n();
                         MediaCodecInfo.VideoCapabilities.PerformancePoint performancePoint = new MediaCodecInfo.VideoCapabilities.PerformancePoint(1280, 720, 60);
                         for (int i2 = 0; i2 < supportedPerformancePoints.size(); i2++) {
-                            if (of6.e(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
+                            if (nf6.e(supportedPerformancePoints.get(i2)).covers(performancePoint)) {
                                 return 2;
                             }
                         }
@@ -112,7 +112,7 @@ public abstract class ds {
                     }
                 }
             }
-        } catch (sq6 unused) {
+        } catch (rq6 unused) {
         }
         return 0;
     }
@@ -127,20 +127,20 @@ public abstract class ds {
     public static ColorStateList e(Context context, int i) {
         ColorStateList colorStateList;
         ColorStateList colorStateList2;
-        hj9 hj9Var;
+        gj9 gj9Var;
         Resources resources = context.getResources();
         Resources.Theme theme = context.getTheme();
-        ij9 ij9Var = new ij9(resources, theme);
-        synchronized (jj9.c) {
-            SparseArray sparseArray = (SparseArray) jj9.b.get(ij9Var);
+        hj9 hj9Var = new hj9(resources, theme);
+        synchronized (ij9.c) {
+            SparseArray sparseArray = (SparseArray) ij9.b.get(hj9Var);
             colorStateList = null;
-            if (sparseArray != null && sparseArray.size() > 0 && (hj9Var = (hj9) sparseArray.get(i)) != null) {
-                if (hj9Var.b.equals(resources.getConfiguration())) {
-                    int i2 = hj9Var.c;
+            if (sparseArray != null && sparseArray.size() > 0 && (gj9Var = (gj9) sparseArray.get(i)) != null) {
+                if (gj9Var.b.equals(resources.getConfiguration())) {
+                    int i2 = gj9Var.c;
                     if (theme == null) {
                         if (i2 != 0) {
                         }
-                        colorStateList2 = hj9Var.a;
+                        colorStateList2 = gj9Var.a;
                     }
                 }
                 sparseArray.remove(i);
@@ -150,7 +150,7 @@ public abstract class ds {
         if (colorStateList2 != null) {
             return colorStateList2;
         }
-        ThreadLocal threadLocal = jj9.a;
+        ThreadLocal threadLocal = ij9.a;
         TypedValue typedValue = (TypedValue) threadLocal.get();
         if (typedValue == null) {
             typedValue = new TypedValue();
@@ -168,23 +168,23 @@ public abstract class ds {
         if (colorStateList == null) {
             return resources.getColorStateList(i, theme);
         }
-        jj9.a(ij9Var, i, colorStateList, theme);
+        ij9.a(hj9Var, i, colorStateList, theme);
         return colorStateList;
     }
 
-    public static te9 f(n00 n00Var) {
-        gs5 p = js5.p();
-        ns5 ns5Var = q00.h;
-        vs5 vs5Var = ns5Var.b;
-        if (vs5Var == null) {
-            vs5Var = ns5Var.d();
-            ns5Var.b = vs5Var;
+    public static se9 f(n00 n00Var) {
+        fs5 p = is5.p();
+        ms5 ms5Var = q00.h;
+        us5 us5Var = ms5Var.b;
+        if (us5Var == null) {
+            us5Var = ms5Var.d();
+            ms5Var.b = us5Var;
         }
-        vfc it = vs5Var.iterator();
+        ufc it = us5Var.iterator();
         while (it.hasNext()) {
             Integer num = (Integer) it.next();
             int intValue = num.intValue();
-            if (Build.VERSION.SDK_INT >= hic.s(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), n00Var.b())) {
+            if (Build.VERSION.SDK_INT >= gic.s(intValue) && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setChannelMask(12).setEncoding(intValue).setSampleRate(48000).build(), n00Var.b())) {
                 p.c(num);
             }
         }
@@ -198,7 +198,7 @@ public abstract class ds {
 
     public static int h(int i, int i2, n00 n00Var) {
         for (int i3 = 10; i3 > 0; i3--) {
-            int t = hic.t(i3);
+            int t = gic.t(i3);
             if (t != 0 && AudioTrack.isDirectPlaybackSupported(new AudioFormat.Builder().setEncoding(i).setSampleRate(i2).setChannelMask(t).build(), n00Var.b())) {
                 return i3;
             }
@@ -221,7 +221,7 @@ public abstract class ds {
         PackageManager packageManager;
         ApplicationInfo applicationInfo;
         Bundle bundle;
-        if (p3f.a(context).getBoolean("proxy_notification_initialized", false)) {
+        if (o3f.a(context).getBoolean("proxy_notification_initialized", false)) {
             return;
         }
         try {
@@ -238,7 +238,7 @@ public abstract class ds {
             TaskCompletionSource taskCompletionSource = new TaskCompletionSource();
             try {
                 if (Binder.getCallingUid() == context.getApplicationInfo().uid) {
-                    SharedPreferences.Editor edit = p3f.a(context).edit();
+                    SharedPreferences.Editor edit = o3f.a(context).edit();
                     edit.putBoolean("proxy_notification_initialized", true);
                     edit.apply();
                     NotificationManager notificationManager = (NotificationManager) context.getSystemService(NotificationManager.class);
@@ -284,16 +284,16 @@ public abstract class ds {
 
     public static String l(Context context) {
         String str = context.getApplicationContext().getPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-        if (f2f.b(context, str) == 0) {
+        if (e2f.b(context, str) == 0) {
             return str;
         }
         if (Build.VERSION.SDK_INT >= 29) {
             str = context.getOpPackageName() + ".DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION";
-            if (f2f.b(context, str) == 0) {
+            if (e2f.b(context, str) == 0) {
                 return str;
             }
         }
-        el4.i(jg4.y("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
+        dl4.i(ig4.y("Permission ", str, " is required by your application to receive broadcasts, please add it to your manifest"));
         return null;
     }
 
@@ -304,7 +304,7 @@ public abstract class ds {
     public static void n(Context context, BroadcastReceiver broadcastReceiver, IntentFilter intentFilter) {
         int i = Build.VERSION.SDK_INT;
         if (i >= 33) {
-            ku5.g(context, broadcastReceiver, intentFilter, 2);
+            ju5.g(context, broadcastReceiver, intentFilter, 2);
         } else if (i >= 26) {
             g10.h(context, broadcastReceiver, intentFilter, 2);
         } else {

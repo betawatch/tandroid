@@ -7,9 +7,9 @@ import android.graphics.RectF;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ty2 extends View implements ptb {
+public final class ty2 extends View implements otb {
     public final Paint a;
     public final Paint b;
     public final RectF c;
@@ -35,17 +35,17 @@ public final class ty2 extends View implements ptb {
         paint2.setStrokeWidth(ol.M(2.0f));
         paint2.setStrokeCap(Paint.Cap.ROUND);
         if (i == 0) {
-            this.f = xtb.B7;
-            this.h = xtb.C7;
+            this.f = wtb.B7;
+            this.h = wtb.C7;
         } else if (i == 1) {
-            this.f = xtb.D7;
-            this.h = xtb.E7;
+            this.f = wtb.D7;
+            this.h = wtb.E7;
         } else if (i == 2) {
-            this.f = xtb.F7;
-            this.h = xtb.G7;
+            this.f = wtb.F7;
+            this.h = wtb.G7;
         } else if (i == 3) {
-            this.f = xtb.H7;
-            this.h = xtb.I7;
+            this.f = wtb.H7;
+            this.h = wtb.I7;
         }
         updateColors();
     }
@@ -94,26 +94,26 @@ public final class ty2 extends View implements ptb {
         invalidate();
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         int i = this.f;
         Paint paint = this.a;
         if (i >= 0) {
-            paint.setColor(xtb.w0(null, i, false));
+            paint.setColor(wtb.w0(null, i, false));
         } else {
             paint.setColor(this.n);
         }
         int i2 = this.h;
         Paint paint2 = this.b;
         if (i2 >= 0) {
-            paint2.setColor(xtb.w0(null, i2, false));
+            paint2.setColor(wtb.w0(null, i2, false));
         } else {
             paint2.setColor(this.r);
         }
         invalidate();
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

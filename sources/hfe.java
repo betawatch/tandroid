@@ -1,19 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hfe implements xv7 {
-    public static final hfe a = new hfe();
+public enum hfe {
+    b(Void.class),
+    c(Integer.class),
+    d(Long.class),
+    e(Float.class),
+    f(Double.class),
+    h(Boolean.class),
+    n(String.class),
+    r(h6e.class),
+    s(Integer.class),
+    w(Object.class);
+
+    public final Class a;
 
     static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+        h6e h6eVar = h6e.c;
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    hfe(Class cls) {
+        this.a = cls;
     }
 }

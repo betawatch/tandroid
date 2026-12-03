@@ -4,9 +4,9 @@ import java.lang.ref.WeakReference;
 import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class va1 implements vb6 {
+public final class va1 implements ub6 {
     public final WeakReference a;
     public final ua1 b = new ua1(this);
 
@@ -14,7 +14,7 @@ public final class va1 implements vb6 {
         this.a = new WeakReference(ta1Var);
     }
 
-    @Override // vb6
+    @Override // ub6
     public final void b(Runnable runnable, Executor executor) {
         this.b.b(runnable, executor);
     }

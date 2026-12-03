@@ -12,14 +12,14 @@ import android.graphics.drawable.Drawable;
 import android.text.Layout;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class mp0 extends Drawable {
     public final RectF a = new RectF();
     public final int b;
-    public final stb c;
-    public final nqb d;
-    public final nqb e;
+    public final rtb c;
+    public final mqb d;
+    public final mqb e;
     public final Drawable f;
     public final Drawable g;
     public int h;
@@ -27,23 +27,23 @@ public final class mp0 extends Drawable {
     public final Paint j;
     public int k;
 
-    public mp0(int i, stb stbVar, Context context) {
+    public mp0(int i, rtb rtbVar, Context context) {
         Paint paint = new Paint(1);
         this.j = paint;
         this.b = i;
-        this.c = stbVar;
-        nqb nqbVar = new nqb(pf6.M0(2131753053, null), 14.0f, ol.o());
-        this.d = nqbVar;
+        this.c = rtbVar;
+        mqb mqbVar = new mqb(of6.M0(2131753053, null), 14.0f, ol.o());
+        this.d = mqbVar;
         Layout.Alignment alignment = Layout.Alignment.ALIGN_CENTER;
-        nqbVar.a();
-        nqb nqbVar2 = new nqb("", 13.0f, null);
-        this.e = nqbVar2;
-        nqbVar2.l(4);
-        nqbVar2.a();
+        mqbVar.a();
+        mqb mqbVar2 = new mqb("", 13.0f, null);
+        this.e = mqbVar2;
+        mqbVar2.l(4);
+        mqbVar2.a();
         this.f = context.getResources().getDrawable(R.drawable.filled_topic_new_24).mutate();
         Drawable e = z00.e(context, R.drawable.arrow_more);
         this.g = e;
-        e.setAlpha(es7.i2);
+        e.setAlpha(ds7.i2);
         paint.setColor(-16777216);
         paint.setAlpha(30);
     }
@@ -52,10 +52,10 @@ public final class mp0 extends Drawable {
     public final void draw(Canvas canvas) {
         int i;
         int i2;
-        stb stbVar = this.c;
-        if (xtb.g1(stbVar)) {
-            int v0 = xtb.v0(xtb.Fa, stbVar);
-            i = xtb.v0(xtb.Ga, stbVar);
+        rtb rtbVar = this.c;
+        if (wtb.g1(rtbVar)) {
+            int v0 = wtb.v0(wtb.Fa, rtbVar);
+            i = wtb.v0(wtb.Ga, rtbVar);
             i2 = v0;
         } else {
             i = -1;
@@ -71,13 +71,13 @@ public final class mp0 extends Drawable {
             drawable2.setColorFilter(new PorterDuffColorFilter(i4, mode));
             drawable.setColorFilter(new PorterDuffColorFilter(this.k, mode));
         }
-        Paint U0 = xtb.U0("paintChatActionBackground", stbVar);
+        Paint U0 = wtb.U0("paintChatActionBackground", rtbVar);
         float M = ol.M(16.0f);
         float M2 = ol.M(16.0f);
         RectF rectF = this.a;
         canvas.drawRoundRect(rectF, M, M2, U0);
-        if (stbVar != null ? stbVar.h() : xtb.b1()) {
-            canvas.drawRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), xtb.U0("paintChatActionBackgroundDarken", stbVar));
+        if (rtbVar != null ? rtbVar.h() : wtb.b1()) {
+            canvas.drawRoundRect(rectF, ol.M(16.0f), ol.M(16.0f), wtb.U0("paintChatActionBackgroundDarken", rtbVar));
         }
         canvas.save();
         canvas.translate(0.0f, rectF.top + ol.M(17.0f));
@@ -89,14 +89,14 @@ public final class mp0 extends Drawable {
         canvas.translate(0.0f, ol.M(70.0f));
         canvas.translate(0.0f, ol.M(14.0f));
         float centerX2 = rectF.centerX();
-        nqb nqbVar = this.d;
-        this.d.c(centerX2 - (nqbVar.j() / 2.0f), nqbVar.h() / 2.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, nqbVar.h());
+        mqb mqbVar = this.d;
+        this.d.c(centerX2 - (mqbVar.j() / 2.0f), mqbVar.h() / 2.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, mqbVar.h());
         canvas.translate(0.0f, ol.M(4.0f));
         float centerX3 = rectF.centerX();
-        nqb nqbVar2 = this.e;
-        this.e.c(centerX3 - (nqbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
-        canvas.translate(0.0f, nqbVar2.h());
+        mqb mqbVar2 = this.e;
+        this.e.c(centerX3 - (mqbVar2.j() / 2.0f), 0.0f, 1.0f, i2, canvas);
+        canvas.translate(0.0f, mqbVar2.h());
         canvas.translate(0.0f, ol.M(2.0f));
         drawable.setBounds((int) (rectF.centerX() - ol.M(10.0f)), 0, (int) (rectF.centerX() + ol.M(10.0f)), ol.M(20.0f));
         drawable.draw(canvas);

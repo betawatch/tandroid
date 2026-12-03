@@ -1,39 +1,63 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import java.util.List;
+import java.util.ListIterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nqf extends c4 {
-    public static final Parcelable.Creator<nqf> CREATOR = new lbf(27);
-    public final int a;
-    public final int b;
-    public final int c;
-    public final int d;
-    public final long e;
+public final class nqf extends d3 implements ListIterator {
+    public final /* synthetic */ m3 e;
 
-    public nqf(int i, int i2, int i3, long j, int i4) {
-        this.a = i;
-        this.b = i2;
-        this.c = i3;
-        this.d = i4;
-        this.e = j;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nqf(m3 m3Var, int i) {
+        super(m3Var, ((List) m3Var.c).listIterator(i), (char) 0);
+        this.e = m3Var;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.b);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        w4f.q(parcel, 5, 8);
-        parcel.writeLong(this.e);
-        w4f.s(parcel, r);
+    @Override // java.util.ListIterator
+    public final void add(Object obj) {
+        m3 m3Var = this.e;
+        boolean isEmpty = m3Var.isEmpty();
+        b();
+        ((ListIterator) this.b).add(obj);
+        if (isEmpty) {
+            m3Var.k();
+        }
+    }
+
+    @Override // java.util.ListIterator
+    public final boolean hasPrevious() {
+        b();
+        return ((ListIterator) this.b).hasPrevious();
+    }
+
+    @Override // java.util.ListIterator
+    public final int nextIndex() {
+        b();
+        return ((ListIterator) this.b).nextIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final Object previous() {
+        b();
+        return ((ListIterator) this.b).previous();
+    }
+
+    @Override // java.util.ListIterator
+    public final int previousIndex() {
+        b();
+        return ((ListIterator) this.b).previousIndex();
+    }
+
+    @Override // java.util.ListIterator
+    public final void set(Object obj) {
+        b();
+        ((ListIterator) this.b).set(obj);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nqf(m3 m3Var) {
+        super(m3Var, (char) 0);
+        this.e = m3Var;
     }
 }

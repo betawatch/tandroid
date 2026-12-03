@@ -1,40 +1,52 @@
 // default package
 
 /* loaded from: classes.dex */
-public final class cud implements y1e {
-    public static final cud b = new cud(0);
-    public final /* synthetic */ byte a;
+public abstract class cud implements Cloneable {
+    public final eud a;
+    public eud b;
+    public boolean c = false;
 
-    public /* synthetic */ cud(byte b2) {
-        this.a = b2;
+    public cud(eud eudVar) {
+        this.a = eudVar;
+        this.b = (eud) eudVar.a(4);
     }
 
-    @Override // y1e
-    public final boolean zza(Class cls) {
-        switch (this.a) {
-            case 0:
-                return fud.class.isAssignableFrom(cls);
-            default:
-                return false;
+    public final void a(eud eudVar) {
+        b();
+        eud eudVar2 = this.b;
+        b5e b5eVar = b5e.c;
+        b5eVar.getClass();
+        b5eVar.a(eudVar2.getClass()).d(eudVar2, eudVar);
+    }
+
+    public final void b() {
+        if (this.c) {
+            eud eudVar = (eud) this.b.a(4);
+            eud eudVar2 = this.b;
+            b5e b5eVar = b5e.c;
+            b5eVar.getClass();
+            b5eVar.a(eudVar.getClass()).d(eudVar, eudVar2);
+            this.b = eudVar;
+            this.c = false;
         }
     }
 
-    @Override // y1e
-    public final o5e zzb(Class cls) {
-        switch (this.a) {
-            case 0:
-                if (!fud.class.isAssignableFrom(cls)) {
-                    String name = cls.getName();
-                    throw new IllegalArgumentException(name.length() != 0 ? "Unsupported message type: ".concat(name) : new String("Unsupported message type: "));
-                }
-                try {
-                    return (o5e) fud.d(cls.asSubclass(fud.class)).a(3);
-                } catch (Exception e) {
-                    String name2 = cls.getName();
-                    throw new RuntimeException(name2.length() != 0 ? "Unable to get message info for ".concat(name2) : new String("Unable to get message info for "), e);
-                }
-            default:
-                throw new IllegalStateException("This should never be called.");
+    public final eud c() {
+        boolean z = this.c;
+        eud eudVar = this.b;
+        if (z) {
+            return eudVar;
         }
+        b5e b5eVar = b5e.c;
+        b5eVar.getClass();
+        b5eVar.a(eudVar.getClass()).b(eudVar);
+        this.c = true;
+        return this.b;
+    }
+
+    public final /* synthetic */ Object clone() {
+        cud cudVar = (cud) this.a.a(5);
+        cudVar.a(c());
+        return cudVar;
     }
 }

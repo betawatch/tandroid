@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ee2 {
     public final a8 a;
@@ -30,21 +30,21 @@ public final class ee2 {
     public final TextView n;
     public boolean o;
 
-    public ee2(Context context, int i, mo8 mo8Var, boolean z, final de2 de2Var, stb stbVar) {
+    public ee2(Context context, int i, lo8 lo8Var, boolean z, final de2 de2Var, rtb rtbVar) {
         final byte b = 1;
         this.g = i;
         this.i = de2Var;
         final byte b2 = 0;
-        ce2 ce2Var = new ce2(z ? R.drawable.popup_fixed_alert : 0, 0, stbVar, context);
+        ce2 ce2Var = new ce2(z ? R.drawable.popup_fixed_alert : 0, 0, rtbVar, context);
         ce2Var.U = new Path();
         this.f = ce2Var;
         ce2Var.setFitItems(true);
-        if (mo8Var != null) {
-            a8 c = r7.c(false, false, ce2Var, R.drawable.msg_arrow_back, pf6.M0(2131753741, null), false, stbVar);
+        if (lo8Var != null) {
+            a8 c = r7.c(false, false, ce2Var, R.drawable.msg_arrow_back, of6.M0(2131753741, null), false, rtbVar);
             this.a = c;
-            c.setOnClickListener(new u70(mo8Var, (byte) 1));
+            c.setOnClickListener(new u70(lo8Var, (byte) 1));
         }
-        a8 c2 = r7.c(false, false, ce2Var, R.drawable.msg_tone_on, pf6.M0(2131744990, null), false, stbVar);
+        a8 c2 = r7.c(false, false, ce2Var, R.drawable.msg_tone_on, of6.M0(2131744990, null), false, rtbVar);
         this.b = c2;
         c2.setOnClickListener(new View.OnClickListener(this) { // from class: zd2
             public final /* synthetic */ ee2 b;
@@ -86,7 +86,7 @@ public final class ee2 {
                 }
             }
         });
-        a8 c3 = r7.c(false, false, ce2Var, R.drawable.msg_mute_1h, pf6.M0(2131748054, null), false, stbVar);
+        a8 c3 = r7.c(false, false, ce2Var, R.drawable.msg_mute_1h, of6.M0(2131748054, null), false, rtbVar);
         this.d = c3;
         c3.setOnClickListener(new View.OnClickListener(this) { // from class: zd2
             public final /* synthetic */ ee2 b;
@@ -128,7 +128,7 @@ public final class ee2 {
                 }
             }
         });
-        a8 c4 = r7.c(false, false, ce2Var, R.drawable.msg_mute_1h, pf6.M0(2131748054, null), false, stbVar);
+        a8 c4 = r7.c(false, false, ce2Var, R.drawable.msg_mute_1h, of6.M0(2131748054, null), false, rtbVar);
         this.e = c4;
         final byte b3 = 2;
         c4.setOnClickListener(new View.OnClickListener(this) { // from class: zd2
@@ -171,9 +171,9 @@ public final class ee2 {
                 }
             }
         });
-        r7.c(false, false, ce2Var, R.drawable.msg_mute_period, pf6.M0(2131748051, null), false, stbVar).setOnClickListener(new ae2(this, context, stbVar, i, de2Var, (byte) 0));
+        r7.c(false, false, ce2Var, R.drawable.msg_mute_period, of6.M0(2131748051, null), false, rtbVar).setOnClickListener(new ae2(this, context, rtbVar, i, de2Var, (byte) 0));
         final byte b4 = 3;
-        r7.c(false, false, ce2Var, R.drawable.msg_customize, pf6.M0(2131747631, null), false, stbVar).setOnClickListener(new View.OnClickListener(this) { // from class: zd2
+        r7.c(false, false, ce2Var, R.drawable.msg_customize, of6.M0(2131747631, null), false, rtbVar).setOnClickListener(new View.OnClickListener(this) { // from class: zd2
             public final /* synthetic */ ee2 b;
 
             {
@@ -213,7 +213,7 @@ public final class ee2 {
                 }
             }
         });
-        a8 c5 = r7.c(false, false, ce2Var, 0, "", false, stbVar);
+        a8 c5 = r7.c(false, false, ce2Var, 0, "", false, rtbVar);
         this.c = c5;
         final byte b5 = 4;
         c5.setOnClickListener(new View.OnClickListener(this) { // from class: zd2
@@ -258,21 +258,21 @@ public final class ee2 {
         });
         FrameLayout frameLayout = new FrameLayout(context);
         this.m = frameLayout;
-        vub.h(xtb.H8, stbVar, frameLayout);
-        ce2Var.a(frameLayout, tye.o(-1, 8));
+        uub.h(wtb.H8, rtbVar, frameLayout);
+        ce2Var.a(frameLayout, sye.o(-1, 8));
         TextView textView = new TextView(context);
         this.n = textView;
         textView.setPadding(ol.M(13.0f), ol.M(8.0f), ol.M(13.0f), ol.M(8.0f));
         textView.setTextSize(1, 13.0f);
-        vub.X(textView, xtb.E8, stbVar);
+        uub.X(textView, wtb.E8, rtbVar);
         frameLayout.setTag(R.id.fit_width_tag, 1);
         textView.setTag(R.id.fit_width_tag, 1);
-        ce2Var.a(textView, tye.o(-2, -2));
-        int i2 = xtb.I5;
-        eg0 Y = xtb.Y(xtb.v0(i2, stbVar), 0, 6);
-        rub M = vub.M(i2);
+        ce2Var.a(textView, sye.o(-2, -2));
+        int i2 = wtb.I5;
+        eg0 Y = wtb.Y(wtb.v0(i2, rtbVar), 0, 6);
+        qub M = uub.M(i2);
         textView.setBackground(Y);
-        vub.j(textView, Y, null, M, stbVar);
+        uub.j(textView, Y, null, M, rtbVar);
         final byte b6 = 5;
         textView.setOnClickListener(new View.OnClickListener(this) { // from class: zd2
             public final /* synthetic */ ee2 b;
@@ -324,32 +324,32 @@ public final class ee2 {
         int i5 = (i3 - (i4 * 3600)) / 60;
         if (i2 != 0) {
             sb.append(i2);
-            sb.append(pf6.M0(2131745407, null));
+            sb.append(of6.M0(2131745407, null));
         }
         if (i4 != 0) {
             if (sb.length() > 0) {
                 sb.append(" ");
             }
             sb.append(i4);
-            sb.append(pf6.M0(2131745406, null));
+            sb.append(of6.M0(2131745406, null));
         }
         if (i5 != 0) {
             if (sb.length() > 0) {
                 sb.append(" ");
             }
             sb.append(i5);
-            sb.append(pf6.M0(2131745405, null));
+            sb.append(of6.M0(2131745405, null));
         }
-        return pf6.a0("MuteForButton", null, 2131748052, sb.toString());
+        return of6.a0("MuteForButton", null, 2131748052, sb.toString());
     }
 
     public static void c(a8 a8Var, int i) {
-        int w0 = xtb.w0(null, i, false);
+        int w0 = wtb.w0(null, i, false);
         a8Var.c(i, i);
         a8Var.h(0.1f, i);
         if (a8Var.getTextView() == null || a8Var.getTextView().getCurrentTextColor() != w0) {
             a8Var.d(w0, w0);
-            a8Var.setSelectorColor(xtb.p1(0.1f, w0));
+            a8Var.setSelectorColor(wtb.p1(0.1f, w0));
         }
     }
 
@@ -408,21 +408,21 @@ public final class ee2 {
             return;
         }
         int i4 = this.g;
-        boolean p2 = zg7.s1(i4).p2(j, j2, null);
+        boolean p2 = yg7.s1(i4).p2(j, j2, null);
         a8 a8Var = this.c;
         a8 a8Var2 = this.b;
         if (p2) {
-            a8Var.j(pf6.M0(2131743489, null), R.drawable.msg_unmute, null);
-            i = xtb.x6;
+            a8Var.j(of6.M0(2131743489, null), R.drawable.msg_unmute, null);
+            i = wtb.x6;
             a8Var2.setVisibility(8);
         } else {
-            a8Var.j(pf6.M0(2131748049, null), R.drawable.msg_mute, null);
-            int i5 = xtb.q7;
+            a8Var.j(of6.M0(2131748049, null), R.drawable.msg_mute, null);
+            int i5 = wtb.q7;
             a8Var2.setVisibility(0);
-            if (zg7.s1(i4).q2(j, j2)) {
-                a8Var2.j(pf6.M0(2131744992, null), R.drawable.msg_tone_off, null);
+            if (yg7.s1(i4).q2(j, j2)) {
+                a8Var2.j(of6.M0(2131744992, null), R.drawable.msg_tone_off, null);
             } else {
-                a8Var2.j(pf6.M0(2131744990, null), R.drawable.msg_tone_on, null);
+                a8Var2.j(of6.M0(2131744990, null), R.drawable.msg_tone_on, null);
             }
             i = i5;
         }
@@ -433,7 +433,7 @@ public final class ee2 {
             i2 = 0;
             i3 = 0;
         } else {
-            SharedPreferences sharedPreferences = zg7.s1(i4).X3;
+            SharedPreferences sharedPreferences = yg7.s1(i4).X3;
             i3 = sharedPreferences.getInt("last_selected_mute_until_time", 0);
             i2 = sharedPreferences.getInt("last_selected_mute_until_time2", 0);
         }
@@ -441,7 +441,7 @@ public final class ee2 {
         if (i3 != 0) {
             this.l = i3;
             a8Var3.setVisibility(0);
-            a8Var3.getImageView().setImageDrawable(pyb.a(i3));
+            a8Var3.getImageView().setImageDrawable(oyb.a(i3));
             a8Var3.setText(b(i3));
         } else {
             a8Var3.setVisibility(8);
@@ -450,7 +450,7 @@ public final class ee2 {
         if (i2 != 0) {
             this.k = i2;
             a8Var4.setVisibility(0);
-            a8Var4.getImageView().setImageDrawable(pyb.a(i2));
+            a8Var4.getImageView().setImageDrawable(oyb.a(i2));
             a8Var4.setText(b(i2));
         } else {
             a8Var4.setVisibility(8);
@@ -464,7 +464,7 @@ public final class ee2 {
         } else {
             frameLayout.setVisibility(0);
             textView.setVisibility(0);
-            textView.setText(ol.O2(pf6.G(hashSet.size(), "TopicNotificationsExceptions", new Object[0]), xtb.n6, 1, null, null));
+            textView.setText(ol.O2(of6.G(hashSet.size(), "TopicNotificationsExceptions", new Object[0]), wtb.n6, 1, null, null));
         }
     }
 }

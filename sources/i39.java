@@ -4,25 +4,20 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class i39 extends c4 {
-    public static final Parcelable.Creator<i39> CREATOR = new egd((byte) 28);
-    public final l39 a;
-    public final r61 b;
+    public static final Parcelable.Creator<i39> CREATOR = new dgd((byte) 29);
+    public final String a;
+    public final String b;
+    public final String c;
 
-    public i39(String str, int i) {
-        v2f.h(str);
-        try {
-            this.a = l39.a(str);
-            try {
-                this.b = r61.a(i);
-            } catch (q61 e) {
-                throw new IllegalArgumentException(e);
-            }
-        } catch (k39 e2) {
-            throw new IllegalArgumentException(e2);
-        }
+    public i39(String str, String str2, String str3) {
+        u2f.h(str);
+        this.a = str;
+        u2f.h(str2);
+        this.b = str2;
+        this.c = str3;
     }
 
     public final boolean equals(Object obj) {
@@ -30,23 +25,28 @@ public final class i39 extends c4 {
             return false;
         }
         i39 i39Var = (i39) obj;
-        return this.a.equals(i39Var.a) && this.b.equals(i39Var.b);
+        return p1f.a(this.a, i39Var.a) && p1f.a(this.b, i39Var.b) && p1f.a(this.c, i39Var.c);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b});
+        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
     }
 
     public final String toString() {
-        return z00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
+        StringBuilder sb = new StringBuilder("PublicKeyCredentialRpEntity{\n id='");
+        sb.append(this.a);
+        sb.append("', \n name='");
+        sb.append(this.b);
+        sb.append("', \n icon='");
+        return z00.k(sb, this.c, "'}");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        this.a.getClass();
-        w4f.l(parcel, 2, "public-key");
-        w4f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.l(parcel, 3, this.b);
+        v4f.l(parcel, 4, this.c);
+        v4f.s(parcel, r);
     }
 }

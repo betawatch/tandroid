@@ -1,116 +1,382 @@
 // default package
 
-import android.graphics.Path;
-import android.util.Log;
+import android.graphics.BlendMode;
+import android.graphics.Canvas;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.os.Build;
+import android.text.TextUtils;
+import java.io.File;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.Components.RadialProgress2;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class q68 {
-    public char a;
-    public final float[] b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class q68 extends af0 implements ks3 {
+    public RectF H;
+    public RadialProgress2 I;
+    public TLRPC.TL_wallPaper J;
+    public int K;
+    public LinearGradient L;
+    public int M;
+    public int N;
+    public int O;
+    public int P;
+    public int Q;
+    public Paint R;
+    public ml7 S;
+    public int T;
+    public jwb U;
+    public int V;
 
-    public q68(q68 q68Var) {
-        this.a = q68Var.a;
-        float[] fArr = q68Var.b;
-        this.b = e2f.b(fArr.length, fArr);
-    }
-
-    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
-        double d;
-        double d2;
-        double radians = Math.toRadians(f7);
-        double cos = Math.cos(radians);
-        double sin = Math.sin(radians);
-        double d3 = f;
-        double d4 = f2;
-        double d5 = f5;
-        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
-        double d7 = f6;
-        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
-        double d9 = f4;
-        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
-        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
-        double d12 = d6 - d10;
-        double d13 = d8 - d11;
-        double d14 = (d6 + d10) / 2.0d;
-        double d15 = (d8 + d11) / 2.0d;
-        double d16 = (d13 * d13) + (d12 * d12);
-        if (d16 == 0.0d) {
-            Log.w("PathParser", " Points are coincident");
+    @Override // ks3
+    public final void B(boolean z) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
+        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
             return;
         }
-        double d17 = (1.0d / d16) - 0.25d;
-        if (d17 < 0.0d) {
-            Log.w("PathParser", "Points are too far apart " + d16);
-            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
-            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
-            return;
-        }
-        double sqrt2 = Math.sqrt(d17);
-        double d18 = sqrt2 * d12;
-        double d19 = sqrt2 * d13;
-        if (z == z2) {
-            d = d14 - d19;
-            d2 = d15 + d18;
+        if (z) {
+            this.I.setIcon(4, false, true);
         } else {
-            d = d14 + d19;
-            d2 = d15 - d18;
-        }
-        double atan2 = Math.atan2(d8 - d2, d6 - d);
-        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
-        if (z2 != (atan22 >= 0.0d)) {
-            atan22 = atan22 > 0.0d ? atan22 - 6.283185307179586d : atan22 + 6.283185307179586d;
-        }
-        double d20 = d * d5;
-        double d21 = d2 * d7;
-        double d22 = (d20 * cos) - (d21 * sin);
-        double d23 = (d21 * cos) + (d20 * sin);
-        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
-        double cos2 = Math.cos(radians);
-        double sin2 = Math.sin(radians);
-        double cos3 = Math.cos(atan2);
-        double sin3 = Math.sin(atan2);
-        double d24 = -d5;
-        double d25 = d24 * cos2;
-        double d26 = d7 * sin2;
-        double d27 = (d25 * sin3) - (d26 * cos3);
-        double d28 = d24 * sin2;
-        double d29 = d7 * cos2;
-        double d30 = atan22 / ceil;
-        double d31 = (cos3 * d29) + (sin3 * d28);
-        double d32 = d3;
-        double d33 = d4;
-        int i = 0;
-        double d34 = atan2;
-        while (i < ceil) {
-            double d35 = d34 + d30;
-            double sin4 = Math.sin(d35);
-            double cos4 = Math.cos(d35);
-            int i2 = ceil;
-            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
-            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
-            double d38 = (d25 * sin4) - (d26 * cos4);
-            double d39 = (cos4 * d29) + (sin4 * d28);
-            double d40 = d35 - d34;
-            double tan = Math.tan(d40 / 2.0d);
-            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
-            path.rLineTo(0.0f, 0.0f);
-            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) ((d31 * sqrt3) + d33), (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
-            i++;
-            d33 = d37;
-            cos2 = cos2;
-            d28 = d28;
-            d34 = d35;
-            d31 = d39;
-            d32 = d36;
-            ceil = i2;
-            d27 = d38;
-            d30 = d30;
+            v(tL_wallPaper2, true, z);
         }
     }
 
-    public q68(char c, float[] fArr) {
-        this.a = c;
-        this.b = fArr;
+    @Override // ks3
+    public final void O(String str) {
+        this.I.o(true, 1.0f);
+        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
+        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
+            return;
+        }
+        v(tL_wallPaper2, false, true);
+    }
+
+    @Override // ks3
+    public int getObserverTag() {
+        return this.T;
+    }
+
+    @Override // ks3
+    public final void h(long j, long j2) {
+        RadialProgress2 radialProgress2 = this.I;
+        radialProgress2.o(true, Math.min(1.0f, j / j2));
+        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
+        if ((!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) || radialProgress2.i.q == 10) {
+            return;
+        }
+        v(tL_wallPaper2, false, true);
+    }
+
+    @Override // af0, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        w(false);
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:11:0x0055  */
+    /* JADX WARN: Removed duplicated region for block: B:15:0x006f  */
+    /* JADX WARN: Removed duplicated region for block: B:18:0x0088  */
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0096  */
+    /* JADX WARN: Removed duplicated region for block: B:36:0x0162  */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x01a4  */
+    /* JADX WARN: Removed duplicated region for block: B:42:? A[RETURN, SYNTHETIC] */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0174  */
+    /* JADX WARN: Removed duplicated region for block: B:61:0x0154  */
+    /* JADX WARN: Removed duplicated region for block: B:62:0x008b  */
+    /* JADX WARN: Removed duplicated region for block: B:63:0x0072  */
+    /* JADX WARN: Removed duplicated region for block: B:66:0x0059  */
+    /* JADX WARN: Removed duplicated region for block: B:69:0x003f  */
+    /* JADX WARN: Removed duplicated region for block: B:7:0x003b  */
+    @Override // af0, android.view.View
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void onDraw(Canvas canvas) {
+        int i;
+        int i2;
+        mwb mwbVar;
+        int i3;
+        int i4;
+        mwb mwbVar2;
+        int i5;
+        int i6;
+        mwb mwbVar3;
+        int i7;
+        float f;
+        ml7 ml7Var;
+        BlendMode blendMode;
+        RadialProgress2 radialProgress2 = this.I;
+        RectF rectF = this.H;
+        Paint paint = this.R;
+        jwb jwbVar = this.U;
+        float f2 = jwbVar.a.d.n1;
+        this.a.P(null);
+        mwb mwbVar4 = jwbVar.a.d;
+        if (mwbVar4.b == 2) {
+            i = mwbVar4.b1;
+        } else {
+            int C0 = wtb.C0(wtb.Ee);
+            i = (int) mwbVar4.w.j;
+            if (i == 0) {
+                i2 = C0;
+                mwbVar = jwbVar.a.d;
+                if (mwbVar.b != 2) {
+                    i3 = mwbVar.d1;
+                } else {
+                    int C02 = wtb.C0(wtb.Fe);
+                    i3 = (int) mwbVar.w.k;
+                    if (i3 == 0) {
+                        i4 = C02;
+                        mwbVar2 = jwbVar.a.d;
+                        if (mwbVar2.b == 2) {
+                            i5 = mwbVar2.e1;
+                        } else {
+                            int C03 = wtb.C0(wtb.Ge);
+                            i5 = (int) mwbVar2.w.l;
+                            if (i5 == 0) {
+                                i6 = C03;
+                                mwbVar3 = jwbVar.a.d;
+                                if (mwbVar3.b != 2) {
+                                    i7 = mwbVar3.f1;
+                                } else {
+                                    int C04 = wtb.C0(wtb.He);
+                                    i7 = (int) mwbVar3.w.m;
+                                    if (i7 == 0) {
+                                        i7 = C04;
+                                    }
+                                }
+                                mwb mwbVar5 = jwbVar.a.d;
+                                int i8 = mwbVar5.b != 2 ? mwbVar5.j1 : mwbVar5.w.n;
+                                int i9 = mwbVar5.m1;
+                                if (i4 != 0) {
+                                    f = 0.0f;
+                                    this.L = null;
+                                    this.S = null;
+                                    this.a.W(null);
+                                } else if (this.L != null && i2 == this.M && i4 == this.N && i6 == this.O && i7 == this.P && i8 == this.Q) {
+                                    f = 0.0f;
+                                } else {
+                                    this.M = i2;
+                                    this.N = i4;
+                                    this.O = i6;
+                                    this.P = i7;
+                                    this.Q = i8;
+                                    if (i6 != 0) {
+                                        this.L = null;
+                                        ml7 ml7Var2 = this.S;
+                                        if (ml7Var2 != null) {
+                                            int i10 = i7;
+                                            f = 0.0f;
+                                            ml7Var2.p(false, i2, i4, i6, i10);
+                                        } else {
+                                            int i11 = i7;
+                                            f = 0.0f;
+                                            ml7 ml7Var3 = new ml7(false, i2, i4, i6, i11);
+                                            this.S = ml7Var3;
+                                            ml7Var3.P = ol.M(6.0f);
+                                            ml7Var3.h();
+                                            this.S.s(this);
+                                        }
+                                        ImageReceiver imageReceiver = this.a;
+                                        if (f2 < f) {
+                                            imageReceiver.W(this.S.h);
+                                        } else {
+                                            imageReceiver.W(null);
+                                            int i12 = Build.VERSION.SDK_INT;
+                                            ImageReceiver imageReceiver2 = this.a;
+                                            if (i12 >= 29) {
+                                                blendMode = BlendMode.SOFT_LIGHT;
+                                                imageReceiver2.P(blendMode);
+                                            } else {
+                                                imageReceiver2.p1 = new PorterDuffColorFilter(jwbVar.a.d.l1, PorterDuff.Mode.SRC_IN);
+                                            }
+                                        }
+                                    } else {
+                                        f = 0.0f;
+                                        Rect d = ve0.d(ve0.c(i8), getMeasuredWidth(), getMeasuredHeight());
+                                        this.L = new LinearGradient(d.left, d.top, d.right, d.bottom, new int[]{i2, i4}, (float[]) null, Shader.TileMode.CLAMP);
+                                        this.S = null;
+                                        this.a.W(null);
+                                    }
+                                }
+                                ml7Var = this.S;
+                                if (ml7Var == null) {
+                                    ml7Var.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+                                    this.S.draw(canvas);
+                                } else {
+                                    paint.setShader(this.L);
+                                    if (this.L == null) {
+                                        paint.setColor(i2);
+                                    }
+                                    rectF.set(f, f, getMeasuredWidth(), getMeasuredHeight());
+                                    canvas.drawRoundRect(rectF, ol.M(6.0f), ol.M(6.0f), paint);
+                                }
+                                super.onDraw(canvas);
+                                if (radialProgress2.i.q == 4) {
+                                    radialProgress2.setColors(i9, i9, -1, -1);
+                                    radialProgress2.draw(canvas);
+                                    return;
+                                }
+                                return;
+                            }
+                        }
+                        i6 = i5;
+                        mwbVar3 = jwbVar.a.d;
+                        if (mwbVar3.b != 2) {
+                        }
+                        mwb mwbVar52 = jwbVar.a.d;
+                        if (mwbVar52.b != 2) {
+                        }
+                        int i92 = mwbVar52.m1;
+                        if (i4 != 0) {
+                        }
+                        ml7Var = this.S;
+                        if (ml7Var == null) {
+                        }
+                        super.onDraw(canvas);
+                        if (radialProgress2.i.q == 4) {
+                        }
+                    }
+                }
+                i4 = i3;
+                mwbVar2 = jwbVar.a.d;
+                if (mwbVar2.b == 2) {
+                }
+                i6 = i5;
+                mwbVar3 = jwbVar.a.d;
+                if (mwbVar3.b != 2) {
+                }
+                mwb mwbVar522 = jwbVar.a.d;
+                if (mwbVar522.b != 2) {
+                }
+                int i922 = mwbVar522.m1;
+                if (i4 != 0) {
+                }
+                ml7Var = this.S;
+                if (ml7Var == null) {
+                }
+                super.onDraw(canvas);
+                if (radialProgress2.i.q == 4) {
+                }
+            }
+        }
+        i2 = i;
+        mwbVar = jwbVar.a.d;
+        if (mwbVar.b != 2) {
+        }
+        i4 = i3;
+        mwbVar2 = jwbVar.a.d;
+        if (mwbVar2.b == 2) {
+        }
+        i6 = i5;
+        mwbVar3 = jwbVar.a.d;
+        if (mwbVar3.b != 2) {
+        }
+        mwb mwbVar5222 = jwbVar.a.d;
+        if (mwbVar5222.b != 2) {
+        }
+        int i9222 = mwbVar5222.m1;
+        if (i4 != 0) {
+        }
+        ml7Var = this.S;
+        if (ml7Var == null) {
+        }
+        super.onDraw(canvas);
+        if (radialProgress2.i.q == 4) {
+        }
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(ol.M(100.0f), ol.M(100.0f));
+    }
+
+    public void setPattern(TLRPC.TL_wallPaper tL_wallPaper) {
+        q68 q68Var;
+        this.J = tL_wallPaper;
+        if (tL_wallPaper != null) {
+            q68Var = this;
+            q68Var.i(1, 0L, cr5.c(pe4.x(tL_wallPaper.document.thumbs, ol.M(100.0f), false, null, false), tL_wallPaper.document), null, tL_wallPaper, "100_100", null, "png");
+        } else {
+            q68Var = this;
+            q68Var.setImageDrawable(null);
+        }
+        q68Var.w(false);
+    }
+
+    public final void v(Object obj, boolean z, boolean z2) {
+        File L;
+        String str;
+        int i = this.K;
+        RadialProgress2 radialProgress2 = this.I;
+        if (obj instanceof TLRPC.TL_wallPaper) {
+            TLRPC.TL_wallPaper tL_wallPaper = (TLRPC.TL_wallPaper) obj;
+            String s = pe4.s(null, tL_wallPaper.document);
+            if (TextUtils.isEmpty(s)) {
+                return;
+            }
+            pe4.H(i);
+            L = pe4.L(tL_wallPaper.document, null, true, true);
+            str = s;
+        } else {
+            if (!(obj instanceof os6)) {
+                radialProgress2.setIcon(6, z, z2);
+                return;
+            }
+            os6 os6Var = (os6) obj;
+            TLRPC.Photo photo = os6Var.K;
+            if (photo != null) {
+                TLRPC.PhotoSize x = pe4.x(photo.sizes, this.V, true, null, false);
+                pe4.H(i);
+                L = pe4.L(x, null, true, true);
+                str = pe4.s(null, x);
+            } else {
+                L = br5.w(os6Var.C);
+                str = L.getName();
+            }
+            if (TextUtils.isEmpty(str)) {
+                return;
+            }
+        }
+        if (L.exists()) {
+            ms3.q(i).v(this);
+            radialProgress2.o(z2, 1.0f);
+            radialProgress2.setIcon(6, z, z2);
+            return;
+        }
+        ms3.q(i).a(str, null, this);
+        pe4.H(i).U(str);
+        Float s2 = br5.z().s(str);
+        if (s2 != null) {
+            radialProgress2.o(z2, s2.floatValue());
+        } else {
+            radialProgress2.o(z2, 0.0f);
+        }
+        radialProgress2.setIcon(10, z, z2);
+    }
+
+    public final void w(boolean z) {
+        TLRPC.TL_wallPaper tL_wallPaper = this.U.a.d.Y0;
+        TLRPC.TL_wallPaper tL_wallPaper2 = this.J;
+        if (!(tL_wallPaper2 == null && tL_wallPaper == null) && (tL_wallPaper == null || tL_wallPaper2 == null || tL_wallPaper2.id != tL_wallPaper.id)) {
+            this.I.setIcon(4, false, z);
+        } else {
+            v(tL_wallPaper, false, z);
+        }
+        super.invalidate();
+    }
+
+    @Override // ks3
+    public final void m(long j, long j2) {
     }
 }

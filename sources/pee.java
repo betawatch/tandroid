@@ -1,21 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class pee implements xv7 {
-    public static final pee a = new pee();
-    public static final ld4 b = new ld4("errorCode", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("isColdCall", z00.n(utb.p(qtd.class, new lrd(2))));
-    public static final ld4 d = new ld4("imageInfo", z00.n(utb.p(qtd.class, new lrd(3))));
-    public static final ld4 e = new ld4("subjectSegmenterOptions", z00.n(utb.p(qtd.class, new lrd(4))));
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
 
-    @Override // o54
-    public final void a(Object obj, Object obj2) {
-        r3e r3eVar = (r3e) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, r3eVar.a);
-        yv7Var.a(c, r3eVar.b);
-        yv7Var.a(d, null);
-        yv7Var.a(e, r3eVar.c);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class pee {
+    public static final Charset a;
+    public static final byte[] b;
+
+    static {
+        Charset.forName("US-ASCII");
+        a = Charset.forName("UTF-8");
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
     }
 }

@@ -1,170 +1,159 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.drawable.Drawable;
+import android.graphics.Rect;
 import android.view.View;
+import java.util.ArrayList;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class vfb extends Drawable {
-    public int a;
-    public final View b;
-    public final Paint c;
-    public final Paint d;
-    public final tm g;
-    public boolean h;
-    public Paint i;
-    public int e = es7.d4;
-    public final float[] f = new float[15];
-    Path j = new Path();
+public final class vfb extends meb {
+    public final ea9 J;
+    public final ufb K;
+    public final y89 L;
+    public final ImageReceiver M;
+    public final tm N;
+    public final tn O;
+    public boolean P;
 
-    public vfb(View view) {
-        this.b = view;
-        this.g = new tm(350L, view, j63.h);
-        Paint paint = new Paint(1);
-        this.c = paint;
-        paint.setShadowLayer(ol.M(4.0f), 0.0f, 0.0f, 1593835520);
-        Paint paint2 = new Paint(1);
-        this.d = paint2;
-        paint2.setColor(-1);
-    }
-
-    public final void a() {
-        int i = this.a + 1;
-        this.a = i;
-        if (i >= 2) {
-            this.a = 0;
+    public vfb(Context context, oeb oebVar, TL_stories.TL_mediaAreaSuggestedReaction tL_mediaAreaSuggestedReaction, wx3 wx3Var) {
+        super(context, oebVar, tL_mediaAreaSuggestedReaction);
+        TLRPC.TL_availableReaction tL_availableReaction;
+        ArrayList arrayList;
+        ufb ufbVar = new ufb(this);
+        this.K = ufbVar;
+        y89 y89Var = new y89(this);
+        this.L = y89Var;
+        this.M = new ImageReceiver(this);
+        this.N = new tm(this);
+        this.O = new tn(false, false, false);
+        ea9 d = ea9.d(tL_mediaAreaSuggestedReaction.reaction);
+        this.J = d;
+        if (tL_mediaAreaSuggestedReaction.flipped) {
+            ufbVar.b(true, false);
         }
-    }
-
-    public final void b(boolean z, boolean z2) {
-        this.h = z;
-        if (z2) {
-            this.b.invalidate();
-        } else {
-            this.g.e(true, z ? 1.0f : 0.0f);
-        }
-    }
-
-    public final void c(float f) {
-        this.c.setShadowLayer(ol.M(2.0f) / f, 0.0f, ol.O(0.7f) / f, lo2.o(-16777216, 45));
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        int i;
-        Paint paint;
-        int i2;
-        int i3;
-        float centerX = getBounds().centerX();
-        float[] fArr = this.f;
-        int i4 = 0;
-        fArr[0] = centerX;
-        int i5 = 1;
-        fArr[1] = getBounds().centerY();
-        int i6 = 2;
-        fArr[2] = getBounds().height() / 2.0f;
-        int i7 = 3;
-        fArr[3] = (getBounds().width() * 1.027f) + getBounds().left;
-        int i8 = 4;
-        fArr[4] = (getBounds().height() * 0.956f) + getBounds().top;
-        fArr[5] = getBounds().height() * 0.055f;
-        fArr[6] = (getBounds().width() * 0.843f) + getBounds().left;
-        fArr[7] = (getBounds().height() * 0.812f) + getBounds().top;
-        fArr[8] = getBounds().height() * 0.132f;
-        fArr[9] = (getBounds().width() * (-0.02699995f)) + getBounds().left;
-        fArr[10] = (getBounds().height() * 0.956f) + getBounds().top;
-        fArr[11] = getBounds().height() * 0.055f;
-        fArr[12] = (getBounds().width() * 0.157f) + getBounds().left;
-        fArr[13] = (getBounds().height() * 0.812f) + getBounds().top;
-        fArr[14] = getBounds().height() * 0.132f;
-        float e = this.g.e(false, this.h ? 1.0f : 0.0f);
-        int i9 = this.a;
-        Paint paint2 = this.d;
-        if (i9 == 0) {
-            paint2.setColor(-1);
-        } else if (i9 == 1) {
-            if (this.i == null) {
-                Paint paint3 = new Paint(1);
-                this.i = paint3;
-                paint3.setColor(-16777216);
-                this.i.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-                this.i.setStrokeWidth(ol.M(3.0f));
+        ufbVar.c(getScaleX());
+        y89Var.e(d);
+        wx3Var.getClass();
+        String str = d.f;
+        str = str == null ? s87.U(dm.e(wx3Var.b, d.g)) : str;
+        if (str != null && (arrayList = (ArrayList) wx3Var.e.get(str)) != null && !arrayList.isEmpty()) {
+            int min = Math.min(1, arrayList.size());
+            for (int i = 0; i < min; i++) {
+                wx3Var.m((TLRPC.Document) arrayList.get(i));
             }
-            paint2.setColor(lo2.o(-16777216, es7.K1));
         }
-        if (this.e != 255 || this.a == 1) {
-            canvas.saveLayerAlpha(getBounds().left - (getBounds().width() * 0.2f), getBounds().top, (getBounds().width() * 0.2f) + getBounds().right, (getBounds().height() * 0.2f) + getBounds().bottom, this.e, 31);
-        } else {
-            canvas.save();
+        if (this.J.f != null && (tL_availableReaction = (TLRPC.TL_availableReaction) gw6.d0(xgc.t0).r.get(this.J.f)) != null) {
+            this.M.d0(cr5.b(tL_availableReaction.center_icon), "40_40_lastreactframe", null, "webp", tL_availableReaction, 1);
         }
-        this.j.rewind();
-        int i10 = 0;
-        while (i10 < i6) {
-            if (this.a == i5 && i10 == 0) {
-                i2 = i6;
-            } else {
-                if (i10 == 0) {
-                    paint = this.c;
-                    i = i5;
-                } else {
-                    i = i4;
-                    paint = paint2;
-                }
-                int i11 = i4;
-                while (i11 < 5) {
-                    if (i11 == i5 || i11 == i6) {
-                        i3 = i6;
-                        if (e != 1.0f) {
-                            int i12 = i11 * 3;
-                            this.j.addCircle(fArr[i12], fArr[i12 + 1], ((1.0f - e) * fArr[i12 + 2]) - i, Path.Direction.CW);
-                        }
-                    } else if (i11 == i7 || i11 == i8) {
-                        i3 = i6;
-                        if (e != 0.0f) {
-                            int i13 = i11 * 3;
-                            this.j.addCircle(fArr[i13], fArr[i13 + 1], (fArr[i13 + 2] * e) - i, Path.Direction.CW);
-                        }
-                    } else {
-                        int i14 = i11 * 3;
-                        i3 = i6;
-                        this.j.addCircle(fArr[i14], fArr[i14 + 1], fArr[i14 + 2] - i, Path.Direction.CW);
-                    }
-                    i11++;
-                    i6 = i3;
-                    i7 = 3;
-                    i5 = 1;
-                    i8 = 4;
-                }
-                i2 = i6;
-                canvas.drawPath(this.j, paint);
-            }
-            i10++;
-            i6 = i2;
-            i7 = 3;
-            i4 = 0;
-            i5 = 1;
-            i8 = 4;
+        tn tnVar = this.O;
+        tnVar.b = 17;
+        tnVar.x(ol.o1("fonts/rcondensedbold.ttf"));
+        this.O.w(ol.M(18.0f));
+        this.O.N = ol.q.x;
+        if (tL_mediaAreaSuggestedReaction.dark) {
+            this.K.a();
+            this.O.u(-1);
         }
+    }
+
+    @Override // meb
+    public final void a(Canvas canvas) {
+        int measuredWidth = getMeasuredWidth();
+        int measuredHeight = getMeasuredHeight();
+        ufb ufbVar = this.K;
+        ufbVar.setBounds(0, 0, measuredWidth, measuredHeight);
+        ufbVar.draw(canvas);
+        float measuredWidth2 = ((int) (getMeasuredWidth() * 0.61f)) / 2.0f;
+        float centerX = ufbVar.getBounds().centerX() - measuredWidth2;
+        float centerY = ufbVar.getBounds().centerY() - measuredWidth2;
+        float centerX2 = ufbVar.getBounds().centerX() + measuredWidth2;
+        float centerY2 = ufbVar.getBounds().centerY() + measuredWidth2;
+        float height = (ufbVar.getBounds().height() * 0.427f) + ufbVar.getBounds().top;
+        float f = height - measuredWidth2;
+        float f2 = height + measuredWidth2;
+        float e = this.N.e(false, this.P ? 1.0f : 0.0f);
+        Rect rect = ol.Q;
+        rect.set((int) centerX, (int) ol.S1(centerY, f, e), (int) centerX2, (int) ol.S1(centerY2, f2, e));
+        int i = ufbVar.a == 1 ? -1 : -16777216;
+        y89 y89Var = this.L;
+        y89Var.d(i);
+        y89Var.c(rect);
+        y89Var.a(canvas);
+        float height2 = (ufbVar.getBounds().height() * 0.839f) + ufbVar.getBounds().top;
+        tn tnVar = this.O;
+        tnVar.setBounds(ufbVar.getBounds().left, (int) (height2 - ol.M(10.0f)), ufbVar.getBounds().right, (int) (ol.M(10.0f) + height2));
+        canvas.save();
+        canvas.scale(e, e, ufbVar.getBounds().centerX(), height2);
+        tnVar.draw(canvas);
         canvas.restore();
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return 0;
+    public final void c(TL_stories.StoryViews storyViews, boolean z) {
+        tm tmVar = this.N;
+        if (storyViews != null) {
+            for (int i = 0; i < storyViews.reactions.size(); i++) {
+                if (ha9.c(storyViews.reactions.get(i).reaction, this.J)) {
+                    boolean z2 = z && this.P;
+                    this.P = storyViews.reactions.get(i).count > 0;
+                    this.O.t(ol.p0(storyViews.reactions.get(i).count, 0), z2, true);
+                    if (z) {
+                        return;
+                    }
+                    tmVar.e(true, this.P ? 1.0f : 0.0f);
+                    return;
+                }
+            }
+        }
+        this.P = false;
+        invalidate();
+        if (z) {
+            return;
+        }
+        tmVar.e(true, this.P ? 1.0f : 0.0f);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.e = i;
+    public dm getAnimatedEmojiDrawable() {
+        return this.L.b;
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        if (getParent() instanceof View) {
+            ((View) getParent()).invalidate();
+        }
+    }
+
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.L.b(true);
+        this.M.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.L.b(false);
+        this.M.K();
+    }
+
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, i2);
+        this.O.w(Math.min(ol.M(18.0f), getMeasuredHeight() * 0.156f));
+    }
+
+    @Override // android.view.View
+    public void setScaleX(float f) {
+        if (getScaleX() != f) {
+            this.K.c(f);
+            super.setScaleX(f);
+        }
     }
 }

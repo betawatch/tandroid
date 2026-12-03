@@ -2,23 +2,23 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ua implements md, oic {
+public final /* synthetic */ class ua implements md, nic {
     public final /* synthetic */ fb a;
 
     public /* synthetic */ ua(fb fbVar) {
         this.a = fbVar;
     }
 
-    @Override // oic
+    @Override // nic
     public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
         gt gtVar;
-        cec cecVar = (cec) obj;
-        boolean I = cecVar.I(xa.class);
+        bec becVar = (bec) obj;
+        boolean I = becVar.I(xa.class);
         fb fbVar = this.a;
         if (I) {
-            String charSequence = cecVar.m.toString();
+            String charSequence = becVar.m.toString();
             st stVar = fbVar.M;
             if (stVar != null) {
                 stVar.a(charSequence);
@@ -26,13 +26,13 @@ public final /* synthetic */ class ua implements md, oic {
             }
             return;
         }
-        if (!cecVar.I(bb.class) || (gtVar = fbVar.O) == null) {
+        if (!becVar.I(bb.class) || (gtVar = fbVar.O) == null) {
             return;
         }
         try {
-            gtVar.a(fb.a((t87) cecVar.I));
+            gtVar.a(fb.a((s87) becVar.I));
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 

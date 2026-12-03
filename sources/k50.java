@@ -6,13 +6,13 @@ import android.os.SystemClock;
 import java.lang.reflect.Method;
 import java.math.RoundingMode;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class k50 {
     public boolean A;
     public long B;
     public final uu2 a;
-    public final rmb b;
+    public final qmb b;
     public final long[] c;
     public final AudioTrack d;
     public final int e;
@@ -38,9 +38,9 @@ public final class k50 {
     public long y;
     public long z;
 
-    public k50(uu2 uu2Var, rmb rmbVar, AudioTrack audioTrack, int i, int i2, int i3) {
+    public k50(uu2 uu2Var, qmb qmbVar, AudioTrack audioTrack, int i, int i2, int i3) {
         this.a = uu2Var;
-        this.b = rmbVar;
+        this.b = qmbVar;
         this.d = audioTrack;
         try {
             this.m = AudioTrack.class.getMethod("getLatency", null);
@@ -52,9 +52,9 @@ public final class k50 {
         this.h = new y40(audioTrack, uu2Var);
         int sampleRate = audioTrack.getSampleRate();
         this.e = sampleRate;
-        boolean N = hic.N(i);
+        boolean N = gic.N(i);
         this.g = N;
-        this.f = N ? hic.Z(sampleRate, i3 / i2) : -9223372036854775807L;
+        this.f = N ? gic.Z(sampleRate, i3 / i2) : -9223372036854775807L;
         this.q = 0L;
         this.r = 0L;
         this.A = false;
@@ -103,8 +103,8 @@ public final class k50 {
     public final long b(long j) {
         int i = this.t;
         int i2 = this.e;
-        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? hic.Z(i2, c()) : hic.Z(i2, a()) : hic.D(j + this.k, this.i)) - this.n);
-        return this.u != -9223372036854775807L ? Math.min(hic.Z(i2, this.x), max) : max;
+        long max = Math.max(0L, (i == 0 ? this.u != -9223372036854775807L ? gic.Z(i2, c()) : gic.Z(i2, a()) : gic.D(j + this.k, this.i)) - this.n);
+        return this.u != -9223372036854775807L ? Math.min(gic.Z(i2, this.x), max) : max;
     }
 
     public final long c() {
@@ -112,7 +112,7 @@ public final class k50 {
             return this.w;
         }
         this.b.getClass();
-        return this.w + hic.b0(hic.D(hic.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
+        return this.w + gic.b0(gic.D(gic.T(SystemClock.elapsedRealtime()) - this.u, this.i), this.e, 1000000L, RoundingMode.UP);
     }
 
     public final void d(long j) {
@@ -120,14 +120,14 @@ public final class k50 {
         if (j2 == -9223372036854775807L || j < j2) {
             return;
         }
-        long H = hic.H(j - j2, this.i);
+        long H = gic.H(j - j2, this.i);
         this.b.getClass();
-        long currentTimeMillis = System.currentTimeMillis() - hic.i0(H);
+        long currentTimeMillis = System.currentTimeMillis() - gic.i0(H);
         this.j = -9223372036854775807L;
-        cc6 cc6Var = ((h50) this.a.a).i;
-        cc6Var.getClass();
-        if (Thread.currentThread() == cc6Var.a) {
-            cc6Var.e(-1, new d50((byte) 0, currentTimeMillis));
+        bc6 bc6Var = ((h50) this.a.a).i;
+        bc6Var.getClass();
+        if (Thread.currentThread() == bc6Var.a) {
+            bc6Var.e(-1, new d50((byte) 0, currentTimeMillis));
         }
     }
 

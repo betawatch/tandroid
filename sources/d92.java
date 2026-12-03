@@ -4,7 +4,7 @@ import android.view.View;
 import android.view.ViewTreeObserver;
 import android.widget.EditText;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class d92 implements ViewTreeObserver.OnGlobalFocusChangeListener {
     public final /* synthetic */ byte a;
@@ -26,33 +26,33 @@ public final /* synthetic */ class d92 implements ViewTreeObserver.OnGlobalFocus
                 ((j92) obj).w0();
                 break;
             case 1:
-                ta7 ta7Var = (ta7) obj;
-                if (!ta7Var.t0 && (view2 instanceof EditText)) {
-                    ol.u1(ta7Var.S);
-                    ol.e3(new fa7(ta7Var, (EditText) view2, z ? (byte) 1 : (byte) 0), 200L);
+                sa7 sa7Var = (sa7) obj;
+                if (!sa7Var.t0 && (view2 instanceof EditText)) {
+                    ol.u1(sa7Var.S);
+                    ol.e3(new ea7(sa7Var, (EditText) view2, z ? (byte) 1 : (byte) 0), 200L);
                     break;
                 }
                 break;
             case 2:
-                ((hm9) obj).B0();
+                ((gm9) obj).B0();
                 break;
             case 3:
-                yn9 yn9Var = (yn9) obj;
-                if (view2 != null && yn9Var.G(view2) != null) {
+                xn9 xn9Var = (xn9) obj;
+                if (view2 != null && xn9Var.G(view2) != null) {
                     z = true;
                 }
-                yn9Var.i3 = z;
-                if (view2 instanceof nl9) {
-                    yn9Var.T3 = (nl9) view2;
+                xn9Var.i3 = z;
+                if (view2 instanceof ml9) {
+                    xn9Var.T3 = (ml9) view2;
                     break;
                 }
                 break;
             default:
-                hr9 hr9Var = (hr9) obj;
-                hr9Var.z();
-                jr9 jr9Var = hr9Var.w;
-                if (jr9Var != null) {
-                    jr9Var.invalidate();
+                gr9 gr9Var = (gr9) obj;
+                gr9Var.z();
+                ir9 ir9Var = gr9Var.w;
+                if (ir9Var != null) {
+                    ir9Var.invalidate();
                     break;
                 }
                 break;

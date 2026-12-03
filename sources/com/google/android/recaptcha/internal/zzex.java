@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzex extends ulb implements av4 {
+final class zzex extends tlb implements zu4 {
     int zza;
     final /* synthetic */ zzfp zzb;
     final /* synthetic */ long zzc;
@@ -24,15 +24,15 @@ final class zzex extends ulb implements av4 {
         return zzexVar;
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzex) create((zzgr) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzex) create((zzgr) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     @Override // ng0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        k4f.b(obj);
+        j4f.b(obj);
         if (i != 0) {
             return obj;
         }
@@ -41,7 +41,7 @@ final class zzex extends ulb implements av4 {
         jz2 c = zzfp.zzf(zzfpVar).zza().c();
         zzew zzewVar = new zzew(this.zzc, zzfpVar, zzgrVar, this.zzd, null);
         this.zza = 1;
-        Object c2 = k1e.c(c, zzewVar, this);
+        Object c2 = j1e.c(c, zzewVar, this);
         sz2 sz2Var = sz2.a;
         return c2 == sz2Var ? sz2Var : c2;
     }

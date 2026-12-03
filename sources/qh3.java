@@ -3,33 +3,33 @@
 import android.app.Dialog;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qh3 extends bue {
+public final class qh3 extends aue {
     public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ zr4 b;
+    public final /* synthetic */ yr4 b;
 
     public qh3(rh3 rh3Var, qh3 qh3Var) {
         this.b = rh3Var;
     }
 
-    @Override // bue
+    @Override // aue
     public final View b(int i) {
         byte b = this.a;
-        zr4 zr4Var = this.b;
+        yr4 yr4Var = this.b;
         switch (b) {
             case 0:
-                Dialog dialog = ((rh3) zr4Var).w0;
+                Dialog dialog = ((rh3) yr4Var).w0;
                 if (dialog != null) {
                     return dialog.findViewById(i);
                 }
                 return null;
             default:
-                throw new IllegalStateException("Fragment " + zr4Var + " does not have a view");
+                throw new IllegalStateException("Fragment " + yr4Var + " does not have a view");
         }
     }
 
-    @Override // bue
+    @Override // aue
     public final boolean c() {
         switch (this.a) {
             case 0:
@@ -39,7 +39,7 @@ public final class qh3 extends bue {
         }
     }
 
-    public qh3(zr4 zr4Var) {
-        this.b = zr4Var;
+    public qh3(yr4 yr4Var) {
+        this.b = yr4Var;
     }
 }

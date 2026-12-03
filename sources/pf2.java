@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.WallpapersListActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pf2 implements View.OnClickListener {
     public final /* synthetic */ byte a;
@@ -29,21 +29,21 @@ public final /* synthetic */ class pf2 implements View.OnClickListener {
                 ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w22Var.p1;
                 un unVar = eg2Var.P1;
                 if (k22Var != chatAttachAlertPhotoLayout) {
-                    unVar.setText(pf6.M0(2131745252, null));
+                    unVar.setText(of6.M0(2131745252, null));
                     w22 w22Var2 = eg2Var.N1;
                     w22Var2.d1(w22Var2.p1);
                     break;
                 } else {
-                    unVar.setText(pf6.M0(2131752095, null));
+                    unVar.setText(of6.M0(2131752095, null));
                     w22 w22Var3 = eg2Var.N1;
                     if (w22Var3.x1 == null) {
                         k22[] k22VarArr = w22Var3.F1;
                         Context context = w22Var3.getContext();
-                        stb stbVar = w22Var3.a;
-                        u32 u32Var = new u32(w22Var3, stbVar, context);
+                        rtb rtbVar = w22Var3.a;
+                        u32 u32Var = new u32(w22Var3, rtbVar, context);
                         u32Var.K = ol.M(80.0f);
                         u32Var.N = (byte) 3;
-                        ru ruVar = new ru(u32Var, context, stbVar, (byte) 7);
+                        ru ruVar = new ru(u32Var, context, rtbVar, (byte) 7);
                         u32Var.J = ruVar;
                         jz0 jz0Var = new jz0(u32Var, context);
                         u32Var.M = jz0Var;
@@ -52,8 +52,8 @@ public final /* synthetic */ class pf2 implements View.OnClickListener {
                         ruVar.setItemAnimator(null);
                         ruVar.setLayoutAnimation(null);
                         ruVar.setVerticalScrollBarEnabled(false);
-                        vub.l(ruVar, 21, xtb.A5, stbVar);
-                        u32Var.addView(ruVar, tye.c(-1.0f, -1));
+                        uub.l(ruVar, 21, wtb.A5, rtbVar);
+                        u32Var.addView(ruVar, sye.c(-1.0f, -1));
                         u32Var.a(ruVar);
                         ruVar.setOnScrollListener(new y(u32Var, (byte) 18));
                         xr0 xr0Var = new xr0(u32Var, u32Var.K, b2);

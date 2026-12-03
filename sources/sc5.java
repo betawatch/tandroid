@@ -1,163 +1,195 @@
 // default package
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
+import java.util.ArrayList;
+import java.util.HashSet;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class sc5 {
-    public final nqb d;
-    public final nqb e;
-    public final nqb f;
-    public tb g;
-    public int j;
-    public final Paint a = new Paint(1);
-    public final Paint b = new Paint(1);
-    public final tc5[] c = new tc5[4];
-    public boolean h = true;
-    public final tm i = new tm(new rc5(this, 0), 320, j63.h, 0);
-    public final RectF k = new RectF();
-    public final RectF l = new RectF();
-    private final Path m = new Path();
+    public final int a;
+    public ox3 c;
+    public dm d;
+    public boolean e;
+    public boolean f;
+    public long g;
+    public String l;
+    public final Drawable[] b = new Drawable[6];
+    public final no3 h = new no3((byte) 8);
+    public final HashSet i = new HashSet();
+    public boolean j = false;
+    public final wc2 k = new wc2(this, 1);
+    public final RectF m = new RectF();
 
-    public sc5() {
-        int i = 0;
+    public sc5(int i) {
+        int i2 = 0;
+        this.a = i;
         while (true) {
-            tc5[] tc5VarArr = this.c;
-            if (i >= tc5VarArr.length) {
-                this.a.setColor(xtb.w0(null, xtb.kh, false));
-                this.d = new nqb(pf6.M0(2131751778, null), 12.0f, ol.o());
-                nqb nqbVar = new nqb(pf6.M0(2131751776, null), 11.0f, null);
-                nqbVar.l(99);
-                nqbVar.o(ol.M(200.0f));
-                nqbVar.k(ol.M(2.66f));
-                this.e = nqbVar;
-                this.f = new nqb(pf6.M0(2131751777, null), 14.0f, ol.o());
-                b(null);
+            Drawable[] drawableArr = this.b;
+            if (i2 >= drawableArr.length) {
+                this.g = System.currentTimeMillis();
                 return;
+            } else {
+                drawableArr[i2] = sx3.g(dd5.W0());
+                i2++;
             }
-            tc5VarArr[i] = new tc5(i);
-            i++;
         }
     }
 
-    public final boolean a(Canvas canvas, float f, float f2) {
-        canvas.save();
-        nqb nqbVar = this.d;
-        nqbVar.p = f - ol.M(132.0f);
-        int f3 = lo2.f(f2, this.j, xtb.w0(null, xtb.kh, false));
-        Paint paint = this.a;
-        paint.setColor(f3);
-        float d = this.i.d(this.h);
-        float j = nqbVar.j() + ol.M(86.0f) + ol.M(14.0f);
-        float M = ol.M(28.0f);
-        float M2 = ol.M(232.0f);
-        float h = this.e.h() + ol.M(54.0f) + ol.M(50.0f);
-        float S1 = ol.S1(j, M2, f2);
-        float S12 = ol.S1(M, h, f2);
-        float V1 = ol.V1(f2, ol.M(14.0f), ol.M(16.0f));
-        RectF rectF = ol.P;
-        rectF.set((f - S1) / 2.0f, 0.0f, (f + S1) / 2.0f, S12);
-        canvas.drawRoundRect(rectF, V1, V1, paint);
-        this.m.rewind();
-        this.m.addRoundRect(rectF, V1, V1, Path.Direction.CW);
-        canvas.clipPath(this.m);
-        int M3 = ol.M(18.0f);
-        int M4 = ol.M(30.0f);
-        int i = M3 / 2;
-        int centerY = ((int) rectF.centerY()) - i;
-        int centerY2 = ((int) rectF.centerY()) + i;
-        float M5 = ol.M(10.0f) + ol.M(7.0f) + ((int) rectF.left);
-        float f4 = M3 / 2.0f;
-        float f5 = centerY;
-        float f6 = centerY2;
-        RectF rectF2 = this.k;
-        rectF2.set(M5 - f4, f5, ol.M(10.0f) + ol.M(7.0f) + ((int) rectF.left) + f4, f6);
-        float f7 = f / 2.0f;
-        float f8 = f7 - (r4 << 1);
-        float M6 = (int) ((M2 - ol.M(32.0f)) / 4.0f);
-        float f9 = (int) ((0.5f * M6) + f8);
-        float f10 = M4 / 2.0f;
-        float M7 = (int) (rectF.top + ol.M(27.33f) + f10);
-        RectF rectF3 = this.l;
-        rectF3.set(f9 - f10, (int) ((rectF.top + ol.M(27.33f)) - f10), f9 + f10, M7);
-        ol.b2(f2, rectF2, rectF3, rectF3);
-        tc5[] tc5VarArr = this.c;
-        boolean b = tc5VarArr[0].b(canvas, rectF3, f2);
-        rectF2.set((ol.M(10.0f) + (ol.M(27.0f) + ((int) rectF.left))) - f4, f5, ol.M(10.0f) + ol.M(27.0f) + ((int) rectF.left) + f4, f6);
-        float f11 = (int) ((1.5f * M6) + f8);
-        boolean z = b;
-        rectF3.set(f11 - f10, (int) ((rectF.top + ol.M(27.33f)) - f10), f11 + f10, (int) (rectF.top + ol.M(27.33f) + f10));
-        ol.b2(f2, rectF2, rectF3, rectF3);
-        if (tc5VarArr[1].b(canvas, rectF3, f2)) {
-            z = true;
-        }
-        nqbVar.c(f7 - (nqbVar.j() / 2.0f), M / 2.0f, ol.S1(1.0f, 0.75f, d) * (1.0f - f2), -1, canvas);
-        rectF2.set((ol.M(10.0f) + (((int) rectF.right) - ol.M(47.0f))) - f4, f5, ol.M(10.0f) + (((int) rectF.right) - ol.M(47.0f)) + f4, f6);
-        float f12 = (int) ((M6 * 2.5f) + f8);
-        rectF3.set(f12 - f10, (int) ((rectF.top + ol.M(27.33f)) - f10), f12 + f10, (int) (rectF.top + ol.M(27.33f) + f10));
-        ol.b2(f2, rectF2, rectF3, rectF3);
-        if (tc5VarArr[2].b(canvas, rectF3, f2)) {
-            z = true;
-        }
-        rectF2.set((ol.M(10.0f) + (((int) rectF.right) - ol.M(27.0f))) - f4, f5, ol.M(10.0f) + (((int) rectF.right) - ol.M(27.0f)) + f4, f6);
-        float f13 = (int) ((M6 * 3.5f) + f8);
-        rectF3.set(f13 - f10, (int) ((rectF.top + ol.M(27.33f)) - f10), f13 + f10, (int) (rectF.top + ol.M(27.33f) + f10));
-        ol.b2(f2, rectF2, rectF3, rectF3);
-        boolean z2 = tc5VarArr[3].b(canvas, rectF3, f2) ? true : z;
-        if (f2 > 0.0f) {
-            this.e.c(ol.M(16.0f) + (rectF.centerX() - (M2 / 2.0f)), ol.M(54.0f), f2, -1, canvas);
-            Paint paint2 = this.b;
-            paint2.setColor(-16777216);
-            paint2.setAlpha((int) (255.0f * f2));
-            canvas.drawRect(rectF.left, h - ol.M(40.0f), rectF.right, ol.M(0.66f) + (h - ol.M(40.0f)), paint2);
-            this.f.c(rectF.centerX() - (this.f.j() / 2.0f), h - ol.M(20.0f), f2, -1, canvas);
-        }
-        canvas.restore();
-        return z2;
-    }
-
-    public final void b(String[] strArr) {
-        this.h = strArr == null;
-        for (int i = 0; i < 4; i++) {
-            tc5 tc5Var = this.c[i];
-            String str = strArr == null ? null : strArr[i];
-            wc2 wc2Var = tc5Var.k;
-            boolean z = tc5Var.f;
-            tc5Var.f = str != null;
-            if (str != null && (tc5Var.d == null || !TextUtils.equals(tc5Var.l, str))) {
-                dm dmVar = tc5Var.d;
+    public final void a() {
+        boolean isEmpty = this.i.isEmpty();
+        boolean z = !isEmpty;
+        if (this.j != z) {
+            this.j = z;
+            dm dmVar = this.d;
+            wc2 wc2Var = this.k;
+            if (isEmpty) {
                 if (dmVar != null) {
                     dmVar.n(wc2Var);
                 }
-                tc5Var.c = sx3.g(str);
-                int k = ygc.k();
-                dm dmVar2 = new dm();
-                dmVar2.l = 1.0f;
-                dmVar2.n = null;
-                dmVar2.o = null;
-                dmVar2.g = 21;
-                dmVar2.h = k;
-                dmVar2.x();
-                dm.w();
-                tc5Var.d = dmVar2;
-                tc5Var.l = str;
-                dmVar2.q(str);
-                tc5Var.c();
-                if (tc5Var.j) {
-                    tc5Var.d.a(wc2Var);
-                }
-            }
-            if (tc5Var.f && !z) {
-                tc5Var.e = false;
+            } else if (dmVar != null) {
+                dmVar.a(wc2Var);
             }
         }
-        tb tbVar = this.g;
-        if (tbVar != null) {
-            tbVar.invalidate();
+    }
+
+    public final boolean b(Canvas canvas, RectF rectF, float f) {
+        long j;
+        float f2;
+        float M = ol.M(6.0f);
+        RectF rectF2 = this.m;
+        rectF2.set(rectF);
+        float f3 = -M;
+        rectF2.inset(f3, f3);
+        canvas.saveLayerAlpha(rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, ds7.d4, 31);
+        long currentTimeMillis = (this.a * 45) + System.currentTimeMillis();
+        long j2 = currentTimeMillis - this.g;
+        float f4 = j2 / 180.0f;
+        float min = Math.min(1.0f, f4);
+        boolean z = this.f;
+        Drawable[] drawableArr = this.b;
+        boolean z2 = false;
+        if (!z || this.d == null || this.c == null || !this.e) {
+            j = j2;
+            canvas.save();
+            rectF2.set(rectF);
+            rectF2.offset(0.0f, (rectF.height() + M) * (min - 1.0f));
+            canvas.translate(rectF2.left, rectF2.top);
+            drawableArr[1].setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
+            drawableArr[1].setAlpha(ds7.K1);
+            drawableArr[1].draw(canvas);
+            drawableArr[1].setAlpha(ds7.d4);
+            canvas.restore();
+        } else {
+            rectF2.set(rectF);
+            rectF2.offset(0.0f, (min - 1.0f) * (rectF.height() + M));
+            if (f < 1.0f) {
+                canvas.save();
+                f2 = 0.0f;
+                j = j2;
+                this.c.setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
+                canvas.translate(rectF2.left, rectF2.top);
+                this.c.setAlpha((int) ((1.0f - f) * 255.0f));
+                this.c.draw(canvas);
+                this.c.setAlpha(ds7.d4);
+                canvas.restore();
+            } else {
+                j = j2;
+                f2 = 0.0f;
+            }
+            if (f > f2) {
+                canvas.save();
+                rectF2.inset(ol.M(-4.0f), ol.M(-4.0f));
+                this.d.setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
+                canvas.translate(rectF2.left, rectF2.top);
+                this.d.setAlpha((int) (f * 255.0f));
+                this.d.draw(canvas);
+                this.d.setAlpha(ds7.d4);
+                canvas.restore();
+            }
+        }
+        rectF2.set(rectF);
+        rectF2.offset(0.0f, (rectF.height() + M) * min);
+        canvas.save();
+        canvas.translate(rectF2.left, rectF2.top);
+        drawableArr[0].setBounds(0, 0, (int) rectF2.width(), (int) rectF2.height());
+        drawableArr[0].setAlpha(ds7.K1);
+        drawableArr[0].draw(canvas);
+        drawableArr[0].setAlpha(ds7.d4);
+        canvas.restore();
+        if (f4 >= 1.0f) {
+            if (this.f && this.e) {
+                z2 = true;
+            } else {
+                this.g = currentTimeMillis - (j % 180);
+                int i = 0;
+                while (i < drawableArr.length - 1) {
+                    int i2 = i + 1;
+                    drawableArr[i] = drawableArr[i2];
+                    i = i2;
+                }
+                drawableArr[drawableArr.length - 1] = sx3.g(dd5.W0());
+                if (this.f) {
+                    this.e = true;
+                }
+            }
+        }
+        rectF2.set(rectF);
+        float f5 = (int) f3;
+        rectF2.inset(f5, f5);
+        float f6 = rectF2.left;
+        float f7 = rectF2.top;
+        rectF2.set(f6, f7, rectF2.right, f7 + M);
+        no3 no3Var = this.h;
+        no3Var.r(canvas, rectF2, 1, 1.0f);
+        rectF2.set(rectF);
+        rectF2.inset(f5, f5);
+        float f8 = rectF2.left;
+        float f9 = rectF2.bottom;
+        rectF2.set(f8, f9 - M, rectF2.right, f9);
+        no3Var.r(canvas, rectF2, 3, 1.0f);
+        canvas.restore();
+        return !z2;
+    }
+
+    public final void c() {
+        TLRPC.Document document;
+        if (this.d == null || this.l == null) {
+            return;
+        }
+        int k = xgc.k();
+        TLRPC.TL_inputStickerSetShortName tL_inputStickerSetShortName = new TLRPC.TL_inputStickerSetShortName();
+        tL_inputStickerSetShortName.short_name = "StaticEmoji";
+        TLRPC.TL_messages_stickerSet m0 = gw6.d0(k).m0(tL_inputStickerSetShortName, 0, false, true, new wl3(this, (byte) 16));
+        if (m0 != null) {
+            String replace = this.l.replace("️", "");
+            ArrayList<TLRPC.Document> arrayList = m0.documents;
+            int size = arrayList.size();
+            int i = 0;
+            while (true) {
+                document = null;
+                if (i >= size) {
+                    break;
+                }
+                TLRPC.Document document2 = arrayList.get(i);
+                i++;
+                TLRPC.Document document3 = document2;
+                if (TextUtils.equals(s87.V(document3, null, null).replace("️", ""), replace)) {
+                    document = document3;
+                    break;
+                }
+            }
+            if (document != null) {
+                dm dmVar = this.d;
+                dmVar.e = document;
+                dmVar.i(false);
+            } else {
+                ue4.d("emoji \"" + this.l + "\" not found in addemoji/" + tL_inputStickerSetShortName.short_name);
+            }
         }
     }
 }

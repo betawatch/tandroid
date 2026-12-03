@@ -3,15 +3,15 @@
 import android.graphics.Bitmap;
 import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class am1 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ l79 b;
+    public final /* synthetic */ k79 b;
 
-    public /* synthetic */ am1(l79 l79Var, byte b) {
+    public /* synthetic */ am1(k79 k79Var, byte b) {
         this.a = b;
-        this.b = l79Var;
+        this.b = k79Var;
     }
 
     @Override // java.lang.Runnable
@@ -21,104 +21,104 @@ public final /* synthetic */ class am1 implements Runnable {
         boolean z;
         byte b = this.a;
         byte b2 = 1;
-        l79 l79Var = this.b;
+        k79 k79Var = this.b;
         switch (b) {
             case 0:
-                l79Var.C(false);
+                k79Var.D(false);
                 break;
             case 1:
-                l79Var.getClass();
+                k79Var.getClass();
                 try {
-                    bl0 bl0Var = l79Var.C0;
+                    bl0 bl0Var = k79Var.C0;
                     if (bl0Var != null) {
-                        bl0Var.b();
+                        bl0Var.c();
                     }
                 } catch (Throwable unused) {
                 }
-                ol.d3(l79Var.A0);
+                ol.d3(k79Var.A0);
                 break;
             case 2:
-                l79Var.Q = null;
-                l79Var.k();
+                k79Var.Q = null;
+                k79Var.l();
                 break;
             case 3:
-                l79Var.Y = true;
-                if ((!l79Var.l0 && l79Var.X) || (l79Var.R == null && l79Var.S != null)) {
-                    l79Var.s();
+                k79Var.Y = true;
+                if ((!k79Var.l0 && k79Var.X) || (k79Var.R == null && k79Var.S != null)) {
+                    k79Var.t();
                 }
-                l79Var.k();
+                k79Var.l();
                 break;
             case 4:
-                if (!l79Var.m0 && !l79Var.W && l79Var.f() && l79Var.P == null) {
-                    l79Var.y0 = true;
-                    if (l79.U0 == null) {
-                        l79.U0 = new vq3("cache generator queue", true);
+                if (!k79Var.m0 && !k79Var.W && k79Var.f() && k79Var.P == null) {
+                    k79Var.y0 = true;
+                    if (k79.U0 == null) {
+                        k79.k();
                     }
                     bl0.A++;
-                    vq3 vq3Var = l79.U0;
-                    am1 am1Var = new am1(l79Var, b2);
-                    l79Var.P = am1Var;
+                    vq3 vq3Var = k79.U0;
+                    am1 am1Var = new am1(k79Var, b2);
+                    k79Var.P = am1Var;
                     vq3Var.postRunnable(am1Var);
                     break;
                 }
                 break;
             case 5:
-                if (l79Var.P != null) {
-                    bl0.c();
-                    l79Var.P = null;
+                if (k79Var.P != null) {
+                    bl0.d();
+                    k79Var.P = null;
                 }
-                l79Var.y0 = false;
-                l79Var.k();
-                Runnable runnable = l79Var.B0;
+                k79Var.y0 = false;
+                k79Var.l();
+                Runnable runnable = k79Var.B0;
                 if (runnable != null) {
                     runnable.run();
-                    l79Var.B0 = null;
+                    k79Var.B0 = null;
                     break;
                 }
                 break;
             case 6:
                 try {
-                    i = l79Var.e();
+                    i = k79Var.e();
                     if (i == 1) {
-                        if (l79Var.T != null) {
-                            createBitmap = l79Var.T;
+                        if (k79Var.T != null) {
+                            createBitmap = k79Var.T;
                             z = true;
                         } else {
-                            createBitmap = Bitmap.createBitmap(l79Var.b, l79Var.c, l79Var.H ? Bitmap.Config.ALPHA_8 : Bitmap.Config.ARGB_8888);
-                            l79Var.T = createBitmap;
+                            createBitmap = Bitmap.createBitmap(k79Var.b, k79Var.c, k79Var.H ? Bitmap.Config.ALPHA_8 : Bitmap.Config.ARGB_8888);
+                            k79Var.T = createBitmap;
                             z = false;
                         }
-                        int w = l79Var.w(createBitmap, z);
-                        if (w == 1) {
-                            l79Var.S = createBitmap;
-                            l79Var.d();
+                        int x = k79Var.x(createBitmap, z);
+                        if (x == 1) {
+                            k79Var.S = createBitmap;
+                            k79Var.d();
                         }
-                        i = w;
+                        i = x;
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     i = 2;
                 }
                 if (i == 1) {
-                    l79Var.H0 = 0;
-                    ol.d3(l79Var.x0);
+                    k79Var.H0 = 0;
+                    ol.d3(k79Var.x0);
                 } else if (i == 2) {
-                    ol.e3(l79Var.w0, l79Var.H0);
-                    l79Var.H0 = Math.min((Math.max(l79Var.H0, 2) * 3) / 2, 2000);
+                    ol.e3(k79Var.w0, k79Var.H0);
+                    k79Var.H0 = Math.min((Math.max(k79Var.H0, 2) * 3) / 2, 2000);
                 } else if (i == 3) {
-                    ol.d3(l79Var.w0);
+                    ol.d3(k79Var.w0);
                 }
-                CountDownLatch countDownLatch = l79Var.V;
+                CountDownLatch countDownLatch = k79Var.V;
                 if (countDownLatch != null) {
                     countDownLatch.countDown();
                     break;
                 }
                 break;
             case 7:
-                l79Var.h();
+                k79Var.h();
                 break;
             default:
-                l79Var.start();
+                k79Var.start();
                 break;
         }
     }

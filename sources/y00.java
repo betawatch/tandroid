@@ -2,9 +2,9 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class y00 implements ilb {
+public final /* synthetic */ class y00 implements hlb {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Context b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class y00 implements ilb {
         this.b = context;
     }
 
-    @Override // ilb
+    @Override // hlb
     public final Object get() {
         byte b = this.a;
         Context context = this.b;
@@ -27,7 +27,7 @@ public final /* synthetic */ class y00 implements ilb {
             case 3:
                 return new ie3(context, new cd3());
             case 4:
-                return new lf3(context, new xgf((byte) 13));
+                return new lf3(context, new wgf((byte) 13));
             default:
                 return kc3.d(context);
         }

@@ -1,6 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Iterator;
+import java.util.Map;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vjd extends nad {
+public final class vjd extends bjd {
+    public final transient pid r;
+    public final transient Object[] s;
+    public final transient int w;
+
+    public vjd(pid pidVar, Object[] objArr, int i) {
+        super((byte) 2);
+        this.r = pidVar;
+        this.s = objArr;
+        this.w = i;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.r.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        bid bidVar = this.n;
+        if (bidVar == null) {
+            bidVar = new rjd(this);
+            this.n = bidVar;
+        }
+        return bidVar.listIterator(0);
+    }
+
+    @Override // sad
+    public final int p(Object[] objArr) {
+        bid bidVar = this.n;
+        if (bidVar == null) {
+            bidVar = new rjd(this);
+            this.n = bidVar;
+        }
+        return bidVar.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.w;
+    }
 }

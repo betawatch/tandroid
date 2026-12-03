@@ -1,82 +1,38 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class fdc implements Runnable {
+public final /* synthetic */ class fdc implements md {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pdc b;
+    public final /* synthetic */ odc b;
 
-    public /* synthetic */ fdc(pdc pdcVar, byte b) {
+    public /* synthetic */ fdc(odc odcVar, byte b) {
         this.a = b;
-        this.b = pdcVar;
+        this.b = odcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // md
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        int i = 0;
-        pdc pdcVar = this.b;
+        odc odcVar = this.b;
         switch (b) {
             case 0:
+                odcVar.finishFragment();
                 break;
             case 1:
-                EditTextBoldCursor editTextBoldCursor = pdcVar.n;
-                if (editTextBoldCursor != null) {
-                    if (editTextBoldCursor.length() == 0) {
-                        pdcVar.K0(true);
-                        return;
-                    }
-                    pdcVar.g0[2].K(49);
-                    pdcVar.g0[2].O(false, 0.0f);
-                    pdcVar.a.d();
-                    return;
-                }
-                return;
+                odcVar.G0();
+                odcVar.finishFragment();
+                break;
             case 2:
-                EditTextBoldCursor editTextBoldCursor2 = pdcVar.n;
-                if (editTextBoldCursor2 == null || editTextBoldCursor2.getVisibility() != 0) {
-                    return;
-                }
-                pdcVar.n.requestFocus();
-                ol.F3(pdcVar.n);
-                return;
+                odcVar.S = "";
+                odcVar.J0(false);
+                break;
             case 3:
-                dj6 dj6Var = pdcVar.x;
-                if (dj6Var == null || dj6Var.getVisibility() != 0) {
-                    return;
-                }
-                pdcVar.x.f[0].requestFocus();
-                return;
-            case 4:
-                if (pdcVar.h0 != null) {
-                    pdcVar.K0(false);
-                    return;
-                }
-                return;
-            case 5:
-                pdcVar.v0();
-                return;
-            case 6:
-                ol.e3(new fdc(pdcVar, (byte) 7), 150L);
-                return;
+                odcVar.o0();
+                break;
             default:
-                em2[] em2VarArr = pdcVar.x.f;
-                int length = em2VarArr.length;
-                while (i < length) {
-                    em2VarArr[i].B(0.0f);
-                    i++;
-                }
-                return;
-        }
-        while (true) {
-            em2[] em2VarArr2 = pdcVar.x.f;
-            if (i >= em2VarArr2.length) {
-                return;
-            }
-            em2VarArr2[i].B(0.0f);
-            i++;
+                odcVar.u0();
+                break;
         }
     }
 }

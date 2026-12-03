@@ -1,30 +1,39 @@
 // default package
 
-import android.text.TextUtils;
-import android.widget.TextView;
-import org.telegram.ui.LaunchActivity;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qa5 extends z20 {
-    public final /* synthetic */ LaunchActivity E;
-    public final /* synthetic */ ed5 F;
+public final class qa5 implements Runnable {
+    public final /* synthetic */ dd5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qa5(ed5 ed5Var, LaunchActivity launchActivity, LaunchActivity launchActivity2) {
-        super(launchActivity);
-        this.F = ed5Var;
-        this.E = launchActivity2;
+    public qa5(dd5 dd5Var) {
+        this.a = dd5Var;
     }
 
-    @Override // z20
-    public final TextView a() {
-        TextView textView = new TextView(this.E);
-        jg4.w(textView, xtb.Yg, null, 1, 20.0f);
-        textView.setGravity(51);
-        textView.setSingleLine(true);
-        textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setOnClickListener(new ig3(this, textView, (byte) 23));
-        return textView;
+    @Override // java.lang.Runnable
+    public final void run() {
+        dd5 dd5Var = this.a;
+        tra traVar = dd5Var.J1;
+        kc5 kc5Var = dd5Var.K1;
+        if (kc5Var == null || dd5Var.I) {
+            return;
+        }
+        le2 le2Var = dd5Var.P2;
+        int i = le2Var != null ? le2Var.b.schedule_date : dd5Var.Y3;
+        if (i != 0) {
+            int currentTime = i - ConnectionsManager.getInstance(dd5Var.j1.a).getCurrentTime();
+            if (currentTime >= 86400) {
+                kc5Var.l(of6.G(Math.round(currentTime / 86400.0f), "Days", new Object[0]), false);
+            } else {
+                kc5Var.l(ol.k0(Math.abs(currentTime)), false);
+                if (currentTime < 0 && traVar.getTag() == null) {
+                    traVar.setTag(1);
+                    traVar.l(of6.M0(2131743079, null), false);
+                }
+            }
+            dd5Var.L1.l(of6.W(3, i, true), false);
+            ol.e3(dd5Var.k4, 1000L);
+        }
     }
 }

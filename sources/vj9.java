@@ -1,35 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public abstract class vj9 {
-    public final float a;
-    public final float b;
+import android.os.Binder;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.Parcel;
 
-    public vj9(float f, float f2) {
-        this.a = f;
-        this.b = f2;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class vj9 extends Binder implements wo5 {
+    public static final /* synthetic */ int b = 0;
+    public final /* synthetic */ wj9 a;
+
+    public vj9(wj9 wj9Var) {
+        this.a = wj9Var;
+        attachInterface(this, wo5.h);
     }
 
-    public static float a(vj9 vj9Var, vj9 vj9Var2) {
-        return yze.a(vj9Var.a, vj9Var.b, vj9Var2.a, vj9Var2.b);
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj instanceof vj9) {
-            vj9 vj9Var = (vj9) obj;
-            if (this.a == vj9Var.a && this.b == vj9Var.b) {
-                return true;
-            }
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        String str = wo5.h;
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface(str);
         }
-        return false;
+        if (i == 1598968902) {
+            parcel2.writeString(str);
+            return true;
+        }
+        if (i != 1) {
+            return super.onTransact(i, parcel, parcel2, i2);
+        }
+        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
+        return true;
     }
 
-    public final int hashCode() {
-        return Float.floatToIntBits(this.b) + (Float.floatToIntBits(this.a) * 31);
-    }
-
-    public final String toString() {
-        return "(" + this.a + ',' + this.b + ')';
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

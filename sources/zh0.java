@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zh0 implements tb6 {
-    public final tb6 a;
+public final class zh0 implements sb6 {
+    public final sb6 a;
     public byte b = 0;
     public int c = -1;
     public int d = -1;
 
-    public zh0(tb6 tb6Var) {
-        this.a = tb6Var;
+    public zh0(sb6 sb6Var) {
+        this.a = sb6Var;
     }
 
-    @Override // tb6
+    @Override // sb6
     public final void B(int i, int i2) {
         int i3;
         if (this.b == 1 && i >= (i3 = this.c)) {
@@ -29,7 +29,7 @@ public final class zh0 implements tb6 {
         this.b = (byte) 1;
     }
 
-    @Override // tb6
+    @Override // sb6
     public final void X(int i, int i2) {
         int i3;
         if (this.b == 2 && (i3 = this.c) >= i && i3 <= i + i2) {
@@ -48,18 +48,18 @@ public final class zh0 implements tb6 {
         if (b == 0) {
             return;
         }
-        tb6 tb6Var = this.a;
+        sb6 sb6Var = this.a;
         if (b == 1) {
-            tb6Var.B(this.c, this.d);
+            sb6Var.B(this.c, this.d);
         } else if (b == 2) {
-            tb6Var.X(this.c, this.d);
+            sb6Var.X(this.c, this.d);
         } else if (b == 3) {
-            tb6Var.m0(this.c, this.d);
+            sb6Var.m0(this.c, this.d);
         }
         this.b = (byte) 0;
     }
 
-    @Override // tb6
+    @Override // sb6
     public final void m0(int i, int i2) {
         int i3;
         int i4;
@@ -75,7 +75,7 @@ public final class zh0 implements tb6 {
         }
     }
 
-    @Override // tb6
+    @Override // sb6
     public final void q(int i, int i2) {
         a();
         this.a.q(i, i2);

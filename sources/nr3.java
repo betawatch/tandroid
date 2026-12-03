@@ -9,16 +9,16 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class nr3 {
-    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(gl0.class, ij5.class, hd4.class, zl5.class, gtb.class, ab6.class, et5.class));
+    public static final LinkedHashSet p = new LinkedHashSet(Arrays.asList(gl0.class, hj5.class, gd4.class, yl5.class, ftb.class, za6.class, dt5.class));
     public static final Map q;
     public String a;
     public boolean d;
     public boolean h;
     public final ArrayList i;
-    public final ot5 j;
+    public final nt5 j;
     public final ArrayList k;
     public final kr3 l;
     public final ArrayList n;
@@ -33,22 +33,22 @@ public final class nr3 {
     static {
         HashMap hashMap = new HashMap();
         hashMap.put(gl0.class, new hl0((byte) 0));
-        hashMap.put(ij5.class, new hl0((byte) 2));
-        hashMap.put(hd4.class, new hl0((byte) 1));
-        hashMap.put(zl5.class, new hl0((byte) 3));
-        hashMap.put(gtb.class, new hl0((byte) 8));
-        hashMap.put(ab6.class, new hl0((byte) 6));
-        hashMap.put(et5.class, new hl0((byte) 4));
+        hashMap.put(hj5.class, new hl0((byte) 2));
+        hashMap.put(gd4.class, new hl0((byte) 1));
+        hashMap.put(yl5.class, new hl0((byte) 3));
+        hashMap.put(ftb.class, new hl0((byte) 8));
+        hashMap.put(za6.class, new hl0((byte) 6));
+        hashMap.put(dt5.class, new hl0((byte) 4));
         q = DesugarCollections.unmodifiableMap(hashMap);
     }
 
-    public nr3(ArrayList arrayList, ot5 ot5Var, ArrayList arrayList2) {
+    public nr3(ArrayList arrayList, nt5 nt5Var, ArrayList arrayList2) {
         ArrayList arrayList3 = new ArrayList();
         this.n = arrayList3;
         LinkedHashSet linkedHashSet = new LinkedHashSet();
         this.o = linkedHashSet;
         this.i = arrayList;
-        this.j = ot5Var;
+        this.j = nt5Var;
         this.k = arrayList2;
         kr3 kr3Var = new kr3((byte) 0);
         this.l = kr3Var;
@@ -65,34 +65,34 @@ public final class nr3 {
         this.o.add(y1Var);
     }
 
-    public final void b(a38 a38Var) {
-        ha6 ha6Var = a38Var.b;
-        ha6Var.a();
-        ArrayList arrayList = ha6Var.c;
+    public final void b(z28 z28Var) {
+        ga6 ga6Var = z28Var.b;
+        ga6Var.a();
+        ArrayList arrayList = ga6Var.c;
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ga6 ga6Var = (ga6) obj;
-            z28 z28Var = a38Var.a;
-            ga6Var.g();
-            ym6 ym6Var = (ym6) z28Var.e;
-            ga6Var.e = ym6Var;
-            if (ym6Var != null) {
-                ym6Var.f = ga6Var;
+            fa6 fa6Var = (fa6) obj;
+            y28 y28Var = z28Var.a;
+            fa6Var.g();
+            xm6 xm6Var = (xm6) y28Var.e;
+            fa6Var.e = xm6Var;
+            if (xm6Var != null) {
+                xm6Var.f = fa6Var;
             }
-            ga6Var.f = z28Var;
-            z28Var.e = ga6Var;
-            ym6 ym6Var2 = (ym6) z28Var.b;
-            ga6Var.b = ym6Var2;
-            if (((ym6) ga6Var.e) == null) {
-                ym6Var2.c = ga6Var;
+            fa6Var.f = y28Var;
+            y28Var.e = fa6Var;
+            xm6 xm6Var2 = (xm6) y28Var.b;
+            fa6Var.b = xm6Var2;
+            if (((xm6) fa6Var.e) == null) {
+                xm6Var2.c = fa6Var;
             }
-            String str = ga6Var.g;
+            String str = fa6Var.g;
             LinkedHashMap linkedHashMap = this.m;
             if (!linkedHashMap.containsKey(str)) {
-                linkedHashMap.put(str, ga6Var);
+                linkedHashMap.put(str, fa6Var);
             }
         }
     }
@@ -132,10 +132,10 @@ public final class nr3 {
 
     public final void e(y1 y1Var) {
         if (h() == y1Var) {
-            jg4.v(1, this.n);
+            ig4.v(1, this.n);
         }
-        if (y1Var instanceof a38) {
-            b((a38) y1Var);
+        if (y1Var instanceof z28) {
+            b((z28) y1Var);
         }
         y1Var.d();
     }
@@ -205,19 +205,19 @@ public final class nr3 {
         int i2;
         char charAt;
         int i3;
-        id4 id4Var;
+        hd4 hd4Var;
         kl0 kl0Var2;
         char c;
-        jj5 jj5Var;
+        ij5 ij5Var;
         int i4;
         StringBuilder E;
         int i5;
         int i6;
         int i7;
         int i8;
-        bb6 bb6Var;
+        ab6 ab6Var;
         char charAt2;
-        bb6 bb6Var2;
+        ab6 ab6Var2;
         int i9;
         char charAt3;
         int i10;
@@ -274,14 +274,14 @@ public final class nr3 {
         ArrayList arrayList2 = new ArrayList(arrayList.subList(i16, arrayList.size()));
         y1 y1Var3 = (y1) arrayList.get(i16 - 1);
         boolean isEmpty = arrayList2.isEmpty();
-        boolean z2 = (y1Var3.e() instanceof z28) || y1Var3.f();
+        boolean z2 = (y1Var3.e() instanceof y28) || y1Var3.f();
         while (true) {
             if (z2) {
                 g();
                 if (!this.h) {
                     int i19 = 4;
                     if (this.g >= 4 || !Character.isLetter(Character.codePointAt(this.a, this.e))) {
-                        ls9 ls9Var = new ls9((Object) y1Var3, (byte) 29);
+                        ks9 ks9Var = new ks9((Object) y1Var3, (byte) 29);
                         ArrayList arrayList3 = this.i;
                         int size = arrayList3.size();
                         int i20 = i14;
@@ -358,31 +358,31 @@ public final class nr3 {
                                                         }
                                                     }
                                                     if (i31 == -1) {
-                                                        id4Var = new id4(c, i28, i25);
-                                                        if (id4Var != null) {
+                                                        hd4Var = new hd4(c, i28, i25);
+                                                        if (hd4Var != null) {
                                                             y1[] y1VarArr2 = new y1[1];
-                                                            y1VarArr2[i] = id4Var;
+                                                            y1VarArr2[i] = hd4Var;
                                                             kl0Var2 = new kl0(y1VarArr2);
-                                                            kl0Var2.b = i3 + id4Var.a.h;
+                                                            kl0Var2.b = i3 + hd4Var.a.h;
                                                             kl0Var = kl0Var2;
                                                             i2 = 4;
                                                             break;
                                                         }
                                                     }
-                                                    id4Var = null;
-                                                    if (id4Var != null) {
+                                                    hd4Var = null;
+                                                    if (hd4Var != null) {
                                                     }
                                                 } else {
                                                     i30 = 3;
                                                 }
                                             }
                                             if (i29 >= i30 && i28 == 0) {
-                                                id4Var = new id4('~', i29, i25);
-                                                if (id4Var != null) {
+                                                hd4Var = new hd4('~', i29, i25);
+                                                if (hd4Var != null) {
                                                 }
                                             }
-                                            id4Var = null;
-                                            if (id4Var != null) {
+                                            hd4Var = null;
+                                            if (hd4Var != null) {
                                             }
                                         }
                                         kl0Var = null;
@@ -393,11 +393,11 @@ public final class nr3 {
                                         if (this.g < 4) {
                                             String str6 = this.a;
                                             int i32 = this.e;
-                                            int b = a2f.b('#', str6, i32, str6.length()) - i32;
+                                            int b = z1f.b('#', str6, i32, str6.length()) - i32;
                                             if (b != 0 && b <= 6) {
                                                 int i33 = i32 + b;
                                                 if (i33 >= str6.length()) {
-                                                    jj5Var = new jj5(b, "");
+                                                    ij5Var = new ij5(b, "");
                                                 } else {
                                                     char charAt7 = str6.charAt(i33);
                                                     char c4 = ' ';
@@ -438,23 +438,23 @@ public final class nr3 {
                                                                 i5 = i33 - 1;
                                                             }
                                                         }
-                                                        jj5Var = i5 != i34 ? new jj5(b, str6.subSequence(i33, i5 + 1).toString()) : new jj5(b, str6.subSequence(i33, length4 + 1).toString());
+                                                        ij5Var = i5 != i34 ? new ij5(b, str6.subSequence(i33, i5 + 1).toString()) : new ij5(b, str6.subSequence(i33, length4 + 1).toString());
                                                     }
                                                 }
-                                                if (jj5Var == null) {
+                                                if (ij5Var == null) {
                                                     y1[] y1VarArr3 = new y1[1];
-                                                    y1VarArr3[i] = jj5Var;
+                                                    y1VarArr3[i] = ij5Var;
                                                     kl0Var2 = new kl0(y1VarArr3);
                                                     kl0Var2.b = str6.length();
                                                 } else {
                                                     char charAt10 = str6.charAt(i32);
                                                     if (charAt10 != '-') {
                                                         if (charAt10 == '=') {
-                                                            if (a2f.c(a2f.b('=', str6, i32 + 1, str6.length()), str6.length(), str6) >= str6.length()) {
+                                                            if (z1f.c(z1f.b('=', str6, i32 + 1, str6.length()), str6.length(), str6) >= str6.length()) {
                                                                 i4 = 1;
-                                                                if (i4 > 0 && (E = ls9Var.E()) != null) {
+                                                                if (i4 > 0 && (E = ks9Var.E()) != null) {
                                                                     y1[] y1VarArr4 = new y1[1];
-                                                                    y1VarArr4[i] = new jj5(i4, E.toString());
+                                                                    y1VarArr4[i] = new ij5(i4, E.toString());
                                                                     kl0Var2 = new kl0(y1VarArr4);
                                                                     kl0Var2.b = str6.length();
                                                                     kl0Var2.a = true;
@@ -464,13 +464,13 @@ public final class nr3 {
                                                         i4 = i;
                                                         if (i4 > 0) {
                                                             y1[] y1VarArr42 = new y1[1];
-                                                            y1VarArr42[i] = new jj5(i4, E.toString());
+                                                            y1VarArr42[i] = new ij5(i4, E.toString());
                                                             kl0Var2 = new kl0(y1VarArr42);
                                                             kl0Var2.b = str6.length();
                                                             kl0Var2.a = true;
                                                         }
                                                     }
-                                                    if (a2f.c(a2f.b('-', str6, i32 + 1, str6.length()), str6.length(), str6) >= str6.length()) {
+                                                    if (z1f.c(z1f.b('-', str6, i32 + 1, str6.length()), str6.length(), str6) >= str6.length()) {
                                                         i4 = 2;
                                                         if (i4 > 0) {
                                                         }
@@ -483,8 +483,8 @@ public final class nr3 {
                                                 i2 = 4;
                                                 break;
                                             }
-                                            jj5Var = null;
-                                            if (jj5Var == null) {
+                                            ij5Var = null;
+                                            if (ij5Var == null) {
                                             }
                                             kl0Var = kl0Var2;
                                             i2 = 4;
@@ -500,13 +500,13 @@ public final class nr3 {
                                         String str7 = this.a;
                                         if (this.g < i37 && str7.charAt(i38) == '<') {
                                             for (int i39 = 1; i39 <= 7; i39++) {
-                                                if (i39 != 7 || !(((y1) ls9Var.b).e() instanceof z28)) {
-                                                    Pattern[] patternArr = am5.e[i39];
+                                                if (i39 != 7 || !(((y1) ks9Var.b).e() instanceof y28)) {
+                                                    Pattern[] patternArr = zl5.e[i39];
                                                     Pattern pattern = patternArr[i];
                                                     Pattern pattern2 = patternArr[1];
                                                     if (pattern.matcher(str7.subSequence(i38, str7.length())).find()) {
                                                         y1[] y1VarArr5 = new y1[1];
-                                                        y1VarArr5[i] = new am5(pattern2);
+                                                        y1VarArr5[i] = new zl5(pattern2);
                                                         kl0Var = new kl0(y1VarArr5);
                                                         kl0Var.b = this.b;
                                                         i2 = 4;
@@ -523,9 +523,9 @@ public final class nr3 {
                                         z = isEmpty;
                                         int i40 = 4;
                                         if (this.g >= 4) {
-                                            if (!this.h && !(h().e() instanceof z28)) {
+                                            if (!this.h && !(h().e() instanceof y28)) {
                                                 y1[] y1VarArr6 = new y1[1];
-                                                y1VarArr6[i] = new jj5();
+                                                y1VarArr6[i] = new ij5();
                                                 kl0Var = new kl0(y1VarArr6);
                                                 i40 = 4;
                                                 kl0Var.c = this.c + 4;
@@ -555,10 +555,10 @@ public final class nr3 {
                                                     i42++;
                                                 }
                                             }
-                                            if (i6 >= 2 && a2f.b(' ', str8, i41 + i6, length5) == length5) {
-                                                ry5 ry5Var = new ry5(i6);
+                                            if (i6 >= 2 && z1f.b(' ', str8, i41 + i6, length5) == length5) {
+                                                qy5 qy5Var = new qy5(i6);
                                                 y1[] y1VarArr7 = new y1[1];
-                                                y1VarArr7[i] = ry5Var;
+                                                y1VarArr7[i] = qy5Var;
                                                 kl0Var = new kl0(y1VarArr7);
                                                 kl0Var.b = length5 + 1;
                                                 i2 = 4;
@@ -571,12 +571,12 @@ public final class nr3 {
                                     case 6:
                                         y1Var = y1Var3;
                                         z = isEmpty;
-                                        y1 y1Var4 = (y1) ls9Var.b;
+                                        y1 y1Var4 = (y1) ks9Var.b;
                                         int i43 = this.g;
                                         if (i43 < 4) {
                                             int i44 = this.e;
                                             int i45 = this.c + i43;
-                                            int i46 = ls9Var.E() != null ? 1 : i;
+                                            int i46 = ks9Var.E() != null ? 1 : i;
                                             String str9 = this.a;
                                             char charAt11 = str9.charAt(i44);
                                             if (charAt11 == '*' || charAt11 == '+' || charAt11 == '-') {
@@ -586,10 +586,10 @@ public final class nr3 {
                                                 if (i47 >= str9.length() || (charAt2 = str9.charAt(i47)) == '\t' || charAt2 == ' ') {
                                                     e21 e21Var = new e21();
                                                     e21Var.g = charAt11;
-                                                    bb6Var = new bb6(e21Var, i47);
-                                                    if (bb6Var != null) {
-                                                        ab6 ab6Var = bb6Var.a;
-                                                        int i48 = bb6Var.b;
+                                                    ab6Var = new ab6(e21Var, i47);
+                                                    if (ab6Var != null) {
+                                                        za6 za6Var = ab6Var.a;
+                                                        int i48 = ab6Var.b;
                                                         int i49 = (i48 - i44) + i8;
                                                         int length6 = str9.length();
                                                         int i50 = i49;
@@ -609,20 +609,20 @@ public final class nr3 {
                                                                 i9 = i;
                                                             }
                                                         }
-                                                        if (i7 == 0 || ((!(ab6Var instanceof bz7) || ((bz7) ab6Var).g == 1) && i9 != 0)) {
+                                                        if (i7 == 0 || ((!(za6Var instanceof az7) || ((az7) za6Var).g == 1) && i9 != 0)) {
                                                             if (i9 == 0 || i50 - i49 > 4) {
                                                                 i50 = i49 + 1;
                                                             }
-                                                            bb6Var2 = new bb6(ab6Var, i50);
-                                                            if (bb6Var2 != null) {
-                                                                ab6 ab6Var2 = bb6Var2.a;
-                                                                int i52 = bb6Var2.b;
-                                                                ib6 ib6Var = new ib6(i52 - this.c);
-                                                                if (y1Var4 instanceof cb6) {
-                                                                    ab6 ab6Var3 = ((cb6) y1Var4).a;
-                                                                    if ((((ab6Var3 instanceof e21) && (ab6Var2 instanceof e21)) ? Character.valueOf(((e21) ab6Var3).g).equals(Character.valueOf(((e21) ab6Var2).g)) : ((ab6Var3 instanceof bz7) && (ab6Var2 instanceof bz7)) ? Character.valueOf(((bz7) ab6Var3).h).equals(Character.valueOf(((bz7) ab6Var2).h)) : i) != 0) {
+                                                            ab6Var2 = new ab6(za6Var, i50);
+                                                            if (ab6Var2 != null) {
+                                                                za6 za6Var2 = ab6Var2.a;
+                                                                int i52 = ab6Var2.b;
+                                                                hb6 hb6Var = new hb6(i52 - this.c);
+                                                                if (y1Var4 instanceof bb6) {
+                                                                    za6 za6Var3 = ((bb6) y1Var4).a;
+                                                                    if ((((za6Var3 instanceof e21) && (za6Var2 instanceof e21)) ? Character.valueOf(((e21) za6Var3).g).equals(Character.valueOf(((e21) za6Var2).g)) : ((za6Var3 instanceof az7) && (za6Var2 instanceof az7)) ? Character.valueOf(((az7) za6Var3).h).equals(Character.valueOf(((az7) za6Var2).h)) : i) != 0) {
                                                                         y1[] y1VarArr8 = new y1[1];
-                                                                        y1VarArr8[i] = ib6Var;
+                                                                        y1VarArr8[i] = hb6Var;
                                                                         kl0 kl0Var3 = new kl0(y1VarArr8);
                                                                         kl0Var3.c = i52;
                                                                         kl0Var = kl0Var3;
@@ -630,25 +630,25 @@ public final class nr3 {
                                                                         break;
                                                                     }
                                                                 }
-                                                                cb6 cb6Var = new cb6(ab6Var2);
+                                                                bb6 bb6Var = new bb6(za6Var2);
                                                                 y1[] y1VarArr9 = new y1[2];
-                                                                y1VarArr9[i] = cb6Var;
-                                                                y1VarArr9[1] = ib6Var;
+                                                                y1VarArr9[i] = bb6Var;
+                                                                y1VarArr9[1] = hb6Var;
                                                                 kl0Var = new kl0(y1VarArr9);
                                                                 kl0Var.c = i52;
                                                                 i2 = 4;
                                                             }
                                                         }
                                                     }
-                                                    bb6Var2 = null;
-                                                    if (bb6Var2 != null) {
+                                                    ab6Var2 = null;
+                                                    if (ab6Var2 != null) {
                                                     }
                                                 }
-                                                bb6Var = null;
-                                                if (bb6Var != null) {
+                                                ab6Var = null;
+                                                if (ab6Var != null) {
                                                 }
-                                                bb6Var2 = null;
-                                                if (bb6Var2 != null) {
+                                                ab6Var2 = null;
+                                                if (ab6Var2 != null) {
                                                 }
                                             } else {
                                                 int length7 = str9.length();
@@ -664,13 +664,13 @@ public final class nr3 {
                                                                 case '0':
                                                                 case '1':
                                                                 case '2':
-                                                                case es7.n0 /* 51 */:
-                                                                case es7.o0 /* 52 */:
-                                                                case es7.p0 /* 53 */:
-                                                                case es7.q0 /* 54 */:
-                                                                case es7.r0 /* 55 */:
+                                                                case ds7.n0 /* 51 */:
+                                                                case ds7.o0 /* 52 */:
+                                                                case ds7.p0 /* 53 */:
+                                                                case ds7.q0 /* 54 */:
+                                                                case ds7.r0 /* 55 */:
                                                                 case '8':
-                                                                case es7.t0 /* 57 */:
+                                                                case ds7.t0 /* 57 */:
                                                                     i54++;
                                                                     if (i54 > 9) {
                                                                         break;
@@ -680,10 +680,10 @@ public final class nr3 {
                                                                         i45 = i8;
                                                                     }
                                                             }
-                                                            if (bb6Var != null) {
+                                                            if (ab6Var != null) {
                                                             }
-                                                            bb6Var2 = null;
-                                                            if (bb6Var2 != null) {
+                                                            ab6Var2 = null;
+                                                            if (ab6Var2 != null) {
                                                             }
                                                         }
                                                     } else {
@@ -692,21 +692,21 @@ public final class nr3 {
                                                 }
                                                 if (i54 >= 1 && ((i10 = i53 + 1) >= str9.length() || (charAt4 = str9.charAt(i10)) == '\t' || charAt4 == ' ')) {
                                                     String charSequence = str9.subSequence(i44, i53).toString();
-                                                    bz7 bz7Var = new bz7();
-                                                    bz7Var.g = Integer.parseInt(charSequence);
-                                                    bz7Var.h = charAt3;
-                                                    bb6Var = new bb6(bz7Var, i10);
-                                                    if (bb6Var != null) {
+                                                    az7 az7Var = new az7();
+                                                    az7Var.g = Integer.parseInt(charSequence);
+                                                    az7Var.h = charAt3;
+                                                    ab6Var = new ab6(az7Var, i10);
+                                                    if (ab6Var != null) {
                                                     }
-                                                    bb6Var2 = null;
-                                                    if (bb6Var2 != null) {
+                                                    ab6Var2 = null;
+                                                    if (ab6Var2 != null) {
                                                     }
                                                 }
-                                                bb6Var = null;
-                                                if (bb6Var != null) {
+                                                ab6Var = null;
+                                                if (ab6Var != null) {
                                                 }
-                                                bb6Var2 = null;
-                                                if (bb6Var2 != null) {
+                                                ab6Var2 = null;
+                                                if (ab6Var2 != null) {
                                                 }
                                             }
                                         }
@@ -715,7 +715,7 @@ public final class nr3 {
                                         break;
                                     case 7:
                                         String str10 = this.a;
-                                        StringBuilder E2 = ls9Var.E();
+                                        StringBuilder E2 = ks9Var.E();
                                         if (E2 != null && E2.toString().contains("|") && !E2.toString().contains("\n")) {
                                             CharSequence subSequence = str10.subSequence(this.b, str10.length());
                                             ArrayList arrayList4 = new ArrayList();
@@ -755,7 +755,7 @@ public final class nr3 {
                                                                         i56++;
                                                                         i12 = 1;
                                                                     }
-                                                                    arrayList4.add(i11 != 0 ? i12 != 0 ? dob.b : dob.a : i12 != 0 ? dob.c : null);
+                                                                    arrayList4.add(i11 != 0 ? i12 != 0 ? cob.b : cob.a : i12 != 0 ? cob.c : null);
                                                                     i57 = i;
                                                                 }
                                                             }
@@ -773,11 +773,11 @@ public final class nr3 {
                                             }
                                             arrayList4 = null;
                                             if (arrayList4 != null && !arrayList4.isEmpty()) {
-                                                ArrayList i59 = xnb.i(E2);
+                                                ArrayList i59 = wnb.i(E2);
                                                 if (arrayList4.size() >= i59.size()) {
-                                                    xnb xnbVar = new xnb(arrayList4, i59);
+                                                    wnb wnbVar = new wnb(arrayList4, i59);
                                                     y1[] y1VarArr10 = new y1[1];
-                                                    y1VarArr10[i] = xnbVar;
+                                                    y1VarArr10[i] = wnbVar;
                                                     kl0 kl0Var4 = new kl0(y1VarArr10);
                                                     kl0Var4.b = this.b;
                                                     kl0Var4.a = true;
@@ -875,10 +875,10 @@ public final class nr3 {
                             }
                             if (kl0Var.a) {
                                 y1 h2 = h();
-                                jg4.v(1, arrayList);
+                                ig4.v(1, arrayList);
                                 this.o.remove(h2);
-                                if (h2 instanceof a38) {
-                                    b((a38) h2);
+                                if (h2 instanceof z28) {
+                                    b((z28) h2);
                                 }
                                 h2.e().g();
                             }
@@ -912,7 +912,7 @@ public final class nr3 {
             if (this.h) {
                 return;
             }
-            a(new a38());
+            a(new z28());
             c();
         }
     }

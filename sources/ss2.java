@@ -9,36 +9,36 @@ import android.graphics.Paint;
 import android.graphics.PorterDuff;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class ss2 extends ps2 {
-    public final dia d;
-    public final dia e;
+    public final cia d;
+    public final cia e;
 
     public ss2() {
         super((byte) 0);
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
-        this.d = new dia(tileMode);
-        this.e = new dia(tileMode);
+        this.d = new cia(tileMode);
+        this.e = new cia(tileMode);
     }
 
-    @Override // f2d
-    public final void F(Canvas canvas, t1d t1dVar) {
+    @Override // e2d
+    public final void F(Canvas canvas, s1d s1dVar) {
         Paint paint = (Paint) this.a;
-        boolean f = f(t1dVar.k, t1dVar);
-        Bitmap bitmap = t1dVar.h;
-        dia diaVar = this.d;
-        boolean c = f | diaVar.c(bitmap);
-        Bitmap d = t1dVar.d();
-        dia diaVar2 = this.e;
-        boolean c2 = c | diaVar2.c(d);
-        BitmapShader bitmapShader = diaVar.d;
-        Matrix matrix = t1dVar.c;
+        boolean f = f(s1dVar.k, s1dVar);
+        Bitmap bitmap = s1dVar.h;
+        cia ciaVar = this.d;
+        boolean c = f | ciaVar.c(bitmap);
+        Bitmap d = s1dVar.d();
+        cia ciaVar2 = this.e;
+        boolean c2 = c | ciaVar2.c(d);
+        BitmapShader bitmapShader = ciaVar.d;
+        Matrix matrix = s1dVar.c;
         bitmapShader.setLocalMatrix(matrix);
-        diaVar2.d.setLocalMatrix(matrix);
+        ciaVar2.d.setLocalMatrix(matrix);
         if (c2 || paint.getShader() == null) {
-            paint.setShader(new ComposeShader(diaVar.d, new ComposeShader(diaVar2.d, ((dia) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
+            paint.setShader(new ComposeShader(ciaVar.d, new ComposeShader(ciaVar2.d, ((cia) this.b).d, PorterDuff.Mode.DST_IN), PorterDuff.Mode.SRC_OVER));
         }
-        c(canvas, t1dVar);
+        c(canvas, s1dVar);
     }
 }

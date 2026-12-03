@@ -1,25 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class h1e {
-    public static u0e a(Object obj, Object obj2) {
-        u0e u0eVar = (u0e) obj;
-        u0e u0eVar2 = (u0e) obj2;
-        if (!u0eVar2.isEmpty()) {
-            if (!u0eVar.a) {
-                if (u0eVar.isEmpty()) {
-                    u0eVar = new u0e();
-                } else {
-                    u0e u0eVar3 = new u0e(u0eVar);
-                    u0eVar3.a = true;
-                    u0eVar = u0eVar3;
-                }
-            }
-            u0eVar.b();
-            if (!u0eVar2.isEmpty()) {
-                u0eVar.putAll(u0eVar2);
-            }
+public final class h1e implements wv7 {
+    public static final h1e a = new h1e();
+
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return u0eVar;
+        throw null;
     }
 }

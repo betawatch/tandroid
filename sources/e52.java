@@ -2,7 +2,7 @@
 
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class e52 implements Runnable {
     public final /* synthetic */ byte a;
@@ -45,12 +45,12 @@ public final /* synthetic */ class e52 implements Runnable {
                 if (!p52Var.W) {
                     float f = p52Var.y0;
                     if (f < 1.0f && p52Var.x0 == null) {
-                        nva nvaVar = new nva(new pn4(f));
-                        p52Var.x0 = nvaVar;
-                        ova ovaVar = new ova(1.0f);
-                        ovaVar.a(0.55f);
-                        ovaVar.b(65.0f);
-                        nvaVar.m = ovaVar;
+                        mva mvaVar = new mva(new on4(f));
+                        p52Var.x0 = mvaVar;
+                        nva nvaVar = new nva(1.0f);
+                        nvaVar.a(0.55f);
+                        nvaVar.b(65.0f);
+                        mvaVar.m = nvaVar;
                         p52Var.x0.f(0.001f);
                         p52Var.x0.b(new f20(p52Var, (byte) 3));
                         p52Var.x0.a(new fx0(p52Var, (byte) 5));

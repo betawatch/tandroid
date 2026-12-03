@@ -11,7 +11,7 @@ import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.IvParameterSpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class nb implements g93 {
     public final g93 a;
@@ -26,9 +26,9 @@ public final class nb implements g93 {
     }
 
     @Override // g93
-    public final void addTransferListener(t8c t8cVar) {
-        t8cVar.getClass();
-        this.a.addTransferListener(t8cVar);
+    public final void addTransferListener(s8c s8cVar) {
+        s8cVar.getClass();
+        this.a.addTransferListener(s8cVar);
     }
 
     @Override // g93
@@ -64,11 +64,11 @@ public final class nb implements g93 {
                 k93Var.d = true;
                 return -1L;
             } catch (InvalidAlgorithmParameterException | InvalidKeyException e) {
-                knb.h(e);
+                jnb.h(e);
                 return 0L;
             }
         } catch (NoSuchAlgorithmException | NoSuchPaddingException e2) {
-            knb.h(e2);
+            jnb.h(e2);
             return 0L;
         }
     }

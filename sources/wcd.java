@@ -1,38 +1,42 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class wcd extends c4 {
-    public static final Parcelable.Creator<wcd> CREATOR = new kcd((byte) 4);
-    public final int a;
-    public final String b;
-    public final long c;
-    public final int d;
-    public final boolean e;
-
-    public wcd(int i, int i2, long j, String str, boolean z) {
-        this.a = i;
-        this.b = str;
-        this.c = j;
-        this.d = i2;
-        this.e = z;
+public final class wcd extends m35 {
+    @Override // fh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientNotificationTelemetryService");
+        return queryLocalInterface instanceof ged ? (ged) queryLocalInterface : new ged(iBinder, "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService", (byte) 1);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.l(parcel, 2, this.b);
-        w4f.q(parcel, 3, 8);
-        parcel.writeLong(this.c);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        w4f.s(parcel, r);
+    @Override // fh0
+    public final ab4[] f() {
+        return kpd.c;
+    }
+
+    @Override // fh0
+    public final int i() {
+        return 253600000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientNotificationTelemetryService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.notification.service.START";
+    }
+
+    @Override // fh0
+    public final boolean p() {
+        return true;
     }
 }

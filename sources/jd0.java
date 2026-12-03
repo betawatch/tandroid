@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class jd0 {
     public final ArrayList a;
@@ -33,7 +33,7 @@ public final class jd0 {
         this.l = str;
     }
 
-    public static jd0 a(d38 d38Var) {
+    public static jd0 a(c38 c38Var) {
         String str;
         int i;
         int i2;
@@ -45,36 +45,36 @@ public final class jd0 {
         int i7;
         int i8;
         try {
-            d38Var.O(4);
-            int A = (d38Var.A() & 3) + 1;
+            c38Var.O(4);
+            int A = (c38Var.A() & 3) + 1;
             if (A == 3) {
                 throw new IllegalStateException();
             }
             ArrayList arrayList = new ArrayList();
-            int A2 = d38Var.A() & 31;
+            int A2 = c38Var.A() & 31;
             for (int i9 = 0; i9 < A2; i9++) {
-                int H = d38Var.H();
-                int i10 = d38Var.b;
-                d38Var.O(H);
-                byte[] bArr = d38Var.a;
+                int H = c38Var.H();
+                int i10 = c38Var.b;
+                c38Var.O(H);
+                byte[] bArr = c38Var.a;
                 byte[] bArr2 = new byte[H + 4];
                 System.arraycopy(im2.a, 0, bArr2, 0, 4);
                 System.arraycopy(bArr, i10, bArr2, 4, H);
                 arrayList.add(bArr2);
             }
-            int A3 = d38Var.A();
+            int A3 = c38Var.A();
             for (int i11 = 0; i11 < A3; i11++) {
-                int H2 = d38Var.H();
-                int i12 = d38Var.b;
-                d38Var.O(H2);
-                byte[] bArr3 = d38Var.a;
+                int H2 = c38Var.H();
+                int i12 = c38Var.b;
+                c38Var.O(H2);
+                byte[] bArr3 = c38Var.a;
                 byte[] bArr4 = new byte[H2 + 4];
                 System.arraycopy(im2.a, 0, bArr4, 0, 4);
                 System.arraycopy(bArr3, i12, bArr4, 4, H2);
                 arrayList.add(bArr4);
             }
             if (A2 > 0) {
-                io7 k = lmd.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
+                ho7 k = kmd.k(4, ((byte[]) arrayList.get(0)).length, (byte[]) arrayList.get(0));
                 int i13 = k.e;
                 int i14 = k.f;
                 int i15 = k.h + 8;
@@ -112,7 +112,7 @@ public final class jd0 {
             }
             return new jd0(arrayList, A, i, i2, i3, i4, i5, i7, i8, i6, f, str);
         } catch (ArrayIndexOutOfBoundsException e) {
-            throw g38.a("Error parsing AVC config", e);
+            throw f38.a("Error parsing AVC config", e);
         }
     }
 }

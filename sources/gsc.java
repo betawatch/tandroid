@@ -1,30 +1,149 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
+import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class gsc extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hsc b;
+public final class gsc extends FrameLayout {
+    public TextView[] a;
+    public TextView b;
+    public FrameLayout c;
+    public ksc d;
+    public CharSequence e;
+    public boolean f;
+    public ValueAnimator h;
+    public boolean n;
 
-    public /* synthetic */ gsc(hsc hscVar, byte b) {
-        this.a = b;
-        this.b = hscVar;
+    public final void a(View view, View view2, Runnable runnable) {
+        view.setVisibility(0);
+        view2.setVisibility(0);
+        view2.setTranslationY(ol.M(15.0f));
+        view2.setAlpha(0.0f);
+        this.f = true;
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.h = ofFloat;
+        ofFloat.addUpdateListener(new zoc(view2, view));
+        this.h.addListener(new b22(this, view, view2, runnable, (byte) 6));
+        this.h.setDuration(250L).setInterpolator(j63.f);
+        this.h.start();
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        hsc hscVar = this.b;
-        switch (b) {
-            case 0:
-                hscVar.b.setVisibility(8);
-                break;
-            default:
-                hscVar.c.setVisibility(8);
-                break;
+    /* JADX WARN: Multi-variable type inference failed */
+    public final void b(String str, boolean z, boolean z2) {
+        View view = this.d;
+        TextView[] textViewArr = this.a;
+        if (z) {
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(str);
+            SpannableString spannableString = new SpannableString(".");
+            spannableString.setSpan(new tpc(textViewArr), 0, 1, 33);
+            spannableStringBuilder.append((CharSequence) spannableString);
+            str = spannableStringBuilder;
         }
+        if (TextUtils.isEmpty(textViewArr[0].getText())) {
+            z2 = false;
+        }
+        if (!z2) {
+            ValueAnimator valueAnimator = this.h;
+            if (valueAnimator != null) {
+                valueAnimator.cancel();
+            }
+            this.f = false;
+            textViewArr[0].setText(str);
+            textViewArr[0].setVisibility(0);
+            textViewArr[1].setVisibility(8);
+            view.setVisibility(8);
+            return;
+        }
+        if (this.f) {
+            this.e = str;
+            return;
+        }
+        if (this.n) {
+            textViewArr[0].setText(str);
+            a(view, textViewArr[0], null);
+        } else {
+            if (textViewArr[0].getText().equals(str)) {
+                return;
+            }
+            textViewArr[1].setText(str);
+            a(textViewArr[0], textViewArr[1], new hqc(this, (byte) 7));
+        }
+    }
+
+    public final void c(boolean z) {
+        FrameLayout frameLayout = this.c;
+        if (!z) {
+            if (frameLayout.getVisibility() == 8) {
+                return;
+            }
+            frameLayout.animate().alpha(0.0f).scaleX(0.6f).scaleY(0.6f).setInterpolator(j63.f).setListener(new fsc(this, (byte) 1)).setDuration(300L).start();
+        } else if (frameLayout.getVisibility() != 0) {
+            frameLayout.setVisibility(0);
+            frameLayout.setAlpha(0.0f);
+            frameLayout.setScaleY(0.6f);
+            frameLayout.setScaleX(0.6f);
+            frameLayout.animate().setListener(null).cancel();
+            np8.t(frameLayout.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f), j63.k, 300L);
+        }
+    }
+
+    public final void d(boolean z, boolean z2) {
+        TextView textView = this.b;
+        if (!z2) {
+            textView.animate().setListener(null).cancel();
+            textView.setVisibility(z ? 0 : 8);
+        } else {
+            if (!z) {
+                textView.animate().alpha(0.0f).setListener(new fsc(this, (byte) 0)).setDuration(150L).start();
+                return;
+            }
+            if (textView.getVisibility() != 0) {
+                textView.setVisibility(0);
+                textView.setAlpha(0.0f);
+            }
+            textView.animate().setListener(null).cancel();
+            textView.animate().alpha(1.0f).setDuration(150L).start();
+        }
+    }
+
+    public final void e(boolean z) {
+        ksc kscVar = this.d;
+        TextView[] textViewArr = this.a;
+        if (TextUtils.isEmpty(textViewArr[0].getText())) {
+            z = false;
+        }
+        if (this.n) {
+            return;
+        }
+        kscVar.a();
+        if (z) {
+            if (this.f) {
+                this.e = "timer";
+                return;
+            } else {
+                this.n = true;
+                a(textViewArr[0], kscVar, null);
+                return;
+            }
+        }
+        ValueAnimator valueAnimator = this.h;
+        if (valueAnimator != null) {
+            valueAnimator.cancel();
+        }
+        this.n = true;
+        this.f = false;
+        textViewArr[0].setVisibility(8);
+        textViewArr[1].setVisibility(8);
+        kscVar.setVisibility(0);
+    }
+
+    public void setSignalBarCount(int i) {
+        this.d.setSignalBarCount(i);
     }
 }

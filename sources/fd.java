@@ -10,17 +10,17 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.UsersSelectActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fd extends ScrollView {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fd(Context context, gc5 gc5Var) {
+    public fd(Context context, fc5 fc5Var) {
         super(context, null, 0, R.style.scrollbarShapeStyle);
         this.a = (byte) 2;
-        this.b = gc5Var;
+        this.b = fc5Var;
     }
 
     @Override // android.view.ViewGroup
@@ -51,18 +51,18 @@ public final class fd extends ScrollView {
         switch (b) {
             case 2:
                 super.onMeasure(i, i2);
-                setMeasuredDimension(((gc5) obj).getMeasuredWidth(), getMeasuredHeight());
+                setMeasuredDimension(((fc5) obj).getMeasuredWidth(), getMeasuredHeight());
                 break;
             case 3:
-                hx5 hx5Var = (hx5) obj;
+                gx5 gx5Var = (gx5) obj;
                 int size = View.MeasureSpec.getSize(i);
                 int size2 = View.MeasureSpec.getSize(i2);
                 if (ol.P1() || size2 > size) {
                     M = ol.M(144.0f);
-                    hx5Var.i2 = M;
+                    gx5Var.i2 = M;
                 } else {
                     M = ol.M(56.0f);
-                    hx5Var.i2 = M;
+                    gx5Var.i2 = M;
                 }
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(M, TLObject.FLAG_31));
                 break;
@@ -71,7 +71,7 @@ public final class fd extends ScrollView {
                 super.onMeasure(i, i2);
                 break;
             case 5:
-                ((b68) obj).t0 = View.MeasureSpec.getSize(i2) - ol.M(30.0f);
+                ((a68) obj).t0 = View.MeasureSpec.getSize(i2) - ol.M(30.0f);
                 super.onMeasure(i, i2);
                 break;
         }
@@ -106,13 +106,13 @@ public final class fd extends ScrollView {
         Object obj = this.b;
         switch (b) {
             case 4:
-                int i = ((sl6) obj).a;
+                int i = ((rl6) obj).a;
                 if (i == 1 || i == 2 || i == 4) {
                     rect.bottom = ol.M(40.0f) + rect.bottom;
                 }
                 break;
             case 5:
-                byte b2 = ((b68) obj).J1;
+                byte b2 = ((a68) obj).J1;
                 if (b2 == 1 || b2 == 2 || b2 == 4) {
                     rect.bottom = ol.M(40.0f) + rect.bottom;
                 }
@@ -121,8 +121,8 @@ public final class fd extends ScrollView {
                 UsersSelectActivity usersSelectActivity = (UsersSelectActivity) obj;
                 if (!usersSelectActivity.w) {
                     rect.offset(view.getLeft() - view.getScrollX(), view.getTop() - view.getScrollY());
-                    rect.top = dn9.w(20.0f, usersSelectActivity.S, rect.top);
-                    rect.bottom = dn9.w(50.0f, usersSelectActivity.S, rect.bottom);
+                    rect.top = cn9.w(20.0f, usersSelectActivity.S, rect.top);
+                    rect.bottom = cn9.w(50.0f, usersSelectActivity.S, rect.bottom);
                     break;
                 } else {
                     usersSelectActivity.w = false;
@@ -140,9 +140,9 @@ public final class fd extends ScrollView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ fd(as7 as7Var, Context context, byte b) {
+    public /* synthetic */ fd(zr7 zr7Var, Context context, byte b) {
         super(context);
         this.a = b;
-        this.b = as7Var;
+        this.b = zr7Var;
     }
 }

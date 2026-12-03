@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class n32 implements ru3 {
     public final /* synthetic */ byte a;
@@ -14,7 +14,7 @@ public final /* synthetic */ class n32 implements ru3 {
     }
 
     @Override // ru3
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
+    public final void a(mva mvaVar, boolean z, float f, float f2) {
         byte b = this.a;
         float f3 = this.b;
         Object obj = this.c;
@@ -31,23 +31,23 @@ public final /* synthetic */ class n32 implements ru3 {
                     break;
                 }
             case 1:
-                nw9 nw9Var = (nw9) obj;
-                ow9 ow9Var = nw9Var.P;
-                if (ow9Var.l0 == nvaVar) {
-                    ow9Var.l0 = null;
+                mw9 mw9Var = (mw9) obj;
+                nw9 nw9Var = mw9Var.P;
+                if (nw9Var.l0 == mvaVar) {
+                    nw9Var.l0 = null;
                     if (!z) {
-                        nw9Var.k(f3);
+                        mw9Var.k(f3);
                         break;
                     }
                 }
                 break;
             default:
-                ohb ohbVar = (ohb) obj;
+                nhb nhbVar = (nhb) obj;
                 if (!z) {
-                    ohbVar.N0.setTranslationY(f3);
-                    ohbVar.N0.L = false;
-                    ohbVar.p2 = null;
-                    ohbVar.q2 = null;
+                    nhbVar.N0.setTranslationY(f3);
+                    nhbVar.N0.L = false;
+                    nhbVar.p2 = null;
+                    nhbVar.q2 = null;
                     break;
                 }
                 break;

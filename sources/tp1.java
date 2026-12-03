@@ -3,7 +3,7 @@
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class tp1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -12,24 +12,24 @@ public final /* synthetic */ class tp1 implements Runnable {
     public final /* synthetic */ TLObject d;
     public final /* synthetic */ TLRPC.TL_error e;
     public final /* synthetic */ int f;
-    public final /* synthetic */ t87 h;
+    public final /* synthetic */ s87 h;
     public final /* synthetic */ TLRPC.TL_messages_getDiscussionMessage n;
     public final /* synthetic */ TLRPC.Chat r;
     public final /* synthetic */ int s;
-    public final /* synthetic */ t87 w;
+    public final /* synthetic */ s87 w;
 
-    public /* synthetic */ tp1(bw1 bw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, t87 t87Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, t87 t87Var2, byte b) {
+    public /* synthetic */ tp1(bw1 bw1Var, int i, TLObject tLObject, TLRPC.TL_error tL_error, int i2, s87 s87Var, TLRPC.TL_messages_getDiscussionMessage tL_messages_getDiscussionMessage, TLRPC.Chat chat, int i3, s87 s87Var2, byte b) {
         this.a = b;
         this.b = bw1Var;
         this.c = i;
         this.d = tLObject;
         this.e = tL_error;
         this.f = i2;
-        this.h = t87Var;
+        this.h = s87Var;
         this.n = tL_messages_getDiscussionMessage;
         this.r = chat;
         this.s = i3;
-        this.w = t87Var2;
+        this.w = s87Var2;
     }
 
     @Override // java.lang.Runnable
@@ -46,7 +46,7 @@ public final /* synthetic */ class tp1 implements Runnable {
                     TLObject tLObject = this.d;
                     if (tLObject == null) {
                         if ("CHANNEL_PRIVATE".equals(this.e.text)) {
-                            zg7.e5(pf6.M0(2131752411, null), bw1Var2);
+                            yg7.e5(of6.M0(2131752411, null), bw1Var2);
                             bw1Var2.hd = 0;
                             bw1Var2.id = false;
                             bw1Var2.A0.m1();

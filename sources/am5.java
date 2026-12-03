@@ -2,54 +2,24 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class am5 extends y1 {
-    public static final Pattern[][] e = {new Pattern[]{null, null}, new Pattern[]{Pattern.compile("^<(?:script|pre|style)(?:\\s|>|$)", 2), Pattern.compile("</(?:script|pre|style)>", 2)}, new Pattern[]{Pattern.compile("^<!--"), Pattern.compile("-->")}, new Pattern[]{Pattern.compile("^<[?]"), Pattern.compile("\\?>")}, new Pattern[]{Pattern.compile("^<![A-Z]"), Pattern.compile(">")}, new Pattern[]{Pattern.compile("^<!\\[CDATA\\["), Pattern.compile("\\]\\]>")}, new Pattern[]{Pattern.compile("^</?(?:address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|noframes|ol|optgroup|option|p|param|section|source|summary|table|tbody|td|tfoot|th|thead|title|tr|track|ul)(?:\\s|[/]?[>]|$)", 2), null}, new Pattern[]{Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>])\\s*$", 2), null}};
-    public final Pattern b;
-    public final zl5 a = new zl5();
-    public boolean c = false;
-    public ld d = new ld((byte) 1);
+public final class am5 extends pt5 {
+    public static final Pattern e = Pattern.compile("^(?:<[A-Za-z][A-Za-z0-9-]*(?:\\s+[a-zA-Z_:][a-zA-Z0-9:._-]*(?:\\s*=\\s*(?:[^\"'=<>`\\x00-\\x20]+|'[^']*'|\"[^\"]*\"))?)*\\s*/?>|</[A-Za-z][A-Za-z0-9-]*\\s*[>]|<!---->|<!--(?:-?[^>-])(?:-?[^-])*-->|[<][?].*?[?][>]|<![A-Z]+\\s+[^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)", 2);
 
-    public am5(Pattern pattern) {
-        this.b = pattern;
-    }
-
-    @Override // y1
-    public final void a(CharSequence charSequence) {
-        ld ldVar = this.d;
-        StringBuilder sb = (StringBuilder) ldVar.c;
-        if (ldVar.b != 0) {
-            sb.append('\n');
-        }
-        sb.append(charSequence);
-        ldVar.b++;
-        Pattern pattern = this.b;
-        if (pattern == null || !pattern.matcher(charSequence).find()) {
-            return;
-        }
-        this.c = true;
-    }
-
-    @Override // y1
-    public final void d() {
-        this.a.g = ((StringBuilder) this.d.c).toString();
-        this.d = null;
-    }
-
-    @Override // y1
-    public final el0 e() {
-        return this.a;
-    }
-
-    @Override // y1
-    public final hm2 h(nr3 nr3Var) {
-        if (this.c) {
+    @Override // pt5
+    public final xm6 b() {
+        String a = a(e);
+        if (a == null) {
             return null;
         }
-        if (nr3Var.h && this.b == null) {
-            return null;
-        }
-        return hm2.a(nr3Var.b);
+        nl2 nl2Var = new nl2((byte) 1);
+        nl2Var.h = a;
+        return nl2Var;
+    }
+
+    @Override // pt5
+    public final char c() {
+        return '<';
     }
 }

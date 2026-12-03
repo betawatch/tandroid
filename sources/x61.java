@@ -25,9 +25,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class x61 extends View implements ptb {
+public abstract class x61 extends View implements otb {
     public static final int[] a0;
     public static final int[] b0;
     public static long c0;
@@ -46,7 +46,7 @@ public abstract class x61 extends View implements ptb {
     public final tn O;
     public final tn P;
     public final tn Q;
-    public w0b R;
+    public v0b R;
     public boolean S;
     public boolean T;
     public int U;
@@ -67,15 +67,15 @@ public abstract class x61 extends View implements ptb {
     public final RectF y;
 
     static {
-        int i = xtb.ck;
-        int i2 = xtb.Yj;
-        int i3 = xtb.Zj;
-        int i4 = xtb.gk;
-        int i5 = xtb.dk;
-        int i6 = xtb.ak;
-        int i7 = xtb.ek;
-        int i8 = xtb.hk;
-        int i9 = xtb.bk;
+        int i = wtb.ck;
+        int i2 = wtb.Yj;
+        int i3 = wtb.Zj;
+        int i4 = wtb.gk;
+        int i5 = wtb.dk;
+        int i6 = wtb.ak;
+        int i7 = wtb.ek;
+        int i8 = wtb.hk;
+        int i9 = wtb.bk;
         a0 = new int[]{i, i2, i3, i4, i5, i6, i7, i8, i4, i9, i9};
         b0 = new int[]{R.raw.cache_photos, R.raw.cache_videos, R.raw.cache_documents, R.raw.cache_music, R.raw.cache_videos, R.raw.cache_music, R.raw.cache_stickers, R.raw.cache_profile_photos, R.raw.cache_other, R.raw.cache_other, R.raw.cache_documents};
         c0 = -1L;
@@ -118,7 +118,7 @@ public abstract class x61 extends View implements ptb {
         this.w = new v61[i];
         Paint.Style style = Paint.Style.STROKE;
         paint.setStyle(style);
-        paint.setColor(xtb.w0(null, xtb.i6, false));
+        paint.setColor(wtb.w0(null, wtb.i6, false));
         paint3.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
         Shader.TileMode tileMode = Shader.TileMode.CLAMP;
         LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(200.0f), new int[]{7263574, -9513642, -12469647, 4307569}, new float[]{0.0f, 0.07f, 0.93f, 1.0f}, tileMode);
@@ -134,13 +134,13 @@ public abstract class x61 extends View implements ptb {
         paint2.setStrokeJoin(Paint.Join.ROUND);
         tnVar.n(0.2f, 450L, j63Var);
         tnVar.B = 0.6f;
-        tnVar.u(xtb.w0(null, xtb.G6, false));
+        tnVar.u(wtb.w0(null, wtb.G6, false));
         tnVar.x(ol.o());
         tnVar.w(ol.M(32.0f));
         tnVar.b = 17;
         tnVar2.n(0.6f, 450L, j63Var);
         tnVar2.B = 0.6f;
-        tnVar2.u(xtb.w0(null, xtb.y6, false));
+        tnVar2.u(wtb.w0(null, wtb.y6, false));
         tnVar2.w(ol.M(12.0f));
         tnVar2.b = 17;
         tnVar3.n(0.2f, 450L, j63Var);
@@ -163,8 +163,8 @@ public abstract class x61 extends View implements ptb {
             }
             v61 v61Var = new v61(this);
             v61VarArr[i3] = v61Var;
-            int v = xtb.v(xtb.w0(null, iArr[i3], false), ConnectionsManager.FileTypeAudio);
-            int v2 = xtb.v(xtb.w0(null, iArr[i3], false), 822083583);
+            int v = wtb.v(wtb.w0(null, iArr[i3], false), ConnectionsManager.FileTypeAudio);
+            int v2 = wtb.v(wtb.w0(null, iArr[i3], false), 822083583);
             Typeface typeface = ol.a;
             RadialGradient radialGradient = new RadialGradient(0.0f, 0.0f, ol.M(86.0f), new int[]{v2, v}, new float[]{0.3f, 1.0f}, Shader.TileMode.CLAMP);
             v61Var.v = radialGradient;
@@ -195,7 +195,7 @@ public abstract class x61 extends View implements ptb {
     }
 
     public int b() {
-        return es7.d3;
+        return ds7.d3;
     }
 
     public abstract void c(int i, boolean z);
@@ -362,7 +362,7 @@ public abstract class x61 extends View implements ptb {
                         float e6 = v61Var2.m.e(false, v61Var2.l);
                         paint3.setAlpha((int) (f22 * 255.0f));
                         if (abs * 2.0f >= 359.0f) {
-                            canvas2.saveLayerAlpha(rectF12, es7.d4, 31);
+                            canvas2.saveLayerAlpha(rectF12, ds7.d4, 31);
                             canvas2.drawCircle(rectF12.centerX(), rectF12.centerY(), rectF12.width() / 2.0f, paint2);
                             canvas2.drawRect(rectF12, paint3);
                             f9 = e5;
@@ -418,7 +418,7 @@ public abstract class x61 extends View implements ptb {
                                         f12 = f25;
                                         f13 = f7;
                                         double d = width6;
-                                        double d2 = op8.d(f(r3), d, rectF12.centerX());
+                                        double d2 = np8.d(f(r3), d, rectF12.centerX());
                                         i3 = i2;
                                         f14 = abs;
                                         double sin = (Math.sin(f(r3)) * d) + rectF12.centerY();
@@ -436,12 +436,12 @@ public abstract class x61 extends View implements ptb {
                                     if (z6) {
                                         double d3 = width6;
                                         float f30 = f12 - width4;
-                                        float d4 = (float) op8.d(f(f30), d3, rectF12.centerX());
+                                        float d4 = (float) np8.d(f(f30), d3, rectF12.centerX());
                                         float sin2 = (float) ((Math.sin(f(f30)) * d3) + rectF12.centerY());
                                         rectF11.set(d4 - min3, sin2 - min3, d4 + min3, sin2 + min3);
                                         v61Var2.p.arcTo(rectF11, f30, 90.0f);
                                         double d5 = width7;
-                                        float d6 = (float) op8.d(f(r3), d5, rectF3.centerX());
+                                        float d6 = (float) np8.d(f(r3), d5, rectF3.centerX());
                                         float sin3 = (float) ((Math.sin(f(r3)) * d5) + rectF3.centerY());
                                         rectF11.set(d6 - min3, sin3 - min3, d6 + min3, sin3 + min3);
                                         v61Var2.p.arcTo(rectF11, (f12 - width5) + 90.0f, 90.0f);
@@ -451,7 +451,7 @@ public abstract class x61 extends View implements ptb {
                                     if (z6) {
                                         double d7 = width7;
                                         float f31 = f24 + width5;
-                                        double d8 = op8.d(f(f31), d7, rectF6.centerX());
+                                        double d8 = np8.d(f(f31), d7, rectF6.centerX());
                                         double sin4 = (Math.sin(f(f31)) * d7) + rectF6.centerY();
                                         float f32 = (float) d8;
                                         float f33 = (float) sin4;
@@ -466,7 +466,7 @@ public abstract class x61 extends View implements ptb {
                                     v61Var2.w.reset();
                                     v61Var2.w.setTranslate(centerX, centerY);
                                     v61Var2.v.setLocalMatrix(v61Var2.w);
-                                    canvas2.saveLayerAlpha(rectF12, es7.d4, 31);
+                                    canvas2.saveLayerAlpha(rectF12, ds7.d4, 31);
                                     canvas2.drawPath(v61Var2.p, paint2);
                                     canvas2.drawRect(rectF12, paint3);
                                     float width8 = rectF6.width() / 2.0f;
@@ -497,7 +497,7 @@ public abstract class x61 extends View implements ptb {
                             v61Var2.w.reset();
                             v61Var2.w.setTranslate(centerX2, centerY2);
                             v61Var2.v.setLocalMatrix(v61Var2.w);
-                            canvas2.saveLayerAlpha(rectF12, es7.d4, 31);
+                            canvas2.saveLayerAlpha(rectF12, ds7.d4, 31);
                             canvas2.drawPath(v61Var2.p, paint2);
                             canvas2.drawRect(rectF12, paint3);
                             float width82 = rectF6.width() / 2.0f;
@@ -592,21 +592,21 @@ public abstract class x61 extends View implements ptb {
                 }
                 if (f4 > 0.0f) {
                     if (this.R == null) {
-                        w0b w0bVar = new w0b(25);
-                        this.R = w0bVar;
-                        w0bVar.N = 100;
-                        w0bVar.L = z2;
-                        w0bVar.G = z2;
-                        w0bVar.J = false;
-                        w0bVar.H = z2;
-                        w0bVar.r = (byte) 18;
-                        w0bVar.B = false;
-                        w0bVar.j = ol.M(80.0f);
-                        w0b w0bVar2 = this.R;
-                        w0bVar2.w = 0.85f;
-                        w0bVar2.v = 0.85f;
-                        w0bVar2.u = 0.85f;
-                        w0bVar2.c();
+                        v0b v0bVar = new v0b(25);
+                        this.R = v0bVar;
+                        v0bVar.N = 100;
+                        v0bVar.L = z2;
+                        v0bVar.G = z2;
+                        v0bVar.J = false;
+                        v0bVar.H = z2;
+                        v0bVar.r = (byte) 18;
+                        v0bVar.B = false;
+                        v0bVar.j = ol.M(80.0f);
+                        v0b v0bVar2 = this.R;
+                        v0bVar2.w = 0.85f;
+                        v0bVar2.v = 0.85f;
+                        v0bVar2.u = 0.85f;
+                        v0bVar2.c();
                         rectF = rectF16;
                     } else {
                         RectF rectF17 = this.F;
@@ -619,7 +619,7 @@ public abstract class x61 extends View implements ptb {
                     this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
                     this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
                     this.R.f();
-                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
+                    canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ds7.d4, 31);
                     this.R.e(canvas, f4);
                     int i4 = (int) (f4 * 255.0f);
                     Paint paint4 = this.I;
@@ -723,7 +723,7 @@ public abstract class x61 extends View implements ptb {
         float x = motionEvent.getX();
         float y = motionEvent.getY();
         RectF rectF = this.b;
-        float a = yze.a(rectF.centerX(), rectF.centerY(), x, y);
+        float a = xze.a(rectF.centerX(), rectF.centerY(), x, y);
         float atan2 = (float) ((Math.atan2(y - rectF.centerY(), x - rectF.centerX()) / 3.141592653589793d) * 180.0d);
         if (atan2 < 0.0f) {
             atan2 += 360.0f;
@@ -1118,7 +1118,7 @@ public abstract class x61 extends View implements ptb {
                 boolean z = this.e;
                 int[] iArr = this.f;
                 if (z) {
-                    v61Var.b = dmb.d(iArr[i], ol.M(16.0f), ol.M(16.0f), -1);
+                    v61Var.b = cmb.d(iArr[i], ol.M(16.0f), ol.M(16.0f), -1);
                 } else {
                     v61Var.b = BitmapFactory.decodeResource(getContext().getResources(), iArr[i]);
                 }
@@ -1167,9 +1167,9 @@ public abstract class x61 extends View implements ptb {
         matrix2.reset();
         matrix2.setTranslate(rectF.left, -rectF.centerY());
         this.K.setLocalMatrix(matrix2);
-        w0b w0bVar = this.R;
-        if (w0bVar != null) {
-            w0bVar.a.set(0.0f, 0.0f, ol.M(140.0f), ol.M(140.0f));
+        v0b v0bVar = this.R;
+        if (v0bVar != null) {
+            v0bVar.a.set(0.0f, 0.0f, ol.M(140.0f), ol.M(140.0f));
             this.R.a.offset((getMeasuredWidth() - this.R.a.width()) / 2.0f, (getMeasuredHeight() - this.R.a.height()) / 2.0f);
             this.R.b.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
             this.R.f();
@@ -1201,29 +1201,29 @@ public abstract class x61 extends View implements ptb {
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         try {
-            this.E.setColor(xtb.w0(null, xtb.i6, false));
+            this.E.setColor(wtb.w0(null, wtb.i6, false));
             try {
                 tn tnVar = this.N;
                 if (tnVar != null) {
-                    tnVar.u(xtb.w0(null, xtb.G6, false));
+                    tnVar.u(wtb.w0(null, wtb.G6, false));
                 }
                 tn tnVar2 = this.O;
                 if (tnVar2 != null) {
-                    tnVar2.u(xtb.w0(null, xtb.y6, false));
+                    tnVar2.u(wtb.w0(null, wtb.y6, false));
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
             invalidate();
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

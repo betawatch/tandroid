@@ -2,88 +2,75 @@
 
 import android.animation.AnimatorSet;
 import android.animation.ValueAnimator;
-import android.view.View;
-import android.view.animation.OvershootInterpolator;
+import android.view.GestureDetector;
+import android.view.MotionEvent;
+import java.security.SecureRandom;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class uv4 implements Runnable {
+public final class uv4 implements GestureDetector.OnGestureListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ float b;
-    public final /* synthetic */ float c;
-    public final /* synthetic */ Object d;
+    public final /* synthetic */ zv4 b;
 
-    public /* synthetic */ uv4(Object obj, float f, float f2, byte b) {
-        this.a = b;
-        this.d = obj;
-        this.b = f;
-        this.c = f2;
+    /* JADX WARN: Multi-variable type inference failed */
+    public uv4(zv4 zv4Var, int i) {
+        this.b = zv4Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        View view;
-        byte b = this.a;
-        float f = this.c;
-        float f2 = this.b;
-        Object obj = this.d;
-        switch (b) {
-            case 0:
-                vv4 vv4Var = (vv4) obj;
-                aw4 aw4Var = vv4Var.b;
-                ValueAnimator valueAnimator = aw4Var.d0;
-                sv4 sv4Var = aw4Var.i0;
-                sv4 sv4Var2 = aw4Var.h0;
-                if (valueAnimator != null) {
-                    valueAnimator.removeAllListeners();
-                    aw4Var.d0.cancel();
-                    aw4Var.d0 = null;
-                }
-                AnimatorSet animatorSet = aw4Var.e0;
-                if (animatorSet != null) {
-                    animatorSet.removeAllListeners();
-                    aw4Var.e0.cancel();
-                    aw4Var.e0 = null;
-                }
-                if (Math.abs(aw4Var.b.d) <= 10.0f) {
-                    ol.r(aw4Var.f0);
-                    aw4Var.e0 = new AnimatorSet();
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(aw4Var.b.d, f2);
-                    ofFloat.addUpdateListener(sv4Var2);
-                    ofFloat.setDuration(220L);
-                    j63 j63Var = j63.h;
-                    ofFloat.setInterpolator(j63Var);
-                    ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 0.0f);
-                    ofFloat2.addUpdateListener(sv4Var2);
-                    ofFloat2.setStartDelay(220L);
-                    ofFloat2.setDuration(600L);
-                    OvershootInterpolator overshootInterpolator = ol.H;
-                    ofFloat2.setInterpolator(overshootInterpolator);
-                    ValueAnimator ofFloat3 = ValueAnimator.ofFloat(aw4Var.b.i, f);
-                    ofFloat3.addUpdateListener(sv4Var);
-                    ofFloat3.setDuration(220L);
-                    ofFloat3.setInterpolator(j63Var);
-                    ValueAnimator ofFloat4 = ValueAnimator.ofFloat(f, 0.0f);
-                    ofFloat4.addUpdateListener(sv4Var);
-                    ofFloat4.setStartDelay(220L);
-                    ofFloat4.setDuration(600L);
-                    ofFloat4.setInterpolator(overshootInterpolator);
-                    aw4Var.e0.playTogether(ofFloat, ofFloat2, ofFloat3, ofFloat4);
-                    aw4Var.e0.addListener(new ei2(vv4Var, (byte) 25));
-                    aw4Var.e0.start();
-                    break;
-                } else {
-                    aw4Var.l();
-                    break;
-                }
-            default:
-                mc9 mc9Var = (mc9) ((dy5) obj).b;
-                if (mc9Var.d1 != null && (view = mc9Var.M1) != null) {
-                    mc9Var.r1(view, f2, f, true);
-                    mc9Var.d1 = null;
-                    break;
-                }
-                break;
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onDown(MotionEvent motionEvent) {
+        zv4 zv4Var = this.b;
+        ValueAnimator valueAnimator = zv4Var.d0;
+        if (valueAnimator != null) {
+            valueAnimator.removeAllListeners();
+            zv4Var.d0.cancel();
+            zv4Var.d0 = null;
         }
+        AnimatorSet animatorSet = zv4Var.e0;
+        if (animatorSet != null) {
+            animatorSet.removeAllListeners();
+            zv4Var.e0.cancel();
+            zv4Var.e0 = null;
+        }
+        ol.r(zv4Var.f0);
+        zv4Var.a = true;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onFling(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        return false;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onLongPress(MotionEvent motionEvent) {
+        this.b.g();
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onScroll(MotionEvent motionEvent, MotionEvent motionEvent2, float f, float f2) {
+        pv4 pv4Var = this.b.b;
+        if (this.a == 4) {
+            pv4Var.d -= f * 0.5f;
+            pv4Var.i -= f2 * 0.05f;
+            return true;
+        }
+        pv4Var.d = (f * 0.5f) + pv4Var.d;
+        pv4Var.i = (f2 * 0.05f) + pv4Var.i;
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final boolean onSingleTapUp(MotionEvent motionEvent) {
+        float measuredWidth = this.b.getMeasuredWidth() / 2.0f;
+        SecureRandom secureRandom = Utilities.b;
+        ol.e3(new tv4(this, ((measuredWidth - motionEvent.getX()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, ((measuredWidth - motionEvent.getY()) * (secureRandom.nextInt(30) + 40)) / measuredWidth, (byte) 0), 16L);
+        return true;
+    }
+
+    @Override // android.view.GestureDetector.OnGestureListener
+    public final void onShowPress(MotionEvent motionEvent) {
     }
 }

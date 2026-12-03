@@ -1,63 +1,213 @@
 // default package
 
+import java.util.AbstractMap;
+import java.util.AbstractSet;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class gta implements yj7 {
-    public final ArrayList a;
+public final class gta extends AbstractMap {
+    public static final /* synthetic */ int f = 0;
+    public List a;
+    public Map b;
+    public boolean c;
+    public volatile xs d;
+    public Map e;
 
-    public gta(ArrayList arrayList) {
-        this.a = arrayList;
-        boolean z = false;
-        if (!arrayList.isEmpty()) {
-            long j = ((fta) arrayList.get(0)).b;
-            int i = 1;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    break;
-                }
-                if (((fta) arrayList.get(i)).a < j) {
-                    z = true;
-                    break;
-                } else {
-                    j = ((fta) arrayList.get(i)).b;
-                    i++;
-                }
+    public static gta g() {
+        gta gtaVar = new gta();
+        gtaVar.a = Collections.EMPTY_LIST;
+        Map map = Collections.EMPTY_MAP;
+        gtaVar.b = map;
+        gtaVar.e = map;
+        return gtaVar;
+    }
+
+    public final int b(Comparable comparable) {
+        int i;
+        int size = this.a.size();
+        int i2 = size - 1;
+        if (i2 >= 0) {
+            int compareTo = comparable.compareTo(((hta) this.a.get(i2)).a);
+            if (compareTo > 0) {
+                i = size + 1;
+                return -i;
+            }
+            if (compareTo == 0) {
+                return i2;
             }
         }
-        w2f.f(!z);
+        int i3 = 0;
+        while (i3 <= i2) {
+            int i4 = (i3 + i2) / 2;
+            int compareTo2 = comparable.compareTo(((hta) this.a.get(i4)).a);
+            if (compareTo2 < 0) {
+                i2 = i4 - 1;
+            } else {
+                if (compareTo2 <= 0) {
+                    return i4;
+                }
+                i3 = i4 + 1;
+            }
+        }
+        i = i3 + 1;
+        return -i;
     }
 
-    @Override // yj7
-    public final dr4 a() {
-        return null;
+    public final void c() {
+        if (this.c) {
+            g7d.b();
+        }
     }
 
-    @Override // yj7
-    public final byte[] c() {
-        return null;
+    @Override // java.util.AbstractMap, java.util.Map
+    public final void clear() {
+        c();
+        if (!this.a.isEmpty()) {
+            this.a.clear();
+        }
+        if (this.b.isEmpty()) {
+            return;
+        }
+        this.b.clear();
     }
 
+    @Override // java.util.AbstractMap, java.util.Map
+    public final boolean containsKey(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        return b(comparable) >= 0 || this.b.containsKey(comparable);
+    }
+
+    public final Map.Entry d(int i) {
+        return (Map.Entry) this.a.get(i);
+    }
+
+    public final Set e() {
+        return this.b.isEmpty() ? Collections.EMPTY_SET : this.b.entrySet();
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Set entrySet() {
+        if (this.d == null) {
+            this.d = new xs(this, (byte) 1);
+        }
+        return this.d;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
     public final boolean equals(Object obj) {
         if (this == obj) {
             return true;
         }
-        if (obj == null || gta.class != obj.getClass()) {
-            return false;
+        if (!(obj instanceof gta)) {
+            return super.equals(obj);
         }
-        return this.a.equals(((gta) obj).a);
+        gta gtaVar = (gta) obj;
+        int size = size();
+        if (size == gtaVar.size()) {
+            int size2 = this.a.size();
+            if (size2 != gtaVar.a.size()) {
+                return ((AbstractSet) entrySet()).equals(gtaVar.entrySet());
+            }
+            for (int i = 0; i < size2; i++) {
+                if (d(i).equals(gtaVar.d(i))) {
+                }
+            }
+            if (size2 != size) {
+                return this.b.equals(gtaVar.b);
+            }
+            return true;
+        }
+        return false;
     }
 
+    public final SortedMap f() {
+        c();
+        if (this.b.isEmpty() && !(this.b instanceof TreeMap)) {
+            TreeMap treeMap = new TreeMap();
+            this.b = treeMap;
+            this.e = treeMap.descendingMap();
+        }
+        return (SortedMap) this.b;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object get(Object obj) {
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        return b >= 0 ? ((hta) this.a.get(b)).b : this.b.get(comparable);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    /* renamed from: h, reason: merged with bridge method [inline-methods] */
+    public final Object put(Comparable comparable, Object obj) {
+        c();
+        int b = b(comparable);
+        if (b >= 0) {
+            return ((hta) this.a.get(b)).setValue(obj);
+        }
+        c();
+        if (this.a.isEmpty() && !(this.a instanceof ArrayList)) {
+            this.a = new ArrayList(16);
+        }
+        int i = -(b + 1);
+        if (i >= 16) {
+            return f().put(comparable, obj);
+        }
+        if (this.a.size() == 16) {
+            hta htaVar = (hta) this.a.remove(15);
+            f().put(htaVar.a, htaVar.b);
+        }
+        this.a.add(i, new hta(this, comparable, obj));
+        return null;
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
     public final int hashCode() {
-        return this.a.hashCode();
+        int size = this.a.size();
+        int i = 0;
+        for (int i2 = 0; i2 < size; i2++) {
+            i += ((hta) this.a.get(i2)).hashCode();
+        }
+        return this.b.size() > 0 ? this.b.hashCode() + i : i;
     }
 
-    public final String toString() {
-        return "SlowMotion: segments=" + this.a;
+    public final Object i(int i) {
+        c();
+        Object obj = ((hta) this.a.remove(i)).b;
+        if (!this.b.isEmpty()) {
+            Iterator it = f().entrySet().iterator();
+            List list = this.a;
+            Map.Entry entry = (Map.Entry) it.next();
+            list.add(new hta(this, (Comparable) entry.getKey(), entry.getValue()));
+            it.remove();
+        }
+        return obj;
     }
 
-    @Override // yj7
-    public final void b(ix6 ix6Var) {
+    @Override // java.util.AbstractMap, java.util.Map
+    public final Object remove(Object obj) {
+        c();
+        Comparable comparable = (Comparable) obj;
+        int b = b(comparable);
+        if (b >= 0) {
+            return i(b);
+        }
+        if (this.b.isEmpty()) {
+            return null;
+        }
+        return this.b.remove(comparable);
+    }
+
+    @Override // java.util.AbstractMap, java.util.Map
+    public final int size() {
+        return this.b.size() + this.a.size();
     }
 }

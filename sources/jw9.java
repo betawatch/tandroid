@@ -1,30 +1,31 @@
 // default package
 
-import android.content.Context;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.Components.UndoView;
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jw9 extends zja {
-    public final /* synthetic */ ow9 Q2;
+public final class jw9 extends gm0 {
+    public final RectF j0;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jw9(ow9 ow9Var, Context context, String str, String str2) {
-        super(context, null, str, null, false, str2, null, true);
-        this.Q2 = ow9Var;
+    public jw9(kw9 kw9Var) {
+        super(kw9Var, kw9Var, kw9Var);
+        this.j0 = new RectF();
     }
 
-    @Override // zja
-    public final void G0(am6 am6Var, int i, TLRPC.TL_forumTopic tL_forumTopic, boolean z) {
-        if (z) {
-            int m = am6Var.m();
-            UndoView undoView = this.Q2.J;
-            if (m == 1) {
-                undoView.m(((TLRPC.Dialog) am6Var.n(0)).id, Integer.valueOf(i), 41);
-            } else {
-                undoView.k(0L, 41, Integer.valueOf(i), Integer.valueOf(am6Var.m()), null, null);
-            }
+    @Override // gm0, android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        super.draw(canvas);
+        Rect rect = this.S.m;
+        if (rect.isEmpty() || this.c == 0) {
+            return;
         }
+        RectF rectF = this.j0;
+        rectF.set(rect);
+        canvas.save();
+        canvas.clipPath(m());
+        n49.c(canvas, rectF, 0.0f, this.c / 255.0f);
+        canvas.restore();
     }
 }

@@ -3,7 +3,7 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class d22 implements a42 {
     public final /* synthetic */ w22 a;
@@ -21,7 +21,7 @@ public final class d22 implements a42 {
     public final void b(TLRPC.TL_userContact_old2 tL_userContact_old2, boolean z, int i, long j) {
         bw1 bw1Var = (bw1) this.a.k1;
         if (bw1Var.r5()) {
-            bda g = bda.g(tL_userContact_old2, bw1Var.l6, bw1Var.F5, bw1Var.m4, null, null, z, i, 0);
+            ada g = ada.g(tL_userContact_old2, bw1Var.l6, bw1Var.F5, bw1Var.m4, null, null, z, i, 0);
             g.K = bw1Var.X6();
             g.O = 0L;
             g.L = false;

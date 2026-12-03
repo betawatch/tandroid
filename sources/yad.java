@@ -1,94 +1,43 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Set;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class yad extends tad implements Set, j$.util.Set {
-    public static final Object[] w;
-    public static final yad x;
-    public transient xad n;
-    public final transient Object[] r;
-    public final transient Object[] s;
+public final class yad implements cbd {
+    public static final Object c = new Object();
+    public volatile zad a;
+    public volatile Object b;
 
-    static {
-        Object[] objArr = new Object[0];
-        w = objArr;
-        x = new yad(objArr, objArr);
-    }
-
-    public yad(Object[] objArr, Object[] objArr2) {
-        super((byte) 0);
-        this.r = objArr;
-        this.s = objArr2;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj == null) {
-            return false;
+    /* JADX WARN: Multi-variable type inference failed */
+    public static yad b(zad zadVar) {
+        if (zadVar instanceof yad) {
+            return (yad) zadVar;
         }
-        int length = this.s.length;
-        return false;
+        yad yadVar = new yad();
+        yadVar.b = c;
+        yadVar.a = zadVar;
+        return yadVar;
     }
 
-    @Override // java.util.Collection, java.util.Set
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    @Override // dbd
+    public final Object a() {
+        Object obj;
+        Object obj2 = this.b;
+        Object obj3 = c;
+        if (obj2 != obj3) {
+            return obj2;
         }
-        if (obj instanceof Set) {
-            Set set = (Set) obj;
-            try {
-                if (set.size() == 0) {
-                    return containsAll(set);
+        synchronized (this) {
+            obj = this.b;
+            if (obj == obj3) {
+                obj = this.a.a();
+                Object obj4 = this.b;
+                if (obj4 != obj3 && obj4 != obj) {
+                    throw new IllegalStateException("Scoped provider was invoked recursively returning different results: " + obj4 + " & " + obj + ". This is likely due to a circular dependency.");
                 }
-            } catch (ClassCastException | NullPointerException unused) {
+                this.b = obj;
+                this.a = null;
             }
         }
-        return false;
-    }
-
-    @Override // tad
-    public final int h(Object[] objArr) {
-        System.arraycopy(this.r, 0, objArr, 0, 0);
-        return 0;
-    }
-
-    @Override // java.util.Collection, java.util.Set
-    public final int hashCode() {
-        return 0;
-    }
-
-    @Override // tad
-    public final int i() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        xad xadVar = this.n;
-        if (xadVar == null) {
-            uad uadVar = wad.n;
-            xadVar = xad.s;
-            this.n = xadVar;
-        }
-        return xadVar.listIterator(0);
-    }
-
-    @Override // tad
-    public final int j() {
-        return 0;
-    }
-
-    @Override // tad
-    public final Object[] k() {
-        return this.r;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return 0;
+        return obj;
     }
 }

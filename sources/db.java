@@ -4,9 +4,9 @@ import android.text.TextUtils;
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class db implements as7 {
+public final class db implements zr7 {
     public final int b;
     public final Runnable c;
     public final String d;
@@ -28,8 +28,8 @@ public final class db implements as7 {
         }
         this.h = true;
         int i = this.b;
-        es7.f(i).b(this, es7.V);
-        es7.f(i).b(this, es7.H1);
+        ds7.f(i).b(this, ds7.V);
+        ds7.f(i).b(this, ds7.H1);
         if (TextUtils.isEmpty(this.d)) {
             d();
         }
@@ -42,7 +42,7 @@ public final class db implements as7 {
             if (i >= arrayList2.size()) {
                 return;
             }
-            if (arrayList.contains(Integer.valueOf(((t87) arrayList2.get(i)).e1()))) {
+            if (arrayList.contains(Integer.valueOf(((s87) arrayList2.get(i)).e1()))) {
                 arrayList2.remove(i);
                 i--;
             }
@@ -54,8 +54,8 @@ public final class db implements as7 {
         if (this.h) {
             this.h = false;
             int i = this.b;
-            es7.f(i).n(this, es7.V);
-            es7.f(i).n(this, es7.H1);
+            ds7.f(i).n(this, ds7.V);
+            ds7.f(i).n(this, ds7.H1);
             ConnectionsManager.getInstance(i).cancelRequestsForGuid(this.e);
             this.n = false;
         }
@@ -68,7 +68,7 @@ public final class db implements as7 {
         }
         this.n = true;
         int i = this.b;
-        long e = ygc.h(i).e();
+        long e = xgc.h(i).e();
         int i2 = 0;
         int i3 = Integer.MAX_VALUE;
         while (true) {
@@ -76,10 +76,10 @@ public final class db implements as7 {
             if (i2 >= arrayList.size()) {
                 break;
             }
-            i3 = Math.min(i3, ((t87) arrayList.get(i2)).e1());
+            i3 = Math.min(i3, ((s87) arrayList.get(i2)).e1());
             i2++;
         }
-        hw6 d0 = hw6.d0(i);
+        gw6 d0 = gw6.d0(i);
         int i4 = arrayList.isEmpty() ? 30 : 50;
         if (i3 == Integer.MAX_VALUE) {
             i3 = 0;
@@ -87,13 +87,13 @@ public final class db implements as7 {
         d0.Q0(e, i4, i3, 0, 3, 0L, 1, this.e, 0, null, this.d);
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        int i3 = es7.V;
+        int i3 = ds7.V;
         ArrayList arrayList = this.a;
         if (i != i3) {
-            if (i == es7.H1) {
-                arrayList.add(0, (t87) objArr[0]);
+            if (i == ds7.H1) {
+                arrayList.add(0, (s87) objArr[0]);
             }
         } else if (((Integer) objArr[3]).intValue() == this.e) {
             this.n = false;

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzlf extends ulb implements av4 {
+final class zzlf extends tlb implements zu4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -20,9 +20,9 @@ final class zzlf extends ulb implements av4 {
         return new zzlf(this.zzc, wy2Var);
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlf) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzlf) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:11:0x0069, code lost:
@@ -31,7 +31,7 @@ final class zzlf extends ulb implements av4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:12:0x0077, code lost:
     
-        return gfc.a;
+        return ffc.a;
      */
     /* JADX WARN: Code restructure failed: missing block: B:15:0x0053, code lost:
     
@@ -72,16 +72,16 @@ final class zzlf extends ulb implements av4 {
         int i = this.zzb;
         sz2 sz2Var = sz2.a;
         if (i == 0) {
-            k4f.b(obj);
+            j4f.b(obj);
             zzly zzlyVar = this.zzc;
             this.zzb = 1;
             obj = zzlyVar.zzv(this);
         } else if (i == 1) {
-            k4f.b(obj);
+            j4f.b(obj);
         } else if (i != 2) {
-            k4f.b(obj);
+            j4f.b(obj);
         } else {
-            k4f.b(obj);
+            j4f.b(obj);
             ((WebView) obj).getSettings().setJavaScriptEnabled(true);
             zzly zzlyVar2 = this.zzc;
             this.zza = null;

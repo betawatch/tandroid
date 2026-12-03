@@ -1,37 +1,31 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class rn6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ co6 b;
-    public final /* synthetic */ TLRPC.TL_chatInviteExported c;
-    public final /* synthetic */ TLRPC.TL_error d;
-    public final /* synthetic */ TLObject e;
-    public final /* synthetic */ boolean f;
+public final class rn6 implements Runnable {
+    public final /* synthetic */ bo6 a;
 
-    public /* synthetic */ rn6(co6 co6Var, TLRPC.TL_chatInviteExported tL_chatInviteExported, TLRPC.TL_error tL_error, TLObject tLObject, boolean z, byte b) {
-        this.a = b;
-        this.b = co6Var;
-        this.c = tL_chatInviteExported;
-        this.d = tL_error;
-        this.e = tLObject;
-        this.f = z;
+    public rn6(bo6 bo6Var) {
+        this.a = bo6Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        switch (this.a) {
-            case 0:
-                co6 co6Var = this.b;
-                co6Var.getNotificationCenter().d(new rn6(co6Var, this.c, this.d, this.e, this.f, (byte) 1));
-                break;
-            default:
-                this.b.h0(this.c, this.d, this.e, this.f);
-                break;
+        bo6 bo6Var = this.a;
+        if (bo6Var.b == null) {
+            return;
         }
+        for (int i = 0; i < bo6Var.b.getChildCount(); i++) {
+            View childAt = bo6Var.b.getChildAt(i);
+            if (childAt instanceof yn6) {
+                yn6 yn6Var = (yn6) childAt;
+                if (yn6Var.J) {
+                    yn6Var.b(yn6Var.n, yn6Var.r);
+                }
+            }
+        }
+        ol.e3(this, 500L);
     }
 }

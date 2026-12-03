@@ -1,27 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class wpd {
-    public static final bb4 a;
-    public static final bb4 b;
-    public static final bb4 c;
-    public static final bb4 d;
-    public static final bb4[] e;
+public final class wpd extends pid {
+    public final transient Object[] e;
 
-    static {
-        bb4 bb4Var = new bb4("client_side_logging", 1L);
-        bb4 bb4Var2 = new bb4("cxless_client_minimal", 1L);
-        a = bb4Var2;
-        bb4 bb4Var3 = new bb4("cxless_caf_control", 1L);
-        bb4 bb4Var4 = new bb4("module_flag_control", 1L);
-        b = bb4Var4;
-        bb4 bb4Var5 = new bb4("discovery_hint_supply", 1L);
-        bb4 bb4Var6 = new bb4("relay_casting_set_active_account", 1L);
-        bb4 bb4Var7 = new bb4("analytics_proto_enum_translation", 1L);
-        c = bb4Var7;
-        bb4 bb4Var8 = new bb4("integer_to_integer_map", 1L);
-        d = bb4Var8;
-        e = new bb4[]{bb4Var, bb4Var2, bb4Var3, bb4Var4, bb4Var5, bb4Var6, bb4Var7, bb4Var8, new bb4("relay_casting_set_remote_casting_mode", 1L), new bb4("get_relay_access_token", 1L), new bb4("get_cast_settings", 1L), new bb4("set_bundle_setting", 1L), new bb4("get_client_updated_info", 1L)};
+    public wpd(Object[] objArr) {
+        super((byte) 1);
+        this.e = objArr;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:7:0x001b A[RETURN] */
+    /* JADX WARN: Removed duplicated region for block: B:9:0x001c A[RETURN] */
+    @Override // pid, java.util.Map
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final Object get(Object obj) {
+        Object obj2;
+        if (obj != null) {
+            Object[] objArr = this.e;
+            Object obj3 = objArr[0];
+            obj3.getClass();
+            if (obj3.equals(obj)) {
+                obj2 = objArr[1];
+                obj2.getClass();
+                if (obj2 != null) {
+                    return null;
+                }
+                return obj2;
+            }
+        }
+        obj2 = null;
+        if (obj2 != null) {
+        }
+    }
+
+    @Override // java.util.Map
+    public final int size() {
+        return 1;
     }
 }

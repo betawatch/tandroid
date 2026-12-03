@@ -1,25 +1,34 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hne implements xv7 {
-    public static final hne a = new hne();
-    public static final ld4 b = new ld4("maxMs", z00.n(utb.p(qtd.class, new lrd(1))));
-    public static final ld4 c = new ld4("minMs", z00.n(utb.p(qtd.class, new lrd(2))));
-    public static final ld4 d = new ld4("avgMs", z00.n(utb.p(qtd.class, new lrd(3))));
-    public static final ld4 e = new ld4("firstQuartileMs", z00.n(utb.p(qtd.class, new lrd(4))));
-    public static final ld4 f = new ld4("medianMs", z00.n(utb.p(qtd.class, new lrd(5))));
-    public static final ld4 g = new ld4("thirdQuartileMs", z00.n(utb.p(qtd.class, new lrd(6))));
+public enum hne implements ize {
+    b(0),
+    c(1),
+    d(2),
+    e(3),
+    f(4),
+    h(5),
+    n(6),
+    r(7),
+    s(8),
+    w(9),
+    x(10),
+    y(11),
+    E(12),
+    F(13),
+    G(14),
+    H(16);
 
-    @Override // o54
-    public final void a(Object obj, Object obj2) {
-        mef mefVar = (mef) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, mefVar.a);
-        yv7Var.a(c, mefVar.b);
-        yv7Var.a(d, mefVar.c);
-        yv7Var.a(e, mefVar.d);
-        yv7Var.a(f, mefVar.e);
-        yv7Var.a(g, mefVar.f);
+    public final byte a;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    hne(int i) {
+        this.a = i;
+    }
+
+    @Override // java.lang.Enum
+    public final String toString() {
+        return "<" + hne.class.getName() + '@' + Integer.toHexString(System.identityHashCode(this)) + " number=" + ((int) this.a) + " name=" + name() + '>';
     }
 }

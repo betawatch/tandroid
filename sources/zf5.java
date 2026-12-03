@@ -2,47 +2,44 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class zf5 implements kt4, md, lw7 {
+public final /* synthetic */ class zf5 implements View.OnClickListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mg5 b;
+    public final /* synthetic */ lg5 b;
 
-    public /* synthetic */ zf5(mg5 mg5Var, byte b) {
+    public /* synthetic */ zf5(lg5 lg5Var, byte b) {
         this.a = b;
-        this.b = mg5Var;
+        this.b = lg5Var;
     }
 
-    @Override // kt4
-    public final void a(int i) {
-        this.b.b.a(Math.min(i, r1.d0));
-    }
-
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // android.view.View.OnClickListener
+    public final void onClick(View view) {
         byte b = this.a;
-        mg5 mg5Var = this.b;
+        lg5 lg5Var = this.b;
         switch (b) {
+            case 0:
+                lg5Var.Y = null;
+                lg5Var.a0.b();
+                lg5Var.h.b();
+                lg5Var.m0();
+                lg5Var.w0();
+                lg5Var.x0();
+                break;
             case 1:
-                mg5Var.s0();
+                lg5Var.f.r.clearFocus();
+                lg5Var.f.r.requestFocus();
+                ol.F3(lg5Var.f.r);
+                break;
+            case 2:
+                lg5Var.s0();
+                break;
+            case 3:
+                lg5Var.r0(lg5Var.o0());
                 break;
             default:
-                mg5Var.finishFragment();
+                lg5Var.r0(lg5Var.o0());
                 break;
         }
-    }
-
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
-        int i = ol.I0(e9dVar, false).d;
-        mg5 mg5Var = this.b;
-        mg5Var.n0 = i;
-        a91 a91Var = mg5Var.G;
-        if (a91Var != null) {
-            a91Var.setPadding(0, 0, 0, i);
-        }
-        mg5Var.l0();
-        mg5Var.j0();
-        return e9d.b;
     }
 }

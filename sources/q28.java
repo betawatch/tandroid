@@ -1,10 +1,10 @@
 // default package
 
-import java.io.Serializable;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class q28 implements Serializable {
+public final class q28 {
     public final Object a;
     public final Object b;
 
@@ -14,24 +14,21 @@ public final class q28 implements Serializable {
     }
 
     public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
         if (!(obj instanceof q28)) {
             return false;
         }
         q28 q28Var = (q28) obj;
-        return pv5.a(this.a, q28Var.a) && pv5.a(this.b, q28Var.b);
+        return Objects.equals(q28Var.a, this.a) && Objects.equals(q28Var.b, this.b);
     }
 
     public final int hashCode() {
         Object obj = this.a;
-        int hashCode = (obj == null ? 0 : obj.hashCode()) * 31;
+        int hashCode = obj == null ? 0 : obj.hashCode();
         Object obj2 = this.b;
-        return hashCode + (obj2 != null ? obj2.hashCode() : 0);
+        return hashCode ^ (obj2 != null ? obj2.hashCode() : 0);
     }
 
     public final String toString() {
-        return "(" + this.a + ", " + this.b + ')';
+        return "Pair{" + this.a + " " + this.b + "}";
     }
 }

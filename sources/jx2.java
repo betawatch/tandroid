@@ -6,7 +6,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class jx2 extends LinearLayout {
     public final af0 a;
@@ -16,39 +16,39 @@ public final class jx2 extends LinearLayout {
         setOrientation(1);
         af0 af0Var = new af0(context);
         this.a = af0Var;
-        af0Var.setImageDrawable(new ze6(af0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", ol.M(110.0f), ol.M(110.0f)));
+        af0Var.setImageDrawable(new ye6(af0Var, "m418 282.6c13.4-21.1 20.2-44.9 20.2-70.8 0-88.3-79.8-175.3-178.9-175.3-100.1 0-178.9 88-178.9 175.3 0 46.6 16.9 73.1 29.1 86.1-19.3 23.4-30.9 52.3-34.6 86.1-2.5 22.7 3.2 41.4 17.4 57.3 14.3 16 51.7 35 148.1 35 41.2 0 119.9-5.3 156.7-18.3 49.5-17.4 59.2-41.1 59.2-76.2 0-41.5-12.9-74.8-38.3-99.2z", ol.M(110.0f), ol.M(110.0f)));
         if (!ol.P1()) {
-            addView(af0Var, tye.r(es7.u1, es7.u1, 49));
+            addView(af0Var, sye.r(ds7.u1, ds7.u1, 49));
         }
         TextView textView = new TextView(context);
         textView.setTextSize(1, 20.0f);
-        vub.X(textView, xtb.G6, null);
+        uub.X(textView, wtb.G6, null);
         textView.setGravity(1);
-        textView.setText(pf6.M0(2131747937, null));
+        textView.setText(of6.M0(2131747937, null));
         textView.setTypeface(ol.o());
-        addView(textView, tye.t(-2, -2, 49, 0, 15, 0, 7));
+        addView(textView, sye.t(-2, -2, 49, 0, 15, 0, 7));
         TextView textView2 = new TextView(context);
         textView2.setTextSize(1, 14.0f);
-        vub.X(textView2, xtb.c7, null);
+        uub.X(textView2, wtb.c7, null);
         textView2.setGravity(1);
-        textView2.setText(pf6.M0(2131747936, null));
+        textView2.setText(of6.M0(2131747936, null));
         textView2.setMaxWidth(ol.M(260.0f));
         textView2.setLineSpacing(ol.M(2.0f), 1.0f);
-        addView(textView2, tye.t(-2, -2, 49, 0, 0, 0, 19));
+        addView(textView2, sye.t(-2, -2, 49, 0, 0, 0, 19));
         a61 a61Var = new a61(null, context, true);
         a61Var.setUseWrapContent(true);
         a61Var.f();
         a61Var.setPadding(ol.M(28.0f), 0, ol.M(28.0f), 0);
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("c");
         spannableStringBuilder.setSpan(new mo2(R.drawable.filled_new_contact_24, 0), 0, 1, 33);
-        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) pf6.M0(2131748026, null));
+        spannableStringBuilder.append((CharSequence) "  ").append((CharSequence) of6.M0(2131748026, null));
         a61Var.i(spannableStringBuilder, false, true);
-        addView(a61Var, tye.r(-2, 44, 49));
+        addView(a61Var, sye.r(-2, 44, 49));
     }
 
     @Override // android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        this.a.setImageDrawable(new l79(R.raw.utyan_empty, ol.M(110.0f), ol.M(110.0f)));
+        this.a.setImageDrawable(new k79(R.raw.utyan_empty, ol.M(110.0f), ol.M(110.0f)));
     }
 }

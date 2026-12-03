@@ -1,37 +1,22 @@
 // default package
 
-import android.graphics.Point;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class wvb extends kzd {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ as7 b;
+public final class wvb extends mwb {
+    public final /* synthetic */ bw1 m2;
+    public final /* synthetic */ boolean n2;
 
-    public /* synthetic */ wvb(as7 as7Var, byte b) {
-        this.a = b;
-        this.b = as7Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public wvb(Object obj, bw1 bw1Var, boolean z) {
+        super(obj, null, true);
+        this.m2 = bw1Var;
+        this.n2 = z;
     }
 
-    @Override // kzd
-    public final void a() {
-        switch (this.a) {
-            case 1:
-                ((qqc) this.b).w.invalidate();
-                break;
-        }
-    }
-
-    @Override // kzd
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                Point point = ol.q;
-                if ((point.x <= point.y) == (i <= i2)) {
-                    ((nwb) this.b).z0.invalidate();
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentClosed() {
+        super.onFragmentClosed();
+        zv1 zv1Var = this.m2.Da;
+        zv1Var.q(zv1Var.f, zv1Var.g, false, Boolean.valueOf(this.n2), false);
     }
 }

@@ -1,55 +1,17 @@
 // default package
 
-import android.animation.ValueAnimator;
-import java.util.HashSet;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class uc5 extends yd3 {
-    public float F;
-    public ValueAnimator G;
-    public final HashSet H = new HashSet();
-    public final HashSet I = new HashSet();
-    public float J;
-    public float K;
-    public final /* synthetic */ ed5 L;
-
-    public uc5(ed5 ed5Var) {
-        this.L = ed5Var;
-    }
-
-    @Override // yd3, xc9
-    public final void g() {
-        super.g();
-        this.I.clear();
-        this.H.clear();
-        this.K = Float.MAX_VALUE;
-        this.L.F1.invalidate();
-    }
-
-    @Override // yd3, xc9
-    public final void m() {
-        boolean isEmpty = this.p.isEmpty();
-        boolean isEmpty2 = this.r.isEmpty();
-        boolean isEmpty3 = this.q.isEmpty();
-        ValueAnimator valueAnimator = this.G;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.G = null;
+public final class uc5 extends nf5 {
+    @Override // nf5, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        if (ol.P1()) {
+            super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(420.0f), View.MeasureSpec.getSize(i)), TLObject.FLAG_30), i2);
+        } else {
+            super.onMeasure(i, i2);
         }
-        if (!isEmpty || !isEmpty2 || !isEmpty3) {
-            this.F = 0.0f;
-            ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-            this.G = ofFloat;
-            ofFloat.addUpdateListener(new yh4(this, (byte) 10));
-            this.G.addListener(new ei2(this, (byte) 29));
-            this.G.setDuration(350L);
-            this.G.setInterpolator(j63.f);
-            this.G.start();
-            ed5 ed5Var = this.L;
-            ed5Var.F1.invalidate();
-            ed5Var.P3.invalidate();
-        }
-        super.m();
     }
 }

@@ -1,18 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.view.ViewGroup;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qob {
-    public final int a;
-    public final int b;
+public final class qob extends ViewGroup.MarginLayoutParams {
+    public sob a;
+    public sob b;
 
-    public qob(int i, int i2) {
-        this.a = i;
-        this.b = i2;
-    }
-
-    public final int a() {
-        return this.b - this.a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public qob() {
+        super(-2, -2);
+        sob sobVar = sob.e;
+        this.a = sobVar;
+        this.b = sobVar;
+        setMargins(TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31, TLObject.FLAG_31);
+        this.a = sobVar;
+        this.b = sobVar;
     }
 
     public final boolean equals(Object obj) {
@@ -23,10 +28,10 @@ public final class qob {
             return false;
         }
         qob qobVar = (qob) obj;
-        return this.b == qobVar.b && this.a == qobVar.a;
+        return this.b.equals(qobVar.b) && this.a.equals(qobVar.a);
     }
 
     public final int hashCode() {
-        return (this.a * 31) + this.b;
+        return this.b.hashCode() + (this.a.hashCode() * 31);
     }
 }

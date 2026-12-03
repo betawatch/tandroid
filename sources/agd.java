@@ -1,29 +1,13 @@
 // default package
 
-import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class agd implements cod, vu3, js2, hqf {
-    @Override // js2
-    public final Object X(rn2 rn2Var) {
-        return new hf9(rn2Var.e(lhe.class));
-    }
-
-    @Override // vu3
-    public final int a(Context context, String str, boolean z) {
-        return xu3.d(context, str, z);
-    }
-
-    @Override // vu3
-    public final int b(Context context, String str) {
-        return xu3.a(context, str);
-    }
-
-    @Override // cod
-    public final byte[] c(int i, int i2, byte[] bArr) {
-        byte[] bArr2 = new byte[i2];
-        System.arraycopy(bArr, i, bArr2, 0, i2);
-        return bArr2;
+public final class agd extends Handler {
+    public agd(Looper looper) {
+        super(looper);
+        Looper.getMainLooper();
     }
 }

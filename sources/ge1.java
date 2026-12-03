@@ -6,18 +6,18 @@ import java.util.Arrays;
 import java.util.Set;
 import java.util.UUID;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ge1 implements jo {
     public final CastDevice a;
-    public final ctf b;
+    public final btf b;
     public final Bundle c;
     public final String d = UUID.randomUUID().toString();
 
-    public /* synthetic */ ge1(o17 o17Var) {
-        this.a = (CastDevice) o17Var.b;
-        this.b = (ctf) o17Var.c;
-        this.c = (Bundle) o17Var.d;
+    public /* synthetic */ ge1(n17 n17Var) {
+        this.a = (CastDevice) n17Var.b;
+        this.b = (btf) n17Var.c;
+        this.c = (Bundle) n17Var.d;
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:28:0x0055, code lost:
@@ -35,7 +35,7 @@ public final class ge1 implements jo {
             return false;
         }
         ge1 ge1Var = (ge1) obj;
-        if (q1f.a(this.a, ge1Var.a)) {
+        if (p1f.a(this.a, ge1Var.a)) {
             Bundle bundle = ge1Var.c;
             Bundle bundle2 = this.c;
             if (bundle2 != null && bundle != null) {
@@ -43,11 +43,11 @@ public final class ge1 implements jo {
                     Set<String> keySet = bundle2.keySet();
                     if (keySet.containsAll(bundle.keySet())) {
                         for (String str : keySet) {
-                            if (!q1f.a(bundle2.get(str), bundle.get(str))) {
+                            if (!p1f.a(bundle2.get(str), bundle.get(str))) {
                                 break;
                             }
                         }
-                        if (q1f.a(this.d, ge1Var.d)) {
+                        if (p1f.a(this.d, ge1Var.d)) {
                             return true;
                         }
                     }

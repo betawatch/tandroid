@@ -2,7 +2,7 @@
 
 import java.util.Locale;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class tb0 {
     public final byte a;
@@ -21,9 +21,9 @@ public final class tb0 {
     }
 
     public static String a(int i, int i2, int i3, boolean z) {
-        StringBuilder m = dn9.m(i, "av01.", ".");
+        StringBuilder m = cn9.m(i, "av01.", ".");
         Object[] objArr = {Integer.valueOf(i2)};
-        String str = hic.a;
+        String str = gic.a;
         Locale locale = Locale.US;
         m.append(String.format(locale, "%02d", objArr));
         m.append(z ? "H" : "M");
@@ -38,7 +38,7 @@ public final class tb0 {
             ze1Var.m();
             int f = ze1Var.f(7);
             if (f != 1) {
-                bmd.f("Av1Config", "Unsupported av1C version: " + f);
+                amd.f("Av1Config", "Unsupported av1C version: " + f);
                 return null;
             }
             int f2 = ze1Var.f(3);
@@ -53,31 +53,31 @@ public final class tb0 {
             ze1Var.m();
             int f4 = ze1Var.f(4);
             if (f4 != 1) {
-                bmd.e("Av1Config", "Unsupported obu_type: " + f4);
+                amd.e("Av1Config", "Unsupported obu_type: " + f4);
                 return new tb0(i, a);
             }
             if (ze1Var.e()) {
-                bmd.e("Av1Config", "Unsupported obu_extension_flag");
+                amd.e("Av1Config", "Unsupported obu_extension_flag");
                 return new tb0(i, a);
             }
             boolean e2 = ze1Var.e();
             ze1Var.m();
             if (e2 && ze1Var.f(8) > 127) {
-                bmd.e("Av1Config", "Excessive obu_size");
+                amd.e("Av1Config", "Excessive obu_size");
                 return new tb0(i, a);
             }
             int f5 = ze1Var.f(3);
             ze1Var.m();
             if (ze1Var.e()) {
-                bmd.e("Av1Config", "Unsupported reduced_still_picture_header");
+                amd.e("Av1Config", "Unsupported reduced_still_picture_header");
                 return new tb0(i, a);
             }
             if (ze1Var.e()) {
-                bmd.e("Av1Config", "Unsupported timing_info_present_flag");
+                amd.e("Av1Config", "Unsupported timing_info_present_flag");
                 return new tb0(i, a);
             }
             if (ze1Var.e()) {
-                bmd.e("Av1Config", "Unsupported initial_display_delay_present_flag");
+                amd.e("Av1Config", "Unsupported initial_display_delay_present_flag");
                 return new tb0(i, a);
             }
             int f6 = ze1Var.f(5);
@@ -121,7 +121,7 @@ public final class tb0 {
             int f10 = ze1Var.f(8);
             return new tb0(i, sn2.f(f9), ((z || f9 != 1 || f10 != 13 || ze1Var.f(8) != 0) ? ze1Var.f(1) : 1) == 1 ? 1 : 2, sn2.g(f10), a);
         } catch (RuntimeException e5) {
-            throw g38.a("Error parsing AV1 config", e5);
+            throw f38.a("Error parsing AV1 config", e5);
         }
     }
 

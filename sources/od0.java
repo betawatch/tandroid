@@ -2,7 +2,7 @@
 
 import android.opengl.GLES20;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class od0 {
     public int a;
@@ -10,9 +10,9 @@ public class od0 {
     public int c;
 
     public od0(String str, String str2) {
-        int l = tt9.l(35633, str);
+        int l = st9.l(35633, str);
         this.b = l;
-        int l2 = tt9.l(35632, str2);
+        int l2 = st9.l(35632, str2);
         this.c = l2;
         int glCreateProgram = GLES20.glCreateProgram();
         GLES20.glAttachShader(glCreateProgram, l);
@@ -25,7 +25,7 @@ public class od0 {
         if (iArr[0] == 0) {
             String glGetProgramInfoLog = GLES20.glGetProgramInfoLog(glCreateProgram);
             GLES20.glDeleteProgram(glCreateProgram);
-            knb.g(z00.i("Unable to link program: ", glGetProgramInfoLog));
+            jnb.g(z00.i("Unable to link program: ", glGetProgramInfoLog));
             throw null;
         }
         this.a = glCreateProgram;
@@ -35,26 +35,26 @@ public class od0 {
     }
 
     public static od0 a(int i, byte[] bArr) {
-        sh5 sh5Var = new sh5();
-        sh5Var.a = bArr;
-        sh5Var.b = Math.min(i, bArr.length);
-        if (sh5Var.b() != -1590787827) {
+        rh5 rh5Var = new rh5();
+        rh5Var.a = bArr;
+        rh5Var.b = Math.min(i, bArr.length);
+        if (rh5Var.b() != -1590787827) {
             return null;
         }
-        sh5Var.c();
-        sh5Var.b();
-        int b = sh5Var.b();
-        if (sh5Var.d || b <= 0) {
+        rh5Var.c();
+        rh5Var.b();
+        int b = rh5Var.b();
+        if (rh5Var.d || b <= 0) {
             return null;
         }
-        int b2 = sh5Var.b();
-        sh5Var.c();
-        int b3 = sh5Var.b();
-        sh5Var.b();
-        if (sh5Var.d || b2 < 0) {
+        int b2 = rh5Var.b();
+        rh5Var.c();
+        int b3 = rh5Var.b();
+        rh5Var.b();
+        if (rh5Var.d || b2 < 0) {
             return null;
         }
-        long j = sh5Var.c + b2;
+        long j = rh5Var.c + b2;
         if (j > i) {
             return null;
         }

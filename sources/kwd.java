@@ -1,32 +1,10 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.Collection;
+import java.util.Set;
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class kwd implements Executor {
-    public static final kwd a;
-    public static final /* synthetic */ kwd[] b;
-
-    static {
-        kwd kwdVar = new kwd("INSTANCE", 0);
-        a = kwdVar;
-        b = new kwd[]{kwdVar};
-    }
-
-    public static kwd[] values() {
-        return (kwd[]) b.clone();
-    }
-
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        runnable.run();
-    }
-
-    @Override // java.lang.Enum
-    public final String toString() {
-        return "MoreExecutors.directExecutor()";
-    }
+public interface kwd extends Collection {
+    Set zza();
 }

@@ -1,37 +1,18 @@
 // default package
 
-import android.os.Handler;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zt8 implements f76 {
-    public static final zt8 r = new zt8();
-    public int a;
-    public int b;
-    public Handler e;
-    public boolean c = true;
-    public boolean d = true;
-    public final h76 f = new h76(this);
-    public final rj8 h = new rj8(this, 8);
-    public final yt8 n = new yt8(this, 0);
+public final class zt8 extends xy2 {
+    public sf4 a;
+    public /* synthetic */ Object b;
+    public int c;
 
-    public final void a() {
-        int i = this.b + 1;
-        this.b = i;
-        if (i == 1) {
-            if (this.c) {
-                this.f.e(v66.ON_RESUME);
-                this.c = false;
-            } else {
-                Handler handler = this.e;
-                handler.getClass();
-                handler.removeCallbacks(this.h);
-            }
-        }
-    }
-
-    @Override // f76
-    public final h76 m() {
-        return this.f;
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.b = obj;
+        this.c |= TLObject.FLAG_31;
+        return a3f.a(null, null, this);
     }
 }

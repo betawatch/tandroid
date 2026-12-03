@@ -1,42 +1,32 @@
 // default package
 
-import android.view.View;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class b4b implements View.OnClickListener {
+public final /* synthetic */ class b4b implements lqa {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ u4b b;
+    public final /* synthetic */ u45 b;
 
-    public /* synthetic */ b4b(u4b u4bVar, byte b) {
+    public /* synthetic */ b4b(u45 u45Var, byte b) {
         this.a = b;
-        this.b = u4bVar;
+        this.b = u45Var;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        e Q;
-        e Q2;
+    @Override // lqa
+    public final void d(Canvas canvas, RectF rectF, RecyclerView recyclerView) {
         byte b = this.a;
-        u4b u4bVar = this.b;
+        u45 u45Var = this.b;
         switch (b) {
             case 0:
-                if (u4bVar.e > 0 && (Q = LaunchActivity.Q()) != null) {
-                    yg0 yg0Var = new yg0();
-                    yg0Var.a = true;
-                    Q.showAsSheet(new f5b(), yg0Var);
-                    break;
-                }
+                lc9 lc9Var = (lc9) recyclerView;
+                rl0.a(lc9Var, canvas, rectF, lc9Var, u45Var);
                 break;
             default:
-                if (u4bVar.e > 0 && (Q2 = LaunchActivity.Q()) != null) {
-                    yg0 yg0Var2 = new yg0();
-                    yg0Var2.a = true;
-                    Q2.showAsSheet(new f5b(), yg0Var2);
-                    break;
-                }
+                lc9 lc9Var2 = (lc9) recyclerView;
+                rl0.a(lc9Var2, canvas, rectF, lc9Var2, u45Var);
                 break;
         }
     }

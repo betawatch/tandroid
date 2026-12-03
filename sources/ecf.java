@@ -1,16 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.content.Context;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ecf {
-    public static void a(Object obj, Object obj2) {
-        if (obj == null) {
-            h7d.j("null key in entry: null=".concat(String.valueOf(obj2)));
-        } else {
-            if (obj2 != null) {
-                return;
-            }
-            h7d.j(jg4.y("null value in entry: ", obj.toString(), "=null"));
+public final class ecf implements wbf {
+    public final ArrayList a;
+
+    public ecf(Context context, sbf sbfVar) {
+        ArrayList arrayList = new ArrayList();
+        this.a = arrayList;
+        sbfVar.getClass();
+        arrayList.add(new bdf(context, sbfVar));
+    }
+
+    @Override // wbf
+    public final void a(pib pibVar) {
+        ArrayList arrayList = this.a;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((wbf) obj).a(pibVar);
         }
     }
 }

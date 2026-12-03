@@ -1,80 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class h8c extends bec {
-    public static final /* synthetic */ int b = 0;
+public final class h8c {
+    public final HashSet a = new HashSet();
+    public final HashMap b = new HashMap();
 
-    static {
-        bec.h(new h8c());
-    }
-
-    public static cec i(TL_wallet.walletTransaction wallettransaction, i8c i8cVar) {
-        cec L = cec.L(h8c.class);
-        g8c g8cVar = new g8c(wallettransaction);
-        g8cVar.set(wallettransaction);
-        g8cVar.id = wallettransaction.id;
-        g8cVar.random_id = wallettransaction.random_id;
-        g8cVar.gasless = wallettransaction.gasless;
-        g8cVar.gaslessMessageBodyHash = wallettransaction.gaslessMessageBodyHash;
-        g8cVar.normalMessageBodyHash = wallettransaction.normalMessageBodyHash;
-        g8cVar.nft = wallettransaction.nft;
-        L.H = g8cVar;
-        L.I = i8cVar;
-        TL_wallet.WalletTransactionPeer walletTransactionPeer = wallettransaction.peer;
-        L.m = walletTransactionPeer == null ? null : i8cVar.a(walletTransactionPeer.address);
-        return L;
-    }
-
-    public static boolean j(TL_wallet.walletTransaction wallettransaction, TL_wallet.walletTransaction wallettransaction2) {
-        TL_wallet.walletTransaction wallettransaction3 = wallettransaction instanceof g8c ? ((g8c) wallettransaction).a : wallettransaction;
-        TL_wallet.walletTransaction wallettransaction4 = wallettransaction2 instanceof g8c ? ((g8c) wallettransaction2).a : wallettransaction2;
-        return wallettransaction3 == wallettransaction4 || c.z0(wallettransaction, wallettransaction2) || c.z0(wallettransaction3, wallettransaction4);
-    }
-
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((j8c) view).h((TL_wallet.walletTransaction) cecVar.H, (i8c) cecVar.I, z);
-    }
-
-    @Override // bec
-    public final boolean c(cec cecVar, cec cecVar2) {
-        Object obj = cecVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
+    public static String c(int i, String str) {
+        if (str.length() <= (i << 1) + 1) {
+            return str;
         }
-        Object obj2 = cecVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return ((TL_wallet.walletTransaction) obj).equals((TL_wallet.walletTransaction) obj2);
-        }
-        return false;
+        return str.substring(0, i) + "…" + str.substring(str.length() - i);
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new j8c(i, stbVar, context);
+    public final String a(String str) {
+        if (str == null) {
+            return null;
+        }
+        String str2 = (String) this.b.get(str);
+        return str2 == null ? str : str2;
     }
 
-    @Override // bec
-    public final boolean e(cec cecVar, cec cecVar2) {
-        Object obj = cecVar.H;
-        if (!(obj instanceof TL_wallet.walletTransaction)) {
-            return false;
+    public final void b(int i, ArrayList arrayList) {
+        HashMap hashMap = new HashMap();
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            String str = (String) obj;
+            String c = c(i, str);
+            ArrayList arrayList2 = (ArrayList) hashMap.get(c);
+            if (arrayList2 == null) {
+                arrayList2 = new ArrayList();
+                hashMap.put(c, arrayList2);
+            }
+            arrayList2.add(str);
         }
-        Object obj2 = cecVar2.H;
-        if (obj2 instanceof TL_wallet.walletTransaction) {
-            return j((TL_wallet.walletTransaction) obj, (TL_wallet.walletTransaction) obj2);
+        for (ArrayList arrayList3 : hashMap.values()) {
+            if (arrayList3.size() == 1) {
+                String str2 = (String) arrayList3.get(0);
+                this.b.put(str2, c(i, str2));
+            } else {
+                b(i + 1, arrayList3);
+            }
         }
-        return false;
-    }
-
-    @Override // bec
-    public final boolean f() {
-        return true;
     }
 }

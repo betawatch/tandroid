@@ -1,18 +1,16 @@
 // default package
 
-import java.lang.ref.PhantomReference;
-import java.lang.ref.ReferenceQueue;
-import java.util.Set;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tyd extends PhantomReference {
-    public final Set a;
-    public final ew b;
+public final class tyd {
+    public final s4e a;
+    public final r74 b;
+    public final hff c;
 
-    public /* synthetic */ tyd(ek2 ek2Var, ReferenceQueue referenceQueue, Set set, ew ewVar) {
-        super(ek2Var, referenceQueue);
-        this.a = set;
-        this.b = ewVar;
+    public tyd(s4e s4eVar, r74 r74Var) {
+        hff c = tgf.c();
+        this.a = s4eVar;
+        this.b = r74Var;
+        this.c = c;
     }
 }

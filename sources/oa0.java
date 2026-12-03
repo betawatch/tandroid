@@ -3,7 +3,7 @@
 import java.util.Arrays;
 import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class oa0 {
     public final String a;
@@ -47,7 +47,7 @@ public final class oa0 {
         na0 na0Var = new na0();
         String str = this.a;
         if (str == null) {
-            h7d.j("Null transportName");
+            g7d.j("Null transportName");
             return null;
         }
         na0Var.a = str;
@@ -58,7 +58,7 @@ public final class oa0 {
         na0Var.j = this.j;
         m54 m54Var = this.c;
         if (m54Var == null) {
-            h7d.j("Null encodedPayload");
+            g7d.j("Null encodedPayload");
             return null;
         }
         na0Var.e = m54Var;

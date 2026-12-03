@@ -6,9 +6,9 @@ import org.telegram.ui.NotificationsCustomSettingsActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ag1 implements ij7 {
+public final /* synthetic */ class ag1 implements hj7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -17,9 +17,9 @@ public final /* synthetic */ class ag1 implements ij7 {
         this.b = obj;
     }
 
-    @Override // ij7
+    @Override // hj7
     public final void a(int i) {
-        di8 di8Var;
+        ci8 ci8Var;
         byte b = this.a;
         wj wjVar = wj.b;
         wj wjVar2 = wj.a;
@@ -34,12 +34,12 @@ public final /* synthetic */ class ag1 implements ij7 {
                 qj.X(w22Var.N2, w22Var.k0(), w22Var.f0() + 1, new gr0(c62Var, i, (byte) 1));
                 break;
             case 2:
-                xz4 xz4Var = (xz4) obj;
+                wz4 wz4Var = (wz4) obj;
                 if (i == 0) {
                     wjVar = wjVar2;
                 }
-                xz4Var.z0(vj.j(0L, wjVar), true, false, true);
-                xz4Var.n1.setText("");
+                wz4Var.z0(vj.j(0L, wjVar), true, false, true);
+                wz4Var.n1.setText("");
                 break;
             case 3:
                 ((NotificationsCustomSettingsActivity) obj).q0(true);
@@ -47,8 +47,8 @@ public final /* synthetic */ class ag1 implements ij7 {
             case 4:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
                 Drawable[] drawableArr = PhotoViewer.e9;
-                if (photoViewer.E != null && (di8Var = photoViewer.f0) != null && i > 0) {
-                    b41.F(di8Var, true).j();
+                if (photoViewer.E != null && (ci8Var = photoViewer.f0) != null && i > 0) {
+                    b41.F(ci8Var, true).j();
                     break;
                 }
                 break;
@@ -66,20 +66,20 @@ public final /* synthetic */ class ag1 implements ij7 {
                     break;
                 }
             case 6:
-                vza vzaVar = (vza) obj;
+                uza uzaVar = (uza) obj;
                 if (i == 0) {
                     wjVar = wjVar2;
                 }
-                vzaVar.t = wjVar;
-                vzaVar.a(true);
+                uzaVar.t = wjVar;
+                uzaVar.a(true);
                 break;
             default:
-                r5c r5cVar = ((x4c) obj).a;
+                q5c q5cVar = ((w4c) obj).a;
                 if (i != 0) {
-                    r5cVar.finishFragment();
+                    q5cVar.finishFragment();
                     break;
                 } else {
-                    r5cVar.S0(false);
+                    q5cVar.S0(false);
                     break;
                 }
         }

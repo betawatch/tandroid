@@ -22,7 +22,7 @@ import java.util.WeakHashMap;
 import java.util.function.Consumer;
 import org.telegram.messenger.FilesMigrationService;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class r03 implements Consumer {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final /* synthetic */ class r03 implements Consumer {
     /* renamed from: accept */
     public final void x(Object obj) {
         int i;
-        h49 h49Var;
+        g49 g49Var;
         float f;
         float f2;
         float[] fArr;
@@ -60,11 +60,11 @@ public final /* synthetic */ class r03 implements Consumer {
                     try {
                         Files.move(path, file.toPath(), new CopyOption[0]);
                     } catch (Exception e) {
-                        ve4.g(e, false);
+                        ue4.g(e, false);
                         try {
                             path.toFile().delete();
                         } catch (Exception e2) {
-                            ve4.g(e2, true);
+                            ue4.g(e2, true);
                         }
                     }
                     filesMigrationService.b++;
@@ -78,17 +78,17 @@ public final /* synthetic */ class r03 implements Consumer {
                 }
                 break;
             case 2:
-                c59 c59Var = (c59) obj3;
-                h49 h49Var2 = (h49) obj2;
+                b59 b59Var = (b59) obj3;
+                g49 g49Var2 = (g49) obj2;
                 Canvas canvas = (Canvas) obj;
-                q04 q04Var = c59Var.y;
+                q04 q04Var = b59Var.y;
                 RectF rectF = q04Var.N;
                 WeakHashMap weakHashMap = q04Var.O;
                 Paint paint = q04Var.c;
                 long currentTimeMillis = System.currentTimeMillis() - q04.g0;
-                while (i2 < h49Var2.getChildCount()) {
-                    View childAt = h49Var2.getChildAt(i2);
-                    if ((childAt instanceof g49) && childAt.getVisibility() == 0) {
+                while (i2 < g49Var2.getChildCount()) {
+                    View childAt = g49Var2.getChildAt(i2);
+                    if ((childAt instanceof f49) && childAt.getVisibility() == 0) {
                         if (weakHashMap.containsKey(childAt)) {
                             f = 10.0f;
                             f2 = 2.5f;
@@ -101,7 +101,7 @@ public final /* synthetic */ class r03 implements Consumer {
                             f = 10.0f;
                             childAt.setBackground(new RippleDrawable(ColorStateList.valueOf(788529151), null, new InsetDrawable((Drawable) gradientDrawable, (int) ol.O(2.5f))));
                         }
-                        String key = ((g49) childAt).getKey();
+                        String key = ((f49) childAt).getKey();
                         if (key != null && (fArr = (float[]) q04Var.n.get(key)) != null) {
                             float b2 = q04.b(fArr, currentTimeMillis);
                             if (b2 > 0.004f) {
@@ -111,7 +111,7 @@ public final /* synthetic */ class r03 implements Consumer {
                                 float height = childAt.getHeight();
                                 i = i2;
                                 float O = (int) ol.O(f2);
-                                h49Var = h49Var2;
+                                g49Var = g49Var2;
                                 rectF.set(translationX + O, translationY + O, (translationX + width) - O, (translationY + height) - O);
                                 if (!childAt.isPressed()) {
                                     paint.setColor(788529151);
@@ -119,23 +119,23 @@ public final /* synthetic */ class r03 implements Consumer {
                                     canvas.drawRoundRect(rectF, ol.M(f), ol.M(f), paint);
                                 }
                                 i2 = i + 1;
-                                h49Var2 = h49Var;
+                                g49Var2 = g49Var;
                             }
                         }
                     }
                     i = i2;
-                    h49Var = h49Var2;
+                    g49Var = g49Var2;
                     i2 = i + 1;
-                    h49Var2 = h49Var;
+                    g49Var2 = g49Var;
                 }
-                if (!c59Var.d.J.isEmpty()) {
-                    c59Var.y.invalidate();
+                if (!b59Var.d.J.isEmpty()) {
+                    b59Var.y.invalidate();
                     break;
                 }
                 break;
             default:
                 String str = (String) obj2;
-                c23 c23Var = ((sfa) obj3).b;
+                c23 c23Var = ((rfa) obj3).b;
                 h90 h90Var = new h90(new i90(((Integer) obj).intValue()));
                 try {
                     c23.g.getClass();

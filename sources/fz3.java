@@ -2,25 +2,25 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fz3 extends wqe {
+public final class fz3 extends vqe {
     public final /* synthetic */ ak a;
 
     public fz3(ak akVar) {
         this.a = akVar;
     }
 
-    @Override // wqe
+    @Override // vqe
     public final void a(Throwable th) {
         ((jz3) this.a.b).d(th);
     }
 
-    @Override // wqe
-    public final void b(hea heaVar) {
+    @Override // vqe
+    public final void b(gea geaVar) {
         ak akVar = this.a;
-        akVar.c = heaVar;
-        akVar.a = new aj2((hea) akVar.c, new gl2((byte) 19), ((jz3) akVar.b).h);
+        akVar.c = geaVar;
+        akVar.a = new aj2((gea) akVar.c, new gl2((byte) 19), ((jz3) akVar.b).h);
         jz3 jz3Var = (jz3) akVar.b;
         ArrayList arrayList = new ArrayList();
         jz3Var.a.writeLock().lock();

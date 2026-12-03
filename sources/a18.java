@@ -1,46 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a18 implements ru3 {
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class a18 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ c28 b;
-    public final /* synthetic */ boolean c;
+    public final /* synthetic */ rgb b;
 
-    public /* synthetic */ a18(c28 c28Var, boolean z, byte b) {
+    public /* synthetic */ a18(rgb rgbVar, byte b) {
         this.a = b;
-        this.b = c28Var;
-        this.c = z;
+        this.b = rgbVar;
     }
 
-    @Override // ru3
-    public final void a(nva nvaVar, boolean z, float f, float f2) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        boolean z2 = this.c;
-        c28 c28Var = this.b;
+        rgb rgbVar = this.b;
         switch (b) {
             case 0:
-                m18 m18Var = c28Var.q1;
-                if (nvaVar == c28Var.w1) {
-                    c28Var.w1 = null;
-                    if (!z2) {
-                        m18Var.setVisibility(8);
-                        ac8.e(c28Var.z1).g();
-                        m18Var.getAdapter().f();
-                        break;
-                    }
+                q18 q18Var = rgbVar.i2;
+                if (q18Var != null) {
+                    q18Var.D0();
+                    break;
                 }
                 break;
             default:
-                w08 w08Var = c28Var.g1;
-                if (nvaVar == c28Var.p1) {
-                    c28Var.p1 = null;
-                    if (!z2) {
-                        w08Var.setVisibility(8);
-                    }
-                    w08Var.setMaskProvider(null);
-                    break;
-                }
+                rgbVar.y2.q1.setVisibility(8);
                 break;
         }
     }

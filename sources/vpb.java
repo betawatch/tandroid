@@ -1,31 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.concurrent.TimeUnit;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vpb extends spb {
-    public final Runnable c;
+public abstract class vpb {
+    public static final String a;
+    public static final long b;
+    public static final int c;
+    public static final int d;
+    public static final long e;
+    public static final qdf f;
 
-    public vpb(long j, boolean z, Runnable runnable) {
-        super(j, z);
-        this.c = runnable;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        this.c.run();
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("Task[");
-        Runnable runnable = this.c;
-        sb.append(runnable.getClass().getSimpleName());
-        sb.append('@');
-        sb.append(kb3.a(runnable));
-        sb.append(", ");
-        sb.append(this.a);
-        sb.append(", ");
-        sb.append(this.b ? "Blocking" : "Non-blocking");
-        sb.append(']');
-        return sb.toString();
+    static {
+        String str;
+        int i = xmb.a;
+        try {
+            str = System.getProperty("kotlinx.coroutines.scheduler.default.name");
+        } catch (SecurityException unused) {
+            str = null;
+        }
+        if (str == null) {
+            str = "DefaultDispatcher";
+        }
+        a = str;
+        b = l6f.a("kotlinx.coroutines.scheduler.resolution.ns", 100000L, 1L, Long.MAX_VALUE);
+        int i2 = xmb.a;
+        if (i2 < 2) {
+            i2 = 2;
+        }
+        c = l6f.b(i2, 8, "kotlinx.coroutines.scheduler.core.pool.size");
+        d = l6f.b(2097150, 4, "kotlinx.coroutines.scheduler.max.pool.size");
+        e = TimeUnit.SECONDS.toNanos(l6f.a("kotlinx.coroutines.scheduler.keep.alive.sec", 60L, 1L, Long.MAX_VALUE));
+        f = qdf.d;
     }
 }

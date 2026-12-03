@@ -1,32 +1,34 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class shb implements ValueAnimator.AnimatorUpdateListener {
+public final class shb extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vhb b;
+    public final /* synthetic */ uhb b;
 
-    public /* synthetic */ shb(vhb vhbVar, byte b) {
+    public /* synthetic */ shb(uhb uhbVar, byte b) {
         this.a = b;
-        this.b = vhbVar;
+        this.b = uhbVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        vhb vhbVar = this.b;
+        uhb uhbVar = this.b;
         switch (b) {
             case 0:
-                hib hibVar = vhbVar.C0;
-                hibVar.Y = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hibVar.V();
+                gib gibVar = uhbVar.C0;
+                gibVar.Y = 0.0f;
+                gibVar.V();
                 break;
             default:
-                hib hibVar2 = vhbVar.C0;
-                hibVar2.X = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                hibVar2.V();
+                gib gibVar2 = uhbVar.C0;
+                gibVar2.X = 0.0f;
+                gibVar2.a0 = 0.0f;
+                gibVar2.V();
                 break;
         }
     }

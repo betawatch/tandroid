@@ -9,7 +9,7 @@ import java.io.Serializable;
 import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class ev2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final /* synthetic */ class ev2 implements Runnable {
                 break;
             default:
                 Bitmap[] bitmapArr = (Bitmap[]) obj2;
-                qic qicVar = (qic) obj;
+                pic picVar = (pic) obj;
                 Bitmap createBitmap = Bitmap.createBitmap(i3, i2, Bitmap.Config.ARGB_8888);
                 Canvas canvas = new Canvas(createBitmap);
                 Path path = new Path();
@@ -64,7 +64,7 @@ public final /* synthetic */ class ev2 implements Runnable {
                     }
                 }
                 Utilities.stackBlurBitmap(createBitmap, 1);
-                ol.d3(new d78(qicVar, createBitmap, (byte) 25));
+                ol.d3(new c78(picVar, createBitmap, (byte) 25));
                 break;
         }
     }

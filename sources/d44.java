@@ -9,7 +9,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class d44 extends EditTextBoldCursor {
     public final /* synthetic */ byte N1;
@@ -33,9 +33,9 @@ public final class d44 extends EditTextBoldCursor {
         int i;
         f44 f44Var;
         View view;
-        v86 v86Var;
+        u86 u86Var;
         ?? r16;
-        mc9 mc9Var;
+        lc9 lc9Var;
         f44 f44Var2;
         int i2;
         boolean z;
@@ -51,10 +51,10 @@ public final class d44 extends EditTextBoldCursor {
             if (r44Var.u1.z()) {
                 i = 2;
             } else {
-                mc9 mc9Var2 = r44Var.E0;
-                mc9 mc9Var3 = r44Var.Q;
+                lc9 lc9Var2 = r44Var.E0;
+                lc9 lc9Var3 = r44Var.Q;
                 w34 w34Var = r44Var.k0;
-                mc9 mc9Var4 = r44Var.i0;
+                lc9 lc9Var4 = r44Var.i0;
                 AnimatorSet animatorSet = r44Var.N0;
                 if (animatorSet != null) {
                     animatorSet.cancel();
@@ -69,21 +69,21 @@ public final class d44 extends EditTextBoldCursor {
                     if (i4 == 0) {
                         f44Var = r44Var.W;
                         view = r44Var.J;
-                        v86Var = r44Var.R;
+                        u86Var = r44Var.R;
                         r16 = z2;
-                        mc9Var = mc9Var3;
+                        lc9Var = lc9Var3;
                     } else if (i4 == 1) {
                         f44Var = r44Var.p0;
                         view = r44Var.q0;
-                        v86Var = r44Var.j0;
+                        u86Var = r44Var.j0;
                         r16 = z2;
-                        mc9Var = mc9Var4;
+                        lc9Var = lc9Var4;
                     } else {
                         f44Var = r44Var.H0;
                         view = r44Var.C0;
-                        v86Var = r44Var.F0;
+                        u86Var = r44Var.F0;
                         r16 = z2;
-                        mc9Var = mc9Var2;
+                        lc9Var = lc9Var2;
                     }
                     if (f44Var == null) {
                         f44Var2 = f44Var3;
@@ -98,7 +98,7 @@ public final class d44 extends EditTextBoldCursor {
                             float f = i4 == i3 ? 0.0f : -ol.M(36.0f);
                             float[] fArr = new float[1];
                             fArr[r16] = f;
-                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(mc9Var, (Property<mc9, Float>) property, fArr);
+                            ObjectAnimator ofFloat = ObjectAnimator.ofFloat(lc9Var, (Property<lc9, Float>) property, fArr);
                             float[] fArr2 = new float[1];
                             fArr2[r16] = ol.M(0.0f);
                             ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(f44Var, (Property<f44, Float>) property, fArr2);
@@ -114,7 +114,7 @@ public final class d44 extends EditTextBoldCursor {
                             ObjectAnimator ofFloat3 = ObjectAnimator.ofFloat(view, (Property<View, Float>) property, fArr3);
                             float[] fArr4 = new float[1];
                             fArr4[r16] = -ol.M(36.0f);
-                            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(mc9Var, (Property<mc9, Float>) property, fArr4);
+                            ObjectAnimator ofFloat4 = ObjectAnimator.ofFloat(lc9Var, (Property<lc9, Float>) property, fArr4);
                             float[] fArr5 = new float[1];
                             fArr5[r16] = ol.M(0.0f);
                             ObjectAnimator ofFloat5 = ObjectAnimator.ofFloat(f44Var, (Property<f44, Float>) property, fArr5);
@@ -126,7 +126,7 @@ public final class d44 extends EditTextBoldCursor {
                         }
                         r44Var.N0.setDuration(220L);
                         r44Var.N0.setInterpolator(j63.f);
-                        r44Var.N0.addListener(new v5(r44Var, mc9Var, (byte) 20));
+                        r44Var.N0.addListener(new v5(r44Var, lc9Var, (byte) 20));
                         r44Var.N0.start();
                         z = r16;
                         i2 = 2;
@@ -137,29 +137,29 @@ public final class d44 extends EditTextBoldCursor {
                         if (view != null && i4 != 2) {
                             view.setTranslationY(-ol.M(40.0f));
                         }
-                        if (mc9Var == mc9Var2) {
+                        if (lc9Var == lc9Var2) {
                             int i6 = r16;
-                            mc9Var.setPadding(i6, i6, i6, r44Var.q2);
+                            lc9Var.setPadding(i6, i6, i6, r44Var.q2);
                         } else {
                             int i7 = r16;
-                            if (mc9Var == mc9Var3) {
-                                mc9Var.setPadding(ol.M(5.0f), i7, ol.M(5.0f), r44Var.q2);
-                            } else if (mc9Var == mc9Var4) {
-                                mc9Var.setPadding(i7, r44Var.c1, i7, r44Var.q2);
+                            if (lc9Var == lc9Var3) {
+                                lc9Var.setPadding(ol.M(5.0f), i7, ol.M(5.0f), r44Var.q2);
+                            } else if (lc9Var == lc9Var4) {
+                                lc9Var.setPadding(i7, r44Var.c1, i7, r44Var.q2);
                             }
                         }
-                        if (mc9Var == mc9Var4) {
+                        if (lc9Var == lc9Var4) {
                             boolean z3 = r44Var.o0.y.size() > 0;
                             w34Var.L = z3;
                             if (z3) {
                                 w34Var.G("", true);
-                                if (mc9Var4.getAdapter() != w34Var) {
-                                    mc9Var4.setAdapter(w34Var);
+                                if (lc9Var4.getAdapter() != w34Var) {
+                                    lc9Var4.setAdapter(w34Var);
                                 }
                             }
                         }
                         z = false;
-                        v86Var.g1(0, 0);
+                        u86Var.g1(0, 0);
                     }
                     i4++;
                     i3 = i2;

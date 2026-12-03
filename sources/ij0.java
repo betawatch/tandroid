@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ij0 implements k4a {
+public final class ij0 implements j4a {
     public final kj0 a;
     public final long b;
     public final long c;
@@ -19,23 +19,23 @@ public final class ij0 implements k4a {
         this.f = j5;
     }
 
-    @Override // k4a
+    @Override // j4a
     public final boolean c() {
         return true;
     }
 
-    @Override // k4a
+    @Override // j4a
     public final boolean d() {
         return false;
     }
 
-    @Override // k4a
-    public final j4a e(long j) {
-        m4a m4aVar = new m4a(j, jj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
-        return new j4a(m4aVar, m4aVar);
+    @Override // j4a
+    public final i4a e(long j) {
+        l4a l4aVar = new l4a(j, jj0.a(this.a.d(j), 0L, this.c, this.d, this.e, this.f));
+        return new i4a(l4aVar, l4aVar);
     }
 
-    @Override // k4a
+    @Override // j4a
     public final long h() {
         return this.b;
     }

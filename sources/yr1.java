@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class yr1 extends pc2 {
     public Runnable W;
     public final /* synthetic */ bw1 X;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public yr1(bw1 bw1Var, bw1 bw1Var2, wr1 wr1Var, stb stbVar) {
-        super(bw1Var2, wr1Var, stbVar);
+    public yr1(bw1 bw1Var, bw1 bw1Var2, wr1 wr1Var, rtb rtbVar) {
+        super(bw1Var2, wr1Var, rtbVar);
         this.X = bw1Var;
     }
 
@@ -43,7 +43,7 @@ public final class yr1 extends pc2 {
             this.W = null;
         }
         if (d21.a) {
-            ve4.b("chatItemAnimator disable notifications");
+            ue4.b("chatItemAnimator disable notifications");
         }
         p1 p1Var = bw1Var.a0.getAdjustPanLayoutHelper().h;
         ol.r(p1Var);
@@ -53,7 +53,7 @@ public final class yr1 extends pc2 {
         fy1Var.run();
     }
 
-    @Override // pc2, yd3, xc9
+    @Override // pc2, yd3, wc9
     public final void g() {
         super.g();
         Runnable runnable = this.W;

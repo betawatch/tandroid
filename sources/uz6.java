@@ -1,38 +1,19 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class uz6 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ zo3 b;
-    public final /* synthetic */ bz6 c;
-    public final /* synthetic */ ArrayList d;
-    public final /* synthetic */ wz6 e;
+public final class uz6 {
+    public final az6 a;
+    public final int b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    public /* synthetic */ uz6(wz6 wz6Var, zo3 zo3Var, bz6 bz6Var, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.e = wz6Var;
-        this.b = zo3Var;
-        this.c = bz6Var;
-        this.d = arrayList;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.d;
-        bz6 bz6Var = this.c;
-        wz6 wz6Var = this.e;
-        zo3 zo3Var = this.b;
-        switch (b) {
-            case 0:
-                zo3Var.V(wz6Var, bz6Var, arrayList);
-                break;
-            default:
-                zo3Var.V(wz6Var, bz6Var, arrayList);
-                break;
-        }
+    public uz6(az6 az6Var, int i, boolean z, boolean z2, boolean z3) {
+        this.a = az6Var;
+        this.b = i;
+        this.c = z;
+        this.d = z2;
+        this.e = z3;
     }
 }

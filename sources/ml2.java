@@ -7,9 +7,9 @@ import java.util.EnumMap;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ml2 implements ead {
+public final class ml2 implements dad {
     static {
         Pattern.compile("[0-9]+");
     }
@@ -31,9 +31,9 @@ public final class ml2 implements ead {
     }
 
     public static boolean[] b(int i, ArrayList arrayList) {
-        int i2 = i % es7.n1;
+        int i2 = i % ds7.n1;
         if (i2 < 0) {
-            of6.i("Unable to compute a valid input checksum");
+            nf6.i("Unable to compute a valid input checksum");
             return null;
         }
         int[][] iArr = q83.a;
@@ -95,7 +95,7 @@ public final class ml2 implements ead {
     
         if (r6 == 3) goto L170;
      */
-    @Override // ead
+    @Override // dad
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -113,7 +113,7 @@ public final class ml2 implements ead {
         boolean z;
         Object obj = null;
         if (str.isEmpty()) {
-            of6.i("Found empty contents");
+            nf6.i("Found empty contents");
             return null;
         }
         Set singleton = Collections.singleton(yf0.b);
@@ -138,14 +138,14 @@ public final class ml2 implements ead {
                     }
                     z = -1;
                     break;
-                case es7.C0 /* 66 */:
+                case ds7.C0 /* 66 */:
                     if (obj2.equals("B")) {
                         z = true;
                         break;
                     }
                     z = -1;
                     break;
-                case es7.D0 /* 67 */:
+                case ds7.D0 /* 67 */:
                     if (obj2.equals("C")) {
                         z = 2;
                         break;
@@ -167,7 +167,7 @@ public final class ml2 implements ead {
                     i = 99;
                     break;
                 default:
-                    of6.i("Unsupported code set hint: ".concat(obj2));
+                    nf6.i("Unsupported code set hint: ".concat(obj2));
                     return null;
             }
         } else {
@@ -177,35 +177,35 @@ public final class ml2 implements ead {
         for (int i12 = 0; i12 < length; i12++) {
             char charAt = str.charAt(i12);
             switch (charAt) {
-                case es7.P3 /* 241 */:
-                case es7.Q3 /* 242 */:
-                case es7.R3 /* 243 */:
-                case es7.S3 /* 244 */:
+                case ds7.P3 /* 241 */:
+                case ds7.Q3 /* 242 */:
+                case ds7.R3 /* 243 */:
+                case ds7.S3 /* 244 */:
                     break;
                 default:
                     if (charAt > 127) {
-                        of6.i(dn9.k(charAt, "Bad character in input: ASCII value="));
+                        nf6.i(cn9.k(charAt, "Bad character in input: ASCII value="));
                         return null;
                     }
                     break;
             }
             switch (i) {
-                case es7.j1 /* 99 */:
+                case ds7.j1 /* 99 */:
                     if (charAt < '0' || ((charAt > '9' && charAt <= 127) || charAt == 242 || charAt == 243 || charAt == 244)) {
-                        of6.i(dn9.k(charAt, "Bad character in input for forced code set C: ASCII value="));
+                        nf6.i(cn9.k(charAt, "Bad character in input for forced code set C: ASCII value="));
                         return null;
                     }
                     break;
                     break;
-                case es7.k1 /* 100 */:
+                case ds7.k1 /* 100 */:
                     if (charAt < ' ') {
-                        of6.i(dn9.k(charAt, "Bad character in input for forced code set B: ASCII value="));
+                        nf6.i(cn9.k(charAt, "Bad character in input for forced code set B: ASCII value="));
                         return null;
                     }
                     break;
                 case 101:
                     if (charAt > '_' && charAt <= 127) {
-                        of6.i(dn9.k(charAt, "Bad character in input for forced code set A: ASCII value="));
+                        nf6.i(cn9.k(charAt, "Bad character in input for forced code set A: ASCII value="));
                         return null;
                     }
                     break;
@@ -228,8 +228,8 @@ public final class ml2 implements ead {
             i2 = 0;
             int i13 = 4;
             while (i10 < length2) {
-                int i14 = ((int[][]) aj2Var.c)[op8.F(i13)][i10];
-                int F = op8.F(i14);
+                int i14 = ((int[][]) aj2Var.c)[np8.F(i13)][i10];
+                int F = np8.F(i14);
                 if (F == 0) {
                     aj2.p(arrayList, i10 == 0 ? 103 : 101, iArr2, iArr3, i10);
                     i7 = 1;
@@ -247,16 +247,16 @@ public final class ml2 implements ead {
                 }
                 if (i7 != 3) {
                     switch (str.charAt(i10)) {
-                        case es7.P3 /* 241 */:
+                        case ds7.P3 /* 241 */:
                             i8 = 102;
                             break;
-                        case es7.Q3 /* 242 */:
+                        case ds7.Q3 /* 242 */:
                             i8 = 97;
                             break;
-                        case es7.R3 /* 243 */:
+                        case ds7.R3 /* 243 */:
                             i8 = 96;
                             break;
-                        case es7.S3 /* 244 */:
+                        case ds7.S3 /* 244 */:
                             if ((i7 != 1 || i14 == 4) && (i7 != 2 || i14 != 4)) {
                                 i8 = 100;
                                 break;
@@ -273,7 +273,7 @@ public final class ml2 implements ead {
                     }
                     aj2.p(arrayList, i8, iArr2, iArr3, i10);
                 } else if (str.charAt(i10) == 241) {
-                    aj2.p(arrayList, es7.m1, iArr2, iArr3, i10);
+                    aj2.p(arrayList, ds7.m1, iArr2, iArr3, i10);
                 } else {
                     aj2.p(arrayList, Integer.parseInt(str.substring(i10, i10 + 2)), iArr2, iArr3, i10);
                     int i15 = i10 + 1;
@@ -351,19 +351,19 @@ public final class ml2 implements ead {
                 }
                 if (i4 == i19) {
                     switch (str.charAt(i17)) {
-                        case es7.P3 /* 241 */:
+                        case ds7.P3 /* 241 */:
                             c2 = ' ';
-                            i6 = es7.m1;
+                            i6 = ds7.m1;
                             break;
-                        case es7.Q3 /* 242 */:
+                        case ds7.Q3 /* 242 */:
                             c2 = ' ';
                             i6 = 97;
                             break;
-                        case es7.R3 /* 243 */:
+                        case ds7.R3 /* 243 */:
                             c2 = ' ';
                             i6 = i3;
                             break;
-                        case es7.S3 /* 244 */:
+                        case ds7.S3 /* 244 */:
                             c2 = ' ';
                             if (i19 == 101) {
                                 i6 = 101;
@@ -377,7 +377,7 @@ public final class ml2 implements ead {
                                 if (i19 != 101) {
                                     int i22 = i17 + 1;
                                     if (i22 == length3) {
-                                        of6.i("Bad number of characters for digit only encoding.");
+                                        nf6.i("Bad number of characters for digit only encoding.");
                                         return null;
                                     }
                                     i6 = Integer.parseInt(str.substring(i17, i17 + 2));

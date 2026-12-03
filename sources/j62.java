@@ -4,7 +4,7 @@ import android.view.View;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class j62 implements lv2 {
     public final /* synthetic */ byte a;
@@ -28,13 +28,13 @@ public final /* synthetic */ class j62 implements lv2 {
                 ArrayList arrayList = (ArrayList) obj2;
                 View view = (View) obj;
                 boolean z3 = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof dd8) {
-                    dd8 dd8Var = (dd8) view;
-                    ls6 photoEntry = dd8Var.getPhotoEntry();
+                if (view instanceof cd8) {
+                    cd8 cd8Var = (cd8) view;
+                    ks6 photoEntry = cd8Var.getPhotoEntry();
                     if (photoEntry != null && arrayList.contains(Integer.valueOf(photoEntry.C)) && z2) {
                         z = true;
                     }
-                    dd8Var.setHasSpoiler(z);
+                    cd8Var.setHasSpoiler(z);
                     break;
                 }
                 break;
@@ -42,13 +42,13 @@ public final /* synthetic */ class j62 implements lv2 {
                 ArrayList arrayList2 = (ArrayList) obj2;
                 View view2 = (View) obj;
                 boolean z4 = ChatAttachAlertPhotoLayout.J1;
-                if (view2 instanceof dd8) {
-                    dd8 dd8Var2 = (dd8) view2;
-                    ls6 photoEntry2 = dd8Var2.getPhotoEntry();
+                if (view2 instanceof cd8) {
+                    cd8 cd8Var2 = (cd8) view2;
+                    ks6 photoEntry2 = cd8Var2.getPhotoEntry();
                     if (photoEntry2 != null && arrayList2.contains(Integer.valueOf(photoEntry2.C)) && z2) {
                         z = true;
                     }
-                    dd8Var2.setHighQuality(z);
+                    cd8Var2.setHighQuality(z);
                     break;
                 }
                 break;

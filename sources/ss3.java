@@ -5,7 +5,7 @@ import android.graphics.RenderEffect;
 import android.graphics.RenderNode;
 import android.graphics.Shader;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ss3 {
     public final RenderNode a = wl1.k();
@@ -59,7 +59,7 @@ public final class ss3 {
         float f7 = b;
         float f8 = (f * f7) / f3;
         float f9 = (f2 * f7) / f5;
-        long r = hw6.r(hw6.r(hw6.r(hw6.r(hw6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
+        long r = gw6.r(gw6.r(gw6.r(gw6.r(gw6.r(0L, renderNode.getUniqueId()), round), round2), width), height);
         boolean z2 = (this.a.hasDisplayList() && this.b[0].hasDisplayList()) ? false : true;
         int i2 = 0;
         while (true) {

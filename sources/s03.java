@@ -9,7 +9,7 @@ import java.io.IOException;
 import java.util.concurrent.Callable;
 import java.util.concurrent.atomic.AtomicReference;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class s03 implements Callable {
     public final /* synthetic */ long a;
@@ -37,12 +37,12 @@ public final class s03 implements Callable {
             return Tasks.forResult(null);
         }
         u03Var.c.A();
-        sfa sfaVar = u03Var.m;
+        rfa rfaVar = u03Var.m;
         String concat = "Persisting fatal event for session ".concat(e);
         if (Log.isLoggable("FirebaseCrashlytics", 2)) {
             Log.v("FirebaseCrashlytics", concat, null);
         }
-        sfaVar.g(this.b, this.c, "crash", new h74(e, j2, b54.a), true);
+        rfaVar.g(this.b, this.c, "crash", new h74(e, j2, b54.a), true);
         try {
             if (!new File((File) u03Var.g.c, ".ae" + j).createNewFile()) {
                 throw new IOException("Create new file failed.");
@@ -58,8 +58,8 @@ public final class s03 implements Callable {
         }
         Task task = ((TaskCompletionSource) ((AtomicReference) gd1Var.h).get()).getTask();
         e23 e23Var = (e23) u03Var.e.b;
-        sfd sfdVar = new sfd();
-        sfdVar.a = this;
-        return task.onSuccessTask(e23Var, sfdVar);
+        rfd rfdVar = new rfd();
+        rfdVar.a = this;
+        return task.onSuccessTask(e23Var, rfdVar);
     }
 }

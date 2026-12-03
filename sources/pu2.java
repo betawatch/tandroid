@@ -2,25 +2,25 @@
 
 import java.util.ArrayDeque;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class pu2 {
     public final Object a;
     public final tz0 b;
-    public vea d;
-    public fl8 e;
+    public uea d;
+    public el8 e;
     public boolean f;
-    public xxb h;
-    public d8c i;
+    public wxb h;
+    public c8c i;
     public final ArrayDeque c = new ArrayDeque();
-    public fl8 g = fl8.b;
+    public el8 g = el8.b;
 
-    public pu2(Object obj, tz0 tz0Var, vea veaVar, fl8 fl8Var, xxb xxbVar, d8c d8cVar) {
+    public pu2(Object obj, tz0 tz0Var, uea ueaVar, el8 el8Var, wxb wxbVar, c8c c8cVar) {
         this.a = obj;
         this.b = tz0Var;
-        this.d = veaVar;
-        this.e = fl8Var;
-        this.h = xxbVar;
-        this.i = d8cVar;
+        this.d = ueaVar;
+        this.e = el8Var;
+        this.h = wxbVar;
+        this.i = c8cVar;
     }
 }

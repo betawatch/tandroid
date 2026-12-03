@@ -10,7 +10,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class jc0 extends af0 {
     public final /* synthetic */ byte H;
@@ -63,21 +63,21 @@ public final class jc0 extends af0 {
                 super.invalidate();
                 break;
             case 4:
-                if (!mm5.b(this)) {
+                if (!lm5.b(this)) {
                     super.invalidate();
                     ((x04) obj).f();
                     break;
                 }
                 break;
             case 5:
-                y81 y81Var3 = ((sg5) obj).e;
+                y81 y81Var3 = ((rg5) obj).e;
                 if (y81Var3 != null) {
                     y81Var3.invalidate();
                 }
                 super.invalidate();
                 break;
             case 7:
-                y81 y81Var4 = ((ek6) obj).h;
+                y81 y81Var4 = ((dk6) obj).h;
                 if (y81Var4 != null) {
                     y81Var4.invalidate();
                 }
@@ -107,48 +107,48 @@ public final class jc0 extends af0 {
                 if (this.a.R0) {
                     RectF rectF = ol.P;
                     rectF.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    ((lb8) obj).a(1.0f, canvas, rectF, true);
+                    ((kb8) obj).a(1.0f, canvas, rectF, true);
                 }
                 super.onDraw(canvas);
                 break;
             case 9:
-                oka okaVar = (oka) obj;
-                jc0 jc0Var = okaVar.b;
+                nka nkaVar = (nka) obj;
+                jc0 jc0Var = nkaVar.b;
                 float f = jc0Var.getImageReceiver().B() ? 1.0f - jc0Var.getImageReceiver().i1 : 1.0f;
-                okaVar.d.setAlpha(f);
-                okaVar.a.setAlpha(f);
+                nkaVar.d.setAlpha(f);
+                nkaVar.a.setAlpha(f);
                 super.onDraw(canvas);
                 break;
             case 10:
-                vgc vgcVar = (vgc) obj;
-                o92 o92Var = vgcVar.U;
-                if (!vgcVar.G) {
+                ugc ugcVar = (ugc) obj;
+                o92 o92Var = ugcVar.U;
+                if (!ugcVar.G) {
                     super.onDraw(canvas);
                     break;
                 } else {
                     o92Var.F.set(0.0f, 0.0f, getMeasuredWidth(), getMeasuredHeight());
-                    ncb.h(vgcVar.V, canvas, this.a, o92Var);
+                    mcb.h(ugcVar.V, canvas, this.a, o92Var);
                     break;
                 }
             case 11:
                 super.onDraw(canvas);
-                p1d p1dVar = (p1d) obj;
-                q1d q1dVar = p1dVar.s;
-                Object obj2 = p1dVar.h;
-                if ((obj2 instanceof o2d) || (obj2 instanceof p2d)) {
-                    canvas.drawLine(1.0f, 0.0f, getMeasuredWidth() - 1, 0.0f, q1dVar.n);
-                    canvas.drawLine(0.0f, 0.0f, 0.0f, getMeasuredHeight(), q1dVar.n);
-                    canvas.drawLine(getMeasuredWidth() - 1, 0.0f, getMeasuredWidth() - 1, getMeasuredHeight(), q1dVar.n);
-                    canvas.drawLine(1.0f, getMeasuredHeight() - 1, getMeasuredWidth() - 1, getMeasuredHeight() - 1, q1dVar.n);
+                o1d o1dVar = (o1d) obj;
+                p1d p1dVar = o1dVar.s;
+                Object obj2 = o1dVar.h;
+                if ((obj2 instanceof n2d) || (obj2 instanceof o2d)) {
+                    canvas.drawLine(1.0f, 0.0f, getMeasuredWidth() - 1, 0.0f, p1dVar.n);
+                    canvas.drawLine(0.0f, 0.0f, 0.0f, getMeasuredHeight(), p1dVar.n);
+                    canvas.drawLine(getMeasuredWidth() - 1, 0.0f, getMeasuredWidth() - 1, getMeasuredHeight(), p1dVar.n);
+                    canvas.drawLine(1.0f, getMeasuredHeight() - 1, getMeasuredWidth() - 1, getMeasuredHeight() - 1, p1dVar.n);
                 }
-                if (p1dVar.e) {
-                    q1dVar.r.setColor(xtb.b0);
+                if (o1dVar.e) {
+                    p1dVar.r.setColor(wtb.b0);
                     int measuredWidth = getMeasuredWidth() / 2;
                     int measuredHeight = getMeasuredHeight() / 2;
-                    canvas.drawCircle(measuredWidth, measuredHeight, ol.M(20.0f), q1dVar.r);
-                    Drawable drawable = q1dVar.w;
-                    drawable.setBounds(cq1.A(2, measuredWidth, drawable), cq1.y(2, measuredHeight, q1dVar.w), cq1.w(2, measuredWidth, q1dVar.w), cq1.i(2, measuredHeight, q1dVar.w));
-                    q1dVar.w.draw(canvas);
+                    canvas.drawCircle(measuredWidth, measuredHeight, ol.M(20.0f), p1dVar.r);
+                    Drawable drawable = p1dVar.w;
+                    drawable.setBounds(cq1.A(2, measuredWidth, drawable), cq1.y(2, measuredHeight, p1dVar.w), cq1.w(2, measuredWidth, p1dVar.w), cq1.i(2, measuredHeight, p1dVar.w));
+                    p1dVar.w.draw(canvas);
                     break;
                 }
                 break;
@@ -174,7 +174,7 @@ public final class jc0 extends af0 {
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.H) {
             case 10:
-                if (!((vgc) this.I).U.a(this, motionEvent)) {
+                if (!((ugc) this.I).U.a(this, motionEvent)) {
                     break;
                 }
                 break;
@@ -186,7 +186,7 @@ public final class jc0 extends af0 {
     public final boolean verifyDrawable(Drawable drawable) {
         switch (this.H) {
             case 6:
-                return drawable == ((ug6) this.I).n || super.verifyDrawable(drawable);
+                return drawable == ((tg6) this.I).n || super.verifyDrawable(drawable);
             default:
                 return super.verifyDrawable(drawable);
         }
@@ -241,20 +241,20 @@ public final class jc0 extends af0 {
                 super.invalidate(i, i2, i3, i4);
                 break;
             case 4:
-                if (!mm5.b(this)) {
+                if (!lm5.b(this)) {
                     super.invalidate(i, i2, i3, i4);
                     break;
                 }
                 break;
             case 5:
-                y81 y81Var3 = ((sg5) obj).e;
+                y81 y81Var3 = ((rg5) obj).e;
                 if (y81Var3 != null) {
                     y81Var3.invalidate();
                 }
                 super.invalidate(i, i2, i3, i4);
                 break;
             case 7:
-                y81 y81Var4 = ((ek6) obj).h;
+                y81 y81Var4 = ((dk6) obj).h;
                 if (y81Var4 != null) {
                     y81Var4.invalidate();
                 }

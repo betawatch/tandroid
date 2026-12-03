@@ -1,80 +1,63 @@
 // default package
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.util.Property;
 import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.TextView;
-import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class wqb extends FrameLayout {
     public static Paint d;
-    public static final int[] e = {-1031100, -29183, -12769, -8792480, -12521994, -12140801, -2984711, -45162, -4473925};
-    public static final int[] f = {-65536, -29183, -256, -16711936, -16711681, -16776961, -2984711, -65281, -1};
     public final TextView a;
-    public boolean b;
-    public int c;
+    public int b;
+    public float c;
 
-    public wqb(Context context, stb stbVar) {
+    public wqb(Context context) {
         super(context);
+        this.c = 1.0f;
         if (d == null) {
             d = new Paint(1);
         }
         TextView textView = new TextView(context);
         this.a = textView;
-        vub.X(textView, xtb.G6, stbVar);
-        op8.w(textView, 1, 16.0f, 1, 1);
+        textView.setTextColor(-14606047);
+        textView.setTextSize(1, 16.0f);
+        textView.setLines(1);
+        textView.setMaxLines(1);
         textView.setSingleLine(true);
-        textView.setGravity((pf6.a0 ? 5 : 3) | 16);
-        addView(textView, tye.d(-1, -1.0f, (pf6.a0 ? 5 : 3) | 48, 21.0f, 0.0f, 21.0f, 0.0f));
+        textView.setGravity((of6.a0 ? 5 : 3) | 16);
+        textView.setPadding(0, 0, 0, ol.M(3.0f));
+        boolean z = of6.a0;
+        addView(textView, sye.d(-1, -1.0f, (z ? 5 : 3) | 48, z ? 21 : 57, 0.0f, z ? 57 : 21, 0.0f));
     }
 
-    public final void a(ArrayList arrayList, boolean z) {
-        setEnabled(z);
-        TextView textView = this.a;
-        if (arrayList == null) {
-            textView.setAlpha(z ? 1.0f : 0.5f);
-            setAlpha(z ? 1.0f : 0.5f);
-        } else {
-            float[] fArr = {z ? 1.0f : 0.5f};
-            Property property = View.ALPHA;
-            arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, fArr));
-            arrayList.add(ObjectAnimator.ofFloat(this, (Property<wqb, Float>) property, z ? 1.0f : 0.5f));
-        }
-    }
-
-    public final void b(int i, String str, boolean z) {
-        this.a.setText(str);
-        this.b = z;
-        this.c = i;
-        setWillNotDraw(!z && i == 0);
-        invalidate();
+    @Override // android.view.View
+    public float getAlpha() {
+        return this.c;
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        if (this.b) {
-            canvas2 = canvas;
-            canvas2.drawLine(pf6.a0 ? 0.0f : ol.M(20.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (pf6.a0 ? ol.M(20.0f) : 0), getMeasuredHeight() - 1, xtb.j0);
-        } else {
-            canvas2 = canvas;
-        }
-        int i = this.c;
+        int i = this.b;
         if (i != 0) {
             d.setColor(i);
-            canvas2.drawCircle(pf6.a0 ? ol.M(33.0f) : getMeasuredWidth() - ol.M(33.0f), getMeasuredHeight() / 2, ol.M(10.0f), d);
+            d.setAlpha((int) (this.c * 255.0f));
+            canvas.drawCircle(!of6.a0 ? ol.M(28.0f) : getMeasuredWidth() - ol.M(28.0f), getMeasuredHeight() / 2, ol.M(10.0f), d);
         }
     }
 
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f) + (this.b ? 1 : 0), TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public void setAlpha(float f) {
+        this.c = f;
+        invalidate();
     }
 }

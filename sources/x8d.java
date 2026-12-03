@@ -1,44 +1,60 @@
 // default package
 
-import android.view.DisplayCutout;
 import android.view.WindowInsets;
-import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class x8d extends w8d {
-    public x8d(e9d e9dVar, WindowInsets windowInsets) {
-        super(e9dVar, windowInsets);
+    public eu5 o;
+    public eu5 p;
+    public eu5 q;
+
+    public x8d(d9d d9dVar, WindowInsets windowInsets) {
+        super(d9dVar, windowInsets);
+        this.o = null;
+        this.p = null;
+        this.q = null;
     }
 
-    @Override // b9d
-    public e9d a() {
-        return e9d.h(null, this.c.consumeDisplayCutout());
-    }
-
-    @Override // b9d
-    public dr3 e() {
-        DisplayCutout displayCutout = this.c.getDisplayCutout();
-        if (displayCutout == null) {
-            return null;
+    @Override // a9d
+    public eu5 h() {
+        eu5 eu5Var = this.p;
+        if (eu5Var != null) {
+            return eu5Var;
         }
-        return new dr3(displayCutout);
+        eu5 c = eu5.c(this.c.getMandatorySystemGestureInsets());
+        this.p = c;
+        return c;
     }
 
-    @Override // v8d, b9d
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    @Override // a9d
+    public eu5 j() {
+        eu5 eu5Var = this.o;
+        if (eu5Var != null) {
+            return eu5Var;
         }
-        if (!(obj instanceof x8d)) {
-            return false;
-        }
-        x8d x8dVar = (x8d) obj;
-        return Objects.equals(this.c, x8dVar.c) && Objects.equals(this.g, x8dVar.g) && v8d.B(this.h, x8dVar.h);
+        eu5 c = eu5.c(this.c.getSystemGestureInsets());
+        this.o = c;
+        return c;
     }
 
-    @Override // b9d
-    public int hashCode() {
-        return this.c.hashCode();
+    @Override // a9d
+    public eu5 l() {
+        eu5 eu5Var = this.q;
+        if (eu5Var != null) {
+            return eu5Var;
+        }
+        eu5 c = eu5.c(this.c.getTappableElementInsets());
+        this.q = c;
+        return c;
+    }
+
+    @Override // u8d, a9d
+    public d9d m(int i, int i2, int i3, int i4) {
+        return d9d.h(null, this.c.inset(i, i2, i3, i4));
+    }
+
+    @Override // v8d, a9d
+    public void s(eu5 eu5Var) {
     }
 }

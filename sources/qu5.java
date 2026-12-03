@@ -1,61 +1,19 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.FrameLayout;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.Components.r;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final class qu5 {
+    public final boolean a;
+    public final int b;
+    public final int c;
+    public final long d;
+    public final long e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class qu5 extends uu5 {
-    public ImageReceiver a;
-    public float b;
-    public final /* synthetic */ r c;
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public qu5(r rVar, Context context) {
-        super(context);
-        this.c = rVar;
-        setWillNotDraw(false);
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        r rVar = this.c;
-        FrameLayout frameLayout = rVar.y;
-        wt9 wt9Var = rVar.x;
-        pu5 pu5Var = rVar.E;
-        super.dispatchDraw(canvas);
-        if (this.a == null) {
-            return;
-        }
-        float f = this.b;
-        if (f < 1.0f) {
-            this.b = Math.min(1.0f, f + 0.064f);
-            invalidate();
-        }
-        canvas.save();
-        canvas.translate(pu5Var.getLeft() + frameLayout.getLeft() + wt9Var.getLeft(), pu5Var.getTop() + frameLayout.getTop() + wt9Var.getTop());
-        if (this.a.N0 != pu5Var.getWidth()) {
-            float width = pu5Var.getWidth() / this.a.N0;
-            canvas.scale(width, width);
-        }
-        ImageReceiver imageReceiver = this.a;
-        canvas.translate(-imageReceiver.L0, -imageReceiver.M0);
-        float alpha = this.a.getAlpha();
-        this.a.setAlpha(this.b);
-        this.a.h(canvas, null);
-        this.a.setAlpha(alpha);
-        canvas.restore();
-    }
-
-    @Override // uu5
-    public final void setImageReceiver(ImageReceiver imageReceiver) {
-        if (this.a == null) {
-            this.b = 0.0f;
-        }
-        this.a = imageReceiver;
-        invalidate();
+    public qu5(int i, int i2, long j, long j2, boolean z) {
+        this.a = z;
+        this.b = i;
+        this.c = i2;
+        this.d = j;
+        this.e = j2;
     }
 }

@@ -1,183 +1,128 @@
 // default package
 
-import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.ProfileActivity;
+import android.graphics.Paint;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class ey8 extends FrameLayout implements ptb {
-    public final stb a;
-    public final TextView b;
-    public final tk2 c;
-    public final mh3 d;
-    public boolean e;
-    public final tm f;
-    public final ve6 h;
-    public boolean n;
+public final /* synthetic */ class ey8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fy8 b;
 
-    public ey8(e eVar) {
-        super(eVar.getContext());
-        j63 j63Var = j63.h;
-        this.f = new tm(320L, j63Var);
-        this.n = false;
-        Context context = eVar.getContext();
-        stb resourceProvider = eVar.getResourceProvider();
-        this.a = resourceProvider;
-        LinearLayout j = dn9.j(context, 0);
-        addView(j, tye.d(-1, -2.0f, 55, 16.66f, 11.6f, 16.66f, 0.0f));
-        TextView textView = new TextView(context);
-        this.b = textView;
-        textView.setTypeface(ol.o());
-        textView.setTextSize(1, 14.0f);
-        textView.setText(pf6.M0(2131746399, null));
-        j.addView(textView, tye.r(-2, -2, 51));
-        tk2 tk2Var = new tk2(context);
-        this.c = tk2Var;
-        tk2Var.getDrawable().r(true, true);
-        tk2Var.b(0.3f, 165L, j63Var);
-        tk2Var.setTypeface(ol.o());
-        tk2Var.setTextSize(ol.M(11.0f));
-        tk2Var.setPadding(ol.M(4.33f), 0, ol.M(4.33f), 0);
-        tk2Var.setGravity(3);
-        j.addView(tk2Var, tye.t(-1, 17, 51, 4, 1, 4, 0));
-        mh3 mh3Var = new mh3(null, context, true, ygc.t0, resourceProvider);
-        this.d = mh3Var;
-        mh3Var.setBackgroundColor(0);
-        mh3Var.setDialogCellDelegate(new by8((ww8) this, eVar, context));
-        mh3Var.I = (byte) 15;
-        mh3Var.J = (byte) 83;
-        addView(mh3Var, tye.e(-1, -2, 87));
-        updateColors();
-        setWillNotDraw(false);
-        ve6 ve6Var = new ve6();
-        this.h = ve6Var;
-        int i = xtb.i6;
-        ve6Var.f(xtb.p1(1.25f, xtb.v0(i, resourceProvider)), xtb.p1(0.8f, xtb.v0(i, resourceProvider)));
-        ve6Var.j(8.0f);
+    public /* synthetic */ ey8(fy8 fy8Var, byte b) {
+        this.a = b;
+        this.b = fy8Var;
     }
 
-    public final void a(ArrayList arrayList, TLRPC.Chat chat) {
-        String S;
-        boolean z = this.n;
-        boolean z2 = chat == null || chat.participants_count > 0;
-        tk2 tk2Var = this.c;
-        tk2Var.a();
-        tk2Var.setPivotX(0.0f);
-        if (z) {
-            tk2Var.animate().alpha(z2 ? 1.0f : 0.0f).scaleX(z2 ? 1.0f : 0.8f).scaleY(z2 ? 1.0f : 0.8f).setDuration(420L).setInterpolator(j63.h).start();
-        } else {
-            tk2Var.setAlpha(z2 ? 1.0f : 0.0f);
-            tk2Var.setScaleX(z2 ? 1.0f : 0.0f);
-            tk2Var.setScaleY(z2 ? 1.0f : 0.0f);
-        }
-        if (chat != null) {
-            int[] iArr = new int[1];
-            boolean B1 = ol.B1();
-            int i = chat.participants_count;
-            if (B1) {
-                iArr[0] = i;
-                S = String.valueOf(i);
-            } else {
-                S = pf6.S(iArr, i);
-            }
-            tk2Var.c(pf6.G(iArr[0], "Subscribers", new Object[0]).replace(String.format("%d", Integer.valueOf(iArr[0])), S), true, true);
-            boolean z3 = arrayList == null || arrayList.isEmpty();
-            this.e = z3;
-            mh3 mh3Var = this.d;
-            if (z3) {
-                mh3Var.f0(-chat.id, null, 0, false, z);
-            } else {
-                t87 t87Var = (t87) z00.g(1, arrayList);
-                long j = -chat.id;
-                int i2 = t87Var.k.date;
-                if (mh3Var.I0 != j) {
-                    mh3Var.y4 = -1;
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0075, code lost:
+    
+        if (r2.getHeight() == r4.b.getHeight()) goto L41;
+     */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        byte b;
+        a09[] a09VarArr;
+        byte b2 = this.a;
+        fy8 fy8Var = this.b;
+        switch (b2) {
+            case 0:
+                synchronized (fy8Var.b) {
+                    a09[] a09VarArr2 = fy8Var.c;
+                    a09 a09Var = a09VarArr2[0];
+                    a09[] a09VarArr3 = fy8Var.d;
+                    b = 2;
+                    a09VarArr = new a09[]{a09Var, a09VarArr3[0], a09VarArr2[1], a09VarArr3[1], a09VarArr2[2], a09VarArr3[2]};
                 }
-                mh3Var.I0 = j;
-                mh3Var.C4 = System.currentTimeMillis();
-                mh3Var.g1 = t87Var;
-                mh3Var.v2 = false;
-                mh3Var.O0 = false;
-                mh3Var.S0 = i2;
-                int i3 = t87Var.k.edit_date;
-                mh3Var.T0 = 0;
-                mh3Var.U0 = false;
-                mh3Var.m1 = t87Var.e1();
-                mh3Var.V0 = 0;
-                mh3Var.W0 = 0;
-                mh3Var.X0 = 0;
-                mh3Var.Y0 = t87Var.E4();
-                mh3Var.h1 = arrayList;
-                t87 t87Var2 = mh3Var.g1;
-                if (t87Var2 != null) {
-                    mh3Var.Z0 = t87Var2.k.send_state;
+                boolean z = false;
+                for (int i = 0; i < 6; i += 2) {
+                    a09 a09Var2 = a09VarArr[i];
+                    a09 a09Var3 = a09VarArr[i + 1];
+                    if (a09Var2 != null && !a09Var2.c && a09Var2.f) {
+                        a09Var2.e = true;
+                        if (a09Var3 != null) {
+                            Bitmap bitmap = a09Var3.b;
+                            if (!a09Var3.d) {
+                                if (bitmap.getWidth() == a09Var2.b.getWidth()) {
+                                    break;
+                                }
+                            }
+                        }
+                        if (a09Var3 != null) {
+                            a09Var3.a();
+                        }
+                        a09Var3 = new a09();
+                        Bitmap createBitmap = Bitmap.createBitmap(a09Var2.b.getWidth(), a09Var2.b.getHeight(), Bitmap.Config.ARGB_8888);
+                        a09Var3.b = createBitmap;
+                        a09Var3.a = new Canvas(createBitmap);
+                        synchronized (fy8Var.b) {
+                            a09[] a09VarArr4 = fy8Var.d;
+                            int i2 = 0;
+                            while (true) {
+                                a09[] a09VarArr5 = fy8Var.c;
+                                if (i2 >= a09VarArr5.length) {
+                                    i2 = 0;
+                                } else if (a09VarArr5[i2] != a09Var2) {
+                                    i2++;
+                                }
+                            }
+                            a09VarArr4[i2] = a09Var3;
+                        }
+                        Bitmap bitmap2 = a09Var2.b;
+                        Utilities.stackBlurBitmap(bitmap2, Math.max(10, bitmap2.getWidth() / ds7.J2));
+                        synchronized (fy8Var.b) {
+                            if (!a09Var3.d) {
+                                a09Var3.f = false;
+                                a09Var3.b.eraseColor(0);
+                            }
+                            a09Var3.a.drawBitmap(bitmap2, 0.0f, 0.0f, (Paint) null);
+                            a09Var3.f = true;
+                            Bitmap bitmap3 = a09Var3.b;
+                            int i3 = 0;
+                            while (true) {
+                                a09[] a09VarArr6 = fy8Var.c;
+                                if (i3 >= a09VarArr6.length) {
+                                    i3 = 0;
+                                } else if (a09VarArr6[i3] != a09Var2) {
+                                    i3++;
+                                }
+                            }
+                            fy8Var.a(i3, bitmap3);
+                        }
+                        if (!a09Var2.d) {
+                            a09Var2.f = false;
+                            a09Var2.b.eraseColor(0);
+                        }
+                        a09Var2.e = false;
+                        if (!a09Var2.d && a09Var2.c) {
+                            a09Var2.d = true;
+                            a09Var2.b.recycle();
+                        }
+                        z = true;
+                    }
                 }
-                mh3Var.k0(0, z);
-            }
+                if (z && fy8Var.e && fy8Var.h != null) {
+                    fy8Var.postInvalidateOnAnimation();
+                }
+                if (fy8Var.e && (fy8Var.G || fy8Var.I)) {
+                    ol.d3(new ey8(fy8Var, b));
+                    return;
+                } else {
+                    fy8Var.e = false;
+                    return;
+                }
+            case 1:
+                fy8Var.I = true;
+                fy8Var.postInvalidateOnAnimation();
+                return;
+            default:
+                fy8Var.b();
+                b09.a.postRunnable(fy8Var.s);
+                return;
         }
-        if (!z) {
-            this.f.f(this.e, true);
-        }
-        invalidate();
-        this.n = true;
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.L6));
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        float d = this.f.d(this.e);
-        if (d > 0.0f) {
-            ve6 ve6Var = this.h;
-            ve6Var.setAlpha((int) (d * 255.0f));
-            RectF rectF = ol.P;
-            mh3 mh3Var = this.d;
-            rectF.set(mh3Var.getX() + ol.M(mh3Var.J + 6), mh3Var.getY() + ol.M(38.0f), (getWidth() * 0.5f) + mh3Var.getX() + ol.M(mh3Var.J + 6), mh3Var.getY() + ol.M(46.33f));
-            ve6Var.e(rectF);
-            ve6Var.draw(canvas);
-            rectF.set(mh3Var.getX() + ol.M(mh3Var.J + 6), mh3Var.getY() + ol.M(56.0f), (getWidth() * 0.36f) + mh3Var.getX() + ol.M(mh3Var.J + 6), mh3Var.getY() + ol.M(64.33f));
-            ve6Var.e(rectF);
-            ve6Var.draw(canvas);
-            rectF.set(((mh3Var.getX() + mh3Var.getWidth()) - ol.M(16.0f)) - ol.M(43.0f), mh3Var.getY() + ol.M(12.0f), (mh3Var.getX() + mh3Var.getWidth()) - ol.M(16.0f), mh3Var.getY() + ol.M(20.33f));
-            ve6Var.e(rectF);
-            ve6Var.draw(canvas);
-            invalidate();
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(102.0f), TLObject.FLAG_30));
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        int v0 = xtb.v0(xtb.L6, this.a);
-        RectF rectF = ProfileActivity.Z6;
-        tk2 tk2Var = this.c;
-        tk2Var.setTextColor(v0);
-        tk2Var.setBackground(xtb.c0(ol.M(9.0f), ol.M(9.0f), xtb.p1(0.1f, v0)));
-        this.b.setTextColor(v0);
-    }
-
-    @Override // android.view.View
-    public final boolean verifyDrawable(Drawable drawable) {
-        return this.h == drawable || super.verifyDrawable(drawable);
     }
 }

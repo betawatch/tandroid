@@ -1,19 +1,34 @@
 // default package
 
-import java.util.concurrent.Executor;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class eq5 extends uk7 implements dq5 {
-    public final bb4 f;
+public final class eq5 {
+    public static final eq5 b;
+    public final float a;
 
-    public eq5(rm6 rm6Var, Executor executor, bb4 bb4Var) {
-        super(rm6Var, executor);
-        this.f = bb4Var;
+    static {
+        on4 on4Var = new on4();
+        on4Var.a = 0.5f;
+        b = new eq5(on4Var);
     }
 
-    @Override // wy7
-    public final bb4[] a() {
-        return new bb4[]{this.f};
+    public eq5(on4 on4Var) {
+        this.a = on4Var.a;
+    }
+
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (obj instanceof eq5) {
+            return eq5.class.equals(eq5.class) && Float.compare(this.a, ((eq5) obj).a) == 0 && p1f.a(null, null);
+        }
+        return false;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{eq5.class, Float.valueOf(this.a), null});
     }
 }

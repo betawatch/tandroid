@@ -1,65 +1,74 @@
 // default package
 
-import android.os.SystemClock;
-import android.util.Log;
-import com.google.android.gms.tasks.TaskCompletionSource;
-import java.util.concurrent.ArrayBlockingQueue;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ch9 {
-    public final double a;
-    public final double b;
-    public final long c;
-    public final long d;
-    public final int e;
-    public final ArrayBlockingQueue f;
-    public final ThreadPoolExecutor g;
-    public final fbc h;
-    public final em4 i;
-    public int j;
-    public long k;
+public final class ch9 extends eh9 implements i83 {
+    public final s4a f;
 
-    public ch9(fbc fbcVar, uga ugaVar, em4 em4Var) {
-        double d = ugaVar.d;
-        double d2 = ugaVar.e;
-        this.a = d;
-        this.b = d2;
-        this.c = ugaVar.f * 1000;
-        this.h = fbcVar;
-        this.i = em4Var;
-        this.d = SystemClock.elapsedRealtime();
-        int i = (int) d;
-        this.e = i;
-        ArrayBlockingQueue arrayBlockingQueue = new ArrayBlockingQueue(i);
-        this.f = arrayBlockingQueue;
-        this.g = new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, arrayBlockingQueue);
-        this.j = 0;
-        this.k = 0L;
+    public ch9(cr4 cr4Var, is5 is5Var, s4a s4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        super(cr4Var, is5Var, s4aVar, arrayList, arrayList2, arrayList3);
+        this.f = s4aVar;
     }
 
-    public final int a() {
-        if (this.k == 0) {
-            this.k = System.currentTimeMillis();
-        }
-        int currentTimeMillis = (int) ((System.currentTimeMillis() - this.k) / this.c);
-        int size = this.f.size();
-        int i = this.j;
-        int min = size == this.e ? Math.min(100, i + currentTimeMillis) : Math.max(0, i - currentTimeMillis);
-        if (this.j != min) {
-            this.j = min;
-            this.k = System.currentTimeMillis();
-        }
-        return min;
+    @Override // i83
+    public final boolean H() {
+        return this.f.j();
     }
 
-    public final void b(a90 a90Var, TaskCompletionSource taskCompletionSource) {
-        String str = "Sending report through Google DataTransport: " + a90Var.b;
-        if (Log.isLoggable("FirebaseCrashlytics", 3)) {
-            Log.d("FirebaseCrashlytics", str, null);
+    @Override // i83
+    public final long Q() {
+        return this.f.d;
+    }
+
+    @Override // i83
+    public final long W(long j) {
+        return this.f.e(j);
+    }
+
+    @Override // i83
+    public final long Y(long j, long j2) {
+        return this.f.c(j, j2);
+    }
+
+    @Override // i83
+    public final long f(long j) {
+        return this.f.h(j);
+    }
+
+    @Override // i83
+    public final long k(long j, long j2) {
+        return this.f.f(j, j2);
+    }
+
+    @Override // i83
+    public final long l(long j, long j2) {
+        return this.f.d(j, j2);
+    }
+
+    @Override // i83
+    public final long o(long j, long j2) {
+        s4a s4aVar = this.f;
+        if (s4aVar.f != null) {
+            return -9223372036854775807L;
         }
-        this.h.a(new ma0(null, a90Var.a, wr8.c, null), new hg((Object) this, (Object) taskCompletionSource, SystemClock.elapsedRealtime() - this.d < 2000, (Object) a90Var, (byte) 6));
+        long c = s4aVar.c(j, j2) + s4aVar.d(j, j2);
+        return (s4aVar.f(c, j) + s4aVar.h(c)) - s4aVar.i;
+    }
+
+    @Override // i83
+    public final w79 v(long j) {
+        return this.f.i(this, j);
+    }
+
+    @Override // i83
+    public final long w(long j, long j2) {
+        return this.f.g(j, j2);
+    }
+
+    @Override // eh9
+    public final i83 b() {
+        return this;
     }
 }

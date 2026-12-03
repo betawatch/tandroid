@@ -19,7 +19,7 @@ import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.PrivacyControlActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yu0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -28,9 +28,9 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ yu0(sl6 sl6Var, String str, String str2, String str3) {
+    public /* synthetic */ yu0(rl6 rl6Var, String str, String str2, String str3) {
         this.a = (byte) 8;
-        this.b = sl6Var;
+        this.b = rl6Var;
         this.c = str;
         this.d = str2;
         this.e = str3;
@@ -46,12 +46,12 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
         Object obj4 = this.b;
         switch (b) {
             case 0:
-                ol.d3(new pe7(obj4, (Object) tLObject, obj3, obj2, obj, (byte) 6));
+                ol.d3(new oe7(obj4, (Object) tLObject, obj3, obj2, obj, (byte) 6));
                 break;
             case 1:
                 ow0 ow0Var = (ow0) obj4;
                 ow0Var.getClass();
-                ol.d3(new cd7((Object) ow0Var, (Object) tLObject, obj3, (String) obj2, (TLObject) tL_error, obj, (byte) 3));
+                ol.d3(new bd7((Object) ow0Var, (Object) tLObject, obj3, (String) obj2, (TLObject) tL_error, obj, (byte) 3));
                 break;
             case 2:
                 sg1 sg1Var = (sg1) obj4;
@@ -69,37 +69,37 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
                         xg1Var.B0.put(Long.valueOf(user.id), user);
                     }
                 }
-                ol.d3(new pe7((Object) sg1Var, (Object) tL_chatInviteExported, (Object) tL_messages_exportedChatInvite, (Object) zArr, (Object) pdVar, (byte) 14));
+                ol.d3(new oe7((Object) sg1Var, (Object) tL_chatInviteExported, (Object) tL_messages_exportedChatInvite, (Object) zArr, (Object) pdVar, (byte) 14));
                 break;
             case 3:
-                ol.d3(new cp1((cc2) obj4, (pd[]) obj3, (TLRPC.Chat) obj2, (sg5) obj, (byte) 8));
+                ol.d3(new cp1((cc2) obj4, (pd[]) obj3, (TLRPC.Chat) obj2, (rg5) obj, (byte) 8));
                 break;
             case 4:
-                ol.d3(new pe7(obj4, tL_error, obj3, obj2, obj, (byte) 23));
+                ol.d3(new oe7(obj4, tL_error, obj3, obj2, obj, (byte) 23));
                 break;
             case 5:
-                ol.d3(new pe7(obj4, (Object) tLObject, obj3, obj2, obj, (byte) 28));
+                ol.d3(new oe7(obj4, (Object) tLObject, obj3, obj2, obj, (byte) 28));
                 break;
             case 6:
-                ol.d3(new cd7(obj4, obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 10));
+                ol.d3(new bd7(obj4, obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 10));
                 break;
             case 7:
-                jh6 jh6Var = (jh6) obj4;
-                ih6 ih6Var = (ih6) obj3;
+                ih6 ih6Var = (ih6) obj4;
+                hh6 hh6Var = (hh6) obj3;
                 int[] iArr = (int[]) obj2;
                 TLRPC.TL_messages_editMessage tL_messages_editMessage = (TLRPC.TL_messages_editMessage) obj;
                 if (tL_error != null) {
                     if (tL_error.text.equals("MESSAGE_ID_INVALID")) {
-                        jh6Var.b.remove(ih6Var);
-                        jh6Var.a.l(ih6Var.a);
-                        jh6Var.l(ih6Var, 1);
-                        jh6Var.G.delete(iArr[0]);
-                        ol.d3(new eh6(jh6Var, ih6Var, (byte) 1));
+                        ih6Var.b.remove(hh6Var);
+                        ih6Var.a.l(hh6Var.a);
+                        ih6Var.l(hh6Var, 1);
+                        ih6Var.G.delete(iArr[0]);
+                        ol.d3(new dh6(ih6Var, hh6Var, (byte) 1));
                         break;
                     }
                 } else {
                     if ((tL_messages_editMessage.flags & 8) != 0) {
-                        ih6Var.g = tL_messages_editMessage.media.proximity_notification_radius;
+                        hh6Var.g = tL_messages_editMessage.media.proximity_notification_radius;
                     }
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     int i2 = 0;
@@ -107,9 +107,9 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
                     while (i2 < updates.updates.size()) {
                         TLRPC.Update update = updates.updates.get(i2);
                         if (update instanceof TL_update.TL_updateEditMessage) {
-                            ih6Var.h.k = ((TL_update.TL_updateEditMessage) update).message;
+                            hh6Var.h.k = ((TL_update.TL_updateEditMessage) update).message;
                         } else if (update instanceof TL_update.TL_updateEditChannelMessage) {
-                            ih6Var.h.k = ((TL_update.TL_updateEditChannelMessage) update).message;
+                            hh6Var.h.k = ((TL_update.TL_updateEditChannelMessage) update).message;
                         } else {
                             i2++;
                             z = z;
@@ -119,40 +119,40 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
                         z = z;
                     }
                     if (z) {
-                        jh6Var.l(ih6Var, 0);
+                        ih6Var.l(hh6Var, 0);
                     }
-                    jh6Var.getMessagesController().X3(updates, false);
+                    ih6Var.getMessagesController().X3(updates, false);
                     break;
                 }
                 break;
             case 8:
-                sl6 sl6Var = (sl6) obj4;
-                sl6Var.getClass();
-                ol.d3(new c05((Object) sl6Var, tL_error, obj2, obj, obj3, (byte) 15));
+                rl6 rl6Var = (rl6) obj4;
+                rl6Var.getClass();
+                ol.d3(new b05((Object) rl6Var, tL_error, obj2, obj, obj3, (byte) 15));
                 break;
             case 9:
-                ol.d3(new cd7((i57) obj4, (String) obj2, tL_error, tLObject, (zg7) obj3, (pj7) obj));
+                ol.d3(new bd7((h57) obj4, (String) obj2, tL_error, tLObject, (yg7) obj3, (oj7) obj));
                 break;
             case 10:
-                zg7 zg7Var = (zg7) obj4;
-                rtb rtbVar = (rtb) obj3;
+                yg7 yg7Var = (yg7) obj4;
+                qtb qtbVar = (qtb) obj3;
                 TLRPC.TL_wallPaperSettings tL_wallPaperSettings = (TLRPC.TL_wallPaperSettings) obj;
                 String str = (String) obj2;
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject;
-                File e = s1d.e(rtbVar.b);
+                File e = r1d.e(qtbVar.b);
                 if (wallPaper != null) {
                     try {
-                        qe4 fileLoader = zg7Var.getFileLoader();
+                        pe4 fileLoader = yg7Var.getFileLoader();
                         TLRPC.Document document = wallPaper.document;
                         fileLoader.getClass();
-                        ol.E(e, qe4.L(document, null, true, true));
+                        ol.E(e, pe4.L(document, null, true, true));
                     } catch (Exception unused) {
                     }
                 }
-                ol.d3(new cd7((Object) zg7Var, (Object) wallPaper, (Object) tL_wallPaperSettings, (Object) rtbVar, (Object) e, (Object) str, (byte) 0));
+                ol.d3(new bd7((Object) yg7Var, (Object) wallPaper, (Object) tL_wallPaperSettings, (Object) qtbVar, (Object) e, (Object) str, (byte) 0));
                 break;
             case 11:
-                zg7 zg7Var2 = (zg7) obj4;
+                yg7 yg7Var2 = (yg7) obj4;
                 TLRPC.Chat chat = (TLRPC.Chat) obj3;
                 TLRPC.User user2 = (TLRPC.User) obj2;
                 TLRPC.Chat chat2 = (TLRPC.Chat) obj;
@@ -160,29 +160,29 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
                     TLRPC.TL_messages_affectedHistory tL_messages_affectedHistory = (TLRPC.TL_messages_affectedHistory) tLObject;
                     int i3 = tL_messages_affectedHistory.offset;
                     if (i3 > 0) {
-                        zg7Var2.i0(chat, user2, chat2, i3);
+                        yg7Var2.i0(chat, user2, chat2, i3);
                     }
-                    zg7Var2.U3(tL_messages_affectedHistory.pts, tL_messages_affectedHistory.pts_count, chat.id);
+                    yg7Var2.U3(tL_messages_affectedHistory.pts, tL_messages_affectedHistory.pts_count, chat.id);
                     break;
                 }
                 break;
             case 12:
-                ol.d3(new cd7((b68) obj4, tL_error, (String) obj2, (i58) obj3, tLObject, (TL_account.sendVerifyPhoneCode) obj));
+                ol.d3(new bd7((a68) obj4, tL_error, (String) obj2, (h58) obj3, tLObject, (TL_account.sendVerifyPhoneCode) obj));
                 break;
             case 13:
-                ol.d3(new zt7((l58) obj4, tL_error, (of7) obj3, (tp4) obj2, (TL_account.verifyEmail) obj, (byte) 1));
+                ol.d3(new yt7((k58) obj4, tL_error, (nf7) obj3, (sp4) obj2, (TL_account.verifyEmail) obj, (byte) 1));
                 break;
             case 14:
-                ol.d3(new zt7((ob8) obj4, (ieb) obj3, tL_error, (TL_stories.StoryItem) obj2, (qfb) obj, (byte) 4));
+                ol.d3(new yt7((nb8) obj4, (heb) obj3, tL_error, (TL_stories.StoryItem) obj2, (pfb) obj, (byte) 4));
                 break;
             case 15:
-                ol.d3(new zt7((PrivacyControlActivity) obj4, tL_error, (boolean[]) obj3, (TLRPC.GlobalPrivacySettings) obj2, (TL_account.setGlobalPrivacySettings) obj, (byte) 8));
+                ol.d3(new yt7((PrivacyControlActivity) obj4, tL_error, (boolean[]) obj3, (TLRPC.GlobalPrivacySettings) obj2, (TL_account.setGlobalPrivacySettings) obj, (byte) 8));
                 break;
             case 16:
-                ol.d3(new cd7(obj4, (Object) tLObject, obj3, (Object) tL_error, obj, obj2, (byte) 25));
+                ol.d3(new bd7(obj4, (Object) tLObject, obj3, (Object) tL_error, obj, obj2, (byte) 25));
                 break;
             case 17:
-                h3a h3aVar = (h3a) obj4;
+                g3a g3aVar = (g3a) obj4;
                 Activity activity = (Activity) obj3;
                 pd pdVar2 = (pd) obj2;
                 TLRPC.User user3 = (TLRPC.User) obj;
@@ -193,29 +193,29 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
                         int i4 = messages_dhconfig.g;
                         Pattern pattern = Utilities.a;
                         if (!ConnectionsManager.native_isGoodPrime(bArr, i4)) {
-                            ol.d3(new kf7(activity, pdVar2, (byte) 1));
+                            ol.d3(new jf7(activity, pdVar2, (byte) 1));
                             break;
                         } else {
-                            pj7 messagesStorage = h3aVar.getMessagesStorage();
+                            oj7 messagesStorage = g3aVar.getMessagesStorage();
                             byte[] bArr2 = messages_dhconfig.p;
                             messagesStorage.I();
                             messagesStorage.y = bArr2;
-                            pj7 messagesStorage2 = h3aVar.getMessagesStorage();
+                            oj7 messagesStorage2 = g3aVar.getMessagesStorage();
                             int i5 = messages_dhconfig.g;
                             messagesStorage2.I();
                             messagesStorage2.E = i5;
-                            pj7 messagesStorage3 = h3aVar.getMessagesStorage();
+                            oj7 messagesStorage3 = g3aVar.getMessagesStorage();
                             int i6 = messages_dhconfig.version;
                             messagesStorage3.I();
                             messagesStorage3.x = i6;
-                            pj7 messagesStorage4 = h3aVar.getMessagesStorage();
-                            pj7 messagesStorage5 = h3aVar.getMessagesStorage();
+                            oj7 messagesStorage4 = g3aVar.getMessagesStorage();
+                            oj7 messagesStorage5 = g3aVar.getMessagesStorage();
                             messagesStorage5.I();
                             int i7 = messagesStorage5.x;
-                            pj7 messagesStorage6 = h3aVar.getMessagesStorage();
+                            oj7 messagesStorage6 = g3aVar.getMessagesStorage();
                             messagesStorage6.I();
                             int i8 = messagesStorage6.E;
-                            pj7 messagesStorage7 = h3aVar.getMessagesStorage();
+                            oj7 messagesStorage7 = g3aVar.getMessagesStorage();
                             messagesStorage7.I();
                             messagesStorage4.a.c(new br1((Object) messagesStorage4, i7, i8, (Object) messagesStorage7.y, (byte) 10));
                         }
@@ -224,10 +224,10 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
                     for (int i9 = 0; i9 < 256; i9++) {
                         bArr3[i9] = (byte) (((byte) (Utilities.b.nextDouble() * 256.0d)) ^ messages_dhconfig.random[i9]);
                     }
-                    h3aVar.getMessagesStorage().I();
+                    g3aVar.getMessagesStorage().I();
                     BigInteger valueOf = BigInteger.valueOf(r0.E);
                     BigInteger bigInteger = new BigInteger(1, bArr3);
-                    pj7 messagesStorage8 = h3aVar.getMessagesStorage();
+                    oj7 messagesStorage8 = g3aVar.getMessagesStorage();
                     messagesStorage8.I();
                     byte[] byteArray = valueOf.modPow(bigInteger, new BigInteger(1, messagesStorage8.y)).toByteArray();
                     if (byteArray.length > 256) {
@@ -237,71 +237,71 @@ public final /* synthetic */ class yu0 implements RequestDelegate {
                     }
                     TLRPC.TL_messages_requestEncryption tL_messages_requestEncryption = new TLRPC.TL_messages_requestEncryption();
                     tL_messages_requestEncryption.g_a = byteArray;
-                    tL_messages_requestEncryption.user_id = h3aVar.getMessagesController().q1(user3);
+                    tL_messages_requestEncryption.user_id = g3aVar.getMessagesController().q1(user3);
                     tL_messages_requestEncryption.random_id = Utilities.b.nextInt();
-                    h3aVar.getConnectionsManager().sendRequest(tL_messages_requestEncryption, new fo0((Object) h3aVar, (Object) activity, (Object) pdVar2, (Object) bArr3, (Object) user3, (byte) 14), 2);
+                    g3aVar.getConnectionsManager().sendRequest(tL_messages_requestEncryption, new fo0((Object) g3aVar, (Object) activity, (Object) pdVar2, (Object) bArr3, (Object) user3, (byte) 14), 2);
                     break;
                 } else {
-                    h3aVar.f.clear();
-                    ol.d3(new e3a(h3aVar, activity, pdVar2, false ? 1 : 0));
+                    g3aVar.f.clear();
+                    ol.d3(new d3a(g3aVar, activity, pdVar2, false ? 1 : 0));
                     break;
                 }
             case 18:
-                dda ddaVar = (dda) obj4;
-                t87 t87Var = (t87) obj3;
+                cda cdaVar = (cda) obj4;
+                s87 s87Var = (s87) obj3;
                 String str2 = (String) obj2;
                 Runnable runnable = (Runnable) obj;
-                am6 am6Var = ddaVar.x;
+                zl6 zl6Var = cdaVar.x;
                 if (tL_error == null) {
-                    am6Var.k(t87Var.D1(), 0L);
-                    ddaVar.getMessagesController().X3((TLRPC.Updates) tLObject, false);
-                    am6Var.k(t87Var.D1(), Long.valueOf(SystemClock.elapsedRealtime()));
+                    zl6Var.k(s87Var.D1(), 0L);
+                    cdaVar.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    zl6Var.k(s87Var.D1(), Long.valueOf(SystemClock.elapsedRealtime()));
                 }
-                ol.d3(new is9((Object) ddaVar, (Object) str2, (Object) runnable, (byte) 13));
+                ol.d3(new hs9((Object) cdaVar, (Object) str2, (Object) runnable, (byte) 13));
                 break;
             case 19:
-                ol.d3(new d7a(obj4, tLObject, obj3, obj2, obj, tL_error, (byte) 5));
+                ol.d3(new c7a(obj4, tLObject, obj3, obj2, obj, tL_error, (byte) 5));
                 break;
             case 20:
-                q0b q0bVar = (q0b) obj4;
-                q0bVar.getClass();
-                ol.d3(new d7a((Object) q0bVar, tLObject, obj3, obj2, obj, tL_error, (byte) 4));
+                p0b p0bVar = (p0b) obj4;
+                p0bVar.getClass();
+                ol.d3(new c7a((Object) p0bVar, tLObject, obj3, obj2, obj, tL_error, (byte) 4));
                 break;
             case 21:
-                ol.d3(new m2b((c3b) obj4, (pd) obj3, tLObject, (TL_stars.InputSavedStarGift) obj2, (qic) obj, (byte) 1));
+                ol.d3(new l2b((b3b) obj4, (pd) obj3, tLObject, (TL_stars.InputSavedStarGift) obj2, (pic) obj, (byte) 1));
                 break;
             case 22:
-                ol.d3(new d7a(obj4, tLObject, obj3, obj2, obj, tL_error, (byte) 9));
+                ol.d3(new c7a(obj4, tLObject, obj3, obj2, obj, tL_error, (byte) 9));
                 break;
             case 23:
-                s2b s2bVar = (s2b) obj4;
-                s2bVar.getClass();
-                ol.d3(new d7a((Object) s2bVar, tLObject, obj3, obj2, obj, tL_error, (byte) 10));
+                r2b r2bVar = (r2b) obj4;
+                r2bVar.getClass();
+                ol.d3(new c7a((Object) r2bVar, tLObject, obj3, obj2, obj, tL_error, (byte) 10));
                 break;
             case 24:
-                hg8 hg8Var = (hg8) obj4;
+                gg8 gg8Var = (gg8) obj4;
                 TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers = (TLRPC.TL_messages_getAttachedStickers) obj2;
-                zxa zxaVar = (zxa) obj;
-                if (tL_error != null && qf4.r(tL_error.text) && obj3 != null) {
-                    qf4.n(hg8Var.a).u(new Object[]{tL_messages_getAttachedStickers, zxaVar}, obj3);
+                yxa yxaVar = (yxa) obj;
+                if (tL_error != null && pf4.r(tL_error.text) && obj3 != null) {
+                    pf4.n(gg8Var.a).u(new Object[]{tL_messages_getAttachedStickers, yxaVar}, obj3);
                     break;
                 } else {
-                    zxaVar.run(tLObject, tL_error);
+                    yxaVar.run(tLObject, tL_error);
                     break;
                 }
             case 25:
-                ol.d3(new m2b((tab) obj4, (TLRPC.TL_messages_getStickers) obj3, tLObject, (ArrayList) obj2, (LongSparseArray) obj, (byte) 3));
+                ol.d3(new l2b((sab) obj4, (TLRPC.TL_messages_getStickers) obj3, tLObject, (ArrayList) obj2, (LongSparseArray) obj, (byte) 3));
                 break;
             default:
-                wdb wdbVar = (wdb) obj4;
+                vdb vdbVar = (vdb) obj4;
                 TL_stories.StoryItem storyItem = (TL_stories.StoryItem) obj3;
                 TLRPC.TL_messages_getAttachedStickers tL_messages_getAttachedStickers2 = (TLRPC.TL_messages_getAttachedStickers) obj2;
-                iv9 iv9Var = (iv9) obj;
-                if (tL_error != null && qf4.r(tL_error.text) && storyItem != null) {
-                    qf4.n(wdbVar.a).u(new Object[]{tL_messages_getAttachedStickers2, iv9Var}, storyItem);
+                hv9 hv9Var = (hv9) obj;
+                if (tL_error != null && pf4.r(tL_error.text) && storyItem != null) {
+                    pf4.n(vdbVar.a).u(new Object[]{tL_messages_getAttachedStickers2, hv9Var}, storyItem);
                     break;
                 } else {
-                    iv9Var.run(tLObject, tL_error);
+                    hv9Var.run(tLObject, tL_error);
                     break;
                 }
         }

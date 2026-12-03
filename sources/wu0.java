@@ -3,9 +3,9 @@
 import org.json.JSONObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wu0 implements jic {
+public final /* synthetic */ class wu0 implements iic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ow0 b;
     public final /* synthetic */ mw0 c;
@@ -16,7 +16,7 @@ public final /* synthetic */ class wu0 implements jic {
         this.c = mw0Var;
     }
 
-    @Override // jic
+    @Override // iic
     public final void a(Object obj, Object obj2) {
         sv0 sv0Var;
         byte b = this.a;
@@ -60,7 +60,7 @@ public final /* synthetic */ class wu0 implements jic {
                     ow0Var.u(mw0Var, "biometry_auth_requested", jSONObject);
                     break;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             default:

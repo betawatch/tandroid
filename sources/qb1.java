@@ -2,7 +2,7 @@
 
 import java.util.concurrent.ScheduledFuture;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class qb1 implements rb1 {
     public final /* synthetic */ byte a;
@@ -22,7 +22,7 @@ public final class qb1 implements rb1 {
                 ((ScheduledFuture) obj).cancel(false);
                 break;
             case 1:
-                ((mu4) obj).invoke(th);
+                ((lu4) obj).invoke(th);
                 break;
             default:
                 ((fr3) obj).dispose();
@@ -37,7 +37,7 @@ public final class qb1 implements rb1 {
             case 0:
                 return "CancelFutureOnCancel[" + ((ScheduledFuture) obj) + ']';
             case 1:
-                return "CancelHandler.UserSupplied[" + ((mu4) obj).getClass().getSimpleName() + '@' + kb3.a(this) + ']';
+                return "CancelHandler.UserSupplied[" + ((lu4) obj).getClass().getSimpleName() + '@' + kb3.a(this) + ']';
             default:
                 return "DisposeOnCancel[" + ((fr3) obj) + ']';
         }

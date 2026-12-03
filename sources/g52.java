@@ -5,7 +5,7 @@ import android.text.Spanned;
 import android.text.TextUtils;
 import java.math.BigDecimal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class g52 implements InputFilter {
     public final /* synthetic */ byte a;
@@ -24,35 +24,35 @@ public final /* synthetic */ class g52 implements InputFilter {
             case 0:
                 break;
             case 1:
-                nl9 nl9Var = (nl9) obj;
-                if (nl9Var.n2 && !nl9Var.j2) {
-                    ml9 ml9Var = nl9Var.f2;
-                    if (ml9Var != null && charSequence != null && i2 > i && i3 == i4) {
-                        ml9Var.M(charSequence.subSequence(i, i2));
+                ml9 ml9Var = (ml9) obj;
+                if (ml9Var.n2 && !ml9Var.j2) {
+                    ll9 ll9Var = ml9Var.f2;
+                    if (ll9Var != null && charSequence != null && i2 > i && i3 == i4) {
+                        ll9Var.M(charSequence.subSequence(i, i2));
                     }
                     break;
                 }
                 break;
             case 2:
-                qab qabVar = (qab) obj;
+                pab pabVar = (pab) obj;
                 if (charSequence.length() > 0 && Character.isWhitespace(charSequence.charAt(0))) {
-                    if (TextUtils.isEmpty(qabVar.getText()) || i3 == 0) {
+                    if (TextUtils.isEmpty(pabVar.getText()) || i3 == 0) {
                     }
                 }
                 break;
             default:
-                k0d k0dVar = (k0d) obj;
+                j0d j0dVar = (j0d) obj;
                 String str = spanned.subSequence(0, i3).toString() + ((Object) charSequence.subSequence(i, i2)) + ((Object) spanned.subSequence(i4, spanned.length()));
                 int i5 = 9;
                 BigDecimal valueOf = BigDecimal.valueOf(Long.MAX_VALUE, 9);
-                if (k0dVar.l0) {
-                    BigDecimal j0 = k0dVar.j0();
+                if (j0dVar.l0) {
+                    BigDecimal j0 = j0dVar.j0();
                     valueOf = valueOf.multiply(j0);
-                    i5 = k0d.i0(j0);
+                    i5 = j0d.i0(j0);
                 }
                 int max = Math.max(str.indexOf(46), str.indexOf(44));
                 if (max < 0 || (str.length() - max) - 1 <= i5) {
-                    if (k0d.u0(str).compareTo(valueOf) > 0) {
+                    if (j0d.u0(str).compareTo(valueOf) > 0) {
                         break;
                     } else if (i != i2) {
                         boolean z = false;

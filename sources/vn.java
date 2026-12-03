@@ -3,7 +3,7 @@
 import android.graphics.drawable.Drawable;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class vn implements Drawable.Callback {
     public final /* synthetic */ byte a;
@@ -32,40 +32,40 @@ public final class vn implements Drawable.Callback {
             case 4:
                 break;
             case 5:
-                ((m15) this.b).c.invalidate();
+                ((l15) this.b).c.invalidate();
                 break;
             case 6:
-                ((o15) this.b).c.invalidate();
+                ((n15) this.b).c.invalidate();
                 break;
             case 7:
-                em1 em1Var = ((qx8) this.b).g;
+                em1 em1Var = ((px8) this.b).g;
                 if (em1Var != null) {
                     em1Var.invalidate();
                     break;
                 }
                 break;
             case 8:
-                da9 da9Var = (da9) this.b;
-                View view = da9Var.V;
+                ca9 ca9Var = (ca9) this.b;
+                View view = ca9Var.V;
                 if (view != null) {
                     view.invalidate();
-                    if (da9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
+                    if (ca9Var.Q && view.getParent() != null && (view.getParent().getParent() instanceof View)) {
                         ((View) view.getParent().getParent()).invalidate();
                         break;
                     }
                 }
                 break;
             case 9:
-                ((bl9) this.b).b.invalidate();
+                ((al9) this.b).b.invalidate();
                 break;
             case 10:
-                ((n4a) this.b).b.run();
+                ((m4a) this.b).b.run();
                 break;
             case 11:
-                ((e0b) this.b).h.invalidate();
+                ((d0b) this.b).h.invalidate();
                 break;
             default:
-                ((r8c) this.b).invalidateSelf();
+                ((q8c) this.b).invalidateSelf();
                 break;
         }
     }
@@ -93,13 +93,13 @@ public final class vn implements Drawable.Callback {
                 }
                 break;
             case 5:
-                ((m15) this.b).c.invalidate();
+                ((l15) this.b).c.invalidate();
                 break;
             case 6:
-                ((o15) this.b).c.invalidate();
+                ((n15) this.b).c.invalidate();
                 break;
             case 8:
-                View view = ((da9) this.b).V;
+                View view = ((ca9) this.b).V;
                 if (view != null) {
                     view.scheduleDrawable(drawable, runnable, j);
                     break;
@@ -131,13 +131,13 @@ public final class vn implements Drawable.Callback {
                 }
                 break;
             case 5:
-                ((m15) this.b).c.invalidate();
+                ((l15) this.b).c.invalidate();
                 break;
             case 6:
-                ((o15) this.b).c.invalidate();
+                ((n15) this.b).c.invalidate();
                 break;
             case 8:
-                View view = ((da9) this.b).V;
+                View view = ((ca9) this.b).V;
                 if (view != null) {
                     view.unscheduleDrawable(drawable, runnable);
                     break;

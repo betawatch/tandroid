@@ -5,17 +5,17 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public enum vx0 {
     e(new long[]{7}, new int[]{65}, new long[]{60}),
-    f(new long[]{7}, new int[]{es7.a2}, new long[]{70}),
-    h(new long[]{7}, new int[]{es7.d4}, new long[]{80}),
-    n(new long[]{3}, new int[]{es7.B3}, new long[]{50}),
-    r(new long[]{10}, new int[]{es7.E2}, new long[]{55}),
-    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{es7.d3, 0, es7.d3, 0, es7.d4, 0, es7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
-    w(new long[]{14, 65, 14}, new int[]{es7.E2, 0, es7.d4}, new long[]{50, 60, 65}),
-    x(new long[]{14, 64, 14}, new int[]{es7.B3, 0, es7.E2}, new long[]{65, 60, 40}),
+    f(new long[]{7}, new int[]{ds7.a2}, new long[]{70}),
+    h(new long[]{7}, new int[]{ds7.d4}, new long[]{80}),
+    n(new long[]{3}, new int[]{ds7.B3}, new long[]{50}),
+    r(new long[]{10}, new int[]{ds7.E2}, new long[]{55}),
+    s(new long[]{14, 48, 14, 48, 14, 48, 20}, new int[]{ds7.d3, 0, ds7.d3, 0, ds7.d4, 0, ds7.a2}, new long[]{40, 60, 40, 60, 65, 60, 40}),
+    w(new long[]{14, 65, 14}, new int[]{ds7.E2, 0, ds7.d4}, new long[]{50, 60, 65}),
+    x(new long[]{14, 64, 14}, new int[]{ds7.B3, 0, ds7.E2}, new long[]{65, 60, 40}),
     y(new long[]{1}, new int[]{65}, new long[]{30}),
     E(new long[]{30, 10, 150, 10}, new int[]{0, 100, 0, 100}, new long[]{40, 60, 40, 60, 65, 60, 40});
 

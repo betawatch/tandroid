@@ -2,7 +2,7 @@
 
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class oo2 implements jz2, Serializable {
     public final jz2 a;
@@ -44,7 +44,7 @@ public final class oo2 implements jz2, Serializable {
             if (i2 == i) {
                 while (true) {
                     hz2 hz2Var = this.b;
-                    if (!pv5.a(oo2Var.get(hz2Var.getKey()), hz2Var)) {
+                    if (!ov5.a(oo2Var.get(hz2Var.getKey()), hz2Var)) {
                         z = false;
                         break;
                     }
@@ -52,7 +52,7 @@ public final class oo2 implements jz2, Serializable {
                     if (!(jz2Var3 instanceof oo2)) {
                         jz2Var3.getClass();
                         hz2 hz2Var2 = (hz2) jz2Var3;
-                        z = pv5.a(oo2Var.get(hz2Var2.getKey()), hz2Var2);
+                        z = ov5.a(oo2Var.get(hz2Var2.getKey()), hz2Var2);
                         break;
                     }
                     this = (oo2) jz2Var3;
@@ -66,8 +66,8 @@ public final class oo2 implements jz2, Serializable {
     }
 
     @Override // jz2
-    public final Object fold(Object obj, av4 av4Var) {
-        return av4Var.invoke(this.a.fold(obj, av4Var), this.b);
+    public final Object fold(Object obj, zu4 zu4Var) {
+        return zu4Var.invoke(this.a.fold(obj, zu4Var), this.b);
     }
 
     @Override // jz2

@@ -1,55 +1,38 @@
 // default package
 
+import android.R;
 import android.content.Context;
 import android.view.ActionMode;
-import java.util.ArrayList;
+import android.view.Menu;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class xm8 extends fn8 {
-    public final /* synthetic */ an8 G;
+public final class xm8 extends en8 {
+    public final /* synthetic */ zm8 G;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public xm8(an8 an8Var, Context context, int i) {
+    public xm8(zm8 zm8Var, Context context, int i) {
         super(context, i, null, null);
-        this.G = an8Var;
+        this.G = zm8Var;
     }
 
-    @Override // fn8
+    @Override // en8
+    public final void h(oz ozVar, ActionMode actionMode) {
+        if (ozVar.isFocused() && ozVar.hasSelection()) {
+            Menu menu = actionMode.getMenu();
+            if (menu.findItem(R.id.copy) != null) {
+                bw1.E6(menu, this.G.d.f.h, false, true, true, true);
+            }
+        }
+    }
+
+    @Override // en8
     public final void j(boolean z) {
         this.G.d.o0(this, z);
     }
 
-    @Override // fn8
-    public final void k(fn8 fn8Var) {
-        this.G.d.p0(fn8Var);
-    }
-
-    @Override // fn8
-    public final boolean m(ArrayList arrayList) {
-        cn8 cn8Var = this.G.d;
-        if (arrayList.isEmpty()) {
-            return false;
-        }
-        oz ozVar = this.d;
-        ozVar.getText().replace(ozVar.getSelectionStart(), ozVar.getSelectionEnd(), (CharSequence) arrayList.remove(0));
-        int i = 0;
-        while (!arrayList.isEmpty() && i < cn8Var.n) {
-            for (int length = cn8Var.w.length - 1; length > i; length--) {
-                CharSequence[] charSequenceArr = cn8Var.w;
-                charSequenceArr[length] = charSequenceArr[length - 1];
-            }
-            cn8Var.w[i] = (CharSequence) arrayList.remove(0);
-            cn8Var.E++;
-            i++;
-        }
-        cn8Var.v0();
-        cn8Var.h0 = (cn8Var.o0 + i) - 1;
-        cn8Var.b.f();
-        return true;
-    }
-
-    @Override // fn8
-    public final void h(oz ozVar, ActionMode actionMode) {
+    @Override // en8
+    public final void k(en8 en8Var) {
+        this.G.d.p0(en8Var);
     }
 }

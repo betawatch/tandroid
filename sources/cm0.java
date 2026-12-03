@@ -5,9 +5,9 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class cm0 extends f0e {
+public final class cm0 extends e0e {
     public final Paint a = new Paint(1);
     public final Paint b;
     public final /* synthetic */ gm0 c;
@@ -19,19 +19,19 @@ public final class cm0 extends f0e {
         paint.setColor(0);
     }
 
-    @Override // f0e
-    public final void b(Canvas canvas, w25 w25Var) {
+    @Override // e0e
+    public final void b(Canvas canvas, v25 v25Var) {
         gm0 gm0Var = this.c;
         fm0 fm0Var = gm0Var.S;
         int i = gm0Var.c;
         if (i != 0) {
-            int p1 = xtb.p1(i / 255.0f, gm0Var.y);
+            int p1 = wtb.p1(i / 255.0f, gm0Var.y);
             if (Color.alpha(gm0Var.x) > 0 && i == 255) {
                 float f = gm0Var.X;
                 if (f > 0.0f) {
                     float f2 = gm0Var.V;
                     float f3 = gm0Var.W;
-                    int p12 = xtb.p1(f, gm0Var.x);
+                    int p12 = wtb.p1(f, gm0Var.x);
                     Paint paint = this.b;
                     paint.setShadowLayer(f2, 0.0f, f3, p12);
                     fm0Var.d(canvas, paint, gm0Var.U);
@@ -56,7 +56,7 @@ public final class cm0 extends f0e {
             canvas.clipPath(fm0Var.k);
             canvas.translate(rect.left, rect.top);
             canvas.translate(-f6, -f9);
-            w25Var.e(f6, f9, f11, f13, canvas);
+            v25Var.e(f6, f9, f11, f13, canvas);
             canvas.restore();
             if (Color.alpha(p1) > 0) {
                 Paint paint2 = this.a;

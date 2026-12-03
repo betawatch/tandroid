@@ -1,33 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class aie implements xv7 {
+public final class aie implements wv7 {
     public static final aie a = new aie();
-    public static final ld4 b = new ld4("durationMs", z00.n(utb.q(uvd.class, new mud(1))));
-    public static final ld4 c = new ld4("errorCode", z00.n(utb.q(uvd.class, new mud(2))));
-    public static final ld4 d = new ld4("isColdCall", z00.n(utb.q(uvd.class, new mud(3))));
-    public static final ld4 e = new ld4("autoManageModelOnBackground", z00.n(utb.q(uvd.class, new mud(4))));
-    public static final ld4 f = new ld4("autoManageModelOnLowMemory", z00.n(utb.q(uvd.class, new mud(5))));
-    public static final ld4 g = new ld4("isNnApiEnabled", z00.n(utb.q(uvd.class, new mud(6))));
-    public static final ld4 h = new ld4("eventsCount", z00.n(utb.q(uvd.class, new mud(7))));
-    public static final ld4 i = new ld4("otherErrors", z00.n(utb.q(uvd.class, new mud(8))));
-    public static final ld4 j = new ld4("remoteConfigValueForAcceleration", z00.n(utb.q(uvd.class, new mud(9))));
-    public static final ld4 k = new ld4("isAccelerated", z00.n(utb.q(uvd.class, new mud(10))));
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)));
+    }
 
     @Override // o54
-    public final void a(Object obj, Object obj2) {
-        t2f t2fVar = (t2f) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, t2fVar.a);
-        yv7Var.a(c, t2fVar.b);
-        yv7Var.a(d, t2fVar.c);
-        yv7Var.a(e, t2fVar.d);
-        yv7Var.a(f, t2fVar.e);
-        yv7Var.a(g, null);
-        yv7Var.a(h, null);
-        yv7Var.a(i, null);
-        yv7Var.a(j, null);
-        yv7Var.a(k, null);
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

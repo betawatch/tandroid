@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class bq2 implements jic {
+public final /* synthetic */ class bq2 implements iic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ nq2 b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class bq2 implements jic {
         this.b = nq2Var;
     }
 
-    @Override // jic
+    @Override // iic
     public final void a(Object obj, Object obj2) {
         boolean z;
         byte b = this.a;
@@ -31,7 +31,7 @@ public final /* synthetic */ class bq2 implements jic {
             case 1:
                 TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
                 if (tL_error != null) {
-                    op8.u((FrameLayout) nq2Var.b, nq2Var.H0, tL_error, false);
+                    np8.u((FrameLayout) nq2Var.b, nq2Var.H0, tL_error, false);
                     break;
                 }
                 break;
@@ -52,7 +52,7 @@ public final /* synthetic */ class bq2 implements jic {
                         }
                     }
                 } else {
-                    op8.u((FrameLayout) nq2Var.b, nq2Var.H0, tL_error2, false);
+                    np8.u((FrameLayout) nq2Var.b, nq2Var.H0, tL_error2, false);
                     break;
                 }
                 break;
@@ -63,29 +63,29 @@ public final /* synthetic */ class bq2 implements jic {
             case 4:
                 ArrayList arrayList2 = (ArrayList) obj;
                 int i3 = nq2.L1;
-                arrayList2.add(cec.F(99, Math.min(ol.M(176.0f) + ol.m, (int) (ol.q.y * 0.25f))));
-                arrayList2.add(cec.F(0, ol.M(56.0f)));
-                String M0 = pf6.M0(2131751806, null);
-                cec cecVar = new cec(39);
-                cecVar.d = 101;
-                cecVar.m = M0;
-                cecVar.A = 0;
-                cecVar.M(nq2Var.m1);
-                arrayList2.add(cecVar);
-                arrayList2.add(cec.C(2, pf6.M0(2131751805, null)));
+                arrayList2.add(bec.F(99, Math.min(ol.M(176.0f) + ol.m, (int) (ol.q.y * 0.25f))));
+                arrayList2.add(bec.F(0, ol.M(56.0f)));
+                String M0 = of6.M0(2131751806, null);
+                bec becVar = new bec(39);
+                becVar.d = 101;
+                becVar.m = M0;
+                becVar.A = 0;
+                becVar.M(nq2Var.m1);
+                arrayList2.add(becVar);
+                arrayList2.add(bec.C(2, of6.M0(2131751805, null)));
                 vq2 vq2Var = nq2Var.C1;
                 if (vq2Var.n && vq2Var.l == 1 && vq2Var.j.size() == 1) {
-                    arrayList2.add(cec.u(3, pf6.M0(2131751861, null)));
+                    arrayList2.add(bec.u(3, of6.M0(2131751861, null)));
                     vq2Var.c(arrayList2);
-                    arrayList2.add(cec.F(5, ol.M(14.33f)));
+                    arrayList2.add(bec.F(5, ol.M(14.33f)));
                 } else {
                     int i4 = vq2Var.l;
                     if (i4 > 0) {
                         int i5 = vq2Var.p;
-                        String M02 = i4 == i5 ? pf6.M0(2131751852, null) : pf6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
+                        String M02 = i4 == i5 ? of6.M0(2131751852, null) : of6.G(i4, "CommunityPendingRequestsRow", new Object[0]);
                         String num = i5 > 0 ? Integer.toString(i5) : null;
                         int i6 = zp2.b;
-                        cec L = cec.L(zp2.class);
+                        bec L = bec.L(zp2.class);
                         L.d = 100;
                         L.k = R.drawable.filled_requests_24;
                         L.m = M02;
@@ -93,10 +93,10 @@ public final /* synthetic */ class bq2 implements jic {
                         L.C = -66560164762966547L;
                         L.r = true;
                         arrayList2.add(L);
-                        arrayList2.add(cec.F(5, ol.M(14.33f)));
+                        arrayList2.add(bec.F(5, ol.M(14.33f)));
                     }
                 }
-                d5d v = zg7.s1(nq2Var.a).v(nq2Var.k1);
+                c5d v = yg7.s1(nq2Var.a).v(nq2Var.k1);
                 ArrayList arrayList3 = (ArrayList) v.e;
                 ArrayList arrayList4 = (ArrayList) v.d;
                 ArrayList arrayList5 = (ArrayList) v.c;
@@ -104,27 +104,27 @@ public final /* synthetic */ class bq2 implements jic {
                 if (arrayList6.isEmpty()) {
                     z = false;
                 } else {
-                    arrayList2.add(cec.u(21, pf6.M0(2131751835, null)));
+                    arrayList2.add(bec.u(21, of6.M0(2131751835, null)));
                     int size = arrayList6.size();
                     int i7 = 0;
                     while (i7 < size) {
                         Object obj3 = arrayList6.get(i7);
                         i7++;
-                        arrayList2.add(rq2.i((eg7) obj3, nq2Var));
+                        arrayList2.add(rq2.i((dg7) obj3, nq2Var));
                     }
                     z = true;
                 }
                 if (!arrayList5.isEmpty()) {
                     if (z) {
-                        arrayList2.add(cec.F(22, ol.M(12.0f)));
+                        arrayList2.add(bec.F(22, ol.M(12.0f)));
                     }
-                    arrayList2.add(cec.u(23, pf6.M0(2131751832, null)));
+                    arrayList2.add(bec.u(23, of6.M0(2131751832, null)));
                     int size2 = arrayList5.size();
                     int i8 = 0;
                     while (i8 < size2) {
                         Object obj4 = arrayList5.get(i8);
                         i8++;
-                        arrayList2.add(rq2.i((eg7) obj4, nq2Var));
+                        arrayList2.add(rq2.i((dg7) obj4, nq2Var));
                     }
                     z = true;
                 }
@@ -132,27 +132,27 @@ public final /* synthetic */ class bq2 implements jic {
                     z2 = z;
                 } else {
                     if (z) {
-                        arrayList2.add(cec.F(24, ol.M(12.0f)));
+                        arrayList2.add(bec.F(24, ol.M(12.0f)));
                     }
-                    arrayList2.add(cec.u(25, pf6.M0(2131751833, null)));
+                    arrayList2.add(bec.u(25, of6.M0(2131751833, null)));
                     int size3 = arrayList4.size();
                     int i9 = 0;
                     while (i9 < size3) {
                         Object obj5 = arrayList4.get(i9);
                         i9++;
-                        arrayList2.add(rq2.i((eg7) obj5, nq2Var));
+                        arrayList2.add(rq2.i((dg7) obj5, nq2Var));
                     }
                 }
                 if (!arrayList3.isEmpty()) {
                     if (z2) {
-                        arrayList2.add(cec.F(26, ol.M(12.0f)));
+                        arrayList2.add(bec.F(26, ol.M(12.0f)));
                     }
-                    arrayList2.add(cec.u(27, pf6.M0(2131751830, null)));
+                    arrayList2.add(bec.u(27, of6.M0(2131751830, null)));
                     int size4 = arrayList3.size();
                     while (i < size4) {
                         Object obj6 = arrayList3.get(i);
                         i++;
-                        arrayList2.add(rq2.i((eg7) obj6, nq2Var));
+                        arrayList2.add(rq2.i((dg7) obj6, nq2Var));
                     }
                     break;
                 }
@@ -161,15 +161,15 @@ public final /* synthetic */ class bq2 implements jic {
                 ArrayList arrayList7 = (ArrayList) obj;
                 int i10 = nq2.L1;
                 vq2 vq2Var2 = nq2Var.C1;
-                arrayList7.add(cec.F(99, (int) (ol.q.y * 0.35f)));
-                arrayList7.add(cec.F(0, ol.M(48.0f)));
+                arrayList7.add(bec.F(99, (int) (ol.q.y * 0.35f)));
+                arrayList7.add(bec.F(0, ol.M(48.0f)));
                 if (ne2.w(2, nq2Var.l1)) {
-                    arrayList7.add(cec.C(1, ol.E2(ol.O2(pf6.M0(2131751851, null), -1, 0, new dq2(nq2Var, b2), null), true)));
+                    arrayList7.add(bec.C(1, ol.E2(ol.O2(of6.M0(2131751851, null), -1, 0, new dq2(nq2Var, b2), null), true)));
                 } else {
-                    arrayList7.add(cec.C(1, pf6.M0(2131751850, null)));
+                    arrayList7.add(bec.C(1, of6.M0(2131751850, null)));
                 }
-                arrayList7.add(cec.j(2, nq2Var.B1));
-                arrayList7.add(cec.u(3, pf6.G(vq2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
+                arrayList7.add(bec.j(2, nq2Var.B1));
+                arrayList7.add(bec.u(3, of6.G(vq2Var2.l, "CommunityPendingRequestsSuggestedHeader", new Object[0])));
                 vq2Var2.c(arrayList7);
                 break;
         }

@@ -1,117 +1,47 @@
 // default package
 
-import android.content.Context;
+import android.animation.ValueAnimator;
 import android.view.View;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import java.util.HashSet;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class x5c extends e {
-    public v5c a;
-    public mc9 b;
-    public long c;
-    public ArrayList d;
-    public HashSet e;
+public final /* synthetic */ class x5c implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k6c b;
 
-    public final void Z(int i) {
-        uu7 uu7Var = getNotificationsController().h0;
-        uu7Var.getClass();
-        String p = fu7.p(this.c, i, true);
-        uu7Var.b().edit().remove("notify2_" + p).remove("custom_" + p).remove("notifyuntil_" + p).remove("content_preview_" + p).remove("silent_" + p).remove("stories_" + p).apply();
-        TL_account.updateNotifySettings updatenotifysettings = new TL_account.updateNotifySettings();
-        updatenotifysettings.settings = new TLRPC.TL_inputPeerNotifySettings();
-        TLRPC.TL_inputNotifyForumTopic tL_inputNotifyForumTopic = new TLRPC.TL_inputNotifyForumTopic();
-        tL_inputNotifyForumTopic.peer = getMessagesController().j1(this.c);
-        tL_inputNotifyForumTopic.top_msg_id = i;
-        updatenotifysettings.peer = tL_inputNotifyForumTopic;
-        getConnectionsManager().sendRequest(updatenotifysettings, new ng2((byte) 0));
+    public /* synthetic */ x5c(k6c k6cVar, byte b) {
+        this.a = b;
+        this.b = k6cVar;
     }
 
-    public final void a0() {
-        ArrayList arrayList;
-        ArrayList arrayList2 = this.d;
-        if (this.isPaused || this.a == null) {
-            arrayList = null;
-        } else {
-            arrayList = new ArrayList();
-            arrayList.addAll(arrayList2);
-        }
-        arrayList2.clear();
-        arrayList2.add(new w5c(1, null));
-        ArrayList l = getMessagesController().h4.l(-this.c);
-        int i = 0;
-        if (l != null) {
-            int i2 = 0;
-            while (i < l.size()) {
-                if (this.e.contains(Integer.valueOf(((TLRPC.TL_forumTopic) l.get(i)).id))) {
-                    arrayList2.add(new w5c(2, (TLRPC.TL_forumTopic) l.get(i)));
-                    i2 = 1;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        k6c k6cVar = this.b;
+        switch (b) {
+            case 0:
+                k6cVar.b(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                k6cVar.a0 = floatValue;
+                mub mubVar = k6cVar.S;
+                mubVar.setVisibility(floatValue > 0.0f ? 0 : 8);
+                mubVar.setAlpha(floatValue);
+                mubVar.setTranslationY((1.0f - floatValue) * (-ol.M(8.0f)));
+                k6cVar.b(floatValue);
+                int M = ol.M(100.0f) + ol.m + ((int) (ol.M(36.0f) * floatValue));
+                ((FrameLayout.LayoutParams) k6cVar.r.getLayoutParams()).topMargin = M;
+                View view = k6cVar.F;
+                if (view != null) {
+                    ((FrameLayout.LayoutParams) view.getLayoutParams()).topMargin = M;
                 }
-                i++;
-            }
-            i = i2;
+                k6cVar.h.requestLayout();
+                break;
+            default:
+                k6cVar.setProgress(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
         }
-        if (i != 0) {
-            arrayList2.add(new w5c(3, null));
-            arrayList2.add(new w5c(4, null));
-        }
-        arrayList2.add(new w5c(3, null));
-        v5c v5cVar = this.a;
-        if (v5cVar != null) {
-            v5cVar.E(arrayList, arrayList2);
-        }
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final View createView(Context context) {
-        setHasOwnBackground(true);
-        FrameLayout frameLayout = new FrameLayout(context);
-        this.fragmentView = frameLayout;
-        this.simpleActionBar.setBackButtonDrawable(new de0(false));
-        this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, (byte) 22));
-        this.simpleActionBar.setTitle(pf6.M0(2131747626, null));
-        mc9 mc9Var = new mc9(context, null);
-        this.b = mc9Var;
-        mc9Var.y1();
-        this.b.setSectionsDrawBackground(true);
-        yd3 yd3Var = new yd3();
-        yd3Var.C = false;
-        yd3Var.m = false;
-        this.b.setItemAnimator(yd3Var);
-        this.b.setLayoutManager(new v86());
-        mc9 mc9Var2 = this.b;
-        v5c v5cVar = new v5c(this);
-        this.a = v5cVar;
-        mc9Var2.setAdapter(v5cVar);
-        this.b.setOnItemClickListener(new u5c(this));
-        frameLayout.addView(this.b);
-        return this.fragmentView;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
-        return this.b;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean isSupportEdgeToEdge() {
-        return true;
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean onFragmentCreate() {
-        this.c = this.arguments.getLong("dialog_id");
-        a0();
-        return super.onFragmentCreate();
-    }
-
-    @Override // org.telegram.ui.ActionBar.e
-    public final boolean useSimpleActionBar() {
-        return true;
     }
 }

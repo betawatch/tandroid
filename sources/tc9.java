@@ -1,41 +1,21 @@
 // default package
 
-import android.database.Observable;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public abstract class tc9 {
+    public abstract void a();
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class tc9 extends Observable {
-    public final boolean a() {
-        return !((Observable) this).mObservers.isEmpty();
+    public void c(int i, int i2, Object obj) {
+        b(i, i2);
     }
 
-    public final void b() {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((uc9) ((Observable) this).mObservers.get(size)).a();
-        }
+    public abstract void d(int i, int i2);
+
+    public abstract void f(int i, int i2);
+
+    public void b(int i, int i2) {
     }
 
-    public final void c(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((uc9) ((Observable) this).mObservers.get(size)).e(i, i2);
-        }
-    }
-
-    public final void d(int i, int i2, Object obj) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((uc9) ((Observable) this).mObservers.get(size)).c(i, i2, obj);
-        }
-    }
-
-    public final void e(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((uc9) ((Observable) this).mObservers.get(size)).d(i, i2);
-        }
-    }
-
-    public final void f(int i, int i2) {
-        for (int size = ((Observable) this).mObservers.size() - 1; size >= 0; size--) {
-            ((uc9) ((Observable) this).mObservers.get(size)).f(i, i2);
-        }
+    public void e(int i, int i2) {
     }
 }

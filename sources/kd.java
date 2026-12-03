@@ -19,9 +19,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class kd extends LinearLayout implements ptb {
+public final class kd extends LinearLayout implements otb {
     public boolean a;
     public final tm b;
     public final Paint c;
@@ -142,7 +142,7 @@ public final class kd extends LinearLayout implements ptb {
         int i3;
         int measuredHeight;
         int i4;
-        l86 l86Var;
+        k86 k86Var;
         ViewGroup viewGroup;
         pd pdVar = this.d;
         byte b = pdVar.g0;
@@ -161,7 +161,7 @@ public final class kd extends LinearLayout implements ptb {
         }
         int paddingTop = (size2 - getPaddingTop()) - getPaddingBottom();
         int paddingLeft = (size - getPaddingLeft()) - getPaddingRight();
-        int f = op8.f(48.0f, paddingLeft, TLObject.FLAG_30);
+        int f = np8.f(48.0f, paddingLeft, TLObject.FLAG_30);
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30);
         ViewGroup viewGroup2 = pdVar.u0;
         if (viewGroup2 != null) {
@@ -174,7 +174,7 @@ public final class kd extends LinearLayout implements ptb {
                 }
                 View childAt = viewGroup.getChildAt(i6);
                 if (childAt instanceof TextView) {
-                    ((TextView) childAt).setMaxWidth(ol.M(op8.D(24.0f, paddingLeft, 2)));
+                    ((TextView) childAt).setMaxWidth(ol.M(np8.D(24.0f, paddingLeft, 2)));
                 }
                 i6++;
             }
@@ -184,9 +184,9 @@ public final class kd extends LinearLayout implements ptb {
         } else {
             i3 = paddingTop;
         }
-        lva lvaVar = pdVar.f;
-        if (lvaVar != null) {
-            lvaVar.measure(f, i2);
+        kva kvaVar = pdVar.f;
+        if (kvaVar != null) {
+            kvaVar.measure(f, i2);
         }
         FrameLayout frameLayout = pdVar.s;
         if (frameLayout != null) {
@@ -200,9 +200,9 @@ public final class kd extends LinearLayout implements ptb {
             LinearLayout.LayoutParams layoutParams3 = (LinearLayout.LayoutParams) pdVar.h.getLayoutParams();
             i3 -= (pdVar.h.getMeasuredHeight() + layoutParams3.bottomMargin) + layoutParams3.topMargin;
         }
-        o79 o79Var = pdVar.l0;
-        if (o79Var != null) {
-            o79Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(pdVar.b0), TLObject.FLAG_30));
+        n79 n79Var = pdVar.l0;
+        if (n79Var != null) {
+            n79Var.measure(View.MeasureSpec.makeMeasureSpec(paddingLeft, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(pdVar.b0), TLObject.FLAG_30));
             i3 -= pdVar.l0.getMeasuredHeight();
         }
         View view = pdVar.W;
@@ -255,9 +255,9 @@ public final class kd extends LinearLayout implements ptb {
                         i4 = layoutParams6.topMargin;
                     }
                 }
-                l86Var = pdVar.v0;
-                if (l86Var != null) {
-                    l86Var.measure(f, View.MeasureSpec.makeMeasureSpec(ol.M(4.0f), TLObject.FLAG_30));
+                k86Var = pdVar.v0;
+                if (k86Var != null) {
+                    k86Var.measure(f, View.MeasureSpec.makeMeasureSpec(ol.M(4.0f), TLObject.FLAG_30));
                     LinearLayout.LayoutParams layoutParams7 = (LinearLayout.LayoutParams) pdVar.v0.getLayoutParams();
                     int measuredHeight2 = i3 - ((pdVar.v0.getMeasuredHeight() + layoutParams7.bottomMargin) + layoutParams7.topMargin);
                     pdVar.w0.measure(f, View.MeasureSpec.makeMeasureSpec(measuredHeight2, TLObject.FLAG_31));
@@ -266,8 +266,8 @@ public final class kd extends LinearLayout implements ptb {
                 }
             }
             i3 -= measuredHeight + i4;
-            l86Var = pdVar.v0;
-            if (l86Var != null) {
+            k86Var = pdVar.v0;
+            if (k86Var != null) {
             }
         }
         setMeasuredDimension(size, (getPaddingBottom() + (getPaddingTop() + (paddingTop - i3))) - (pdVar.X ? ol.M(8.0f) : 0));
@@ -296,7 +296,7 @@ public final class kd extends LinearLayout implements ptb {
         super.requestLayout();
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         int e;
         int e2;
@@ -312,47 +312,47 @@ public final class kd extends LinearLayout implements ptb {
                 }
                 FrameLayout frameLayout = pdVar.r;
                 if (frameLayout != null && (frameLayout.getBackground() instanceof ShapeDrawable)) {
-                    xtb.A1(pdVar.V0, pdVar.r.getBackground());
+                    wtb.A1(pdVar.V0, pdVar.r.getBackground());
                 }
                 kd kdVar = pdVar.b1;
                 if (kdVar != null) {
                     kdVar.invalidate();
                 }
             }
-            l86 l86Var = pdVar.v0;
-            if (l86Var != null) {
-                l86Var.setProgressColor(pdVar.e(xtb.F5));
-                pdVar.v0.setBackColor(pdVar.e(xtb.G5));
+            k86 k86Var = pdVar.v0;
+            if (k86Var != null) {
+                k86Var.setProgressColor(pdVar.e(wtb.F5));
+                pdVar.v0.setBackColor(pdVar.e(wtb.G5));
                 pdVar.v0.invalidate();
             }
-            if (pdVar.w != null && (e = pdVar.e(xtb.A5)) != pdVar.e1) {
+            if (pdVar.w != null && (e = pdVar.e(wtb.A5)) != pdVar.e1) {
                 pdVar.e1 = e;
                 ol.v3(pdVar.w, e);
             }
             if (pdVar.h1) {
                 return;
             }
-            lva lvaVar = pdVar.f;
-            if (lvaVar != null && lvaVar.getCurrentTextColor() == pdVar.f1) {
-                lva lvaVar2 = pdVar.f;
-                int e3 = pdVar.e(xtb.j5);
+            kva kvaVar = pdVar.f;
+            if (kvaVar != null && kvaVar.getCurrentTextColor() == pdVar.f1) {
+                kva kvaVar2 = pdVar.f;
+                int e3 = pdVar.e(wtb.j5);
                 pdVar.f1 = e3;
-                lvaVar2.setTextColor(e3);
+                kvaVar2.setTextColor(e3);
             }
             xw3 xw3Var = pdVar.n;
             if (xw3Var == null || xw3Var.getCurrentTextColor() != pdVar.g1) {
                 return;
             }
             xw3 xw3Var2 = pdVar.n;
-            int e4 = pdVar.e(pdVar.X ? xtb.y6 : xtb.j5);
+            int e4 = pdVar.e(pdVar.X ? wtb.y6 : wtb.j5);
             pdVar.g1 = e4;
             xw3Var2.setTextColor(e4);
         } catch (Exception e5) {
-            ve4.g(e5, true);
+            ue4.g(e5, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

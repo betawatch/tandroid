@@ -1,40 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class c7f {
-    public static final Object a(long j, av4 av4Var, wy2 wy2Var) {
-        Object or2Var;
-        Object C;
-        if (j <= 0) {
-            throw new kyb("Timed out immediately", null);
+    public static boolean a(String str) {
+        if (str == null || str.length() == 0) {
+            return false;
         }
-        lyb lybVar = new lyb(j, wy2Var);
-        dxe.c(lybVar, true, new gr3(zoe.b(lybVar.e.getContext()).a(lybVar.f, lybVar, lybVar.d)));
-        try {
-            rdc.a(2, av4Var);
-            or2Var = av4Var.invoke(lybVar, lybVar);
-        } catch (Throwable th) {
-            or2Var = new or2(th, false);
-        }
-        Object obj = sz2.a;
-        if (or2Var == obj || (C = lybVar.C(or2Var)) == wld.b) {
-            return obj;
-        }
-        if (C instanceof or2) {
-            Throwable th2 = ((or2) C).a;
-            if (!(th2 instanceof kyb)) {
-                throw th2;
+        int length = str.length();
+        for (int i = 0; i < length; i++) {
+            char charAt = str.charAt(i);
+            if (charAt != '\t' && charAt != ' ' && charAt != '\"' && charAt != ',' && charAt != '/' && charAt != '{' && charAt != '}' && charAt != '(' && charAt != ')') {
+                switch (charAt) {
+                    case ds7.u0 /* 58 */:
+                    case ds7.v0 /* 59 */:
+                    case ds7.w0 /* 60 */:
+                    case ds7.x0 /* 61 */:
+                    case ds7.y0 /* 62 */:
+                    case ds7.z0 /* 63 */:
+                    case '@':
+                        break;
+                    default:
+                        switch (charAt) {
+                            case ds7.b1 /* 91 */:
+                            case ds7.c1 /* 92 */:
+                            case ds7.d1 /* 93 */:
+                                break;
+                            default:
+                        }
+                }
             }
-            if (((kyb) th2).a != lybVar) {
-                throw th2;
-            }
-            if (or2Var instanceof or2) {
-                throw ((or2) or2Var).a;
-            }
-        } else {
-            or2Var = wld.a(C);
+            return false;
         }
-        return or2Var;
+        return true;
     }
 }

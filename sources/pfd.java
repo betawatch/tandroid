@@ -1,56 +1,49 @@
 // default package
 
-import android.os.Parcel;
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
-import com.google.android.gms.common.api.Status;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class pfd extends hh0 {
-    public final /* synthetic */ byte q;
+public final class pfd extends nfd {
+    public static final pfd w = new pfd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient boolean s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public pfd(gdd gddVar, byte b) {
-        super(m50.a, gddVar);
-        this.q = b;
+    /* JADX WARN: Multi-variable type inference failed */
+    public pfd(int i, Object[] objArr) {
+        super((byte) 1);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult, ih0
-    public final /* bridge */ /* synthetic */ void a(tj9 tj9Var) {
-        a(tj9Var);
+    @Override // java.util.List
+    public final Object get(int i) {
+        maf.a(i, this.s ? 1 : 0);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
     }
 
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final /* bridge */ /* synthetic */ tj9 d(Status status) {
-        byte b = this.q;
-        return status;
+    @Override // nfd, sad
+    public final int l(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        boolean z = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, z ? 1 : 0);
+        return z ? 1 : 0;
     }
 
-    @Override // hh0
-    public final void n(n35 n35Var) {
-        switch (this.q) {
-            case 0:
-                jfd jfdVar = (jfd) n35Var;
-                tfd tfdVar = (tfd) jfdVar.k();
-                mfd mfdVar = new mfd(this, (byte) 0);
-                GoogleSignInOptions googleSignInOptions = jfdVar.F;
-                Parcel e = tfdVar.e();
-                int i = gfd.a;
-                e.writeStrongBinder(mfdVar);
-                gfd.c(e, googleSignInOptions);
-                tfdVar.f(e, es7.m1);
-                break;
-            default:
-                jfd jfdVar2 = (jfd) n35Var;
-                tfd tfdVar2 = (tfd) jfdVar2.k();
-                mfd mfdVar2 = new mfd(this, (byte) 1);
-                GoogleSignInOptions googleSignInOptions2 = jfdVar2.F;
-                Parcel e2 = tfdVar2.e();
-                int i2 = gfd.a;
-                e2.writeStrongBinder(mfdVar2);
-                gfd.c(e2, googleSignInOptions2);
-                tfdVar2.f(e2, es7.n1);
-                break;
-        }
+    @Override // sad
+    public final int m() {
+        return this.s ? 1 : 0;
+    }
+
+    @Override // sad
+    public final Object[] o() {
+        return this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s ? 1 : 0;
     }
 }

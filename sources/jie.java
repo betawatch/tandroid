@@ -1,39 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jie extends uie {
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public jie(String str, String str2) {
-        super(new xhe(str, r3), (Character) '=');
-        char[] charArray = str2.toCharArray();
-        if (charArray.length == 64) {
-            return;
-        }
-        zf8.d();
-        throw null;
-    }
+public final class jie implements wv7 {
+    public static final jie a = new jie();
+    public static final kd4 b = new kd4("appId", z00.n(ttb.o(sjd.class, new lid(1))));
+    public static final kd4 c = new kd4("appVersion", z00.n(ttb.o(sjd.class, new lid(2))));
+    public static final kd4 d = new kd4("firebaseProjectId", z00.n(ttb.o(sjd.class, new lid(3))));
+    public static final kd4 e = new kd4("mlSdkVersion", z00.n(ttb.o(sjd.class, new lid(4))));
+    public static final kd4 f = new kd4("tfliteSchemaVersion", z00.n(ttb.o(sjd.class, new lid(5))));
+    public static final kd4 g = new kd4("gcmSenderId", z00.n(ttb.o(sjd.class, new lid(6))));
+    public static final kd4 h = new kd4("apiKey", z00.n(ttb.o(sjd.class, new lid(7))));
+    public static final kd4 i = new kd4("languages", z00.n(ttb.o(sjd.class, new lid(8))));
+    public static final kd4 j = new kd4("mlSdkInstanceId", z00.n(ttb.o(sjd.class, new lid(9))));
+    public static final kd4 k = new kd4("isClearcutClient", z00.n(ttb.o(sjd.class, new lid(10))));
+    public static final kd4 l = new kd4("isStandaloneMlkit", z00.n(ttb.o(sjd.class, new lid(11))));
+    public static final kd4 m = new kd4("isJsonLogging", z00.n(ttb.o(sjd.class, new lid(12))));
+    public static final kd4 n = new kd4("buildLevel", z00.n(ttb.o(sjd.class, new lid(13))));
+    public static final kd4 o = new kd4("optionalModuleVersion", z00.n(ttb.o(sjd.class, new lid(14))));
 
-    @Override // uie
-    public final void a(StringBuilder sb, byte[] bArr, int i) {
-        int i2 = 0;
-        ybf.b(0, i, bArr.length);
-        for (int i3 = i; i3 >= 3; i3 -= 3) {
-            int i4 = ((bArr[i2] & 255) << 16) | ((bArr[i2 + 1] & 255) << 8) | (bArr[i2 + 2] & 255);
-            xhe xheVar = this.a;
-            char[] cArr = xheVar.b;
-            char[] cArr2 = xheVar.b;
-            sb.append(cArr[i4 >>> 18]);
-            sb.append(cArr2[(i4 >>> 12) & 63]);
-            sb.append(cArr2[(i4 >>> 6) & 63]);
-            sb.append(cArr2[i4 & 63]);
-            i2 += 3;
-        }
-        if (i2 < i) {
-            b(i2, i - i2, sb, bArr);
-        }
+    @Override // o54
+    public final void a(Object obj, Object obj2) {
+        i4f i4fVar = (i4f) obj;
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, i4fVar.a);
+        xv7Var.a(c, i4fVar.b);
+        xv7Var.a(d, null);
+        xv7Var.a(e, i4fVar.c);
+        xv7Var.a(f, i4fVar.d);
+        xv7Var.a(g, null);
+        xv7Var.a(h, null);
+        xv7Var.a(i, i4fVar.e);
+        xv7Var.a(j, i4fVar.f);
+        xv7Var.a(k, i4fVar.g);
+        xv7Var.a(l, i4fVar.h);
+        xv7Var.a(m, i4fVar.i);
+        xv7Var.a(n, i4fVar.j);
+        xv7Var.a(o, i4fVar.k);
     }
 }

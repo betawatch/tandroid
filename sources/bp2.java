@@ -5,9 +5,9 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_communities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bp2 implements jic {
+public final /* synthetic */ class bp2 implements iic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gp2 b;
 
@@ -16,7 +16,7 @@ public final /* synthetic */ class bp2 implements jic {
         this.b = gp2Var;
     }
 
-    @Override // jic
+    @Override // iic
     public final void a(Object obj, Object obj2) {
         String M0;
         byte b = this.a;
@@ -24,14 +24,14 @@ public final /* synthetic */ class bp2 implements jic {
         switch (b) {
             case 0:
                 ArrayList arrayList = (ArrayList) obj;
-                arrayList.add(cec.l(0, gp2Var.h));
-                cec c = cec.c(1, R.drawable.msg_groups_create, pf6.M0(2131751896, null));
+                arrayList.add(bec.l(0, gp2Var.h));
+                bec c = bec.c(1, R.drawable.msg_groups_create, of6.M0(2131751896, null));
                 c.r = true;
                 arrayList.add(c);
-                arrayList.add(cec.F(2, ol.M(14.0f)));
+                arrayList.add(bec.F(2, ol.M(14.0f)));
                 ArrayList arrayList2 = gp2Var.n;
                 if (arrayList2 != null && !arrayList2.isEmpty()) {
-                    arrayList.add(cec.u(3, pf6.M0(2131751926, null)));
+                    arrayList.add(bec.u(3, of6.M0(2131751926, null)));
                     ArrayList arrayList3 = gp2Var.n;
                     int size = arrayList3.size();
                     int i = 0;
@@ -40,14 +40,14 @@ public final /* synthetic */ class bp2 implements jic {
                         i++;
                         TLRPC.Chat chat = (TLRPC.Chat) obj3;
                         TLRPC.ChatFull N0 = gp2Var.getMessagesController().N0(chat.id);
-                        cec x = cec.x(chat);
+                        bec x = bec.x(chat);
                         long j = chat.id;
                         x.d = (int) (j ^ (j >>> 32));
                         if (N0 != null) {
                             ArrayList<TL_communities.CommunityPeer> arrayList4 = N0.linked_peers;
-                            M0 = pf6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
+                            M0 = of6.G(arrayList4 != null ? arrayList4.size() : 0, "Chats", new Object[0]);
                         } else {
-                            M0 = pf6.M0(2131748522, null);
+                            M0 = of6.M0(2131748522, null);
                         }
                         x.n = M0;
                         arrayList.add(x);

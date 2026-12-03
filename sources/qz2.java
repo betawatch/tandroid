@@ -10,22 +10,22 @@ import java.util.concurrent.atomic.AtomicLongFieldUpdater;
 import java.util.concurrent.atomic.AtomicReferenceArray;
 import java.util.concurrent.locks.LockSupport;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class qz2 implements Executor, Closeable {
     public static final /* synthetic */ AtomicLongFieldUpdater n = AtomicLongFieldUpdater.newUpdater(qz2.class, "parkedWorkersStack$volatile");
     public static final /* synthetic */ AtomicLongFieldUpdater r = AtomicLongFieldUpdater.newUpdater(qz2.class, "controlState$volatile");
     public static final /* synthetic */ AtomicIntegerFieldUpdater s = AtomicIntegerFieldUpdater.newUpdater(qz2.class, "_isTerminated$volatile");
-    public static final iu5 w = new iu5("NOT_IN_STACK");
+    public static final hu5 w = new hu5("NOT_IN_STACK");
     private volatile /* synthetic */ int _isTerminated$volatile;
     public final int a;
     public final int b;
     public final long c;
     private volatile /* synthetic */ long controlState$volatile;
     public final String d;
-    public final m35 e;
-    public final m35 f;
-    public final bj9 h;
+    public final l35 e;
+    public final l35 f;
+    public final aj9 h;
     private volatile /* synthetic */ long parkedWorkersStack$volatile;
 
     public qz2(int i, long j, String str, int i2) {
@@ -34,24 +34,24 @@ public final class qz2 implements Executor, Closeable {
         this.c = j;
         this.d = str;
         if (i < 1) {
-            cqa.h(jg4.n(i, "Core pool size ", " should be at least 1"));
+            bqa.h(ig4.n(i, "Core pool size ", " should be at least 1"));
             throw null;
         }
         if (i2 < i) {
-            cqa.h(z00.h(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
+            bqa.h(z00.h(i2, i, "Max pool size ", " should be greater than or equals to core pool size "));
             throw null;
         }
         if (i2 > 2097150) {
-            cqa.h(jg4.n(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
+            bqa.h(ig4.n(i2, "Max pool size ", " should not exceed maximal supported number of threads 2097150"));
             throw null;
         }
         if (j <= 0) {
-            cqa.h(op8.n(j, "Idle worker keep alive time ", " must be positive"));
+            bqa.h(np8.n(j, "Idle worker keep alive time ", " must be positive"));
             throw null;
         }
-        this.e = new m35();
-        this.f = new m35();
-        this.h = new bj9((i + 1) << 1);
+        this.e = new l35();
+        this.f = new l35();
+        this.h = new aj9((i + 1) << 1);
         this.controlState$volatile = i << 42;
         this._isTerminated$volatile = 0;
     }
@@ -90,18 +90,18 @@ public final class qz2 implements Executor, Closeable {
     }
 
     public final void b(Runnable runnable, boolean z) {
-        spb vpbVar;
+        rpb upbVar;
         pz2 pz2Var;
-        wpb.f.getClass();
+        vpb.f.getClass();
         long nanoTime = System.nanoTime();
-        if (runnable instanceof spb) {
-            vpbVar = (spb) runnable;
-            vpbVar.a = nanoTime;
-            vpbVar.b = z;
+        if (runnable instanceof rpb) {
+            upbVar = (rpb) runnable;
+            upbVar.a = nanoTime;
+            upbVar.b = z;
         } else {
-            vpbVar = new vpb(nanoTime, z, runnable);
+            upbVar = new upb(nanoTime, z, runnable);
         }
-        boolean z2 = vpbVar.b;
+        boolean z2 = upbVar.b;
         AtomicLongFieldUpdater atomicLongFieldUpdater = r;
         long addAndGet = z2 ? atomicLongFieldUpdater.addAndGet(this, 2097152L) : 0L;
         Thread currentThread = Thread.currentThread();
@@ -109,29 +109,29 @@ public final class qz2 implements Executor, Closeable {
         if (oz2Var == null || oz2Var.n != this) {
             oz2Var = null;
         }
-        if (oz2Var != null && (pz2Var = oz2Var.c) != pz2.e && (vpbVar.b || pz2Var != pz2.b)) {
+        if (oz2Var != null && (pz2Var = oz2Var.c) != pz2.e && (upbVar.b || pz2Var != pz2.b)) {
             oz2Var.h = true;
-            y9d y9dVar = oz2Var.a;
-            y9dVar.getClass();
-            vpbVar = (spb) qx.a(y9d.f, y9dVar, vpbVar);
-            if (vpbVar != null) {
-                AtomicReferenceArray atomicReferenceArray = y9dVar.a;
-                if (y9dVar.a() != 127) {
-                    if (vpbVar.b) {
-                        y9d.c.incrementAndGet(y9dVar);
+            x9d x9dVar = oz2Var.a;
+            x9dVar.getClass();
+            upbVar = (rpb) qx.a(x9d.f, x9dVar, upbVar);
+            if (upbVar != null) {
+                AtomicReferenceArray atomicReferenceArray = x9dVar.a;
+                if (x9dVar.a() != 127) {
+                    if (upbVar.b) {
+                        x9d.c.incrementAndGet(x9dVar);
                     }
-                    int intVolatile = qx.a.getIntVolatile(y9dVar, y9d.g) & es7.K1;
+                    int intVolatile = qx.a.getIntVolatile(x9dVar, x9d.g) & ds7.K1;
                     while (atomicReferenceArray.get(intVolatile) != null) {
                         Thread.yield();
                     }
-                    atomicReferenceArray.lazySet(intVolatile, vpbVar);
-                    y9d.b.incrementAndGet(y9dVar);
+                    atomicReferenceArray.lazySet(intVolatile, upbVar);
+                    x9d.b.incrementAndGet(x9dVar);
                 }
             }
-            vpbVar = null;
+            upbVar = null;
         }
-        if (vpbVar != null) {
-            if (!(vpbVar.b ? this.f.a(vpbVar) : this.e.a(vpbVar))) {
+        if (upbVar != null) {
+            if (!(upbVar.b ? this.f.a(upbVar) : this.e.a(upbVar))) {
                 throw new RejectedExecutionException(z00.k(new StringBuilder(), this.d, " was terminated"));
             }
         }
@@ -200,7 +200,7 @@ public final class qz2 implements Executor, Closeable {
     */
     public final void close() {
         int i;
-        spb spbVar;
+        rpb rpbVar;
         if (s.compareAndSet(this, 0, 1)) {
             Thread currentThread = Thread.currentThread();
             oz2 oz2Var = currentThread instanceof oz2 ? (oz2) currentThread : null;
@@ -221,19 +221,19 @@ public final class qz2 implements Executor, Closeable {
                             LockSupport.unpark(oz2Var2);
                             oz2Var2.join(10000L);
                         }
-                        y9d y9dVar = oz2Var2.a;
-                        m35 m35Var = this.f;
-                        y9dVar.getClass();
-                        spb spbVar2 = (spb) qx.a(y9d.f, y9dVar, null);
-                        if (spbVar2 != null) {
-                            m35Var.a(spbVar2);
+                        x9d x9dVar = oz2Var2.a;
+                        l35 l35Var = this.f;
+                        x9dVar.getClass();
+                        rpb rpbVar2 = (rpb) qx.a(x9d.f, x9dVar, null);
+                        if (rpbVar2 != null) {
+                            l35Var.a(rpbVar2);
                         }
                         while (true) {
-                            spb b2 = y9dVar.b();
+                            rpb b2 = x9dVar.b();
                             if (b2 == null) {
                                 break;
                             } else {
-                                m35Var.a(b2);
+                                l35Var.a(b2);
                             }
                         }
                     }
@@ -248,14 +248,14 @@ public final class qz2 implements Executor, Closeable {
             this.e.b();
             while (true) {
                 if (oz2Var != null) {
-                    spbVar = oz2Var.a(true);
+                    rpbVar = oz2Var.a(true);
                 }
-                spbVar = (spb) this.e.d();
-                if (spbVar == null && (spbVar = (spb) this.f.d()) == null) {
+                rpbVar = (rpb) this.e.d();
+                if (rpbVar == null && (rpbVar = (rpb) this.f.d()) == null) {
                     break;
                 }
                 try {
-                    spbVar.run();
+                    rpbVar.run();
                 } catch (Throwable th) {
                     Thread currentThread2 = Thread.currentThread();
                     currentThread2.getUncaughtExceptionHandler().uncaughtException(currentThread2, th);
@@ -289,7 +289,7 @@ public final class qz2 implements Executor, Closeable {
 
     public final boolean e() {
         qz2 qz2Var;
-        iu5 iu5Var;
+        hu5 hu5Var;
         int i;
         while (true) {
             AtomicLongFieldUpdater atomicLongFieldUpdater = n;
@@ -302,8 +302,8 @@ public final class qz2 implements Executor, Closeable {
                 long j2 = (2097152 + j) & (-2097152);
                 Object c = oz2Var.c();
                 while (true) {
-                    iu5Var = w;
-                    if (c == iu5Var) {
+                    hu5Var = w;
+                    if (c == hu5Var) {
                         i = -1;
                         break;
                     }
@@ -325,7 +325,7 @@ public final class qz2 implements Executor, Closeable {
                     boolean compareAndSet = atomicLongFieldUpdater.compareAndSet(qz2Var2, j, j2 | i);
                     qz2Var = qz2Var2;
                     if (compareAndSet) {
-                        oz2Var.g(iu5Var);
+                        oz2Var.g(hu5Var);
                     }
                     this = qz2Var;
                 } else {
@@ -350,20 +350,20 @@ public final class qz2 implements Executor, Closeable {
 
     public final String toString() {
         ArrayList arrayList = new ArrayList();
-        bj9 bj9Var = this.h;
-        int a = bj9Var.a();
+        aj9 aj9Var = this.h;
+        int a = aj9Var.a();
         int i = 0;
         int i2 = 0;
         int i3 = 0;
         int i4 = 0;
         int i5 = 0;
         for (int i6 = 1; i6 < a; i6++) {
-            oz2 oz2Var = (oz2) bj9Var.b(i6);
+            oz2 oz2Var = (oz2) aj9Var.b(i6);
             if (oz2Var != null) {
-                y9d y9dVar = oz2Var.a;
-                y9dVar.getClass();
-                Object objectVolatile = qx.a.getObjectVolatile(y9dVar, y9d.f);
-                int a2 = y9dVar.a();
+                x9d x9dVar = oz2Var.a;
+                x9dVar.getClass();
+                Object objectVolatile = qx.a.getObjectVolatile(x9dVar, x9d.f);
+                int a2 = x9dVar.a();
                 if (objectVolatile != null) {
                     a2++;
                 }

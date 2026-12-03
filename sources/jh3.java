@@ -7,7 +7,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class jh3 {
     public long a;
@@ -34,7 +34,7 @@ public final class jh3 {
 
     /* JADX WARN: Code restructure failed: missing block: B:50:0x010c, code lost:
     
-        if (zg7.s1(r2).h4.e(-r1.I0) != false) goto L58;
+        if (yg7.s1(r2).h4.e(-r1.I0) != false) goto L58;
      */
     /* JADX WARN: Code restructure failed: missing block: B:60:0x014b, code lost:
     
@@ -79,7 +79,7 @@ public final class jh3 {
         int topicId4;
         mh3 mh3Var = this.q;
         int i2 = mh3Var.G0;
-        TLRPC.Dialog dialog = (TLRPC.Dialog) zg7.s1(i2).R.f(mh3Var.I0);
+        TLRPC.Dialog dialog = (TLRPC.Dialog) yg7.s1(i2).R.f(mh3Var.I0);
         if (dialog == null) {
             if (mh3Var.k1 == 3) {
                 long j2 = this.a;
@@ -91,12 +91,12 @@ public final class jh3 {
             }
             return false;
         }
-        t87 t87Var = mh3Var.g1;
-        int hashCode = t87Var == null ? 0 : mh3Var.g1.hashCode() + t87Var.e1();
+        s87 s87Var = mh3Var.g1;
+        int hashCode = s87Var == null ? 0 : mh3Var.g1.hashCode() + s87Var.e1();
         long j4 = dialog.read_inbox_max_id + (dialog.read_outbox_max_id << 8) + ((dialog.unread_count + (dialog.unread_mark ? -1 : 0)) << 16) + (dialog.unread_reactions_count > 0 ? 262144 : 0) + (dialog.unread_mentions_count > 0 ? TLObject.FLAG_19 : 0) + (dialog.unread_poll_votes_count > 0 ? TLObject.FLAG_21 : 0);
         if (mh3Var.Z()) {
-            zg7.s1(i2).h4.h(-mh3Var.I0);
-            int[] iArr = q4c.w;
+            yg7.s1(i2).h4.h(-mh3Var.I0);
+            int[] iArr = p4c.w;
             if (iArr[2] > 0) {
                 j4 |= 1048576;
             }
@@ -105,17 +105,17 @@ public final class jh3 {
             }
         }
         if (!mh3Var.Z() && (mh3Var.O0 || mh3Var.Q)) {
-            zg7 s1 = zg7.s1(i2);
+            yg7 s1 = yg7.s1(i2);
             long j5 = mh3Var.I0;
             topicId3 = mh3Var.getTopicId();
             if (!TextUtils.isEmpty(s1.C1(j5, topicId3, true))) {
-                zg7 s12 = zg7.s1(i2);
+                yg7 s12 = yg7.s1(i2);
                 long j6 = mh3Var.I0;
                 topicId4 = mh3Var.getTopicId();
                 num = s12.D1(j6, topicId4);
                 int measuredWidth = mh3Var.getMeasuredWidth() + (mh3Var.getMeasuredHeight() << 16);
                 if (mh3Var.Z()) {
-                    ArrayList l = zg7.s1(i2).h4.l(-mh3Var.I0);
+                    ArrayList l = yg7.s1(i2).h4.l(-mh3Var.I0);
                     i = l == null ? -1 : l.size();
                     if (i == -1) {
                     }
@@ -123,14 +123,14 @@ public final class jh3 {
                         j = j4;
                         z = false;
                         if (mh3Var.O0) {
-                            z2 = hw6.d0(i2).U(mh3Var.I0, 0L) != null;
-                            T = !z2 ? hw6.d0(i2).T(mh3Var.I0, 0L) : null;
+                            z2 = gw6.d0(i2).U(mh3Var.I0, 0L) != null;
+                            T = !z2 ? gw6.d0(i2).T(mh3Var.I0, 0L) : null;
                             if (T == null) {
                             }
                             TLRPC.Chat chat = mh3Var.h2;
                             if (chat == null) {
                             }
-                            A = zg7.s1(i2).j4.A(mh3Var.I0);
+                            A = yg7.s1(i2).j4.A(mh3Var.I0);
                             if (this.h != measuredWidth) {
                             }
                             if (this.a != mh3Var.I0) {
@@ -157,7 +157,7 @@ public final class jh3 {
                         TLRPC.Chat chat2 = mh3Var.h2;
                         if (chat2 == null) {
                         }
-                        A = zg7.s1(i2).j4.A(mh3Var.I0);
+                        A = yg7.s1(i2).j4.A(mh3Var.I0);
                         if (this.h != measuredWidth) {
                         }
                         if (this.a != mh3Var.I0) {
@@ -177,7 +177,7 @@ public final class jh3 {
                         this.c = A;
                         return true;
                     }
-                    hw6 d0 = hw6.d0(i2);
+                    gw6 d0 = gw6.d0(i2);
                     long j7 = mh3Var.I0;
                     topicId = mh3Var.getTopicId();
                     z = false;
@@ -186,7 +186,7 @@ public final class jh3 {
                         j = j4;
                         T = null;
                     } else {
-                        hw6 d02 = hw6.d0(i2);
+                        gw6 d02 = gw6.d0(i2);
                         long j8 = mh3Var.I0;
                         topicId2 = mh3Var.getTopicId();
                         j = j4;
@@ -203,7 +203,7 @@ public final class jh3 {
                     }
                     TLRPC.Chat chat22 = mh3Var.h2;
                     z3 = (chat22 == null && chat22.call_active && chat22.call_not_empty) ? true : z;
-                    A = zg7.s1(i2).j4.A(mh3Var.I0);
+                    A = yg7.s1(i2).j4.A(mh3Var.I0);
                     if (this.h != measuredWidth && this.b == hashCode && this.c == A && this.a == mh3Var.I0 && this.d == dialog.isFolder && this.e == j && Objects.equals(this.g, num) && this.i == i && r5 == this.f && this.j == mh3Var.B3 && this.k == z3 && mh3Var.l2 == z2) {
                         return z;
                     }

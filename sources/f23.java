@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f23 extends mv4 implements ku4 {
+public final /* synthetic */ class f23 extends lv4 implements ju4 {
     public final /* synthetic */ byte a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -11,10 +11,10 @@ public final /* synthetic */ class f23 extends mv4 implements ku4 {
         this.a = b;
     }
 
-    @Override // ku4
+    @Override // ju4
     public final Object invoke() {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
                 ((g23) this.receiver).getClass();
@@ -30,12 +30,12 @@ public final /* synthetic */ class f23 extends mv4 implements ku4 {
                 ((g23) this.receiver).getClass();
                 break;
             case 3:
-                ((tw7) this.receiver).c();
+                ((sw7) this.receiver).c();
                 break;
             default:
-                ((tw7) this.receiver).c();
+                ((sw7) this.receiver).c();
                 break;
         }
-        return gfcVar;
+        return ffcVar;
     }
 }

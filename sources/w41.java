@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.tl.TL_account;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class w41 {
     public static volatile w41[] g = new w41[4];
@@ -49,10 +49,10 @@ public final class w41 {
         c(null);
     }
 
-    public final void c(qic qicVar) {
+    public final void c(pic picVar) {
         boolean z;
-        if (qicVar != null) {
-            this.d.add(qicVar);
+        if (picVar != null) {
+            this.d.add(picVar);
         }
         if (this.e) {
             return;
@@ -71,11 +71,11 @@ public final class w41 {
             ArrayList arrayList = this.d;
             if (i >= arrayList.size()) {
                 arrayList.clear();
-                es7.f(this.a).k(es7.b4, new Object[0]);
+                ds7.f(this.a).k(ds7.b4, new Object[0]);
                 return;
             } else {
                 if (arrayList.get(i) != null) {
-                    ((qic) arrayList.get(i)).a(this.c);
+                    ((pic) arrayList.get(i)).a(this.c);
                 }
                 i++;
             }

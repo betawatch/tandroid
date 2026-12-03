@@ -1,60 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.drawable.Drawable;
-import android.view.View;
+import android.app.Activity;
+import android.view.Menu;
+import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class lz4 extends psa {
-    public final /* synthetic */ qz4 q0;
+public final class lz4 extends ChatActivityEnterView {
+    public final /* synthetic */ pz4 Z7;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public lz4(qz4 qz4Var, Context context) {
-        super(context, null);
-        this.q0 = qz4Var;
+    public lz4(pz4 pz4Var, Activity activity, kz4 kz4Var) {
+        super(activity, kz4Var, null, false, null);
+        this.Z7 = pz4Var;
     }
 
-    @Override // psa
-    public final boolean P() {
-        return false;
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void F0(Menu menu) {
+        bw1.E6(menu, null, false, false, false, false);
     }
 
-    @Override // psa
-    public final boolean Q() {
-        return false;
-    }
-
-    @Override // psa
-    public final void U(Drawable drawable) {
-        qz4 qz4Var = this.q0;
-        qz4Var.j1.a = qz4Var.i1.c(drawable);
-    }
-
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (view != this.M) {
-            return super.drawChild(canvas, view, j);
-        }
-        qz4 qz4Var = this.q0;
-        w25 w25Var = qz4Var.j1.a;
-        if (w25Var instanceof x25) {
-            ((x25) w25Var).b(getWidth(), getHeight());
-        }
-        qz4Var.j1.e(0.0f, 0.0f, getWidth(), getHeight(), canvas);
-        return false;
-    }
-
-    @Override // psa
-    public final Drawable getNewDrawable() {
-        Drawable drawable = this.q0.t1;
-        return drawable != null ? drawable : super.getNewDrawable();
-    }
-
-    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.q0.y0();
+    @Override // org.telegram.ui.Components.ChatActivityEnterView
+    public final void f1(float f) {
+        pz4 pz4Var = this.Z7;
+        pz4Var.l1.setInputBubbleHeight(f);
+        pz4Var.y0();
     }
 }

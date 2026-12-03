@@ -1,37 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.util.Log;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ibd {
-    public final byte a;
-    public final long b;
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public ibd(int i, long j) {
-        this.a = i;
-        this.b = j;
-    }
-
-    public final boolean equals(Object obj) {
-        if (obj == this) {
-            return true;
+    static {
+        String[] strArr = {"TestSessionManager"};
+        if (strArr.length != 0) {
+            StringBuilder sb = new StringBuilder();
+            sb.append('[');
+            for (String str : strArr) {
+                if (sb.length() > 1) {
+                    sb.append(",");
+                }
+                sb.append(str);
+            }
+            sb.append("] ");
         }
-        if (!(obj instanceof ibd)) {
-            return false;
+        for (int i = 2; i <= 7 && !Log.isLoggable("fpnvsdk", i); i++) {
         }
-        ibd ibdVar = (ibd) obj;
-        return this.a == ibdVar.a && this.b == ibdVar.b;
-    }
-
-    public final int hashCode() {
-        long j = this.b;
-        return ((this.a ^ 1000003) * 1000003) ^ ((int) ((j >>> 32) ^ j));
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("EventRecord{eventType=");
-        sb.append((int) this.a);
-        sb.append(", eventTimestamp=");
-        return ny6.p(sb, this.b, "}");
     }
 }

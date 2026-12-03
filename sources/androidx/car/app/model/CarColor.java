@@ -2,7 +2,7 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class CarColor {
     public static final int TYPE_BLUE = 6;
@@ -94,7 +94,7 @@ public final class CarColor {
         sb.append(", color: ");
         sb.append(this.mColor);
         sb.append(", dark: ");
-        return dn9.l(sb, this.mColorDark, "]");
+        return cn9.l(sb, this.mColorDark, "]");
     }
 
     private CarColor(int i, int i2, int i3) {

@@ -5,7 +5,7 @@ import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class zc2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -30,18 +30,18 @@ public final class zc2 implements Runnable {
             default:
                 ld2 ld2Var = this.b;
                 zc2 zc2Var = ld2Var.Mb;
-                t87 t87Var = ld2Var.T5;
-                if (t87Var != null && (z2 = ld2Var.z2(t87Var)) != ld2Var.k3) {
+                s87 s87Var = ld2Var.T5;
+                if (s87Var != null && (z2 = ld2Var.z2(s87Var)) != ld2Var.k3) {
                     ld2Var.k3 = z2;
                     if (z2) {
-                        t87 t87Var2 = ld2Var.T5;
+                        s87 s87Var2 = ld2Var.T5;
                         ld2Var.T5 = null;
-                        ld2Var.z3(t87Var2, ld2Var.L, ld2Var.G, ld2Var.F, ld2Var.H, false);
+                        ld2Var.z3(s87Var2, ld2Var.L, ld2Var.G, ld2Var.F, ld2Var.H, false);
                     } else {
                         ol.e3(zc2Var, 1000L);
                         ld2Var.vb = true;
                         int M = ld2Var.e7 - ol.M(91.0f);
-                        ld2Var.h3 = new StaticLayout(TextUtils.ellipsize(pf6.M0(2131753951, null), xtb.H2, M, TextUtils.TruncateAt.END), xtb.H2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
+                        ld2Var.h3 = new StaticLayout(TextUtils.ellipsize(of6.M0(2131753951, null), wtb.H2, M, TextUtils.TruncateAt.END), wtb.H2, M, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                     }
                 }
                 if (!ld2Var.k3) {

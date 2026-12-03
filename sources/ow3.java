@@ -16,7 +16,7 @@ import android.text.TextPaint;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class ow3 extends EditTextBoldCursor {
     public final Canvas N1;
@@ -340,7 +340,7 @@ public class ow3 extends EditTextBoldCursor {
                                 paint = new Paint(1);
                                 this.e2 = paint;
                             }
-                            paint.setColor(xtb.p1(f2 * 0.3f, getCurrentTextColor()));
+                            paint.setColor(wtb.p1(f2 * 0.3f, getCurrentTextColor()));
                             float textSize3 = getTextSize() * 0.25f;
                             canvas.save();
                             canvas.translate(getPaddingLeft(), getPaddingTop());
@@ -352,7 +352,7 @@ public class ow3 extends EditTextBoldCursor {
                             paint = this.e2;
                             if (paint == null) {
                             }
-                            paint.setColor(xtb.p1(f2 * 0.3f, getCurrentTextColor()));
+                            paint.setColor(wtb.p1(f2 * 0.3f, getCurrentTextColor()));
                             float textSize32 = getTextSize() * 0.25f;
                             canvas.save();
                             canvas.translate(getPaddingLeft(), getPaddingTop());
@@ -370,7 +370,7 @@ public class ow3 extends EditTextBoldCursor {
                 paint = this.e2;
                 if (paint == null) {
                 }
-                paint.setColor(xtb.p1(f2 * 0.3f, getCurrentTextColor()));
+                paint.setColor(wtb.p1(f2 * 0.3f, getCurrentTextColor()));
                 float textSize322 = getTextSize() * 0.25f;
                 canvas.save();
                 canvas.translate(getPaddingLeft(), getPaddingTop());

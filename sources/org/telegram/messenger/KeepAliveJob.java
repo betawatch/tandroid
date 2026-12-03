@@ -4,7 +4,7 @@ import android.content.Intent;
 import java.util.concurrent.CountDownLatch;
 import org.telegram.messenger.support.JobIntentService;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class KeepAliveJob extends JobIntentService {
     public static volatile CountDownLatch a;
@@ -16,13 +16,13 @@ public class KeepAliveJob extends JobIntentService {
         synchronized (c) {
             if (a != null) {
                 if (d21.a) {
-                    ve4.b("finish keep-alive job");
+                    ue4.b("finish keep-alive job");
                 }
                 a.countDown();
             }
             if (b) {
                 if (d21.a) {
-                    ve4.b("finish queued keep-alive job");
+                    ue4.b("finish queued keep-alive job");
                 }
                 b = false;
             }
@@ -35,7 +35,7 @@ public class KeepAliveJob extends JobIntentService {
             if (b) {
                 a = new CountDownLatch(1);
                 if (d21.a) {
-                    ve4.b("started keep-alive job");
+                    ue4.b("started keep-alive job");
                 }
                 Utilities.e.d(d, 60000L);
                 try {
@@ -47,7 +47,7 @@ public class KeepAliveJob extends JobIntentService {
                     a = null;
                 }
                 if (d21.a) {
-                    ve4.b("ended keep-alive job");
+                    ue4.b("ended keep-alive job");
                 }
             }
         }

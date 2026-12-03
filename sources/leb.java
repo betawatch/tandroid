@@ -1,99 +1,244 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.text.SpannableString;
-import android.view.View;
+import android.text.TextUtils;
 import android.widget.FrameLayout;
-import android.widget.ImageView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.widget.TextView;
+import java.util.regex.Pattern;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class leb extends FrameLayout {
-    public final Paint a;
-    public final ImageView b;
-    public final ImageView c;
-    public final un d;
-    public final un e;
-    public final ImageView f;
-    public final SpannableString h;
-    public final SpannableString n;
+public final class leb extends lz0 implements zr7 {
+    public j94 O1;
+    public final bw3 P1;
+    public final bw3 Q1;
+    public final FrameLayout R1;
+    public final a61 S1;
+    public boolean T1;
+    public boolean U1;
+    public t65 V1;
+    public long W1;
+    public TLRPC.WebPage X1;
+    public boolean Y1;
+    public int Z1;
+    public String a2;
+    public final geb b2;
+    public Pattern c2;
+    public boolean d2;
+    public boolean e2;
+    public boolean f2;
 
-    public leb(Context context) {
-        super(context);
-        Paint paint = new Paint(1);
-        this.a = paint;
-        setWillNotDraw(false);
-        paint.setColor(-16777216);
-        ImageView imageView = new ImageView(context);
-        this.b = imageView;
-        ImageView.ScaleType scaleType = ImageView.ScaleType.CENTER;
-        imageView.setScaleType(scaleType);
-        imageView.setImageResource(R.drawable.filled_link);
-        imageView.setColorFilter(new PorterDuffColorFilter(-15033089, PorterDuff.Mode.SRC_IN));
-        addView(imageView, tye.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        ImageView imageView2 = new ImageView(context);
-        this.c = imageView2;
-        imageView2.setBackground(new ai2(ol.M(20.0f), ol.M(2.4f), -15033089));
-        addView(imageView2, tye.d(48, 48.0f, 19, 9.0f, 0.0f, 0.0f, 0.0f));
-        un unVar = new un(context, false, false, false);
-        this.d = unVar;
-        unVar.setTextColor(-15033089);
-        unVar.setTextSize(ol.M(14.21f));
-        unVar.setTypeface(ol.o());
-        unVar.setEllipsizeByGradient(true);
-        tn drawable = unVar.getDrawable();
-        Point point = ol.q;
-        drawable.N = point.x;
-        addView(unVar, tye.d(-1, 24.0f, 55, 57.0f, 2.33f, 48.0f, 0.0f));
-        un unVar2 = new un(context, false, false, false);
-        this.e = unVar2;
-        unVar2.setTextColor(-8355712);
-        unVar2.setTextSize(ol.M(14.21f));
-        unVar2.setEllipsizeByGradient(true);
-        unVar2.getDrawable().N = point.x;
-        addView(unVar2, tye.d(-1, 24.0f, 55, 57.0f, 20.66f, 48.0f, 0.0f));
-        int textColor = unVar.getTextColor();
-        SpannableString spannableString = new SpannableString("x");
-        this.h = spannableString;
-        ye6 ye6Var = new ye6(ol.M(200.0f), unVar);
-        ye6Var.e = 0.8f;
-        ye6Var.a(xtb.p1(0.4f, textColor), xtb.p1(0.08f, textColor));
-        spannableString.setSpan(ye6Var, 0, spannableString.length(), 33);
-        int textColor2 = unVar2.getTextColor();
-        SpannableString spannableString2 = new SpannableString("x");
-        this.n = spannableString2;
-        ye6 ye6Var2 = new ye6(ol.M(140.0f), unVar2);
-        ye6Var2.e = 0.8f;
-        ye6Var2.a(xtb.p1(0.4f, textColor2), xtb.p1(0.08f, textColor2));
-        spannableString2.setSpan(ye6Var2, 0, spannableString2.length(), 33);
-        ImageView imageView3 = new ImageView(context);
-        this.f = imageView3;
-        imageView3.setColorFilter(new PorterDuffColorFilter(1694498815, PorterDuff.Mode.MULTIPLY));
-        imageView3.setImageResource(R.drawable.input_clear);
-        imageView3.setScaleType(scaleType);
-        imageView3.setBackground(xtb.f0(436207615, 1, ol.M(18.0f)));
-        addView(imageView3, tye.d(48, 48.0f, 21, 0.0f, 0.0f, 4.0f, 0.0f));
+    public leb(Context context, oo5 oo5Var, chb chbVar, t65 t65Var) {
+        super(context, null, true, true, 2, oo5Var);
+        byte b = 0;
+        this.b2 = new geb(this, b);
+        this.V1 = t65Var;
+        F();
+        O0();
+        this.y1 = ol.M(4.0f);
+        this.z1 = ol.M(-15.0f);
+        bw3 bw3Var = new bw3(context, of6.M0(2131744272, null), true, false, -1, oo5Var);
+        this.P1 = bw3Var;
+        byte b2 = 1;
+        geb gebVar = new geb(this, b2);
+        aw3 aw3Var = bw3Var.d;
+        aw3Var.setImeOptions(6);
+        byte b3 = 2;
+        aw3Var.setOnEditorActionListener(new xy1(gebVar, b3));
+        aw3Var.setHandlesColor(-12476440);
+        aw3Var.setCursorColor(-11230757);
+        aw3Var.setText("https://");
+        aw3Var.setSelection(8);
+        TextView textView = new TextView(getContext());
+        textView.setTextSize(1, 12.0f);
+        textView.setTypeface(ol.o());
+        textView.setText(of6.M0(2131747149, null));
+        textView.setPadding(ol.M(10.0f), 0, ol.M(10.0f), 0);
+        textView.setGravity(17);
+        int i = wtb.o6;
+        int v0 = wtb.v0(i, this.H0);
+        uub.X(textView, i, oo5Var);
+        int M = ol.M(6.0f);
+        int p1 = wtb.p1(0.12f, v0);
+        int p12 = wtb.p1(0.15f, v0);
+        eg0 i0 = wtb.i0(M, M, M, M, p1, p12, p12);
+        qub K = uub.K(0.12f, i);
+        qub K2 = uub.K(0.15f, i);
+        textView.setBackground(i0);
+        uub.j(textView, i0, K, K2, oo5Var);
+        d5f.b(textView, 0.1f, 1.5f);
+        bw3Var.addView(textView, sye.d(-2, 26.0f, 21, 0.0f, 4.0f, 24.0f, 3.0f));
+        heb hebVar = new heb(this, textView, b);
+        textView.setOnClickListener(new v29(this, hebVar, (byte) 27));
+        hebVar.run();
+        aw3Var.addTextChangedListener(new pz(this, hebVar, (byte) 18));
+        bw3 bw3Var2 = new bw3(context, of6.M0(2131744276, null), true, false, -1, oo5Var);
+        this.Q1 = bw3Var2;
+        geb gebVar2 = new geb(this, b2);
+        aw3 aw3Var2 = bw3Var2.d;
+        aw3Var2.setImeOptions(6);
+        aw3Var2.setOnEditorActionListener(new xy1(gebVar2, b3));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.R1 = frameLayout;
+        a61 a61Var = new a61(oo5Var, context, true);
+        this.S1 = a61Var;
+        a61Var.i(of6.M0(2131744285, null), false, true);
+        a61Var.setOnClickListener(new feb(this, (byte) 1));
+        a61Var.setEnabled(V0(bw3Var.getText().toString()));
+        frameLayout.addView(a61Var, sye.d(-1, 48.0f, ds7.D1, 10.0f, 10.0f, 10.0f, 10.0f));
+        this.q1 = 0.2f;
+        this.E1 = true;
+        this.O0 = true;
+        this.P0 = true;
+        ieb iebVar = new ieb(this);
+        iebVar.m = false;
+        iebVar.C = false;
+        iebVar.o(j63.h);
+        iebVar.n(350L);
+        this.j1.setItemAnimator(iebVar);
+        lc9 lc9Var = this.j1;
+        int i2 = this.s0;
+        lc9Var.setPadding(i2, 0, i2, 0);
+        this.j1.setOnItemClickListener(new ur((zr7) this, context, (Object) chbVar, (byte) 5));
+        j94 j94Var = this.O1;
+        if (j94Var != null) {
+            j94Var.O(false);
+        }
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        super.onDraw(canvas);
-        float width = getWidth();
-        float f1 = ol.f1();
-        Paint paint = this.a;
-        canvas.drawRect(0.0f, 0.0f, width, f1, paint);
-        canvas.drawRect(0.0f, getHeight() - ol.f1(), getWidth(), getHeight(), paint);
+    public static boolean W0(TLRPC.WebPage webPage) {
+        if (webPage instanceof TLRPC.TL_webPagePending) {
+            return true;
+        }
+        return TextUtils.isEmpty(webPage.title) && TextUtils.isEmpty(webPage.description);
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), TLObject.FLAG_30));
+    @Override // lz0
+    public final kc9 B0(lc9 lc9Var) {
+        j94 j94Var = new j94(this.j1, getContext(), this.a, 0, true, new z9b(this, (byte) 1), this.H0, (byte) 1);
+        this.O1 = j94Var;
+        return j94Var;
+    }
+
+    @Override // lz0
+    public final CharSequence E0() {
+        return of6.M0(2131744282, null);
+    }
+
+    public final void T0(String str) {
+        if (str == null || TextUtils.equals(str, this.a2)) {
+            return;
+        }
+        this.a2 = str;
+        boolean V0 = V0(str);
+        geb gebVar = this.b2;
+        ol.r(gebVar);
+        boolean z = this.Y1;
+        if (V0) {
+            if (!z || this.X1 != null) {
+                this.Y1 = true;
+                this.X1 = null;
+                j94 j94Var = this.O1;
+                if (j94Var != null) {
+                    j94Var.O(true);
+                }
+            }
+            ol.e3(gebVar, 700L);
+        } else if (z || this.X1 != null) {
+            this.Y1 = false;
+            this.X1 = null;
+            if (this.Z1 != 0) {
+                ConnectionsManager.getInstance(this.a).cancelRequest(this.Z1, true);
+                this.Z1 = 0;
+            }
+            j94 j94Var2 = this.O1;
+            if (j94Var2 != null) {
+                j94Var2.O(true);
+            }
+        }
+        this.S1.setEnabled(V0);
+    }
+
+    public final void U0() {
+        this.Y1 = false;
+        this.X1 = null;
+        if (this.Z1 != 0) {
+            ConnectionsManager.getInstance(this.a).cancelRequest(this.Z1, true);
+            this.Z1 = 0;
+        }
+        j94 j94Var = this.O1;
+        if (j94Var != null) {
+            j94Var.O(true);
+        }
+    }
+
+    public final boolean V0(String str) {
+        if (TextUtils.isEmpty(str)) {
+            return false;
+        }
+        Pattern pattern = this.c2;
+        if (pattern == null) {
+            pattern = Pattern.compile("((https?)://|(www|ftp)\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+([/?]?.+)");
+            this.c2 = pattern;
+        }
+        return pattern.matcher(str).find();
+    }
+
+    public final void X0() {
+        if (this.S1.e0) {
+            if (this.V1 != null) {
+                da6 da6Var = new da6();
+                da6Var.c = this.P1.d.getText().toString();
+                da6Var.b = this.d2 ? this.Q1.d.getText().toString() : null;
+                da6Var.d = this.X1;
+                da6Var.e = this.f2;
+                da6Var.f = this.e2;
+                this.V1.a(da6Var);
+                this.V1 = null;
+            }
+            dismiss();
+        }
+    }
+
+    @Override // zr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i != ds7.w0 || this.W1 == 0) {
+            return;
+        }
+        zl6 zl6Var = (zl6) objArr[0];
+        for (int i3 = 0; i3 < zl6Var.m(); i3++) {
+            TLRPC.WebPage webPage = (TLRPC.WebPage) zl6Var.n(i3);
+            if (webPage != null && this.W1 == webPage.id) {
+                if (W0(webPage)) {
+                    webPage = null;
+                }
+                this.X1 = webPage;
+                this.Y1 = false;
+                this.W1 = 0L;
+                j94 j94Var = this.O1;
+                if (j94Var != null) {
+                    j94Var.O(true);
+                    return;
+                }
+                return;
+            }
+        }
+    }
+
+    @Override // ky0, android.app.Dialog, android.content.DialogInterface, xg0
+    public final void dismiss() {
+        ol.u1(this.P1.d);
+        ol.u1(this.Q1.d);
+        super.dismiss();
+        ds7.f(this.a).n(this, ds7.w0);
+    }
+
+    @Override // ky0, android.app.Dialog
+    public final void show() {
+        super.show();
+        ds7.f(this.a).b(this, ds7.w0);
+        ol.e3(new geb(this, (byte) 2), 150L);
     }
 }

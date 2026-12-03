@@ -4,19 +4,19 @@ import java.util.HashMap;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class co3 implements Runnable {
     public final /* synthetic */ byte a = 1;
     public final /* synthetic */ float[] b;
     public final /* synthetic */ no3 c;
-    public final /* synthetic */ q8c d;
+    public final /* synthetic */ p8c d;
     public final /* synthetic */ boolean[] e;
 
-    public /* synthetic */ co3(float[] fArr, no3 no3Var, q8c q8cVar, boolean[] zArr) {
+    public /* synthetic */ co3(float[] fArr, no3 no3Var, p8c p8cVar, boolean[] zArr) {
         this.b = fArr;
         this.c = no3Var;
-        this.d = q8cVar;
+        this.d = p8cVar;
         this.e = zArr;
     }
 
@@ -26,7 +26,7 @@ public final /* synthetic */ class co3 implements Runnable {
             case 0:
                 final boolean[] zArr = this.e;
                 final no3 no3Var = this.c;
-                final q8c q8cVar = this.d;
+                final p8c p8cVar = this.d;
                 final float[] fArr = this.b;
                 lo3[] lo3VarArr = DictationAsr.a;
                 if (!zArr[0]) {
@@ -34,15 +34,15 @@ public final /* synthetic */ class co3 implements Runnable {
                         lo3 lo3Var = (lo3) no3Var.b;
                         final Runnable[] runnableArr = {null};
                         if (!DictationAsr.D(lo3Var) && !DictationAsr.z(lo3Var) && !DictationAsr.U(lo3Var)) {
-                            cd7 cd7Var = new cd7(runnableArr, zArr, no3Var, q8cVar, cp3.t(no3Var.t()), new long[2]);
-                            runnableArr[0] = cd7Var;
-                            DictationAsr.i(cd7Var);
+                            bd7 bd7Var = new bd7(runnableArr, zArr, no3Var, p8cVar, cp3.t(no3Var.t()), new long[2]);
+                            runnableArr[0] = bd7Var;
+                            DictationAsr.i(bd7Var);
                         }
                         DictationAsr.s0(lo3Var, false, new mo3() { // from class: eo3
                             @Override // mo3
                             public final void a(boolean z) {
                                 Runnable[] runnableArr2 = runnableArr;
-                                q8c q8cVar2 = q8cVar;
+                                p8c p8cVar2 = p8cVar;
                                 boolean[] zArr2 = zArr;
                                 no3 no3Var2 = no3Var;
                                 float[] fArr2 = fArr;
@@ -51,53 +51,53 @@ public final /* synthetic */ class co3 implements Runnable {
                                 if (runnable != null) {
                                     DictationAsr.a0(runnable);
                                     runnableArr2[0] = null;
-                                    q8cVar2.b(false, null, 0L, 0L);
+                                    p8cVar2.b(false, null, 0L, 0L);
                                 }
                                 if (zArr2[0]) {
                                     return;
                                 }
                                 if (z) {
-                                    new Thread(new co3(fArr2, no3Var2, q8cVar2, zArr2), "DictationAsrFile").start();
+                                    new Thread(new co3(fArr2, no3Var2, p8cVar2, zArr2), "DictationAsrFile").start();
                                     return;
                                 }
                                 if (!DictationAsr.U((lo3) no3Var2.b)) {
-                                    q8cVar2.a(null, null, true);
+                                    p8cVar2.a(null, null, true);
                                     return;
                                 }
                                 String t = no3Var2.t();
-                                HashMap hashMap = s8c.U;
-                                Integer num = q8cVar2.a;
+                                HashMap hashMap = r8c.U;
+                                Integer num = p8cVar2.a;
                                 hashMap.remove(num);
-                                s8c.T.remove(num);
-                                s8c.s(q8cVar2.b, t);
+                                r8c.T.remove(num);
+                                r8c.s(p8cVar2.b, t);
                             }
                         });
                         break;
                     } else {
-                        t87 t87Var = q8cVar.b;
-                        Integer valueOf = Integer.valueOf(s8c.v(t87Var));
-                        int i = t87Var.K1;
-                        s8c.q(valueOf);
-                        s8c.T.remove(valueOf);
-                        s8c.U.remove(valueOf);
-                        HashMap hashMap = s8c.Q;
+                        s87 s87Var = p8cVar.b;
+                        Integer valueOf = Integer.valueOf(r8c.v(s87Var));
+                        int i = s87Var.K1;
+                        r8c.q(valueOf);
+                        r8c.T.remove(valueOf);
+                        r8c.U.remove(valueOf);
+                        HashMap hashMap = r8c.Q;
                         if (hashMap != null) {
                             hashMap.remove(valueOf);
                         }
                         if (d21.a) {
-                            ve4.b("local transcription of msg_id=" + t87Var.e1() + ": unknown language, no words");
+                            ue4.b("local transcription of msg_id=" + s87Var.e1() + ": unknown language, no words");
                         }
-                        TLRPC.Message message = t87Var.k;
+                        TLRPC.Message message = s87Var.k;
                         message.voiceTranscription = "";
                         message.voiceTranscriptionWords = null;
                         message.voiceTranscriptionLocal = true;
                         message.voiceTranscriptionFinal = true;
                         message.voiceTranscriptionOpen = true;
                         message.voiceTranscriptionId = 0L;
-                        s8c.u(t87Var);
-                        es7 f = es7.f(i);
+                        r8c.u(s87Var);
+                        ds7 f = ds7.f(i);
                         Boolean bool = Boolean.TRUE;
-                        f.k(es7.A1, t87Var, null, null, bool, bool);
+                        f.k(ds7.A1, s87Var, null, null, bool, bool);
                         break;
                     }
                 }
@@ -105,22 +105,22 @@ public final /* synthetic */ class co3 implements Runnable {
             default:
                 float[] fArr2 = this.b;
                 no3 no3Var2 = this.c;
-                q8c q8cVar2 = this.d;
+                p8c p8cVar2 = this.d;
                 boolean[] zArr2 = this.e;
                 try {
-                    DictationAsr.m0(fArr2, no3Var2, q8cVar2, zArr2);
+                    DictationAsr.m0(fArr2, no3Var2, p8cVar2, zArr2);
                     break;
                 } catch (Throwable th) {
-                    ve4.e("Dictation: tinyasr: transcription failed", th);
-                    ol.d3(new bo3(zArr2, q8cVar2, (byte) 1));
+                    ue4.e("Dictation: tinyasr: transcription failed", th);
+                    ol.d3(new bo3(zArr2, p8cVar2, (byte) 1));
                 }
         }
     }
 
-    public /* synthetic */ co3(boolean[] zArr, no3 no3Var, q8c q8cVar, float[] fArr) {
+    public /* synthetic */ co3(boolean[] zArr, no3 no3Var, p8c p8cVar, float[] fArr) {
         this.e = zArr;
         this.c = no3Var;
-        this.d = q8cVar;
+        this.d = p8cVar;
         this.b = fArr;
     }
 }

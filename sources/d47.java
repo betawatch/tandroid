@@ -1,15 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class d47 {
-    public final ph0 a;
-    public final y37 b;
-    public final c47 c;
+import java.util.ArrayList;
 
-    public d47(ph0 ph0Var, y37 y37Var, c47 c47Var) {
-        this.a = ph0Var;
-        this.b = y37Var;
-        this.c = c47Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class d47 implements w37 {
+    public final kp6 a;
+    public int d;
+    public boolean e;
+    public final ArrayList c = new ArrayList();
+    public final Object b = new Object();
+
+    public d47(ph0 ph0Var, boolean z) {
+        this.a = new kp6(ph0Var, z);
+    }
+
+    @Override // w37
+    public final Object a() {
+        return this.b;
+    }
+
+    @Override // w37
+    public final wxb b() {
+        return this.a.o;
     }
 }

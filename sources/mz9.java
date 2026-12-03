@@ -1,24 +1,330 @@
 // default package
 
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.RenderNode;
+import android.os.Build;
+import android.text.SpannableStringBuilder;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.View;
 import org.telegram.messenger.ImageReceiver;
-import org.telegram.ui.ActionBar.e;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public abstract class mz9 {
-    public final String a;
+public final class mz9 extends View {
+    public boolean E;
+    public lz9 F;
+    public bhb G;
+    public Object H;
+    public ihc I;
+    public String J;
+    public final int[] K;
+    public final int[] L;
+    public boolean M;
+    public final int a;
+    public final wfb b;
+    public yfb c;
+    public final tm d;
+    public final RectF e;
+    public final RectF f;
+    public final ImageReceiver h;
+    public boolean n;
+    public mqb r;
+    public mqb s;
+    private final Path w;
+    public final Paint x;
+    public final t51 y;
 
-    public mz9(String str) {
-        this.a = str;
+    public mz9(Activity activity, int i, wfb wfbVar) {
+        super(activity);
+        this.d = new tm(this, 0L, 320L, j63.h);
+        this.e = new RectF();
+        this.f = new RectF();
+        this.h = new ImageReceiver(this);
+        this.w = new Path();
+        this.x = new Paint(1);
+        this.y = new t51(this);
+        this.K = new int[2];
+        this.L = new int[2];
+        this.a = i;
+        this.b = wfbVar;
     }
 
-    public String a() {
-        return pf6.M0(2131743184, null);
+    public final void a() {
+        lz9 lz9Var = this.F;
+        if (lz9Var == null) {
+            return;
+        }
+        this.r = new mqb(lz9Var.b(), 16.0f, ol.o());
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(this.F.a());
+        if (spannableStringBuilder.toString().contains(">")) {
+            spannableStringBuilder.clear();
+            spannableStringBuilder.append((CharSequence) ol.E2(this.F.a(), false));
+        } else {
+            spannableStringBuilder.append((CharSequence) " ");
+            spannableStringBuilder.append((CharSequence) ">");
+            mo2 mo2Var = new mo2(R.drawable.settings_arrow, 0);
+            mo2Var.I = 1.25f;
+            mo2Var.J = 1.25f;
+            spannableStringBuilder.setSpan(mo2Var, spannableStringBuilder.length() - 1, spannableStringBuilder.length(), 33);
+        }
+        this.s = new mqb(spannableStringBuilder, 14.0f, null);
+        this.F.d(this.h);
+        this.n = true;
     }
 
-    public abstract String b();
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float f;
+        float f2;
+        Object obj;
+        float d = this.d.d(this.E);
+        mqb mqbVar = this.r;
+        if (mqbVar == null || this.s == null || d <= 0.0f) {
+            return;
+        }
+        mqbVar.p = getWidth() * 0.7f;
+        this.s.p = getWidth() * 0.7f;
+        float M = ol.M(5.0f);
+        float M2 = ol.M(10.0f);
+        float M3 = ol.M(32.0f);
+        float M4 = ol.M(2.0f);
+        float M5 = ol.M(11.0f);
+        float max = Math.max(Math.min(ol.M(200.0f), getWidth() * 0.8f), Math.max(this.r.c, this.s.c) + (this.n ? M5 + M3 + M5 : 0.0f) + M + ol.M(15.0f) + M);
+        float max2 = Math.max(this.n ? M3 : 0.0f, this.s.h() + this.r.h() + M4) + M2 + M2;
+        float S1 = ol.S1(0.6f, 1.0f, d) * this.y.a(0.05f);
+        float M6 = (1.0f - d) * ol.M(15.0f);
+        float width = (getWidth() - max) / 2.0f;
+        float height = (getHeight() - max2) / 2.0f;
+        float width2 = (getWidth() + max) / 2.0f;
+        float height2 = (getHeight() + max2) / 2.0f;
+        RectF rectF = this.e;
+        rectF.set(width, height, width2, height2);
+        RectF rectF2 = this.f;
+        rectF2.set(rectF);
+        ol.f3(rectF2, S1, rectF2.centerX(), rectF2.centerY());
+        rectF2.offset(0.0f, M6);
+        int i = Build.VERSION.SDK_INT;
+        Paint paint = this.x;
+        if (i < 29 || (obj = this.H) == null || this.G == null) {
+            f = M;
+            f2 = 2.0f;
+            paint.setColor(wtb.p1(d, -587202560));
+            canvas.drawRoundRect(rectF2, ol.M(12.0f), ol.M(12.0f), paint);
+        } else {
+            RenderNode g = on0.g(obj);
+            this.w.rewind();
+            f2 = 2.0f;
+            f = M;
+            this.w.addRoundRect(rectF2, ol.M(12.0f), ol.M(12.0f), Path.Direction.CW);
+            getLocationOnScreen(this.K);
+            this.G.getLocationOnScreen(this.L);
+            canvas.saveLayerAlpha(rectF2, (int) (255.0f * d), 31);
+            canvas.clipPath(this.w);
+            canvas.translate(r8[0] - r4[0], r8[1] - r4[1]);
+            float max3 = Math.max(this.G.getWidth() / g.getWidth(), this.G.getHeight() / g.getHeight());
+            canvas.scale(max3, max3);
+            canvas.drawRenderNode(g);
+            canvas.restore();
+            paint.setColor(wtb.p1(d, 1879048192));
+            canvas.drawRoundRect(rectF2, ol.M(12.0f), ol.M(12.0f), paint);
+        }
+        canvas.save();
+        canvas.translate(0.0f, M6);
+        canvas.scale(S1, S1, rectF.centerX(), rectF.centerY());
+        if (this.n) {
+            float f3 = M3 / f2;
+            ImageReceiver imageReceiver = this.h;
+            imageReceiver.q0((int) f3);
+            imageReceiver.i0(rectF.left + f + M5, rectF.centerY() - f3, M3, M3);
+            imageReceiver.setAlpha(d);
+            imageReceiver.h(canvas, null);
+        }
+        float centerY = rectF.centerY() - ((this.s.h() + (this.r.h() + M4)) / f2);
+        mqb mqbVar2 = this.r;
+        mqbVar2.c(rectF.left + (this.n ? M5 + M3 + M5 : 0.0f) + f, (mqbVar2.h() / f2) + centerY, d, -1, canvas);
+        this.s.c(rectF.left + (this.n ? M3 + M5 + M5 : 0.0f) + f, (this.s.h() / f2) + this.r.h() + centerY + M4, d, wtb.v(-16777216, -1610612737), canvas);
+        canvas.restore();
+    }
 
-    public abstract void c(e eVar);
+    @Override // android.view.View
+    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
+        yfb yfbVar;
+        boolean z = this.E;
+        t51 t51Var = this.y;
+        if (!z || this.F == null) {
+            this.M = false;
+            t51Var.c(false);
+            return false;
+        }
+        int action = motionEvent.getAction();
+        RectF rectF = this.e;
+        byte b = 1;
+        if (action == 0) {
+            if (rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                this.M = true;
+                t51Var.c(true);
+            }
+        } else if (motionEvent.getAction() == 2) {
+            if (t51Var.i && !rectF.contains(motionEvent.getX(), motionEvent.getY())) {
+                t51Var.c(false);
+            }
+        } else if (motionEvent.getAction() == 1) {
+            if (t51Var.i && (yfbVar = this.c) != null && this.F != null) {
+                yfbVar.a(new iz9(this, b));
+            }
+            t51Var.c(false);
+            this.M = false;
+        } else if (motionEvent.getAction() == 3) {
+            t51Var.c(false);
+            this.M = false;
+        }
+        return this.M || t51Var.i;
+    }
 
-    public abstract void d(ImageReceiver imageReceiver);
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.h.I();
+    }
+
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.h.K();
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:19:0x003f, code lost:
+    
+        r0 = r9.I;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:20:0x0041, code lost:
+    
+        if (r0 == null) goto L26;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:21:0x0043, code lost:
+    
+        r0.run();
+        r9.I = null;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:22:0x0048, code lost:
+    
+        r9.F = null;
+        r9.J = r10;
+        r0 = r9.a;
+        r1 = new iz9(r9, r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:24:0x0053, code lost:
+    
+        r0 = yg7.s1(r0);
+        r5 = r0.N2;
+        r6 = android.net.Uri.parse(r10);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:25:0x0065, code lost:
+    
+        if (android.text.TextUtils.equals(r6.getHost(), r5) == false) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:26:0x0067, code lost:
+    
+        r5 = r6.getPathSegments();
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:27:0x006f, code lost:
+    
+        if (r5.isEmpty() != false) goto L55;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:28:0x0071, code lost:
+    
+        r2 = r5.get(0);
+        r5 = r6.getQueryParameter("ref");
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:29:0x0081, code lost:
+    
+        if (android.text.TextUtils.isEmpty(r5) == false) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:30:0x0083, code lost:
+    
+        r6 = r0.c2(r2);
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:31:0x0089, code lost:
+    
+        if ((r6 instanceof org.telegram.tgnet.TLRPC.User) == false) goto L36;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:32:0x008b, code lost:
+    
+        r1.a(new jz9(r10, (org.telegram.tgnet.TLRPC.User) r6));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:34:0x0098, code lost:
+    
+        if ((r6 instanceof org.telegram.tgnet.TLRPC.Chat) == false) goto L39;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:35:0x009a, code lost:
+    
+        r1.a(new kz9(r10, (org.telegram.tgnet.TLRPC.Chat) r6));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:36:0x00a5, code lost:
+    
+        r3 = r0.a2().a(r2, r5, new br7((java.lang.Object) r1, (java.lang.Object) r0, (java.lang.Object) r10, (byte) 6));
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:41:0x00b4, code lost:
+    
+        r10 = move-exception;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:42:0x00b5, code lost:
+    
+        ue4.g(r10, true);
+        r1.a(r3);
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public void setLink(String str) {
+        lz9 lz9Var;
+        boolean isEmpty = TextUtils.isEmpty(str);
+        wfb wfbVar = this.b;
+        byte b = 0;
+        ihc ihcVar = null;
+        if (isEmpty) {
+            ihc ihcVar2 = this.I;
+            if (ihcVar2 != null) {
+                ihcVar2.run();
+                this.I = null;
+            }
+            if (this.E) {
+                invalidate();
+            }
+            this.E = false;
+            this.J = null;
+            if (wfbVar != null) {
+                wfbVar.run();
+                return;
+            }
+            return;
+        }
+        if ((r0 = this.F) != null) {
+            lz9Var = this.F;
+            if (lz9Var == null) {
+                return;
+            } else {
+                return;
+            }
+        }
+        lz9Var = this.F;
+        if (lz9Var == null && !this.E && TextUtils.equals(lz9Var.a, str)) {
+            this.E = true;
+            a();
+            invalidate();
+            if (wfbVar != null) {
+                wfbVar.run();
+                return;
+            }
+            return;
+        }
+        return;
+        this.I = ihcVar;
+    }
 }

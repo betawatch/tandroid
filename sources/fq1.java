@@ -4,22 +4,22 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import org.telegram.ui.Components.NumberTextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fq1 extends AnimatorListenerAdapter {
     public final /* synthetic */ aw1 a;
     public final /* synthetic */ boolean b;
-    public final /* synthetic */ ura c;
+    public final /* synthetic */ tra c;
     public final /* synthetic */ boolean d;
     public final /* synthetic */ pv1 e;
     public final /* synthetic */ boolean f;
     public final /* synthetic */ bw1 h;
 
-    public fq1(bw1 bw1Var, aw1 aw1Var, boolean z, ura uraVar, boolean z2, pv1 pv1Var, boolean z3) {
+    public fq1(bw1 bw1Var, aw1 aw1Var, boolean z, tra traVar, boolean z2, pv1 pv1Var, boolean z3) {
         this.h = bw1Var;
         this.a = aw1Var;
         this.b = z;
-        this.c = uraVar;
+        this.c = traVar;
         this.d = z2;
         this.e = pv1Var;
         this.f = z3;
@@ -29,7 +29,7 @@ public final class fq1 extends AnimatorListenerAdapter {
     public final void onAnimationEnd(Animator animator) {
         bw1 bw1Var = this.h;
         aw1[] aw1VarArr = bw1Var.R2;
-        ura[] uraVarArr = bw1Var.S2;
+        tra[] traVarArr = bw1Var.S2;
         af0[] af0VarArr = bw1Var.Q2;
         Object tag = bw1Var.U2.getTag();
         NumberTextView numberTextView = bw1Var.U2;
@@ -41,15 +41,15 @@ public final class fq1 extends AnimatorListenerAdapter {
             numberTextView.setAlpha(1.0f);
         }
         bw1Var.U2.setTranslationY(0.0f);
-        uraVarArr[0].setTranslationX(0.0f);
-        uraVarArr[1].setTranslationX(0.0f);
+        traVarArr[0].setTranslationX(0.0f);
+        traVarArr[1].setTranslationX(0.0f);
         bw1Var.U2.setTranslationX(bw1Var.V2 + 0.0f);
         aw1 aw1Var = this.a;
         aw1Var.setTranslationY(0.0f);
-        ura uraVar = this.c;
+        tra traVar = this.c;
         if (!this.b) {
             aw1Var.setTranslationY(0.0f);
-            uraVar.setTranslationY(0.0f);
+            traVar.setTranslationY(0.0f);
         }
         boolean z = this.d;
         pv1 pv1Var = this.e;
@@ -64,10 +64,10 @@ public final class fq1 extends AnimatorListenerAdapter {
         af0VarArr[0].setAlpha(1.0f);
         af0VarArr[0].setScaleX(1.0f);
         af0VarArr[0].setScaleY(1.0f);
-        ura uraVar2 = uraVarArr[0];
-        uraVarArr[1] = uraVar2;
-        uraVarArr[0] = uraVar;
-        uraVar2.setVisibility(4);
+        tra traVar2 = traVarArr[0];
+        traVarArr[1] = traVar2;
+        traVarArr[0] = traVar;
+        traVar2.setVisibility(4);
         pv1[] pv1VarArr = bw1Var.T2;
         pv1 pv1Var2 = pv1VarArr[0];
         pv1VarArr[1] = pv1Var2;

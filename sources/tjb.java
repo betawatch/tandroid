@@ -1,68 +1,48 @@
 // default package
 
 import android.os.SystemClock;
-import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class tjb {
     public final int a;
-    public Object b;
-    public int c;
-    public int d;
-    public boolean e;
-    public long f;
-    public final /* synthetic */ na0 g;
+    public int b;
+    public boolean c;
+    public long d;
+    public final /* synthetic */ na0 e;
 
     public tjb(na0 na0Var, int i) {
-        this.g = na0Var;
+        this.e = na0Var;
         this.a = i;
     }
 
     public final void a() {
-        long duration;
-        na0 na0Var = this.g;
-        uxb uxbVar = (uxb) na0Var.e;
-        tmb tmbVar = (tmb) na0Var.f;
+        na0 na0Var = this.e;
+        smb smbVar = (smb) na0Var.f;
         t84 t84Var = (t84) na0Var.a;
-        xxb y0 = t84Var.y0();
-        Object l = y0.p() ? null : y0.l(t84Var.A());
-        int k0 = t84Var.k0();
-        int L = t84Var.L();
-        long k = t84Var.k();
-        if (l == null || k0 != -1) {
-            duration = k0 != -1 ? t84Var.getDuration() : -9223372036854775807L;
-        } else {
-            y0.g(l, uxbVar);
-            k -= hic.i0(uxbVar.e);
-            duration = hic.i0(uxbVar.d);
-        }
-        boolean g = t84Var.g();
-        if (!g || duration == -9223372036854775807L || k < duration) {
-            tmbVar.g(3);
-            if (g && duration != -9223372036854775807L) {
-                tmbVar.a.sendEmptyMessageDelayed(3, (int) Math.ceil((duration - k) / t84Var.i().a));
+        int v0 = t84Var.v0();
+        if (!t84Var.s() || t84Var.h() == 1 || t84Var.h() == 4 || v0 == 0 || v0 == 1) {
+            if (this.c) {
+                smbVar.g(4);
             }
-            this.e = false;
+            this.c = false;
             return;
         }
-        ((rmb) na0Var.d).getClass();
+        ((qmb) na0Var.d).getClass();
         long elapsedRealtime = SystemClock.elapsedRealtime();
-        boolean z = this.e;
+        boolean z = this.c;
         int i = this.a;
-        if (z && Objects.equals(l, this.b) && k0 == this.c && L == this.d) {
-            if (elapsedRealtime - this.f >= i) {
-                ((o84) na0Var.c).a.t1(new f84(2, new vjb(3, i), 1003));
+        if (z && this.b == v0) {
+            if (elapsedRealtime - this.d >= i) {
+                ((o84) na0Var.c).a.t1(new f84(2, new ujb(4, i), 1003));
                 return;
             }
             return;
         }
-        this.e = true;
-        this.f = elapsedRealtime;
-        this.b = l;
-        this.c = k0;
-        this.d = L;
-        tmbVar.g(3);
-        tmbVar.a.sendEmptyMessageDelayed(3, i);
+        this.c = true;
+        this.d = elapsedRealtime;
+        this.b = v0;
+        smbVar.g(4);
+        smbVar.a.sendEmptyMessageDelayed(4, i);
     }
 }

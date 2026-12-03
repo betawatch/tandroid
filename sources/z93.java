@@ -3,9 +3,9 @@
 import java.io.File;
 import java.util.LinkedHashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class z93 extends ulb implements av4 {
+public final class z93 extends tlb implements zu4 {
     public final /* synthetic */ byte a;
     public byte b;
     public /* synthetic */ Object c;
@@ -35,21 +35,21 @@ public final class z93 extends ulb implements av4 {
         }
     }
 
-    @Override // av4
+    @Override // zu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                return ((z93) create((gp4) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((z93) create((fp4) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             default:
-                return ((z93) create((bu8) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((z93) create((au8) obj, (wy2) obj2)).invokeSuspend(ffcVar);
         }
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:15:0x009b, code lost:
     
-        if (b3f.a(r5, r13, r12) == r0) goto L25;
+        if (a3f.a(r5, r13, r12) == r0) goto L25;
      */
     /* JADX WARN: Code restructure failed: missing block: B:50:0x0161, code lost:
     
@@ -61,7 +61,7 @@ public final class z93 extends ulb implements av4 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:65:0x011b, code lost:
     
-        if ((r7 instanceof nk4) == false) goto L55;
+        if ((r7 instanceof mk4) == false) goto L55;
      */
     /* JADX WARN: Removed duplicated region for block: B:47:0x015a  */
     /* JADX WARN: Removed duplicated region for block: B:53:0x0165  */
@@ -70,135 +70,135 @@ public final class z93 extends ulb implements av4 {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final Object invokeSuspend(Object obj) {
-        gp4 gp4Var;
+        fp4 fp4Var;
         Object obj2;
-        bu8 bu8Var;
-        ei5 ei5Var;
+        au8 au8Var;
+        di5 di5Var;
         byte b = 2;
         byte b2 = 0;
         wy2 wy2Var = null;
         byte b3 = 1;
         switch (this.a) {
             case 0:
-                gfc gfcVar = gfc.a;
+                ffc ffcVar = ffc.a;
                 na3 na3Var = (na3) this.e;
                 sz2 sz2Var = sz2.a;
                 byte b4 = this.b;
                 if (b4 == 0) {
-                    k4f.b(obj);
-                    gp4 gp4Var2 = (gp4) this.c;
-                    this.c = gp4Var2;
+                    j4f.b(obj);
+                    fp4 fp4Var2 = (fp4) this.c;
+                    this.c = fp4Var2;
                     this.b = (byte) 1;
-                    Object c = k1e.c(na3Var.c.c(), new da3(na3Var, wy2Var, b3), this);
+                    Object c = j1e.c(na3Var.c.c(), new da3(na3Var, wy2Var, b3), this);
                     if (c != sz2Var) {
-                        gp4Var = gp4Var2;
+                        fp4Var = fp4Var2;
                         obj = c;
                     }
                     return sz2Var;
                 }
                 if (b4 == 1) {
-                    gp4 gp4Var3 = (gp4) this.c;
-                    k4f.b(obj);
-                    gp4Var = gp4Var3;
+                    fp4 fp4Var3 = (fp4) this.c;
+                    j4f.b(obj);
+                    fp4Var = fp4Var3;
                 } else {
                     if (b4 != 2) {
                         if (b4 == 3) {
-                            k4f.b(obj);
-                            return gfcVar;
+                            j4f.b(obj);
+                            return ffcVar;
                         }
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        jnb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
                     obj2 = (j83) this.d;
-                    gp4Var = (gp4) this.c;
-                    k4f.b(obj);
-                    kp4 kp4Var = new kp4(new sfd(new em4(new tp4(new em4(new t93(na3Var, wy2Var, b2), (c6b) na3Var.h.b, b3), new u93(2, null, (byte) 0), b2), new v93(obj2, wy2Var, b2), b)), new w93(na3Var, (wy2) null));
+                    fp4Var = (fp4) this.c;
+                    j4f.b(obj);
+                    jp4 jp4Var = new jp4(new rfd(new dm4(new sp4(new dm4(new t93(na3Var, wy2Var, b2), (b6b) na3Var.h.b, b3), new u93(2, null, (byte) 0), b2), new v93(obj2, wy2Var, b2), b)), new w93(na3Var, (wy2) null));
                     this.c = null;
                     this.d = null;
                     this.b = (byte) 3;
-                    if (!(gp4Var instanceof fxb)) {
-                        throw ((fxb) gp4Var).a;
+                    if (!(fp4Var instanceof exb)) {
+                        throw ((exb) fp4Var).a;
                     }
-                    Object k = kp4Var.k(gp4Var, this);
+                    Object k = jp4Var.k(fp4Var, this);
                     if (k != sz2Var) {
-                        k = gfcVar;
+                        k = ffcVar;
                         break;
                     }
                 }
-                obj2 = (a6b) obj;
+                obj2 = (z5b) obj;
                 if (obj2 instanceof j83) {
                     j83 j83Var = (j83) obj2;
                     Object obj3 = j83Var.b;
-                    this.c = gp4Var;
+                    this.c = fp4Var;
                     this.d = j83Var;
                     this.b = (byte) 2;
                     break;
                 } else {
-                    if (obj2 instanceof oec) {
-                        knb.g("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
+                    if (obj2 instanceof nec) {
+                        jnb.g("This is a bug in DataStore. Please file a bug at: https://issuetracker.google.com/issues/new?component=907884&template=1466542");
                         return null;
                     }
-                    if (!(obj2 instanceof ja9)) {
+                    if (!(obj2 instanceof ia9)) {
                         break;
                     } else {
-                        throw ((ja9) obj2).b;
+                        throw ((ia9) obj2).b;
                     }
                 }
-                kp4 kp4Var2 = new kp4(new sfd(new em4(new tp4(new em4(new t93(na3Var, wy2Var, b2), (c6b) na3Var.h.b, b3), new u93(2, null, (byte) 0), b2), new v93(obj2, wy2Var, b2), b)), new w93(na3Var, (wy2) null));
+                jp4 jp4Var2 = new jp4(new rfd(new dm4(new sp4(new dm4(new t93(na3Var, wy2Var, b2), (b6b) na3Var.h.b, b3), new u93(2, null, (byte) 0), b2), new v93(obj2, wy2Var, b2), b)), new w93(na3Var, (wy2) null));
                 this.c = null;
                 this.d = null;
                 this.b = (byte) 3;
-                if (!(gp4Var instanceof fxb)) {
+                if (!(fp4Var instanceof exb)) {
                 }
                 break;
             default:
                 sz2 sz2Var2 = sz2.a;
                 byte b5 = this.b;
                 if (b5 == 0) {
-                    k4f.b(obj);
-                    bu8Var = (bu8) this.c;
+                    j4f.b(obj);
+                    au8Var = (au8) this.c;
                     File file = (File) this.e;
-                    en7 en7Var = new en7(file, bu8Var, (byte) 0);
-                    Object obj4 = fn7.b;
+                    dn7 dn7Var = new dn7(file, au8Var, (byte) 0);
+                    Object obj4 = en7.b;
                     File parentFile = file.getParentFile();
                     parentFile.getClass();
                     String path = parentFile.getCanonicalFile().getPath();
-                    synchronized (fn7.b) {
-                        LinkedHashMap linkedHashMap = fn7.c;
+                    synchronized (en7.b) {
+                        LinkedHashMap linkedHashMap = en7.c;
                         path.getClass();
                         Object obj5 = linkedHashMap.get(path);
                         if (obj5 == null) {
-                            obj5 = new fn7(path);
+                            obj5 = new en7(path);
                             linkedHashMap.put(path, obj5);
                         }
-                        fn7 fn7Var = (fn7) obj5;
-                        fn7Var.a.add(en7Var);
-                        if (fn7Var.a.size() == 1) {
-                            fn7Var.startWatching();
+                        en7 en7Var = (en7) obj5;
+                        en7Var.a.add(dn7Var);
+                        if (en7Var.a.size() == 1) {
+                            en7Var.startWatching();
                         }
                     }
-                    ei5 ei5Var2 = new ei5(path, en7Var, (byte) 1);
-                    gfc gfcVar2 = gfc.a;
-                    this.c = bu8Var;
-                    this.d = ei5Var2;
+                    di5 di5Var2 = new di5(path, dn7Var, (byte) 1);
+                    ffc ffcVar2 = ffc.a;
+                    this.c = au8Var;
+                    this.d = di5Var2;
                     this.b = (byte) 1;
-                    if (bu8Var.e.a(this, gfcVar2) != sz2Var2) {
-                        ei5Var = ei5Var2;
+                    if (au8Var.e.a(this, ffcVar2) != sz2Var2) {
+                        di5Var = di5Var2;
                     }
                     return sz2Var2;
                 }
                 if (b5 != 1) {
                     if (b5 == 2) {
-                        k4f.b(obj);
-                        return gfc.a;
+                        j4f.b(obj);
+                        return ffc.a;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    jnb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                ei5Var = (ei5) this.d;
-                bu8Var = (bu8) this.c;
-                k4f.b(obj);
-                tf4 tf4Var = new tf4(ei5Var, b3);
+                di5Var = (di5) this.d;
+                au8Var = (au8) this.c;
+                j4f.b(obj);
+                sf4 sf4Var = new sf4(di5Var, b3);
                 this.c = null;
                 this.d = null;
                 this.b = (byte) 2;

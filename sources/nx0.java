@@ -6,7 +6,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class nx0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final /* synthetic */ class nx0 implements Runnable {
             case 0:
                 TL_bots.toggleUserEmojiStatusPermission toggleuseremojistatuspermission = new TL_bots.toggleUserEmojiStatusPermission();
                 ux0 ux0Var = px0Var.d;
-                toggleuseremojistatuspermission.bot = zg7.s1(ux0Var.I).o1(ux0Var.J);
+                toggleuseremojistatuspermission.bot = yg7.s1(ux0Var.I).o1(ux0Var.J);
                 toggleuseremojistatuspermission.enabled = false;
                 ConnectionsManager.getInstance(ux0Var.I).sendRequest(toggleuseremojistatuspermission, new ox0(px0Var, (byte) 1));
                 break;
@@ -37,7 +37,7 @@ public final /* synthetic */ class nx0 implements Runnable {
                 ux0 ux0Var3 = px0Var.d;
                 e S = LaunchActivity.S();
                 if (S != null && S.getParentLayout() != null) {
-                    ro5 parentLayout = S.getParentLayout();
+                    qo5 parentLayout = S.getParentLayout();
                     S.presentFragment(ProfileActivity.Q2(ux0Var3.J));
                     ol.g3(parentLayout, "botPermissionLocation");
                     ux0Var3.m(true);

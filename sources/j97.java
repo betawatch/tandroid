@@ -1,81 +1,38 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class j97 extends asb {
-    public final /* synthetic */ p97 w0;
+public final /* synthetic */ class j97 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ k97 b;
 
-    public j97(p97 p97Var) {
-        this.w0 = p97Var;
-        this.g0 = p97Var.d0.G;
+    public /* synthetic */ j97(k97 k97Var, byte b) {
+        this.a = b;
+        this.b = k97Var;
     }
 
-    @Override // lsb
-    public final void H(int i, int i2, t87 t87Var) {
-        qv1 qv1Var;
-        t87 t87Var2;
-        p97 p97Var = this.w0;
-        j97 j97Var = p97Var.e;
-        int i3 = j97Var.v - j97Var.u;
-        v97 v97Var = p97Var.d0;
-        if (i3 > zg7.s1(v97Var.x).l4.W1.f()) {
-            p97Var.f();
-            return;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        k97 k97Var = this.b;
+        switch (b) {
+            case 0:
+                if (k97Var.W != -1) {
+                    ds7.f(k97Var.Y.d0.x).j(k97Var.W);
+                    k97Var.W = -1;
+                    break;
+                }
+                break;
+            case 1:
+                k97Var.Y.i();
+                break;
+            default:
+                if (k97Var.W != -1) {
+                    ds7.f(k97Var.Y.d0.x).j(k97Var.W);
+                    k97Var.W = -1;
+                    break;
+                }
+                break;
         }
-        x87 x87Var = v97Var.d;
-        x87Var.e = j97Var.u;
-        x87Var.f = j97Var.v;
-        t87 a = p97Var.a(t87Var);
-        if (a != null && ((qv1Var = v97Var.d.d) == null || qv1Var.m || (t87Var2 = qv1Var.a) == null || t87Var2.e1() != a.e1())) {
-            v97Var.d.d = qv1.b(i, i2, a);
-        }
-        v97Var.b();
-        v97Var.a(true);
-    }
-
-    @Override // lsb
-    public final boolean a() {
-        t87 a;
-        TLRPC.Message message;
-        p97 p97Var = this.w0;
-        if (p97Var.a == 0 && (a = p97Var.a(null)) != null && (message = a.k) != null && message.rich_message != null) {
-            return false;
-        }
-        x87 x87Var = p97Var.d0.d;
-        return x87Var == null || !x87Var.s;
-    }
-
-    @Override // lsb
-    public final boolean d() {
-        t87 a;
-        TLRPC.Message message;
-        p97 p97Var = this.w0;
-        int i = p97Var.a;
-        if (i != 0 || p97Var.d0.d.i) {
-            return false;
-        }
-        return i != 0 || (a = p97Var.a(null)) == null || (message = a.k) == null || message.rich_message == null || vq9.c(p97Var.a(null));
-    }
-
-    @Override // lsb
-    public final stb p() {
-        return this.g0;
-    }
-
-    @Override // asb, lsb
-    public final void v() {
-        super.v();
-        ru ruVar = this.w0.f;
-        if (ruVar != null) {
-            ruVar.invalidate();
-        }
-    }
-
-    @Override // lsb
-    public final boolean y(t87 t87Var) {
-        p97 p97Var = this.w0;
-        return p97Var.a == 0 && !p97Var.d0.d.i && w();
     }
 }

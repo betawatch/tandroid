@@ -10,11 +10,11 @@ import android.view.View;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hy3 extends mc9 {
+public final class hy3 extends lc9 {
     public static final /* synthetic */ int q3 = 0;
-    public e07 f3;
+    public d07 f3;
     public boolean g3;
     public float h3;
     public float i3;
@@ -38,24 +38,24 @@ public final class hy3 extends mc9 {
     }
 
     public final void G1(int i, int i2) {
-        if (this.f3 == null || !(getLayoutManager() instanceof m95)) {
+        if (this.f3 == null || !(getLayoutManager() instanceof l95)) {
             return;
         }
-        m95 m95Var = (m95) getLayoutManager();
-        View m = m95Var.m(i);
-        int K0 = m95Var.K0();
-        if ((m == null && Math.abs(i - K0) > m95Var.J * 9.0f) || !mka.c()) {
-            this.f3.b = m95Var.K0() < i ? 0 : 1;
+        l95 l95Var = (l95) getLayoutManager();
+        View m = l95Var.m(i);
+        int K0 = l95Var.K0();
+        if ((m == null && Math.abs(i - K0) > l95Var.J * 9.0f) || !lka.c()) {
+            this.f3.b = l95Var.K0() < i ? 0 : 1;
             this.f3.o(i, i2, false, false);
         } else {
             ey3 ey3Var = new ey3((byte) 0, getContext(), this);
             ey3Var.a = i;
             ey3Var.p = i2;
-            m95Var.v0(ey3Var);
+            l95Var.v0(ey3Var);
         }
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         SparseArray sparseArray;
         ArrayList arrayList;
@@ -106,7 +106,7 @@ public final class hy3 extends mc9 {
                     int y = this.j3 ? (int) gy3Var.getY() : gy3Var.getTop();
                     ArrayList arrayList4 = (ArrayList) sparseArray.get(y);
                     if (arrayList4 == null) {
-                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) jg4.l(1, arrayList) : new ArrayList();
+                        arrayList4 = !arrayList.isEmpty() ? (ArrayList) ig4.l(1, arrayList) : new ArrayList();
                         sparseArray.put(y, arrayList4);
                     }
                     arrayList4.add(gy3Var);
@@ -149,7 +149,7 @@ public final class hy3 extends mc9 {
                     fy3Var = new fy3(this);
                     fy3Var.l(7);
                 } else {
-                    fy3Var = (fy3) jg4.l(1, arrayList2);
+                    fy3Var = (fy3) ig4.l(1, arrayList2);
                 }
                 fy3Var.N = S;
                 fy3Var.e();
@@ -192,14 +192,14 @@ public final class hy3 extends mc9 {
     }
 
     @Override // androidx.recyclerview.widget.RecyclerView
-    public final void setLayoutManager(ad9 ad9Var) {
-        super.setLayoutManager(ad9Var);
+    public final void setLayoutManager(zc9 zc9Var) {
+        super.setLayoutManager(zc9Var);
         this.f3 = null;
-        if (ad9Var instanceof v86) {
-            e07 e07Var = new e07(this, (v86) ad9Var);
-            this.f3 = e07Var;
-            e07Var.r = new dy3(this, (byte) 0);
-            e07Var.n = new iw3(this, (byte) 2);
+        if (zc9Var instanceof u86) {
+            d07 d07Var = new d07(this, (u86) zc9Var);
+            this.f3 = d07Var;
+            d07Var.r = new dy3(this, (byte) 0);
+            d07Var.n = new iw3(this, (byte) 2);
         }
     }
 }

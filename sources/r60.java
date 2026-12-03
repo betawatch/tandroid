@@ -1,17 +1,17 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class r60 implements xv7 {
+public final class r60 implements wv7 {
     public static final r60 a = new r60();
-    public static final ld4 b = ld4.c("files");
-    public static final ld4 c = ld4.c("orgId");
+    public static final kd4 b = kd4.c("files");
+    public static final kd4 c = kd4.c("orgId");
 
     @Override // o54
     public final void a(Object obj, Object obj2) {
         b13 b13Var = (b13) obj;
-        yv7 yv7Var = (yv7) obj2;
-        yv7Var.a(b, ((f90) b13Var).a);
-        yv7Var.a(c, ((f90) b13Var).b);
+        xv7 xv7Var = (xv7) obj2;
+        xv7Var.a(b, ((f90) b13Var).a);
+        xv7Var.a(c, ((f90) b13Var).b);
     }
 }

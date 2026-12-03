@@ -1,35 +1,22 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class yq7 {
-    public final long a;
-    public final TLRPC.TL_sponsoredMessage b;
-    public final String c;
-    public final String d;
-    public final String e;
-    public final String f;
-    public final String g;
-    public final String h;
-    public String i;
-    public boolean j;
-    public boolean k;
+    public final int a;
+    public final boolean b;
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public int e = 1;
+    public int f = 10;
+    public boolean g;
+    public boolean h;
+    public boolean i;
 
-    public yq7(TLRPC.TL_sponsoredMessage tL_sponsoredMessage) {
-        long j = nmd.d;
-        nmd.d = 1 + j;
-        this.a = j;
-        this.b = tL_sponsoredMessage;
-        String str = tL_sponsoredMessage.title;
-        this.c = str == null ? "" : str;
-        String str2 = tL_sponsoredMessage.message;
-        this.d = str2 == null ? "" : str2;
-        String str3 = tL_sponsoredMessage.button_text;
-        this.e = str3 != null ? str3 : "";
-        this.f = tL_sponsoredMessage.url;
-        this.g = tL_sponsoredMessage.sponsor_info;
-        this.h = tL_sponsoredMessage.additional_info;
+    public yq7(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 }

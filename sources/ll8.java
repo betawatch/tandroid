@@ -1,91 +1,48 @@
 // default package
 
 import android.os.Handler;
+import android.os.Message;
+import java.util.TreeMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ll8 implements v7c {
-    public final iy9 a;
-    public final em4 b = new em4((byte) 3, false);
-    public final ck7 c = new ck7();
-    public long d = -9223372036854775807L;
-    public final /* synthetic */ ml8 e;
+public final class ll8 implements Handler.Callback {
+    public final n17 a;
+    public final rfd b;
+    public y73 f;
+    public boolean h;
+    public boolean n;
+    public boolean r;
+    public final TreeMap e = new TreeMap();
+    public final Handler d = gic.q(this);
+    public final cs c = new cs((byte) 1);
 
-    public ll8(ml8 ml8Var, o17 o17Var) {
-        this.e = ml8Var;
-        this.a = new iy9(o17Var, null, null);
+    public ll8(y73 y73Var, rfd rfdVar, n17 n17Var) {
+        this.f = y73Var;
+        this.b = rfdVar;
+        this.a = n17Var;
     }
 
-    @Override // v7c
-    public final void a(long j, int i, int i2, int i3, u7c u7cVar) {
-        long j2;
-        long j3;
-        this.a.a(j, i, i2, i3, u7cVar);
-        while (this.a.A(false)) {
-            ck7 ck7Var = this.c;
-            ck7Var.clear();
-            if (this.a.F(this.b, ck7Var, 0, false) == -4) {
-                ck7Var.e();
-            } else {
-                ck7Var = null;
+    @Override // android.os.Handler.Callback
+    public final boolean handleMessage(Message message) {
+        if (!this.r) {
+            if (message.what != 1) {
+                return false;
             }
-            if (ck7Var != null) {
-                long j4 = ck7Var.e;
-                ak7 a = this.e.c.a(ck7Var);
-                if (a != null) {
-                    g74 g74Var = (g74) a.a[0];
-                    String str = g74Var.a;
-                    String str2 = g74Var.b;
-                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
-                        try {
-                            j3 = hic.W(hic.r(g74Var.e));
-                        } catch (g38 unused) {
-                            j3 = -9223372036854775807L;
-                        }
-                        if (j3 != -9223372036854775807L) {
-                            kl8 kl8Var = new kl8(j4, j3);
-                            Handler handler = this.e.d;
-                            handler.sendMessage(handler.obtainMessage(1, kl8Var));
-                        }
-                    }
-                }
+            jl8 jl8Var = (jl8) message.obj;
+            long j = jl8Var.a;
+            long j2 = jl8Var.b;
+            Long valueOf = Long.valueOf(j2);
+            TreeMap treeMap = this.e;
+            Long l = (Long) treeMap.get(valueOf);
+            if (l == null) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
+                return true;
+            }
+            if (l.longValue() > j) {
+                treeMap.put(Long.valueOf(j2), Long.valueOf(j));
             }
         }
-        iy9 iy9Var = this.a;
-        ey9 ey9Var = iy9Var.a;
-        synchronized (iy9Var) {
-            int i4 = iy9Var.s;
-            j2 = i4 == 0 ? -1L : iy9Var.j(i4);
-        }
-        ey9Var.b(j2);
-    }
-
-    @Override // v7c
-    public final void b(d38 d38Var, int i, int i2) {
-        this.a.b(d38Var, i, 0);
-    }
-
-    @Override // v7c
-    public final int c(y83 y83Var, int i, boolean z) {
-        return this.a.c(y83Var, i, z);
-    }
-
-    @Override // v7c
-    public final void e(int i, d38 d38Var) {
-        b(d38Var, i, 0);
-    }
-
-    @Override // v7c
-    public final int f(y83 y83Var, int i, boolean z) {
-        return c(y83Var, i, z);
-    }
-
-    @Override // v7c
-    public final void g(dr4 dr4Var) {
-        this.a.g(dr4Var);
-    }
-
-    @Override // v7c
-    public final void d(long j) {
+        return true;
     }
 }

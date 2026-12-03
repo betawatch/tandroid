@@ -4,7 +4,7 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class fwa implements og3 {
     public final char a;
@@ -16,7 +16,7 @@ public final class fwa implements og3 {
     }
 
     @Override // og3
-    public final void a(oqb oqbVar, oqb oqbVar2, int i) {
+    public final void a(nqb nqbVar, nqb nqbVar2, int i) {
         og3 og3Var;
         LinkedList linkedList = this.c;
         Iterator it = linkedList.iterator();
@@ -31,7 +31,7 @@ public final class fwa implements og3 {
                 }
             }
         }
-        og3Var.a(oqbVar, oqbVar2, i);
+        og3Var.a(nqbVar, nqbVar2, i);
     }
 
     @Override // og3

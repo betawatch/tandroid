@@ -1,30 +1,29 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class ko4 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ qo4 b;
+public final class ko4 implements ru3 {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ l53 b;
 
-    public /* synthetic */ ko4(qo4 qo4Var, byte b) {
-        this.a = b;
-        this.b = qo4Var;
+    public ko4(l53 l53Var, ArrayList arrayList) {
+        this.b = l53Var;
+        this.a = arrayList;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        qo4 qo4Var = this.b;
-        switch (b) {
-            case 0:
-                qo4Var.a.c(false, true);
-                break;
-            default:
-                qo4Var.y = null;
-                break;
+    @Override // ru3
+    public final void a(mva mvaVar, boolean z, float f, float f2) {
+        ArrayList arrayList = mvaVar.k;
+        int indexOf = arrayList.indexOf(this);
+        if (indexOf >= 0) {
+            arrayList.set(indexOf, null);
+        }
+        ArrayList arrayList2 = this.a;
+        arrayList2.add(mvaVar);
+        if (arrayList2.size() == 2) {
+            this.b.b();
         }
     }
 }

@@ -32,9 +32,9 @@ import org.telegram.ui.Components.r;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class pu1 extends psa {
+public final class pu1 extends osa {
     public final nu1 A0;
     public final RectF B0;
     public float C0;
@@ -57,8 +57,8 @@ public final class pu1 extends psa {
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Type inference failed for: r1v2, types: [nu1] */
     /* JADX WARN: Type inference failed for: r2v5, types: [nu1] */
-    public pu1(bw1 bw1Var, Context context, ro5 ro5Var) {
-        super(context, ro5Var);
+    public pu1(bw1 bw1Var, Context context, qo5 qo5Var) {
+        super(context, qo5Var);
         this.H0 = bw1Var;
         final byte b = 0;
         this.q0 = 0;
@@ -66,20 +66,20 @@ public final class pu1 extends psa {
         this.u0 = new ArrayList();
         this.v0 = new ArrayList();
         this.w0 = new ArrayList();
-        this.z0 = new tm5(this) { // from class: nu1
+        this.z0 = new sm5(this) { // from class: nu1
             public final /* synthetic */ pu1 b;
 
             {
                 this.b = this;
             }
 
-            @Override // tm5
-            public final void a(nkb nkbVar, RectF rectF) {
+            @Override // sm5
+            public final void a(mkb mkbVar, RectF rectF) {
                 byte b2 = b;
-                nkbVar.b = true;
+                mkbVar.b = true;
             }
 
-            @Override // tm5
+            @Override // sm5
             public final void e(Canvas canvas, RectF rectF) {
                 switch (b) {
                     case 0:
@@ -148,7 +148,7 @@ public final class pu1 extends psa {
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, xtb.l0(xtb.p1(f * 0.85f, bw1Var3.getThemedColor(xtb.d6))));
+                                canvas.drawRect(rectF2, wtb.l0(wtb.p1(f * 0.85f, bw1Var3.getThemedColor(wtb.d6))));
                             }
                             rl0.b(pu1Var.z0, canvas, rectF, bw1Var3.A0, pu1Var, i2);
                             ru ruVar = bw1Var3.a4;
@@ -173,20 +173,20 @@ public final class pu1 extends psa {
             }
         };
         final byte b2 = 1;
-        this.A0 = new tm5(this) { // from class: nu1
+        this.A0 = new sm5(this) { // from class: nu1
             public final /* synthetic */ pu1 b;
 
             {
                 this.b = this;
             }
 
-            @Override // tm5
-            public final void a(nkb nkbVar, RectF rectF) {
+            @Override // sm5
+            public final void a(mkb mkbVar, RectF rectF) {
                 byte b22 = b2;
-                nkbVar.b = true;
+                mkbVar.b = true;
             }
 
-            @Override // tm5
+            @Override // sm5
             public final void e(Canvas canvas, RectF rectF) {
                 switch (b2) {
                     case 0:
@@ -255,7 +255,7 @@ public final class pu1 extends psa {
                             int i2 = (int) ((1.0f - f) * 255.0f);
                             int i3 = (int) (255.0f * f);
                             if (f > 0.0f) {
-                                canvas.drawRect(rectF2, xtb.l0(xtb.p1(f * 0.85f, bw1Var3.getThemedColor(xtb.d6))));
+                                canvas.drawRect(rectF2, wtb.l0(wtb.p1(f * 0.85f, bw1Var3.getThemedColor(wtb.d6))));
                             }
                             rl0.b(pu1Var.z0, canvas, rectF, bw1Var3.A0, pu1Var, i2);
                             ru ruVar = bw1Var3.a4;
@@ -294,13 +294,13 @@ public final class pu1 extends psa {
         if (ht1Var != null) {
             ht1Var.setTranslationY(bw1Var.D1 != null ? r2.getCurrentHeight() : 0);
         }
-        fk5 fk5Var = bw1Var.L1;
-        if (fk5Var != null) {
-            fk5Var.setTranslationY(0.0f);
+        ek5 ek5Var = bw1Var.L1;
+        if (ek5Var != null) {
+            ek5Var.setTranslationY(0.0f);
         }
-        fk5 fk5Var2 = bw1Var.K1;
-        if (fk5Var2 != null) {
-            fk5Var2.setTranslationY(0.0f);
+        ek5 ek5Var2 = bw1Var.K1;
+        if (ek5Var2 != null) {
+            ek5Var2.setTranslationY(0.0f);
         }
         bw1Var.f1.setTranslationY(0.0f);
         bw1Var.R.setTranslationY(0.0f);
@@ -322,17 +322,17 @@ public final class pu1 extends psa {
         bw1Var.N7();
     }
 
-    @Override // psa
+    @Override // osa
     public final boolean P() {
         return false;
     }
 
-    @Override // psa
+    @Override // osa
     public final boolean Q() {
         return false;
     }
 
-    @Override // psa
+    @Override // osa
     public final int R() {
         d51 d51Var = this.H0.Y1;
         if (d51Var == null || !d51Var.isShowing()) {
@@ -342,19 +342,19 @@ public final class pu1 extends psa {
         return 0;
     }
 
-    @Override // psa
+    @Override // osa
     public final void U(Drawable drawable) {
         bw1 bw1Var = this.H0;
-        n1d n1dVar = bw1Var.Y;
-        w25 c = n1dVar.c(drawable);
-        float B = ol.B(n1dVar.b(c));
-        float B2 = ol.B(n1dVar.a(c));
+        m1d m1dVar = bw1Var.Y;
+        v25 c = m1dVar.c(drawable);
+        float B = ol.B(m1dVar.b(c));
+        float B2 = ol.B(m1dVar.a(c));
         bw1Var.wc = B <= 0.721f;
         bw1Var.xc = B2 <= 0.9f;
         bw1Var.N.a = c;
-        b35 b35Var = bw1Var.J;
-        if (b35Var != null) {
-            Iterator it = b35Var.w.iterator();
+        a35 a35Var = bw1Var.J;
+        if (a35Var != null) {
+            Iterator it = a35Var.w.iterator();
             while (it.hasNext()) {
                 em0 em0Var = ((gm0) it.next()).h0;
                 if (em0Var != null) {
@@ -362,9 +362,9 @@ public final class pu1 extends psa {
                 }
             }
         }
-        b35 b35Var2 = bw1Var.K;
-        if (b35Var2 != null) {
-            Iterator it2 = b35Var2.w.iterator();
+        a35 a35Var2 = bw1Var.K;
+        if (a35Var2 != null) {
+            Iterator it2 = a35Var2.w.iterator();
             while (it2.hasNext()) {
                 em0 em0Var2 = ((gm0) it2.next()).h0;
                 if (em0Var2 != null) {
@@ -374,7 +374,7 @@ public final class pu1 extends psa {
         }
         k02 k02Var = bw1Var.Z;
         if (k02Var != null) {
-            k02Var.setOverlayColor(bw1Var.T7() ? bw1Var.getThemedColor(xtb.va) : 0);
+            k02Var.setOverlayColor(bw1Var.T7() ? bw1Var.getThemedColor(wtb.va) : 0);
             bw1Var.Z.invalidate();
         }
         ob2 ob2Var = bw1Var.U;
@@ -476,11 +476,11 @@ public final class pu1 extends psa {
     public final boolean b0(Canvas canvas, View view, long j) {
         y81 y81Var;
         a aVar;
-        t87 t87Var;
+        s87 s87Var;
         boolean z;
         boolean z2;
         qs1 qs1Var;
-        t87 t87Var2;
+        s87 s87Var2;
         r rVar;
         a aVar2;
         a aVar3;
@@ -498,8 +498,8 @@ public final class pu1 extends psa {
                             if (view != aVar) {
                             }
                         }
-                        t87Var = MediaController.y().v0;
-                        if (t87Var == null) {
+                        s87Var = MediaController.y().v0;
+                        if (s87Var == null) {
                         }
                         z = false;
                         z2 = false;
@@ -512,23 +512,23 @@ public final class pu1 extends psa {
                             if (view != bw1Var.U) {
                             }
                         }
-                        t87Var = MediaController.y().v0;
-                        if (t87Var == null && t87Var.T == 0) {
-                            z = t87Var.g4();
-                            if (z || t87.K4(t87Var.k)) {
+                        s87Var = MediaController.y().v0;
+                        if (s87Var == null && s87Var.T == 0) {
+                            z = s87Var.g4();
+                            if (z || s87.K4(s87Var.k)) {
                                 z2 = true;
                                 if (view == bw1Var.K8) {
                                     canvas.save();
                                     canvas.translate(0.0f, (-bw1Var.ma) - (bw1Var.ta != 0.0f ? (bw1Var.A0.getMeasuredHeight() - bw1Var.ma) * bw1Var.ta : 0.0f));
-                                    if (t87Var != null && t87Var.D == 5) {
-                                        if (xtb.k3 != null && bw1Var.M8.d) {
+                                    if (s87Var != null && s87Var.D == 5) {
+                                        if (wtb.k3 != null && bw1Var.M8.d) {
                                             int x = ((int) view.getX()) - ol.M(3.0f);
                                             int y = ((int) view.getY()) - ol.M(2.0f);
                                             canvas.save();
                                             canvas.scale(bw1Var.K8.getScaleX(), bw1Var.K8.getScaleY(), view.getX(), view.getY());
-                                            xtb.k3.setAlpha(es7.d4);
-                                            xtb.k3.setBounds(x, y, ol.M(6.0f) + ol.c3(bw1Var.e8(), bw1Var.T7()) + x, ol.M(6.0f) + ol.c3(bw1Var.e8(), bw1Var.T7()) + y);
-                                            xtb.k3.draw(canvas);
+                                            wtb.k3.setAlpha(ds7.d4);
+                                            wtb.k3.setBounds(x, y, ol.M(6.0f) + ol.c3(bw1Var.e8(), bw1Var.T7()) + x, ol.M(6.0f) + ol.c3(bw1Var.e8(), bw1Var.T7()) + y);
+                                            wtb.k3.draw(canvas);
                                             canvas.restore();
                                         }
                                         z3 = super.drawChild(canvas, view, j);
@@ -545,7 +545,7 @@ public final class pu1 extends psa {
                                     super.drawChild(canvas, bw1Var.q3, j);
                                 }
                                 z3 = super.drawChild(canvas, view, j);
-                                if (z2 && view == bw1Var.A0 && t87Var.D != 5 && (qs1Var = bw1Var.K8) != null && qs1Var.getTag() != null) {
+                                if (z2 && view == bw1Var.A0 && s87Var.D != 5 && (qs1Var = bw1Var.K8) != null && qs1Var.getTag() != null) {
                                     canvas.save();
                                     canvas.translate(0.0f, ((-bw1Var.ma) - (bw1Var.ta != 0.0f ? (bw1Var.A0.getMeasuredHeight() - bw1Var.ma) * bw1Var.ta : 0.0f)) + bw1Var.na);
                                     super.drawChild(canvas, bw1Var.K8, j);
@@ -560,7 +560,7 @@ public final class pu1 extends psa {
                                         } else {
                                             ld2Var.j1(canvas);
                                             ld2 ld2Var2 = bw1Var.L8;
-                                            if (!ld2Var2.W9 && ((t87Var2 = ld2Var2.T5) == null || t87Var2.D != 27)) {
+                                            if (!ld2Var2.W9 && ((s87Var2 = ld2Var2.T5) == null || s87Var2.D != 27)) {
                                                 ld2Var2.A1(ld2Var2.getAlpha(), canvas, true);
                                             }
                                         }
@@ -588,7 +588,7 @@ public final class pu1 extends psa {
             return true;
         }
         bw1 bw1Var = this.H0;
-        return view == bw1Var.N2 || view == bw1Var.F1 || view == bw1Var.L9 || view == bw1Var.Z || view == bw1Var.Z3 || view == bw1Var.n0 || (view instanceof kra);
+        return view == bw1Var.N2 || view == bw1Var.F1 || view == bw1Var.L9 || view == bw1Var.Z || view == bw1Var.Z3 || view == bw1Var.n0 || (view instanceof jra);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:292:0x06aa, code lost:
@@ -618,7 +618,7 @@ public final class pu1 extends psa {
     /* JADX WARN: Removed duplicated region for block: B:355:0x06ad  */
     /* JADX WARN: Removed duplicated region for block: B:367:0x0697  */
     /* JADX WARN: Removed duplicated region for block: B:369:0x054c  */
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // osa, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -644,10 +644,10 @@ public final class pu1 extends psa {
         ArrayList arrayList4;
         float f5;
         em1 em1Var;
-        o87 o87Var;
+        n87 n87Var;
         ld2 ld2Var;
-        l87 l87Var;
-        o87 o87Var2;
+        k87 k87Var;
+        n87 n87Var2;
         int i4;
         View view;
         int i5;
@@ -671,14 +671,14 @@ public final class pu1 extends psa {
         float f14;
         float f15;
         View view2;
-        l87 l87Var2;
+        k87 k87Var2;
         Integer num;
         float f16;
         pu1 pu1Var2;
-        ga9 ga9Var;
+        fa9 fa9Var;
         em1 em1Var2;
         float f17;
-        stb stbVar;
+        rtb rtbVar;
         float f18;
         em1 em1Var3;
         float f19;
@@ -710,13 +710,13 @@ public final class pu1 extends psa {
         }
         bw1Var.vd(false, false);
         bw1Var.ed();
-        fk5 fk5Var = bw1Var.v2;
-        if (fk5Var != null && fk5Var.W) {
-            fk5Var.z();
+        ek5 ek5Var = bw1Var.v2;
+        if (ek5Var != null && ek5Var.W) {
+            ek5Var.z();
         }
-        fk5 fk5Var2 = bw1Var.x2;
-        if (fk5Var2 != null && fk5Var2.W) {
-            fk5Var2.z();
+        ek5 ek5Var2 = bw1Var.x2;
+        if (ek5Var2 != null && ek5Var2.W) {
+            ek5Var2.z();
         }
         float f22 = 0.2f;
         float f23 = 2.0f;
@@ -741,8 +741,8 @@ public final class pu1 extends psa {
                 break;
             }
             ld2 ld2Var4 = (ld2) arrayList7.get(i9);
-            p87 p87Var = ld2Var4.getMessageObject().N1;
-            if (p87Var != null) {
+            o87 o87Var = ld2Var4.getMessageObject().N1;
+            if (o87Var != null) {
                 canvas2.save();
                 aVar7 = ((e) bw1Var).actionBar;
                 if (aVar7.getVisibility() == 0) {
@@ -763,22 +763,22 @@ public final class pu1 extends psa {
                 canvas2.clipRect(0.0f, i7 + bw1Var.S9, pu1Var3.getWidth(), pu1Var3.getHeight());
                 ImageReceiver photoImage = ld2Var4.getPhotoImage();
                 ld2Var4.getLocationInWindow(ol.R);
-                int topViewEnterProgress = (int) ((bw1Var.a0.getTopViewEnterProgress() * ol.M(48.0f)) + ((int) ny6.B(1.0f, p87Var.g, ld2Var4.getTranslationY(), r8[1])));
-                boolean z5 = p87Var.h;
-                float f25 = p87Var.e;
-                float f26 = p87Var.b;
+                int topViewEnterProgress = (int) ((bw1Var.a0.getTopViewEnterProgress() * ol.M(48.0f)) + ((int) my6.B(1.0f, o87Var.g, ld2Var4.getTranslationY(), r8[1])));
+                boolean z5 = o87Var.h;
+                float f25 = o87Var.e;
+                float f26 = o87Var.b;
                 float f27 = topViewEnterProgress;
                 if (z5) {
-                    canvas2.translate(f25, ol.S1(f26, f27, p87Var.g));
+                    canvas2.translate(f25, ol.S1(f26, f27, o87Var.g));
                 } else {
-                    canvas2.translate(f25, ol.S1(f26, photoImage.s() + f27, p87Var.g));
+                    canvas2.translate(f25, ol.S1(f26, photoImage.s() + f27, o87Var.g));
                 }
-                float f28 = p87Var.d;
+                float f28 = o87Var.d;
                 canvas2.scale(f28, f28);
-                if (!p87Var.h) {
+                if (!o87Var.h) {
                     canvas2.translate(-photoImage.r(), -photoImage.s());
                 }
-                ld2Var4.setTimeAlpha(p87Var.f);
+                ld2Var4.setTimeAlpha(o87Var.f);
                 ld2Var4.draw(canvas2);
                 canvas2.restore();
             } else {
@@ -859,7 +859,7 @@ public final class pu1 extends psa {
                 canvas3 = canvas;
                 float y = ((bw1Var.A0.getY() + bw1Var.R9) - bw1Var.T9) - ol.M(4.0f);
                 View view6 = bw1Var.b9;
-                o87 currentMessagesGroup = view6 instanceof ld2 ? ((ld2) view6).getCurrentMessagesGroup() : null;
+                n87 currentMessagesGroup = view6 instanceof ld2 ? ((ld2) view6).getCurrentMessagesGroup() : null;
                 int childCount = bw1Var.A0.getChildCount();
                 int i10 = 0;
                 boolean z6 = false;
@@ -876,19 +876,19 @@ public final class pu1 extends psa {
                     View childAt = bw1Var.A0.getChildAt(i10);
                     if (childAt instanceof ld2) {
                         ld2Var = (ld2) childAt;
-                        o87Var = ld2Var.getCurrentMessagesGroup();
-                        l87Var = ld2Var.getCurrentPosition();
+                        n87Var = ld2Var.getCurrentMessagesGroup();
+                        k87Var = ld2Var.getCurrentPosition();
                         em1Var = null;
                     } else {
                         em1Var = childAt instanceof em1 ? (em1) childAt : null;
-                        o87Var = null;
+                        n87Var = null;
                         ld2Var = null;
-                        l87Var = null;
+                        k87Var = null;
                     }
                     float f33 = y;
-                    if ((childAt == bw1Var.b9 || (currentMessagesGroup != null && currentMessagesGroup == o87Var)) && childAt.getAlpha() != f4) {
+                    if ((childAt == bw1Var.b9 || (currentMessagesGroup != null && currentMessagesGroup == n87Var)) && childAt.getAlpha() != f4) {
                         if (z6 || ld2Var == null || currentMessagesGroup == null) {
-                            o87Var2 = currentMessagesGroup;
+                            n87Var2 = currentMessagesGroup;
                             i4 = childCount;
                             view = childAt;
                             i5 = i10;
@@ -902,20 +902,20 @@ public final class pu1 extends psa {
                         } else {
                             ArrayList arrayList8 = currentMessagesGroup.d;
                             f7 = 9.0f;
-                            n87 n87Var = currentMessagesGroup.m;
-                            o87Var2 = currentMessagesGroup;
-                            ld2 ld2Var5 = n87Var.m;
+                            m87 m87Var = currentMessagesGroup.m;
+                            n87Var2 = currentMessagesGroup;
+                            ld2 ld2Var5 = m87Var.m;
                             i4 = childCount;
                             if (ld2Var5 != null) {
                                 float U1 = ld2Var5.U1(true);
-                                float f34 = n87Var.a + U1 + n87Var.e;
-                                float f35 = n87Var.b + n87Var.f;
-                                float f36 = n87Var.c + U1 + n87Var.g;
+                                float f34 = m87Var.a + U1 + m87Var.e;
+                                float f35 = m87Var.b + m87Var.f;
+                                float f36 = m87Var.c + U1 + m87Var.g;
                                 float f37 = f35;
-                                float f38 = n87Var.d + n87Var.h;
-                                if (!n87Var.j) {
-                                    f37 = n87Var.m.getTranslationY() + f37;
-                                    f38 = n87Var.m.getTranslationY() + f38;
+                                float f38 = m87Var.d + m87Var.h;
+                                if (!m87Var.j) {
+                                    f37 = m87Var.m.getTranslationY() + f37;
+                                    f38 = m87Var.m.getTranslationY() + f38;
                                 }
                                 float M = f37 < (bw1Var.R9 - ((float) bw1Var.T9)) - ((float) ol.M(20.0f)) ? (bw1Var.R9 - bw1Var.T9) - ol.M(20.0f) : f37;
                                 view = childAt;
@@ -931,9 +931,9 @@ public final class pu1 extends psa {
                                         break;
                                     }
                                     int i12 = size2;
-                                    t87 t87Var = (t87) arrayList8.get(i11);
+                                    s87 s87Var = (s87) arrayList8.get(i11);
                                     int i13 = i11;
-                                    if (bw1Var.o6[t87.B0(t87Var.k) == bw1Var.l6 ? (char) 0 : (char) 1].indexOfKey(t87Var.e1()) < 0) {
+                                    if (bw1Var.o6[s87.B0(s87Var.k) == bw1Var.l6 ? (char) 0 : (char) 1].indexOfKey(s87Var.e1()) < 0) {
                                         ld2Var3 = ld2Var;
                                         z3 = false;
                                         break;
@@ -949,14 +949,14 @@ public final class pu1 extends psa {
                                 fs1 fs1Var3 = bw1Var.X1;
                                 canvas3.clipRect(f4, f33 + (fs1Var3 != null ? fs1Var3.e() : f4), getMeasuredWidth(), d);
                                 canvas3.translate(f4, bw1Var.A0.getY());
-                                boolean z7 = n87Var.k;
-                                boolean z8 = n87Var.l;
+                                boolean z7 = m87Var.k;
+                                boolean z8 = m87Var.l;
                                 arrayList6 = arrayList4;
                                 oyVar = oyVar2;
                                 ld2Var2 = ld2Var3;
                                 z = true;
                                 f6 = 1.0f;
-                                n87Var.m.K0(canvas, (int) f34, (int) M, (int) f36, (int) M2, z7, z8, z3, 0);
+                                m87Var.m.K0(canvas, (int) f34, (int) M, (int) f36, (int) M2, z7, z8, z3, 0);
                                 canvas.restore();
                                 z2 = true;
                                 if (ld2Var2 != null && ld2Var2.getPhotoImage().F()) {
@@ -964,7 +964,7 @@ public final class pu1 extends psa {
                                 }
                                 float left = bw1Var.A0.getLeft();
                                 float right = bw1Var.A0.getRight();
-                                float measuredHeight4 = (((getMeasuredHeight() - oyVar.e()) - bw1Var.sd) - bw1Var.t7(f7c.c)) - ol.M(f7);
+                                float measuredHeight4 = (((getMeasuredHeight() - oyVar.e()) - bw1Var.sd) - bw1Var.t7(e7c.c)) - ol.M(f7);
                                 fs1Var = bw1Var.X1;
                                 if (fs1Var == null) {
                                     float max = Math.max(0.0f, fs1Var.e());
@@ -1015,13 +1015,13 @@ public final class pu1 extends psa {
                                     }
                                     canvas4.clipRect(f14, f12, f15, f13);
                                     canvas4.translate(view.getX() + bw1Var.A0.getLeft(), view.getY() + bw1Var.A0.getY());
-                                    if (ld2Var2 != null && o87Var2 == null && ld2Var2.L0()) {
+                                    if (ld2Var2 != null && n87Var2 == null && ld2Var2.L0()) {
                                         canvas4.save();
                                         canvas4.translate(0.0f, ld2Var2.getPaddingTop());
                                         ld2Var2.M0(canvas4, z, false);
                                         canvas4.restore();
                                     }
-                                    if (ld2Var2 != null && o87Var2 == null) {
+                                    if (ld2Var2 != null && n87Var2 == null) {
                                         ld2Var2.b1(canvas4, bw1Var.d9);
                                     }
                                     view2 = view;
@@ -1051,12 +1051,12 @@ public final class pu1 extends psa {
                                     f15 = f41;
                                     view2 = view;
                                 }
-                                l87Var2 = l87Var;
-                                if (l87Var2 != null) {
+                                k87Var2 = k87Var;
+                                if (k87Var2 != null) {
                                     if (ld2Var2 != null) {
                                     }
                                     num = bw1Var.e9;
-                                    if (num == null && ld2Var2 != null && o87Var2 == null) {
+                                    if (num == null && ld2Var2 != null && n87Var2 == null) {
                                         if (bw1Var.V8 != null) {
                                             bw1Var.W8.reset();
                                             float measuredWidth3 = getMeasuredWidth() / bw1Var.T8.getWidth();
@@ -1108,8 +1108,8 @@ public final class pu1 extends psa {
                                         float f45 = f14;
                                         View view7 = view2;
                                         if (num != null && em1Var != null) {
-                                            stb stbVar2 = em1Var.h1;
-                                            ga9 ga9Var2 = em1Var.F0;
+                                            rtb rtbVar2 = em1Var.h1;
+                                            fa9 fa9Var2 = em1Var.F0;
                                             if (bw1Var.V8 == null) {
                                                 bw1Var.W8.reset();
                                                 float measuredWidth4 = pu1Var2.getMeasuredWidth() / bw1Var.T8.getWidth();
@@ -1117,10 +1117,10 @@ public final class pu1 extends psa {
                                                 bw1Var.U8.setLocalMatrix(bw1Var.W8);
                                                 bw1Var.V8.setAlpha((int) (bw1Var.d9 * 255.0f));
                                                 em1Var2 = em1Var;
-                                                ga9Var = ga9Var2;
+                                                fa9Var = fa9Var2;
                                                 canvas.drawRect(0.0f, 0.0f, pu1Var2.getMeasuredWidth(), pu1Var2.getMeasuredHeight(), bw1Var.V8);
                                             } else {
-                                                ga9Var = ga9Var2;
+                                                fa9Var = fa9Var2;
                                                 em1Var2 = em1Var;
                                                 bw1Var.X8.setAlpha((int) (bw1Var.Z8 * 255.0f * bw1Var.c9));
                                                 canvas.drawRect(0.0f, 0.0f, pu1Var2.getMeasuredWidth(), pu1Var2.getMeasuredHeight(), bw1Var.X8);
@@ -1131,7 +1131,7 @@ public final class pu1 extends psa {
                                                 if (alpha2 < f6) {
                                                     float f47 = f12;
                                                     float f48 = f13;
-                                                    stbVar = stbVar2;
+                                                    rtbVar = rtbVar2;
                                                     canvas.saveLayerAlpha(f45, f47, f44, f48, (int) (alpha2 * 255.0f), 31);
                                                     f18 = f48;
                                                     f17 = f47;
@@ -1139,7 +1139,7 @@ public final class pu1 extends psa {
                                                 } else {
                                                     canvas3 = canvas;
                                                     f17 = f12;
-                                                    stbVar = stbVar2;
+                                                    rtbVar = rtbVar2;
                                                     f18 = f13;
                                                     canvas3.save();
                                                 }
@@ -1147,31 +1147,31 @@ public final class pu1 extends psa {
                                                 canvas3.translate(view7.getX() + bw1Var.A0.getLeft(), view7.getY() + bw1Var.A0.getY() + view7.getPaddingTop());
                                                 Integer num2 = bw1Var.e9;
                                                 boolean z9 = bw1Var.a9;
-                                                ga9Var.getClass();
-                                                if (stbVar != null) {
+                                                fa9Var.getClass();
+                                                if (rtbVar != null) {
                                                     em1Var3 = em1Var2;
-                                                    stbVar.c(em1Var3.v0, em1Var3.u0 + ol.M(4.0f), em1Var2.getMeasuredWidth(), em1Var3.w0);
+                                                    rtbVar.c(em1Var3.v0, em1Var3.u0 + ol.M(4.0f), em1Var2.getMeasuredWidth(), em1Var3.w0);
                                                 } else {
                                                     em1Var3 = em1Var2;
-                                                    xtb.q(em1Var3.v0, em1Var3.u0 + ol.M(4.0f), em1Var3.getMeasuredWidth(), em1Var3.w0);
+                                                    wtb.q(em1Var3.v0, em1Var3.u0 + ol.M(4.0f), em1Var3.getMeasuredWidth(), em1Var3.w0);
                                                 }
-                                                ga9 ga9Var3 = ga9Var;
-                                                ga9Var3.A = f46;
-                                                ga9Var3.B = z9;
-                                                ga9Var3.d(canvas3, em1Var3.x2.c, num2);
+                                                fa9 fa9Var3 = fa9Var;
+                                                fa9Var3.A = f46;
+                                                fa9Var3.B = z9;
+                                                fa9Var3.d(canvas3, em1Var3.x2.c, num2);
                                                 canvas3.restore();
                                                 canvas3.save();
                                                 canvas3.translate(view7.getX() + bw1Var.A0.getLeft(), view7.getY() + bw1Var.A0.getY() + view7.getPaddingTop());
                                                 int i15 = bw1Var.f9;
                                                 Integer num3 = bw1Var.e9;
-                                                ga9Var3.getClass();
-                                                if (stbVar != null) {
-                                                    stbVar.c(em1Var3.v0, em1Var3.u0 + ol.M(4.0f), em1Var3.getMeasuredWidth(), em1Var3.w0);
+                                                fa9Var3.getClass();
+                                                if (rtbVar != null) {
+                                                    rtbVar.c(em1Var3.v0, em1Var3.u0 + ol.M(4.0f), em1Var3.getMeasuredWidth(), em1Var3.w0);
                                                 } else {
-                                                    xtb.q(em1Var3.v0, em1Var3.u0 + ol.M(4.0f), em1Var3.getMeasuredWidth(), em1Var3.w0);
+                                                    wtb.q(em1Var3.v0, em1Var3.u0 + ol.M(4.0f), em1Var3.getMeasuredWidth(), em1Var3.w0);
                                                 }
-                                                ga9Var3.A = f46;
-                                                ga9Var3.f(pu1Var2, canvas3, i15, num3);
+                                                fa9Var3.A = f46;
+                                                fa9Var3.f(pu1Var2, canvas3, i15, num3);
                                                 canvas3.restore();
                                                 z6 = z2;
                                             }
@@ -1179,14 +1179,14 @@ public final class pu1 extends psa {
                                     }
                                     canvas3 = canvas;
                                     z6 = z2;
-                                } else if (!l87Var2.h) {
-                                    if (l87Var2.a == 0) {
+                                } else if (!k87Var2.h) {
+                                    if (k87Var2.a == 0) {
                                     }
-                                    if (l87Var2 != null || (l87Var2.l & ld2Var2.F()) != 0) {
+                                    if (k87Var2 != null || (k87Var2.l & ld2Var2.F()) != 0) {
                                         arrayList5.add(ld2Var2);
                                     }
-                                    if (l87Var2 != null) {
-                                        int i16 = l87Var2.l;
+                                    if (k87Var2 != null) {
+                                        int i16 = k87Var2.l;
                                         if ((i16 & 8) != 0) {
                                         }
                                         num = bw1Var.e9;
@@ -1198,8 +1198,8 @@ public final class pu1 extends psa {
                                         float f452 = f14;
                                         View view72 = view2;
                                         if (num != null) {
-                                            stb stbVar22 = em1Var.h1;
-                                            ga9 ga9Var22 = em1Var.F0;
+                                            rtb rtbVar22 = em1Var.h1;
+                                            fa9 fa9Var22 = em1Var.F0;
                                             if (bw1Var.V8 == null) {
                                             }
                                             if (f11 < f10) {
@@ -1222,16 +1222,16 @@ public final class pu1 extends psa {
                                     canvas3 = canvas;
                                     z6 = z2;
                                 }
-                                if (l87Var2 != null || l87Var2.h) {
+                                if (k87Var2 != null || k87Var2.h) {
                                     arrayList3.add(ld2Var2);
                                 }
-                                if (l87Var2 != null || (l87Var2.a == 0 && l87Var2.c == 0 && ld2Var2.k2())) {
+                                if (k87Var2 != null || (k87Var2.a == 0 && k87Var2.c == 0 && ld2Var2.k2())) {
                                     arrayList2.add(ld2Var2);
                                 }
-                                if (l87Var2 != null) {
+                                if (k87Var2 != null) {
                                 }
                                 arrayList5.add(ld2Var2);
-                                if (l87Var2 != null) {
+                                if (k87Var2 != null) {
                                 }
                                 arrayList6.add(ld2Var2);
                                 num = bw1Var.e9;
@@ -1263,7 +1263,7 @@ public final class pu1 extends psa {
                         }
                         float left2 = bw1Var.A0.getLeft();
                         float right2 = bw1Var.A0.getRight();
-                        float measuredHeight42 = (((getMeasuredHeight() - oyVar.e()) - bw1Var.sd) - bw1Var.t7(f7c.c)) - ol.M(f7);
+                        float measuredHeight42 = (((getMeasuredHeight() - oyVar.e()) - bw1Var.sd) - bw1Var.t7(e7c.c)) - ol.M(f7);
                         fs1Var = bw1Var.X1;
                         if (fs1Var == null) {
                         }
@@ -1285,19 +1285,19 @@ public final class pu1 extends psa {
                         float max22 = Math.max(left2, bw1Var.n7());
                         if (f11 >= f10) {
                         }
-                        l87Var2 = l87Var;
-                        if (l87Var2 != null) {
+                        k87Var2 = k87Var;
+                        if (k87Var2 != null) {
                         }
-                        if (l87Var2 != null) {
+                        if (k87Var2 != null) {
                         }
                         arrayList3.add(ld2Var2);
-                        if (l87Var2 != null) {
+                        if (k87Var2 != null) {
                         }
                         arrayList2.add(ld2Var2);
-                        if (l87Var2 != null) {
+                        if (k87Var2 != null) {
                         }
                         arrayList5.add(ld2Var2);
-                        if (l87Var2 != null) {
+                        if (k87Var2 != null) {
                         }
                         arrayList6.add(ld2Var2);
                         num = bw1Var.e9;
@@ -1315,7 +1315,7 @@ public final class pu1 extends psa {
                     } else {
                         f6 = 1.0f;
                         pu1Var2 = this;
-                        o87Var2 = currentMessagesGroup;
+                        n87Var2 = currentMessagesGroup;
                         i4 = childCount;
                         i5 = i10;
                         oyVar = oyVar2;
@@ -1328,12 +1328,12 @@ public final class pu1 extends psa {
                     f = f6;
                     f2 = f16;
                     y = f33;
-                    currentMessagesGroup = o87Var2;
+                    currentMessagesGroup = n87Var2;
                     childCount = i4;
                 }
                 float f49 = y;
                 pu1Var = pu1Var3;
-                o87 o87Var3 = currentMessagesGroup;
+                n87 n87Var3 = currentMessagesGroup;
                 f5 = f;
                 f3 = f4;
                 int size3 = arrayList3.size();
@@ -1375,7 +1375,7 @@ public final class pu1 extends psa {
                         }
                     }
                 }
-                if (bw1Var.e9 != null && o87Var3 != null) {
+                if (bw1Var.e9 != null && n87Var3 != null) {
                     if (bw1Var.V8 != null) {
                         bw1Var.W8.reset();
                         float measuredWidth5 = pu1Var.getMeasuredWidth() / bw1Var.T8.getWidth();
@@ -1439,17 +1439,17 @@ public final class pu1 extends psa {
             if (ds1Var != null && ds1Var.getTag() != null) {
                 super.drawChild(canvas3, bw1Var.n3, SystemClock.uptimeMillis());
             }
-            mm4 mm4Var = bw1Var.L9;
-            if (mm4Var != null) {
-                super.drawChild(canvas3, mm4Var, SystemClock.uptimeMillis());
+            lm4 lm4Var = bw1Var.L9;
+            if (lm4Var != null) {
+                super.drawChild(canvas3, lm4Var, SystemClock.uptimeMillis());
             }
-            t69 t69Var = bw1Var.wa;
-            if (t69Var != null) {
-                super.drawChild(canvas3, t69Var, SystemClock.uptimeMillis());
+            s69 s69Var = bw1Var.wa;
+            if (s69Var != null) {
+                super.drawChild(canvas3, s69Var, SystemClock.uptimeMillis());
             }
-            fk5 fk5Var3 = bw1Var.t2;
-            if (fk5Var3 != null) {
-                super.drawChild(canvas3, fk5Var3, SystemClock.uptimeMillis());
+            ek5 ek5Var3 = bw1Var.t2;
+            if (ek5Var3 != null) {
+                super.drawChild(canvas3, ek5Var3, SystemClock.uptimeMillis());
             }
             UndoView undoView = bw1Var.N3;
             if (undoView != null && undoView.getVisibility() == 0) {
@@ -1459,16 +1459,16 @@ public final class pu1 extends psa {
             if (mt1Var != null && mt1Var.getVisibility() == 0) {
                 super.drawChild(canvas3, bw1Var.O3, SystemClock.uptimeMillis());
             }
-            fk5 fk5Var4 = bw1Var.M1;
-            if (fk5Var4 != null && fk5Var4.getVisibility() == 0) {
+            ek5 ek5Var4 = bw1Var.M1;
+            if (ek5Var4 != null && ek5Var4.getVisibility() == 0) {
                 super.drawChild(canvas3, bw1Var.M1, SystemClock.uptimeMillis());
             }
             zt1 zt1Var = bw1Var.Q1;
             if (zt1Var != null && zt1Var.getVisibility() == 0) {
                 super.drawChild(canvas3, bw1Var.Q1, SystemClock.uptimeMillis());
             }
-            fk5 fk5Var5 = bw1Var.O1;
-            if (fk5Var5 != null && fk5Var5.getVisibility() == 0) {
+            ek5 ek5Var5 = bw1Var.O1;
+            if (ek5Var5 != null && ek5Var5.getVisibility() == 0) {
                 super.drawChild(canvas3, bw1Var.O1, SystemClock.uptimeMillis());
             }
             ns1 ns1Var2 = bw1Var.a0;
@@ -1480,7 +1480,7 @@ public final class pu1 extends psa {
             }
         }
         if (bw1Var.Oa > 0 && pu1Var.f < ol.M(20.0f)) {
-            int themedColor = bw1Var.getThemedColor(xtb.d6);
+            int themedColor = bw1Var.getThemedColor(wtb.d6);
             Paint paint = pu1Var.x0;
             if (paint == null) {
                 paint = new Paint();
@@ -1573,8 +1573,8 @@ public final class pu1 extends psa {
         float y;
         boolean z;
         ws1 ws1Var;
-        ro5 ro5Var;
-        ro5 ro5Var2;
+        qo5 qo5Var;
+        qo5 qo5Var2;
         boolean z2;
         boolean z3;
         a aVar;
@@ -1597,7 +1597,7 @@ public final class pu1 extends psa {
         ns1 ns1Var2 = bw1Var.a0;
         if (ns1Var2 == null || !ns1Var2.o4 || motionEvent.getY() >= y) {
             bw1Var.I9 = motionEvent.getY();
-            ksb m = bw1Var.w9.m(getContext());
+            jsb m = bw1Var.w9.m(getContext());
             motionEvent.offsetLocation(-m.getX(), -m.getY());
             if (!bw1Var.w9.w() || !bw1Var.w9.m(getContext()).onTouchEvent(motionEvent)) {
                 motionEvent.offsetLocation(m.getX(), m.getY());
@@ -1616,8 +1616,8 @@ public final class pu1 extends psa {
                             if (!ws1Var.n) {
                                 return ws1Var.h(motionEvent);
                             }
-                            qk4 qk4Var = qk4.f;
-                            if (qk4Var == null || !qk4Var.a) {
+                            pk4 pk4Var = pk4.f;
+                            if (pk4Var == null || !pk4Var.a) {
                                 if (bw1Var.isInPreviewMode() && bw1Var.ia) {
                                     if (motionEvent.getAction() == 0) {
                                         int i = 2;
@@ -1627,9 +1627,9 @@ public final class pu1 extends psa {
                                         if (bw1Var.y1 != null) {
                                             int i2 = 0;
                                             for (int i3 = 3; i2 < i3; i3 = 3) {
-                                                o17 o17Var = bw1Var.y1.e[i2 == 0 ? 1 : i2 == 1 ? i : i3];
-                                                if (o17Var != null) {
-                                                    ((ew1) o17Var.b).getLocationInWindow(iArr2);
+                                                n17 n17Var = bw1Var.y1.e[i2 == 0 ? 1 : i2 == 1 ? i : i3];
+                                                if (n17Var != null) {
+                                                    ((ew1) n17Var.b).getLocationInWindow(iArr2);
                                                     Rect rect = ol.Q;
                                                     int i4 = iArr2[0] - iArr[0];
                                                     rect.set(i4, iArr2[1] - iArr[1], ol.M(56.0f) + i4, ol.M(61.0f) + (iArr2[1] - iArr[1]));
@@ -1674,14 +1674,14 @@ public final class pu1 extends psa {
                                         if (rr1Var3 != null) {
                                             rr1Var3.i0.c(false);
                                         }
-                                        if (this.F0 || (yze.a(this.C0, this.D0, motionEvent.getX(), motionEvent.getY()) < ol.M(6.0f) && SystemClock.elapsedRealtime() - this.E0 <= ViewConfiguration.getTapTimeout())) {
+                                        if (this.F0 || (xze.a(this.C0, this.D0, motionEvent.getX(), motionEvent.getY()) < ol.M(6.0f) && SystemClock.elapsedRealtime() - this.E0 <= ViewConfiguration.getTapTimeout())) {
                                             if (this.F0) {
-                                                ro5Var2 = ((e) bw1Var).parentLayout;
+                                                qo5Var2 = ((e) bw1Var).parentLayout;
                                                 bw1Var.removeSelfFromStack(false);
-                                                ((ActionBarLayout) ro5Var2).S(ProfileActivity.Q2(bw1Var.l6));
+                                                ((ActionBarLayout) qo5Var2).S(ProfileActivity.Q2(bw1Var.l6));
                                             } else {
-                                                ro5Var = ((e) bw1Var).parentLayout;
-                                                ((ActionBarLayout) ro5Var).p();
+                                                qo5Var = ((e) bw1Var).parentLayout;
+                                                ((ActionBarLayout) qo5Var).p();
                                             }
                                             motionEvent.setAction(3);
                                         }
@@ -1693,7 +1693,7 @@ public final class pu1 extends psa {
                                 if (super.dispatchTouchEvent(motionEvent) || z) {
                                 }
                             } else {
-                                qc0 qc0Var = (qc0) qk4.t().d;
+                                qc0 qc0Var = (qc0) pk4.t().d;
                                 if (qc0Var != null) {
                                     qc0Var.onTouchEvent(motionEvent);
                                     return true;
@@ -1718,9 +1718,9 @@ public final class pu1 extends psa {
                             }
                             is1Var.d = 0;
                             is1Var.c = 1.0f;
-                            moc mocVar = is1Var.N;
-                            if (mocVar != null) {
-                                mocVar.f(1.0f, 0, is1Var.b);
+                            loc locVar = is1Var.N;
+                            if (locVar != null) {
+                                locVar.f(1.0f, 0, is1Var.b);
                             }
                             is1Var.w(false);
                         }
@@ -1741,8 +1741,8 @@ public final class pu1 extends psa {
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         bw1 bw1Var = this.H0;
-        l6c l6cVar = bw1Var.n0;
-        float progress = (view == l6cVar || (view != null && (view == this.M || view == this.N)) || view == bw1Var.Z || (view instanceof kra) || l6cVar == null) ? 0.0f : l6cVar.getProgress() * bw1Var.n0.getContentWidth();
+        k6c k6cVar = bw1Var.n0;
+        float progress = (view == k6cVar || (view != null && (view == this.M || view == this.N)) || view == bw1Var.Z || (view instanceof jra) || k6cVar == null) ? 0.0f : k6cVar.getProgress() * bw1Var.n0.getContentWidth();
         if (progress <= 0.0f) {
             return b0(canvas, view, j);
         }
@@ -1753,7 +1753,7 @@ public final class pu1 extends psa {
         return b0;
     }
 
-    @Override // psa
+    @Override // osa
     public float getBottomOffset() {
         return this.H0.A0.getBottom();
     }
@@ -1763,7 +1763,7 @@ public final class pu1 extends psa {
     }
 
     public Drawable getCompactBackground() {
-        int themedColor = this.H0.getThemedColor(xtb.ua);
+        int themedColor = this.H0.getThemedColor(wtb.ua);
         ColorDrawable colorDrawable = this.G0;
         if (colorDrawable == null || colorDrawable.getColor() != themedColor) {
             this.G0 = new ColorDrawable(themedColor);
@@ -1771,7 +1771,7 @@ public final class pu1 extends psa {
         return this.G0;
     }
 
-    @Override // psa
+    @Override // osa
     public int getKeyboardHeight() {
         if (this.H0.ob) {
             return 0;
@@ -1779,12 +1779,12 @@ public final class pu1 extends psa {
         return super.getKeyboardHeight();
     }
 
-    @Override // psa
+    @Override // osa
     public float getListTranslationY() {
         return this.H0.A0.getTranslationY();
     }
 
-    @Override // psa
+    @Override // osa
     public Drawable getNewDrawable() {
         bw1 bw1Var = this.H0;
         if (bw1Var.T7()) {
@@ -1794,7 +1794,7 @@ public final class pu1 extends psa {
         return l != null ? l : super.getNewDrawable();
     }
 
-    @Override // psa
+    @Override // osa
     public boolean getNewDrawableMotion() {
         TLRPC.WallPaper wallPaper = this.H0.Da.g;
         if (wallPaper == null) {
@@ -1804,36 +1804,36 @@ public final class pu1 extends psa {
         return wallPaperSettings != null && wallPaperSettings.motion;
     }
 
-    @Override // psa
+    @Override // osa
     public int getScrollOffset() {
         return this.H0.A0.computeVerticalScrollOffset();
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // osa, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
-        ro5 ro5Var;
-        ro5 ro5Var2;
-        ro5 ro5Var3;
+        qo5 qo5Var;
+        qo5 qo5Var2;
+        qo5 qo5Var3;
         wr1 wr1Var;
         super.onAttachedToWindow();
         bw1 bw1Var = this.H0;
         if (bw1Var.ob) {
             this.I.b = bw1Var.m1;
         } else {
-            ro5Var = ((e) bw1Var).parentLayout;
-            if (ro5Var != null) {
-                ro5Var2 = ((e) bw1Var).parentLayout;
-                if (((ActionBarLayout) ro5Var2).b) {
+            qo5Var = ((e) bw1Var).parentLayout;
+            if (qo5Var != null) {
+                qo5Var2 = ((e) bw1Var).parentLayout;
+                if (((ActionBarLayout) qo5Var2).b) {
                     hb hbVar = this.I;
-                    ro5Var3 = ((e) bw1Var).parentLayout;
-                    hbVar.b = (FrameLayout) ro5Var3.getView().getParent().getParent().getParent().getParent();
+                    qo5Var3 = ((e) bw1Var).parentLayout;
+                    hbVar.b = (FrameLayout) qo5Var3.getView().getParent().getParent().getParent().getParent();
                 }
             }
         }
         this.I.c();
         bw1Var.a0.setAdjustPanLayoutHelper(this.I);
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null && ((t87Var.g4() || t87.K4(t87Var.k)) && t87Var.T == 0 && t87.B0(t87Var.k) == bw1Var.l6)) {
+        s87 s87Var = MediaController.y().v0;
+        if (s87Var != null && ((s87Var.g4() || s87.K4(s87Var.k)) && s87Var.T == 0 && s87.B0(s87Var.k) == bw1Var.l6)) {
             MediaController.y().r0(bw1Var.e6(false), bw1Var.M8, bw1Var.K8, true);
         }
         qe2 qe2Var = bw1Var.oa;
@@ -1843,12 +1843,12 @@ public final class pu1 extends psa {
             if (dmVar != null && (wr1Var = qe2Var.b0) != null) {
                 dmVar.b(wr1Var);
             }
-            es7.f(qe2Var.f0).b(qe2Var, 2);
+            ds7.f(qe2Var.f0).b(qe2Var, 2);
         }
         bw1Var.Wa.i();
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // osa, android.view.ViewGroup, android.view.View
     public final void onDetachedFromWindow() {
         wr1 wr1Var;
         super.onDetachedFromWindow();
@@ -1856,7 +1856,7 @@ public final class pu1 extends psa {
         bw1 bw1Var = this.H0;
         qe2 qe2Var = bw1Var.oa;
         if (qe2Var != null) {
-            es7.f(qe2Var.f0).n(qe2Var, 2);
+            ds7.f(qe2Var.f0).n(qe2Var, 2);
             qe2Var.G.K();
             dm dmVar = qe2Var.l0;
             if (dmVar != null && (wr1Var = qe2Var.b0) != null) {
@@ -1889,7 +1889,7 @@ public final class pu1 extends psa {
     /* JADX WARN: Removed duplicated region for block: B:17:0x0066  */
     /* JADX WARN: Removed duplicated region for block: B:24:0x00aa  */
     /* JADX WARN: Removed duplicated region for block: B:28:0x00ae  */
-    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // osa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -1926,10 +1926,10 @@ public final class pu1 extends psa {
                 if (i14 == -1) {
                     i14 = 51;
                 }
-                int i15 = i14 & es7.w1;
+                int i15 = i14 & ds7.w1;
                 int i16 = i14 & 7;
                 if (i16 == 1) {
-                    g = op8.g(i12, measuredWidth2, 2, bw1Var.Gb) + layoutParams.leftMargin;
+                    g = np8.g(i12, measuredWidth2, 2, bw1Var.Gb) + layoutParams.leftMargin;
                     i5 = layoutParams.rightMargin;
                 } else if (i16 != 5) {
                     i6 = bw1Var.Gb + layoutParams.leftMargin;
@@ -1954,8 +1954,8 @@ public final class pu1 extends psa {
                             i9 = 0;
                             i6 = 0;
                         } else {
-                            if (childAt != bw1Var.la && childAt != bw1Var.wa && childAt != bw1Var.U && !(childAt instanceof gk5) && childAt != bw1Var.n0) {
-                                if (childAt instanceof ksb) {
+                            if (childAt != bw1Var.la && childAt != bw1Var.wa && childAt != bw1Var.U && !(childAt instanceof fk5) && childAt != bw1Var.n0) {
+                                if (childAt instanceof jsb) {
                                     i10 = bw1Var.Za;
                                 } else if (childAt == bw1Var.f1) {
                                     aVar3 = ((e) bw1Var).actionBar;
@@ -1979,12 +1979,12 @@ public final class pu1 extends psa {
                                 } else {
                                     ns1 ns1Var = bw1Var.a0;
                                     if (ns1Var != null && (childAt == ns1Var.D2 || childAt == ns1Var.C2)) {
-                                        i9 = op8.B(7.0f, oyVar.e(), i9);
+                                        i9 = np8.B(7.0f, oyVar.e(), i9);
                                         i6 -= ol.M(3.0f);
                                     } else if (childAt == bw1Var.L2) {
-                                        i9 = op8.B(7.0f, oyVar.e(), i9);
+                                        i9 = np8.B(7.0f, oyVar.e(), i9);
                                     } else if (ns1Var != null && childAt == ns1Var.f1) {
-                                        i9 = op8.B(9.0f, oyVar.e(), i9);
+                                        i9 = np8.B(9.0f, oyVar.e(), i9);
                                     } else if (childAt == bw1Var.A0 || childAt == bw1Var.y0 || childAt == bw1Var.m3 || childAt == bw1Var.n3 || childAt == bw1Var.o3) {
                                         i10 = bw1Var.Za;
                                     } else if (childAt != bw1Var.R) {
@@ -1999,7 +1999,7 @@ public final class pu1 extends psa {
                                             aVar2 = ((e) bw1Var).actionBar;
                                             i9 = aVar2.getMeasuredHeight();
                                         } else if (childAt != bw1Var.q3 && childAt != bw1Var.r3 && childAt != bw1Var.x0) {
-                                            if (childAt instanceof v97) {
+                                            if (childAt instanceof u97) {
                                                 i9 = ol.m;
                                             } else if (childAt != bw1Var.V) {
                                                 if (childAt != bw1Var.c4) {
@@ -2091,9 +2091,9 @@ public final class pu1 extends psa {
         oy oyVar = bw1Var.w;
         int i7 = (size - bw1Var.Gb) - bw1Var.Hb;
         int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_30);
-        w25 w25Var = bw1Var.N.a;
-        if (w25Var instanceof x25) {
-            ((x25) w25Var).b(i7, size2);
+        v25 v25Var = bw1Var.N.a;
+        if (v25Var instanceof w25) {
+            ((w25) v25Var).b(i7, size2);
         }
         int i8 = 0;
         if (this.s0 != i7) {
@@ -2103,11 +2103,11 @@ public final class pu1 extends psa {
             if (z4 || (user = bw1Var.f) == null || !user.self) {
                 bw1Var.ja = false;
             } else {
-                ura titleTextView = bw1Var.p1.getTitleTextView();
+                tra titleTextView = bw1Var.p1.getTitleTextView();
                 if (i7 - ol.M(152.0f) > ol.M(10.0f) + ((int) titleTextView.getPaint().measureText(titleTextView.getText(), 0, titleTextView.getText().length()))) {
                     z5 = !bw1Var.ka;
                     bw1Var.ja = z5;
-                    if (!z5 || bw1Var.ka || mhc.x(bw1Var.f)) {
+                    if (!z5 || bw1Var.ka || lhc.x(bw1Var.f)) {
                         rr1Var = bw1Var.p1;
                         if (rr1Var != null && rr1Var.getLayoutParams() != null) {
                             ((ViewGroup.MarginLayoutParams) bw1Var.p1.getLayoutParams()).rightMargin = ol.M(bw1Var.g4 != 3 && ((r7Var = bw1Var.m0) == null || r7Var.getVisibility() != 0) ? 52.0f : 92.0f);
@@ -2204,7 +2204,7 @@ public final class pu1 extends psa {
             for (int i9 = 0; i9 < bw1Var.A0.getChildCount(); i9++) {
                 View childAt = bw1Var.A0.getChildAt(i9);
                 if (childAt instanceof ld2) {
-                    t87 messageObject = ((ld2) childAt).getMessageObject();
+                    s87 messageObject = ((ld2) childAt).getMessageObject();
                     if (messageObject.g4() && MediaController.y().G(messageObject)) {
                         bw1Var.A0.getClass();
                         int S = RecyclerView.S(childAt);
@@ -2223,7 +2223,7 @@ public final class pu1 extends psa {
                             }
                             bw1Var.Za = 0;
                             bw1Var.ab = 0;
-                            if (mka.f() && !bw1Var.ob && bw1Var.H != null && Build.VERSION.SDK_INT >= 31) {
+                            if (lka.f() && !bw1Var.ob && bw1Var.H != null && Build.VERSION.SDK_INT >= 31) {
                                 int i11 = bw1Var.I;
                                 bw1Var.Za = i11;
                                 bw1Var.ab = i11;
@@ -2240,7 +2240,7 @@ public final class pu1 extends psa {
                                     if (childAt2 != aVar4) {
                                         if (c0(childAt2)) {
                                             childAt2.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
-                                        } else if (childAt2 == bw1Var.A0 || childAt2 == bw1Var.y0 || (childAt2 instanceof ksb)) {
+                                        } else if (childAt2 == bw1Var.A0 || childAt2 == bw1Var.y0 || (childAt2 instanceof jsb)) {
                                             childAt2.measure(View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(Math.max(ol.M(10.0f), bw1Var.Za + size2 + bw1Var.ab), TLObject.FLAG_30));
                                         } else if (childAt2 == bw1Var.R) {
                                             int makeMeasureSpec2 = View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_30);
@@ -2282,7 +2282,7 @@ public final class pu1 extends psa {
                                             fs1 fs1Var = bw1Var.X1;
                                             if (childAt2 == fs1Var) {
                                                 FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) fs1Var.getLayoutParams();
-                                                p57 adapter = bw1Var.X1.getAdapter();
+                                                o57 adapter = bw1Var.X1.getAdapter();
                                                 if (adapter.x0 == null || adapter.i0) {
                                                     bw1Var.X1.setIgnoreLayout(true);
                                                     layoutParams.height = i10;
@@ -2306,7 +2306,7 @@ public final class pu1 extends psa {
                                                     qu1Var2.v();
                                                 }
                                                 childAt2.measure(makeMeasureSpec5, View.MeasureSpec.makeMeasureSpec(i14, TLObject.FLAG_30));
-                                            } else if (childAt2 instanceof v97) {
+                                            } else if (childAt2 instanceof u97) {
                                                 childAt2.measure(View.MeasureSpec.makeMeasureSpec(i7, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((size2 - ol.m) - ol.n, TLObject.FLAG_30));
                                             } else if (childAt2 == bw1Var.g2) {
                                                 aVar5 = ((e) bw1Var).actionBar;
@@ -2363,7 +2363,7 @@ public final class pu1 extends psa {
         this.q0 = 0;
         bw1Var.Za = 0;
         bw1Var.ab = 0;
-        if (mka.f()) {
+        if (lka.f()) {
             int i112 = bw1Var.I;
             bw1Var.Za = i112;
             bw1Var.ab = i112;
@@ -2413,15 +2413,15 @@ public final class pu1 extends psa {
         bw1Var.P7();
     }
 
-    @Override // psa
+    @Override // osa
     public final void L() {
     }
 
-    @Override // psa
+    @Override // osa
     public final void X() {
     }
 
-    @Override // psa
+    @Override // osa
     public final void I(Canvas canvas, float f, Rect rect, Paint paint, boolean z) {
     }
 }

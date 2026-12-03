@@ -1,108 +1,116 @@
 // default package
 
-import android.media.MediaMetadata;
-import android.media.session.MediaController;
-import android.media.session.MediaSession;
-import android.media.session.PlaybackState;
-import android.os.Build;
+import android.os.Binder;
 import android.os.Bundle;
+import android.os.IBinder;
 import android.os.Parcel;
-import android.support.v4.media.MediaDescriptionCompat;
-import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.session.MediaSessionCompat$QueueItem;
 import android.support.v4.media.session.PlaybackStateCompat;
 import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ts6 extends MediaController.Callback {
+public final class ts6 extends Binder implements eo5 {
     public final WeakReference a;
 
-    public ts6(vy6 vy6Var) {
-        this.a = new WeakReference(vy6Var);
+    public ts6(uy6 uy6Var) {
+        attachInterface(this, "android.support.v4.media.session.IMediaControllerCallback");
+        this.a = new WeakReference(uy6Var);
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onAudioInfoChanged(MediaController.PlaybackInfo playbackInfo) {
-        if (((vy6) this.a.get()) != null) {
-            playbackInfo.getPlaybackType();
-            playbackInfo.getAudioAttributes();
-            if (Build.VERSION.SDK_INT >= 26) {
-            }
-            playbackInfo.getVolumeControl();
-            playbackInfo.getMaxVolume();
-            playbackInfo.getCurrentVolume();
+    @Override // eo5
+    public final void N(PlaybackStateCompat playbackStateCompat) {
+        uy6 uy6Var = (uy6) this.a.get();
+        if (uy6Var != null) {
+            uy6Var.e(2, playbackStateCompat, null);
         }
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onExtrasChanged(Bundle bundle) {
-        o17.E(bundle);
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onMetadataChanged(MediaMetadata mediaMetadata) {
-        MediaMetadataCompat mediaMetadataCompat;
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var != null) {
-            bt btVar = MediaMetadataCompat.d;
-            if (mediaMetadata != null) {
-                Parcel obtain = Parcel.obtain();
-                mediaMetadata.writeToParcel(obtain, 0);
-                obtain.setDataPosition(0);
-                mediaMetadataCompat = MediaMetadataCompat.CREATOR.createFromParcel(obtain);
-                obtain.recycle();
-                mediaMetadataCompat.b = mediaMetadata;
-            } else {
-                mediaMetadataCompat = null;
-            }
-            vy6Var.a(mediaMetadataCompat);
+    @Override // eo5
+    public final void g(int i) {
+        uy6 uy6Var = (uy6) this.a.get();
+        if (uy6Var != null) {
+            uy6Var.e(9, Integer.valueOf(i), null);
         }
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onPlaybackStateChanged(PlaybackState playbackState) {
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var == null || vy6Var.c != null) {
-            return;
-        }
-        vy6Var.b(PlaybackStateCompat.a(playbackState));
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onQueueChanged(List list) {
-        MediaSessionCompat$QueueItem mediaSessionCompat$QueueItem;
-        if (((vy6) this.a.get()) == null || list == null) {
-            return;
-        }
-        ArrayList arrayList = new ArrayList(list.size());
-        for (Object obj : list) {
-            if (obj != null) {
-                MediaSession.QueueItem queueItem = (MediaSession.QueueItem) obj;
-                mediaSessionCompat$QueueItem = new MediaSessionCompat$QueueItem(queueItem, MediaDescriptionCompat.a(k17.b(queueItem)), k17.c(queueItem));
-            } else {
-                mediaSessionCompat$QueueItem = null;
-            }
-            arrayList.add(mediaSessionCompat$QueueItem);
+    @Override // eo5
+    public final void i(int i) {
+        uy6 uy6Var = (uy6) this.a.get();
+        if (uy6Var != null) {
+            uy6Var.e(12, Integer.valueOf(i), null);
         }
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onQueueTitleChanged(CharSequence charSequence) {
-    }
-
-    @Override // android.media.session.MediaController.Callback
-    public final void onSessionDestroyed() {
-        vy6 vy6Var = (vy6) this.a.get();
-        if (vy6Var != null) {
-            vy6Var.d();
+    @Override // android.os.Binder
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        if (i >= 1 && i <= 16777215) {
+            parcel.enforceInterface("android.support.v4.media.session.IMediaControllerCallback");
+        }
+        if (i == 1598968902) {
+            parcel2.writeString("android.support.v4.media.session.IMediaControllerCallback");
+            return true;
+        }
+        switch (i) {
+            case 1:
+                String readString = parcel.readString();
+                Bundle bundle = (Bundle) nve.a(parcel, Bundle.CREATOR);
+                uy6 uy6Var = (uy6) this.a.get();
+                if (uy6Var != null) {
+                    uy6Var.e(1, readString, bundle);
+                }
+                return true;
+            case 2:
+                u95.g();
+                return false;
+            case 3:
+                N((PlaybackStateCompat) nve.a(parcel, PlaybackStateCompat.CREATOR));
+                return true;
+            case 4:
+                u95.g();
+                return false;
+            case 5:
+                parcel.createTypedArrayList(MediaSessionCompat$QueueItem.CREATOR);
+                u95.g();
+                return false;
+            case 6:
+                u95.g();
+                return false;
+            case 7:
+                u95.g();
+                return false;
+            case 8:
+                u95.g();
+                return false;
+            case 9:
+                g(parcel.readInt());
+                return true;
+            case 10:
+                parcel.readInt();
+                return true;
+            case 11:
+                boolean z = parcel.readInt() != 0;
+                uy6 uy6Var2 = (uy6) this.a.get();
+                if (uy6Var2 != null) {
+                    uy6Var2.e(11, Boolean.valueOf(z), null);
+                }
+                return true;
+            case 12:
+                i(parcel.readInt());
+                return true;
+            case 13:
+                uy6 uy6Var3 = (uy6) this.a.get();
+                if (uy6Var3 != null) {
+                    uy6Var3.e(13, null, null);
+                }
+                return true;
+            default:
+                return super.onTransact(i, parcel, parcel2, i2);
         }
     }
 
-    @Override // android.media.session.MediaController.Callback
-    public final void onSessionEvent(String str, Bundle bundle) {
-        o17.E(bundle);
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        return this;
     }
 }

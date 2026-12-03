@@ -1,55 +1,61 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Rect;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ula extends q09 {
-    public final /* synthetic */ uoa x;
+public final class ula extends nna {
+    public final /* synthetic */ toa Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ula(uoa uoaVar, Context context, mbb mbbVar, tla tlaVar) {
-        super(context, mbbVar, tlaVar);
-        this.x = uoaVar;
+    public ula(toa toaVar, Context context) {
+        super(context);
+        this.Q = toaVar;
     }
 
-    @Override // q09
-    public final void b() {
-        yla ylaVar;
-        int measuredWidth = getMeasuredWidth();
-        int visualHeight = (int) getVisualHeight();
-        Rect rect = this.s;
-        rect.set(0, 0, measuredWidth, visualHeight);
-        setClipBounds(rect);
-        invalidate();
-        uoa uoaVar = this.x;
-        ona[] onaVarArr = uoaVar.n0;
-        if (onaVarArr != null) {
-            for (ona onaVar : onaVarArr) {
-                if (onaVar != null && (ylaVar = onaVar.h) != null) {
-                    int paddingTop = ylaVar.getPaddingTop();
-                    yla ylaVar2 = onaVar.h;
-                    int paddingLeft = ylaVar2.getPaddingLeft();
-                    int T = uoaVar.T(onaVar.F);
-                    int paddingRight = onaVar.h.getPaddingRight();
-                    yla ylaVar3 = onaVar.h;
-                    int S = uoaVar.S(uoaVar.s0());
-                    ylaVar3.i3 = S;
-                    ylaVar2.setPadding(paddingLeft, T, paddingRight, S);
-                    int paddingTop2 = paddingTop - onaVar.h.getPaddingTop();
-                    if (paddingTop2 != 0) {
-                        ol.K(onaVar.h, new yka(onaVar, paddingTop2, (byte) 2));
-                    }
-                }
-                if (onaVar != null && onaVar.s != null) {
-                    uoaVar.I1(onaVar);
+    @Override // android.view.View
+    public final void setTranslationX(float f) {
+        nna nnaVar;
+        float translationX = getTranslationX();
+        super.setTranslationX(f);
+        toa toaVar = this.Q;
+        nna[] nnaVarArr = toaVar.n0;
+        if (nnaVarArr[0] == this) {
+            float f2 = translationX - f;
+            d25 d25Var = toaVar.h2;
+            if (d25Var != null) {
+                float f3 = toaVar.i2 + f2;
+                toaVar.i2 = f3;
+                int i = (int) f3;
+                if (i != 0) {
+                    toaVar.i2 = f3 - i;
+                    d25Var.h(i, 0);
                 }
             }
         }
-        ul3 ul3Var = uoaVar.S0;
+        if (toaVar.j1 && (nnaVar = nnaVarArr[0]) == this) {
+            float abs = Math.abs(nnaVar.getTranslationX()) / nnaVarArr[0].getMeasuredWidth();
+            toaVar.g1(abs, nnaVarArr[1].F);
+            if (toaVar.q()) {
+                byte b = toaVar.A0;
+                if (b == 2) {
+                    toaVar.r0 = 1.0f - abs;
+                } else if (b == 1) {
+                    toaVar.r0 = abs;
+                }
+                toaVar.K1(abs);
+                float U = toaVar.U(abs);
+                toaVar.s0 = U;
+                toaVar.u0.setVisibility((U == 0.0f || !toaVar.q() || toaVar.k0()) ? 4 : 0);
+            } else {
+                toaVar.r0 = 0.0f;
+            }
+            toaVar.G1(false);
+        }
+        toaVar.C();
+        ul3 ul3Var = toaVar.S0;
         if (ul3Var != null) {
-            ul3Var.setTranslationY(uoaVar.O1);
+            ul3Var.setTranslationY(toaVar.O1);
         }
     }
 }

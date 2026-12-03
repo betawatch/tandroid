@@ -4,14 +4,14 @@ import android.app.Application;
 import com.google.android.play.core.integrity.StandardIntegrityException;
 import java.nio.charset.StandardCharsets;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zzba implements zzar {
     private final zzbo zza;
     private final zzda zzb;
     private boolean zzc;
     private String zzd;
-    private final e66 zze;
+    private final d66 zze;
 
     public zzba(zzbo zzboVar, zzda zzdaVar) {
         this.zza = zzboVar;
@@ -19,7 +19,7 @@ public final class zzba implements zzar {
         this.zzc = true;
         this.zzd = "";
         int i = zzby.zza;
-        this.zze = wye.b(zzaz.zza);
+        this.zze = vye.b(zzaz.zza);
     }
 
     public static final /* synthetic */ Application zzb(zzba zzbaVar) {
@@ -154,6 +154,6 @@ public final class zzba implements zzar {
     }
 
     public zzba(zzbo zzboVar, zzda zzdaVar, int i, lc3 lc3Var) {
-        this(new zzbo(28800000L), new zzcz(t35.b));
+        this(new zzbo(28800000L), new zzcz(s35.b));
     }
 }

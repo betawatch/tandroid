@@ -1,112 +1,35 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cff implements Runnable {
-    public final /* synthetic */ byte a = 1;
-    public final /* synthetic */ long b;
-    public final /* synthetic */ Object c;
-    public final /* synthetic */ Object d;
-
-    public /* synthetic */ cff(aqf aqfVar, r3e r3eVar, long j) {
-        ygf ygfVar = ygf.b;
-        this.c = aqfVar;
-        this.d = r3eVar;
-        this.b = j;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        long j = this.b;
-        Object obj = this.d;
-        Object obj2 = this.c;
-        switch (b) {
-            case 0:
-                iff iffVar = (iff) obj2;
-                l0e l0eVar = (l0e) obj;
-                HashMap hashMap = iffVar.j;
-                m4f m4fVar = m4f.f;
-                if (!hashMap.containsKey(m4fVar)) {
-                    br2 br2Var = new br2((byte) 2);
-                    uid uidVar = new uid();
-                    if (!br2Var.isEmpty()) {
-                        zf8.d();
-                        throw null;
-                    }
-                    uidVar.c = br2Var;
-                    hashMap.put(m4fVar, uidVar);
-                }
-                uid uidVar2 = (uid) hashMap.get(m4fVar);
-                Long valueOf = Long.valueOf(j);
-                br2 br2Var2 = uidVar2.c;
-                Collection collection = (Collection) br2Var2.get(l0eVar);
-                if (collection == null) {
-                    ArrayList arrayList = new ArrayList(3);
-                    if (!arrayList.add(valueOf)) {
-                        b37.c("New Collection violated the Collection spec");
-                        return;
-                    } else {
-                        uidVar2.d++;
-                        br2Var2.put(l0eVar, arrayList);
-                    }
-                } else if (collection.add(valueOf)) {
-                    uidVar2.d++;
-                }
-                long elapsedRealtime = SystemClock.elapsedRealtime();
-                if (iffVar.c(m4fVar, elapsedRealtime)) {
-                    iffVar.i.put(m4fVar, Long.valueOf(elapsedRealtime));
-                    utb.c(1, new aod(iffVar, (byte) 5));
-                    return;
-                }
+public abstract class cff {
+    public static void a(byte b, byte b2, byte b3, byte b4, char[] cArr, int i) {
+        if (!d(b2)) {
+            if ((((b2 + 112) + (b << 28)) >> 30) == 0 && !d(b3) && !d(b4)) {
+                int i2 = ((b & 7) << 18) | ((b2 & 63) << 12) | ((b3 & 63) << 6) | (b4 & 63);
+                cArr[i] = (char) ((i2 >>> 10) + 55232);
+                cArr[i + 1] = (char) ((i2 & 1023) + 56320);
                 return;
-            default:
-                aqf aqfVar = (aqf) obj2;
-                ygf ygfVar = ygf.O1;
-                r3e r3eVar = (r3e) obj;
-                HashMap hashMap2 = aqfVar.j;
-                if (!hashMap2.containsKey(ygfVar)) {
-                    br2 br2Var3 = new br2((byte) 1);
-                    dtf dtfVar = new dtf();
-                    if (!br2Var3.isEmpty()) {
-                        zf8.d();
-                        throw null;
-                    }
-                    dtfVar.c = br2Var3;
-                    hashMap2.put(ygfVar, dtfVar);
-                }
-                dtf dtfVar2 = (dtf) hashMap2.get(ygfVar);
-                Long valueOf2 = Long.valueOf(j);
-                br2 br2Var4 = dtfVar2.c;
-                Collection collection2 = (Collection) br2Var4.get(r3eVar);
-                if (collection2 == null) {
-                    ArrayList arrayList2 = new ArrayList(3);
-                    if (!arrayList2.add(valueOf2)) {
-                        b37.c("New Collection violated the Collection spec");
-                        return;
-                    }
-                    br2Var4.put(r3eVar, arrayList2);
-                } else {
-                    collection2.add(valueOf2);
-                }
-                long elapsedRealtime2 = SystemClock.elapsedRealtime();
-                if (aqfVar.d(ygfVar, elapsedRealtime2)) {
-                    aqfVar.i.put(ygfVar, Long.valueOf(elapsedRealtime2));
-                    utb.c(1, new aod(aqfVar));
-                    return;
-                }
-                return;
+            }
         }
+        throw m0f.c();
     }
 
-    public /* synthetic */ cff(iff iffVar, l0e l0eVar, long j) {
-        this.c = iffVar;
-        this.d = l0eVar;
-        this.b = j;
+    public static void b(byte b, byte b2, byte b3, char[] cArr, int i) {
+        if (d(b2) || ((b == -32 && b2 < -96) || ((b == -19 && b2 >= -96) || d(b3)))) {
+            throw m0f.c();
+        }
+        cArr[i] = (char) (((b & 15) << 12) | ((b2 & 63) << 6) | (b3 & 63));
+    }
+
+    public static void c(byte b, byte b2, char[] cArr, int i) {
+        if (b < -62 || d(b2)) {
+            throw m0f.c();
+        }
+        cArr[i] = (char) (((b & 31) << 6) | (b2 & 63));
+    }
+
+    public static boolean d(byte b) {
+        return b > -65;
     }
 }

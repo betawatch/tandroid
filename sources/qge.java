@@ -1,43 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qge extends c4 {
-    public static final Parcelable.Creator<qge> CREATOR = new z9e((byte) 5);
-    public final int a;
-    public final String b;
-    public final byte[] c;
-    public final String d;
+public final class qge extends cfe {
+    public static final qge w = new qge(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    public qge(int i, String str, String str2, byte[] bArr) {
-        this.a = i;
-        this.b = str;
-        this.c = bArr;
-        this.d = str2;
+    public qge(int i, Object[] objArr) {
+        super((byte) 5);
+        this.r = objArr;
+        this.s = i;
     }
 
-    public final String toString() {
-        byte[] bArr = this.c;
-        String obj = (bArr == null ? "null" : Integer.valueOf(bArr.length)).toString();
-        StringBuilder sb = new StringBuilder("MessageEventParcelable[");
-        sb.append(this.a);
-        sb.append(",");
-        sb.append(this.b);
-        sb.append(", size=");
-        return z00.k(sb, obj, "]");
+    @Override // java.util.List
+    public final Object get(int i) {
+        cdf.a(i, this.s);
+        Object obj = this.r[i];
+        obj.getClass();
+        return obj;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 2, 4);
-        parcel.writeInt(this.a);
-        w4f.l(parcel, 3, this.b);
-        w4f.c(parcel, 4, this.c);
-        w4f.l(parcel, 5, this.d);
-        w4f.s(parcel, r);
+    @Override // cfe, sad
+    public final int p(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
+    }
+
+    @Override // sad
+    public final int q() {
+        return this.s;
+    }
+
+    @Override // sad
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // sad
+    public final Object[] x() {
+        return this.r;
     }
 }

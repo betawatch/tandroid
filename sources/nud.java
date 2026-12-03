@@ -1,11 +1,45 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.nio.ByteBuffer;
+import java.nio.charset.Charset;
+
 /* loaded from: classes.dex */
-public interface nud {
-    public static final /* synthetic */ int D = 0;
+public abstract class nud {
+    public static final Charset a = Charset.forName("UTF-8");
+    public static final byte[] b;
 
     static {
-        aud.c(3, new Object[]{"com.android.vending.billing.PURCHASES_UPDATED", lve.c, "com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED", lve.d, "com.android.vending.billing.ALTERNATIVE_BILLING", lve.e}, null);
+        Charset.forName("ISO-8859-1");
+        byte[] bArr = new byte[0];
+        b = bArr;
+        ByteBuffer.wrap(bArr);
+        int length = bArr.length;
+        try {
+            if (length < 0) {
+                throw new ewd("CodedInputStream encountered an embedded string or message which claimed to have negative size.");
+            }
+            if ((0 - 0) + length > Integer.MAX_VALUE) {
+                throw ewd.a();
+            }
+        } catch (ewd e) {
+            throw new IllegalArgumentException(e);
+        }
+    }
+
+    public static eud a(Object obj, Object obj2) {
+        eud eudVar = (eud) ((rkd) obj);
+        cud cudVar = (cud) eudVar.a(5);
+        cudVar.a(eudVar);
+        rkd rkdVar = (rkd) obj2;
+        if (cudVar.a.getClass().isInstance(rkdVar)) {
+            cudVar.a((eud) rkdVar);
+            return cudVar.c();
+        }
+        nf6.i("mergeFrom(MessageLite) can only merge messages of the same type.");
+        return null;
+    }
+
+    public static int b(long j) {
+        return (int) (j ^ (j >>> 32));
     }
 }

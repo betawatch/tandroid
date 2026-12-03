@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class wq0 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -27,7 +27,7 @@ public final /* synthetic */ class wq0 implements Runnable {
                 long j2 = this.b;
                 long j3 = this.c;
                 yq0Var.c(j2, j3, j, true);
-                q5f.c(yq0Var.currentAccount, j3);
+                p5f.c(yq0Var.currentAccount, j3);
                 break;
             default:
                 long j4 = this.b;

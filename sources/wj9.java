@@ -1,40 +1,32 @@
 // default package
 
-import android.os.Binder;
 import android.os.Bundle;
-import android.os.IBinder;
 import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class wj9 extends Binder implements xo5 {
-    public static final /* synthetic */ int b = 0;
-    public final /* synthetic */ xj9 a;
+public class wj9 implements Parcelable {
+    public static final Parcelable.Creator<wj9> CREATOR = new i17(18);
+    public wo5 a;
 
-    public wj9(xj9 xj9Var) {
-        this.a = xj9Var;
-        attachInterface(this, xo5.h);
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    @Override // android.os.Binder
-    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
-        String str = xo5.h;
-        if (i >= 1 && i <= 16777215) {
-            parcel.enforceInterface(str);
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        synchronized (this) {
+            wo5 wo5Var = this.a;
+            if (wo5Var == null) {
+                wo5Var = new vj9(this);
+                this.a = wo5Var;
+            }
+            parcel.writeStrongBinder(wo5Var.asBinder());
         }
-        if (i == 1598968902) {
-            parcel2.writeString(str);
-            return true;
-        }
-        if (i != 1) {
-            return super.onTransact(i, parcel, parcel2, i2);
-        }
-        this.a.a(parcel.readInt(), (Bundle) (parcel.readInt() != 0 ? Bundle.CREATOR.createFromParcel(parcel) : null));
-        return true;
     }
 
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this;
+    public void a(int i, Bundle bundle) {
     }
 }

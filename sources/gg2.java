@@ -37,34 +37,34 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.WalletEngine2;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class gg2 implements jic {
+public final /* synthetic */ class gg2 implements iic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
-    public /* synthetic */ gg2(c cVar, String str, qic qicVar) {
+    public /* synthetic */ gg2(c cVar, String str, pic picVar) {
         this.a = (byte) 16;
         this.b = str;
-        this.c = qicVar;
+        this.c = picVar;
     }
 
     private final void b(Object obj, Object obj2) {
         boolean z;
-        ba8 ba8Var = (ba8) this.b;
+        aa8 aa8Var = (aa8) this.b;
         TL_phone.getGroupCallStars getgroupcallstars = (TL_phone.getGroupCallStars) this.c;
         TL_phone.groupCallStars groupcallstars = (TL_phone.groupCallStars) obj;
-        zc6 zc6Var = ba8Var.W;
-        int i = ba8Var.O;
-        ba8Var.V = false;
-        TLRPC.InputGroupCall inputGroupCall = ba8Var.P;
+        yc6 yc6Var = aa8Var.W;
+        int i = aa8Var.O;
+        aa8Var.V = false;
+        TLRPC.InputGroupCall inputGroupCall = aa8Var.P;
         if (inputGroupCall == null || inputGroupCall.id != getgroupcallstars.call.id) {
             return;
         }
         if (groupcallstars != null) {
-            zg7.s1(i).i4(groupcallstars.users, false);
-            zg7.s1(i).b4(groupcallstars.chats, false);
+            yg7.s1(i).i4(groupcallstars.users, false);
+            yg7.s1(i).b4(groupcallstars.chats, false);
             int i2 = 0;
             while (true) {
                 if (i2 >= groupcallstars.top_donors.size()) {
@@ -78,32 +78,32 @@ public final /* synthetic */ class gg2 implements jic {
             }
             z = false;
             long j = groupcallstars.total_stars;
-            boolean z2 = (j == ba8Var.R && ba8Var.T == z) ? false : true;
-            ba8Var.R = j;
-            ba8Var.U = groupcallstars.top_donors;
-            ba8Var.T = z;
+            boolean z2 = (j == aa8Var.R && aa8Var.T == z) ? false : true;
+            aa8Var.R = j;
+            aa8Var.U = groupcallstars.top_donors;
+            aa8Var.T = z;
             if (z2) {
-                ba8Var.i();
+                aa8Var.i();
             }
-            ba8Var.s();
+            aa8Var.s();
         }
-        if (ba8Var.isAttachedToWindow()) {
-            ol.r(zc6Var);
-            ol.e3(zc6Var, 5000L);
+        if (aa8Var.isAttachedToWindow()) {
+            ol.r(yc6Var);
+            ol.e3(yc6Var, 5000L);
         }
     }
 
     private final void c(Object obj, Object obj2) {
-        zg7 zg7Var = (zg7) this.b;
-        jic jicVar = (jic) this.c;
+        yg7 yg7Var = (yg7) this.b;
+        iic iicVar = (iic) this.c;
         TLRPC.messages_Chats messages_chats = (TLRPC.messages_Chats) obj;
         TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
         if (messages_chats == null) {
-            jicVar.a(null, tL_error);
+            iicVar.a(null, tL_error);
             return;
         }
         ArrayList arrayList = new ArrayList(messages_chats.chats.size());
-        zg7Var.b4(messages_chats.chats, true);
+        yg7Var.b4(messages_chats.chats, true);
         ArrayList<TLRPC.Chat> arrayList2 = messages_chats.chats;
         int size = arrayList2.size();
         int i = 0;
@@ -115,7 +115,7 @@ public final /* synthetic */ class gg2 implements jic {
                 arrayList.add(chat2);
             }
         }
-        jicVar.a(arrayList, null);
+        iicVar.a(arrayList, null);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:203:0x0443  */
@@ -126,7 +126,7 @@ public final /* synthetic */ class gg2 implements jic {
     /* JADX WARN: Removed duplicated region for block: B:478:0x09ff  */
     /* JADX WARN: Removed duplicated region for block: B:480:0x0a05  */
     /* JADX WARN: Removed duplicated region for block: B:493:0x0a30  */
-    @Override // jic
+    @Override // iic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -181,10 +181,10 @@ public final /* synthetic */ class gg2 implements jic {
                     return;
                 }
                 TL_account.Tl_chatThemes tl_chatThemes = (TL_account.Tl_chatThemes) chatThemes;
-                pj7 messagesStorage = qg2Var.getMessagesStorage();
+                oj7 messagesStorage = qg2Var.getMessagesStorage();
                 ArrayList<TLRPC.ChatTheme> arrayList2 = tl_chatThemes.themes;
                 messagesStorage.getClass();
-                messagesStorage.J(new wc7(messagesStorage, arrayList2, (byte) 21));
+                messagesStorage.J(new vc7(messagesStorage, arrayList2, (byte) 21));
                 qg2Var.getMessagesStorage().n1(tl_chatThemes.users, tl_chatThemes.chats, true, true);
                 qg2Var.getMessagesController().i4(tl_chatThemes.users, false);
                 qg2Var.getMessagesController().b4(tl_chatThemes.chats, false);
@@ -208,7 +208,7 @@ public final /* synthetic */ class gg2 implements jic {
                     h14Var.n(1, null);
                     arrayList4.add(h14Var);
                 }
-                ol.d3(new pe7((Object) qg2Var, (Object) tl_chatThemes, (Object) arrayList4, (Object) arrayList, (Object) bg2Var, (byte) 24));
+                ol.d3(new oe7((Object) qg2Var, (Object) tl_chatThemes, (Object) arrayList4, (Object) arrayList, (Object) bg2Var, (byte) 24));
                 return;
             case 1:
                 st stVar = (st) this.b;
@@ -230,12 +230,12 @@ public final /* synthetic */ class gg2 implements jic {
                 xo0Var.h2.a.setLoading(false);
                 if (xo0Var.getContext() != null) {
                     e S = LaunchActivity.S();
-                    v56 v56Var = LaunchActivity.H1.w0;
+                    u56 u56Var = LaunchActivity.H1.w0;
                     if (S != null) {
                         if (!bool2.booleanValue()) {
                             if (str2 != null) {
                                 xo0Var.dismiss();
-                                b41.b0(S).Q(R.raw.error, 36, pf6.a0(null, null, 2131743519, str2)).j();
+                                b41.b0(S).Q(R.raw.error, 36, of6.a0(null, null, 2131743519, str2)).j();
                                 return;
                             }
                             return;
@@ -244,8 +244,8 @@ public final /* synthetic */ class gg2 implements jic {
                         bw1 ga = bw1.ga(-xo0Var.S1.id);
                         S.presentFragment(ga);
                         S.whenFullyVisible(new w30(ga, tL_starsGiveawayOption, b));
-                        if (v56Var != null) {
-                            v56Var.c(true);
+                        if (u56Var != null) {
+                            u56Var.c(true);
                             return;
                         }
                         return;
@@ -254,7 +254,7 @@ public final /* synthetic */ class gg2 implements jic {
                 }
                 return;
             case 3:
-                ((lic) this.b).a((Boolean) obj, (ek0) obj2, (fk0) this.c);
+                ((kic) this.b).a((Boolean) obj, (ek0) obj2, (fk0) this.c);
                 return;
             case 4:
                 em1 em1Var = (em1) this.b;
@@ -262,7 +262,7 @@ public final /* synthetic */ class gg2 implements jic {
                 TLRPC.Updates updates = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error2 = (TLRPC.TL_error) obj2;
                 if (updates != null) {
-                    zg7.s1(em1Var.I).X3(updates, false);
+                    yg7.s1(em1Var.I).X3(updates, false);
                 }
                 if (tL_error2 != null) {
                     ol.d3(new kk1(eVar, tL_error2, (byte) 3));
@@ -270,7 +270,7 @@ public final /* synthetic */ class gg2 implements jic {
                 }
                 return;
             case 5:
-                ((bw1) this.b).t9((t87) this.c, (Long) obj, (Runnable) obj2);
+                ((bw1) this.b).t9((s87) this.c, (Long) obj, (Runnable) obj2);
                 return;
             case 6:
                 bw1 bw1Var = (bw1) this.b;
@@ -358,7 +358,7 @@ public final /* synthetic */ class gg2 implements jic {
                     if (layout == null || layout.getWidth() <= 0) {
                         z = false;
                     } else {
-                        boolean z2 = lo2.h(chatActivityEnterView.J0(xtb.d6)) < 0.5d;
+                        boolean z2 = lo2.h(chatActivityEnterView.J0(wtb.d6)) < 0.5d;
                         float width = layout.getWidth();
                         StaticLayout build = StaticLayout.Builder.obtain(charSequence, 0, charSequence.length(), vy1Var2.getPaint(), layout.getWidth()).build();
                         int scrollY = vy1Var2.getScrollY();
@@ -366,7 +366,7 @@ public final /* synthetic */ class gg2 implements jic {
                         float max2 = Math.max(scrollY + max, Math.min(build.getHeight(), (max << 1) + scrollY));
                         sp3 sp3Var = chatActivityEnterView.A6;
                         float f = sp3Var.E;
-                        z = sp3Var.b(((scrollY * 0.9f) - f) - ol.M(4.0f), wt2.i(max2, 0.9f, width, f) + ol.M(4.0f), chatActivityEnterView.J0(xtb.Pe) | (-16777216), z2);
+                        z = sp3Var.b(((scrollY * 0.9f) - f) - ol.M(4.0f), wt2.i(max2, 0.9f, width, f) + ol.M(4.0f), chatActivityEnterView.J0(wtb.Pe) | (-16777216), z2);
                         if (z) {
                             j = Math.max(600L, Math.min(900L, (Math.max(layout.getLineCount(), build.getLineCount()) * 60) + 540));
                             chatActivityEnterView.F1 = SystemClock.uptimeMillis() + j;
@@ -432,18 +432,18 @@ public final /* synthetic */ class gg2 implements jic {
                 ((Runnable) obj2).run();
                 w22Var.p1.setStarsPrice(l.longValue());
                 if (l.longValue() > 0) {
-                    a8Var.setText(pf6.M0(2131747442, null));
-                    a8Var.setSubtext(pf6.G((int) l.longValue(), "Stars", new Object[0]));
+                    a8Var.setText(of6.M0(2131747442, null));
+                    a8Var.setSubtext(of6.G((int) l.longValue(), "Stars", new Object[0]));
                     w22Var.m1.t(l.longValue());
                     return;
                 } else {
-                    a8Var.setText(pf6.M0(2131747444, null));
+                    a8Var.setText(of6.M0(2131747444, null));
                     a8Var.setSubtext(null);
                     w22Var.m1.t(0L);
                     return;
                 }
             case 10:
-                ((o82) this.b).j0((km8) ((fm8) this.c), true);
+                ((o82) this.b).j0((jm8) ((em8) this.c), true);
                 return;
             case 11:
                 jm3 jm3Var = (jm3) this.b;
@@ -457,9 +457,9 @@ public final /* synthetic */ class gg2 implements jic {
                 }
                 jm3Var.d0 = false;
                 if (tL_contacts_found2 != null) {
-                    pj7.a0(i7).n1(tL_contacts_found2.users, tL_contacts_found2.chats, true, true);
-                    zg7.s1(i7).i4(tL_contacts_found2.users, false);
-                    zg7.s1(i7).b4(tL_contacts_found2.chats, false);
+                    oj7.a0(i7).n1(tL_contacts_found2.users, tL_contacts_found2.chats, true, true);
+                    yg7.s1(i7).i4(tL_contacts_found2.users, false);
+                    yg7.s1(i7).b4(tL_contacts_found2.chats, false);
                     tL_contacts_found = tL_contacts_found2;
                 }
                 HashSet hashSet = new HashSet();
@@ -472,7 +472,7 @@ public final /* synthetic */ class gg2 implements jic {
                         TLRPC.Peer peer = arrayList7.get(i8);
                         i8++;
                         TLRPC.Peer peer2 = peer;
-                        if ((peer2 instanceof TLRPC.TL_peerUser) && (X12 = zg7.s1(i7).X1(Long.valueOf(peer2.user_id))) != null && X12.bot && !hashSet.contains(Long.valueOf(X12.id))) {
+                        if ((peer2 instanceof TLRPC.TL_peerUser) && (X12 = yg7.s1(i7).X1(Long.valueOf(peer2.user_id))) != null && X12.bot && !hashSet.contains(Long.valueOf(X12.id))) {
                             hashSet.add(Long.valueOf(X12.id));
                             arrayList6.add(X12);
                         }
@@ -487,15 +487,15 @@ public final /* synthetic */ class gg2 implements jic {
                         TLRPC.Peer peer3 = arrayList8.get(i9);
                         i9++;
                         TLRPC.Peer peer4 = peer3;
-                        if ((peer4 instanceof TLRPC.TL_peerUser) && (X1 = zg7.s1(i7).X1(Long.valueOf(peer4.user_id))) != null && X1.bot && !hashSet.contains(Long.valueOf(X1.id))) {
+                        if ((peer4 instanceof TLRPC.TL_peerUser) && (X1 = yg7.s1(i7).X1(Long.valueOf(peer4.user_id))) != null && X1.bot && !hashSet.contains(Long.valueOf(X1.id))) {
                             hashSet.add(Long.valueOf(X1.id));
                             arrayList5.add(X1);
                         }
                     }
                 }
-                mc9 mc9Var = jm3Var.d;
-                if (mc9Var != null) {
-                    mc9Var.z0(0);
+                lc9 lc9Var = jm3Var.d;
+                if (lc9Var != null) {
+                    lc9Var.z0(0);
                 }
                 jm3Var.O(true);
                 return;
@@ -512,9 +512,9 @@ public final /* synthetic */ class gg2 implements jic {
                 }
                 lm3Var.a0 = false;
                 if (tL_contacts_found3 != null) {
-                    pj7.a0(i10).n1(tL_contacts_found3.users, tL_contacts_found3.chats, true, true);
-                    zg7.s1(i10).i4(tL_contacts_found3.users, false);
-                    zg7.s1(i10).b4(tL_contacts_found3.chats, false);
+                    oj7.a0(i10).n1(tL_contacts_found3.users, tL_contacts_found3.chats, true, true);
+                    yg7.s1(i10).i4(tL_contacts_found3.users, false);
+                    yg7.s1(i10).b4(tL_contacts_found3.chats, false);
                 } else {
                     tL_contacts_found3 = null;
                 }
@@ -530,7 +530,7 @@ public final /* synthetic */ class gg2 implements jic {
                         TLRPC.Peer peer6 = peer5;
                         if (peer6 instanceof TLRPC.TL_peerChannel) {
                             long j5 = j3;
-                            TLRPC.Chat M02 = zg7.s1(i10).M0(Long.valueOf(peer6.channel_id));
+                            TLRPC.Chat M02 = yg7.s1(i10).M0(Long.valueOf(peer6.channel_id));
                             if (M02 != null && ne2.V(M02) && !hashSet2.contains(Long.valueOf(M02.id))) {
                                 hashSet2.add(Long.valueOf(M02.id));
                                 arrayList11.add(M02);
@@ -543,10 +543,10 @@ public final /* synthetic */ class gg2 implements jic {
                 arrayList10.clear();
                 String lowerCase = lm3Var.e0.toLowerCase();
                 String J3 = ol.J3(lowerCase);
-                HashMap hashMap = zg7.s1(i10).O4;
-                bg7 bg7Var = hashMap != null ? (bg7) hashMap.get(Long.valueOf(j6)) : null;
-                if (bg7Var != null) {
-                    ArrayList arrayList13 = bg7Var.b;
+                HashMap hashMap = yg7.s1(i10).O4;
+                ag7 ag7Var = hashMap != null ? (ag7) hashMap.get(Long.valueOf(j6)) : null;
+                if (ag7Var != null) {
+                    ArrayList arrayList13 = ag7Var.b;
                     if (!arrayList13.isEmpty()) {
                         int size5 = arrayList13.size();
                         int i12 = 0;
@@ -557,11 +557,11 @@ public final /* synthetic */ class gg2 implements jic {
                             if (tLObject instanceof TLRPC.Chat) {
                                 TLRPC.Chat chat = (TLRPC.Chat) tLObject;
                                 if (ne2.V(chat)) {
-                                    TLRPC.Chat M03 = zg7.s1(i10).M0(Long.valueOf(chat.id));
+                                    TLRPC.Chat M03 = yg7.s1(i10).M0(Long.valueOf(chat.id));
                                     if (ne2.r0(chat) && (M03 == null || ne2.r0(M03))) {
                                         String lowerCase2 = chat.title.toLowerCase();
                                         String J32 = ol.J3(lowerCase2);
-                                        if (lowerCase2.startsWith(lowerCase) || dn9.t(" ", lowerCase, lowerCase2) || J32.startsWith(J3) || J32.contains(" ".concat(J3))) {
+                                        if (lowerCase2.startsWith(lowerCase) || cn9.t(" ", lowerCase, lowerCase2) || J32.startsWith(J3) || J32.contains(" ".concat(J3))) {
                                             if (!hashSet2.contains(Long.valueOf(chat.id))) {
                                                 hashSet2.add(Long.valueOf(chat.id));
                                                 arrayList10.add(chat);
@@ -582,7 +582,7 @@ public final /* synthetic */ class gg2 implements jic {
                         TLRPC.Peer peer7 = arrayList14.get(i13);
                         i13++;
                         TLRPC.Peer peer8 = peer7;
-                        if ((peer8 instanceof TLRPC.TL_peerChannel) && (M0 = zg7.s1(i10).M0(Long.valueOf(peer8.channel_id))) != null && ne2.V(M0) && !hashSet2.contains(Long.valueOf(M0.id))) {
+                        if ((peer8 instanceof TLRPC.TL_peerChannel) && (M0 = yg7.s1(i10).M0(Long.valueOf(peer8.channel_id))) != null && ne2.V(M0) && !hashSet2.contains(Long.valueOf(M0.id))) {
                             hashSet2.add(Long.valueOf(M0.id));
                             arrayList9.add(M0);
                         }
@@ -606,24 +606,24 @@ public final /* synthetic */ class gg2 implements jic {
                     return;
                 }
             case 14:
-                xy4 xy4Var = (xy4) this.b;
-                jic jicVar = (jic) this.c;
+                wy4 wy4Var = (wy4) this.b;
+                iic iicVar = (iic) this.c;
                 TL_payments.TL_StarGiftAuctionState tL_StarGiftAuctionState = (TL_payments.TL_StarGiftAuctionState) obj;
                 TLRPC.TL_error tL_error4 = (TLRPC.TL_error) obj2;
-                LongSparseArray longSparseArray = xy4Var.e;
+                LongSparseArray longSparseArray = wy4Var.e;
                 if (tL_StarGiftAuctionState != null) {
-                    xy4Var.getMessagesController().i4(tL_StarGiftAuctionState.users, false);
-                    xy4Var.getMessagesController().b4(tL_StarGiftAuctionState.chats, false);
+                    wy4Var.getMessagesController().i4(tL_StarGiftAuctionState.users, false);
+                    wy4Var.getMessagesController().b4(tL_StarGiftAuctionState.chats, false);
                     boolean booleanValue = ((Boolean) longSparseArray.get(tL_StarGiftAuctionState.gift.id, Boolean.FALSE)).booleanValue();
                     TL_stars.StarGift starGift = tL_StarGiftAuctionState.gift;
                     if (!booleanValue) {
                         longSparseArray.put(starGift.id, Boolean.TRUE);
-                        xy4Var.j(tL_StarGiftAuctionState.gift.id, new iv0((Object) xy4Var, (Object) tL_StarGiftAuctionState, (Object) jicVar, (Object) tL_error4, (byte) 9));
+                        wy4Var.j(tL_StarGiftAuctionState.gift.id, new iv0((Object) wy4Var, (Object) tL_StarGiftAuctionState, (Object) iicVar, (Object) tL_error4, (byte) 9));
                         return;
                     }
-                    xy4Var.f(starGift.id, tL_StarGiftAuctionState);
+                    wy4Var.f(starGift.id, tL_StarGiftAuctionState);
                 }
-                jicVar.a(tL_StarGiftAuctionState, tL_error4);
+                iicVar.a(tL_StarGiftAuctionState, tL_error4);
                 return;
             case 15:
                 a61 a61Var = (a61) this.b;
@@ -649,7 +649,7 @@ public final /* synthetic */ class gg2 implements jic {
                     if (starsAmount != null) {
                         j2 = Math.max(0L, starsAmount.amount);
                         if (j2 <= 0) {
-                            j55.g(eVar2, j2, null);
+                            i55.g(eVar2, j2, null);
                             return;
                         }
                         b0 = b41.b0(eVar2);
@@ -664,7 +664,7 @@ public final /* synthetic */ class gg2 implements jic {
                 break;
             case 16:
                 String str4 = (String) this.b;
-                qic qicVar = (qic) this.c;
+                pic picVar = (pic) this.c;
                 TL_toncenter.apiResponse apiresponse = (TL_toncenter.apiResponse) obj;
                 if (apiresponse != null) {
                     try {
@@ -693,20 +693,20 @@ public final /* synthetic */ class gg2 implements jic {
                         c.n("failed to get public key of " + str4, e);
                     }
                 }
-                qicVar.a(v);
+                picVar.a(v);
                 return;
             case 17:
                 c cVar = (c) this.b;
-                izc izcVar = (izc) this.c;
-                m65 m65Var = (m65) obj;
+                hzc hzcVar = (hzc) this.c;
+                l65 l65Var = (l65) obj;
                 String str5 = (String) obj2;
-                if (m65Var == null) {
+                if (l65Var == null) {
                     c.m("enable backup: didnt get secret phrase: ".concat(str5 == null ? "NULL_ERROR" : str5));
-                    izcVar.a(str5 != null ? str5 : "NULL_ERROR");
+                    hzcVar.a(str5 != null ? str5 : "NULL_ERROR");
                     return;
                 }
-                m65 b3 = m65Var.b();
-                ty1 ty1Var = new ty1((Object) b3, (Object) izcVar, (byte) 26);
+                l65 b3 = l65Var.b();
+                ty1 ty1Var = new ty1((Object) b3, (Object) hzcVar, (byte) 26);
                 c.S("enable backup: got secret phrase");
                 try {
                     ConnectionsManager.getInstance(cVar.a).sendRequestTyped(new TL_wallet.getBackupHolderDcs(), new pc((byte) 0), new lv0((Object) cVar, (Object) ty1Var, (Object) b3, (Object) WalletEngine2.secretPhraseToPublicKey(b3), (byte) 4));
@@ -718,12 +718,12 @@ public final /* synthetic */ class gg2 implements jic {
                 }
             case 18:
                 c cVar2 = (c) this.b;
-                jzc jzcVar = (jzc) this.c;
-                m65 m65Var2 = (m65) obj;
+                izc izcVar = (izc) this.c;
+                l65 l65Var2 = (l65) obj;
                 String str6 = (String) obj2;
-                if (m65Var2 == null) {
+                if (l65Var2 == null) {
                     c.m("prepare disable backup, cant get secret phrase: ".concat(str6 == null ? "NULL_ERROR" : str6));
-                    jzcVar.a(null, str6 != null ? str6 : "NULL_ERROR");
+                    izcVar.a(null, str6 != null ? str6 : "NULL_ERROR");
                     return;
                 }
                 TL_update.TL_updateWalletGaslessInfo tL_updateWalletGaslessInfo = cVar2.f;
@@ -731,7 +731,7 @@ public final /* synthetic */ class gg2 implements jic {
                     TextUtils.isEmpty(tL_updateWalletGaslessInfo.relayer_address);
                 }
                 c.S("prepare disable backup: preparing transfer");
-                cVar2.b.prepareRotateKey(m65Var2, null, new w55(cVar2, jzcVar, (byte) 0));
+                cVar2.b.prepareRotateKey(l65Var2, null, new v55(cVar2, izcVar, (byte) 0));
                 return;
             case 19:
                 c cVar3 = (c) this.b;
@@ -749,14 +749,14 @@ public final /* synthetic */ class gg2 implements jic {
                 ty1Var2.a(str7 != null ? str7 : "NULL_ERROR");
                 return;
             case 20:
-                c65 c65Var = (c65) this.b;
-                jic jicVar2 = (jic) this.c;
+                b65 b65Var = (b65) this.b;
+                iic iicVar2 = (iic) this.c;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
                 String str8 = (String) obj2;
-                if (c65Var.a) {
+                if (b65Var.a) {
                     return;
                 }
-                jicVar2.a(wallettransaction, str8);
+                iicVar2.a(wallettransaction, str8);
                 return;
             case 21:
                 String str9 = (String) this.b;
@@ -775,35 +775,35 @@ public final /* synthetic */ class gg2 implements jic {
                             }
                         }
                     } catch (JSONException e3) {
-                        ve4.g(e3, true);
+                        ue4.g(e3, true);
                     }
                 }
                 gr0Var.a(obj3);
                 return;
             case 22:
                 TL_wallet.inputTonConnectOauthSession[] inputtonconnectoauthsessionArr = (TL_wallet.inputTonConnectOauthSession[]) this.b;
-                g85 g85Var = (g85) this.c;
+                f85 f85Var = (f85) this.c;
                 TL_wallet.inputTonConnectOauthSession inputtonconnectoauthsession = (TL_wallet.inputTonConnectOauthSession) obj;
                 String str10 = (String) obj2;
                 if (str10 == null) {
                     inputtonconnectoauthsessionArr[0] = inputtonconnectoauthsession;
                 }
-                g85Var.a(str10);
+                f85Var.a(str10);
                 return;
             case 23:
-                ((m65) this.b).close();
-                ol.d3(new ph4(this.c, obj, obj2, (byte) 15));
+                ((l65) this.b).close();
+                ol.d3(new oh4(this.c, obj, obj2, (byte) 15));
                 return;
             case 24:
-                ((m65) this.b).close();
-                ((y75) this.c).a((o85) obj, (String) obj2);
+                ((l65) this.b).close();
+                ((x75) this.c).a((n85) obj, (String) obj2);
                 return;
             case 25:
-                ed5 ed5Var = (ed5) this.b;
+                dd5 dd5Var = (dd5) this.b;
                 le2 le2Var = (le2) this.c;
                 Boolean bool3 = (Boolean) obj;
                 HashSet hashSet3 = (HashSet) obj2;
-                le2 le2Var2 = ed5Var.P2;
+                le2 le2Var2 = dd5Var.P2;
                 if (le2Var2 == null || (groupCall = le2Var2.b) == null) {
                     return;
                 }
@@ -815,19 +815,19 @@ public final /* synthetic */ class gg2 implements jic {
                 while (it.hasNext()) {
                     Long l2 = (Long) it.next();
                     long longValue = l2.longValue();
-                    ed5Var.P2.a(longValue);
+                    dd5Var.P2.a(longValue);
                     TL_phone.inviteConferenceCallParticipant inviteconferencecallparticipant = new TL_phone.inviteConferenceCallParticipant();
                     TLRPC.TL_inputGroupCall tL_inputGroupCall = new TLRPC.TL_inputGroupCall();
                     inviteconferencecallparticipant.call = tL_inputGroupCall;
-                    TLRPC.GroupCall groupCall2 = ed5Var.P2.b;
+                    TLRPC.GroupCall groupCall2 = dd5Var.P2.b;
                     tL_inputGroupCall.id = groupCall2.id;
                     tL_inputGroupCall.access_hash = groupCall2.access_hash;
-                    zg7 s1 = zg7.s1(ed5Var.a);
+                    yg7 s1 = yg7.s1(dd5Var.a);
                     inviteconferencecallparticipant.user_id = s1.q1(s1.X1(l2));
                     inviteconferencecallparticipant.video = bool3.booleanValue();
-                    ConnectionsManager.getInstance(ed5Var.a).sendRequest(inviteconferencecallparticipant, new vs0(ed5Var, longValue, hashSet4, atomicInteger, size7, le2Var, str11));
+                    ConnectionsManager.getInstance(dd5Var.a).sendRequest(inviteconferencecallparticipant, new vs0(dd5Var, longValue, hashSet4, atomicInteger, size7, le2Var, str11));
                 }
-                ed5Var.y0(true);
+                dd5Var.y0(true);
                 if (!bool3.booleanValue() || (sharedInstance = VoIPService.getSharedInstance()) == null || sharedInstance.getVideoState(false) == 2 || sharedInstance.getVideoState(false) == 1) {
                     return;
                 }
@@ -839,22 +839,22 @@ public final /* synthetic */ class gg2 implements jic {
                 sharedInstance.setVideoState(false, 2);
                 sharedInstance.setMicMute(false, false, true);
                 sharedInstance.switchToSpeaker();
-                ed5Var.G1(true, true);
+                dd5Var.G1(true, true);
                 return;
             case 26:
-                ca6 ca6Var = (ca6) this.b;
+                ba6 ba6Var = (ba6) this.b;
                 TLRPC.TL_messages_requestUrlAuth tL_messages_requestUrlAuth = (TLRPC.TL_messages_requestUrlAuth) this.c;
                 TLRPC.UrlAuthResult urlAuthResult = (TLRPC.UrlAuthResult) obj;
                 TLRPC.TL_error tL_error7 = (TLRPC.TL_error) obj2;
-                ca6Var.c();
+                ba6Var.c();
                 if (tL_error7 == null) {
-                    sv7.b(ca6Var.d, ca6Var.b, tL_messages_requestUrlAuth, urlAuthResult, null, null, null, false, null);
+                    rv7.b(ba6Var.d, ba6Var.b, tL_messages_requestUrlAuth, urlAuthResult, null, null, null, false, null);
                     return;
                 } else if ("URL_EXPIRED".equalsIgnoreCase(tL_error7.text)) {
-                    ca6.d().I(R.raw.error, pf6.M0(2131753113, null), pf6.M0(2131753114, null)).j();
+                    ba6.d().I(R.raw.error, of6.M0(2131753113, null), of6.M0(2131753114, null)).j();
                     return;
                 } else {
-                    ca6.d().g0(tL_error7, false);
+                    ba6.d().g0(tL_error7, false);
                     return;
                 }
             case 27:
@@ -864,13 +864,13 @@ public final /* synthetic */ class gg2 implements jic {
                 c(obj, obj2);
                 return;
             default:
-                zg7 zg7Var = (zg7) this.b;
+                yg7 yg7Var = (yg7) this.b;
                 eq2 eq2Var = (eq2) this.c;
                 TLRPC.Updates updates2 = (TLRPC.Updates) obj;
                 TLRPC.TL_error tL_error8 = (TLRPC.TL_error) obj2;
                 if (updates2 == null) {
                     if (eq2Var != null) {
-                        ol.d3(new wc7(eq2Var, tL_error8, (byte) 9));
+                        ol.d3(new vc7(eq2Var, tL_error8, (byte) 9));
                         return;
                     }
                     return;
@@ -895,8 +895,8 @@ public final /* synthetic */ class gg2 implements jic {
                         i2 = 0;
                     }
                 }
-                zg7Var.X3(updates2, false);
-                ol.d3(new le4((Object) zg7Var, (Object) eq2Var, i2, (byte) 10));
+                yg7Var.X3(updates2, false);
+                ol.d3(new ke4((Object) yg7Var, (Object) eq2Var, i2, (byte) 10));
                 return;
         }
     }

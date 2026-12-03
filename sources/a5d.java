@@ -1,61 +1,20 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.RequestTimeDelegate;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class a5d implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ d5d b;
-    public final /* synthetic */ c5d c;
+public final /* synthetic */ class a5d implements RequestTimeDelegate {
+    public final /* synthetic */ c5d a;
+    public final /* synthetic */ b5d b;
 
-    public /* synthetic */ a5d(d5d d5dVar, c5d c5dVar, byte b) {
-        this.a = b;
-        this.b = d5dVar;
-        this.c = c5dVar;
+    public /* synthetic */ a5d(c5d c5dVar, b5d b5dVar) {
+        this.a = c5dVar;
+        this.b = b5dVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        c5d c5dVar = this.c;
-        d5d d5dVar = this.b;
-        switch (b) {
-            case 0:
-                if (((c5d) d5dVar.c) == c5dVar) {
-                    d5dVar.d = null;
-                    d5dVar.q(c5dVar);
-                    break;
-                }
-                break;
-            case 1:
-                if (((c5d) d5dVar.c) == c5dVar) {
-                    a5d a5dVar = (a5d) d5dVar.d;
-                    if (a5dVar != null) {
-                        ol.r(a5dVar);
-                        d5dVar.d = null;
-                    }
-                    int i = c5dVar.d;
-                    if (i != 0) {
-                        a5d a5dVar2 = new a5d(d5dVar, c5dVar, (byte) 2);
-                        d5dVar.e = a5dVar2;
-                        ol.e3(a5dVar2, 20000L);
-                        dv2 dv2Var = c5dVar.a;
-                        ((ConnectionsManager) dv2Var.b).checkWebProxyInternal(c5dVar.b, i, new b5d(d5dVar, c5dVar));
-                        break;
-                    } else {
-                        d5dVar.q(c5dVar);
-                        break;
-                    }
-                }
-                break;
-            default:
-                if (((c5d) d5dVar.c) == c5dVar) {
-                    d5dVar.e = null;
-                    d5dVar.q(c5dVar);
-                    break;
-                }
-                break;
-        }
+    @Override // org.telegram.tgnet.RequestTimeDelegate
+    public final void run(long j) {
+        ol.d3(new dbb(this.a, this.b, j, (byte) 15));
     }
 }

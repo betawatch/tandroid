@@ -1,37 +1,37 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.tgnet.tl.TL_stars;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class oxa implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ q0b b;
-    public final /* synthetic */ qz4 c;
+    public final /* synthetic */ t2b b;
+    public final /* synthetic */ TL_stars.TL_starGiftUnique c;
 
-    public /* synthetic */ oxa(q0b q0bVar, qz4 qz4Var, byte b) {
+    public /* synthetic */ oxa(t2b t2bVar, TL_stars.TL_starGiftUnique tL_starGiftUnique, byte b) {
         this.a = b;
-        this.b = q0bVar;
-        this.c = qz4Var;
+        this.b = t2bVar;
+        this.c = tL_starGiftUnique;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        qz4 qz4Var = this.c;
-        q0b q0bVar = this.b;
+        TL_stars.TL_starGiftUnique tL_starGiftUnique = this.c;
+        t2b t2bVar = this.b;
         switch (b) {
             case 0:
-                if (qz4Var != null) {
-                    qz4Var.dismiss();
-                    q0bVar.M0 = true;
+                if (t2bVar instanceof oi9) {
+                    ((oi9) t2bVar).q(tL_starGiftUnique);
+                    break;
                 }
-                q0bVar.dismiss();
                 break;
             default:
-                if (qz4Var != null) {
-                    qz4Var.dismiss();
-                    q0bVar.M0 = true;
+                if (t2bVar instanceof oi9) {
+                    ((oi9) t2bVar).q(tL_starGiftUnique);
+                    break;
                 }
-                q0bVar.dismiss();
                 break;
         }
     }

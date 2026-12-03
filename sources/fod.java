@@ -1,78 +1,71 @@
 // default package
 
-import android.os.Bundle;
-import java.util.LinkedHashMap;
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.util.Log;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class fod {
-    public static final xk7 a = new xk7((byte) 25);
-    public static final lhe b = new lhe();
-    public static final kj5 c = new kj5(25);
+public final class fod extends c4 {
+    public static final Parcelable.Creator<fod> CREATOR = new ukd((byte) 24);
+    public final ypd a;
+    public final int b;
+    public final int c;
+    public final int d;
 
-    public static final yy9 a(b43 b43Var) {
-        b43Var.getClass();
-        fz9 fz9Var = (fz9) b43Var.b(a);
-        if (fz9Var == null) {
-            of6.i("CreationExtras must have a value by `SAVED_STATE_REGISTRY_OWNER_KEY`");
-            return null;
-        }
-        unc uncVar = (unc) b43Var.b(b);
-        if (uncVar == null) {
-            of6.i("CreationExtras must have a value by `VIEW_MODEL_STORE_OWNER_KEY`");
-            return null;
-        }
-        Bundle bundle = (Bundle) b43Var.b(c);
-        String str = (String) b43Var.b(raf.e);
-        if (str == null) {
-            of6.i("CreationExtras must have a value by `VIEW_MODEL_KEY`");
-            return null;
-        }
-        ez9 d = fz9Var.g().d();
-        az9 az9Var = d instanceof az9 ? (az9) d : null;
-        if (az9Var == null) {
-            knb.g("enableSavedStateHandles() wasn't called prior to createSavedStateHandle() call");
-            return null;
-        }
-        LinkedHashMap linkedHashMap = c(uncVar).b;
-        yy9 yy9Var = (yy9) linkedHashMap.get(str);
-        if (yy9Var != null) {
-            return yy9Var;
-        }
-        Class[] clsArr = yy9.f;
-        az9Var.a();
-        Bundle bundle2 = az9Var.c;
-        Bundle bundle3 = bundle2 != null ? bundle2.getBundle(str) : null;
-        Bundle bundle4 = az9Var.c;
-        if (bundle4 != null) {
-            bundle4.remove(str);
-        }
-        Bundle bundle5 = az9Var.c;
-        if (bundle5 != null && bundle5.isEmpty()) {
-            az9Var.c = null;
-        }
-        yy9 a2 = d5f.a(bundle3, bundle);
-        linkedHashMap.put(str, a2);
-        return a2;
+    public fod(ypd ypdVar, int i, int i2, int i3) {
+        this.a = ypdVar;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
     }
 
-    public static final void b(fz9 fz9Var) {
-        w66 w66Var = fz9Var.m().b;
-        if (w66Var != w66.b && w66Var != w66.c) {
-            of6.i("Failed requirement.");
-        } else if (fz9Var.g().d() == null) {
-            az9 az9Var = new az9(fz9Var.g(), (unc) fz9Var);
-            fz9Var.g().f("androidx.lifecycle.internal.SavedStateHandlesProvider", az9Var);
-            fz9Var.m().a(new ib9(az9Var, (byte) 2));
+    public final void b(ph1 ph1Var) {
+        ypd ypdVar = this.a;
+        int i = this.b;
+        if (i == 1) {
+            ph1Var.a(ypdVar);
+            return;
+        }
+        if (i == 2) {
+            ph1Var.b(ypdVar);
+            return;
+        }
+        if (i == 3) {
+            ph1Var.c(ypdVar);
+        } else {
+            if (i == 4) {
+                ph1Var.d(ypdVar);
+                return;
+            }
+            Log.w("ChannelEventParcelable", "Unknown type: " + i);
         }
     }
 
-    public static final bz9 c(unc uncVar) {
-        raf rafVar = new raf((byte) 25);
-        tnc f = uncVar.f();
-        b43 d = uncVar instanceof ji5 ? ((ji5) uncVar).d() : z33.b;
-        f.getClass();
-        d.getClass();
-        return (bz9) new ys9(f, rafVar, d).t(ce9.a(bz9.class), "androidx.lifecycle.internal.SavedStateHandlesVM");
+    public final String toString() {
+        String valueOf = String.valueOf(this.a);
+        int i = this.b;
+        String num = i != 1 ? i != 2 ? i != 3 ? i != 4 ? Integer.toString(i) : "OUTPUT_CLOSED" : "INPUT_CLOSED" : "CHANNEL_CLOSED" : "CHANNEL_OPENED";
+        int i2 = this.c;
+        String num2 = i2 != 0 ? i2 != 1 ? i2 != 2 ? i2 != 3 ? Integer.toString(i2) : "CLOSE_REASON_LOCAL_CLOSE" : "CLOSE_REASON_REMOTE_CLOSE" : "CLOSE_REASON_DISCONNECTED" : "CLOSE_REASON_NORMAL";
+        StringBuilder l = ttb.l("ChannelEventParcelable[, channel=", valueOf, ", type=", num, ", closeReason=");
+        l.append(num2);
+        l.append(", appErrorCode=");
+        l.append(this.d);
+        l.append("]");
+        return l.toString();
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 2, this.a, i);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        v4f.q(parcel, 5, 4);
+        parcel.writeInt(this.d);
+        v4f.s(parcel, r);
     }
 }

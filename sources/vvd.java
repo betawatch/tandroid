@@ -1,16 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract class vvd {
-    public static final bb4 a;
-    public static final bb4[] b;
+import java.util.List;
+import java.util.RandomAccess;
 
-    static {
-        bb4 bb4Var = new bb4("wallet", 1L);
-        bb4 bb4Var2 = new bb4("wallet_biometric_auth_keys", 1L);
-        bb4 bb4Var3 = new bb4("wallet_payment_dynamic_update", 2L);
-        a = bb4Var3;
-        b = new bb4[]{bb4Var, bb4Var2, bb4Var3, new bb4("wallet_1p_initialize_buyflow", 1L), new bb4("wallet_warm_up_ui_process", 1L), new bb4("wallet_get_setup_wizard_intent", 4L), new bb4("wallet_get_payment_card_recognition_intent", 1L)};
-    }
+/* loaded from: classes.dex */
+public interface vvd extends List, RandomAccess {
+    vvd f(int i);
 }

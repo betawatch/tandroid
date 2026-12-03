@@ -1,47 +1,28 @@
 // default package
 
-import android.telephony.PhoneNumberUtils;
-import j$.util.function.Predicate$-CC;
-import java.util.function.Predicate;
+import android.view.View;
+import org.telegram.ui.LanguageSelectActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class i36 implements Predicate {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ String b;
+public final class i36 extends yd3 {
+    public final /* synthetic */ LanguageSelectActivity F;
 
-    public /* synthetic */ i36(String str, byte b) {
-        this.a = b;
-        this.b = str;
+    public i36(LanguageSelectActivity languageSelectActivity) {
+        this.F = languageSelectActivity;
     }
 
-    public final /* synthetic */ Predicate and(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$and(this, predicate);
-    }
-
-    public final /* synthetic */ Predicate negate() {
-        byte b = this.a;
-        return Predicate$-CC.$default$negate(this);
-    }
-
-    public final /* synthetic */ Predicate or(Predicate predicate) {
-        byte b = this.a;
-        return Predicate$-CC.$default$or(this, predicate);
-    }
-
-    @Override // java.util.function.Predicate
-    public final boolean test(Object obj) {
-        byte b = this.a;
-        String str = this.b;
-        String str2 = (String) obj;
-        switch (b) {
-            case 0:
-                return str2 != null && str2.equals(str);
-            case 1:
-                return PhoneNumberUtils.compare(str, str2);
-            default:
-                return str2 != null && str2.equals(str);
+    @Override // yd3
+    public final void P(od9 od9Var) {
+        View view;
+        LanguageSelectActivity languageSelectActivity = this.F;
+        languageSelectActivity.b.invalidate();
+        lc9 lc9Var = languageSelectActivity.b;
+        int i = lc9Var.D1;
+        if (i == -1 || (view = lc9Var.E1) == null) {
+            return;
         }
+        lc9Var.s1(i, view);
+        lc9Var.invalidate();
     }
 }

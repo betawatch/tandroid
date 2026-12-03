@@ -1,38 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class lhf extends dqf {
-    private static final lhf zzb;
-    private int zzd;
-    private int zze;
-    private int zzf;
-    private kef zzg;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-    static {
-        lhf lhfVar = new lhf();
-        zzb = lhfVar;
-        dqf.e(lhf.class, lhfVar);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class lhf extends c4 {
+    public static final Parcelable.Creator<lhf> CREATOR = new kbf((byte) 10);
+    public final String a;
+    public final float b;
+    public final String c;
+    public final int d;
+
+    public lhf(float f, int i, String str, String str2) {
+        this.a = str;
+        this.b = f;
+        this.c = str2;
+        this.d = i;
     }
 
-    @Override // dqf
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new asf(zzb, "\u0001\u0003\u0000\u0001\u0001\u0003\u0003\u0000\u0000\u0000\u0001᠌\u0000\u0002ဋ\u0001\u0003ဉ\u0002", new Object[]{"zzd", "zze", mpf.n, "zzf", "zzg"});
-        }
-        if (i2 == 3) {
-            return new lhf();
-        }
-        if (i2 == 4) {
-            return new dke(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 1, this.a);
+        v4f.q(parcel, 2, 4);
+        parcel.writeFloat(this.b);
+        v4f.l(parcel, 3, this.c);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d);
+        v4f.s(parcel, r);
     }
 }

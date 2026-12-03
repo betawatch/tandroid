@@ -5,7 +5,7 @@ import java.util.AbstractSet;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class yq2 extends AbstractSet {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final class yq2 extends AbstractSet {
                 if (obj instanceof Map.Entry) {
                     Map.Entry entry = (Map.Entry) obj;
                     int f = br2Var.f(entry.getKey());
-                    if (f != -1 && o1f.a(br2Var.l(f), entry.getValue())) {
+                    if (f != -1 && n1f.a(br2Var.l(f), entry.getValue())) {
                         return true;
                     }
                 }
@@ -89,7 +89,7 @@ public final class yq2 extends AbstractSet {
                             Objects.requireNonNull(objArr);
                             Object[] objArr2 = br2Var.e;
                             Objects.requireNonNull(objArr2);
-                            int c = a5e.c(key, value, e, obj2, iArr, objArr, objArr2);
+                            int c = z4e.c(key, value, e, obj2, iArr, objArr, objArr2);
                             if (c != -1) {
                                 br2Var.h(c, e);
                                 br2Var.h--;

@@ -5,12 +5,12 @@ import j$.util.concurrent.ConcurrentHashMap;
 import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class de3 {
-    public static final te9 q;
-    public final wxb a;
-    public final uxb b;
+    public static final se9 q;
+    public final vxb a;
+    public final txb b;
     public final zf0 c;
     public final long d;
     public final long e;
@@ -22,15 +22,15 @@ public final class de3 {
     public final long k;
     public final boolean l;
     public final long m;
-    public final ns5 n;
+    public final ms5 n;
     public final ConcurrentHashMap o;
     public long p;
 
     static {
-        hs5 hs5Var = js5.b;
+        gs5 gs5Var = is5.b;
         Object[] objArr = {"file", "content", "data", "android.resource", "rawresource", "asset"};
-        m1f.a(6, objArr);
-        q = js5.o(6, objArr);
+        l1f.a(6, objArr);
+        q = is5.o(6, objArr);
     }
 
     public de3(zf0 zf0Var, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, boolean z, Map map) {
@@ -45,31 +45,31 @@ public final class de3 {
         a(i3, i, "maxBufferMs", "minBufferMs");
         a(i4, i2, "maxBufferForLocalPlaybackMs", "minBufferForLocalPlaybackMs");
         a(0, 0, "backBufferDurationMs", "0");
-        this.a = new wxb();
-        this.b = new uxb();
+        this.a = new vxb();
+        this.b = new txb();
         this.c = zf0Var;
-        this.d = hic.T(i);
-        this.e = hic.T(i2);
-        this.f = hic.T(i3);
-        this.g = hic.T(i4);
-        this.h = hic.T(i5);
-        this.i = hic.T(i6);
-        this.j = hic.T(i7);
-        this.k = hic.T(i8);
+        this.d = gic.T(i);
+        this.e = gic.T(i2);
+        this.f = gic.T(i3);
+        this.g = gic.T(i4);
+        this.h = gic.T(i5);
+        this.i = gic.T(i6);
+        this.j = gic.T(i7);
+        this.k = gic.T(i8);
         this.l = z;
-        this.m = hic.T(0L);
+        this.m = gic.T(0L);
         this.o = new ConcurrentHashMap();
-        this.n = ns5.b(map);
+        this.n = ms5.b(map);
         this.p = -1L;
     }
 
     public static void a(int i, int i2, String str, String str2) {
-        w2f.i(i >= i2, "%s cannot be less than %s", str, str2);
+        v2f.i(i >= i2, "%s cannot be less than %s", str, str2);
     }
 
-    public final int b(ol8 ol8Var) {
+    public final int b(nl8 nl8Var) {
         int i;
-        ce3 ce3Var = (ce3) this.o.get(ol8Var);
+        ce3 ce3Var = (ce3) this.o.get(nl8Var);
         ce3Var.getClass();
         synchronized (ce3Var) {
             i = ce3Var.d;
@@ -87,7 +87,7 @@ public final class de3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final boolean c(fe6 fe6Var) {
+    public final boolean c(ee6 ee6Var) {
         boolean z;
         long j;
         long j2;
@@ -97,20 +97,20 @@ public final class de3 {
         boolean z2;
         boolean z3;
         int i;
-        ol8 ol8Var = fe6Var.a;
-        ce3 ce3Var = (ce3) this.o.get(ol8Var);
+        nl8 nl8Var = ee6Var.a;
+        ce3 ce3Var = (ce3) this.o.get(nl8Var);
         ce3Var.getClass();
-        int b = b(ol8Var);
-        ce3 ce3Var2 = (ce3) this.o.get(ol8Var);
+        int b = b(nl8Var);
+        ce3 ce3Var2 = (ce3) this.o.get(nl8Var);
         ce3Var2.getClass();
         boolean z4 = b >= ce3Var2.c;
-        if (ol8Var.equals(ol8.c)) {
+        if (nl8Var.equals(nl8.c)) {
             return !z4;
         }
-        xxb xxbVar = fe6Var.b;
-        xw6 xw6Var = xxbVar.m(xxbVar.g(fe6Var.c.a, this.b).c, this.a, 0L).b.b;
-        if (xw6Var != null) {
-            String scheme = xw6Var.a.getScheme();
+        wxb wxbVar = ee6Var.b;
+        ww6 ww6Var = wxbVar.m(wxbVar.g(ee6Var.c.a, this.b).c, this.a, 0L).b.b;
+        if (ww6Var != null) {
+            String scheme = ww6Var.a.getScheme();
             if (TextUtils.isEmpty(scheme) || q.contains(scheme)) {
                 z = true;
                 if (z) {
@@ -120,12 +120,12 @@ public final class de3 {
                     j = this.e;
                     j2 = this.g;
                 }
-                f = fe6Var.e;
+                f = ee6Var.e;
                 if (f > 1.0f) {
-                    j = Math.min(hic.D(j, f), j2);
+                    j = Math.min(gic.D(j, f), j2);
                 }
                 max = Math.max(j, 500000L);
-                j3 = fe6Var.d;
+                j3 = ee6Var.d;
                 if (j3 >= max) {
                     boolean z5 = z ? this.l : false;
                     Runtime runtime = Runtime.getRuntime();
@@ -141,10 +141,10 @@ public final class de3 {
                             z3 = (z5 && z2) || !z4;
                             ce3Var.b = z3;
                             if (!z3 && z5 && !z2) {
-                                bmd.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
+                                amd.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
                             }
-                            if (!ce3Var.b && fe6Var.d < 500000) {
-                                bmd.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
+                            if (!ce3Var.b && ee6Var.d < 500000) {
+                                amd.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
                             }
                         }
                     }
@@ -152,10 +152,10 @@ public final class de3 {
                     if (z5) {
                         ce3Var.b = z3;
                         if (!z3) {
-                            bmd.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
+                            amd.e("DefaultLoadControl", "Stopped loading before minBufferUs reached due to memory pressure, despite prioritizeTimeOverSizeThresholds=true.");
                         }
                         if (!ce3Var.b) {
-                            bmd.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
+                            amd.f("DefaultLoadControl", "Target buffer size reached with less than 500ms of buffered media data.");
                         }
                     }
                     ce3Var.b = z3;
@@ -172,11 +172,11 @@ public final class de3 {
         z = false;
         if (z) {
         }
-        f = fe6Var.e;
+        f = ee6Var.e;
         if (f > 1.0f) {
         }
         max = Math.max(j, 500000L);
-        j3 = fe6Var.d;
+        j3 = ee6Var.d;
         if (j3 >= max) {
         }
         return ce3Var.b;

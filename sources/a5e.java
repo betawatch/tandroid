@@ -1,82 +1,27 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Parcel;
+import android.os.Parcelable;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class a5e {
-    public static Object a(int i) {
-        if (i >= 2 && i <= 1073741824 && Integer.highestOneBit(i) == i) {
-            return i <= 256 ? new byte[i] : i <= 65536 ? new short[i] : new int[i];
-        }
-        of6.i(dn9.k(i, "must be power of 2 between 2^1 and 2^30: "));
-        return null;
+public final class a5e extends c4 {
+    public static final Parcelable.Creator<a5e> CREATOR = new z0e((byte) 12);
+    public final int a;
+    public final boolean b;
+
+    public a5e(int i, boolean z) {
+        this.a = i;
+        this.b = z;
     }
 
-    public static int b(int i, int i2, int i3) {
-        return (i & (~i3)) | (i2 & i3);
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x002a, code lost:
-    
-        r6 = r6 & r11;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:13:0x002b, code lost:
-    
-        if (r5 != (-1)) goto L16;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:14:0x002d, code lost:
-    
-        e(r1, r6, r12);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:15:0x0030, code lost:
-    
-        return r2;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:17:0x0031, code lost:
-    
-        r13[r5] = b(r13[r5], r6, r11);
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:18:0x0039, code lost:
-    
-        return r2;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static int c(Object obj, Object obj2, int i, Object obj3, int[] iArr, Object[] objArr, Object[] objArr2) {
-        int b = zue.b(obj);
-        int i2 = b & i;
-        int d = d(i2, obj3);
-        if (d != 0) {
-            int i3 = ~i;
-            int i4 = b & i3;
-            int i5 = -1;
-            while (true) {
-                int i6 = d - 1;
-                int i7 = iArr[i6];
-                if ((i7 & i3) != i4 || !o1f.a(obj, objArr[i6]) || (objArr2 != null && !o1f.a(obj2, objArr2[i6]))) {
-                    int i8 = i7 & i;
-                    if (i8 == 0) {
-                        break;
-                    }
-                    i5 = i6;
-                    d = i8;
-                }
-            }
-        }
-        return -1;
-    }
-
-    public static int d(int i, Object obj) {
-        return obj instanceof byte[] ? ((byte[]) obj)[i] & 255 : obj instanceof short[] ? ((short[]) obj)[i] & 65535 : ((int[]) obj)[i];
-    }
-
-    public static void e(int i, int i2, Object obj) {
-        if (obj instanceof byte[]) {
-            ((byte[]) obj)[i] = (byte) i2;
-        } else if (obj instanceof short[]) {
-            ((short[]) obj)[i] = (short) i2;
-        } else {
-            ((int[]) obj)[i] = i2;
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

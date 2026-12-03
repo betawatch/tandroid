@@ -1,42 +1,64 @@
 // default package
 
+import android.content.Context;
 import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qed implements u35, v35 {
-    public final mo a;
-    public final boolean b;
-    public add c;
+public final class qed extends m35 {
+    public final gqb F;
 
-    public qed(mo moVar, boolean z) {
-        this.a = moVar;
-        this.b = z;
+    public qed(Context context, Looper looper, yf4 yf4Var, gqb gqbVar, t35 t35Var, u35 u35Var) {
+        super(ds7.s4, yf4Var, t35Var, u35Var, context, looper);
+        this.F = gqbVar;
     }
 
-    @Override // u35
-    public final void onConnected(Bundle bundle) {
-        v2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnected(bundle);
-    }
-
-    @Override // v35
-    public final void onConnectionFailed(ru2 ru2Var) {
-        mo moVar = this.a;
-        boolean z = this.b;
-        v2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        add addVar = this.c;
-        addVar.a.lock();
-        try {
-            addVar.m.x1(ru2Var, moVar, z);
-        } finally {
-            addVar.a.unlock();
+    @Override // fh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.IClientTelemetryService");
+        return queryLocalInterface instanceof ied ? (ied) queryLocalInterface : new ied(iBinder, "com.google.android.gms.common.internal.service.IClientTelemetryService", (byte) 1);
     }
 
-    @Override // u35
-    public final void onConnectionSuspended(int i) {
-        v2f.i(this.c, "Callbacks must be attached to a ClientConnectionHelper instance before connecting the client.");
-        this.c.onConnectionSuspended(i);
+    @Override // fh0
+    public final ab4[] f() {
+        return kpd.c;
+    }
+
+    @Override // fh0
+    public final Bundle h() {
+        gqb gqbVar = this.F;
+        gqbVar.getClass();
+        Bundle bundle = new Bundle();
+        String str = gqbVar.a;
+        if (str != null) {
+            bundle.putString("api", str);
+        }
+        return bundle;
+    }
+
+    @Override // fh0
+    public final int i() {
+        return 203400000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.common.internal.service.IClientTelemetryService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.common.telemetry.service.START";
+    }
+
+    @Override // fh0
+    public final boolean p() {
+        return true;
     }
 }

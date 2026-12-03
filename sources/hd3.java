@@ -3,9 +3,9 @@
 import androidx.appcompat.widget.ActionBarContextView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hd3 implements epc {
+public final class hd3 implements dpc {
     public static final int[] d = {8, 13, 11, 2, 0, 1, 7};
     public boolean a;
     public byte b;
@@ -29,18 +29,18 @@ public final class hd3 implements epc {
         arrayList.add(Integer.valueOf(i));
     }
 
-    @Override // epc
+    @Override // dpc
     public final void a() {
         this.a = true;
     }
 
-    @Override // epc
+    @Override // dpc
     public final void b() {
         super/*android.view.ViewGroup*/.setVisibility(0);
         this.a = false;
     }
 
-    @Override // epc
+    @Override // dpc
     public final void c() {
         if (this.a) {
             return;
@@ -50,19 +50,19 @@ public final class hd3 implements epc {
         super/*android.view.ViewGroup*/.setVisibility(this.b);
     }
 
-    public final dr4 e(dr4 dr4Var) {
-        if (!this.a || !((mpf) this.c).k(dr4Var)) {
-            return dr4Var;
+    public final cr4 e(cr4 cr4Var) {
+        if (!this.a || !((lpf) this.c).k(cr4Var)) {
+            return cr4Var;
         }
-        cr4 a = dr4Var.a();
-        String str = dr4Var.l;
-        a.s = jk7.n("application/x-media3-cues");
-        a.T = ((mpf) this.c).B(dr4Var);
+        br4 a = cr4Var.a();
+        String str = cr4Var.l;
+        a.s = ik7.n("application/x-media3-cues");
+        a.T = ((lpf) this.c).B(cr4Var);
         StringBuilder sb = new StringBuilder();
-        sb.append(dr4Var.t);
+        sb.append(cr4Var.t);
         sb.append(str != null ? " ".concat(str) : "");
         a.k = sb.toString();
         a.x = Long.MAX_VALUE;
-        return new dr4(a);
+        return new cr4(a);
     }
 }

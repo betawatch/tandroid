@@ -1,37 +1,83 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class s9f implements f29 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ ebc b;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Point;
+import j$.util.concurrent.ConcurrentHashMap;
+import java.io.File;
+import java.io.FileOutputStream;
+import org.telegram.messenger.a;
 
-    public /* synthetic */ s9f(ebc ebcVar, byte b) {
-        this.a = b;
-        this.b = ebcVar;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class s9f {
+    public static volatile File a;
+
+    public static File a(String str) {
+        File file = a;
+        if (file == null) {
+            file = new File(a.b.getCacheDir(), "wallpaper/image");
+            a = file;
+        }
+        if (!file.exists()) {
+            file.mkdirs();
+        }
+        return new File(file, str);
     }
 
-    @Override // f29
-    public final Object get() {
-        byte b = this.a;
-        ebc ebcVar = this.b;
-        switch (b) {
-            case 0:
-                return ebcVar.a("FIREBASE_ML_SDK", new q54("json"), raf.y);
-            case 1:
-                return ebcVar.a("FIREBASE_ML_SDK", new q54("proto"), xk7.x);
-            case 2:
-                return ebcVar.a("FIREBASE_ML_SDK", new q54("json"), mpf.y);
-            case 3:
-                return ebcVar.a("FIREBASE_ML_SDK", new q54("proto"), rdf.E);
-            case 4:
-                return ebcVar.a("FIREBASE_ML_SDK", new q54("json"), kj5.E);
-            case 5:
-                return ebcVar.a("FIREBASE_ML_SDK", new q54("proto"), gl2.E);
-            case 6:
-                return ebcVar.a("FIREBASE_ML_SDK", new q54("json"), lhe.y);
-            default:
-                return ebcVar.a("FIREBASE_ML_SDK", new q54("proto"), xk7.E);
+    public static Bitmap b(String str) {
+        File a2 = a(str);
+        Bitmap bitmap = null;
+        if (!a2.exists()) {
+            return null;
+        }
+        try {
+            bitmap = BitmapFactory.decodeFile(a2.getAbsolutePath());
+        } catch (Throwable th) {
+            ue4.g(th, true);
+        }
+        if (bitmap == null) {
+            a2.delete();
+        }
+        return bitmap;
+    }
+
+    public static String c(long j) {
+        StringBuilder o = np8.o(j, "photo_", "_w");
+        ConcurrentHashMap concurrentHashMap = z1d.a;
+        Point point = ol.q;
+        o.append(Math.min(1440, Math.min(point.x, point.y)));
+        return o.toString();
+    }
+
+    public static void d(String str, Bitmap bitmap) {
+        if (bitmap == null || bitmap.isRecycled()) {
+            return;
+        }
+        File a2 = a(str);
+        File parentFile = a2.getParentFile();
+        StringBuilder l = z00.l(str, ".");
+        l.append(Thread.currentThread().getId());
+        l.append(".tmp");
+        File file = new File(parentFile, l.toString());
+        try {
+            FileOutputStream fileOutputStream = new FileOutputStream(file);
+            try {
+                if (bitmap.hasAlpha() ? bitmap.compress(Bitmap.CompressFormat.PNG, 100, fileOutputStream) : bitmap.compress(Bitmap.CompressFormat.JPEG, 92, fileOutputStream)) {
+                    fileOutputStream.flush();
+                    fileOutputStream.getFD().sync();
+                    fileOutputStream.close();
+                    if (file.renameTo(a2)) {
+                    }
+                } else {
+                    fileOutputStream.close();
+                }
+            } finally {
+            }
+        } finally {
+            try {
+            } finally {
+            }
         }
     }
 }

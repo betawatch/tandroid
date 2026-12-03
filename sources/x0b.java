@@ -1,177 +1,62 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ValueAnimator;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Shader;
-import android.view.View;
-import java.util.HashSet;
+import android.os.Bundle;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public class x0b extends View implements ptb {
-    public w0b a;
-    public final ppa b;
-    public int c;
-    public bn9 d;
-    public boolean e;
-    public Paint f;
-    public LinearGradient h;
-    public Matrix n;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class x0b extends b89 {
+    public static final String d;
+    public static final String e;
+    public final int b;
+    public final float c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x0b(Context context) {
-        super(context);
-        int i = mka.o() == 2 ? es7.d3 : mka.o() == 1 ? 100 : 50;
-        this.b = new ppa((Object) this, (byte) 3);
-        this.e = true;
-        this.a = new w0b(i);
-        a();
+    static {
+        String str = gic.a;
+        d = "1";
+        e = "2";
     }
 
-    public void a() {
-        w0b w0bVar = this.a;
-        w0bVar.N = 100;
-        w0bVar.L = true;
-        w0bVar.G = true;
-        w0bVar.J = true;
-        w0bVar.H = true;
-        w0bVar.r = (byte) 4;
-        w0bVar.w = 0.98f;
-        w0bVar.v = 0.98f;
-        w0bVar.u = 0.98f;
-        w0bVar.c();
-    }
-
-    public final void b(float f) {
-        float f2 = f < 60.0f ? 5.0f : f < 180.0f ? 9.0f : 15.0f;
-        AnimatorSet animatorSet = new AnimatorSet();
-        dja djaVar = new dja(this, (byte) 9);
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(1.0f, f2);
-        ofFloat.addUpdateListener(djaVar);
-        ofFloat.setDuration(600L);
-        ValueAnimator ofFloat2 = ValueAnimator.ofFloat(f2, 1.0f);
-        ofFloat2.addUpdateListener(djaVar);
-        ofFloat2.setDuration(2000L);
-        animatorSet.playTogether(ofFloat, ofFloat2);
-        animatorSet.start();
-    }
-
-    public final void c() {
-        Paint paint = new Paint(1);
-        this.f = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_OUT));
-        LinearGradient linearGradient = new LinearGradient(0.0f, 0.0f, 0.0f, ol.M(12.0f), new int[]{16777215, -1}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
-        this.h = linearGradient;
-        this.f.setShader(linearGradient);
-        this.n = new Matrix();
-    }
-
-    public int getStarsRectWidth() {
-        return ol.M(140.0f);
-    }
-
-    @Override // android.view.View
-    public void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        bn9 bn9Var = new bn9(this, (byte) 9);
-        this.d = bn9Var;
-        gc6.a(bn9Var);
-        boolean e = gc6.e(131072);
-        if (this.e != e) {
-            this.e = e;
-            invalidate();
+    public x0b(int i, float f) {
+        boolean z = false;
+        v2f.e("maxStars must be a positive integer", i > 0);
+        if (f >= 0.0f && f <= i) {
+            z = true;
         }
+        v2f.e("starRating is out of range [0, maxStars]", z);
+        this.b = i;
+        this.c = f;
     }
 
-    @Override // android.view.View
-    public void onDetachedFromWindow() {
-        HashSet hashSet;
-        super.onDetachedFromWindow();
-        bn9 bn9Var = this.d;
-        if (bn9Var == null || (hashSet = gc6.n) == null) {
-            return;
-        }
-        hashSet.remove(bn9Var);
+    @Override // b89
+    public final boolean b() {
+        return this.c != -1.0f;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        super.onDraw(canvas);
-        if (this.e) {
-            if (this.f != null) {
-                canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
-                canvas2 = canvas;
-            } else {
-                canvas2 = canvas;
-            }
-            this.a.d(canvas2);
-            if (this.f != null) {
-                canvas2.save();
-                this.n.reset();
-                this.n.postTranslate(0.0f, (getHeight() + 1) - ol.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, getHeight() - ol.M(12.0f), getWidth(), getHeight(), this.f);
-                this.n.reset();
-                this.n.postRotate(180.0f);
-                this.n.postTranslate(0.0f, ol.M(12.0f));
-                this.h.setLocalMatrix(this.n);
-                canvas2.drawRect(0.0f, 0.0f, getWidth(), ol.M(12.0f), this.f);
-                canvas2.restore();
-                canvas2.restore();
-            }
-            if (this.a.g) {
-                return;
-            }
-            invalidate();
-        }
+    @Override // b89
+    public final Bundle c() {
+        Bundle bundle = new Bundle();
+        bundle.putInt(b89.a, 2);
+        bundle.putInt(d, this.b);
+        bundle.putFloat(e, this.c);
+        return bundle;
     }
 
-    @Override // android.view.View
-    public void onMeasure(int i, int i2) {
-        super.onMeasure(i, i2);
-        int measuredHeight = getMeasuredHeight() + (getMeasuredWidth() << 16);
-        this.a.a.set(0.0f, 0.0f, getStarsRectWidth(), ol.M(140.0f));
-        this.a.a.offset((getMeasuredWidth() - this.a.a.width()) / 2.0f, (getMeasuredHeight() - this.a.a.height()) / 2.0f);
-        this.a.b.set(-ol.M(15.0f), -ol.M(15.0f), ol.M(15.0f) + getMeasuredWidth(), ol.M(15.0f) + getMeasuredHeight());
-        if (this.c != measuredHeight) {
-            this.c = measuredHeight;
-            this.a.f();
+    public final boolean equals(Object obj) {
+        if (!(obj instanceof x0b)) {
+            return false;
         }
+        x0b x0bVar = (x0b) obj;
+        return this.b == x0bVar.b && this.c == x0bVar.c;
     }
 
-    public void setPaused(boolean z) {
-        w0b w0bVar = this.a;
-        if (z == w0bVar.g) {
-            return;
-        }
-        w0bVar.g = z;
-        if (z) {
-            w0bVar.Q = System.currentTimeMillis();
-            return;
-        }
-        for (int i = 0; i < this.a.n.size(); i++) {
-            v0b v0bVar = (v0b) this.a.n.get(i);
-            v0bVar.a = (System.currentTimeMillis() - this.a.Q) + v0bVar.a;
-        }
-        invalidate();
+    public final int hashCode() {
+        return Objects.hash(Integer.valueOf(this.b), Float.valueOf(this.c));
     }
 
-    @Override // ptb
-    public final void updateColors() {
-        ppa ppaVar = this.b;
-        removeCallbacks(ppaVar);
-        postDelayed(ppaVar, 150L);
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+    public x0b(int i) {
+        v2f.e("maxStars must be a positive integer", i > 0);
+        this.b = i;
+        this.c = -1.0f;
     }
 }

@@ -1,38 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class i35 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r04 b;
-    public final /* synthetic */ int c;
-
-    public /* synthetic */ i35(r04 r04Var, int i, byte b) {
-        this.a = b;
-        this.b = r04Var;
-        this.c = i;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        int i = this.c;
-        r04 r04Var = this.b;
-        switch (b) {
-            case 0:
-                g07 g07Var = ((k35) ((no3) r04Var.f).d).d;
-                if (g07Var != null) {
-                    g07Var.j(i);
-                    break;
-                }
-                break;
-            default:
-                g07 g07Var2 = ((k35) ((no3) r04Var.f).d).d;
-                if (g07Var2 != null) {
-                    g07Var2.k(i);
-                    break;
-                }
-                break;
-        }
-    }
+public abstract class i35 {
 }

@@ -1,33 +1,60 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.media.MediaRouter2$RouteCallback;
+import java.util.List;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ey6 extends xz6 {
-    public final String a;
-    public final dy6 b;
+public final class ey6 extends MediaRouter2$RouteCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ gy6 b;
 
-    public ey6(String str, dy6 dy6Var) {
-        this.a = str;
-        this.b = dy6Var;
+    public /* synthetic */ ey6(gy6 gy6Var, byte b) {
+        this.a = b;
+        this.b = gy6Var;
     }
 
-    @Override // xz6
-    public final void f(int i) {
-        dy6 dy6Var;
-        String str = this.a;
-        if (str == null || (dy6Var = this.b) == null) {
-            return;
+    public final void onRoutesAdded(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesAdded(list);
+                break;
         }
-        dy6Var.q(i, str);
     }
 
-    @Override // xz6
-    public final void i(int i) {
-        dy6 dy6Var;
-        String str = this.a;
-        if (str == null || (dy6Var = this.b) == null) {
-            return;
+    public final void onRoutesChanged(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesChanged(list);
+                break;
         }
-        dy6Var.r(i, str);
+    }
+
+    public final void onRoutesRemoved(List list) {
+        switch (this.a) {
+            case 0:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesRemoved(list);
+                break;
+        }
+    }
+
+    public final void onRoutesUpdated(List list) {
+        switch (this.a) {
+            case 1:
+                this.b.q();
+                break;
+            default:
+                super.onRoutesUpdated(list);
+                break;
+        }
     }
 }

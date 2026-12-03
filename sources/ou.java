@@ -13,20 +13,20 @@ import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ou extends View implements yrb, pw {
-    public final sm5 a;
+public final class ou extends View implements xrb, pw {
+    public final rm5 a;
     public final px b;
     public nw c;
     public int d;
     public final int e;
     public TL_iv.pageBlockAuthorDate f;
 
-    public ou(Activity activity, sm5 sm5Var, px pxVar) {
+    public ou(Activity activity, rm5 rm5Var, px pxVar) {
         super(activity);
         this.e = ol.M(8.0f);
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
     }
 
@@ -36,7 +36,7 @@ public final class ou extends View implements yrb, pw {
         if (nwVar == null) {
             return -1;
         }
-        return op8.h(this.a, 18.0f, nwVar.m() + nwVar.s);
+        return np8.h(this.a, 18.0f, nwVar.m() + nwVar.s);
     }
 
     @Override // pw
@@ -45,7 +45,7 @@ public final class ou extends View implements yrb, pw {
         if (nwVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, nwVar.n() + nwVar.s);
+        return np8.C(this.a, 18.0f, nwVar.n() + nwVar.s);
     }
 
     @Override // pw
@@ -54,14 +54,14 @@ public final class ou extends View implements yrb, pw {
         if (nwVar == null) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, nwVar.o() + nwVar.s);
+        return np8.C(this.a, 18.0f, nwVar.o() + nwVar.s);
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return op8.a(this);
+        return np8.a(this);
     }
 
-    @Override // yrb
+    @Override // xrb
     public final void k(ArrayList arrayList) {
         nw nwVar = this.c;
         if (nwVar != null) {
@@ -143,7 +143,7 @@ public final class ou extends View implements yrb, pw {
                 spannable = null;
                 metricAffectingSpanArr = null;
             }
-            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? pf6.a0(null, null, 2131754041, z) : pf6.D0().h0().format(this.f.published_date * 1000) : pf6.a0(null, null, 2131754025, pf6.D0().h0().format(this.f.published_date * 1000), z);
+            CharSequence a0 = (this.f.published_date == 0 || TextUtils.isEmpty(z)) ? !TextUtils.isEmpty(z) ? of6.a0(null, null, 2131754041, z) : of6.D0().h0().format(this.f.published_date * 1000) : of6.a0(null, null, 2131754025, of6.D0().h0().format(this.f.published_date * 1000), z);
             if (metricAffectingSpanArr != null) {
                 try {
                     if (metricAffectingSpanArr.length > 0 && (indexOf = TextUtils.indexOf((CharSequence) a0, z)) != -1) {
@@ -154,7 +154,7 @@ public final class ou extends View implements yrb, pw {
                         }
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                 }
             }
             nw m = o.m(this.a, this, a0, null, i3 - ol.M(36.0f), this.e, this.f, this.b);

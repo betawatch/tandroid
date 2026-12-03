@@ -1,50 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jw5 extends mc9 {
-    public int f3;
-    public final /* synthetic */ xw5 g3;
+public final class jw5 extends ed9 {
+    public final /* synthetic */ u86 a;
+    public final /* synthetic */ ww5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jw5(xw5 xw5Var, Context context) {
-        super(context, null);
-        this.g3 = xw5Var;
+    public jw5(ww5 ww5Var, u86 u86Var) {
+        this.b = ww5Var;
+        this.a = u86Var;
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        xw5 xw5Var = this.g3;
-        jw5 jw5Var = xw5Var.L1;
-        if (this.f3 != View.MeasureSpec.getSize(i2)) {
-            this.f3 = View.MeasureSpec.getSize(i2);
-            xw5Var.Q1 = true;
-            jw5Var.setPadding(0, 0, 0, 0);
-            xw5Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-            int measuredHeight = getMeasuredHeight();
-            int i3 = this.f3;
-            int i4 = (int) ((i3 / 5.0f) * 2.0f);
-            if (i4 < ol.M(60.0f) + (i3 - measuredHeight)) {
-                i4 = this.f3 - measuredHeight;
-            }
-            xw5Var.Q1 = true;
-            jw5Var.setPadding(0, i4, 0, 0);
-            xw5Var.Q1 = false;
-            measure(i, View.MeasureSpec.makeMeasureSpec(i2, TLObject.FLAG_31));
-        }
-        super.onMeasure(i, i2);
-    }
-
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.g3.Q1) {
+    @Override // ed9
+    public final void b(RecyclerView recyclerView, int i, int i2) {
+        ww5 ww5Var = this.b;
+        ww5Var.D0();
+        if (!ww5Var.H1 || ww5Var.G1) {
             return;
         }
-        super.requestLayout();
+        if (ww5Var.I1 - this.a.M0() < 10) {
+            ww5Var.z0();
+        }
     }
 }

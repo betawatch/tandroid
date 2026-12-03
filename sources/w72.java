@@ -8,7 +8,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class w72 implements s34 {
     public final /* synthetic */ o82 a;
@@ -63,8 +63,8 @@ public final class w72 implements s34 {
     @Override // s34
     public final boolean l() {
         EditTextBoldCursor editField;
-        fn8 fn8Var = this.a.s1;
-        if (fn8Var == null || (editField = fn8Var.getEditField()) == null) {
+        en8 en8Var = this.a.s1;
+        if (en8Var == null || (editField = en8Var.getEditField()) == null) {
             return false;
         }
         editField.dispatchKeyEvent(new KeyEvent(0, 67));
@@ -74,8 +74,8 @@ public final class w72 implements s34 {
     @Override // s34
     public final void m(String str) {
         EditTextBoldCursor editField;
-        fn8 fn8Var = this.a.s1;
-        if (fn8Var == null || (editField = fn8Var.getEditField()) == null) {
+        en8 en8Var = this.a.s1;
+        if (en8Var == null || (editField = en8Var.getEditField()) == null) {
             return;
         }
         int selectionEnd = editField.getSelectionEnd();
@@ -88,7 +88,7 @@ public final class w72 implements s34 {
             int length = selectionEnd + m.length();
             editField.setSelection(length, length);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -96,12 +96,12 @@ public final class w72 implements s34 {
     public final void n() {
         o82 o82Var = this.a;
         AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, o82Var.c, o82Var.getContext());
-        String M0 = pf6.M0(2131752025, null);
+        String M0 = of6.M0(2131752025, null);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = M0;
-        pdVar.U = pf6.M0(2131752026, null);
-        alertDialog$Builder.j(pf6.M0(2131752056, null), new re1(this, (byte) 19));
-        alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+        pdVar.U = of6.M0(2131752026, null);
+        alertDialog$Builder.j(of6.M0(2131752056, null), new re1(this, (byte) 19));
+        alertDialog$Builder.g(of6.M0(2131752562, null), null);
         alertDialog$Builder.o();
     }
 
@@ -113,8 +113,8 @@ public final class w72 implements s34 {
     @Override // s34
     public final void w(long j, TLRPC.Document document, String str, boolean z) {
         EditTextBoldCursor editField;
-        fn8 fn8Var = this.a.s1;
-        if (fn8Var == null || (editField = fn8Var.getEditField()) == null) {
+        en8 en8Var = this.a.s1;
+        if (en8Var == null || (editField = en8Var.getEditField()) == null) {
             return;
         }
         int selectionEnd = editField.getSelectionEnd();
@@ -130,7 +130,7 @@ public final class w72 implements s34 {
             int length = selectionEnd + spannableString.length();
             editField.setSelection(length, length);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -140,7 +140,7 @@ public final class w72 implements s34 {
     }
 
     @Override // s34
-    public final void g(bcc bccVar) {
+    public final void g(acc accVar) {
     }
 
     @Override // s34
@@ -188,6 +188,6 @@ public final class w72 implements s34 {
     }
 
     @Override // s34
-    public final void x(View view, TLRPC.Document document, String str, Object obj, p87 p87Var, boolean z, int i) {
+    public final void x(View view, TLRPC.Document document, String str, Object obj, o87 o87Var, boolean z, int i) {
     }
 }

@@ -2,7 +2,7 @@
 
 import android.os.Parcel;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class cj0 {
     public byte a;
@@ -14,25 +14,25 @@ public final class cj0 {
         this.b = obj;
     }
 
-    public final String a(qif qifVar) {
-        vtd vtdVar = (vtd) this.b;
+    public final String a(pif pifVar) {
+        utd utdVar = (utd) this.b;
         byte b = this.a;
         try {
-            if (vtdVar.E == null) {
+            if (utdVar.E == null) {
                 throw null;
             }
-            lld lldVar = vtdVar.E;
-            String packageName = vtdVar.C.getPackageName();
+            kld kldVar = utdVar.E;
+            String packageName = utdVar.C.getPackageName();
             String str = b != 2 ? b != 3 ? b != 4 ? b != 5 ? b != 6 ? "QUERY_PRODUCT_DETAILS_ASYNC" : "START_CONNECTION" : "IS_FEATURE_SUPPORTED" : "CONSUME_ASYNC" : "ACKNOWLEDGE_PURCHASE" : "LAUNCH_BILLING_FLOW";
-            ftd ftdVar = new ftd(qifVar);
-            pkd pkdVar = (pkd) lldVar;
-            Parcel X = pkdVar.X();
+            etd etdVar = new etd(pifVar);
+            okd okdVar = (okd) kldVar;
+            Parcel X = okdVar.X();
             X.writeString(packageName);
             X.writeString(str);
-            int i = nkd.a;
-            X.writeStrongBinder(ftdVar);
+            int i = mkd.a;
+            X.writeStrongBinder(etdVar);
             try {
-                pkdVar.b.transact(1, X, null, 1);
+                okdVar.b.transact(1, X, null, 1);
                 X.recycle();
                 return "billingOverrideService.getBillingOverride";
             } catch (Throwable th) {
@@ -40,9 +40,9 @@ public final class cj0 {
                 throw th;
             }
         } catch (Exception e) {
-            vtdVar.F(95, 28, avd.p);
-            hsd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
-            qifVar.a(0);
+            utdVar.F(95, 28, zud.p);
+            gsd.i("BillingClientTesting", "An error occurred while retrieving billing override.", e);
+            pifVar.a(0);
             return "billingOverrideService.getBillingOverride";
         }
     }

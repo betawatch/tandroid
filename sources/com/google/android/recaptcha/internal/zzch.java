@@ -9,7 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zzch {
     public zzch() {
@@ -45,9 +45,9 @@ public final class zzch {
     }
 
     private static final Map zzb() {
-        q28[] q28VarArr = {new q28(0, zzvs.zzb), new q28(1, zzvs.zzc), new q28(2, zzvs.zzd), new q28(3, zzvs.zze), new q28(4, zzvs.zzf), new q28(5, zzvs.zzg), new q28(6, zzvs.zzh), new q28(7, zzvs.zzi), new q28(8, zzvs.zzj), new q28(9, zzvs.zzk), new q28(10, zzvs.zzl), new q28(11, zzvs.zzm), new q28(12, zzvs.zzn), new q28(13, zzvs.zzo), new q28(14, zzvs.zzp), new q28(15, zzvs.zzq)};
-        LinkedHashMap linkedHashMap = new LinkedHashMap(uo6.b(16));
-        uo6.d(linkedHashMap, q28VarArr);
+        p28[] p28VarArr = {new p28(0, zzvs.zzb), new p28(1, zzvs.zzc), new p28(2, zzvs.zzd), new p28(3, zzvs.zze), new p28(4, zzvs.zzf), new p28(5, zzvs.zzg), new p28(6, zzvs.zzh), new p28(7, zzvs.zzi), new p28(8, zzvs.zzj), new p28(9, zzvs.zzk), new p28(10, zzvs.zzl), new p28(11, zzvs.zzm), new p28(12, zzvs.zzn), new p28(13, zzvs.zzo), new p28(14, zzvs.zzp), new p28(15, zzvs.zzq)};
+        LinkedHashMap linkedHashMap = new LinkedHashMap(to6.b(16));
+        to6.d(linkedHashMap, p28VarArr);
         linkedHashMap.put(17, zzvs.zzs);
         linkedHashMap.put(16, zzvs.zzr);
         int i = Build.VERSION.SDK_INT;

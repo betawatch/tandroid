@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class z50 extends a60 {
-    public static final Parcelable.Creator<z50> CREATOR = new zse((byte) 25);
+    public static final Parcelable.Creator<z50> CREATOR = new yse((byte) 25);
     public final s64 a;
     public final String b;
     public final int c;
@@ -27,7 +27,7 @@ public final class z50 extends a60 {
             return false;
         }
         z50 z50Var = (z50) obj;
-        return q1f.a(this.a, z50Var.a) && q1f.a(this.b, z50Var.b) && q1f.a(Integer.valueOf(this.c), Integer.valueOf(z50Var.c));
+        return p1f.a(this.a, z50Var.a) && p1f.a(this.b, z50Var.b) && p1f.a(Integer.valueOf(this.c), Integer.valueOf(z50Var.c));
     }
 
     public final int hashCode() {
@@ -35,29 +35,29 @@ public final class z50 extends a60 {
     }
 
     public final String toString() {
-        ys9 ys9Var = new ys9(getClass().getSimpleName(), (byte) 26);
+        xs9 xs9Var = new xs9(getClass().getSimpleName(), (byte) 26);
         String valueOf = String.valueOf((int) this.a.a);
-        dod dodVar = new dod((byte) 25, false);
-        ((ys9) ys9Var.d).d = dodVar;
-        ys9Var.d = dodVar;
-        dodVar.c = valueOf;
-        dodVar.b = "errorCode";
+        cod codVar = new cod((byte) 25, false);
+        ((xs9) xs9Var.d).d = codVar;
+        xs9Var.d = codVar;
+        codVar.c = valueOf;
+        codVar.b = "errorCode";
         String str = this.b;
         if (str != null) {
-            ys9Var.B(str, "errorMessage");
+            xs9Var.B(str, "errorMessage");
         }
-        return ys9Var.toString();
+        return xs9Var.toString();
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
+        int r = v4f.r(parcel, 20293);
         byte b = this.a.a;
-        w4f.q(parcel, 2, 4);
+        v4f.q(parcel, 2, 4);
         parcel.writeInt(b);
-        w4f.l(parcel, 3, this.b);
-        w4f.q(parcel, 4, 4);
+        v4f.l(parcel, 3, this.b);
+        v4f.q(parcel, 4, 4);
         parcel.writeInt(this.c);
-        w4f.s(parcel, r);
+        v4f.s(parcel, r);
     }
 }

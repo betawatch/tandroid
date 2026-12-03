@@ -1,31 +1,32 @@
 // default package
 
-import android.graphics.Paint;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class yva implements wy2, tz2 {
+    public final wy2 a;
+    public final jz2 b;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class yva extends m86 {
-    public final Paint q;
-    public int r;
-    public final stb s;
-
-    public yva(ol1 ol1Var, stb stbVar) {
-        super(ol1Var, false, null);
-        Paint paint = new Paint();
-        this.q = paint;
-        this.r = 0;
-        this.s = stbVar;
-        this.c.setStrokeWidth(ol.O(1.0f));
-        Paint paint2 = this.c;
-        Paint.Style style = Paint.Style.STROKE;
-        paint2.setStyle(style);
-        paint.setStyle(style);
-        this.c.setAntiAlias(false);
+    public yva(wy2 wy2Var, jz2 jz2Var) {
+        this.a = wy2Var;
+        this.b = jz2Var;
     }
 
-    @Override // m86
-    public final void a() {
-        super.a();
-        this.r = lo2.f(0.3f, xtb.v0(xtb.d6, this.s), this.m);
+    @Override // tz2
+    public final tz2 getCallerFrame() {
+        wy2 wy2Var = this.a;
+        if (wy2Var instanceof tz2) {
+            return (tz2) wy2Var;
+        }
+        return null;
+    }
+
+    @Override // wy2
+    public final jz2 getContext() {
+        return this.b;
+    }
+
+    @Override // wy2
+    public final void resumeWith(Object obj) {
+        this.a.resumeWith(obj);
     }
 }

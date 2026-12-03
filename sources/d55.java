@@ -1,41 +1,26 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_account;
-import org.telegram.ui.TwoStepVerificationActivity;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class d55 implements md {
+public final /* synthetic */ class d55 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TwoStepVerificationActivity b;
+    public final /* synthetic */ h55 b;
 
-    public /* synthetic */ d55(TwoStepVerificationActivity twoStepVerificationActivity, byte b) {
+    public /* synthetic */ d55(h55 h55Var, byte b) {
         this.a = b;
-        this.b = twoStepVerificationActivity;
+        this.b = h55Var;
     }
 
-    @Override // md
-    public final void n(pd pdVar, int i) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        TwoStepVerificationActivity twoStepVerificationActivity = this.b;
+        h55 h55Var = this.b;
         switch (b) {
             case 0:
-                twoStepVerificationActivity.presentFragment(new pdc(6, null));
-                break;
-            case 1:
-                twoStepVerificationActivity.finishFragment();
-                break;
-            case 2:
-                twoStepVerificationActivity.getConnectionsManager().sendRequest(new TL_account.declinePasswordReset(), new tcc(twoStepVerificationActivity, (byte) 2));
-                break;
-            case 3:
-                twoStepVerificationActivity.d0();
-                break;
-            case 4:
-                twoStepVerificationActivity.z0();
+                i55.d(h55Var);
                 break;
             default:
-                twoStepVerificationActivity.z0();
+                i55.d(h55Var);
                 break;
         }
     }

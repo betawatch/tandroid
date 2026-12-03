@@ -1,201 +1,60 @@
 // default package
 
-import org.telegram.tgnet.TLObject;
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hff extends dqf {
-    private static final hff zzb;
-    private lqf zzA;
-    private lqf zzB;
-    private lqf zzC;
-    private ilf zzD;
-    private int zzE;
-    private int zzF;
-    private qhf zzG;
-    private int zzH;
-    private eff zzI;
-    private lqf zzJ;
-    private qhf zzK;
-    private int zzL;
-    private int zzM;
-    private int zzN;
-    private int zzO;
-    private int zzP;
-    private int zzQ;
-    private dmf zzR;
-    private vef zzS;
-    private uff zzT;
-    private qdf zzU;
-    private kjf zzV;
-    private flf zzW;
-    private qjf zzX;
-    private lqf zzY;
-    private int zzZ;
-    private ckf zzaa;
-    private lqf zzab;
-    private boolean zzac;
-    private boolean zzad;
-    private int zzae;
-    private zdf zzaf;
-    private zkf zzag;
-    private bjf zzah;
-    private zgf zzai;
-    private zjf zzaj;
-    private rlf zzak;
-    private bhf zzal;
-    private int zzam;
-    private int zzan;
-    private int zzao;
-    private lqf zzap;
-    private smf zzaq;
-    private int zzd;
-    private int zze;
-    private long zzf;
-    private long zzg;
-    private int zzh;
-    private kif zzi;
-    private mkf zzj;
-    private hif zzk;
-    private aif zzl;
-    private bff zzm;
-    private jkf zzn;
-    private nef zzo;
-    private amf zzp;
-    private xhf zzr;
-    private fme zzs;
-    private int zzv;
-    private wjf zzw;
-    private lqf zzz;
-    private byte zzar = 2;
-    private String zzq = "";
-    private String zzt = "";
-    private String zzu = "";
-    private String zzx = "";
-    private gqf zzy = eqf.d;
+public final class hff {
+    public static rqd k;
+    public static final prd l;
+    public final String a;
+    public final String b;
+    public final wef c;
+    public final zoa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
+    public final HashMap j = new HashMap();
 
     static {
-        hff hffVar = new hff();
-        zzb = hffVar;
-        dqf.e(hff.class, hffVar);
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        l = new prd(objArr);
     }
 
-    public hff() {
-        zrf zrfVar = zrf.d;
-        this.zzz = zrfVar;
-        this.zzA = zrfVar;
-        this.zzB = zrfVar;
-        this.zzC = zrfVar;
-        this.zzJ = zrfVar;
-        this.zzY = zrfVar;
-        this.zzab = zrfVar;
-        this.zzap = zrfVar;
+    public hff(Context context, zoa zoaVar, wef wefVar) {
+        this.a = context.getPackageName();
+        this.b = xo2.a(context);
+        this.d = zoaVar;
+        this.c = wefVar;
+        wgf.D0();
+        this.g = "play-services-mlkit-image-labeling";
+        hf9.I0();
+        this.e = hf9.O0(new xk7(this, (byte) 7));
+        hf9.I0();
+        zoaVar.getClass();
+        this.f = hf9.O0(new q8f(zoaVar, (byte) 2));
+        prd prdVar = l;
+        this.h = prdVar.containsKey("play-services-mlkit-image-labeling") ? xu3.d(context, (String) prdVar.get("play-services-mlkit-image-labeling"), false) : -1;
     }
 
-    public static fff m() {
-        return (fff) zzb.j();
+    public static long a(ArrayList arrayList, double d) {
+        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
     }
 
-    public static fff n(hff hffVar) {
-        cqf j = zzb.j();
-        dqf dqfVar = j.a;
-        if (!dqfVar.equals(hffVar)) {
-            if (!j.b.g()) {
-                dqf dqfVar2 = (dqf) dqfVar.h(4, null);
-                yrf.c.a(dqfVar2.getClass()).c(dqfVar2, j.b);
-                j.b = dqfVar2;
-            }
-            dqf dqfVar3 = j.b;
-            yrf.c.a(dqfVar3.getClass()).c(dqfVar3, hffVar);
-        }
-        return (fff) j;
+    public final String b() {
+        Task task = this.e;
+        return task.isSuccessful() ? (String) task.getResult() : r66.c.a(this.g);
     }
 
-    public static /* synthetic */ void o(hff hffVar, int i) {
-        hffVar.zzd |= TLObject.FLAG_31;
-        hffVar.zzQ = i;
-    }
-
-    public static /* synthetic */ void p(hff hffVar, vef vefVar) {
-        hffVar.zzS = vefVar;
-        hffVar.zze |= 2;
-    }
-
-    public static /* synthetic */ void q(hff hffVar, uff uffVar) {
-        hffVar.zzT = uffVar;
-        hffVar.zze |= 4;
-    }
-
-    public static void r(hff hffVar, sef sefVar) {
-        lqf lqfVar = hffVar.zzY;
-        if (!((tof) lqfVar).a) {
-            lqfVar = dqf.b(lqfVar);
-            hffVar.zzY = lqfVar;
-        }
-        lqfVar.add(sefVar);
-    }
-
-    public static /* synthetic */ void s(hff hffVar, zdf zdfVar) {
-        hffVar.zzaf = zdfVar;
-        hffVar.zze |= TLObject.FLAG_12;
-    }
-
-    public static /* synthetic */ void t(hff hffVar, long j) {
-        hffVar.zzd |= 2;
-        hffVar.zzg = j;
-    }
-
-    public static /* synthetic */ void u(hff hffVar, String str) {
-        hffVar.zzd |= 2048;
-        hffVar.zzq = str;
-    }
-
-    public static /* synthetic */ void v(hff hffVar, String str) {
-        str.getClass();
-        hffVar.zzd |= TLObject.FLAG_14;
-        hffVar.zzt = str;
-    }
-
-    public static /* synthetic */ void w(hff hffVar, String str) {
-        str.getClass();
-        hffVar.zzd |= 32768;
-        hffVar.zzu = str;
-    }
-
-    public static /* synthetic */ void x(hff hffVar, int i) {
-        hffVar.zzd |= 65536;
-        hffVar.zzv = i;
-    }
-
-    public static /* synthetic */ void y(hff hffVar, String str) {
-        hffVar.zzd |= 262144;
-        hffVar.zzx = str;
-    }
-
-    @Override // dqf
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return Byte.valueOf(this.zzar);
-        }
-        if (i2 == 2) {
-            return new asf(zzb, "\u0001@\u0000\u0002\u0001@@\u0000\t\u0001\u0001ဂ\u0000\u0002ဂ\u0001\u0003᠌\u0002\u0004ဉ\u0003\u0005ဉ\u0004\u0006ဉ\u0005\u0007ဉ\u0006\bဉ\u0007\tဈ\u000e\nဉ\b\u000bဉ\t\fဉ\n\rဈ\u000b\u000eဉ\f\u000fဉ\r\u0010ဉ\u0011\u0011ဈ\u0012\u0012\u0016\u0013\u001b\u0014\u001b\u0015\u001b\u0016\u001b\u0017᠌\u0014\u0018ဉ\u0018\u0019\u001b\u001aဉ\u0019\u001b᠌\u001b\u001cင\u001c\u001dင\u001d\u001eင\u001e\u001fဆ\u001f ဉ !ဉ!\"ဉ##᠌\u0015$ဉ\u0016%ᐉ$&ဉ%'ဉ&(\u001b)᠌'*ဉ(+\u001b,᠌\u001a-ဇ).ဇ*/᠌+0ဉ,1င\u00172ဉ-3ဉ.4ဉ05ဉ16ဉ27᠌38᠌49᠌5:\u001b;ဈ\u000f<ဉ6=ဉ/>ဉ\u0013?ဉ\"@င\u0010", new Object[]{"zzd", "zze", "zzf", "zzg", "zzh", lhe.w, "zzi", "zzj", "zzk", "zzl", "zzm", "zzt", "zzn", "zzo", "zzp", "zzq", "zzr", "zzs", "zzw", "zzx", "zzy", "zzz", nif.class, "zzA", ejf.class, "zzB", ghf.class, "zzC", llf.class, "zzE", xgf.x, "zzI", "zzJ", qhf.class, "zzK", "zzM", kqf.w, "zzN", "zzO", "zzP", "zzQ", "zzR", "zzS", "zzU", "zzF", raf.x, "zzG", "zzV", "zzW", "zzX", "zzY", sef.class, "zzZ", rdf.x, "zzaa", "zzab", yef.class, "zzL", mpf.r, "zzac", "zzad", "zzae", raf.s, "zzaf", "zzH", "zzag", "zzah", "zzaj", "zzak", "zzal", "zzam", kj5.n, "zzan", rdf.w, "zzao", gl2.n, "zzap", ulf.class, "zzu", "zzaq", "zzai", "zzD", "zzT", "zzv"});
-        }
-        if (i2 == 3) {
-            return new hff();
-        }
-        if (i2 == 4) {
-            return new fff(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        this.zzar = dqfVar == null ? (byte) 0 : (byte) 1;
-        return null;
-    }
-
-    public final vef l() {
-        vef vefVar = this.zzS;
-        return vefVar == null ? vef.n() : vefVar;
+    public final boolean c(l4f l4fVar, long j) {
+        HashMap hashMap = this.i;
+        return hashMap.get(l4fVar) == null || j - ((Long) hashMap.get(l4fVar)).longValue() > 30000;
     }
 }

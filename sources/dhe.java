@@ -1,61 +1,48 @@
 // default package
 
-import java.util.Iterator;
-import java.util.Map;
+import android.accounts.Account;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dhe extends zfe {
-    public final transient qid s;
-    public final transient Object[] w;
-    public final transient int x;
+public final class dhe extends c4 {
+    public static final Parcelable.Creator<dhe> CREATOR = new y9e(19);
+    public final m3f[] a;
+    public final String b;
+    public final boolean c;
+    public final Account d;
 
-    public dhe(qid qidVar, Object[] objArr, int i) {
-        super((byte) 5);
-        this.s = qidVar;
-        this.w = objArr;
-        this.x = i;
+    public dhe(m3f[] m3fVarArr, String str, boolean z, Account account) {
+        this.a = m3fVarArr;
+        this.b = str;
+        this.c = z;
+        this.d = account;
     }
 
-    public final dfe A() {
-        return new xge(this);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.s.get(key))) {
+    public final boolean equals(Object obj) {
+        if (obj instanceof dhe) {
+            dhe dheVar = (dhe) obj;
+            if (p1f.a(this.b, dheVar.b) && p1f.a(Boolean.valueOf(this.c), Boolean.valueOf(dheVar.c)) && p1f.a(this.d, dheVar.d) && Arrays.equals(this.a, dheVar.a)) {
                 return true;
             }
         }
         return false;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
-    public final Iterator iterator() {
-        dfe dfeVar = this.n;
-        if (dfeVar == null) {
-            dfeVar = A();
-            this.n = dfeVar;
-        }
-        return dfeVar.listIterator(0);
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{this.b, Boolean.valueOf(this.c), this.d, Integer.valueOf(Arrays.hashCode(this.a))});
     }
 
-    @Override // tad
-    public final int p(Object[] objArr) {
-        dfe dfeVar = this.n;
-        if (dfeVar == null) {
-            dfeVar = A();
-            this.n = dfeVar;
-        }
-        return dfeVar.p(objArr);
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
-    public final int size() {
-        return this.x;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.o(parcel, 1, this.a, i);
+        v4f.l(parcel, 2, this.b);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        v4f.k(parcel, 4, this.d, i);
+        v4f.s(parcel, r);
     }
 }

@@ -2,203 +2,153 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.Drawable;
+import android.text.TextPaint;
 import android.view.MotionEvent;
 import android.view.View;
-import java.util.ArrayList;
 import java.util.HashSet;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class t97 extends View implements ptb {
-    public final ArrayList a;
-    public float b;
-    public final stb c;
-    public final Paint d;
-    public int e;
-    public int f;
-    public Drawable h;
-    public float n;
-    public float r;
-    public final RectF s;
-    public qic w;
+public final class t97 extends View implements otb {
+    public final tn a;
+    public final rtb b;
+    public final p97 c;
+    public boolean d;
+    public boolean e;
+    public final String f;
+    public final String h;
+    public final int n;
 
-    public t97(Context context, stb stbVar) {
+    public t97(Context context, int i, String str, int i2, String str2, rtb rtbVar) {
         super(context);
-        this.a = new ArrayList();
-        this.d = new Paint(1);
-        this.n = ol.M(14.0f);
-        this.r = ol.M(0.0f);
-        this.s = new RectF();
-        this.c = stbVar;
-        b();
+        this.d = true;
+        this.f = str;
+        this.h = str2;
+        this.b = rtbVar;
+        int i3 = wtb.i6;
+        eg0 f0 = wtb.f0(wtb.v0(i3, rtbVar), 2, -1);
+        qub M = uub.M(i3);
+        setBackground(f0);
+        uub.j(this, f0, null, M, rtbVar);
+        tn tnVar = new tn(true, true, true);
+        this.a = tnVar;
+        tnVar.n(0.35f, 300L, j63.h);
+        tnVar.w(ol.M(16.0f));
+        tnVar.u(wtb.v0(wtb.E8, rtbVar));
+        tnVar.setCallback(this);
+        tnVar.q(!of6.a0);
+        if (of6.a0) {
+            tnVar.b = 5;
+        }
+        float M2 = ol.M(77.0f);
+        TextPaint textPaint = tnVar.a;
+        int max = (int) (Math.max(textPaint.measureText(str), textPaint.measureText(str2)) + M2);
+        this.n = max;
+        tnVar.N = max;
+        p97 p97Var = new p97((byte) 0);
+        k79 k79Var = new k79(i, ol.M(24.0f), ol.M(24.0f));
+        p97Var.c = k79Var;
+        k79Var.N(this);
+        k79Var.F(true);
+        k79Var.h = true;
+        k79Var.G(0);
+        k79 k79Var2 = new k79(i2, ol.M(24.0f), ol.M(24.0f));
+        p97Var.d = k79Var2;
+        k79Var2.N(this);
+        k79Var2.F(true);
+        k79Var2.h = true;
+        k79Var2.G(0);
+        p97Var.e = k79Var;
+        this.c = p97Var;
+        uub.x(this, p97Var, wtb.F8, rtbVar, PorterDuff.Mode.SRC_IN);
     }
 
-    public final void a(int i, String str) {
-        this.a.add(new s97(i, str));
+    public final void a(boolean z, boolean z2) {
+        if (this.d || z != this.e) {
+            this.e = z;
+            String str = z ? this.f : this.h;
+            boolean z3 = z2 && !of6.a0;
+            tn tnVar = this.a;
+            tnVar.t(str, z3, true);
+            p97 p97Var = this.c;
+            k79 k79Var = (k79) p97Var.d;
+            k79 k79Var2 = (k79) p97Var.c;
+            p97Var.b = z;
+            if (z2) {
+                p97Var.e = z ? k79Var2 : k79Var;
+                k79Var2.I(0);
+                k79Var.I(0);
+                ((k79) p97Var.e).start();
+            } else {
+                if (z) {
+                    k79Var = k79Var2;
+                }
+                p97Var.e = k79Var;
+                k79Var.I(k79Var.e[0] - 1);
+            }
+            this.d = false;
+            setContentDescription(tnVar.i);
+        }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.Ee));
-    }
-
-    public final void b() {
-        int[] iArr;
-        boolean o = xtb.I.o();
-        Paint paint = this.d;
-        if (o) {
-            this.e = -1862270977;
-            this.f = -1325400065;
-            paint.setColor(285212671);
-            return;
-        }
-        int i = xtb.Ee;
-        stb stbVar = this.c;
-        int v0 = xtb.v0(i, stbVar);
-        if ((stbVar instanceof zv1) && (((zv1) stbVar).l() instanceof nl7) && (iArr = ((nl7) ((zv1) stbVar).l()).a) != null) {
-            v0 = ol.x0(ol.x0(iArr[0], iArr[1]), ol.x0(iArr[2], iArr[3]));
-        }
-        this.e = xtb.b(-1606201797, v0);
-        this.f = xtb.b(-448573893, v0);
-        paint.setColor(xtb.b(814980216, v0));
+        hashSet.add(Integer.valueOf(wtb.E8));
     }
 
     @Override // android.view.View
     public final void dispatchDraw(Canvas canvas) {
-        ArrayList arrayList = this.a;
-        if (arrayList.size() > 1) {
-            float f = this.b;
-            double d = f;
-            int floor = (int) Math.floor(d);
-            boolean z = floor >= 0 && floor < arrayList.size();
-            int ceil = (int) Math.ceil(d);
-            boolean z2 = ceil >= 0 && ceil < arrayList.size();
-            RectF rectF = this.s;
-            if (z) {
-                if (z2) {
-                    ol.W1(f - floor, ((s97) arrayList.get(floor)).c, ((s97) arrayList.get(ceil)).c, rectF);
-                } else {
-                    rectF.set(((s97) arrayList.get(floor)).c);
-                }
-            } else if (z2) {
-                rectF.set(((s97) arrayList.get(ceil)).c);
-            }
-            Drawable drawable = this.h;
-            if (drawable != null) {
-                drawable.draw(canvas);
-            }
-            if (z || z2) {
-                canvas.drawRoundRect(rectF, ol.M(13.0f), ol.M(13.0f), this.d);
-            }
-            for (int i = 0; i < arrayList.size(); i++) {
-                s97 s97Var = (s97) arrayList.get(i);
-                s97Var.b.c(s97Var.c.left + this.n, getMeasuredHeight() / 2.0f, 1.0f, lo2.f(1.0f - Math.abs(f - i), this.e, this.f), canvas);
-            }
+        boolean z = of6.a0;
+        tn tnVar = this.a;
+        p97 p97Var = this.c;
+        if (z) {
+            p97Var.setBounds(getMeasuredWidth() - ol.M(41.0f), np8.D(24.0f, getMeasuredHeight(), 2), getMeasuredWidth() - ol.M(17.0f), (ol.M(24.0f) + getMeasuredHeight()) / 2);
+            tnVar.setBounds(0, 0, getMeasuredWidth() - ol.M(59.0f), getMeasuredHeight());
+        } else {
+            p97Var.setBounds(ol.M(17.0f), np8.D(24.0f, getMeasuredHeight(), 2), ol.M(41.0f), (ol.M(24.0f) + getMeasuredHeight()) / 2);
+            tnVar.setBounds(ol.M(59.0f), 0, getMeasuredWidth(), getMeasuredHeight());
         }
+        tnVar.draw(canvas);
+        p97Var.draw(canvas);
     }
 
-    @Override // android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        byte b;
-        qic qicVar;
-        ArrayList arrayList = this.a;
-        if (arrayList.size() > 1) {
-            float x = motionEvent.getX();
-            float y = motionEvent.getY();
-            int i = 0;
-            while (true) {
-                if (i >= arrayList.size()) {
-                    b = -1;
-                    break;
-                }
-                if (((s97) arrayList.get(i)).d.contains(x, y)) {
-                    b = ((s97) arrayList.get(i)).a;
-                    break;
-                }
-                i++;
-            }
-            if (motionEvent.getAction() == 0) {
-                if (b != -1) {
-                    return true;
-                }
-            } else if (motionEvent.getAction() == 1 && b != -1 && (qicVar = this.w) != null) {
-                qicVar.a(Integer.valueOf(b));
-            }
-        }
-        return false;
-    }
-
-    public int getColor() {
+    public boolean getState() {
         return this.e;
     }
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        super.onMeasure(i, i2);
-        this.n = ol.M(14.0f);
-        float f = 0.0f;
-        this.r = ol.M(0.0f);
-        int i3 = 0;
-        while (true) {
-            arrayList = this.a;
-            if (i3 >= arrayList.size()) {
-                break;
-            }
-            if (i3 > 0) {
-                f += this.r;
-            }
-            f += ((s97) arrayList.get(i3)).b.j() + this.n + this.n;
-            i3++;
+        int mode = View.MeasureSpec.getMode(i);
+        int i3 = this.n;
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(mode == 1073741824 ? Math.max(View.MeasureSpec.getSize(i), i3) : Math.min(View.MeasureSpec.getSize(i), i3), mode), View.MeasureSpec.makeMeasureSpec(ol.M(48.0f), TLObject.FLAG_30));
+    }
+
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (getVisibility() != 0 || getAlpha() < 0.5f) {
+            return false;
         }
-        int measuredWidth = getMeasuredWidth();
-        int measuredHeight = getMeasuredHeight();
-        float M = (measuredHeight - ol.M(26.0f)) / 2.0f;
-        float M2 = (ol.M(26.0f) + measuredHeight) / 2.0f;
-        float f2 = measuredWidth;
-        float f3 = (f2 - f) / 2.0f;
-        float f4 = f3;
-        for (int i4 = 0; i4 < arrayList.size(); i4++) {
-            float j = ((s97) arrayList.get(i4)).b.j() + this.n + this.n;
-            ((s97) arrayList.get(i4)).c.set(f4, M, f4 + j, M2);
-            ((s97) arrayList.get(i4)).d.set(((s97) arrayList.get(i4)).c);
-            ((s97) arrayList.get(i4)).d.inset((-this.r) / 2.0f, -M);
-            f4 += j + this.r;
-        }
-        Drawable drawable = this.h;
-        if (drawable != null) {
-            Rect rect = ol.Q;
-            drawable.getPadding(rect);
-            int i5 = measuredHeight / 2;
-            this.h.setBounds((((int) f3) - ol.M(3.0f)) - rect.left, (i5 - ol.M(16.0f)) - rect.top, ol.M(3.0f) + ((int) ((f2 + f) / 2.0f)) + rect.right, ol.M(16.0f) + i5 + rect.bottom);
+        return super.onTouchEvent(motionEvent);
+    }
+
+    @Override // otb
+    public final void updateColors() {
+        try {
+            tn tnVar = this.a;
+            if (tnVar != null) {
+                tnVar.u(wtb.v0(wtb.E8, this.b));
+                invalidate();
+            }
+        } catch (Exception e) {
+            ue4.g(e, true);
         }
     }
 
     @Override // android.view.View
-    public void setBackground(Drawable drawable) {
-        this.h = drawable;
-    }
-
-    public void setOnTabClick(qic qicVar) {
-        this.w = qicVar;
-    }
-
-    public void setSelectedTab(float f) {
-        this.b = f;
-        invalidate();
-    }
-
-    @Override // ptb
-    public final void updateColors() {
-        try {
-            b();
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
+    public final boolean verifyDrawable(Drawable drawable) {
+        return drawable == this.a || super.verifyDrawable(drawable);
     }
 }

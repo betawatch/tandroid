@@ -19,30 +19,30 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.PasskeysActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39, cc9 {
+public final /* synthetic */ class mn implements rn, zi0, md, fj7, kv2, rr5, q39, bc9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ int c;
     public final /* synthetic */ Object d;
     public final /* synthetic */ Object e;
 
-    public /* synthetic */ mn(int i, du1 du1Var, ro5 ro5Var, tr5 tr5Var) {
+    public /* synthetic */ mn(int i, du1 du1Var, qo5 qo5Var, sr5 sr5Var) {
         this.a = (byte) 7;
         this.c = i;
         this.d = du1Var;
-        this.b = ro5Var;
-        this.e = tr5Var;
+        this.b = qo5Var;
+        this.e = sr5Var;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void V(final TLRPC.InputFile inputFile, final TLRPC.InputFile inputFile2, final double d, String str, final TLRPC.PhotoSize photoSize, final TLRPC.PhotoSize photoSize2, boolean z, final TLRPC.VideoSize videoSize) {
         final du1 du1Var = (du1) this.d;
-        final ro5 ro5Var = (ro5) this.b;
-        final tr5 tr5Var = (tr5) this.e;
+        final qo5 qo5Var = (qo5) this.b;
+        final sr5 sr5Var = (sr5) this.e;
         final int i = this.c;
-        ol.d3(new Runnable() { // from class: te8
+        ol.d3(new Runnable() { // from class: se8
             @Override // java.lang.Runnable
             public final void run() {
                 TLRPC.TL_photos_uploadProfilePhoto tL_photos_uploadProfilePhoto = new TLRPC.TL_photos_uploadProfilePhoto();
@@ -64,13 +64,13 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
                     tL_photos_uploadProfilePhoto.flags |= 16;
                 }
                 int i3 = i;
-                ConnectionsManager.getInstance(i3).sendRequest(tL_photos_uploadProfilePhoto, new cv0(i3, (Object) photoSize2, (Object) photoSize, (Object) du1Var, (Object) ro5Var, (byte) 9));
-                tr5Var.i();
+                ConnectionsManager.getInstance(i3).sendRequest(tL_photos_uploadProfilePhoto, new cv0(i3, (Object) photoSize2, (Object) photoSize, (Object) du1Var, (Object) qo5Var, (byte) 9));
+                sr5Var.i();
             }
         });
     }
 
-    @Override // r39
+    @Override // q39
     public final void a(ej0 ej0Var, List list) {
         ol.d3(new af((Object) ej0Var, this.d, (Object) list, this.c, this.b, this.e, (byte) 10));
     }
@@ -78,7 +78,7 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
     @Override // kv2
     public final void accept(Object obj) {
         wp wpVar = (wp) this.d;
-        ((w37) obj).O(wpVar.b, (s37) wpVar.c, (je6) this.b, (gx6) this.e, this.c);
+        ((v37) obj).O(wpVar.b, (r37) wpVar.c, (ie6) this.b, (fx6) this.e, this.c);
     }
 
     @Override // rn
@@ -99,27 +99,27 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
         tnVar.g(qnVar2);
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
-        a2a a2aVar = (a2a) this.d;
+        z1a z1aVar = (z1a) this.d;
         e eVar = (e) this.b;
-        stb stbVar = (stb) this.e;
-        ArrayList arrayList = a2aVar.r;
+        rtb rtbVar = (rtb) this.e;
+        ArrayList arrayList = z1aVar.r;
         if (i >= 0 && i < arrayList.size()) {
             int i2 = this.c;
-            if (ygc.h(i2).p()) {
-                if (!ygc.h(i2).p()) {
-                    new dq8(eVar, 24, true).show();
+            if (xgc.h(i2).p()) {
+                if (!xgc.h(i2).p()) {
+                    new cq8(eVar, 24, true).show();
                     return true;
                 }
-                y1a y1aVar = ((z1a) view).a;
-                if (y1aVar != null) {
-                    y1aVar.p();
+                x1a x1aVar = ((y1a) view).a;
+                if (x1aVar != null) {
+                    x1aVar.p();
                 }
-                x1a x1aVar = (x1a) arrayList.get(i);
-                cy5 K = cy5.K(eVar, view);
+                w1a w1aVar = (w1a) arrayList.get(i);
+                by5 K = by5.K(eVar, view);
                 K.i = (byte) 3;
-                K.b(R.drawable.menu_tag_rename, pf6.M0(TextUtils.isEmpty(x1aVar.c) ? 2131745596 : 2131745584, null), new v76((Object) a2aVar, i2, (Object) x1aVar, (Object) stbVar, (byte) 25), false);
+                K.b(R.drawable.menu_tag_rename, of6.M0(TextUtils.isEmpty(w1aVar.c) ? 2131745596 : 2131745584, null), new u76((Object) z1aVar, i2, (Object) w1aVar, (Object) rtbVar, (byte) 25), false);
                 K.c0();
                 return true;
             }
@@ -127,7 +127,7 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
         return false;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final boolean d() {
         return true;
     }
@@ -136,11 +136,11 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
     public final void f(ej0 ej0Var, List list) {
         ArrayList arrayList = (ArrayList) this.b;
         TLRPC.Chat chat = (TLRPC.Chat) this.d;
-        qic qicVar = (qic) this.e;
+        pic picVar = (pic) this.e;
         Iterator it = list.iterator();
         while (it.hasNext()) {
-            gu8 gu8Var = (gu8) it.next();
-            cu8 a = gu8Var.a();
+            fu8 fu8Var = (fu8) it.next();
+            bu8 a = fu8Var.a();
             int size = arrayList.size();
             int i = 0;
             while (true) {
@@ -149,7 +149,7 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
                     i++;
                     TLRPC.TL_premiumGiftCodeOption tL_premiumGiftCodeOption = (TLRPC.TL_premiumGiftCodeOption) obj;
                     String str = tL_premiumGiftCodeOption.store_product;
-                    if (str != null && str.equals(gu8Var.c)) {
+                    if (str != null && str.equals(fu8Var.c)) {
                         tL_premiumGiftCodeOption.amount = (long) (Math.pow(10.0d, aj0.h().g(tL_premiumGiftCodeOption.currency)) * (a.b / 1000000.0d));
                         tL_premiumGiftCodeOption.currency = a.c;
                         break;
@@ -157,20 +157,20 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
                 }
             }
         }
-        ol.d3(new do0(chat, this.c, arrayList, qicVar, (byte) 0));
+        ol.d3(new do0(chat, this.c, arrayList, picVar, (byte) 0));
     }
 
-    @Override // sr5
-    public final ii8 getCloseIntoObject() {
+    @Override // rr5
+    public final hi8 getCloseIntoObject() {
         return null;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final String getInitialSearchString() {
         return null;
     }
 
-    @Override // gj7
+    @Override // fj7
     public final void i(boolean z) {
         rl3 rl3Var = (rl3) this.d;
         ArrayList arrayList = (ArrayList) this.b;
@@ -216,7 +216,7 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
                 } else {
                     TL_bots.toggleUsername toggleusername3 = new TL_bots.toggleUsername();
                     i2 = ((e) wf1Var).currentAccount;
-                    toggleusername3.bot = zg7.s1(i2).o1(j);
+                    toggleusername3.bot = yg7.s1(i2).o1(j);
                     toggleusername3.username = str;
                     toggleusername3.active = z2;
                     toggleusername = toggleusername3;
@@ -246,11 +246,11 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
             case 4:
             case 5:
             default:
-                uoa uoaVar = (uoa) obj3;
-                t87 t87Var = (t87) obj;
-                pd[] pdVarArr = {new pd(3, (stb) obj2, uoaVar.getContext())};
+                toa toaVar = (toa) obj3;
+                s87 s87Var = (s87) obj;
+                pd[] pdVarArr = {new pd(3, (rtb) obj2, toaVar.getContext())};
                 TLRPC.TL_messages_editMessage tL_messages_editMessage = new TLRPC.TL_messages_editMessage();
-                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) t87Var.k.media;
+                TLRPC.TL_messageMediaPoll tL_messageMediaPoll = (TLRPC.TL_messageMediaPoll) s87Var.k.media;
                 TLRPC.TL_inputMediaPoll tL_inputMediaPoll = new TLRPC.TL_inputMediaPoll();
                 TLRPC.TL_poll tL_poll = new TLRPC.TL_poll();
                 tL_inputMediaPoll.poll = tL_poll;
@@ -261,10 +261,10 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
                 tL_poll.closed = true;
                 tL_messages_editMessage.media = tL_inputMediaPoll;
                 int i5 = this.c;
-                tL_messages_editMessage.peer = zg7.s1(i5).j1(uoaVar.m1);
-                tL_messages_editMessage.id = t87Var.e1();
+                tL_messages_editMessage.peer = yg7.s1(i5).j1(toaVar.m1);
+                tL_messages_editMessage.id = s87Var.e1();
                 tL_messages_editMessage.flags |= TLObject.FLAG_14;
-                ol.e3(new mla(pdVarArr, i5, ConnectionsManager.getInstance(i5).sendRequest(tL_messages_editMessage, new sh((Object) uoaVar, (Object) pdVarArr, i5, (Object) tL_messages_editMessage, (byte) 9)), b2), 500L);
+                ol.e3(new lla(pdVarArr, i5, ConnectionsManager.getInstance(i5).sendRequest(tL_messages_editMessage, new sh((Object) toaVar, (Object) pdVarArr, i5, (Object) tL_messages_editMessage, (byte) 9)), b2), 500L);
                 break;
             case 6:
                 ((PasskeysActivity) obj3).c0((TL_account.Passkey) obj2, (String) obj, i3);
@@ -272,7 +272,7 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
         }
     }
 
-    @Override // sr5
+    @Override // rr5
     public final boolean x() {
         return false;
     }
@@ -301,23 +301,23 @@ public final /* synthetic */ class mn implements rn, zi0, md, gj7, kv2, sr5, r39
         this.c = i;
     }
 
-    public /* synthetic */ mn(ArrayList arrayList, TLRPC.Chat chat, int i, qic qicVar) {
+    public /* synthetic */ mn(ArrayList arrayList, TLRPC.Chat chat, int i, pic picVar) {
         this.a = (byte) 1;
         this.b = arrayList;
         this.d = chat;
         this.c = i;
-        this.e = qicVar;
+        this.e = picVar;
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void J(float f) {
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void U() {
     }
 
-    @Override // sr5
+    @Override // rr5
     public final void P(boolean z, boolean z2) {
     }
 }

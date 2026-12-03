@@ -14,15 +14,15 @@ import android.view.inputmethod.InputConnection;
 import android.widget.FrameLayout;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class oz extends zv3 {
     public final /* synthetic */ byte f2;
     public final /* synthetic */ Object g2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public oz(Context context, stb stbVar, Drawable drawable) {
-        super(context, stbVar);
+    public oz(Context context, rtb rtbVar, Drawable drawable) {
+        super(context, rtbVar);
         this.f2 = (byte) 0;
         this.g2 = drawable;
     }
@@ -57,7 +57,7 @@ public final class oz extends zv3 {
     public final void invalidate() {
         switch (this.f2) {
             case 3:
-                if (!mm5.b) {
+                if (!lm5.b) {
                     super.invalidate();
                     break;
                 }
@@ -77,7 +77,7 @@ public final class oz extends zv3 {
                 return onCreateInputConnection;
             case 2:
                 InputConnection onCreateInputConnection2 = super.onCreateInputConnection(editorInfo);
-                if (((fn8) this.g2).s) {
+                if (((en8) this.g2).s) {
                     editorInfo.imeOptions &= -1073741825;
                 }
                 return onCreateInputConnection2;
@@ -93,12 +93,12 @@ public final class oz extends zv3 {
         switch (b) {
             case 2:
                 super.onFocusChanged(z, i, rect);
-                ((fn8) obj).j(z);
+                ((en8) obj).j(z);
                 break;
             case 3:
                 if (z) {
-                    ((p5a) obj).G.p();
-                    ol.e3(new l6a(this, (byte) 0), 200L);
+                    ((o5a) obj).G.p();
+                    ol.e3(new k6a(this, (byte) 0), 200L);
                 }
                 super.onFocusChanged(z, i, rect);
                 break;
@@ -142,7 +142,7 @@ public final class oz extends zv3 {
                     if (!TextUtils.isEmpty(sb)) {
                         arrayList.add(sb);
                     }
-                    if (((fn8) this.g2).m(arrayList)) {
+                    if (((en8) this.g2).m(arrayList)) {
                     }
                 }
                 break;
@@ -159,16 +159,16 @@ public final class oz extends zv3 {
             case 2:
                 if (isEnabled()) {
                     if (motionEvent.getAction() == 1) {
-                        ((fn8) obj).l(this);
+                        ((en8) obj).l(this);
                     }
                     break;
                 }
                 break;
             case 3:
-                if (motionEvent.getAction() != 1 || !((p5a) obj).G.t()) {
+                if (motionEvent.getAction() != 1 || !((o5a) obj).G.t()) {
                     break;
                 } else {
-                    ol.e3(new l6a(this, b2), 200L);
+                    ol.e3(new k6a(this, b2), 200L);
                     break;
                 }
                 break;
@@ -181,7 +181,7 @@ public final class oz extends zv3 {
         switch (this.f2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback, i);
-                ((fn8) this.g2).h(this, startActionMode);
+                ((en8) this.g2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback, i);
@@ -189,8 +189,8 @@ public final class oz extends zv3 {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ oz(FrameLayout frameLayout, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
+    public /* synthetic */ oz(FrameLayout frameLayout, Context context, rtb rtbVar, byte b) {
+        super(context, rtbVar);
         this.f2 = b;
         this.g2 = frameLayout;
     }
@@ -200,7 +200,7 @@ public final class oz extends zv3 {
         switch (this.f2) {
             case 2:
                 ActionMode startActionMode = super.startActionMode(callback);
-                ((fn8) this.g2).h(this, startActionMode);
+                ((en8) this.g2).h(this, startActionMode);
                 return startActionMode;
             default:
                 return super.startActionMode(callback);

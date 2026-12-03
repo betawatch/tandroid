@@ -1,9 +1,20 @@
 // default package
 
-import android.widget.TextView;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ez6 extends pd9 {
-    public TextView v;
+public final class ez6 {
+    public final Object a;
+    public final byte b;
+
+    public ez6(Object obj) {
+        this.a = obj;
+        if (obj instanceof String) {
+            this.b = (byte) 1;
+        } else if (obj instanceof f07) {
+            this.b = (byte) 2;
+        } else {
+            yf8.d();
+            throw null;
+        }
+    }
 }

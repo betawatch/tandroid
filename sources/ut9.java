@@ -1,243 +1,122 @@
 // default package
 
-import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.SurfaceTexture;
-import android.view.View;
-import java.util.ArrayList;
-import org.telegram.messenger.MediaController;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ut9 implements oj8 {
-    public final sj8 a = ee3.b().h(this);
-    public tj8 b;
-
-    @Override // oj8
-    public final boolean B() {
-        return false;
-    }
-
-    @Override // oj8
-    public final boolean B0() {
-        return false;
-    }
-
-    @Override // oj8
-    public final boolean C(boolean z, float f, n4a n4aVar) {
-        return false;
-    }
-
-    @Override // oj8
-    public final boolean D() {
-        return false;
-    }
-
-    @Override // oj8
-    public final void F(Rect rect) {
-        rect.setEmpty();
-    }
-
-    @Override // oj8
-    public final View G(LaunchActivity launchActivity) {
-        return null;
-    }
-
-    @Override // oj8
-    public final View M() {
-        return null;
-    }
-
-    @Override // oj8
-    public final boolean N() {
-        return false;
-    }
-
-    @Override // oj8
-    public final int P() {
-        return 1;
-    }
-
-    @Override // oj8
-    public final int S() {
-        return 1;
-    }
-
-    @Override // oj8
-    public final boolean W() {
-        return false;
-    }
-
-    @Override // oj8
-    public final boolean X() {
-        return false;
-    }
+public final class ut9 extends Drawable {
+    public long a;
+    public boolean b;
+    public Paint c;
+    public float d;
+    public float e;
+    public float f;
+    public int g;
+    public int h;
+    public int i;
+    public ld2 j;
+    public float k;
+    public int l;
+    public int m;
+    public rtb n;
 
     public final void a() {
-        this.a.b();
-    }
-
-    @Override // oj8
-    public final jl8 a0() {
-        return null;
-    }
-
-    @Override // oj8
-    public final void b() {
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null) {
-            MediaController.y().T(t87Var, true);
-        }
-    }
-
-    @Override // oj8
-    public final boolean c0() {
-        return false;
-    }
-
-    @Override // oj8
-    public final void d(long j) {
-        t87 t87Var = MediaController.y().v0;
-        long duration = getDuration();
-        if (t87Var == null || duration <= 0) {
+        if (this.b) {
             return;
         }
-        MediaController.y().j0(t87Var, j / duration);
+        this.a = System.currentTimeMillis();
+        this.b = true;
+        this.j.invalidate();
     }
 
-    @Override // oj8
-    public final void e0() {
-        this.b = null;
-        MediaController y = MediaController.y();
-        boolean z = this.a.f;
-        if (y.I0 == this) {
-            y.I0 = null;
-            mlc mlcVar = y.F0;
-            if (mlcVar != null) {
-                mlcVar.z0(null);
+    public final void b() {
+        if (this.b) {
+            this.b = false;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        Paint paint = this.c;
+        paint.setColor(lo2.f(this.k, wtb.v0(wtb.Zc, this.n), this.l));
+        int i = this.m;
+        if (i != 255) {
+            paint.setAlpha((int) ((paint.getAlpha() / 255.0f) * i));
+        }
+        int i2 = getBounds().left;
+        int i3 = getBounds().top;
+        int i4 = 0;
+        while (i4 < 3) {
+            Canvas canvas2 = canvas;
+            canvas2.drawRect(ol.M(2.0f) + i2, ol.M((this.d * 7.0f) + 2.0f) + i3, ol.M(4.0f) + i2, ol.M(10.0f) + i3, paint);
+            canvas2.drawRect(ol.M(5.0f) + i2, ol.M((this.e * 7.0f) + 2.0f) + i3, ol.M(7.0f) + i2, ol.M(10.0f) + i3, paint);
+            canvas2.drawRect(ol.M(8.0f) + i2, ol.M((this.f * 7.0f) + 2.0f) + i3, ol.M(10.0f) + i2, ol.M(10.0f) + i3, paint);
+            i4++;
+            canvas = canvas2;
+        }
+        if (this.b) {
+            long currentTimeMillis = System.currentTimeMillis();
+            long j = currentTimeMillis - this.a;
+            this.a = currentTimeMillis;
+            if (j > 50) {
+                j = 50;
             }
-            if (z) {
-                y.m(true, true, false, false);
+            float f = j;
+            float f2 = ((f / 300.0f) * this.g) + this.d;
+            this.d = f2;
+            if (f2 > 1.0f) {
+                this.g = -1;
+                this.d = 1.0f;
+            } else if (f2 < 0.0f) {
+                this.g = 1;
+                this.d = 0.0f;
             }
-        }
-    }
-
-    @Override // oj8
-    public final boolean g() {
-        return (MediaController.y().v0 == null || MediaController.y().F()) ? false : true;
-    }
-
-    @Override // oj8
-    public final long getDuration() {
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null) {
-            return (long) (t87Var.L0() * 1000.0d);
-        }
-        return 0L;
-    }
-
-    @Override // oj8
-    public final void j() {
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var != null) {
-            MediaController.y().U(t87Var);
-        }
-    }
-
-    @Override // oj8
-    public final long k() {
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var == null) {
-            return 0L;
-        }
-        return (long) (t87Var.L0() * t87Var.b0 * 1000.0d);
-    }
-
-    @Override // oj8
-    public final int o0() {
-        return 1;
-    }
-
-    @Override // oj8
-    public final int p() {
-        return 0;
-    }
-
-    @Override // oj8
-    public final float q0() {
-        return 0.0f;
-    }
-
-    @Override // oj8
-    public final void r(SurfaceTexture surfaceTexture, Bitmap bitmap) {
-        surfaceTexture.release();
-    }
-
-    @Override // oj8
-    public final boolean u() {
-        TLRPC.Message message;
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var == null) {
-            return false;
-        }
-        if (!t87Var.f4() && ((message = t87Var.k) == null || !message.noforwards)) {
-            long B0 = t87.B0(message);
-            if (!uh3.B(B0) && !zg7.s1(t87Var.K1).D2(B0)) {
-                return false;
+            float f3 = ((f / 310.0f) * this.h) + this.e;
+            this.e = f3;
+            if (f3 > 1.0f) {
+                this.h = -1;
+                this.e = 1.0f;
+            } else if (f3 < 0.0f) {
+                this.h = 1;
+                this.e = 0.0f;
             }
+            float f4 = ((f / 320.0f) * this.i) + this.f;
+            this.f = f4;
+            if (f4 > 1.0f) {
+                this.i = -1;
+                this.f = 1.0f;
+            } else if (f4 < 0.0f) {
+                this.i = 1;
+                this.f = 0.0f;
+            }
+            this.j.invalidate();
         }
-        return true;
     }
 
-    @Override // oj8
-    public final boolean x0() {
-        return false;
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicHeight() {
+        return ol.M(12.0f);
     }
 
-    @Override // oj8
-    public final void C0(int i) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getIntrinsicWidth() {
+        return ol.M(12.0f);
     }
 
-    @Override // oj8
-    public final void H(View view) {
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
     }
 
-    @Override // oj8
-    public final void L(View view) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+        this.m = i;
     }
 
-    @Override // oj8
-    public final void O(tj8 tj8Var) {
-    }
-
-    @Override // oj8
-    public final void R() {
-    }
-
-    @Override // oj8
-    public final void T(float f) {
-    }
-
-    @Override // oj8
-    public final void l(View view) {
-    }
-
-    @Override // oj8
-    public final void l0(View view) {
-    }
-
-    @Override // oj8
-    public final void n0() {
-    }
-
-    @Override // oj8
-    public final void t0(int i, ArrayList arrayList) {
-    }
-
-    @Override // oj8
-    public final void w0(Canvas canvas, int i, int i2) {
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

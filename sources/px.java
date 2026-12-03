@@ -18,9 +18,9 @@ import org.telegram.ui.j;
 import org.telegram.ui.k;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class px extends lc9 {
+public final class px extends kc9 {
     public TLRPC.WebPage F;
     public TL_iv.pageBlockChannel G;
     public boolean H;
@@ -146,9 +146,9 @@ public final class px extends lc9 {
         return 100;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        int i = pd9Var.f;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        int i = od9Var.f;
         return i == 23 || i == 24;
     }
 
@@ -160,7 +160,7 @@ public final class px extends lc9 {
             TL_iv.pageBlockPhoto pageblockphoto = (TL_iv.pageBlockPhoto) pageBlock;
             TLRPC.Photo e = ox.e(this.F, pageblockphoto.photo_id);
             if (e != null) {
-                pageblockphoto.thumb = qe4.x(e.sizes, 56, true, null, false);
+                pageblockphoto.thumb = pe4.x(e.sizes, 56, true, null, false);
                 pageblockphoto.thumbObject = e;
                 arrayList.add(pageBlock);
                 return;
@@ -171,7 +171,7 @@ public final class px extends lc9 {
             TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock;
             TLRPC.Document a = ox.a(this.F, pageblockvideo.video_id);
             if (a != null) {
-                pageblockvideo.thumb = qe4.x(a.thumbs, 56, true, null, false);
+                pageblockvideo.thumb = pe4.x(a.thumbs, 56, true, null, false);
                 pageblockvideo.thumbObject = a;
                 arrayList.add(pageBlock);
                 return;
@@ -251,10 +251,10 @@ public final class px extends lc9 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void H(int i, pd9 pd9Var, TL_iv.PageBlock pageBlock, int i2, int i3, boolean z) {
+    public final void H(int i, od9 od9Var, TL_iv.PageBlock pageBlock, int i2, int i3, boolean z) {
         TLRPC.Photo photo;
-        l87 l87Var;
-        l87 l87Var2;
+        k87 k87Var;
+        k87 k87Var2;
         int i4;
         xu xuVar;
         int i5;
@@ -267,31 +267,31 @@ public final class px extends lc9 {
         boolean z3 = pageBlock instanceof TL_iv.pageBlockCover;
         TL_iv.PageBlock pageBlock2 = z3 ? ((TL_iv.pageBlockCover) pageBlock).cover : pageBlock instanceof fx ? ((fx) pageBlock).b : pageBlock;
         if (i == 92) {
-            ((lv) pd9Var.a).setBlock((TL_iv.pageBlockMath) pageBlock2);
+            ((lv) od9Var.a).setBlock((TL_iv.pageBlockMath) pageBlock2);
             return;
         }
         if (i == 100) {
-            ((TextView) pd9Var.a).setText("unsupported block " + pageBlock2);
+            ((TextView) od9Var.a).setText("unsupported block " + pageBlock2);
             return;
         }
         switch (i) {
             case 0:
-                ((nv) pd9Var.a).setBlock((TL_iv.pageBlockParagraph) pageBlock2);
+                ((nv) od9Var.a).setBlock((TL_iv.pageBlockParagraph) pageBlock2);
                 break;
             case 1:
-                ((hv) pd9Var.a).setBlock(pageBlock2);
+                ((hv) od9Var.a).setBlock(pageBlock2);
                 break;
             case 2:
                 break;
             case 3:
-                j jVar = (j) pd9Var.a;
+                j jVar = (j) od9Var.a;
                 TL_iv.pageBlockEmbed pageblockembed = (TL_iv.pageBlockEmbed) pageBlock2;
                 TL_iv.pageBlockEmbed pageblockembed2 = jVar.w;
                 jVar.w = pageblockembed;
                 i iVar = jVar.a;
                 if (iVar != null) {
                     photo = null;
-                    vub.h(xtb.d6, null, iVar);
+                    uub.h(wtb.d6, null, iVar);
                 } else {
                     photo = null;
                 }
@@ -314,7 +314,7 @@ public final class px extends lc9 {
                         try {
                             iVar3.loadUrl("about:blank");
                         } catch (Exception e) {
-                            ve4.g(e, true);
+                            ue4.g(e, true);
                         }
                     }
                     try {
@@ -326,9 +326,9 @@ public final class px extends lc9 {
                                 iVar4.loadDataWithBaseURL("https://telegram.org/embed", str, "text/html", "UTF-8", null);
                                 jVar.a.setVisibility(0);
                             }
-                            z4d z4dVar = jVar.b;
-                            if (z4dVar != null) {
-                                z4dVar.setVisibility(4);
+                            y4d y4dVar = jVar.b;
+                            if (y4dVar != null) {
+                                y4dVar.setVisibility(4);
                                 jVar.b.g(null, null, null, null, false);
                             }
                         } else {
@@ -341,9 +341,9 @@ public final class px extends lc9 {
                                     jVar.a.stopLoading();
                                     jVar.a.loadUrl("about:blank");
                                 }
-                                z4d z4dVar2 = jVar.b;
-                                if (z4dVar2 != null) {
-                                    z4dVar2.setVisibility(0);
+                                y4d y4dVar2 = jVar.b;
+                                if (y4dVar2 != null) {
+                                    y4dVar2.setVisibility(0);
                                 }
                             } else {
                                 if (iVar5 != null) {
@@ -352,24 +352,24 @@ public final class px extends lc9 {
                                     hashMap.put("Referer", a.b.getPackageName());
                                     jVar.a.loadUrl(jVar.w.url, hashMap);
                                 }
-                                z4d z4dVar3 = jVar.b;
-                                if (z4dVar3 != null) {
-                                    z4dVar3.setVisibility(4);
+                                y4d y4dVar3 = jVar.b;
+                                if (y4dVar3 != null) {
+                                    y4dVar3.setVisibility(4);
                                     jVar.b.g(null, null, null, null, false);
                                 }
                             }
                         }
                     } catch (Exception e2) {
-                        ve4.g(e2, true);
+                        ue4.g(e2, true);
                     }
                 }
                 jVar.requestLayout();
                 break;
             case 4:
-                ((dw) pd9Var.a).setBlock((TL_iv.pageBlockSubtitle) pageBlock2);
+                ((dw) od9Var.a).setBlock((TL_iv.pageBlockSubtitle) pageBlock2);
                 break;
             case 5:
-                jw jwVar = (jw) pd9Var.a;
+                jw jwVar = (jw) od9Var.a;
                 TL_iv.pageBlockVideo pageblockvideo = (TL_iv.pageBlockVideo) pageBlock2;
                 jwVar.b(pageblockvideo, (kw) this.N.E.f(pageblockvideo.video_id), z, i2 == 0);
                 TL_iv.pageBlockChannel pageblockchannel = this.G;
@@ -382,13 +382,13 @@ public final class px extends lc9 {
                 }
                 break;
             case 6:
-                ((tv) pd9Var.a).setBlock((TL_iv.pageBlockPullquote) pageBlock2);
+                ((tv) od9Var.a).setBlock((TL_iv.pageBlockPullquote) pageBlock2);
                 break;
             case 7:
-                ((pu) pd9Var.a).setBlock((TL_iv.pageBlockBlockquote) pageBlock2);
+                ((pu) od9Var.a).setBlock((TL_iv.pageBlockBlockquote) pageBlock2);
                 break;
             case 8:
-                bw bwVar = (bw) pd9Var.a;
+                bw bwVar = (bw) od9Var.a;
                 bwVar.e = (TL_iv.pageBlockSlideshow) pageBlock2;
                 bwVar.c.g();
                 k kVar = bwVar.b;
@@ -397,33 +397,33 @@ public final class px extends lc9 {
                 bwVar.requestLayout();
                 break;
             case 9:
-                ov ovVar = (ov) pd9Var.a;
+                ov ovVar = (ov) od9Var.a;
                 ovVar.a((TL_iv.pageBlockPhoto) pageBlock2, this.F, z, i2 == 0);
                 ovVar.setParentBlock(pageBlock);
                 break;
             case 10:
-                ((ou) pd9Var.a).setBlock((TL_iv.pageBlockAuthorDate) pageBlock2);
+                ((ou) od9Var.a).setBlock((TL_iv.pageBlockAuthorDate) pageBlock2);
                 break;
             case 11:
-                ((hw) pd9Var.a).setBlock((TL_iv.pageBlockTitle) pageBlock2);
+                ((hw) od9Var.a).setBlock((TL_iv.pageBlockTitle) pageBlock2);
                 break;
             case 12:
-                ((jv) pd9Var.a).setBlock((hx) pageBlock2);
+                ((jv) od9Var.a).setBlock((hx) pageBlock2);
                 break;
             case 13:
-                ((gv) pd9Var.a).setBlock((TL_iv.pageBlockFooter) pageBlock2);
+                ((gv) od9Var.a).setBlock((TL_iv.pageBlockFooter) pageBlock2);
                 break;
             case 14:
-                ((sv) pd9Var.a).setBlock((TL_iv.pageBlockPreformatted) pageBlock2);
+                ((sv) od9Var.a).setBlock((TL_iv.pageBlockPreformatted) pageBlock2);
                 break;
             case 15:
-                ((cw) pd9Var.a).setBlock((TL_iv.pageBlockSubheader) pageBlock2);
+                ((cw) od9Var.a).setBlock((TL_iv.pageBlockSubheader) pageBlock2);
                 break;
             case 16:
-                ((fv) pd9Var.a).setBlock((TL_iv.pageBlockEmbedPost) pageBlock2);
+                ((fv) od9Var.a).setBlock((TL_iv.pageBlockEmbedPost) pageBlock2);
                 break;
             case 17:
-                yu yuVar = (yu) pd9Var.a;
+                yu yuVar = (yu) od9Var.a;
                 TL_iv.pageBlockCollage pageblockcollage = (TL_iv.pageBlockCollage) pageBlock2;
                 if (yuVar.s != pageblockcollage) {
                     yuVar.s = pageblockcollage;
@@ -449,11 +449,11 @@ public final class px extends lc9 {
                                 if (pageBlock3 instanceof TL_iv.pageBlockPhoto) {
                                     TLRPC.Photo e3 = ox.e(pxVar.F, ((TL_iv.pageBlockPhoto) pageBlock3).photo_id);
                                     if (e3 != null) {
-                                        x = qe4.x(e3.sizes, ol.Z0(false), false, null, false);
-                                        l87 l87Var3 = new l87();
-                                        l87Var3.h = i6 != size + (-1);
+                                        x = pe4.x(e3.sizes, ol.Z0(false), false, null, false);
+                                        k87 k87Var3 = new k87();
+                                        k87Var3.h = i6 != size + (-1);
                                         f2 = x != null ? 1.0f : x.w / x.h;
-                                        l87Var3.g = f2;
+                                        k87Var3.g = f2;
                                         if (f2 <= 1.2f) {
                                             sb.append("w");
                                         } else if (f2 < 0.8f) {
@@ -461,33 +461,33 @@ public final class px extends lc9 {
                                         } else {
                                             sb.append("q");
                                         }
-                                        f3 = l87Var3.g;
+                                        f3 = k87Var3.g;
                                         f4 += f3;
                                         if (f3 > 2.0f) {
                                             z4 = true;
                                         }
-                                        hashMap2.put(pageBlock3, l87Var3);
-                                        arrayList.add(l87Var3);
+                                        hashMap2.put(pageBlock3, k87Var3);
+                                        arrayList.add(k87Var3);
                                         i6++;
                                     } else {
                                         i6++;
                                     }
                                 } else {
                                     if ((pageBlock3 instanceof TL_iv.pageBlockVideo) && (a = ox.a(pxVar.F, ((TL_iv.pageBlockVideo) pageBlock3).video_id)) != null) {
-                                        x = qe4.x(a.thumbs, 90, false, null, false);
-                                        l87 l87Var32 = new l87();
-                                        l87Var32.h = i6 != size + (-1);
+                                        x = pe4.x(a.thumbs, 90, false, null, false);
+                                        k87 k87Var32 = new k87();
+                                        k87Var32.h = i6 != size + (-1);
                                         if (x != null) {
                                         }
-                                        l87Var32.g = f2;
+                                        k87Var32.g = f2;
                                         if (f2 <= 1.2f) {
                                         }
-                                        f3 = l87Var32.g;
+                                        f3 = k87Var32.g;
                                         f4 += f3;
                                         if (f3 > 2.0f) {
                                         }
-                                        hashMap2.put(pageBlock3, l87Var32);
-                                        arrayList.add(l87Var32);
+                                        hashMap2.put(pageBlock3, k87Var32);
+                                        arrayList.add(k87Var32);
                                     }
                                     i6++;
                                 }
@@ -507,10 +507,10 @@ public final class px extends lc9 {
                                     while (i9 < size) {
                                         if (f6 > 1.1f) {
                                             f = f5;
-                                            fArr[i9] = Math.max(f, ((l87) arrayList.get(i9)).g);
+                                            fArr[i9] = Math.max(f, ((k87) arrayList.get(i9)).g);
                                         } else {
                                             f = f5;
-                                            fArr[i9] = Math.min(f, ((l87) arrayList.get(i9)).g);
+                                            fArr[i9] = Math.min(f, ((k87) arrayList.get(i9)).g);
                                         }
                                         fArr[i9] = Math.max(0.66667f, Math.min(1.7f, fArr[i9]));
                                         i9++;
@@ -652,13 +652,13 @@ public final class px extends lc9 {
                                         while (i31 < iArr2.length) {
                                             int i32 = iArr2[i31];
                                             float f11 = wuVar4.b[i31];
-                                            l87 l87Var4 = null;
+                                            k87 k87Var4 = null;
                                             int i33 = 1000;
                                             int i34 = 0;
                                             while (i34 < i32) {
                                                 int i35 = (int) (fArr[i30] * f11);
                                                 int i36 = i33 - i35;
-                                                l87 l87Var5 = (l87) arrayList.get(i30);
+                                                k87 k87Var5 = (k87) arrayList.get(i30);
                                                 int i37 = i31 == 0 ? 4 : 0;
                                                 if (i31 == iArr2.length - 1) {
                                                     i37 |= 8;
@@ -668,118 +668,118 @@ public final class px extends lc9 {
                                                 }
                                                 if (i34 == i32 - 1) {
                                                     i37 |= 2;
-                                                    l87Var2 = l87Var5;
-                                                    l87Var = l87Var2;
+                                                    k87Var2 = k87Var5;
+                                                    k87Var = k87Var2;
                                                 } else {
-                                                    l87Var = l87Var4;
-                                                    l87Var2 = l87Var5;
+                                                    k87Var = k87Var4;
+                                                    k87Var2 = k87Var5;
                                                 }
-                                                l87Var2.a(f11 / 814.0f, i34, i34, i31, i31, i35, i37);
+                                                k87Var2.a(f11 / 814.0f, i34, i34, i31, i31, i35, i37);
                                                 i30++;
                                                 i34++;
                                                 i33 = i36;
-                                                l87Var4 = l87Var;
+                                                k87Var4 = k87Var;
                                             }
-                                            l87Var4.e += i33;
-                                            l87Var4.i += i33;
+                                            k87Var4.e += i33;
+                                            k87Var4.i += i33;
                                             i31++;
                                         }
                                     }
                                 } else if (size == 2) {
-                                    l87 l87Var6 = (l87) arrayList.get(0);
-                                    l87 l87Var7 = (l87) arrayList.get(1);
+                                    k87 k87Var6 = (k87) arrayList.get(0);
+                                    k87 k87Var7 = (k87) arrayList.get(1);
                                     String sb2 = sb.toString();
                                     if (sb2.equals("ww") && f6 > 1.71990168094635d) {
-                                        float f12 = l87Var6.g;
-                                        float f13 = l87Var7.g;
+                                        float f12 = k87Var6.g;
+                                        float f13 = k87Var7.g;
                                         if (f12 - f13 < 0.2d) {
                                             float round = Math.round(Math.min(1000.0f / f12, Math.min(1000.0f / f13, 407.0f))) / 814.0f;
-                                            l87Var6.a(round, 0, 0, 0, 0, 1000, 7);
-                                            l87Var7.a(round, 0, 0, 1, 1, 1000, 11);
+                                            k87Var6.a(round, 0, 0, 0, 0, 1000, 7);
+                                            k87Var7.a(round, 0, 0, 1, 1, 1000, 11);
                                         }
                                     }
                                     if (sb2.equals("ww") || sb2.equals("qq")) {
-                                        float round2 = Math.round(Math.min(500.0f / l87Var6.g, Math.min(500.0f / l87Var7.g, 814.0f))) / 814.0f;
-                                        l87Var6.a(round2, 0, 0, 0, 0, 500, 13);
-                                        l87Var7.a(round2, 1, 1, 0, 0, 500, 14);
+                                        float round2 = Math.round(Math.min(500.0f / k87Var6.g, Math.min(500.0f / k87Var7.g, 814.0f))) / 814.0f;
+                                        k87Var6.a(round2, 0, 0, 0, 0, 500, 13);
+                                        k87Var7.a(round2, 1, 1, 0, 0, 500, 14);
                                     } else {
-                                        float f14 = l87Var6.g;
-                                        int max = (int) Math.max(400.0f, Math.round((1000.0f / f14) / ((1.0f / l87Var7.g) + (1.0f / f14))));
+                                        float f14 = k87Var6.g;
+                                        int max = (int) Math.max(400.0f, Math.round((1000.0f / f14) / ((1.0f / k87Var7.g) + (1.0f / f14))));
                                         int i38 = 1000 - max;
                                         if (i38 < min) {
                                             max -= min - i38;
                                         } else {
                                             min = i38;
                                         }
-                                        float min2 = Math.min(814.0f, Math.round(Math.min(min / l87Var6.g, max / l87Var7.g))) / 814.0f;
-                                        l87Var6.a(min2, 0, 0, 0, 0, min, 13);
-                                        l87Var7.a(min2, 1, 1, 0, 0, max, 14);
+                                        float min2 = Math.min(814.0f, Math.round(Math.min(min / k87Var6.g, max / k87Var7.g))) / 814.0f;
+                                        k87Var6.a(min2, 0, 0, 0, 0, min, 13);
+                                        k87Var7.a(min2, 1, 1, 0, 0, max, 14);
                                     }
                                 } else if (size == 3) {
-                                    l87 l87Var8 = (l87) arrayList.get(0);
-                                    l87 l87Var9 = (l87) arrayList.get(1);
-                                    l87 l87Var10 = (l87) arrayList.get(2);
+                                    k87 k87Var8 = (k87) arrayList.get(0);
+                                    k87 k87Var9 = (k87) arrayList.get(1);
+                                    k87 k87Var10 = (k87) arrayList.get(2);
                                     if (sb.charAt(0) == 'n') {
-                                        float f15 = l87Var9.g;
-                                        float min3 = Math.min(407.0f, Math.round((f15 * 1000.0f) / (l87Var10.g + f15)));
-                                        int max2 = (int) Math.max(min, Math.min(500.0f, Math.round(Math.min(l87Var10.g * min3, l87Var9.g * r10))));
-                                        int round3 = Math.round(Math.min((l87Var8.g * 814.0f) + M3, 1000 - max2));
-                                        l87Var8.a(1.0f, 0, 0, 0, 1, round3, 13);
+                                        float f15 = k87Var9.g;
+                                        float min3 = Math.min(407.0f, Math.round((f15 * 1000.0f) / (k87Var10.g + f15)));
+                                        int max2 = (int) Math.max(min, Math.min(500.0f, Math.round(Math.min(k87Var10.g * min3, k87Var9.g * r10))));
+                                        int round3 = Math.round(Math.min((k87Var8.g * 814.0f) + M3, 1000 - max2));
+                                        k87Var8.a(1.0f, 0, 0, 0, 1, round3, 13);
                                         float f16 = (814.0f - min3) / 814.0f;
-                                        l87Var9.a(f16, 1, 1, 0, 0, max2, 6);
+                                        k87Var9.a(f16, 1, 1, 0, 0, max2, 6);
                                         float f17 = min3 / 814.0f;
-                                        l87Var10.a(f17, 0, 1, 1, 1, max2, 10);
-                                        l87Var10.i = 1000;
-                                        l87Var8.m = new float[]{f17, f16};
-                                        l87Var9.i = 1000 - round3;
-                                        l87Var10.j = round3;
+                                        k87Var10.a(f17, 0, 1, 1, 1, max2, 10);
+                                        k87Var10.i = 1000;
+                                        k87Var8.m = new float[]{f17, f16};
+                                        k87Var9.i = 1000 - round3;
+                                        k87Var10.j = round3;
                                     } else {
-                                        float round4 = Math.round(Math.min(1000.0f / l87Var8.g, 537.24005f)) / 814.0f;
-                                        l87Var8.a(round4, 0, 1, 0, 0, 1000, 7);
-                                        float min4 = Math.min(814.0f - round4, Math.round(Math.min(500.0f / l87Var9.g, 500.0f / l87Var10.g))) / 814.0f;
-                                        l87Var9.a(min4, 0, 0, 1, 1, 500, 9);
-                                        l87Var10.a(min4, 1, 1, 1, 1, 500, 10);
+                                        float round4 = Math.round(Math.min(1000.0f / k87Var8.g, 537.24005f)) / 814.0f;
+                                        k87Var8.a(round4, 0, 1, 0, 0, 1000, 7);
+                                        float min4 = Math.min(814.0f - round4, Math.round(Math.min(500.0f / k87Var9.g, 500.0f / k87Var10.g))) / 814.0f;
+                                        k87Var9.a(min4, 0, 0, 1, 1, 500, 9);
+                                        k87Var10.a(min4, 1, 1, 1, 1, 500, 10);
                                     }
                                 } else if (size == 4) {
-                                    l87 l87Var11 = (l87) arrayList.get(0);
-                                    l87 l87Var12 = (l87) arrayList.get(1);
-                                    l87 l87Var13 = (l87) arrayList.get(2);
-                                    l87 l87Var14 = (l87) arrayList.get(3);
+                                    k87 k87Var11 = (k87) arrayList.get(0);
+                                    k87 k87Var12 = (k87) arrayList.get(1);
+                                    k87 k87Var13 = (k87) arrayList.get(2);
+                                    k87 k87Var14 = (k87) arrayList.get(3);
                                     if (sb.charAt(0) == 'w') {
-                                        float round5 = Math.round(Math.min(1000.0f / l87Var11.g, 537.24005f)) / 814.0f;
-                                        l87Var11.a(round5, 0, 2, 0, 0, 1000, 7);
-                                        float round6 = Math.round(1000.0f / ((l87Var12.g + l87Var13.g) + l87Var14.g));
+                                        float round5 = Math.round(Math.min(1000.0f / k87Var11.g, 537.24005f)) / 814.0f;
+                                        k87Var11.a(round5, 0, 2, 0, 0, 1000, 7);
+                                        float round6 = Math.round(1000.0f / ((k87Var12.g + k87Var13.g) + k87Var14.g));
                                         float f18 = min;
-                                        int max3 = (int) Math.max(f18, Math.min(400.0f, l87Var12.g * round6));
-                                        int max4 = (int) Math.max(Math.max(f18, 330.0f), l87Var14.g * round6);
+                                        int max3 = (int) Math.max(f18, Math.min(400.0f, k87Var12.g * round6));
+                                        int max4 = (int) Math.max(Math.max(f18, 330.0f), k87Var14.g * round6);
                                         float min5 = Math.min(814.0f - round5, round6) / 814.0f;
-                                        l87Var12.a(min5, 0, 0, 1, 1, max3, 9);
-                                        l87Var13.a(min5, 1, 1, 1, 1, (1000 - max3) - max4, 8);
-                                        l87Var14.a(min5, 2, 2, 1, 1, max4, 10);
+                                        k87Var12.a(min5, 0, 0, 1, 1, max3, 9);
+                                        k87Var13.a(min5, 1, 1, 1, 1, (1000 - max3) - max4, 8);
+                                        k87Var14.a(min5, 2, 2, 1, 1, max4, 10);
                                     } else {
-                                        int max5 = Math.max(min, Math.round(814.0f / ((1.0f / ((l87) arrayList.get(3)).g) + ((1.0f / l87Var13.g) + (1.0f / l87Var12.g)))));
+                                        int max5 = Math.max(min, Math.round(814.0f / ((1.0f / ((k87) arrayList.get(3)).g) + ((1.0f / k87Var13.g) + (1.0f / k87Var12.g)))));
                                         float f19 = M;
                                         float f20 = max5;
-                                        float min6 = Math.min(0.33f, Math.max(f19, f20 / l87Var12.g) / 814.0f);
-                                        float min7 = Math.min(0.33f, Math.max(f19, f20 / l87Var13.g) / 814.0f);
+                                        float min6 = Math.min(0.33f, Math.max(f19, f20 / k87Var12.g) / 814.0f);
+                                        float min7 = Math.min(0.33f, Math.max(f19, f20 / k87Var13.g) / 814.0f);
                                         float f21 = (1.0f - min6) - min7;
-                                        int round7 = Math.round(Math.min((l87Var11.g * 814.0f) + M3, 1000 - max5));
-                                        l87Var11.a(min6 + min7 + f21, 0, 0, 0, 2, round7, 13);
-                                        l87Var12.a(min6, 1, 1, 0, 0, max5, 6);
-                                        l87Var13.a(min7, 0, 1, 1, 1, max5, 2);
-                                        l87Var13.i = 1000;
-                                        l87Var14.a(f21, 0, 1, 2, 2, max5, 10);
-                                        l87Var14.i = 1000;
-                                        l87Var12.i = 1000 - round7;
-                                        l87Var13.j = round7;
-                                        l87Var14.j = round7;
-                                        l87Var11.m = new float[]{min6, min7, f21};
+                                        int round7 = Math.round(Math.min((k87Var11.g * 814.0f) + M3, 1000 - max5));
+                                        k87Var11.a(min6 + min7 + f21, 0, 0, 0, 2, round7, 13);
+                                        k87Var12.a(min6, 1, 1, 0, 0, max5, 6);
+                                        k87Var13.a(min7, 0, 1, 1, 1, max5, 2);
+                                        k87Var13.i = 1000;
+                                        k87Var14.a(f21, 0, 1, 2, 2, max5, 10);
+                                        k87Var14.i = 1000;
+                                        k87Var12.i = 1000 - round7;
+                                        k87Var13.j = round7;
+                                        k87Var14.j = round7;
+                                        k87Var11.m = new float[]{min6, min7, f21};
                                     }
                                 }
                                 for (int i39 = 0; i39 < size; i39++) {
-                                    l87 l87Var15 = (l87) arrayList.get(i39);
-                                    if ((l87Var15.l & 1) != 0) {
-                                        l87Var15.k = true;
+                                    k87 k87Var15 = (k87) arrayList.get(i39);
+                                    if ((k87Var15.l & 1) != 0) {
+                                        k87Var15.k = true;
                                     }
                                 }
                             }
@@ -787,42 +787,42 @@ public final class px extends lc9 {
                     }
                 }
                 yuVar.b.f();
-                vub.H(yuVar.a, xtb.d6, null);
+                uub.H(yuVar.a, wtb.d6, null);
                 yuVar.requestLayout();
                 break;
             case 18:
-                ((qu) pd9Var.a).setBlock((TL_iv.pageBlockChannel) pageBlock2);
+                ((qu) od9Var.a).setBlock((TL_iv.pageBlockChannel) pageBlock2);
                 break;
             case 19:
-                nu nuVar = (nu) pd9Var.a;
+                nu nuVar = (nu) od9Var.a;
                 TL_iv.pageBlockAudio pageblockaudio = (TL_iv.pageBlockAudio) pageBlock2;
                 z2 = i2 == 0;
-                sm5 sm5Var = nuVar.a;
+                rm5 rm5Var = nuVar.a;
                 nuVar.L = pageblockaudio;
-                t87 t87Var = (t87) nuVar.b.s.get(pageblockaudio);
-                nuVar.N = t87Var;
-                if (t87Var != null) {
-                    nuVar.M = t87Var.F0();
+                s87 s87Var = (s87) nuVar.b.s.get(pageblockaudio);
+                nuVar.N = s87Var;
+                if (s87Var != null) {
+                    nuVar.M = s87Var.F0();
                 }
                 nuVar.h = z2;
-                c4a c4aVar = nuVar.f;
-                int i40 = xtb.le;
-                ((o) sm5Var).getClass();
-                int w0 = xtb.w0(null, i40, false);
-                int w02 = xtb.w0(null, xtb.me, false);
-                int i41 = xtb.oe;
-                c4aVar.f(w0, w02, xtb.w0(null, i41, false), xtb.w0(null, i41, false), xtb.w0(null, xtb.ne, false));
+                b4a b4aVar = nuVar.f;
+                int i40 = wtb.le;
+                ((o) rm5Var).getClass();
+                int w0 = wtb.w0(null, i40, false);
+                int w02 = wtb.w0(null, wtb.me, false);
+                int i41 = wtb.oe;
+                b4aVar.f(w0, w02, wtb.w0(null, i41, false), wtb.w0(null, i41, false), wtb.w0(null, wtb.ne, false));
                 nuVar.a(false);
                 nuVar.requestLayout();
                 break;
             case 20:
-                ((iv) pd9Var.a).setBlock((TL_iv.pageBlockKicker) pageBlock2);
+                ((iv) od9Var.a).setBlock((TL_iv.pageBlockKicker) pageBlock2);
                 break;
             case 21:
-                ((mv) pd9Var.a).setBlock((jx) pageBlock2);
+                ((mv) od9Var.a).setBlock((jx) pageBlock2);
                 break;
             case 22:
-                kv kvVar = (kv) pd9Var.a;
+                kv kvVar = (kv) od9Var.a;
                 TL_iv.pageBlockMap pageblockmap = (TL_iv.pageBlockMap) pageBlock2;
                 z2 = i2 == 0;
                 kvVar.y = pageblockmap;
@@ -830,20 +830,20 @@ public final class px extends lc9 {
                 kvVar.requestLayout();
                 break;
             case 23:
-                uv uvVar = (uv) pd9Var.a;
+                uv uvVar = (uv) od9Var.a;
                 TLRPC.WebPage webPage = this.F;
                 uvVar.n = (lx) pageBlock2;
                 uvVar.r = webPage;
                 uvVar.requestLayout();
                 break;
             case 24:
-                ((av) pd9Var.a).setBlock((TL_iv.pageBlockDetails) pageBlock2);
+                ((av) od9Var.a).setBlock((TL_iv.pageBlockDetails) pageBlock2);
                 break;
             case 25:
-                ((gw) pd9Var.a).setBlock((TL_iv.pageBlockTable) pageBlock2);
+                ((gw) od9Var.a).setBlock((TL_iv.pageBlockTable) pageBlock2);
                 break;
             case 26:
-                ((vv) pd9Var.a).setBlock((TL_iv.pageBlockRelatedArticles) pageBlock2);
+                ((vv) od9Var.a).setBlock((TL_iv.pageBlockRelatedArticles) pageBlock2);
                 break;
             case 27:
                 break;
@@ -1184,7 +1184,7 @@ public final class px extends lc9 {
         }
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         int i;
         TLRPC.WebPage webPage = this.F;
@@ -1199,7 +1199,7 @@ public final class px extends lc9 {
         return this.J ? i + 1 : i;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         TL_iv.Page page;
         if (this.J) {
@@ -1216,50 +1216,50 @@ public final class px extends lc9 {
         return (webPage == null || (page = webPage.cached_page) == null || !page.web) ? 90 : 91;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void f() {
         M();
         super.f();
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void g(int i) {
         M();
         super.g(i);
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void j(int i, int i2) {
         M();
         super.j(i, i2);
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void m(int i, int i2) {
         M();
         super.m(i, i2);
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void n(int i, int i2, Object obj) {
         M();
         super.n(i, i2, obj);
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void p(int i, int i2) {
         M();
         super.p(i, i2);
     }
 
-    @Override // sc9
+    @Override // rc9
     public final void q(int i, int i2) {
         M();
         super.q(i, i2);
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
         if (this.J) {
             i--;
         }
@@ -1267,13 +1267,13 @@ public final class px extends lc9 {
         if (i2 >= 0) {
             ArrayList arrayList = this.d;
             if (i2 < arrayList.size()) {
-                H(pd9Var.f, pd9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
+                H(od9Var.f, od9Var, (TL_iv.PageBlock) arrayList.get(i2), i2, arrayList.size(), false);
             }
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         View view;
         View nvVar;
         View jwVar;
@@ -1399,13 +1399,13 @@ public final class px extends lc9 {
                     break;
                 default:
                     switch (i) {
-                        case es7.a1 /* 90 */:
+                        case ds7.a1 /* 90 */:
                             view = new yw(oVar, activity, false);
                             break;
-                        case es7.b1 /* 91 */:
+                        case ds7.b1 /* 91 */:
                             view = new yw(oVar, activity, true);
                             break;
-                        case es7.c1 /* 92 */:
+                        case ds7.c1 /* 92 */:
                             view = new lv(activity, oVar);
                             break;
                         default:
@@ -1422,16 +1422,16 @@ public final class px extends lc9 {
             h82Var.setImportantForAccessibility(2);
             view = h82Var;
         }
-        view.setLayoutParams(new bd9(-1, -2));
+        view.setLayoutParams(new ad9(-1, -2));
         view.setFocusable(true);
-        return new wb9(view);
+        return new vb9(view);
     }
 
-    @Override // sc9
-    public final void y(pd9 pd9Var) {
-        int i = pd9Var.f;
+    @Override // rc9
+    public final void y(od9 od9Var) {
+        int i = od9Var.f;
         if (i == 90 || i == 91) {
-            yw ywVar = (yw) pd9Var.a;
+            yw ywVar = (yw) od9Var.a;
             TL_iv.Page page = this.F.cached_page;
             int i2 = page != null ? page.views : 0;
             TextView textView = ywVar.b;
@@ -1444,17 +1444,17 @@ public final class px extends lc9 {
                 ywVar.c = true;
                 textView.setVisibility(0);
                 textView2.setGravity(21);
-                textView.setText(pf6.H(',', "Views", i2));
+                textView.setText(of6.H(',', "Views", i2));
             }
-            int i3 = xtb.M6;
-            int w0 = xtb.w0(null, i3, false);
-            int i4 = xtb.y6;
-            textView2.setTextColor(xtb.w0(null, i4, false));
-            textView.setTextColor(xtb.w0(null, i4, false));
+            int i3 = wtb.M6;
+            int w0 = wtb.w0(null, i3, false);
+            int i4 = wtb.y6;
+            textView2.setTextColor(wtb.w0(null, i4, false));
+            textView.setTextColor(wtb.w0(null, i4, false));
             textView2.setBackgroundColor(Color.argb(34, Color.red(w0), Color.green(w0), Color.blue(w0)));
-            vub.X(textView2, i4, null);
-            vub.X(textView, i4, null);
-            vub.i(textView2, vub.g(i3, 34), null);
+            uub.X(textView2, i4, null);
+            uub.X(textView, i4, null);
+            uub.i(textView2, uub.g(i3, 34), null);
         }
     }
 }

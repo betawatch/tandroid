@@ -1,43 +1,40 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import android.content.Context;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class tza {
-    public final wj a;
-    public final TLRPC.TL_payments_paymentFormStarGift b;
-    public final vj c;
+public final class tza extends FrameLayout {
+    public final int[] a;
+    public final /* synthetic */ uza b;
 
-    public tza(wj wjVar, TLRPC.TL_payments_paymentFormStarGift tL_payments_paymentFormStarGift) {
-        long j;
-        this.a = wjVar;
-        this.b = tL_payments_paymentFormStarGift;
-        c3b[][] c3bVarArr = c3b.S;
-        if (tL_payments_paymentFormStarGift != null) {
-            ArrayList<TLRPC.TL_labeledPrice> arrayList = tL_payments_paymentFormStarGift.invoice.prices;
-            int size = arrayList.size();
-            int i = 0;
-            j = 0;
-            while (i < size) {
-                TLRPC.TL_labeledPrice tL_labeledPrice = arrayList.get(i);
-                i++;
-                j += tL_labeledPrice.amount;
-            }
-        } else {
-            j = 0;
-        }
-        wj wjVar2 = wj.a;
-        if (wjVar == wjVar2) {
-            this.c = vj.h(j, wjVar2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public tza(uza uzaVar, Context context) {
+        super(context);
+        this.b = uzaVar;
+        this.a = new int[2];
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        FrameLayout frameLayout;
+        super.onLayout(z, i, i2, i3, i4);
+        uza uzaVar = this.b;
+        tl5 tl5Var = uzaVar.i;
+        if (tl5Var == null || tl5Var.d.getChildCount() < 2 || uzaVar.u == null || (frameLayout = uzaVar.n) == null) {
             return;
         }
-        wj wjVar3 = wj.b;
-        if (wjVar == wjVar3) {
-            this.c = vj.j(j, wjVar3);
-        } else {
-            this.c = vj.j(0L, wjVar2);
-        }
+        int[] iArr = this.a;
+        frameLayout.getLocationInWindow(iArr);
+        float translationX = iArr[0] - uzaVar.n.getTranslationX();
+        float translationY = iArr[1] - uzaVar.n.getTranslationY();
+        View childAt = tl5Var.d.getChildAt(1);
+        childAt.getLocationInWindow(iArr);
+        float translationX2 = iArr[0] - childAt.getTranslationX();
+        float translationY2 = iArr[1] - childAt.getTranslationY();
+        uzaVar.u.setTranslationY(((translationY2 - translationY) - r8.getMeasuredHeight()) - tl5Var.getMeasuredHeight());
+        uzaVar.u.p(0.0f, ((childAt.getMeasuredWidth() / 2.0f) + (translationX2 - translationX)) - ol.M(12.0f));
     }
 }

@@ -1,20 +1,51 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class ktd {
-    public static final ktd a;
-    public static final /* synthetic */ ktd[] b;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        ktd ktdVar = new ktd("DEFAULT", 0);
-        a = ktdVar;
-        b = new ktd[]{ktdVar, new ktd("SIGNED", 1), new ktd("FIXED", 2)};
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class ktd extends grd {
+    public final transient pid c;
+    public final transient Object[] d;
+    public final transient int e;
+
+    public ktd(pid pidVar, Object[] objArr, int i) {
+        this.c = pidVar;
+        this.d = objArr;
+        this.e = i;
     }
 
-    public static ktd[] values() {
-        return (ktd[]) b.clone();
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.c.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // xpd
+    public final int h(Object[] objArr) {
+        return k().h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final /* synthetic */ Iterator iterator() {
+        return k().listIterator(0);
+    }
+
+    @Override // grd
+    public final oqd n() {
+        return new dtd(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.e;
     }
 }

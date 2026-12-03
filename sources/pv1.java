@@ -8,9 +8,9 @@ import android.widget.TextView;
 import java.util.HashSet;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class pv1 extends TextView implements ptb {
+public final class pv1 extends TextView implements otb {
     public final eg0 a;
     public int b;
     public boolean c;
@@ -24,10 +24,10 @@ public final class pv1 extends TextView implements ptb {
         setLines(1);
         setMaxLines(1);
         setEllipsize(TextUtils.TruncateAt.END);
-        vub.X(this, xtb.Ji, bw1Var.getResourceProvider());
-        int themedColor = bw1Var.getThemedColor(xtb.Fi);
+        uub.X(this, wtb.Ji, bw1Var.getResourceProvider());
+        int themedColor = bw1Var.getThemedColor(wtb.Fi);
         this.b = themedColor;
-        eg0 e = otb.e(themedColor, 16.0f);
+        eg0 e = ntb.e(themedColor, 16.0f);
         this.a = e;
         setBackground(e);
         setTextSize(1, 14.0f);
@@ -41,28 +41,28 @@ public final class pv1 extends TextView implements ptb {
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(View.MeasureSpec.getSize(i), (int) (ol.q.x * 0.45f)), TLObject.FLAG_31), i2);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         try {
-            int themedColor = this.d.getThemedColor(xtb.Fi);
-            if (themedColor == this.b && this.c == xtb.I.o()) {
+            int themedColor = this.d.getThemedColor(wtb.Fi);
+            if (themedColor == this.b && this.c == wtb.I.o()) {
                 return;
             }
             Drawable background = getBackground();
             eg0 eg0Var = this.a;
             if (background == eg0Var) {
-                this.c = xtb.I.o();
-                xtb.F1(eg0Var, themedColor, false);
-                xtb.F1(eg0Var, otb.b(themedColor), true);
+                this.c = wtb.I.o();
+                wtb.F1(eg0Var, themedColor, false);
+                wtb.F1(eg0Var, ntb.b(themedColor), true);
                 this.b = themedColor;
                 invalidate();
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,48 +1,105 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
+import android.graphics.Canvas;
+import android.text.Layout;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class yq9 extends bec {
-    public static final /* synthetic */ int b = 0;
+public final class yq9 extends jk9 implements otb, xrb {
+    public final rtb n;
+    public final ml9 r;
+    public wq9 s;
+    public final ArrayList w;
+    public boolean x;
 
-    static {
-        bec.h(new yq9());
+    public yq9(Context context, rtb rtbVar) {
+        super(context);
+        this.w = new ArrayList();
+        this.n = rtbVar;
+        f(ol.M(16.0f), ol.M(1.0f), ol.M(16.0f), ol.M(8.0f));
+        ml9 ml9Var = new ml9(context, rtbVar);
+        this.r = ml9Var;
+        ml9Var.setPadding(ol.M(2.0f), ol.M(1.0f), ol.M(2.0f), ol.M(1.0f));
+        ml9Var.setAllowNewlines(false);
+        ml9Var.setInputType(147457);
+        ml9Var.setGravity(8388659);
+        ml9Var.setTextSize(1, Math.max(8, lka.R0 - 2));
+        ml9Var.setTypeface(ol.o1("fonts/rmedium.ttf"));
+        ml9Var.setTextColorKey(wtb.Fi);
+        ml9Var.setAccentHint(true);
+        ml9Var.setHint(of6.M0(2131754005, null));
+        ml9Var.setListener(new xt8(this, (byte) 10));
+        ml9Var.setDelegate(new ik9(this, (byte) 7));
+        addView(ml9Var, sye.e(-1, -2, 51));
+        updateColors();
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        TL_iv.RichText richText;
-        zq9 zq9Var = (zq9) view;
-        jl0 jl0Var = (jl0) cecVar.H;
-        xq9 xq9Var = (xq9) cecVar.I;
-        nl9 nl9Var = zq9Var.r;
-        zq9Var.a = jl0Var;
-        zq9Var.s = xq9Var;
-        zq9Var.f(ol.M(16.0f), ol.M(1.0f), ol.M(16.0f), ol.M(8.0f));
-        zq9Var.c(jl0Var);
-        if (xq9Var != null) {
-            richText = (TL_iv.RichText) ((fn9) xq9Var).a.u3.get(Long.valueOf(jl0Var.t));
-        } else {
-            richText = null;
+    @Override // otb
+    public final void addColorKeys(HashSet hashSet) {
+        hashSet.add(Integer.valueOf(wtb.Fi));
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        wq9 wq9Var = this.s;
+        yrb textSelectionHelper = wq9Var != null ? ((en9) wq9Var).a.getTextSelectionHelper() : null;
+        if (textSelectionHelper != null) {
+            ArrayList arrayList = this.w;
+            arrayList.clear();
+            k(arrayList);
+            for (int i = 0; i < arrayList.size(); i++) {
+                isb isbVar = (isb) arrayList.get(i);
+                canvas.save();
+                canvas.translate(isbVar.getX(), isbVar.getY());
+                textSelectionHelper.Y(canvas, this, i);
+                canvas.restore();
+            }
         }
-        if (String.valueOf(nl9Var.getText()).equals(wr9.l(richText))) {
+        super.dispatchDraw(canvas);
+    }
+
+    public final void g() {
+        jl0 jl0Var;
+        wq9 wq9Var = this.s;
+        if (wq9Var == null || (jl0Var = this.a) == null) {
             return;
         }
-        nl9Var.setTextSilently(sx3.m(wr9.r(richText, null, true), nl9Var.getPaint().getFontMetricsInt(), false, null, 0));
-        nl9Var.f();
+        long j = jl0Var.t;
+        TL_iv.RichText f = vr9.f(this.r.getText());
+        HashMap hashMap = ((en9) wq9Var).a.u3;
+        if (f == null || (f instanceof TL_iv.textEmpty)) {
+            hashMap.remove(Long.valueOf(j));
+        } else {
+            hashMap.put(Long.valueOf(j), f);
+        }
     }
 
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new zq9(context, stbVar);
+    public jl0 getRow() {
+        return this.a;
     }
 
-    @Override // bec
-    public final boolean f() {
-        return false;
+    @Override // xrb
+    public final void k(ArrayList arrayList) {
+        ml9 ml9Var = this.r;
+        Layout layout = ml9Var.getLayout();
+        if (layout == null) {
+            return;
+        }
+        arrayList.add(new vq9(layout, ml9Var.getPaddingLeft() + ml9Var.getLeft(), ml9Var.getPaddingTop() + ml9Var.getTop(), (byte) 0));
+    }
+
+    @Override // otb
+    public final void updateColors() {
+        ml9 ml9Var = this.r;
+        ml9Var.updateColors();
+        int i = wtb.Fi;
+        rtb rtbVar = this.n;
+        ml9Var.setTextColor(wtb.v0(i, rtbVar));
+        ml9Var.setHintTextColor(wtb.p1(0.5f, wtb.v0(i, rtbVar)));
     }
 }

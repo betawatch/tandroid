@@ -1,129 +1,77 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.view.MotionEvent;
-import android.view.TextureView;
-import org.telegram.messenger.ImageReceiver;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class y77 extends ld2 {
-    public final um0 Pd;
-    public final float[] Qd;
-    private final Path Rd;
-    public final Paint Sd;
-    public final Rect Td;
-    public final RectF Ud;
-    public final /* synthetic */ z77 Vd;
+public final class y77 extends kc9 {
+    public final /* synthetic */ Context c;
+    public final /* synthetic */ qm0 d;
+    public final /* synthetic */ l10 e;
+    public final /* synthetic */ boolean f;
+    public final /* synthetic */ s18 h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y77(z77 z77Var, Context context, int i, b87 b87Var) {
-        super(context, i, false, null, b87Var);
-        this.Vd = z77Var;
-        this.Pd = new um0(z77Var.d, this, 10, false);
-        this.Qd = new float[8];
-        this.Rd = new Path();
-        Paint paint = new Paint();
-        this.Sd = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
-        this.Td = new Rect();
-        this.Ud = new RectF();
+    public y77(s18 s18Var, Context context, qm0 qm0Var, l10 l10Var, boolean z) {
+        this.h = s18Var;
+        this.c = context;
+        this.d = qm0Var;
+        this.e = l10Var;
+        this.f = z;
     }
 
-    @Override // ld2
-    public final Paint c2(String str) {
-        if ("paintChatActionBackground".equals(str)) {
-            this.Vd.h.x0 = true;
-            Paint c = this.Pd.c(1.0f);
-            if (c != null) {
-                return c;
-            }
-        }
-        return super.c2(str);
-    }
-
-    @Override // ld2
-    public final boolean l1(Canvas canvas) {
-        l10 l10Var;
-        float[] fArr;
-        ImageReceiver photoImage = getPhotoImage();
-        z77 z77Var = this.Vd;
-        t18 t18Var = z77Var.h;
-        if (!z77Var.f || photoImage == null || (((l10Var = z77Var.e) == null || !l10Var.g || !l10Var.d || !t18Var.z0) && !t18Var.w0 && (t18Var.y0 == null || !t18Var.O0.C0))) {
-            return super.l1(canvas);
-        }
-        int i = 0;
-        while (true) {
-            int[] iArr = photoImage.X0;
-            int length = iArr.length;
-            fArr = this.Qd;
-            if (i >= length) {
-                break;
-            }
-            int i2 = i << 1;
-            float f = iArr[i];
-            fArr[i2] = f;
-            fArr[i2 + 1] = f;
-            i++;
-        }
-        RectF rectF = ol.P;
-        rectF.set(photoImage.L0, photoImage.M0, photoImage.w(), photoImage.x());
-        this.Rd.rewind();
-        this.Rd.addRoundRect(rectF, fArr, Path.Direction.CW);
-        TextureView textureView = t18Var.y0;
-        if (textureView == null || !t18Var.O0.C0) {
-            canvas.drawPath(this.Rd, this.Sd);
-            return true;
-        }
-        Bitmap bitmap = textureView.getBitmap();
-        if (bitmap == null) {
-            return super.l1(canvas);
-        }
-        canvas.save();
-        canvas.clipPath(this.Rd);
-        canvas.translate(-getX(), -getY());
-        float max = Math.max(photoImage.N0 / t18Var.A0, photoImage.O0 / t18Var.B0);
-        canvas.translate(photoImage.r() - ((t18Var.A0 * max) / 2.0f), photoImage.s() - ((t18Var.B0 * max) / 2.0f));
-        canvas.scale((t18Var.A0 / t18Var.y0.getWidth()) * max, (t18Var.B0 / t18Var.y0.getHeight()) * max);
-        int width = bitmap.getWidth();
-        int height = bitmap.getHeight();
-        Rect rect = this.Td;
-        rect.set(0, 0, width, height);
-        float width2 = t18Var.y0.getWidth();
-        float height2 = t18Var.y0.getHeight();
-        RectF rectF2 = this.Ud;
-        rectF2.set(0.0f, 0.0f, width2, height2);
-        canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
-        canvas.restore();
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
         return true;
     }
 
-    @Override // ld2, android.view.View
-    public final void onDraw(Canvas canvas) {
-        Canvas canvas2;
-        z77 z77Var = this.Vd;
-        l10 l10Var = z77Var.e;
-        if ((l10Var != null && l10Var.g && l10Var.d) || z77Var.h.w0) {
-            canvas2 = canvas;
-            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), es7.d4, 31);
-        } else {
-            canvas2 = canvas;
-            canvas2.save();
-        }
-        d1(canvas2);
-        canvas2.restore();
+    @Override // rc9
+    public final int b() {
+        return this.h.u0.size();
     }
 
-    @Override // ld2, android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        return false;
+    @Override // rc9
+    public final int d(int i) {
+        return ((s87) this.h.u0.get((r1.size() - 1) - i)).U;
+    }
+
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
+        boolean z;
+        k87 d;
+        s18 s18Var = this.h;
+        ArrayList arrayList = s18Var.u0;
+        s87 s87Var = (s87) arrayList.get((arrayList.size() - 1) - i);
+        View view = od9Var.a;
+        if (!(view instanceof ld2)) {
+            if (view instanceof em1) {
+                ((em1) view).setMessageObject(s87Var);
+                return;
+            }
+            return;
+        }
+        ld2 ld2Var = (ld2) view;
+        n87 n87Var = s18Var.v0;
+        if (n87Var == null || (d = n87Var.d(s87Var)) == null) {
+            z = false;
+        } else {
+            z = d.c != 0;
+        }
+        n87 n87Var2 = s18Var.v0;
+        ld2Var.z3(s87Var, n87Var2, n87Var2 != null, z, false, false);
+    }
+
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
+        a87 a87Var = this.h.F0;
+        Context context = this.c;
+        if (i == 1) {
+            return new vb9(new w77(this, context, a87Var));
+        }
+        x77 x77Var = new x77(this, context, xgc.t0, a87Var);
+        x77Var.i6 = true;
+        return new vb9(x77Var);
     }
 }

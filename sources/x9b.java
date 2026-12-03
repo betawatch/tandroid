@@ -1,274 +1,87 @@
 // default package
 
 import android.content.Context;
-import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
-import org.telegram.ui.LaunchActivity;
-import org.telegram.ui.PremiumPreviewFragment;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class x9b implements View.OnClickListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ nab b;
+public final /* synthetic */ class x9b implements m7, mj7 {
+    public final /* synthetic */ mab a;
 
-    public /* synthetic */ x9b(nab nabVar, byte b) {
-        this.a = b;
-        this.b = nabVar;
+    public /* synthetic */ x9b(mab mabVar) {
+        this.a = mabVar;
     }
 
-    @Override // android.view.View.OnClickListener
-    public final void onClick(View view) {
-        TLRPC.StickerSet stickerSet;
-        bra braVar;
-        byte b = this.a;
-        byte b2 = 7;
-        byte b3 = 6;
-        byte b4 = 4;
-        nab nabVar = this.b;
-        switch (b) {
-            case 0:
-                nabVar.dismiss();
-                break;
-            case 1:
-                hw6 d0 = hw6.d0(nabVar.a);
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet = nabVar.I1;
-                boolean z = tL_messages_stickerSet == null || !d0.D0(tL_messages_stickerSet.set.id, true);
-                TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = nabVar.I1;
-                if (tL_messages_stickerSet2 != null && (stickerSet = tL_messages_stickerSet2.set) != null && stickerSet.creator && nabVar.o1 == null) {
-                    nabVar.n1.e(3, R.drawable.tabs_reorder, pf6.M0(2131744494, null));
-                    nabVar.n1.e(4, R.drawable.msg_edit, pf6.M0(2131751221, null));
-                    if (z) {
-                        nabVar.o1 = nabVar.n1.e(5, R.drawable.msg_delete, pf6.M0(2131751555, null));
-                    } else {
-                        ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, nabVar.H0, nabVar.getContext());
-                        actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, pf6.M0(2131753741, null), false, nabVar.H0).setOnClickListener(new x9b(nabVar, b4));
-                        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, pf6.M0(2131744504, null), false, nabVar.H0);
-                        int i = xtb.q7;
-                        nabVar.Q(i);
-                        c.c(i, i);
-                        c.h(0.1f, i);
-                        r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, 0, pf6.M0(2131744497, null), false, nabVar.H0).setOnClickListener(new x9b(nabVar, (byte) 5));
-                        c.setOnClickListener(new x9b(nabVar, b3));
-                        nabVar.o1 = nabVar.n1.i(R.drawable.msg_delete, null, pf6.M0(2131751555, null), actionBarPopupWindow$ActionBarPopupWindowLayout);
-                    }
-                    nabVar.n1.a(-1);
-                    o77 o77Var = new o77(nabVar.a, 4, nabVar.H0, nabVar.getContext(), new ArrayList());
-                    o77Var.setOnClickListener(new x9b(nabVar, b2));
-                    o77Var.setTag(R.id.fit_width_tag, 1);
-                    r7 r7Var = nabVar.n1;
-                    r7Var.q();
-                    r7Var.b.a(o77Var, new LinearLayout.LayoutParams(-1, -2));
-                    int v0 = xtb.v0(xtb.q7, nabVar.H0);
-                    nabVar.o1.d(v0, v0);
-                    nabVar.o1.setSelectorColor(xtb.p1(0.1f, v0));
-                    if (nabVar.o1.getRightIcon() != null) {
-                        nabVar.o1.getRightIcon().setColorFilter(v0);
-                    }
+    @Override // mj7
+    public final void a(String str) {
+        mab mabVar = this.a;
+        new xs5(mabVar.getContext(), mabVar.e2, null, mabVar.H0).show();
+    }
+
+    @Override // m7
+    public final void k(int i) {
+        String str;
+        mab mabVar = this.a;
+        e eVar = mabVar.B1;
+        TLRPC.TL_messages_stickerSet tL_messages_stickerSet = mabVar.I1;
+        if (tL_messages_stickerSet != null) {
+            TLRPC.StickerSet stickerSet = tL_messages_stickerSet.set;
+            if (stickerSet == null || !stickerSet.emojis) {
+                str = "https://" + yg7.s1(mabVar.a).N2 + "/addstickers/" + mabVar.I1.set.short_name;
+            } else {
+                str = "https://" + yg7.s1(mabVar.a).N2 + "/addemoji/" + mabVar.I1.set.short_name;
+            }
+            String str2 = str;
+            if (i == 1) {
+                Context context = mabVar.D1;
+                if (context == null && eVar != null) {
+                    context = eVar.getParentActivity();
                 }
-                if (nabVar.n1.getPopupLayout() != null) {
-                    nabVar.n1.getPopupLayout().requestLayout();
+                if (context == null) {
+                    context = mabVar.getContext();
                 }
-                nabVar.n1.U(null, null);
-                break;
-            case 2:
-                nabVar.D0();
-                break;
-            case 3:
-                if (nabVar.O1 != null) {
-                    nabVar.H0(nabVar.K1);
-                    nabVar.D0();
-                    nabVar.K1 = null;
-                    break;
+                aab aabVar = new aab(mabVar, context, str2, str2, mabVar.H0);
+                if (eVar == null) {
+                    aabVar.show();
+                    return;
+                }
+                eVar.showDialog(aabVar);
+                if (eVar instanceof bw1) {
+                    boolean X7 = ((bw1) eVar).X7();
+                    aabVar.g0 = X7;
+                    aabVar.h = X7;
+                    return;
+                }
+                return;
+            }
+            byte b = 0;
+            byte b2 = 2;
+            if (i == 2) {
+                try {
+                    ol.g(str2);
+                    new b41((FrameLayout) mabVar.b, mabVar.H0).k(false).j();
+                    return;
+                } catch (Exception e) {
+                    ue4.g(e, true);
+                    return;
+                }
+            }
+            if (i == 3) {
+                if (mabVar.H1) {
+                    mabVar.A0();
+                    return;
                 } else {
-                    nabVar.R1.e(nabVar.J1, null, nabVar.I1, null, nabVar.Y1, true, 0, 0);
-                    nabVar.dismiss();
-                    break;
+                    mabVar.C0();
+                    return;
                 }
-            case 4:
-                nabVar.n1.getPopupLayout().getSwipeBack().b(true);
-                break;
-            case 5:
-                nabVar.n1.p();
-                nabVar.dismiss();
-                hw6.d0(nabVar.a).i2(nabVar.getContext(), nabVar.I1, 1, nabVar.B1, true, true);
-                break;
-            case 6:
-                nabVar.n1.p();
-                sab.b(nabVar.I1.set, nabVar.H0, nabVar.getContext(), new z9b(nabVar, b4));
-                break;
-            case 7:
-                nabVar.n1.p();
-                nabVar.dismiss();
-                ol.e3(new z9b(nabVar, (byte) 3), 200L);
-                break;
-            case 8:
-                e eVar = nabVar.B1;
-                if (eVar != null) {
-                    new dq8(eVar, 11, false).show();
-                    break;
-                } else if (nabVar.getContext() instanceof LaunchActivity) {
-                    ((LaunchActivity) nabVar.getContext()).t0(new PremiumPreviewFragment(0, null));
-                    break;
-                }
-                break;
-            case 9:
-                ch5 ch5Var = nabVar.T1;
-                hh5 hh5Var = ch5Var.c;
-                v86 v86Var = hh5Var.h;
-                boolean z2 = hh5Var.O;
-                int K0 = v86Var.K0();
-                wb9 wb9Var = (wb9) hh5Var.d.L(K0);
-                int top = wb9Var != null ? wb9Var.a.getTop() : Integer.MAX_VALUE;
-                int i2 = hh5Var.n;
-                if (ch5Var.a) {
-                    hh5Var.r = null;
-                    hh5Var.s = true;
-                } else {
-                    hh5Var.r = ch5Var.b;
-                    hh5Var.s = false;
-                }
-                if (z2) {
-                    ol.e3(new rc5(ch5Var, (byte) 8), 350L);
-                }
-                hh5Var.m0();
-                hh5Var.k0(hh5Var.r, true);
-                if (i2 != -1) {
-                    if (!hh5Var.N) {
-                        for (int i3 = 0; i3 < hh5Var.d.getChildCount(); i3++) {
-                            View childAt = hh5Var.d.getChildAt(i3);
-                            if (hh5Var.d.U(childAt).b() == hh5Var.F + i2) {
-                                ((k9b) childAt).b(false, true);
-                            }
-                        }
-                    }
-                    hh5Var.e.g(i2);
-                }
-                if (hh5Var.n != -1) {
-                    if (!hh5Var.N) {
-                        for (int i4 = 0; i4 < hh5Var.d.getChildCount(); i4++) {
-                            View childAt2 = hh5Var.d.getChildAt(i4);
-                            if (hh5Var.d.U(childAt2).b() == hh5Var.F + hh5Var.n) {
-                                ((k9b) childAt2).b(true, true);
-                            }
-                        }
-                    }
-                    hh5Var.e.g(hh5Var.n);
-                }
-                if (top != Integer.MAX_VALUE && !z2) {
-                    hh5Var.h.g1(K0 + 1, top);
-                }
-                if (hh5Var.N) {
-                    hh5Var.M.P("", false);
-                    braVar = ((e) hh5Var).simpleActionBar;
-                    braVar.w(true);
-                }
-                nabVar.dismiss();
-                break;
-            case 10:
-                nabVar.dismiss();
-                lab labVar = nabVar.S1;
-                if (labVar != null) {
-                    labVar.a();
-                }
-                if (nabVar.L1 != null) {
-                    Runnable runnable = (Runnable) hw6.d0(nabVar.a).U.f(nabVar.L1.id);
-                    if (runnable != null) {
-                        runnable.run();
-                        break;
-                    } else {
-                        TLRPC.TL_messages_installStickerSet tL_messages_installStickerSet = new TLRPC.TL_messages_installStickerSet();
-                        tL_messages_installStickerSet.stickerset = nabVar.L1;
-                        ConnectionsManager.getInstance(nabVar.a).sendRequest(tL_messages_installStickerSet, new iv9(nabVar, b2));
-                        break;
-                    }
-                }
-                break;
-            case 11:
-                if (nabVar.H1) {
-                    nabVar.A0();
-                    break;
-                } else {
-                    nabVar.C0();
-                    break;
-                }
-            case 12:
-                nabVar.dismiss();
-                hw6.d0(nabVar.a).i2(nabVar.getContext(), nabVar.I1, 1, nabVar.B1, true, nabVar.Z1);
-                break;
-            case 13:
-                nabVar.dismiss();
-                hw6.d0(nabVar.a).i2(nabVar.getContext(), nabVar.I1, 0, nabVar.B1, true, nabVar.Z1);
-                break;
-            default:
-                nab nabVar2 = this.b;
-                Context context = nabVar2.getContext();
-                int[] iArr = {0};
-                FrameLayout frameLayout = new FrameLayout(context);
-                AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(context);
-                String M0 = pf6.M0(2131748985, null);
-                pd pdVar = alertDialog$Builder.a;
-                pdVar.S = M0;
-                alertDialog$Builder.j(pf6.M0(2131747968, null), new dx9((byte) 26));
-                LinearLayout linearLayout = new LinearLayout(context);
-                linearLayout.setOrientation(1);
-                alertDialog$Builder.n(linearLayout);
-                linearLayout.addView(frameLayout, tye.t(-1, 36, 51, 24, 6, 24, 0));
-                TextView textView = new TextView(context);
-                TextView textView2 = new TextView(context);
-                textView2.setTextSize(1, 16.0f);
-                vub.X(textView2, xtb.t5, nabVar2.H0);
-                textView2.setMaxLines(1);
-                textView2.setLines(1);
-                textView2.setText("t.me/addstickers/");
-                textView2.setInputType(16385);
-                textView2.setGravity(51);
-                textView2.setSingleLine(true);
-                textView2.setVisibility(4);
-                textView2.setImeOptions(6);
-                textView2.setPadding(0, ol.M(4.0f), 0, 0);
-                frameLayout.addView(textView2, tye.e(-2, 36, 51));
-                EditTextBoldCursor editTextBoldCursor = new EditTextBoldCursor(context);
-                editTextBoldCursor.setBackground(null);
-                vub.F(editTextBoldCursor, xtb.u5, xtb.v5, xtb.q7, null);
-                editTextBoldCursor.setTextSize(1, 16.0f);
-                vub.X(editTextBoldCursor, xtb.j5, nabVar2.H0);
-                editTextBoldCursor.setMaxLines(1);
-                editTextBoldCursor.setLines(1);
-                editTextBoldCursor.setInputType(16385);
-                editTextBoldCursor.setGravity(51);
-                editTextBoldCursor.setSingleLine(true);
-                editTextBoldCursor.setImeOptions(5);
-                vub.l(editTextBoldCursor, 30, xtb.G6, nabVar2.H0);
-                editTextBoldCursor.setCursorSize(ol.M(20.0f));
-                editTextBoldCursor.setCursorWidth(1.5f);
-                editTextBoldCursor.setPadding(0, ol.M(4.0f), 0, 0);
-                editTextBoldCursor.addTextChangedListener(new d58(nabVar2, iArr, textView, editTextBoldCursor));
-                frameLayout.addView(editTextBoldCursor, tye.e(-1, 36, 51));
-                editTextBoldCursor.setOnEditorActionListener(new xg4(alertDialog$Builder, (byte) 3));
-                editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                alertDialog$Builder.g(pf6.M0(2131752562, null), new wg4(editTextBoldCursor, (byte) 5));
-                textView.setText(ol.T2(pf6.M0(2131748984, null)));
-                textView.setTextSize(1, 14.0f);
-                textView.setPadding(ol.M(23.0f), ol.M(12.0f), ol.M(23.0f), ol.M(6.0f));
-                vub.X(textView, xtb.q5, nabVar2.H0);
-                linearLayout.addView(textView, tye.o(-1, -2));
-                pdVar.setOnShowListener(new yg4(editTextBoldCursor, (byte) 3));
-                pdVar.show();
-                editTextBoldCursor.requestFocus();
-                pdVar.c(-1).setOnClickListener(new eg(nabVar2, iArr, editTextBoldCursor, textView, textView2, alertDialog$Builder, (byte) 4));
-                break;
+            }
+            if (i == 4) {
+                rab.c(mabVar.I1.set, mabVar.H0, mabVar.getContext(), new z9b(mabVar, b));
+            } else if (i == 5) {
+                rab.b(mabVar.I1.set, mabVar.H0, mabVar.getContext(), new y9b(mabVar, b2));
+            }
         }
     }
 }

@@ -1,51 +1,30 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hd8 extends eo {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ kd8 c;
+public final class hd8 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ jd8 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hd8(kd8 kd8Var, byte b) {
-        super("thumbAnimationProgress", (byte) 0);
-        this.b = b;
-        switch (b) {
-            case 1:
-                this.c = kd8Var;
-                super("thumbImageVisibleProgress", (byte) 0);
-                break;
-            default:
-                this.c = kd8Var;
-                break;
-        }
+    public /* synthetic */ hd8(jd8 jd8Var, byte b) {
+        this.a = b;
+        this.b = jd8Var;
     }
 
-    @Override // eo
-    public final void b(Object obj, float f) {
-        byte b = this.b;
-        kd8 kd8Var = this.c;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        jd8 jd8Var = this.b;
         switch (b) {
             case 0:
-                kd8Var.r = f;
-                ((kd8) obj).invalidate();
+                jd8Var.s = null;
                 break;
             default:
-                kd8Var.n = f;
-                ((kd8) obj).invalidate();
+                jd8Var.w = null;
                 break;
-        }
-    }
-
-    @Override // android.util.Property
-    public final Object get(Object obj) {
-        byte b = this.b;
-        kd8 kd8Var = this.c;
-        switch (b) {
-            case 0:
-                return Float.valueOf(kd8Var.r);
-            default:
-                return Float.valueOf(kd8Var.n);
         }
     }
 }

@@ -4,7 +4,7 @@ import android.graphics.drawable.Drawable;
 import android.widget.FrameLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class i53 implements r53 {
     public final /* synthetic */ byte a;
@@ -29,11 +29,11 @@ public final class i53 implements r53 {
                 p53Var.e.invalidate();
                 return p53Var.h.j();
             default:
-                jd8 jd8Var = ((kd8) frameLayout).a;
-                if (jd8Var == null) {
+                id8 id8Var = ((jd8) frameLayout).a;
+                if (id8Var == null) {
                     return false;
                 }
-                PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                PhotoViewer photoViewer = ((uf8) id8Var).a;
                 Drawable[] drawableArr = PhotoViewer.e9;
                 return photoViewer.K();
         }
@@ -51,7 +51,7 @@ public final class i53 implements r53 {
                 ((p53) frameLayout).h.o();
                 break;
             default:
-                ((kd8) frameLayout).b.o();
+                ((jd8) frameLayout).b.o();
                 break;
         }
     }
@@ -68,7 +68,7 @@ public final class i53 implements r53 {
                 ((p53) frameLayout).h.a.g(1, true);
                 break;
             default:
-                ((kd8) frameLayout).b.a.g(1, true);
+                ((jd8) frameLayout).b.a.g(1, true);
                 break;
         }
     }
@@ -93,11 +93,11 @@ public final class i53 implements r53 {
                 p53Var.e.invalidate();
                 return m2;
             default:
-                jd8 jd8Var = ((kd8) frameLayout).a;
-                if (jd8Var == null) {
+                id8 id8Var = ((jd8) frameLayout).a;
+                if (id8Var == null) {
                     return false;
                 }
-                PhotoViewer photoViewer = ((vf8) jd8Var).a;
+                PhotoViewer photoViewer = ((uf8) id8Var).a;
                 Drawable[] drawableArr = PhotoViewer.e9;
                 return photoViewer.L(-90.0f, false, null);
         }
@@ -115,7 +115,7 @@ public final class i53 implements r53 {
                 ((p53) frameLayout).h.k();
                 break;
             default:
-                ((kd8) frameLayout).b.k();
+                ((jd8) frameLayout).b.k();
                 break;
         }
     }
@@ -132,11 +132,11 @@ public final class i53 implements r53 {
                 ((p53) frameLayout).h.setRotation(f);
                 break;
             default:
-                kd8 kd8Var = (kd8) frameLayout;
-                kd8Var.b.setRotation(f);
-                jd8 jd8Var = kd8Var.a;
-                if (jd8Var != null) {
-                    ((vf8) jd8Var).b(false);
+                jd8 jd8Var = (jd8) frameLayout;
+                jd8Var.b.setRotation(f);
+                id8 id8Var = jd8Var.a;
+                if (id8Var != null) {
+                    ((uf8) id8Var).b(false);
                     break;
                 }
                 break;

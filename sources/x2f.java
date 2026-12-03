@@ -1,12 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class x2f {
-    public static void a(Object obj, String str) {
+public final class x2f implements wv7 {
+    public static final x2f a = new x2f();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
         if (obj != null) {
-            return;
+            throw new ClassCastException();
         }
-        h7d.j(str);
+        throw null;
     }
 }

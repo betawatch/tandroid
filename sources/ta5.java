@@ -1,30 +1,24 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.RectF;
-import android.widget.TextView;
+import org.telegram.ui.Components.UndoView;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ta5 extends TextView {
-    public final RectF a;
-    public final /* synthetic */ ed5 b;
+public final class ta5 extends UndoView {
+    public final /* synthetic */ dd5 k0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ta5(ed5 ed5Var, Context context) {
-        super(context);
-        this.b = ed5Var;
-        this.a = new RectF();
+    public ta5(dd5 dd5Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.k0 = dd5Var;
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        float width = getWidth();
-        float height = getHeight();
-        RectF rectF = this.a;
-        rectF.set(0.0f, 0.0f, width, height);
-        canvas.drawRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), this.b.V2);
-        super.onDraw(canvas);
+    @Override // org.telegram.ui.Components.UndoView
+    public final void k(long j, int i, Object obj, Object obj2, Runnable runnable, Runnable runnable2) {
+        if (this.k0.p2 != null) {
+            return;
+        }
+        super.k(j, i, obj, obj2, runnable, runnable2);
     }
 }

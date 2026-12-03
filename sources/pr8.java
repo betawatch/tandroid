@@ -1,146 +1,115 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.app.Activity;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffColorFilter;
+import android.text.SpannableString;
+import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.LinearInterpolator;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import android.widget.ImageView;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class pr8 extends FrameLayout {
-    public View a;
-    public ArrayList b;
-    public or8 c;
-    public String d;
-    public boolean e;
-    public qic f;
+    public final int a;
+    public int b;
+    public final a91 c;
+    public final FrameLayout d;
+    public final adb e;
+    public boolean f;
     public boolean h;
-    public float n;
-    public boolean r;
-    public ValueAnimator s;
 
-    public final void a(int i, int i2, String str) {
-        nr8 nr8Var = new nr8(this, getContext(), i, i2);
-        nr8Var.setContentDescription(str);
-        this.b.add(nr8Var);
-        addView(nr8Var);
+    public pr8(Activity activity, int i, w73 w73Var) {
+        super(activity);
+        this.b = 1;
+        this.f = false;
+        this.h = false;
+        this.a = i;
+        TLRPC.User f = xgc.h(i).f();
+        a91 a91Var = new a91(this, getContext());
+        this.c = a91Var;
+        kb8 kb8Var = new kb8(getContext(), null);
+        jc0 jc0Var = kb8Var.a;
+        jc0Var.getAvatarDrawable().q(f);
+        jc0Var.g(f, jc0Var.getAvatarDrawable());
+        String r = lhc.r(f);
+        cg0 cg0Var = kb8Var.b;
+        cg0Var.l(sx3.m(r, cg0Var.getPaint().getFontMetricsInt(), false, null, 0), false);
+        kb8Var.b(of6.M0(2131745712, null), false);
+        a91Var.addView(kb8Var, sye.d(-1, -2.0f, 55, 0.0f, 17.0f, 0.0f, 0.0f));
+        ImageView imageView = new ImageView(activity);
+        imageView.setImageDrawable(getContext().getResources().getDrawable(R.drawable.ic_close_white).mutate());
+        imageView.setPadding(ol.M(8.0f), ol.M(8.0f), ol.M(8.0f), ol.M(8.0f));
+        a91Var.addView(imageView, sye.d(40, 40.0f, 53, 12.0f, 15.0f, 12.0f, 0.0f));
+        addView(a91Var, sye.c(-2.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(getContext());
+        this.d = frameLayout;
+        adb adbVar = new adb(getContext(), w73Var);
+        this.e = adbVar;
+        adbVar.s0 = true;
+        adbVar.setTranslationY(ol.M(8.0f));
+        frameLayout.addView(adbVar, sye.d(-1, -1.0f, 87, 0.0f, 0.0f, 0.0f, 64.0f));
+        ImageView imageView2 = new ImageView(activity);
+        imageView2.setImageResource(R.drawable.msg_share);
+        PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
+        imageView2.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout.addView(imageView2, sye.d(28, 28.0f, 85, 0.0f, 0.0f, 12.0f, 16.0f));
+        FrameLayout frameLayout2 = new FrameLayout(activity);
+        frameLayout2.setBackground(wtb.b0(ol.M(22.0f), lo2.o(-16777216, ds7.F1)));
+        TextView textView = new TextView(activity);
+        textView.setTextSize(1, 18.0f);
+        textView.setTextColor(1694498815);
+        textView.setText(of6.M0(2131745969, null));
+        frameLayout2.addView(textView, sye.d(-2, -2.0f, 19, 24.0f, 0.0f, 24.0f, 0.0f));
+        ImageView imageView3 = new ImageView(activity);
+        imageView3.setImageResource(R.drawable.input_attach);
+        imageView3.setColorFilter(new PorterDuffColorFilter(-1, mode));
+        frameLayout2.addView(imageView3, sye.d(28, 28.0f, 21, 0.0f, 0.0f, 9.0f, 0.0f));
+        frameLayout.addView(frameLayout2, sye.d(-1, 44.0f, 87, 9.0f, 8.0f, 55.0f, 8.0f));
+        addView(frameLayout, sye.c(-1.0f, -1));
+        a91Var.setAlpha(0.0f);
+        frameLayout.setAlpha(0.0f);
+        setImportantForAccessibility(4);
     }
 
-    public final void b(boolean z, boolean z2) {
-        if (this.r == z) {
-            return;
-        }
-        ValueAnimator valueAnimator = this.s;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-        }
-        this.r = z;
-        if (!z2) {
-            this.n = z ? 1.0f : 0.0f;
-            e();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.n, z ? 1.0f : 0.0f);
-        this.s = ofFloat;
-        ofFloat.addUpdateListener(new mt7(this, (byte) 16));
-        boolean z3 = this.r;
-        ValueAnimator valueAnimator2 = this.s;
-        if (z3) {
-            valueAnimator2.setDuration(450L);
-            this.s.setInterpolator(new LinearInterpolator());
+    public final void a(boolean z, boolean z2, FrameLayout frameLayout) {
+        View view;
+        if (z) {
+            if (this.f == z2) {
+                return;
+            }
+            this.f = z2;
+            view = this.c;
         } else {
-            valueAnimator2.setDuration(350L);
-            this.s.setInterpolator(j63.h);
+            if (this.h == z2) {
+                return;
+            }
+            this.h = z2;
+            view = this.d;
         }
-        this.s.start();
+        view.clearAnimation();
+        view.animate().alpha(z2 ? z ? 0.5f : 0.2f : 0.0f).start();
+        if (frameLayout != null) {
+            frameLayout.clearAnimation();
+            frameLayout.animate().alpha(z2 ? 0.0f : 1.0f).start();
+        }
     }
 
-    public final boolean c() {
-        ArrayList arrayList = this.b;
-        int i = 0;
-        while (true) {
-            if (i >= arrayList.size()) {
-                break;
-            }
-            nr8 nr8Var = (nr8) arrayList.get(i);
-            if (nr8Var.a != 4) {
-                i++;
-            } else if (nr8Var.getVisibility() == 0) {
-                return true;
-            }
-        }
+    public final void b(CharSequence charSequence) {
+        this.e.b0.b(om.cloneSpans(new SpannableString(charSequence)), null, null, false, false);
+    }
+
+    @Override // android.view.ViewGroup
+    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         return false;
     }
 
-    public final void d(int i, boolean z) {
-        ArrayList arrayList = this.b;
-        for (int i2 = 0; i2 < arrayList.size(); i2++) {
-            nr8 nr8Var = (nr8) arrayList.get(i2);
-            if (nr8Var.a == i) {
-                nr8Var.setVisibility(z ? 0 : 8);
-            }
-        }
-    }
-
-    public final void e() {
-        View view = this.a;
-        view.setAlpha(this.n);
-        view.setTranslationY((1.0f - this.n) * ol.M(16.0f));
-        for (int i = 1; i < getChildCount(); i++) {
-            View childAt = getChildAt(i);
-            float f = this.n;
-            if (this.r) {
-                f = j63.h.getInterpolation(ol.s(f, i - 1, getChildCount() - 1, 3.0f));
-            }
-            childAt.setAlpha(f);
-            childAt.setTranslationY((1.0f - f) * ol.M(24.0f));
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        ArrayList arrayList = this.b;
-        int i5 = i3 - i;
-        int i6 = i4 - i2;
-        this.a.layout(0, 0, i5, i6);
-        or8 or8Var = this.c;
-        or8Var.layout(i5 - or8Var.getMeasuredWidth(), (i6 - this.c.getMeasuredHeight()) / 2, i5, (this.c.getMeasuredHeight() + i6) / 2);
-        int M = (i5 - ol.M(32.33f)) - this.c.getMeasuredWidth();
-        int i7 = 0;
-        for (int i8 = 0; i8 < arrayList.size(); i8++) {
-            if (((nr8) arrayList.get(i8)).getVisibility() == 0) {
-                i7++;
-            }
-        }
-        int min = Math.min(ol.M(c() ? 20.0f : 30.0f), i7 < 2 ? 0 : (M - (ol.M(40.0f) * i7)) / (i7 - 1));
-        int D = op8.D(40.0f, i6, 2);
-        int M2 = (ol.M(40.0f) + i6) / 2;
-        int M3 = ol.M(12.33f) + (!c() ? ((M - (ol.M(40.0f) * i7)) - ((i7 - 1) * min)) / 2 : 0);
-        for (int i9 = 0; i9 < arrayList.size(); i9++) {
-            if (((nr8) arrayList.get(i9)).getVisibility() == 0) {
-                ((nr8) arrayList.get(i9)).layout(M3, D, ol.M(40.0f) + M3, M2);
-                M3 = dn9.w(40.0f, min, M3);
-            }
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(52.0f), TLObject.FLAG_30));
-    }
-
-    public void setOnClickListener(qic qicVar) {
-        this.f = qicVar;
-    }
-
-    public void setShareEnabled(boolean z) {
-        if (this.h != z) {
-            this.h = z;
-            or8 or8Var = this.c;
-            or8Var.s = z;
-            or8Var.invalidate();
-        }
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

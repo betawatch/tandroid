@@ -1,31 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class m9d implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+import android.graphics.RectF;
+import android.view.View;
+import java.util.WeakHashMap;
 
-    public /* synthetic */ m9d(Object obj, byte b) {
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class m9d implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ n9d b;
+
+    public /* synthetic */ m9d(n9d n9dVar, byte b) {
         this.a = b;
-        this.b = obj;
+        this.b = n9dVar;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b;
-        byte b2 = this.a;
-        Object obj2 = this.b;
-        switch (b2) {
+    @Override // java.lang.Runnable
+    public final void run() {
+        d9d a;
+        byte b = this.a;
+        n9d n9dVar = this.b;
+        switch (b) {
             case 0:
-                o9d o9dVar = (o9d) obj2;
-                if (((o16) obj) == o16.d && ((b = o9dVar.s) == 2 || b == 3)) {
-                    o9dVar.s = (byte) 1;
+                if (n9dVar.w != 0) {
+                    n9dVar.i(false);
+                    break;
                 }
-                o9dVar.h.run();
                 break;
             default:
-                ((mh3) obj2).m0(true);
+                int i = n9dVar.H;
+                if (i != 0) {
+                    int i2 = i - 1;
+                    n9dVar.H = i2;
+                    if (i2 == 0) {
+                        if (n9dVar.I) {
+                            a = n9dVar.r;
+                        } else {
+                            View view = n9dVar.F;
+                            RectF rectF = b8d.e;
+                            WeakHashMap weakHashMap = jnc.a;
+                            a = b8d.a(cnc.a(view), view, view.getRootView());
+                        }
+                        n9dVar.k(a, false);
+                        break;
+                    }
+                }
                 break;
         }
     }

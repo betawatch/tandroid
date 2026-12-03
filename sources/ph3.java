@@ -5,7 +5,7 @@ import android.content.DialogInterface;
 import android.widget.ImageView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ph3 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -32,7 +32,7 @@ public final class ph3 implements DialogInterface.OnDismissListener {
             default:
                 ImageView imageView = ((PhotoViewer) obj).E3;
                 if (imageView != null) {
-                    imageView.animate().alpha(0.0f).withEndAction(new v58(this, (byte) 16)).setDuration(150L).start();
+                    imageView.animate().alpha(0.0f).withEndAction(new u58(this, (byte) 16)).setDuration(150L).start();
                     break;
                 }
                 break;

@@ -8,18 +8,18 @@ import android.view.ActionMode;
 import android.view.Menu;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class nv3 extends nw3 {
-    public final /* synthetic */ stb d0;
+    public final /* synthetic */ rtb d0;
     public final /* synthetic */ boolean e0;
     public final /* synthetic */ qv3 f0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nv3(qv3 qv3Var, Context context, psa psaVar, stb stbVar, boolean z) {
-        super(context, psaVar, null, 4, true, null);
+    public nv3(qv3 qv3Var, Context context, osa osaVar, rtb rtbVar, boolean z) {
+        super(context, osaVar, null, 4, true, null);
         this.f0 = qv3Var;
-        this.d0 = stbVar;
+        this.d0 = rtbVar;
         this.e0 = z;
     }
 
@@ -44,19 +44,19 @@ public final class nv3 extends nw3 {
             return;
         }
         menu.removeItem(android.R.id.shareText);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, pf6.M0(2131744905, null));
-        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(pf6.M0(2131753656, null));
-        spannableStringBuilder.setSpan(new zdc(ol.o()), 0, spannableStringBuilder.length(), 33);
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, 6, of6.M0(2131744905, null));
+        SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(of6.M0(2131753656, null));
+        spannableStringBuilder.setSpan(new ydc(ol.o()), 0, spannableStringBuilder.length(), 33);
         menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, 7, spannableStringBuilder);
-        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(pf6.M0(2131748833, null));
-        spannableStringBuilder2.setSpan(new zdc(ol.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
+        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(of6.M0(2131748833, null));
+        spannableStringBuilder2.setSpan(new ydc(ol.o1("fonts/rmediumitalic.ttf")), 0, spannableStringBuilder2.length(), 33);
         menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, 8, spannableStringBuilder2);
-        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(pf6.M0(2131744076, null));
-        psb psbVar = new psb();
-        psbVar.a |= 8;
-        spannableStringBuilder3.setSpan(new qsb(psbVar, 0), 0, spannableStringBuilder3.length(), 33);
+        SpannableStringBuilder spannableStringBuilder3 = new SpannableStringBuilder(of6.M0(2131744076, null));
+        osb osbVar = new osb();
+        osbVar.a |= 8;
+        spannableStringBuilder3.setSpan(new psb(osbVar, 0), 0, spannableStringBuilder3.length(), 33);
         menu.add(R.id.menu_groupbolditalic, R.id.menu_strike, 9, spannableStringBuilder3);
-        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, pf6.M0(2131746051, null));
+        menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, 10, of6.M0(2131746051, null));
     }
 
     @Override // android.view.View
@@ -69,7 +69,7 @@ public final class nv3 extends nw3 {
         tn tnVar = qv3Var.y;
         sl slVar = qv3Var.w;
         if (slVar != null) {
-            tnVar.u(slVar.a(xtb.v0(qv3Var.x <= 0 ? xtb.p7 : xtb.P5, this.d0), false));
+            tnVar.u(slVar.a(wtb.v0(qv3Var.x <= 0 ? wtb.p7 : wtb.P5, this.d0), false));
         }
         int min = Math.min(ol.M(48.0f), getHeight());
         boolean z = this.e0;

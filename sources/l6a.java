@@ -1,27 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class l6a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ oz b;
+import android.content.Context;
 
-    public /* synthetic */ l6a(oz ozVar, byte b) {
-        this.a = b;
-        this.b = ozVar;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class l6a extends m8b {
+    public final /* synthetic */ o5a H3;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public l6a(o5a o5aVar, Context context, int i, rtb rtbVar) {
+        super(i, rtbVar, context);
+        this.H3 = o5aVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        oz ozVar = this.b;
-        switch (b) {
-            case 0:
-                ol.F3(((p5a) ozVar.g2).h);
-                break;
-            default:
-                ozVar.requestFocus();
-                break;
-        }
+    @Override // m8b
+    public final boolean I1() {
+        return fc6.e(16388) || this.H3.G.a0 == 4;
+    }
+
+    @Override // m8b
+    public final void O1(int i) {
+        super.O1(i);
+        this.H3.d(false);
     }
 }

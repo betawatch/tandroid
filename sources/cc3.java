@@ -9,9 +9,9 @@ import org.scilab.forge.jlatexmath.XMLResourceParseException;
 import org.webrtc.DtmfSender;
 import org.webrtc.NativeLifecycleLock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class cc3 implements zb6, js2, md, sub, tub, pt3, NativeLifecycleLock.NativePointerCallable {
+public final /* synthetic */ class cc3 implements yb6, js2, md, rub, sub, pt3, NativeLifecycleLock.NativePointerCallable {
     public final /* synthetic */ byte a;
 
     public static /* synthetic */ void c(String str, String str2, String str3, String str4) {
@@ -21,20 +21,20 @@ public final /* synthetic */ class cc3 implements zb6, js2, md, sub, tub, pt3, N
     @Override // js2
     public final Object X(rn2 rn2Var) {
         Set H = rn2Var.H(xa0.class);
-        g35 g35Var = g35.b;
-        if (g35Var == null) {
-            synchronized (g35.class) {
-                g35Var = g35.b;
-                if (g35Var == null) {
-                    g35Var = new g35((byte) 0);
-                    g35.b = g35Var;
+        f35 f35Var = f35.b;
+        if (f35Var == null) {
+            synchronized (f35.class) {
+                f35Var = f35.b;
+                if (f35Var == null) {
+                    f35Var = new f35((byte) 0);
+                    f35.b = f35Var;
                 }
             }
         }
-        return new mf3(H, g35Var);
+        return new mf3(H, f35Var);
     }
 
-    @Override // tub
+    @Override // sub
     public final void a(int i, View view) {
         Drawable background = view.getBackground();
         if (background instanceof po2) {
@@ -50,11 +50,11 @@ public final /* synthetic */ class cc3 implements zb6, js2, md, sub, tub, pt3, N
         switch (this.a) {
             case 12:
                 if (Boolean.TRUE.equals(Class.forName("androidx.media3.decoder.flac.FlacLibrary").getMethod("isAvailable", null).invoke(null, null))) {
-                    return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(fa4.class).getConstructor(Integer.TYPE);
+                    return Class.forName("androidx.media3.decoder.flac.FlacExtractor").asSubclass(ea4.class).getConstructor(Integer.TYPE);
                 }
                 return null;
             default:
-                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(fa4.class).getConstructor(null);
+                return Class.forName("androidx.media3.decoder.midi.MidiExtractor").asSubclass(ea4.class).getConstructor(null);
         }
     }
 
@@ -76,7 +76,7 @@ public final /* synthetic */ class cc3 implements zb6, js2, md, sub, tub, pt3, N
         }
     }
 
-    @Override // sub
+    @Override // rub
     public final int e(View view) {
         Drawable background = view.getBackground();
         if (!(background instanceof po2)) {
@@ -89,7 +89,7 @@ public final /* synthetic */ class cc3 implements zb6, js2, md, sub, tub, pt3, N
         return 0;
     }
 
-    @Override // zb6
+    @Override // yb6
     public final void invoke(Object obj) {
         ck ckVar = (ck) obj;
         switch (this.a) {
@@ -136,10 +136,10 @@ public final /* synthetic */ class cc3 implements zb6, js2, md, sub, tub, pt3, N
     public final void n(pd pdVar, int i) {
         switch (this.a) {
             case 17:
-                zg7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
+                yg7.f1().edit().putBoolean("askedAboutMiuiLockscreen", true).commit();
                 break;
             default:
-                zg7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
+                yg7.f1().edit().putBoolean("askedAboutFSILockscreen", true).commit();
                 break;
         }
     }

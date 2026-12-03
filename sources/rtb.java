@@ -1,77 +1,31 @@
 // default package
 
-import android.content.SharedPreferences;
-import java.util.ArrayList;
-import org.json.JSONObject;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class rtb {
-    public String a = "";
-    public String b = "";
-    public String c = "";
-    public int d;
-    public int e;
-    public int f;
-    public int g;
-    public int h;
-    public boolean i;
-    public boolean j;
-    public float k;
-    public long l;
-    public long m;
-    public long n;
-    public boolean o;
-    public wtb p;
-    public vtb q;
-    public float r;
-    public ArrayList s;
-    public TLRPC.WallPaper t;
+public interface rtb {
+    boolean b();
 
-    public final void a() {
-        a.b.getSharedPreferences("themeconfig", 0).edit().remove(b()).commit();
-        s1d.e(this.a).delete();
-        s1d.e(this.b).delete();
-    }
+    void c(float f, float f2, int i, int i2);
 
-    public final String b() {
-        vtb vtbVar = this.q;
-        wtb wtbVar = this.p;
-        if (vtbVar == null) {
-            return z00.k(new StringBuilder(), wtbVar.a, "_owp");
-        }
-        StringBuilder sb = new StringBuilder();
-        sb.append(wtbVar.a);
-        sb.append("_");
-        return dn9.l(sb, this.q.a, "_owp");
-    }
+    ColorFilter d();
 
-    public final void c() {
-        try {
-            String b = b();
-            SharedPreferences.Editor edit = a.b.getSharedPreferences("themeconfig", 0).edit();
-            JSONObject jSONObject = new JSONObject();
-            jSONObject.put("wall", this.a);
-            jSONObject.put("owall", this.b);
-            jSONObject.put("pColor", this.d);
-            jSONObject.put("pGrColor", this.e);
-            jSONObject.put("pGrColor2", this.f);
-            jSONObject.put("pGrColor3", this.g);
-            jSONObject.put("pGrAngle", this.h);
-            String str = this.c;
-            if (str == null) {
-                str = "";
-            }
-            jSONObject.put("wallSlug", str);
-            jSONObject.put("wBlur", this.i);
-            jSONObject.put("wMotion", this.j);
-            jSONObject.put("pIntensity", this.k);
-            edit.putString(b, jSONObject.toString());
-            edit.commit();
-        } catch (Throwable th) {
-            ve4.g(th, true);
-        }
-    }
+    Paint e(String str);
+
+    boolean f();
+
+    int g(int i);
+
+    Drawable getDrawable(String str);
+
+    boolean h();
+
+    int i(int i);
+
+    void j(int i, int i2);
+
+    int k(int i);
 }

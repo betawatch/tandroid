@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class bs implements yj7 {
+public final class bs implements xj7 {
     public final int a;
     public final String b;
 
@@ -11,12 +11,12 @@ public final class bs implements yj7 {
         this.b = str;
     }
 
-    @Override // yj7
-    public final dr4 a() {
+    @Override // xj7
+    public final cr4 a() {
         return null;
     }
 
-    @Override // yj7
+    @Override // xj7
     public final byte[] c() {
         return null;
     }
@@ -28,7 +28,7 @@ public final class bs implements yj7 {
         return z00.k(sb, this.b, ")");
     }
 
-    @Override // yj7
-    public final void b(ix6 ix6Var) {
+    @Override // xj7
+    public final void b(hx6 hx6Var) {
     }
 }

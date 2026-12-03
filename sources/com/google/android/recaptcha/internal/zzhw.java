@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzhw extends ulb implements av4 {
+final class zzhw extends tlb implements zu4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzib zzc;
@@ -25,9 +25,9 @@ final class zzhw extends ulb implements av4 {
         return zzhwVar;
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzhw) create((zzhk) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzhw) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:35:0x0087, code lost:
@@ -60,7 +60,7 @@ final class zzhw extends ulb implements av4 {
         ?? r0 = this.zzb;
         sz2 sz2Var = sz2.a;
         if (r0 == 0) {
-            k4f.b(obj);
+            j4f.b(obj);
             zzhk zzhkVar6 = (zzhk) this.zzf;
             zzib zzibVar = this.zzc;
             String str2 = this.zzd;
@@ -76,14 +76,14 @@ final class zzhw extends ulb implements av4 {
         if (r0 != 1) {
             if (r0 == 2) {
                 zzhk zzhkVar7 = (zzhk) this.zzf;
-                k4f.b(obj);
+                j4f.b(obj);
                 r0 = zzhkVar7;
                 return (String) obj;
             }
             if (r0 == 3) {
                 zzhk zzhkVar8 = (zzhk) this.zza;
                 zzhkVar = (zzhk) this.zzf;
-                k4f.b(obj);
+                j4f.b(obj);
                 zzhkVar2 = zzhkVar8;
                 this.zzf = zzhkVar;
                 this.zza = null;
@@ -105,19 +105,19 @@ final class zzhw extends ulb implements av4 {
             if (r0 != 4) {
                 if (r0 != 5) {
                     String str5 = (String) this.zzf;
-                    k4f.b(obj);
+                    j4f.b(obj);
                     return str5;
                 }
                 zzhkVar3 = (zzhk) this.zza;
                 str = (String) this.zzf;
-                k4f.b(obj);
+                j4f.b(obj);
                 this.zzf = str;
                 this.zza = null;
                 this.zzb = 6;
                 return zzhj.zzb(zzhkVar3, (zzhf) obj, this) == sz2Var ? str : sz2Var;
             }
             zzhkVar3 = (zzhk) this.zzf;
-            k4f.b(obj);
+            j4f.b(obj);
             zzib zzibVar22 = this.zzc;
             String str32 = this.zzd;
             String str42 = (String) obj;
@@ -138,7 +138,7 @@ final class zzhw extends ulb implements av4 {
         zzhk zzhkVar9 = (zzhk) this.zza;
         zzhk zzhkVar10 = (zzhk) this.zzf;
         try {
-            k4f.b(obj);
+            j4f.b(obj);
             zzhkVar4 = zzhkVar9;
             zzhkVar5 = zzhkVar10;
         } catch (Exception unused) {

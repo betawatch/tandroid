@@ -1,20 +1,20 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class uz0 implements sz0 {
-    public final d38 a;
+    public final c38 a;
     public final int b;
     public final int c;
     public int d;
     public short e;
 
-    public uz0(yl7 yl7Var) {
-        d38 d38Var = yl7Var.e;
-        this.a = d38Var;
-        d38Var.N(12);
-        this.c = d38Var.E() & es7.d4;
-        this.b = d38Var.E();
+    public uz0(xl7 xl7Var) {
+        c38 c38Var = xl7Var.e;
+        this.a = c38Var;
+        c38Var.N(12);
+        this.c = c38Var.E() & ds7.d4;
+        this.b = c38Var.E();
     }
 
     @Override // sz0
@@ -30,21 +30,21 @@ public final class uz0 implements sz0 {
     /* JADX WARN: Type inference failed for: r0v4, types: [int, short] */
     @Override // sz0
     public final int c() {
-        d38 d38Var = this.a;
+        c38 c38Var = this.a;
         int i = this.c;
         if (i == 8) {
-            return d38Var.A();
+            return c38Var.A();
         }
         if (i == 16) {
-            return d38Var.H();
+            return c38Var.H();
         }
         int i2 = this.d;
         this.d = i2 + 1;
         if (i2 % 2 != 0) {
             return this.e & 15;
         }
-        ?? A = d38Var.A();
+        ?? A = c38Var.A();
         this.e = A;
-        return (A & es7.O3) >> 4;
+        return (A & ds7.O3) >> 4;
     }
 }

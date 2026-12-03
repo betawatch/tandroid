@@ -4,7 +4,7 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class h24 extends ImageView {
     public final /* synthetic */ r44 a;
@@ -23,7 +23,7 @@ public final class h24 extends ImageView {
         if (action == 0) {
             r44Var.Q1 = true;
             r44Var.R1 = false;
-            ol.e3(new en3((Object) r44Var, es7.U5, (byte) 5), 350L);
+            ol.e3(new en3((Object) r44Var, ds7.U5, (byte) 5), 350L);
         } else if (motionEvent.getAction() == 3 || motionEvent.getAction() == 1) {
             r44Var.Q1 = false;
             if (!r44Var.R1 && (s34Var = r44Var.u1) != null && s34Var.l()) {

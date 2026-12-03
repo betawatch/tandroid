@@ -4,13 +4,13 @@ import android.os.RemoteException;
 import android.util.Log;
 import androidx.car.app.IOnDoneCallback;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class e {
     public static IOnDoneCallback a() {
-        final ax7 ax7Var = null;
-        return new IOnDoneCallback.Stub(ax7Var) { // from class: androidx.car.app.utils.RemoteUtils$1
-            final /* synthetic */ ax7 val$callback;
+        final zw7 zw7Var = null;
+        return new IOnDoneCallback.Stub(zw7Var) { // from class: androidx.car.app.utils.RemoteUtils$1
+            final /* synthetic */ zw7 val$callback;
 
             @Override // androidx.car.app.IOnDoneCallback
             public void onFailure(f41 f41Var) {
@@ -24,36 +24,36 @@ public abstract class e {
         };
     }
 
-    public static void b(x66 x66Var, IOnDoneCallback iOnDoneCallback, String str, nf9 nf9Var) {
-        exb.a(new vu8((Object) x66Var, (Object) iOnDoneCallback, (Object) str, (Object) nf9Var, (byte) 10));
+    public static void b(w66 w66Var, IOnDoneCallback iOnDoneCallback, String str, mf9 mf9Var) {
+        dxb.a(new uu8((Object) w66Var, (Object) iOnDoneCallback, (Object) str, (Object) mf9Var, (byte) 10));
     }
 
-    public static void c(IOnDoneCallback iOnDoneCallback, String str, nf9 nf9Var) {
-        exb.a(new bb8((Object) iOnDoneCallback, (Object) str, (Object) nf9Var, (byte) 22));
+    public static void c(IOnDoneCallback iOnDoneCallback, String str, mf9 mf9Var) {
+        dxb.a(new ab8((Object) iOnDoneCallback, (Object) str, (Object) mf9Var, (byte) 22));
     }
 
-    public static void d(String str, of9 of9Var) {
+    public static void d(String str, nf9 nf9Var) {
         try {
-            e(str, of9Var);
+            e(str, nf9Var);
         } catch (RemoteException e) {
             Log.e("CarApp.Dispatch", "Host unresponsive when dispatching call ".concat(str), e);
         }
     }
 
-    public static void e(String str, of9 of9Var) {
+    public static void e(String str, nf9 nf9Var) {
         try {
             if (Log.isLoggable("CarApp", 3)) {
                 Log.d("CarApp", "Dispatching call " + str + " to host");
             }
-            of9Var.call();
+            nf9Var.call();
         } catch (SecurityException e) {
             throw e;
         } catch (RuntimeException e2) {
-            throw new pr2(jg4.y("Remote ", str, " call failed"), e2);
+            throw new pr2(ig4.y("Remote ", str, " call failed"), e2);
         }
     }
 
     public static void f(IOnDoneCallback iOnDoneCallback, String str, Exception exc) {
-        d(str.concat(" onFailure"), new o98(iOnDoneCallback, (Object) exc, str, (byte) 5));
+        d(str.concat(" onFailure"), new n98(iOnDoneCallback, (Object) exc, str, (byte) 5));
     }
 }

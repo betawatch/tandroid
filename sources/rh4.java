@@ -1,121 +1,126 @@
 // default package
 
-import android.content.Context;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.tl.TL_chatlists;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class rh4 extends bi4 {
-    public final /* synthetic */ sh4 F;
+public final class rh4 extends la {
+    public final /* synthetic */ sh4 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rh4(sh4 sh4Var, Context context, int i, int i2) {
-        super(context, null, i, i2);
-        this.F = sh4Var;
+    public rh4(sh4 sh4Var) {
+        this.d = sh4Var;
     }
 
-    @Override // bi4
-    public final void b(TL_chatlists.TL_exportedChatlistInvite tL_exportedChatlistInvite) {
-        th4 th4Var = this.F.d;
-        th4Var.Q1.remove(tL_exportedChatlistInvite);
-        th4Var.W0();
-        th4Var.X0(true);
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        int i = od9Var.f;
+        return i == 8 || i == 7;
     }
 
-    @Override // bi4
-    public final void c() {
-        cy5 I = cy5.I(this.F.d.c, null, this);
-        final byte b = 0;
-        I.b(R.drawable.msg_copy, pf6.M0(2131751719, null), new Runnable(this) { // from class: qh4
-            public final /* synthetic */ rh4 b;
+    public final rc9 F() {
+        return this.d.j1.getAdapter();
+    }
 
-            {
-                this.b = this;
-            }
+    @Override // rc9
+    public final int b() {
+        return this.d.V1.size();
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b2 = b;
-                rh4 rh4Var = this.b;
-                switch (b2) {
-                    case 0:
-                        String str = rh4Var.y;
-                        if (str != null && ol.g(str)) {
-                            new b41(rh4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        rh4Var.d();
-                        break;
-                    default:
-                        rh4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b2 = 1;
-        I.b(R.drawable.msg_qrcode, pf6.M0(2131750425, null), new Runnable(this) { // from class: qh4
-            public final /* synthetic */ rh4 b;
+    @Override // rc9
+    public final int d(int i) {
+        return ((wh4) this.d.V1.get(i)).a;
+    }
 
-            {
-                this.b = this;
-            }
+    @Override // rc9
+    public final void f() {
+        F().f();
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b2;
-                rh4 rh4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = rh4Var.y;
-                        if (str != null && ol.g(str)) {
-                            new b41(rh4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        rh4Var.d();
-                        break;
-                    default:
-                        rh4Var.a();
-                        break;
-                }
-            }
-        }, false);
-        final byte b3 = 2;
-        I.b(R.drawable.msg_delete, pf6.M0(2131751491, null), new Runnable(this) { // from class: qh4
-            public final /* synthetic */ rh4 b;
+    @Override // rc9
+    public final void g(int i) {
+        F().g(i + 1);
+    }
 
-            {
-                this.b = this;
-            }
+    @Override // rc9
+    public final void j(int i, int i2) {
+        F().j(i + 1, i2);
+    }
 
-            @Override // java.lang.Runnable
-            public final void run() {
-                byte b22 = b3;
-                rh4 rh4Var = this.b;
-                switch (b22) {
-                    case 0:
-                        String str = rh4Var.y;
-                        if (str != null && ol.g(str)) {
-                            new b41(rh4Var.F.d.R1, null).k(false).j();
-                            break;
-                        }
-                        break;
-                    case 1:
-                        rh4Var.d();
-                        break;
-                    default:
-                        rh4Var.a();
-                        break;
-                }
-            }
-        }, true);
-        if (pf6.a0) {
-            I.i = (byte) 3;
+    @Override // rc9
+    public final void m(int i, int i2) {
+        F().m(i + 1, i2);
+    }
+
+    @Override // rc9
+    public final void n(int i, int i2, Object obj) {
+        F().n(i + 1, i2, obj);
+    }
+
+    @Override // rc9
+    public final void p(int i, int i2) {
+        F().p(i + 1, i2);
+    }
+
+    @Override // rc9
+    public final void q(int i, int i2) {
+        F().q(i + 1, i2);
+    }
+
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
+        int i2;
+        int i3 = od9Var.f;
+        View view = od9Var.a;
+        ArrayList arrayList = this.d.V1;
+        wh4 wh4Var = (wh4) arrayList.get(i);
+        int i4 = i + 1;
+        boolean z = (i4 >= arrayList.size() || (i2 = ((wh4) arrayList.get(i4)).a) == 3 || i2 == 6) ? false : true;
+        if (i3 == 7) {
+            ((ai4) view).e(wh4Var.m, z);
+            return;
         }
-        I.c0();
+        if (i3 == 6 || i3 == 3) {
+            frb frbVar = (frb) view;
+            if (i3 == 6) {
+                frbVar.setFixedSize(0);
+                frbVar.setText(wh4Var.d);
+                return;
+            } else {
+                frbVar.setFixedSize(12);
+                frbVar.setText("");
+                return;
+            }
+        }
+        if (i3 == 0 || i3 != 8) {
+            return;
+        }
+        nh4 nh4Var = (nh4) view;
+        nh4Var.a.setText(of6.M0(2131751671, null));
+        if (nh4Var.c != z) {
+            nh4Var.c = z;
+            nh4Var.setWillNotDraw(!z);
+        }
+    }
+
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
+        View frbVar;
+        sh4 sh4Var = this.d;
+        if (i == 8) {
+            frbVar = new nh4(sh4Var.getContext());
+            uub.h(wtb.h5, null, frbVar);
+        } else if (i == 7) {
+            qh4 qh4Var = new qh4(this, sh4Var.getContext(), sh4Var.a, sh4Var.P1.a);
+            uub.h(wtb.h5, null, qh4Var);
+            frbVar = qh4Var;
+        } else if (i == 6 || i == 3) {
+            frbVar = new frb(sh4Var.getContext());
+            uub.h(wtb.a7, null, frbVar);
+        } else {
+            frbVar = new gd(sh4Var, sh4Var.getContext());
+        }
+        return new vb9(frbVar);
     }
 }

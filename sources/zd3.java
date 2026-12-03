@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract /* synthetic */ class zd3 {
     public static final /* synthetic */ int[] a;
 
     static {
-        int[] iArr = new int[v66.values().length];
+        int[] iArr = new int[u66.values().length];
         try {
-            iArr[v66.ON_CREATE.ordinal()] = 1;
+            iArr[u66.ON_CREATE.ordinal()] = 1;
         } catch (NoSuchFieldError unused) {
         }
         try {
-            iArr[v66.ON_START.ordinal()] = 2;
+            iArr[u66.ON_START.ordinal()] = 2;
         } catch (NoSuchFieldError unused2) {
         }
         try {
-            iArr[v66.ON_RESUME.ordinal()] = 3;
+            iArr[u66.ON_RESUME.ordinal()] = 3;
         } catch (NoSuchFieldError unused3) {
         }
         try {
-            iArr[v66.ON_PAUSE.ordinal()] = 4;
+            iArr[u66.ON_PAUSE.ordinal()] = 4;
         } catch (NoSuchFieldError unused4) {
         }
         try {
-            iArr[v66.ON_STOP.ordinal()] = 5;
+            iArr[u66.ON_STOP.ordinal()] = 5;
         } catch (NoSuchFieldError unused5) {
         }
         try {
-            iArr[v66.ON_DESTROY.ordinal()] = 6;
+            iArr[u66.ON_DESTROY.ordinal()] = 6;
         } catch (NoSuchFieldError unused6) {
         }
         try {
-            iArr[v66.ON_ANY.ordinal()] = 7;
+            iArr[u66.ON_ANY.ordinal()] = 7;
         } catch (NoSuchFieldError unused7) {
         }
         a = iArr;

@@ -1,39 +1,25 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class f6a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h6a b;
+public final class f6a extends hq8 {
+    public final /* synthetic */ g6a N;
 
-    public /* synthetic */ f6a(h6a h6aVar, byte b) {
-        this.a = b;
-        this.b = h6aVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public f6a(g6a g6aVar, Context context) {
+        super(2, null, context);
+        this.N = g6aVar;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        h6a h6aVar = this.b;
-        switch (b) {
-            case 0:
-                super.onAnimationEnd(animator);
-                h6aVar.J = null;
-                break;
-            case 1:
-                super.onAnimationEnd(animator);
-                h6aVar.J = null;
-                break;
-            default:
-                super.onAnimationEnd(animator);
-                h6aVar.O = 0.0f;
-                h6aVar.J = null;
-                h6aVar.N = false;
-                h6aVar.d(true, false);
-                break;
+    @Override // android.view.View
+    public final void invalidate() {
+        super.invalidate();
+        g6a g6aVar = this.N;
+        if (g6aVar.getParent() instanceof View) {
+            ((View) g6aVar.getParent()).invalidate();
         }
     }
 }

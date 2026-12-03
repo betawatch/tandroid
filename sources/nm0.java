@@ -2,22 +2,22 @@
 
 import android.graphics.Color;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class nm0 extends lm0 {
-    public final /* synthetic */ stb s;
+    public final /* synthetic */ rtb s;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public nm0(stb stbVar, stb stbVar2) {
-        super(stbVar);
-        this.s = stbVar2;
+    public nm0(rtb rtbVar, rtb rtbVar2) {
+        super(rtbVar);
+        this.s = rtbVar2;
     }
 
     @Override // lm0, yl0
     public final int V() {
         int a = a(this.c);
-        stb stbVar = this.s;
-        if (!xtb.g1(stbVar) || Color.alpha(xtb.v0(xtb.wa, stbVar)) == 0) {
+        rtb rtbVar = this.s;
+        if (!wtb.g1(rtbVar) || Color.alpha(wtb.v0(wtb.wa, rtbVar)) == 0) {
             return a;
         }
         return 0;
@@ -25,19 +25,19 @@ public final class nm0 extends lm0 {
 
     @Override // lm0
     public final float b() {
-        return xtb.g1(this.s) ? ol.O(1.0f) : this.r;
+        return wtb.g1(this.s) ? ol.O(1.0f) : this.r;
     }
 
     @Override // lm0
     public final float c() {
-        return xtb.g1(this.s) ? ol.O(2.25f) : this.n;
+        return wtb.g1(this.s) ? ol.O(2.25f) : this.n;
     }
 
     @Override // lm0, yl0
     public final int m0() {
-        stb stbVar = this.s;
-        if (xtb.g1(stbVar)) {
-            return xtb.v0(xtb.wa, stbVar);
+        rtb rtbVar = this.s;
+        if (wtb.g1(rtbVar)) {
+            return wtb.v0(wtb.wa, rtbVar);
         }
         return 0;
     }
@@ -49,9 +49,9 @@ public final class nm0 extends lm0 {
 
     @Override // lm0, yl0
     public final int p1() {
-        stb stbVar = this.s;
-        if (xtb.g1(stbVar)) {
-            return xtb.v0(xtb.ya, stbVar);
+        rtb rtbVar = this.s;
+        if (wtb.g1(rtbVar)) {
+            return wtb.v0(wtb.ya, rtbVar);
         }
         return 0;
     }
@@ -59,8 +59,8 @@ public final class nm0 extends lm0 {
     @Override // lm0, yl0
     public final int v0() {
         int a = a(this.d);
-        stb stbVar = this.s;
-        if (!xtb.g1(stbVar) || Color.alpha(xtb.v0(xtb.wa, stbVar)) == 0) {
+        rtb rtbVar = this.s;
+        if (!wtb.g1(rtbVar) || Color.alpha(wtb.v0(wtb.wa, rtbVar)) == 0) {
             return a;
         }
         return 0;
@@ -68,7 +68,7 @@ public final class nm0 extends lm0 {
 
     @Override // lm0, yl0
     public final int x1() {
-        stb stbVar = this.s;
-        return xtb.g1(stbVar) ? xtb.v0(xtb.xa, stbVar) : a(this.b);
+        rtb rtbVar = this.s;
+        return wtb.g1(rtbVar) ? wtb.v0(wtb.xa, rtbVar) : a(this.b);
     }
 }

@@ -17,7 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class ip3 {
     public static final HashMap a = new HashMap();
@@ -52,19 +52,19 @@ public abstract class ip3 {
             }
             a(linkedHashMap, Locale.getDefault());
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
         try {
-            mf6 mf6Var = pf6.D0().B;
-            if (mf6Var != null && !TextUtils.isEmpty(mf6Var.c)) {
-                a(linkedHashMap, Locale.forLanguageTag(mf6Var.c.replace('_', '-')));
+            lf6 lf6Var = of6.D0().B;
+            if (lf6Var != null && !TextUtils.isEmpty(lf6Var.c)) {
+                a(linkedHashMap, Locale.forLanguageTag(lf6Var.c.replace('_', '-')));
             }
-            a(linkedHashMap, pf6.D0().y);
+            a(linkedHashMap, of6.D0().y);
         } catch (Exception e3) {
-            ve4.g(e3, true);
+            ue4.g(e3, true);
         }
         try {
-            if (!ygc.q(i) || (f = ygc.h(i).f()) == null || TextUtils.isEmpty(f.phone) || (e = fc8.g().e(f.phone)) == null || (arrayList = e.a) == null) {
+            if (!xgc.q(i) || (f = xgc.h(i).f()) == null || TextUtils.isEmpty(f.phone) || (e = ec8.g().e(f.phone)) == null || (arrayList = e.a) == null) {
                 return;
             }
             int size = arrayList.size();
@@ -97,7 +97,7 @@ public abstract class ip3 {
                 }
             }
         } catch (Exception e4) {
-            ve4.g(e4, true);
+            ue4.g(e4, true);
         }
     }
 
@@ -117,7 +117,7 @@ public abstract class ip3 {
                 }
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -143,7 +143,7 @@ public abstract class ip3 {
         LinkedHashMap linkedHashMap = new LinkedHashMap();
         c(linkedHashMap, context);
         if (linkedHashMap.isEmpty()) {
-            b(linkedHashMap, ygc.t0);
+            b(linkedHashMap, xgc.t0);
         }
         return new ArrayList(linkedHashMap.values());
     }

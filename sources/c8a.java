@@ -1,45 +1,24 @@
 // default package
 
-import android.util.Pair;
-import java.util.ArrayList;
-import java.util.List;
+import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class c8a implements qic {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ e8a b;
-    public final /* synthetic */ boolean c;
+public final class c8a extends l8a {
+    public final /* synthetic */ d8a L;
 
-    public /* synthetic */ c8a(e8a e8aVar, boolean z, byte b) {
-        this.a = b;
-        this.b = e8aVar;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public c8a(d8a d8aVar, Context context, rtb rtbVar) {
+        super(context, rtbVar);
+        this.L = d8aVar;
     }
 
-    @Override // qic
-    public final void a(Object obj) {
-        byte b = this.a;
-        boolean z = this.c;
-        e8a e8aVar = this.b;
-        switch (b) {
-            case 0:
-                List list = (List) obj;
-                ArrayList arrayList = e8aVar.X1;
-                if (z) {
-                    e8aVar.Y1.addAll(list);
-                }
-                if (e8aVar.i2 == 1) {
-                    arrayList.clear();
-                    arrayList.addAll(list);
-                    e8aVar.d1(true, true);
-                    e8aVar.Z0(true);
-                    break;
-                }
-                break;
-            default:
-                e8aVar.U0(z, (Pair) obj);
-                break;
-        }
+    @Override // android.widget.ScrollView, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int M = ol.M(78.0f) + getMeasuredHeight();
+        d8a d8aVar = this.L;
+        d8aVar.g2 = M;
+        d8aVar.f2.G();
     }
 }

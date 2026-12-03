@@ -1,88 +1,87 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Looper;
-import android.os.RemoteException;
+import android.text.TextUtils;
 import com.google.android.gms.cast.CastDevice;
+import j$.util.DesugarCollections;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tsf extends n35 {
-    public static final ji6 I = new ji6("CastClientImplCxless", null);
-    public final CastDevice F;
-    public final Bundle G;
-    public final String H;
+public final class tsf {
+    public static final ii6 n = new ii6("SessionFlowSummary", null);
+    public static final String o = "21.4.0";
+    public static long p = System.currentTimeMillis();
+    public final py2 a;
+    public final List b;
+    public final List c;
+    public final List d;
+    public final Map e;
+    public final ohe f;
+    public final String g;
+    public final long h;
+    public final long i;
+    public me1 j;
+    public String k;
+    public String l;
+    public String m;
 
-    public tsf(Context context, Looper looper, zf4 zf4Var, CastDevice castDevice, Bundle bundle, String str, u35 u35Var, v35 v35Var) {
-        super(10, zf4Var, u35Var, v35Var, context, looper);
-        this.F = castDevice;
-        this.G = bundle;
-        this.H = str;
+    public tsf(ohe oheVar, String str) {
+        qaf qafVar = qaf.F;
+        py2 py2Var = new py2((byte) 2);
+        py2Var.c = qafVar;
+        this.a = py2Var;
+        this.b = DesugarCollections.synchronizedList(new ArrayList());
+        this.c = DesugarCollections.synchronizedList(new ArrayList());
+        this.d = DesugarCollections.synchronizedList(new ArrayList());
+        this.e = DesugarCollections.synchronizedMap(new HashMap());
+        this.f = oheVar;
+        this.g = str;
+        this.h = System.currentTimeMillis();
+        long j = p;
+        p = 1 + j;
+        this.i = j;
     }
 
-    @Override // fh0
-    public final /* synthetic */ IInterface b(IBinder iBinder) {
-        if (iBinder == null) {
-            return null;
+    public final void a(me1 me1Var) {
+        if (me1Var == null) {
+            b(2);
+            return;
         }
-        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.cast.internal.ICastDeviceController");
-        return queryLocalInterface instanceof iid ? (iid) queryLocalInterface : new iid(iBinder);
-    }
-
-    @Override // fh0
-    public final void c() {
-        try {
-            try {
-                ((iid) k()).Z();
-            } finally {
-                super.c();
+        u2f.e("Must be called from the main thread.");
+        CastDevice castDevice = me1Var.k;
+        if (castDevice == null) {
+            b(3);
+            return;
+        }
+        this.j = me1Var;
+        String str = this.l;
+        String str2 = castDevice.x;
+        if (str == null) {
+            this.l = str2;
+            this.m = castDevice.e;
+            me1Var.e();
+        } else {
+            if (TextUtils.equals(str, str2)) {
+                return;
             }
-        } catch (RemoteException | IllegalStateException e) {
-            I.a(e, "Error while disconnecting the controller interface", new Object[0]);
+            b(5);
         }
     }
 
-    @Override // fh0
-    public final bb4[] f() {
-        return wpd.e;
-    }
-
-    @Override // fh0
-    public final Bundle h() {
-        Bundle bundle = new Bundle();
-        I.b("getRemoteService()", new Object[0]);
-        CastDevice castDevice = this.F;
-        castDevice.getClass();
-        bundle.putParcelable("com.google.android.gms.cast.EXTRA_CAST_DEVICE", castDevice);
-        bundle.putLong("com.google.android.gms.cast.EXTRA_CAST_FLAGS", 0L);
-        bundle.putString("connectionless_client_record_id", this.H);
-        Bundle bundle2 = this.G;
-        if (bundle2 != null) {
-            bundle.putAll(bundle2);
+    public final void b(int i) {
+        Integer valueOf = Integer.valueOf(i - 1);
+        Map map = this.e;
+        khd khdVar = (khd) map.get(valueOf);
+        if (khdVar != null) {
+            khdVar.d.incrementAndGet();
+            khdVar.b = System.currentTimeMillis();
+        } else {
+            khd khdVar2 = new khd(new b10(i));
+            khdVar2.c = this.h;
+            map.put(valueOf, khdVar2);
         }
-        return bundle;
-    }
-
-    @Override // fh0
-    public final int i() {
-        return 19390000;
-    }
-
-    @Override // fh0
-    public final String l() {
-        return "com.google.android.gms.cast.internal.ICastDeviceController";
-    }
-
-    @Override // fh0
-    public final String n() {
-        return "com.google.android.gms.cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE";
-    }
-
-    @Override // fh0
-    public final boolean x() {
-        return true;
     }
 }

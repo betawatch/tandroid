@@ -1,28 +1,20 @@
 // default package
 
-import android.view.Surface;
+import android.graphics.Outline;
+import android.view.View;
+import android.view.ViewOutlineProvider;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class dw9 implements ax9 {
-    public final /* synthetic */ ow9 a;
+public final class dw9 extends ViewOutlineProvider {
+    public final /* synthetic */ nw9 a;
 
-    public dw9(ow9 ow9Var) {
-        this.a = ow9Var;
+    public dw9(nw9 nw9Var) {
+        this.a = nw9Var;
     }
 
-    @Override // ax9
-    public final void a(int i, int i2) {
-        ol.d3(new ut(this, i / i2, (byte) 4));
-    }
-
-    @Override // ax9
-    public final boolean b() {
-        return true;
-    }
-
-    @Override // ax9
-    public final Surface getSurface() {
-        return this.a.r0;
+    @Override // android.view.ViewOutlineProvider
+    public final void getOutline(View view, Outline outline) {
+        outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), (1.0f - this.a.U) * ol.M(12.0f));
     }
 }

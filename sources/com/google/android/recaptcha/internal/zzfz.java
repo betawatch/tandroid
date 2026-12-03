@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzfz extends ulb implements av4 {
+final class zzfz extends tlb implements zu4 {
     int zza;
     final /* synthetic */ zzgb zzb;
     final /* synthetic */ kr2 zzc;
@@ -23,9 +23,9 @@ final class zzfz extends ulb implements av4 {
         return new zzfz(this.zzb, this.zzc, this.zzd, this.zze, wy2Var);
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfz) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzfz) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     @Override // ng0
@@ -39,7 +39,7 @@ final class zzfz extends ulb implements av4 {
         zzfy zzfyVar;
         if (this.zza != 0) {
             try {
-                k4f.b(obj);
+                j4f.b(obj);
                 zzfzVar = this;
             } catch (zzcg e2) {
                 zzcgVar = e2;
@@ -48,10 +48,10 @@ final class zzfz extends ulb implements av4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar.zzf = zzdrVar;
                 ((lr2) zzfzVar.zzc).P(zzcgVar);
-                return gfc.a;
+                return ffc.a;
             }
         } else {
-            k4f.b(obj);
+            j4f.b(obj);
             try {
                 zzcxVar = zzcx.zza;
                 zzgb zzgbVar2 = this.zzb;
@@ -67,7 +67,7 @@ final class zzfz extends ulb implements av4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar3.zzf = zzdrVar;
                 ((lr2) zzfzVar.zzc).P(zzcgVar);
-                return gfc.a;
+                return ffc.a;
             }
             try {
                 obj = zzcxVar.zzb(zzfwVar, 100L, 1000L, 2.0d, zzfyVar, zzfzVar);
@@ -82,10 +82,10 @@ final class zzfz extends ulb implements av4 {
                 zzdrVar = zzdv.zzd;
                 zzgbVar32.zzf = zzdrVar;
                 ((lr2) zzfzVar.zzc).P(zzcgVar);
-                return gfc.a;
+                return ffc.a;
             }
         }
         ((Boolean) obj).getClass();
-        return gfc.a;
+        return ffc.a;
     }
 }

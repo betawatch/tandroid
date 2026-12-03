@@ -1,46 +1,43 @@
 // default package
 
-import android.widget.LinearLayout;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class sb5 extends LinearLayout {
-    public boolean a;
-    public final /* synthetic */ fv7 b;
-    public final /* synthetic */ ob5 c;
-    public final /* synthetic */ pb5 d;
+public final class sb5 extends hj8 {
+    public final /* synthetic */ dd5 T;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sb5(LaunchActivity launchActivity, fv7 fv7Var, ob5 ob5Var, pb5 pb5Var) {
-        super(launchActivity);
-        this.b = fv7Var;
-        this.c = ob5Var;
-        this.d = pb5Var;
-        this.a = false;
+    public sb5(dd5 dd5Var, ViewGroup viewGroup, ViewGroup viewGroup2) {
+        super(viewGroup, viewGroup2);
+        this.T = dd5Var;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        this.a = true;
-        fv7 fv7Var = this.b;
-        fv7Var.setItemCount(5);
-        ob5 ob5Var = this.c;
-        ob5Var.setItemCount(5);
-        pb5 pb5Var = this.d;
-        pb5Var.setItemCount(5);
-        fv7Var.getLayoutParams().height = ol.M(54.0f) * 5;
-        ob5Var.getLayoutParams().height = ol.M(54.0f) * 5;
-        pb5Var.getLayoutParams().height = ol.M(54.0f) * 5;
-        this.a = false;
-        super.onMeasure(i, i2);
-    }
-
-    @Override // android.view.View, android.view.ViewParent
-    public final void requestLayout() {
-        if (this.a) {
-            return;
+    @Override // hj8
+    public final void d(Canvas canvas, float f, float f2, float f3, float f4, float f5) {
+        dd5 dd5Var = this.T;
+        ab5 ab5Var = dd5Var.h1;
+        cb5 cb5Var = dd5Var.o4;
+        if (f > 0.0f) {
+            float x = dd5Var.b.getX() + cb5Var.getX();
+            float y = dd5Var.b.getY() + cb5Var.getY();
+            RectF rectF = ol.P;
+            rectF.set(x, y, ab5Var.getMeasuredWidth() + x, ab5Var.getMeasuredHeight() + y);
+            canvas.saveLayerAlpha(rectF, (int) (f * 255.0f), 31);
+            canvas.translate(x, y);
+            cb5Var.draw(canvas);
+            canvas.restore();
         }
-        super.requestLayout();
+    }
+
+    @Override // hj8
+    public final void f() {
+        ab5 ab5Var = this.T.h1;
+        super.f();
+        for (int i = 0; i < ab5Var.getChildCount(); i++) {
+            ab5Var.getChildAt(i).invalidate();
+        }
     }
 }

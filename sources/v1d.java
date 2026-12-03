@@ -1,16 +1,48 @@
 // default package
 
-import android.graphics.Matrix;
-import android.graphics.RectF;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class v1d implements Runnable {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ x1d b;
+    public final /* synthetic */ w1d c;
+    public final /* synthetic */ l1d d;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class v1d {
-    public final RectF a;
-    public final Matrix b;
+    public /* synthetic */ v1d(x1d x1dVar, l1d l1dVar, w1d w1dVar) {
+        this.b = x1dVar;
+        this.d = l1dVar;
+        this.c = w1dVar;
+    }
 
-    public v1d(RectF rectF, Matrix matrix) {
-        this.a = rectF;
-        this.b = matrix;
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        l1d l1dVar = this.d;
+        w1d w1dVar = this.c;
+        x1d x1dVar = this.b;
+        switch (b) {
+            case 0:
+                if (l1dVar == null) {
+                    if (w1dVar.e == null) {
+                        x1dVar.e(w1dVar);
+                        break;
+                    } else {
+                        x1dVar.c(w1dVar);
+                        break;
+                    }
+                } else {
+                    x1dVar.a(w1dVar, l1dVar);
+                    break;
+                }
+            default:
+                x1dVar.a(w1dVar, l1dVar);
+                break;
+        }
+    }
+
+    public /* synthetic */ v1d(x1d x1dVar, w1d w1dVar, l1d l1dVar) {
+        this.b = x1dVar;
+        this.c = w1dVar;
+        this.d = l1dVar;
     }
 }

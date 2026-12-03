@@ -1,42 +1,21 @@
 // default package
 
-import android.os.Bundle;
+import android.os.Process;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class xfd {
-    public Boolean a;
-    public boolean b;
-    public final /* synthetic */ fh0 c;
-    public final int d;
-    public final Bundle e;
-    public final /* synthetic */ fh0 f;
-
-    public xfd(fh0 fh0Var, int i, Bundle bundle) {
-        this.f = fh0Var;
-        Boolean bool = Boolean.TRUE;
-        this.c = fh0Var;
-        this.a = bool;
-        this.b = false;
-        this.d = i;
-        this.e = bundle;
-    }
-
-    public abstract boolean a();
-
-    public abstract void b(ru2 ru2Var);
-
-    public final void c() {
-        d();
-        fh0 fh0Var = this.c;
-        synchronized (fh0Var.q) {
-            fh0Var.q.remove(this);
-        }
-    }
-
-    public final void d() {
+public final class xfd extends Thread {
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(19);
         synchronized (this) {
-            this.a = null;
+            while (true) {
+                try {
+                    wait();
+                } catch (InterruptedException unused) {
+                    return;
+                }
+            }
         }
     }
 }

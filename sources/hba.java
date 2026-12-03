@@ -1,38 +1,36 @@
 // default package
 
-import org.telegram.tgnet.TLRPC;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class hba implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ dda b;
-    public final /* synthetic */ TLRPC.Message c;
-    public final /* synthetic */ int d;
+    public final /* synthetic */ cda b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ List d;
 
-    public /* synthetic */ hba(dda ddaVar, TLRPC.Message message, int i, byte b) {
+    public /* synthetic */ hba(cda cdaVar, String str, List list, byte b) {
         this.a = b;
-        this.b = ddaVar;
-        this.c = message;
-        this.d = i;
+        this.b = cdaVar;
+        this.c = str;
+        this.d = list;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.d;
-        TLRPC.Message message = this.c;
-        dda ddaVar = this.b;
+        List list = this.d;
+        String str = this.c;
+        cda cdaVar = this.b;
         switch (b) {
             case 0:
-                message.send_state = 2;
-                ddaVar.getNotificationCenter().k(23, Integer.valueOf(message.id));
-                ddaVar.c0(message.id);
-                ddaVar.h0(message.id, i != 0);
+                cdaVar.r.remove(str);
+                list.remove(str);
                 break;
             default:
-                message.send_state = 0;
-                ddaVar.getNotificationCenter().k(20, Integer.valueOf(i));
+                cdaVar.r.remove(str);
+                list.remove(str);
                 break;
         }
     }

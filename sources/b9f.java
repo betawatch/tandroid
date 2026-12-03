@@ -1,19 +1,44 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.content.Context;
+import com.google.android.gms.tasks.Task;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class b9f implements xv7 {
-    public static final b9f a = new b9f();
+public final class b9f {
+    public static zsf j;
+    public static final mhd k;
+    public final String a;
+    public final String b;
+    public final g8f c;
+    public final zoa d;
+    public final Task e;
+    public final Task f;
+    public final String g;
+    public final int h;
+    public final HashMap i = new HashMap();
 
     static {
-        utb.y(utb.p(qtd.class, new lrd(1)));
+        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
+        objArr[0].getClass();
+        objArr[1].getClass();
+        k = new mhd(objArr);
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
-        }
-        throw null;
+    public b9f(Context context, zoa zoaVar, g8f g8fVar, String str) {
+        this.a = context.getPackageName();
+        this.b = xo2.a(context);
+        this.d = zoaVar;
+        this.c = g8fVar;
+        qaf.n();
+        this.g = str;
+        hf9.I0();
+        this.e = hf9.O0(new xk7(this, (byte) 5));
+        hf9.I0();
+        zoaVar.getClass();
+        this.f = hf9.O0(new q8f(zoaVar, (byte) 0));
+        mhd mhdVar = k;
+        this.h = mhdVar.containsKey(str) ? xu3.d(context, (String) mhdVar.get(str), false) : -1;
     }
 }

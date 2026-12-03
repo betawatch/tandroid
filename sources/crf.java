@@ -1,54 +1,39 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class crf extends grf {
-    public static final Class c = DesugarCollections.unmodifiableList(Collections.EMPTY_LIST).getClass();
+public final class crf extends c4 {
+    public static final Parcelable.Creator<crf> CREATOR = new erf((byte) 0);
+    public final boolean a;
+    public final boolean b;
+    public final boolean c;
+    public final boolean d;
+    public final boolean e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // grf
-    public final void b(long j, Object obj, Object obj2) {
-        ArrayList arrayList;
-        List list = (List) osf.g(obj2, j);
-        int size = list.size();
-        List list2 = (List) osf.g(obj, j);
-        if (list2.isEmpty()) {
-            list2 = list2 instanceof arf ? new yqf(size) : ((list2 instanceof xrf) && (list2 instanceof lqf)) ? ((lqf) list2).zzg(size) : new ArrayList(size);
-            osf.i(obj, j, list2);
-        } else {
-            if (c.isAssignableFrom(list2.getClass())) {
-                ArrayList arrayList2 = new ArrayList(list2.size() + size);
-                arrayList2.addAll(list2);
-                osf.i(obj, j, arrayList2);
-                arrayList = arrayList2;
-            } else if (list2 instanceof msf) {
-                msf msfVar = (msf) list2;
-                yqf yqfVar = new yqf(msfVar.size() + size);
-                yqfVar.addAll(yqfVar.b.size(), msfVar);
-                osf.i(obj, j, yqfVar);
-                arrayList = yqfVar;
-            } else if ((list2 instanceof xrf) && (list2 instanceof lqf)) {
-                lqf lqfVar = (lqf) list2;
-                if (!((tof) lqfVar).a) {
-                    list2 = lqfVar.zzg(list2.size() + size);
-                    osf.i(obj, j, list2);
-                }
-            }
-            list2 = arrayList;
-        }
-        int size2 = list2.size();
-        int size3 = list.size();
-        if (size2 > 0 && size3 > 0) {
-            list2.addAll(list);
-        }
-        if (size2 > 0) {
-            list = list2;
-        }
-        osf.i(obj, j, list);
+    public crf(boolean z, boolean z2, boolean z3, boolean z4, boolean z5) {
+        this.a = z;
+        this.b = z2;
+        this.c = z3;
+        this.d = z4;
+        this.e = z5;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b ? 1 : 0);
+        v4f.q(parcel, 3, 4);
+        parcel.writeInt(this.c ? 1 : 0);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.d ? 1 : 0);
+        v4f.q(parcel, 5, 4);
+        parcel.writeInt(this.e ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

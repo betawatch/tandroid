@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fq extends nr4 {
+public final class fq extends mr4 {
     public final /* synthetic */ oq s;
     public final /* synthetic */ rq w;
 
@@ -13,12 +13,12 @@ public final class fq extends nr4 {
         this.s = oqVar;
     }
 
-    @Override // nr4
-    public final fqa b() {
+    @Override // mr4
+    public final eqa b() {
         return this.s;
     }
 
-    @Override // nr4
+    @Override // mr4
     public final boolean c() {
         rq rqVar = this.w;
         if (rqVar.getInternalPopup().a()) {

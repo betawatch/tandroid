@@ -1,21 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class mef {
-    public final Long a;
-    public final Long b;
-    public final Long c;
-    public final Long d;
-    public final Long e;
-    public final Long f;
+public final class mef extends cqf {
+    private static final mef zzb;
+    private int zzd;
+    private int zze;
+    private boolean zzf;
+    private int zzg;
+    private boolean zzh;
+    private kqf zzi;
+    private kqf zzj;
+    private String zzk;
 
-    public /* synthetic */ mef(p0f p0fVar) {
-        this.a = p0fVar.a;
-        this.b = p0fVar.b;
-        this.c = p0fVar.c;
-        this.d = p0fVar.d;
-        this.e = p0fVar.e;
-        this.f = p0fVar.f;
+    static {
+        mef mefVar = new mef();
+        zzb = mefVar;
+        cqf.e(mef.class, mefVar);
+    }
+
+    public mef() {
+        yrf yrfVar = yrf.d;
+        this.zzi = yrfVar;
+        this.zzj = yrfVar;
+        this.zzk = "";
+    }
+
+    @Override // cqf
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new zrf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", wk7.h, "zzf", "zzg", gl2.r, "zzh", "zzi", fkf.class, "zzj", fkf.class, "zzk"});
+        }
+        if (i2 == 3) {
+            return new mef();
+        }
+        if (i2 == 4) {
+            return new cke(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

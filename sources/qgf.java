@@ -1,96 +1,176 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-import android.content.ServiceConnection;
-import android.os.Build;
-import android.os.IBinder;
-import android.os.StrictMode;
-import java.util.HashMap;
+import android.content.SharedPreferences;
+import android.os.Looper;
+import java.util.HashSet;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qgf implements ServiceConnection {
-    public final HashMap a = new HashMap();
-    public byte b = 2;
-    public boolean c;
-    public IBinder d;
-    public final gef e;
-    public ComponentName f;
-    public final /* synthetic */ skf h;
+public final class qgf {
+    public static final ii6 i = new ii6("FeatureUsageAnalytics", null);
+    public static final String j = "21.4.0";
+    public static qgf k;
+    public final ohe a;
+    public final SharedPreferences b;
+    public final String c;
+    public long h;
+    public final HashSet f = new HashSet();
+    public final HashSet g = new HashSet();
+    public final ke9 e = new ke9(Looper.getMainLooper(), (byte) 3);
+    public final znd d = new znd(this, (byte) 4);
 
-    public qgf(skf skfVar, gef gefVar) {
-        this.h = skfVar;
-        this.e = gefVar;
+    public qgf(SharedPreferences sharedPreferences, ohe oheVar, String str) {
+        this.b = sharedPreferences;
+        this.a = oheVar;
+        this.c = str;
     }
 
-    public final ru2 a(String str) {
-        try {
-            Intent a = kid.a(this.h.b, this.e);
-            this.b = (byte) 3;
-            StrictMode.VmPolicy vmPolicy = StrictMode.getVmPolicy();
-            if (Build.VERSION.SDK_INT >= 31) {
-                StrictMode.setVmPolicy(rsd.a(new StrictMode.VmPolicy.Builder(vmPolicy)).build());
-            }
-            try {
-                skf skfVar = this.h;
-                uu2 uu2Var = skfVar.d;
-                Context context = skfVar.b;
-                gef gefVar = this.e;
-                boolean N = uu2Var.N(context, str, a, this, 4225);
-                this.c = N;
-                if (N) {
-                    skfVar.c.sendMessageDelayed(skfVar.c.obtainMessage(1, gefVar), skfVar.f);
-                    return ru2.f;
-                }
-                this.b = (byte) 2;
-                try {
-                    skfVar.d.L(skfVar.b, this);
-                } catch (IllegalArgumentException unused) {
-                }
-                return new ru2(16, null, null);
-            } finally {
-                StrictMode.setVmPolicy(vmPolicy);
-            }
-        } catch (zhd e) {
-            return e.a;
+    public static void a(scf scfVar) {
+        qgf qgfVar;
+        if (!ohe.j || (qgfVar = k) == null) {
+            return;
+        }
+        SharedPreferences sharedPreferences = qgfVar.b;
+        String num = Integer.toString(scfVar.a);
+        SharedPreferences.Editor edit = sharedPreferences.edit();
+        String i2 = z00.i("feature_usage_timestamp_reported_feature_", num);
+        if (!sharedPreferences.contains(i2)) {
+            i2 = z00.i("feature_usage_timestamp_detected_feature_", num);
+        }
+        edit.putLong(i2, System.currentTimeMillis()).apply();
+        qgfVar.f.add(scfVar);
+        qgfVar.e.post(qgfVar.d);
+    }
+
+    public static scf b(String str) {
+        switch (Integer.parseInt(str)) {
+            case 0:
+                return scf.b;
+            case 1:
+                return scf.c;
+            case 2:
+                return scf.d;
+            case 3:
+                return scf.e;
+            case 4:
+                return scf.f;
+            case 5:
+                return scf.h;
+            case 6:
+                return scf.n;
+            case 7:
+                return scf.r;
+            case 8:
+                return scf.s;
+            case 9:
+                return scf.w;
+            case 10:
+                return scf.x;
+            case 11:
+                return scf.y;
+            case 12:
+                return scf.E;
+            case 13:
+                return scf.F;
+            case 14:
+                return scf.G;
+            case 15:
+                return scf.H;
+            case 16:
+                return scf.I;
+            case 17:
+                return scf.J;
+            case 18:
+                return scf.K;
+            case 19:
+                return scf.L;
+            case 20:
+                return scf.M;
+            case 21:
+                return scf.N;
+            case 22:
+                return scf.O;
+            case 23:
+                return scf.P;
+            case 24:
+                return scf.Q;
+            case 25:
+                return scf.R;
+            case 26:
+                return scf.S;
+            case 27:
+                return scf.T;
+            case 28:
+                return scf.U;
+            case 29:
+                return scf.V;
+            case ds7.S /* 30 */:
+                return scf.W;
+            case 31:
+                return scf.X;
+            case 32:
+                return scf.Y;
+            case 33:
+                return scf.Z;
+            case 34:
+                return scf.a0;
+            case 35:
+                return scf.b0;
+            case 36:
+                return scf.c0;
+            case 37:
+                return scf.d0;
+            case 38:
+                return scf.e0;
+            case 39:
+                return scf.f0;
+            case 40:
+                return scf.g0;
+            case 41:
+                return scf.h0;
+            case 42:
+                return scf.i0;
+            case 43:
+                return scf.j0;
+            case 44:
+                return scf.k0;
+            case 45:
+                return scf.l0;
+            case 46:
+                return scf.m0;
+            case 47:
+                return scf.n0;
+            case 48:
+                return scf.o0;
+            case 49:
+                return scf.p0;
+            case 50:
+                return scf.q0;
+            case ds7.n0 /* 51 */:
+                return scf.r0;
+            case ds7.o0 /* 52 */:
+                return scf.s0;
+            case ds7.p0 /* 53 */:
+                return scf.t0;
+            case ds7.q0 /* 54 */:
+                return scf.u0;
+            case ds7.r0 /* 55 */:
+                return scf.v0;
+            default:
+                return null;
         }
     }
 
-    @Override // android.content.ServiceConnection
-    public final void onBindingDied(ComponentName componentName) {
-        onServiceDisconnected(componentName);
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceConnected(ComponentName componentName, IBinder iBinder) {
-        skf skfVar = this.h;
-        synchronized (skfVar.a) {
-            skfVar.c.removeMessages(1, this.e);
-            this.d = iBinder;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceConnected(componentName, iBinder);
-            }
-            this.b = (byte) 1;
+    public final void c(HashSet hashSet) {
+        if (hashSet.isEmpty()) {
+            return;
         }
-    }
-
-    @Override // android.content.ServiceConnection
-    public final void onServiceDisconnected(ComponentName componentName) {
-        skf skfVar = this.h;
-        synchronized (skfVar.a) {
-            skfVar.c.removeMessages(1, this.e);
-            this.d = null;
-            this.f = componentName;
-            Iterator it = this.a.values().iterator();
-            while (it.hasNext()) {
-                ((ServiceConnection) it.next()).onServiceDisconnected(componentName);
-            }
-            this.b = (byte) 2;
+        SharedPreferences.Editor edit = this.b.edit();
+        Iterator it = hashSet.iterator();
+        while (it.hasNext()) {
+            edit.remove((String) it.next());
         }
+        edit.apply();
     }
 }

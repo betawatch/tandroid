@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ak3 implements zz1, fhb {
+public final class ak3 implements zz1, ehb {
     public final /* synthetic */ rl3 a;
 
     public /* synthetic */ ak3(rl3 rl3Var) {
@@ -43,11 +43,11 @@ public final class ak3 implements zz1, fhb {
     public final void L0(CharSequence charSequence, boolean z, boolean z2) {
         rl3 rl3Var = this.a;
         ol.e3(new aj3(rl3Var, (byte) 18), 100L);
-        hka hkaVar = rl3Var.I2;
-        if (hkaVar != null) {
+        gka gkaVar = rl3Var.I2;
+        if (gkaVar != null) {
             if (z) {
-                if (hkaVar.h) {
-                    hkaVar.e(charSequence, true);
+                if (gkaVar.h) {
+                    gkaVar.e(charSequence, true);
                 }
             } else {
                 ui3 ui3Var = rl3Var.J2;
@@ -66,10 +66,10 @@ public final class ak3 implements zz1, fhb {
         return false;
     }
 
-    @Override // fhb
-    public final jhb b(long j) {
+    @Override // ehb
+    public final ihb b(long j) {
         gk3 gk3Var = this.a.F0;
-        return jhb.c(gk3Var != null ? gk3Var.e(j) : null);
+        return ihb.c(gk3Var != null ? gk3Var.e(j) : null);
     }
 
     @Override // zz1
@@ -77,11 +77,11 @@ public final class ak3 implements zz1, fhb {
         return true;
     }
 
-    @Override // fhb
-    public final void c(long j, hwa hwaVar) {
+    @Override // ehb
+    public final void c(long j, gwa gwaVar) {
         rl3 rl3Var = this.a;
         if (rl3Var.F0 == null) {
-            hwaVar.run();
+            gwaVar.run();
             return;
         }
         rl3Var.R4(false, true);
@@ -92,7 +92,7 @@ public final class ak3 implements zz1, fhb {
         } else {
             rl3Var.F0.k(j);
         }
-        rl3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, hwaVar, (byte) 2));
+        rl3Var.f0[0].a.getViewTreeObserver().addOnPreDrawListener(new z(this, gwaVar, (byte) 2));
     }
 
     @Override // zz1
@@ -124,7 +124,7 @@ public final class ak3 implements zz1, fhb {
         }
         ArrayList arrayList2 = new ArrayList();
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(oj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
+            arrayList2.add(nj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
         }
         rl3Var.E2.r(rl3Var, arrayList2, charSequence, false, z, i, i2, null);
     }

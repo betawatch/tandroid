@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class a54 implements List, Serializable, RandomAccess {
     public static final a54 a = new a54();
@@ -78,7 +78,7 @@ public final class a54 implements List, Serializable, RandomAccess {
         if (i == 0) {
             return z44.a;
         }
-        xt3.g(dn9.k(i, "Index: "));
+        xt3.g(cn9.k(i, "Index: "));
         return null;
     }
 

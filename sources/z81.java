@@ -9,13 +9,13 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.CheckBox;
 import org.telegram.ui.Components.r;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class z81 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public z81(z42 z42Var, ad9 ad9Var) {
+    public z81(z42 z42Var, zc9 zc9Var) {
         this.a = (byte) 28;
         this.b = z42Var;
     }
@@ -195,9 +195,9 @@ public final class z81 extends AnimatorListenerAdapter {
                 ((ha2) obj).w.setVisibility(4);
                 break;
             case 23:
-                n87 n87Var = (n87) obj;
-                n87Var.j = false;
-                n87Var.i = false;
+                m87 m87Var = (m87) obj;
+                m87Var.j = false;
+                m87Var.i = false;
                 break;
             case 24:
                 qe2 qe2Var = (qe2) obj;
@@ -227,9 +227,9 @@ public final class z81 extends AnimatorListenerAdapter {
                 break;
             case 26:
                 eg2 eg2Var = (eg2) obj;
-                rwb rwbVar = eg2Var.G1;
-                if (rwbVar != null) {
-                    if (rwbVar.getParent() != null) {
+                qwb qwbVar = eg2Var.G1;
+                if (qwbVar != null) {
+                    if (qwbVar.getParent() != null) {
                         ((ViewGroup) eg2Var.G1.getParent()).removeView(eg2Var.G1);
                     }
                     eg2Var.G1 = null;
@@ -238,20 +238,20 @@ public final class z81 extends AnimatorListenerAdapter {
                 super.onAnimationEnd(animator);
                 break;
             case 27:
-                rwb rwbVar2 = (rwb) obj;
-                rwbVar2.c = null;
-                rwbVar2.a.setShader(null);
-                rwbVar2.n = null;
-                rwbVar2.r = null;
-                rwbVar2.setImageDrawable(null);
-                ol.C2(rwbVar2);
+                qwb qwbVar2 = (qwb) obj;
+                qwbVar2.c = null;
+                qwbVar2.a.setShader(null);
+                qwbVar2.n = null;
+                qwbVar2.r = null;
+                qwbVar2.setImageDrawable(null);
+                ol.C2(qwbVar2);
                 break;
             case 28:
                 z42 z42Var = (z42) obj;
-                ln4 ln4Var = z42Var.b;
-                ln4Var.setAlpha(1.0f);
-                ad9.w0(ln4Var);
-                ((rh2) z42Var.d).c.removeView(ln4Var);
+                kn4 kn4Var = z42Var.b;
+                kn4Var.setAlpha(1.0f);
+                zc9.w0(kn4Var);
+                ((rh2) z42Var.d).c.removeView(kn4Var);
                 break;
             case 29:
                 CheckBox checkBox = (CheckBox) obj;

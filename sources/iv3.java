@@ -2,7 +2,7 @@
 
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iv3 {
     public final /* synthetic */ byte a;
@@ -29,20 +29,20 @@ public final /* synthetic */ class iv3 {
                 }
                 break;
             case 1:
-                e25 e25Var = (e25) obj;
-                e25Var.h++;
-                e25Var.j += z ? 1 : -1;
+                d25 d25Var = (d25) obj;
+                d25Var.h++;
+                d25Var.j += z ? 1 : -1;
                 break;
             case 2:
                 ((Runnable) obj).run();
                 break;
             default:
-                ywc ywcVar = (ywc) obj;
-                ppa ppaVar = ywcVar.w;
-                if ((i == 1 || i == 3) && (waVar = ywcVar.a) != null) {
-                    ywcVar.s = z;
-                    waVar.removeCallbacks(ppaVar);
-                    ppaVar.run();
+                xwc xwcVar = (xwc) obj;
+                opa opaVar = xwcVar.w;
+                if ((i == 1 || i == 3) && (waVar = xwcVar.a) != null) {
+                    xwcVar.s = z;
+                    waVar.removeCallbacks(opaVar);
+                    opaVar.run();
                     break;
                 }
                 break;

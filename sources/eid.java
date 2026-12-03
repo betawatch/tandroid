@@ -1,48 +1,51 @@
 // default package
 
-import android.content.Context;
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class eid {
-    public static final ji6 a = new ji6("CastDynamiteModule", null);
+public final class eid extends kid {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ kid w;
 
-    public static xid a(Context context, le1 le1Var, bod bodVar, HashMap hashMap) {
-        xid nidVar;
-        zid b = b(context);
-        zv7 zv7Var = new zv7(context.getApplicationContext());
-        Parcel R = b.R();
-        trd.d(R, zv7Var);
-        trd.c(R, le1Var);
-        trd.d(R, bodVar);
-        R.writeMap(hashMap);
-        Parcel T = b.T(R, 1);
-        IBinder readStrongBinder = T.readStrongBinder();
-        int i = tid.b;
-        if (readStrongBinder == null) {
-            nidVar = null;
-        } else {
-            IInterface queryLocalInterface = readStrongBinder.queryLocalInterface("com.google.android.gms.cast.framework.ICastContext");
-            nidVar = queryLocalInterface instanceof xid ? (xid) queryLocalInterface : new nid(readStrongBinder, "com.google.android.gms.cast.framework.ICastContext", (byte) 3);
-        }
-        T.recycle();
-        return nidVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public eid(kid kidVar, int i, int i2) {
+        super((byte) 3);
+        this.w = kidVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public static zid b(Context context) {
-        try {
-            IBinder b = xu3.c(context, xu3.b, "com.google.android.gms.cast.framework.dynamite").b("com.google.android.gms.cast.framework.internal.CastDynamiteModuleImpl");
-            if (b == null) {
-                return null;
-            }
-            IInterface queryLocalInterface = b.queryLocalInterface("com.google.android.gms.cast.framework.internal.ICastDynamiteModule");
-            return queryLocalInterface instanceof zid ? (zid) queryLocalInterface : new zid(b, "com.google.android.gms.cast.framework.internal.ICastDynamiteModule", (byte) 3);
-        } catch (uu3 e) {
-            throw new el7(e);
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        qff.a(i, this.s);
+        return this.w.get(i + this.r);
+    }
+
+    @Override // sad
+    public final Object[] r() {
+        return this.w.r();
+    }
+
+    @Override // sad
+    public final int s() {
+        return this.w.s() + this.r;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // sad
+    public final int t() {
+        return this.w.s() + this.r + this.s;
+    }
+
+    @Override // kid, java.util.List
+    /* renamed from: z */
+    public final kid subList(int i, int i2) {
+        qff.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

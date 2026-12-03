@@ -16,9 +16,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Stories.ProfileStoriesView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class eh implements dv7, jv2, md, OnFailureListener, r39, bib, ew6, zi0 {
+public final /* synthetic */ class eh implements cv7, jv2, md, OnFailureListener, q39, aib, dw6, zi0 {
     public final /* synthetic */ Object a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -33,27 +33,27 @@ public final /* synthetic */ class eh implements dv7, jv2, md, OnFailureListener
         this.e = obj5;
     }
 
-    @Override // r39
+    @Override // q39
     public final void a(ej0 ej0Var, List list) {
-        ol.d3(new ve7(this.a, (Object) ej0Var, (Object) list, this.b, this.c, this.d, this.e, (byte) 13));
+        ol.d3(new ue7(this.a, (Object) ej0Var, (Object) list, this.b, this.c, this.d, this.e, (byte) 13));
     }
 
-    @Override // ew6
+    @Override // dw6
     public final void b(String str, ArrayList arrayList) {
         TLRPC.TL_availableReaction tL_availableReaction;
-        y6a y6aVar = (y6a) this.a;
+        x6a x6aVar = (x6a) this.a;
         LinkedHashSet linkedHashSet = (LinkedHashSet) this.b;
         HashMap hashMap = (HashMap) this.c;
         ArrayList arrayList2 = (ArrayList) this.d;
         Runnable runnable = (Runnable) this.e;
         for (int i = 0; i < arrayList.size(); i++) {
             try {
-                if (((dw6) arrayList.get(i)).a.startsWith("animated_")) {
-                    linkedHashSet.add(Long.valueOf(Long.parseLong(((dw6) arrayList.get(i)).a.substring(9))));
+                if (((cw6) arrayList.get(i)).a.startsWith("animated_")) {
+                    linkedHashSet.add(Long.valueOf(Long.parseLong(((cw6) arrayList.get(i)).a.substring(9))));
                 } else {
-                    int i2 = y6aVar.a0;
-                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((dw6) arrayList.get(i)).a)) != null) {
-                        arrayList2.add(fa9.c(tL_availableReaction));
+                    int i2 = x6aVar.a0;
+                    if ((i2 == 1 || i2 == 11 || i2 == 2) && (tL_availableReaction = (TLRPC.TL_availableReaction) hashMap.get(((cw6) arrayList.get(i)).a)) != null) {
+                        arrayList2.add(ea9.c(tL_availableReaction));
                     }
                 }
             } catch (Exception unused) {
@@ -68,43 +68,43 @@ public final /* synthetic */ class eh implements dv7, jv2, md, OnFailureListener
         ArrayList arrayList = (ArrayList) this.b;
         String str = (String) this.c;
         AtomicInteger atomicInteger = (AtomicInteger) this.d;
-        cd7 cd7Var = (cd7) this.e;
+        bd7 bd7Var = (bd7) this.e;
         if (ej0Var.a == 0) {
-            ve4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
+            ue4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": OK");
             arrayList.add(str);
             if (atomicInteger.get() == arrayList.size()) {
-                cd7Var.run();
+                bd7Var.run();
                 return;
             }
             return;
         }
-        ve4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + ej0Var.a + " " + ej0Var.c);
+        ue4.b("BillingController.launchBillingFlow, consumed " + purchase.b() + ": " + ej0Var.a + " " + ej0Var.c);
         arrayList.add(null);
         if (atomicInteger.get() == arrayList.size()) {
-            cd7Var.run();
+            bd7Var.run();
         }
     }
 
-    @Override // dv7
-    public final void e(fv7 fv7Var, int i) {
-        qj.c((a61) this.a, (fv7) this.b, (fv7) this.c, (fv7) this.d, (fv7) this.e);
+    @Override // cv7
+    public final void e(ev7 ev7Var, int i) {
+        qj.c((a61) this.a, (ev7) this.b, (ev7) this.c, (ev7) this.d, (ev7) this.e);
     }
 
     @Override // zi0
     public final void f(ej0 ej0Var, List list) {
-        ol.d3(new ve7(this.a, (Object) list, this.b, this.c, this.d, (Object) ej0Var, this.e, (byte) 19));
+        ol.d3(new ue7(this.a, (Object) list, this.b, this.c, this.d, (Object) ej0Var, this.e, (byte) 19));
     }
 
-    @Override // bib
+    @Override // aib
     public final void h(float f, Canvas canvas, RectF rectF, boolean z) {
-        yt8 yt8Var = (yt8) this.a;
+        xt8 xt8Var = (xt8) this.a;
         RectF rectF2 = (RectF) this.b;
-        s09 s09Var = (s09) this.c;
+        r09 r09Var = (r09) this.c;
         RectF rectF3 = (RectF) this.d;
-        s09 s09Var2 = (s09) this.e;
-        RectF rectF4 = s09Var.m;
+        r09 r09Var2 = (r09) this.e;
+        RectF rectF4 = r09Var.m;
         rectF2.set(rectF4);
-        RectF rectF5 = s09Var2.m;
+        RectF rectF5 = r09Var2.m;
         rectF3.set(rectF5);
         rectF4.set(rectF);
         try {
@@ -116,9 +116,9 @@ public final /* synthetic */ class eh implements dv7, jv2, md, OnFailureListener
             rectF5.set(centerX - width2, centerY - height, centerX + width2, centerY + height);
         } catch (Exception unused) {
         }
-        uv8 uv8Var = (uv8) yt8Var.b;
+        tv8 tv8Var = (tv8) xt8Var.b;
         int i = ProfileStoriesView.t0;
-        uv8Var.a(canvas, s09Var, s09Var2);
+        tv8Var.a(canvas, r09Var, r09Var2);
         rectF4.set(rectF2);
         rectF5.set(rectF3);
     }
@@ -128,27 +128,27 @@ public final /* synthetic */ class eh implements dv7, jv2, md, OnFailureListener
         wy0 wy0Var = (wy0) this.a;
         boolean[] zArr = (boolean[]) this.b;
         vy0 vy0Var = (vy0) this.c;
-        qic qicVar = (qic) this.d;
+        pic picVar = (pic) this.d;
         pd[] pdVarArr = (pd[]) this.e;
         zArr[0] = true;
         wy0Var.h(wy0Var.x, vy0Var, true);
-        qicVar.a(Boolean.TRUE);
+        picVar.a(Boolean.TRUE);
         pdVarArr[0].dismiss();
     }
 
     @Override // com.google.android.gms.tasks.OnFailureListener
     public final void onFailure(Exception exc) {
-        jy4 jy4Var = (jy4) this.a;
-        fy4 fy4Var = (fy4) this.b;
+        iy4 iy4Var = (iy4) this.a;
+        ey4 ey4Var = (ey4) this.b;
         e43 e43Var = (e43) this.c;
         Executor executor = (Executor) this.d;
         CancellationSignal cancellationSignal = (CancellationSignal) this.e;
         exc.getClass();
         CredentialProviderPlayServicesImpl.Companion.getClass();
-        jy4Var.getClass();
-        for (h43 h43Var : jy4Var.a) {
+        iy4Var.getClass();
+        for (h43 h43Var : iy4Var.a) {
         }
         Log.w("GetCredentialController", "Pre-u credman get flow failed; retrying with gis flow");
-        new m43(fy4Var.e).g(jy4Var, cancellationSignal, executor, e43Var);
+        new m43(ey4Var.e).g(iy4Var, cancellationSignal, executor, e43Var);
     }
 }

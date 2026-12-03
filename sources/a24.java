@@ -2,9 +2,9 @@
 
 import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class a24 extends m95 {
+public final class a24 extends l95 {
     public final /* synthetic */ r44 Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -13,9 +13,9 @@ public final class a24 extends m95 {
         this.Q = r44Var;
     }
 
-    @Override // m95, v86, ad9
-    public final int n0(int i, dj2 dj2Var, md9 md9Var) {
-        int n0 = super.n0(i, dj2Var, md9Var);
+    @Override // l95, u86, zc9
+    public final int n0(int i, dj2 dj2Var, ld9 ld9Var) {
+        int n0 = super.n0(i, dj2Var, ld9Var);
         r44 r44Var = this.Q;
         if (n0 != 0 && r44Var.E0.getScrollState() == 1) {
             r44Var.Y1 = false;
@@ -30,14 +30,14 @@ public final class a24 extends m95 {
         return n0;
     }
 
-    @Override // ad9
-    public final void u0(RecyclerView recyclerView, md9 md9Var, int i) {
+    @Override // zc9
+    public final void u0(RecyclerView recyclerView, ld9 ld9Var, int i) {
         try {
-            x86 x86Var = new x86(recyclerView.getContext(), 2);
-            x86Var.a = i;
-            v0(x86Var);
+            w86 w86Var = new w86(recyclerView.getContext(), 2);
+            w86Var.a = i;
+            v0(w86Var);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 }

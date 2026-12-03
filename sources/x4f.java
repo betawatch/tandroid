@@ -1,21 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class x4f {
-    public final mcf a;
-    public final m4f b;
-    public final b4f c;
-    public final j8f d;
-    public final y7f e;
-    public final x0e f;
+public final class x4f implements wv7 {
+    public static final x4f a = new x4f();
 
-    public /* synthetic */ x4f(qp qpVar) {
-        this.a = (mcf) qpVar.a;
-        this.b = (m4f) qpVar.b;
-        this.c = (b4f) qpVar.c;
-        this.d = (j8f) qpVar.d;
-        this.e = (y7f) qpVar.e;
-        this.f = (x0e) qpVar.f;
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

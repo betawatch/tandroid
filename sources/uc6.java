@@ -1,177 +1,157 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.ColorFilter;
 import android.graphics.Paint;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.Rect;
+import android.graphics.Path;
 import android.graphics.RectF;
-import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.text.Layout;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import org.telegram.messenger.ImageReceiver;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class uc6 extends Drawable {
-    public static final float[][] h = {new float[]{7.0f, 9.5f, 10.25f}, new float[]{12.0f, 17.0f, 10.25f}, new float[]{7.0f, 13.0f, 13.75f}, new float[]{15.5f, 17.0f, 13.75f}};
-    public final Paint a;
-    public final Paint b;
-    public final RectF c;
-    public float d;
-    public boolean e;
-    public ValueAnimator f;
-    public int g;
+public final class uc6 extends ViewGroup {
+    public int E;
+    public boolean F;
+    public final /* synthetic */ vc6 G;
+    public final long a;
+    public boolean b;
+    public long c;
+    public final ImageReceiver d;
+    public final TextView e;
+    public final iq3 f;
+    public final Paint h;
+    public final tm n;
+    public final tm r;
+    public final RectF s;
+    private final Path w;
+    public int x;
+    public int y;
 
-    public uc6(boolean z) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public uc6(vc6 vc6Var, Context context, long j) {
+        super(context);
+        this.G = vc6Var;
+        ImageReceiver imageReceiver = new ImageReceiver(this);
+        this.d = imageReceiver;
         Paint paint = new Paint(1);
-        this.a = paint;
-        Paint paint2 = new Paint(1);
-        this.b = paint2;
-        this.c = new RectF();
-        this.g = es7.d4;
-        this.e = z;
-        this.d = z ? 1.0f : 0.0f;
-        paint.setColor(-1);
-        Paint.Style style = Paint.Style.STROKE;
-        paint.setStyle(style);
-        Paint.Cap cap = Paint.Cap.ROUND;
-        paint.setStrokeCap(cap);
-        paint.setStrokeJoin(Paint.Join.ROUND);
-        paint2.setStyle(style);
-        paint2.setStrokeCap(cap);
-        paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.h = paint;
+        j63 j63Var = j63.h;
+        this.n = new tm(this, 0L, 320L, j63Var);
+        this.r = new tm(this, 0L, 320L, j63Var);
+        this.s = new RectF();
+        this.w = new Path();
+        this.a = j;
+        TextView textView = new TextView(context);
+        this.e = textView;
+        textView.setTextSize(1, 14.0f);
+        textView.setTextColor(-1);
+        textView.setIncludeFontPadding(false);
+        addView(textView);
+        iq3 iq3Var = new iq3(textView);
+        this.f = iq3Var;
+        iq3Var.c(-9717249, -1, true);
+        imageReceiver.q0(ol.M(11.0f));
+        paint.setColor(-13946053);
+        setWillNotDraw(false);
     }
 
-    public final void a(boolean z, boolean z2) {
-        if (this.e == z) {
-            if (this.f != null) {
-                return;
-            }
-            if (this.d == (z ? 1.0f : 0.0f)) {
-                return;
-            }
-        }
-        this.e = z;
-        ValueAnimator valueAnimator = this.f;
-        if (valueAnimator != null) {
-            valueAnimator.cancel();
-            this.f = null;
-        }
-        if (!z2) {
-            this.d = z ? 1.0f : 0.0f;
-            invalidateSelf();
-            return;
-        }
-        ValueAnimator ofFloat = ValueAnimator.ofFloat(this.d, z ? 1.0f : 0.0f);
-        this.f = ofFloat;
-        ofFloat.setDuration(z ? 420L : 340L);
-        this.f.setInterpolator(j63.h);
-        this.f.addUpdateListener(new yh4(this, (byte) 22));
-        this.f.start();
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:19:0x00c4  */
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00c6  */
-    @Override // android.graphics.drawable.Drawable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void draw(Canvas canvas) {
-        Canvas canvas2;
-        float f;
-        Paint paint;
-        Rect bounds = getBounds();
-        float min = Math.min(bounds.width(), bounds.height()) / 24.0f;
-        float M = ol.M(1.33f);
-        Paint paint2 = this.a;
-        paint2.setStrokeWidth(M);
-        paint2.setAlpha(this.g);
-        Paint paint3 = this.b;
-        paint3.setStrokeWidth(1.5f * M);
-        Canvas canvas3 = canvas;
-        int saveLayerAlpha = canvas3.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, es7.d4);
-        float f2 = 12.0f * min;
-        canvas3.translate(bounds.centerX() - f2, bounds.centerY() - f2);
-        boolean z = this.e;
-        float f3 = this.d;
-        if (!z) {
-            f3 = 1.0f - f3;
-        }
-        float sin = 1.0f - ((((float) Math.sin(f3 * 3.141592653589793d)) * 0.1f) * ((f3 >= 1.0f || f3 <= 0.0f) ? 0.0f : 1.0f));
-        canvas3.save();
-        canvas3.scale(sin, sin, f2, f2);
-        float f4 = 3.5f * min;
-        RectF rectF = this.c;
-        rectF.set(f4, 5.5f * min, 20.5f * min, 18.5f * min);
-        canvas3.drawRoundRect(rectF, f4, f4, paint2);
-        int i = 0;
-        while (i < 4) {
-            float[] fArr = h[i];
-            if (this.e) {
-                float f5 = this.d;
-                if (f5 < 1.0f) {
-                    f = Math.max(0.0f, Math.min(1.0f, (f5 - (i * 0.12f)) / 0.5f));
-                    if (f > 0.0f) {
-                        paint = paint2;
-                    } else {
-                        float f6 = fArr[0];
-                        float A = jg4.A(fArr[1], f6, f, f6);
-                        float f7 = fArr[2] * min;
-                        paint = paint2;
-                        canvas3.drawLine(f6 * min, f7, A * min, f7, paint);
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        boolean z = false;
+        float e = this.n.e(false, this.y);
+        float e2 = this.r.e(false, this.E);
+        RectF rectF = this.s;
+        float f = 0.0f;
+        rectF.set(0.0f, 0.0f, e, e2);
+        this.w.rewind();
+        this.w.addRoundRect(rectF, ol.M(14.0f), ol.M(14.0f), Path.Direction.CW);
+        canvas.drawPath(this.w, this.h);
+        if (Build.VERSION.SDK_INT >= 29) {
+            vc6 vc6Var = this.G;
+            if (vc6Var.b != null && canvas.isHardwareAccelerated()) {
+                View view = this;
+                float f2 = 0.0f;
+                while (true) {
+                    if (view == vc6Var.d) {
+                        z = true;
+                        break;
                     }
-                    i++;
-                    canvas3 = canvas;
-                    paint2 = paint;
+                    f += view.getX();
+                    f2 += view.getY();
+                    Object parent = view.getParent();
+                    if (!(parent instanceof View)) {
+                        break;
+                    } else {
+                        view = (View) parent;
+                    }
+                }
+                if (z) {
+                    canvas.save();
+                    canvas.clipPath(this.w);
+                    canvas.translate(-f, -f2);
+                    float f3 = vc6Var.c;
+                    canvas.scale(f3, f3);
+                    canvas.drawRenderNode(vc6Var.b);
+                    canvas.restore();
                 }
             }
-            f = 1.0f;
-            if (f > 0.0f) {
-            }
-            i++;
-            canvas3 = canvas;
-            paint2 = paint;
         }
-        Paint paint4 = paint2;
+        canvas.save();
+        canvas.clipPath(this.w);
+        super.dispatchDraw(canvas);
         canvas.restore();
-        float f8 = 1.0f - this.d;
-        if (f8 > 0.0f) {
-            float f9 = min * 3.75f;
-            float x = z00.x(min, 16.5f, f8, f9);
-            float f10 = M * 0.8f;
-            canvas.drawLine(f9 + f10, f9 - f10, x + f10, x - f10, paint3);
-            canvas.drawLine(f9, f9, x, x, paint4);
-            canvas2 = canvas;
-        } else {
-            canvas2 = canvas;
+        this.d.h(canvas, null);
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        this.d.I();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        this.d.K();
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        TextView textView = this.e;
+        Layout layout = textView.getLayout();
+        int M = ol.M(19.0f);
+        int i5 = 0;
+        if (layout != null && layout.getLineCount() > 0) {
+            i5 = layout.getLineBaseline(0);
         }
-        canvas2.restoreToCount(saveLayerAlpha);
+        int i6 = M - i5;
+        textView.layout(ol.M(32.0f), i6, textView.getMeasuredWidth() + ol.M(32.0f), textView.getMeasuredHeight() + i6);
+        this.d.i0(ol.M(4.0f), ol.M(3.0f), ol.M(22.0f), ol.M(22.0f));
+        setPivotX(0.0f);
+        setPivotY(i4 - i2);
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return ol.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return ol.M(24.0f);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -3;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.g = i;
-        invalidateSelf();
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
-        this.a.setColorFilter(colorFilter);
-        invalidateSelf();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(Math.max(0, size - ol.M(44.0f)), TLObject.FLAG_31);
+        TextView textView = this.e;
+        textView.measure(makeMeasureSpec, 0);
+        this.y = ol.M(44.0f) + textView.getMeasuredWidth();
+        int e = my6.e(8.0f, textView.getMeasuredHeight(), ol.M(28.0f));
+        this.E = e;
+        setMeasuredDimension(size, e);
+        if (!this.F) {
+            this.F = true;
+            this.n.e(true, this.y);
+            this.r.e(true, this.E);
+        }
+        invalidate();
     }
 }

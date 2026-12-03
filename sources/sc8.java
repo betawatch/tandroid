@@ -1,49 +1,91 @@
 // default package
 
-import android.view.KeyEvent;
+import android.text.Editable;
+import java.util.ArrayList;
+import java.util.HashMap;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sc8 implements vw4, k8, oj {
+public final class sc8 implements he8 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ wc8 b;
+    public final /* synthetic */ HashMap b;
+    public final /* synthetic */ ArrayList c;
+    public final /* synthetic */ vc8 d;
 
-    public /* synthetic */ sc8(wc8 wc8Var, byte b) {
+    public /* synthetic */ sc8(vc8 vc8Var, HashMap hashMap, ArrayList arrayList, byte b) {
         this.a = b;
-        this.b = wc8Var;
+        this.d = vc8Var;
+        this.b = hashMap;
+        this.c = arrayList;
     }
 
-    @Override // vw4
-    public final boolean c(ls6 ls6Var) {
+    @Override // he8
+    public final void b() {
         byte b = this.a;
-        wc8 wc8Var = this.b;
-        switch (b) {
-        }
-        return wc8Var.b.containsValue(ls6Var);
     }
 
-    @Override // k8
-    public final void j(KeyEvent keyEvent) {
-        wc8 wc8Var;
-        m8 m8Var;
-        if (keyEvent.getKeyCode() == 4 && keyEvent.getRepeatCount() == 0 && (m8Var = (wc8Var = this.b).L) != null && m8Var.isShowing()) {
-            wc8Var.L.d(true);
-        }
-    }
-
-    @Override // oj
-    public final void y(int i, int i2, boolean z) {
+    @Override // he8
+    public final boolean d() {
         byte b = this.a;
-        wc8 wc8Var = this.b;
+        return true;
+    }
+
+    @Override // he8
+    public final void j(Editable editable) {
+        byte b = this.a;
+        vc8 vc8Var = this.d;
         switch (b) {
-            case 3:
-                wc8Var.a0(wc8Var.b, wc8Var.c, z, i);
-                wc8Var.finishFragment();
+            case 0:
+                nw3 nw3Var = vc8Var.P;
+                vc8Var.a = editable;
+                nw3Var.setText(editable);
                 break;
             default:
-                wc8Var.a0(wc8Var.b, wc8Var.c, z, i);
-                wc8Var.finishFragment();
+                nw3 nw3Var2 = vc8Var.P;
+                vc8Var.a = editable;
+                nw3Var2.setText(editable);
                 break;
         }
+    }
+
+    @Override // he8
+    public final void q() {
+        byte b = this.a;
+    }
+
+    @Override // he8
+    public final void s(int i, boolean z, boolean z2) {
+        byte b = this.a;
+        ArrayList arrayList = this.c;
+        HashMap hashMap = this.b;
+        vc8 vc8Var = this.d;
+        switch (b) {
+            case 0:
+                vc8Var.removeSelfFromStack();
+                if (!z) {
+                    vc8Var.a0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
+            default:
+                vc8Var.removeSelfFromStack();
+                if (!z) {
+                    vc8Var.a0(hashMap, arrayList, z2, i);
+                    break;
+                }
+                break;
+        }
+    }
+
+    private final void a() {
+    }
+
+    private final void c() {
+    }
+
+    private final void e() {
+    }
+
+    private final void f() {
     }
 }

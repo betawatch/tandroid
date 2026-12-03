@@ -10,99 +10,99 @@ import java.util.ArrayList;
 import java.util.List;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class a23 {
-    public static final co4 a;
+    public static final bo4 a;
 
     static {
-        r06 r06Var = new r06();
+        q06 q06Var = new q06();
         q60 q60Var = q60.a;
-        r06Var.a(y13.class, q60Var);
-        r06Var.a(z80.class, q60Var);
+        q06Var.a(y13.class, q60Var);
+        q06Var.a(z80.class, q60Var);
         y60 y60Var = y60.a;
-        r06Var.a(x13.class, y60Var);
-        r06Var.a(k90.class, y60Var);
+        q06Var.a(x13.class, y60Var);
+        q06Var.a(k90.class, y60Var);
         v60 v60Var = v60.a;
-        r06Var.a(f13.class, v60Var);
-        r06Var.a(l90.class, v60Var);
+        q06Var.a(f13.class, v60Var);
+        q06Var.a(l90.class, v60Var);
         w60 w60Var = w60.a;
-        r06Var.a(e13.class, w60Var);
-        r06Var.a(m90.class, w60Var);
+        q06Var.a(e13.class, w60Var);
+        q06Var.a(m90.class, w60Var);
         o70 o70Var = o70.a;
-        r06Var.a(w13.class, o70Var);
-        r06Var.a(ka0.class, o70Var);
+        q06Var.a(w13.class, o70Var);
+        q06Var.a(ka0.class, o70Var);
         n70 n70Var = n70.a;
-        r06Var.a(v13.class, n70Var);
-        r06Var.a(ja0.class, n70Var);
+        q06Var.a(v13.class, n70Var);
+        q06Var.a(ja0.class, n70Var);
         x60 x60Var = x60.a;
-        r06Var.a(g13.class, x60Var);
-        r06Var.a(o90.class, x60Var);
+        q06Var.a(g13.class, x60Var);
+        q06Var.a(o90.class, x60Var);
         i70 i70Var = i70.a;
-        r06Var.a(u13.class, i70Var);
-        r06Var.a(q90.class, i70Var);
+        q06Var.a(u13.class, i70Var);
+        q06Var.a(q90.class, i70Var);
         z60 z60Var = z60.a;
-        r06Var.a(o13.class, z60Var);
-        r06Var.a(s90.class, z60Var);
+        q06Var.a(o13.class, z60Var);
+        q06Var.a(s90.class, z60Var);
         b70 b70Var = b70.a;
-        r06Var.a(m13.class, b70Var);
-        r06Var.a(t90.class, b70Var);
+        q06Var.a(m13.class, b70Var);
+        q06Var.a(t90.class, b70Var);
         e70 e70Var = e70.a;
-        r06Var.a(l13.class, e70Var);
-        r06Var.a(x90.class, e70Var);
+        q06Var.a(l13.class, e70Var);
+        q06Var.a(x90.class, e70Var);
         f70 f70Var = f70.a;
-        r06Var.a(k13.class, f70Var);
-        r06Var.a(z90.class, f70Var);
+        q06Var.a(k13.class, f70Var);
+        q06Var.a(z90.class, f70Var);
         c70 c70Var = c70.a;
-        r06Var.a(i13.class, c70Var);
-        r06Var.a(v90.class, c70Var);
+        q06Var.a(i13.class, c70Var);
+        q06Var.a(v90.class, c70Var);
         o60 o60Var = o60.a;
-        r06Var.a(y03.class, o60Var);
-        r06Var.a(c90.class, o60Var);
+        q06Var.a(y03.class, o60Var);
+        q06Var.a(c90.class, o60Var);
         n60 n60Var = n60.a;
-        r06Var.a(x03.class, n60Var);
-        r06Var.a(d90.class, n60Var);
+        q06Var.a(x03.class, n60Var);
+        q06Var.a(d90.class, n60Var);
         t60 t60Var = t60.a;
-        r06Var.a(d13.class, t60Var);
-        r06Var.a(h90.class, t60Var);
+        q06Var.a(d13.class, t60Var);
+        q06Var.a(h90.class, t60Var);
         u60 u60Var = u60.a;
-        r06Var.a(c13.class, u60Var);
-        r06Var.a(i90.class, u60Var);
+        q06Var.a(c13.class, u60Var);
+        q06Var.a(i90.class, u60Var);
         d70 d70Var = d70.a;
-        r06Var.a(j13.class, d70Var);
-        r06Var.a(w90.class, d70Var);
+        q06Var.a(j13.class, d70Var);
+        q06Var.a(w90.class, d70Var);
         a70 a70Var = a70.a;
-        r06Var.a(h13.class, a70Var);
-        r06Var.a(u90.class, a70Var);
+        q06Var.a(h13.class, a70Var);
+        q06Var.a(u90.class, a70Var);
         p60 p60Var = p60.a;
-        r06Var.a(z03.class, p60Var);
-        r06Var.a(e90.class, p60Var);
+        q06Var.a(z03.class, p60Var);
+        q06Var.a(e90.class, p60Var);
         g70 g70Var = g70.a;
-        r06Var.a(n13.class, g70Var);
-        r06Var.a(aa0.class, g70Var);
+        q06Var.a(n13.class, g70Var);
+        q06Var.a(aa0.class, g70Var);
         h70 h70Var = h70.a;
-        r06Var.a(p13.class, h70Var);
-        r06Var.a(ca0.class, h70Var);
+        q06Var.a(p13.class, h70Var);
+        q06Var.a(ca0.class, h70Var);
         j70 j70Var = j70.a;
-        r06Var.a(q13.class, j70Var);
-        r06Var.a(da0.class, j70Var);
+        q06Var.a(q13.class, j70Var);
+        q06Var.a(da0.class, j70Var);
         m70 m70Var = m70.a;
-        r06Var.a(t13.class, m70Var);
-        r06Var.a(ha0.class, m70Var);
+        q06Var.a(t13.class, m70Var);
+        q06Var.a(ha0.class, m70Var);
         k70 k70Var = k70.a;
-        r06Var.a(s13.class, k70Var);
-        r06Var.a(fa0.class, k70Var);
+        q06Var.a(s13.class, k70Var);
+        q06Var.a(fa0.class, k70Var);
         l70 l70Var = l70.a;
-        r06Var.a(r13.class, l70Var);
-        r06Var.a(ga0.class, l70Var);
+        q06Var.a(r13.class, l70Var);
+        q06Var.a(ga0.class, l70Var);
         r60 r60Var = r60.a;
-        r06Var.a(b13.class, r60Var);
-        r06Var.a(f90.class, r60Var);
+        q06Var.a(b13.class, r60Var);
+        q06Var.a(f90.class, r60Var);
         s60 s60Var = s60.a;
-        r06Var.a(a13.class, s60Var);
-        r06Var.a(g90.class, s60Var);
-        r06Var.d = true;
-        a = new co4((Object) r06Var, (byte) 10);
+        q06Var.a(a13.class, s60Var);
+        q06Var.a(g90.class, s60Var);
+        q06Var.d = true;
+        a = new bo4((Object) q06Var, (byte) 10);
     }
 
     public static c90 a(JsonReader jsonReader) {
@@ -134,7 +134,7 @@ public final class a23 {
                 case "processName":
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        h7d.j("Null processName");
+                        g7d.j("Null processName");
                         return null;
                     }
                     b90Var.b = nextString;
@@ -182,7 +182,7 @@ public final class a23 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:167:0x023e, code lost:
     
-        knb.g(wt2.o("Missing required properties:", r2));
+        jnb.g(wt2.o("Missing required properties:", r2));
      */
     /*
         Code decompiled incorrectly, please refer to instructions dump.
@@ -236,7 +236,7 @@ public final class a23 {
                                 if (str3 == null) {
                                     sb.append(" buildId");
                                 }
-                                knb.g(wt2.o("Missing required properties:", sb));
+                                jnb.g(wt2.o("Missing required properties:", sb));
                                 break;
                             }
                         } else {
@@ -272,19 +272,19 @@ public final class a23 {
                                 case 0:
                                     str2 = jsonReader.nextString();
                                     if (str2 == null) {
-                                        h7d.j("Null libraryName");
+                                        g7d.j("Null libraryName");
                                         break;
                                     }
                                 case 1:
                                     str = jsonReader.nextString();
                                     if (str == null) {
-                                        h7d.j("Null arch");
+                                        g7d.j("Null arch");
                                         break;
                                     }
                                 case 2:
                                     str3 = jsonReader.nextString();
                                     if (str3 == null) {
-                                        h7d.j("Null buildId");
+                                        g7d.j("Null buildId");
                                         break;
                                     }
                                 default:
@@ -310,7 +310,7 @@ public final class a23 {
                                 if (bArr == null) {
                                     sb2.append(" contents");
                                 }
-                                knb.g(wt2.o("Missing required properties:", sb2));
+                                jnb.g(wt2.o("Missing required properties:", sb2));
                                 break;
                             }
                         } else {
@@ -319,13 +319,13 @@ public final class a23 {
                             if (nextName2.equals("filename")) {
                                 str4 = jsonReader.nextString();
                                 if (str4 == null) {
-                                    h7d.j("Null filename");
+                                    g7d.j("Null filename");
                                     break;
                                 }
                             } else if (nextName2.equals("contents")) {
                                 bArr = Base64.decode(jsonReader.nextString(), 2);
                                 if (bArr == null) {
-                                    h7d.j("Null contents");
+                                    g7d.j("Null contents");
                                     break;
                                 }
                             } else {
@@ -381,7 +381,7 @@ public final class a23 {
                                 case 0:
                                     String nextString = jsonReader.nextString();
                                     if (nextString == null) {
-                                        h7d.j("Null parameterKey");
+                                        g7d.j("Null parameterKey");
                                         break;
                                     } else {
                                         ea0Var.b = nextString;
@@ -406,13 +406,13 @@ public final class a23 {
                                             if (nextName4.equals("variantId")) {
                                                 str6 = jsonReader.nextString();
                                                 if (str6 == null) {
-                                                    h7d.j("Null variantId");
+                                                    g7d.j("Null variantId");
                                                     break;
                                                 }
                                             } else if (nextName4.equals("rolloutId")) {
                                                 str5 = jsonReader.nextString();
                                                 if (str5 == null) {
-                                                    h7d.j("Null rolloutId");
+                                                    g7d.j("Null rolloutId");
                                                     break;
                                                 }
                                             } else {
@@ -424,7 +424,7 @@ public final class a23 {
                                 case 3:
                                     String nextString2 = jsonReader.nextString();
                                     if (nextString2 == null) {
-                                        h7d.j("Null parameterValue");
+                                        g7d.j("Null parameterValue");
                                         break;
                                     } else {
                                         ea0Var.c = nextString2;
@@ -458,7 +458,7 @@ public final class a23 {
                                 if (list == null) {
                                     sb3.append(" frames");
                                 }
-                                knb.g(wt2.o("Missing required properties:", sb3));
+                                jnb.g(wt2.o("Missing required properties:", sb3));
                                 break;
                             }
                         } else {
@@ -494,13 +494,13 @@ public final class a23 {
                                 case 0:
                                     list = b(jsonReader, new dw2((byte) 9));
                                     if (list == null) {
-                                        h7d.j("Null frames");
+                                        g7d.j("Null frames");
                                         break;
                                     }
                                 case 1:
                                     str7 = jsonReader.nextString();
                                     if (str7 == null) {
-                                        h7d.j("Null name");
+                                        g7d.j("Null name");
                                         break;
                                     }
                                 case 2:
@@ -535,7 +535,7 @@ public final class a23 {
                                 if (str8 == null) {
                                     sb4.append(" name");
                                 }
-                                knb.g(wt2.o("Missing required properties:", sb4));
+                                jnb.g(wt2.o("Missing required properties:", sb4));
                                 break;
                             }
                         } else {
@@ -578,7 +578,7 @@ public final class a23 {
                                 case 0:
                                     str8 = jsonReader.nextString();
                                     if (str8 == null) {
-                                        h7d.j("Null name");
+                                        g7d.j("Null name");
                                         break;
                                     }
                                 case 1:
@@ -615,13 +615,13 @@ public final class a23 {
             if (nextName.equals("key")) {
                 str = jsonReader.nextString();
                 if (str == null) {
-                    h7d.j("Null key");
+                    g7d.j("Null key");
                     return null;
                 }
             } else if (nextName.equals("value")) {
                 str2 = jsonReader.nextString();
                 if (str2 == null) {
-                    h7d.j("Null value");
+                    g7d.j("Null value");
                     return null;
                 }
             } else {
@@ -639,7 +639,7 @@ public final class a23 {
         if (str2 == null) {
             sb.append(" value");
         }
-        knb.g(wt2.o("Missing required properties:", sb));
+        jnb.g(wt2.o("Missing required properties:", sb));
         return null;
     }
 
@@ -800,7 +800,7 @@ public final class a23 {
                         if (nextName3.equals("assignments")) {
                             list = b(jsonReader, new dw2((byte) 6));
                             if (list == null) {
-                                h7d.j("Null rolloutAssignments");
+                                g7d.j("Null rolloutAssignments");
                                 return null;
                             }
                         } else {
@@ -809,7 +809,7 @@ public final class a23 {
                     }
                     jsonReader.endObject();
                     if (list == null) {
-                        knb.g("Missing required properties: rolloutAssignments");
+                        jnb.g("Missing required properties: rolloutAssignments");
                         return null;
                     }
                     p90Var.f = new ha0(list);
@@ -1009,7 +1009,7 @@ public final class a23 {
                                                         if (str2 != null) {
                                                             break;
                                                         } else {
-                                                            h7d.j("Null code");
+                                                            g7d.j("Null code");
                                                             break;
                                                         }
                                                     case 2:
@@ -1017,7 +1017,7 @@ public final class a23 {
                                                         if (str != null) {
                                                             break;
                                                         } else {
-                                                            h7d.j("Null name");
+                                                            g7d.j("Null name");
                                                             break;
                                                         }
                                                     default:
@@ -1037,7 +1037,7 @@ public final class a23 {
                                                 if ((b4 & 1) == 0) {
                                                     sb.append(" address");
                                                 }
-                                                knb.g(wt2.o("Missing required properties:", sb));
+                                                jnb.g(wt2.o("Missing required properties:", sb));
                                                 break;
                                             } else {
                                                 w90Var = new w90(j, str, str2);
@@ -1047,7 +1047,7 @@ public final class a23 {
                                         case 3:
                                             list6 = b(jsonReader, new dw2(b3));
                                             if (list6 == null) {
-                                                h7d.j("Null binaries");
+                                                g7d.j("Null binaries");
                                                 break;
                                             }
                                             b2 = b3;
@@ -1076,7 +1076,7 @@ public final class a23 {
                                     if (list6 == null) {
                                         sb2.append(" binaries");
                                     }
-                                    knb.g(wt2.o("Missing required properties:", sb2));
+                                    jnb.g(wt2.o("Missing required properties:", sb2));
                                     break;
                                 } else {
                                     t90Var = new t90(list5, v90Var, c90Var, h90Var, w90Var, list6);
@@ -1132,7 +1132,7 @@ public final class a23 {
                         if (!z) {
                             sb3.append(" uiOrientation");
                         }
-                        knb.g(wt2.o("Missing required properties:", sb3));
+                        jnb.g(wt2.o("Missing required properties:", sb3));
                         return null;
                     }
                 case 3:
@@ -1142,7 +1142,7 @@ public final class a23 {
                         if (jsonReader.nextName().equals("content")) {
                             str3 = jsonReader.nextString();
                             if (str3 == null) {
-                                h7d.j("Null content");
+                                g7d.j("Null content");
                                 return null;
                             }
                         } else {
@@ -1151,7 +1151,7 @@ public final class a23 {
                     }
                     jsonReader.endObject();
                     if (str3 == null) {
-                        knb.g("Missing required properties: content");
+                        jnb.g("Missing required properties: content");
                         return null;
                     }
                     p90Var.e = new da0(str3);
@@ -1159,7 +1159,7 @@ public final class a23 {
                 case 4:
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        h7d.j("Null type");
+                        g7d.j("Null type");
                         return null;
                     }
                     p90Var.b = nextString;
@@ -1210,7 +1210,7 @@ public final class a23 {
                 if ((b & 1) == 0) {
                     sb.append(" overflowCount");
                 }
-                knb.g(wt2.o("Missing required properties:", sb));
+                jnb.g(wt2.o("Missing required properties:", sb));
                 return null;
             }
             String nextName = jsonReader.nextName();
@@ -1256,7 +1256,7 @@ public final class a23 {
                     if (list != null) {
                         break;
                     } else {
-                        h7d.j("Null frames");
+                        g7d.j("Null frames");
                         return null;
                     }
                 case 1:
@@ -1267,7 +1267,7 @@ public final class a23 {
                     if (str != null) {
                         break;
                     } else {
-                        h7d.j("Null type");
+                        g7d.j("Null type");
                         return null;
                     }
                 case 3:
@@ -1298,7 +1298,7 @@ public final class a23 {
                 case "symbol":
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        h7d.j("Null symbol");
+                        g7d.j("Null symbol");
                         return null;
                     }
                     y90Var.b = nextString;
@@ -1324,31 +1324,31 @@ public final class a23 {
     }
 
     public static aa0 g(JsonReader jsonReader) {
-        uh5 uh5Var = new uh5();
+        th5 th5Var = new th5();
         jsonReader.beginObject();
         while (jsonReader.hasNext()) {
             String nextName = jsonReader.nextName();
             nextName.getClass();
             switch (nextName) {
                 case "pid":
-                    uh5Var.a = jsonReader.nextInt();
-                    uh5Var.d = (byte) (uh5Var.d | 1);
+                    th5Var.a = jsonReader.nextInt();
+                    th5Var.d = (byte) (th5Var.d | 1);
                     break;
                 case "processName":
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        h7d.j("Null processName");
+                        g7d.j("Null processName");
                         return null;
                     }
-                    uh5Var.e = nextString;
+                    th5Var.e = nextString;
                     break;
                 case "defaultProcess":
-                    uh5Var.c = jsonReader.nextBoolean();
-                    uh5Var.d = (byte) (uh5Var.d | 4);
+                    th5Var.c = jsonReader.nextBoolean();
+                    th5Var.d = (byte) (th5Var.d | 4);
                     break;
                 case "importance":
-                    uh5Var.b = jsonReader.nextInt();
-                    uh5Var.d = (byte) (uh5Var.d | 2);
+                    th5Var.b = jsonReader.nextInt();
+                    th5Var.d = (byte) (th5Var.d | 2);
                     break;
                 default:
                     jsonReader.skipValue();
@@ -1356,7 +1356,7 @@ public final class a23 {
             }
         }
         jsonReader.endObject();
-        return uh5Var.a();
+        return th5Var.a();
     }
 
     public static h90 h(JsonReader jsonReader) {
@@ -1381,7 +1381,7 @@ public final class a23 {
                 }
                 jsonReader.endObject();
                 if (!z) {
-                    knb.g("Missing required properties: trigger");
+                    jnb.g("Missing required properties: trigger");
                     return null;
                 }
                 i90Var = new i90(i);
@@ -1393,7 +1393,7 @@ public final class a23 {
         if (i90Var != null) {
             return new h90(i90Var);
         }
-        knb.g("Missing required properties: profilingTrigger");
+        jnb.g("Missing required properties: profilingTrigger");
         return null;
     }
 
@@ -1510,7 +1510,7 @@ public final class a23 {
                         if (nextName2.equals("files")) {
                             list = b(jsonReader, new dw2((byte) 5));
                             if (list == null) {
-                                h7d.j("Null files");
+                                g7d.j("Null files");
                                 return null;
                             }
                         } else if (nextName2.equals("orgId")) {
@@ -1521,7 +1521,7 @@ public final class a23 {
                     }
                     jsonReader.endObject();
                     if (list == null) {
-                        knb.g("Missing required properties: files");
+                        jnb.g("Missing required properties: files");
                         return null;
                     }
                     y80Var.k = new f90(str, list);
@@ -1529,7 +1529,7 @@ public final class a23 {
                 case 1:
                     String nextString = jsonReader.nextString();
                     if (nextString == null) {
-                        h7d.j("Null sdkVersion");
+                        g7d.j("Null sdkVersion");
                         return null;
                     }
                     y80Var.a = nextString;
@@ -1543,7 +1543,7 @@ public final class a23 {
                 case 4:
                     String nextString2 = jsonReader.nextString();
                     if (nextString2 == null) {
-                        h7d.j("Null buildVersion");
+                        g7d.j("Null buildVersion");
                         return null;
                     }
                     y80Var.h = nextString2;
@@ -1554,7 +1554,7 @@ public final class a23 {
                 case 6:
                     String nextString3 = jsonReader.nextString();
                     if (nextString3 == null) {
-                        h7d.j("Null gmpAppId");
+                        g7d.j("Null gmpAppId");
                         return null;
                     }
                     y80Var.b = nextString3;
@@ -1562,7 +1562,7 @@ public final class a23 {
                 case 7:
                     String nextString4 = jsonReader.nextString();
                     if (nextString4 == null) {
-                        h7d.j("Null installationUuid");
+                        g7d.j("Null installationUuid");
                         return null;
                     }
                     y80Var.d = nextString4;
@@ -1577,7 +1577,7 @@ public final class a23 {
                 case '\n':
                     String nextString5 = jsonReader.nextString();
                     if (nextString5 == null) {
-                        h7d.j("Null displayVersion");
+                        g7d.j("Null displayVersion");
                         return null;
                     }
                     y80Var.i = nextString5;
@@ -1775,7 +1775,7 @@ public final class a23 {
                                         case 1:
                                             String nextString6 = jsonReader.nextString();
                                             if (nextString6 == null) {
-                                                h7d.j("Null manufacturer");
+                                                g7d.j("Null manufacturer");
                                                 return null;
                                             }
                                             n90Var.h = nextString6;
@@ -1799,7 +1799,7 @@ public final class a23 {
                                         case 6:
                                             String nextString7 = jsonReader.nextString();
                                             if (nextString7 == null) {
-                                                h7d.j("Null model");
+                                                g7d.j("Null model");
                                                 return null;
                                             }
                                             n90Var.b = nextString7;
@@ -1811,7 +1811,7 @@ public final class a23 {
                                         case '\b':
                                             String nextString8 = jsonReader.nextString();
                                             if (nextString8 == null) {
-                                                h7d.j("Null modelClass");
+                                                g7d.j("Null modelClass");
                                                 return null;
                                             }
                                             n90Var.i = nextString8;
@@ -1876,7 +1876,7 @@ public final class a23 {
                                         case false:
                                             String nextString9 = jsonReader.nextString();
                                             if (nextString9 == null) {
-                                                h7d.j("Null buildVersion");
+                                                g7d.j("Null buildVersion");
                                                 return null;
                                             }
                                             ia0Var.c = nextString9;
@@ -1888,7 +1888,7 @@ public final class a23 {
                                         case true:
                                             String nextString10 = jsonReader.nextString();
                                             if (nextString10 == null) {
-                                                h7d.j("Null version");
+                                                g7d.j("Null version");
                                                 return null;
                                             }
                                             ia0Var.b = nextString10;
@@ -1969,7 +1969,7 @@ public final class a23 {
                                             if (str7 != null) {
                                                 break;
                                             } else {
-                                                h7d.j("Null identifier");
+                                                g7d.j("Null identifier");
                                                 return null;
                                             }
                                         case true:
@@ -1983,7 +1983,7 @@ public final class a23 {
                                             if (str2 != null) {
                                                 break;
                                             } else {
-                                                h7d.j("Null version");
+                                                g7d.j("Null version");
                                                 return null;
                                             }
                                         case true:
@@ -2009,7 +2009,7 @@ public final class a23 {
                                     if (str2 == null) {
                                         sb.append(" version");
                                     }
-                                    knb.g(wt2.o("Missing required properties:", sb));
+                                    jnb.g(wt2.o("Missing required properties:", sb));
                                     return null;
                                 }
                             case '\b':
@@ -2019,7 +2019,7 @@ public final class a23 {
                                     if (jsonReader.nextName().equals("identifier")) {
                                         str8 = jsonReader.nextString();
                                         if (str8 == null) {
-                                            h7d.j("Null identifier");
+                                            g7d.j("Null identifier");
                                             return null;
                                         }
                                     } else {
@@ -2028,7 +2028,7 @@ public final class a23 {
                                 }
                                 jsonReader.endObject();
                                 if (str8 == null) {
-                                    knb.g("Missing required properties: identifier");
+                                    jnb.g("Missing required properties: identifier");
                                     return null;
                                 }
                                 j90Var.h = new ka0(str8);
@@ -2036,7 +2036,7 @@ public final class a23 {
                             case '\t':
                                 String nextString11 = jsonReader.nextString();
                                 if (nextString11 == null) {
-                                    h7d.j("Null generator");
+                                    g7d.j("Null generator");
                                     return null;
                                 }
                                 j90Var.a = nextString11;

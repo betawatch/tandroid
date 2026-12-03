@@ -1,7 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.util.Log;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qt4 {
-    public static final qt4 a = new qt4();
+public abstract class qt4 {
+    public static final pt4 a = pt4.a;
+
+    public static pt4 a(yr4 yr4Var) {
+        while (yr4Var != null) {
+            if (yr4Var.t()) {
+                yr4Var.p();
+            }
+            yr4Var = yr4Var.N;
+        }
+        return a;
+    }
+
+    public static void b(gt4 gt4Var) {
+        if (bt4.K(3)) {
+            Log.d("FragmentManager", "StrictMode violation in ".concat(gt4Var.a.getClass().getName()), gt4Var);
+        }
+    }
+
+    public static final void c(yr4 yr4Var, String str) {
+        str.getClass();
+        b(new gt4(yr4Var, "Attempting to reuse fragment " + yr4Var + " with previous ID " + str));
+        a(yr4Var).getClass();
+    }
 }

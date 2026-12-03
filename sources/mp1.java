@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mp1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,10 +20,10 @@ public final /* synthetic */ class mp1 implements Runnable {
                 ol.F3(ozVar);
                 break;
             default:
-                dm8 dm8Var = (dm8) ozVar.g2;
-                ld2 ld2Var = dm8Var.n;
+                cm8 cm8Var = (cm8) ozVar.g2;
+                ld2 ld2Var = cm8Var.n;
                 if (ld2Var != null && ld2Var.getDelegate() != null) {
-                    dm8Var.n.getDelegate().l1(dm8Var.n, false);
+                    cm8Var.n.getDelegate().l1(cm8Var.n, false);
                     break;
                 }
                 break;

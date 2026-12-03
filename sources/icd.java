@@ -1,89 +1,37 @@
 // default package
 
-import android.os.IInterface;
+import android.content.Intent;
 import android.os.Parcel;
+import android.os.Parcelable;
 import com.google.android.gms.common.api.Status;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class icd extends mad implements IInterface {
-    public final /* synthetic */ byte b;
+public final class icd extends c4 implements sj9 {
+    public static final Parcelable.Creator<icd> CREATOR = new jcd((byte) 2);
+    public final int a;
+    public final int b;
+    public final Intent c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public icd(byte b) {
-        super("com.google.android.gms.common.moduleinstall.internal.IModuleInstallCallbacks", (byte) 1);
-        this.b = b;
-        switch (b) {
-            case 1:
-                super("com.google.android.gms.signin.internal.ISignInCallbacks", (byte) 1);
-                break;
-            default:
-                break;
-        }
+    public icd(int i, int i2, Intent intent) {
+        this.a = i;
+        this.b = i2;
+        this.c = intent;
     }
 
-    public void T(Status status, al7 al7Var) {
-        throw new UnsupportedOperationException();
+    @Override // sj9
+    public final Status a() {
+        return this.b == 0 ? Status.e : Status.r;
     }
 
-    public abstract void U(led ledVar);
-
-    public void V(Status status, cl7 cl7Var) {
-        throw new UnsupportedOperationException();
-    }
-
-    @Override // mad
-    public final boolean b(int i, Parcel parcel, Parcel parcel2) {
-        switch (this.b) {
-            case 0:
-                if (i == 1) {
-                    Status status = (Status) ndd.a(parcel, Status.CREATOR);
-                    al7 al7Var = (al7) ndd.a(parcel, al7.CREATOR);
-                    ndd.d(parcel);
-                    T(status, al7Var);
-                    break;
-                } else if (i == 2) {
-                    Status status2 = (Status) ndd.a(parcel, Status.CREATOR);
-                    cl7 cl7Var = (cl7) ndd.a(parcel, cl7.CREATOR);
-                    ndd.d(parcel);
-                    V(status2, cl7Var);
-                    break;
-                } else {
-                    if (i == 3) {
-                        ndd.d(parcel);
-                        h7d.b();
-                    } else if (i == 4) {
-                        ndd.d(parcel);
-                        h7d.b();
-                    }
-                    break;
-                }
-            default:
-                switch (i) {
-                    case 3:
-                        ndd.d(parcel);
-                        break;
-                    case 4:
-                        ndd.d(parcel);
-                        break;
-                    case 6:
-                        ndd.d(parcel);
-                        break;
-                    case 7:
-                        ndd.d(parcel);
-                        break;
-                    case 8:
-                        led ledVar = (led) ndd.a(parcel, led.CREATOR);
-                        ndd.d(parcel);
-                        U(ledVar);
-                        break;
-                    case 9:
-                        ndd.d(parcel);
-                        break;
-                }
-                parcel2.writeNoException();
-                break;
-        }
-        return true;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a);
+        v4f.q(parcel, 2, 4);
+        parcel.writeInt(this.b);
+        v4f.k(parcel, 3, this.c, i);
+        v4f.s(parcel, r);
     }
 }

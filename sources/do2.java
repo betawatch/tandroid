@@ -2,9 +2,9 @@
 
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class do2 extends ooc {
+public final class do2 extends noc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,7 +13,7 @@ public final class do2 extends ooc {
         this.b = obj;
     }
 
-    @Override // ooc
+    @Override // noc
     public final void b(View view, int i, int i2) {
         switch (this.a) {
             case 1:
@@ -31,7 +31,7 @@ public final class do2 extends ooc {
         }
     }
 
-    @Override // ooc
+    @Override // noc
     public final View d(int i) {
         byte b = this.a;
         Object obj = this.b;
@@ -48,20 +48,20 @@ public final class do2 extends ooc {
                 za3Var.e.add(wa3Var);
                 return wa3Var;
             case 3:
-                return (View) ((vo7) obj).i1.get(i);
+                return (View) ((uo7) obj).i1.get(i);
             default:
-                h98 h98Var = (h98) obj;
+                g98 g98Var = (g98) obj;
                 if (i == 1) {
-                    return h98Var.h;
+                    return g98Var.h;
                 }
                 if (i == 0) {
-                    return h98Var.n;
+                    return g98Var.n;
                 }
                 return null;
         }
     }
 
-    @Override // ooc
+    @Override // noc
     public final int e() {
         byte b = this.a;
         Object obj = this.b;
@@ -73,26 +73,26 @@ public final class do2 extends ooc {
             case 2:
                 return 4;
             case 3:
-                return ((vo7) obj).i1.size();
+                return ((uo7) obj).i1.size();
             default:
                 return 2;
         }
     }
 
-    @Override // ooc
+    @Override // noc
     public final CharSequence g(int i) {
         switch (this.a) {
             case 0:
-                return i != 1 ? i != 2 ? pf6.M0(2131747383, null).toUpperCase() : pf6.M0(2131747382, null).toUpperCase() : pf6.M0(2131747377, null).toUpperCase();
+                return i != 1 ? i != 2 ? of6.M0(2131747383, null).toUpperCase() : of6.M0(2131747382, null).toUpperCase() : of6.M0(2131747377, null).toUpperCase();
             case 1:
             default:
                 return super.g(i);
             case 2:
-                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : pf6.M0(2131748038, null) : pf6.M0(2131748036, null) : pf6.M0(2131748039, null) : pf6.M0(2131748040, null);
+                return i != 0 ? i != 1 ? i != 2 ? i != 3 ? "" : of6.M0(2131748038, null) : of6.M0(2131748036, null) : of6.M0(2131748039, null) : of6.M0(2131748040, null);
         }
     }
 
-    @Override // ooc
+    @Override // noc
     public final int h(int i) {
         switch (this.a) {
             case 0:

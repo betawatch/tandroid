@@ -1,91 +1,83 @@
 // default package
 
-import android.net.Uri;
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-import java.util.Locale;
-import org.json.JSONException;
-import org.json.JSONObject;
+import android.webkit.ValueCallback;
+import android.webkit.WebView;
+import java.io.File;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
+import org.telegram.ui.web.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class c4d extends c4 {
-    public static final Parcelable.Creator<c4d> CREATOR = new kcd((byte) 9);
-    public final int a;
-    public final Uri b;
-    public final int c;
-    public final int d;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c4d implements ValueCallback {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ Object b;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
+    public final /* synthetic */ Object e;
 
-    /* JADX WARN: Illegal instructions before constructor call */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public c4d(JSONObject jSONObject) {
-        this(r0, jSONObject.optInt("width", 0), jSONObject.optInt("height", 0));
-        Uri uri = Uri.EMPTY;
-        if (jSONObject.has("url")) {
-            try {
-                uri = Uri.parse(jSONObject.getString("url"));
-            } catch (JSONException unused) {
-            }
+    public /* synthetic */ c4d(Object obj, Object obj2, Object obj3, Object obj4, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.c = obj2;
+        this.d = obj3;
+        this.e = obj4;
+    }
+
+    @Override // android.webkit.ValueCallback
+    public final void onReceiveValue(Object obj) {
+        switch (this.a) {
+            case 0:
+                i4d i4dVar = (i4d) this.b;
+                kw0 kw0Var = (kw0) this.c;
+                File file = (File) this.d;
+                kw0Var.saveWebArchive(file.getAbsolutePath(), false, new c4d(i4dVar, kw0Var, file, (a) this.e, (byte) 1));
+                return;
+            case 1:
+                i4d i4dVar2 = (i4d) this.b;
+                kw0 kw0Var2 = (kw0) this.c;
+                File file2 = (File) this.d;
+                a aVar = (a) this.e;
+                kw0Var2.evaluateJavascript(ol.w2(null, R.raw.open_collapsed).replace("$OPEN$", "false"), new tv0());
+                try {
+                    c5d c5dVar = new c5d(file2);
+                    i4dVar2.b = c5dVar;
+                    if (!((ArrayList) c5dVar.c).isEmpty()) {
+                        aVar.a(((nm6) ((ArrayList) i4dVar2.b.c).get(0)).a());
+                        return;
+                    }
+                } catch (Exception e) {
+                    ue4.g(e, true);
+                }
+                aVar.a(null);
+                return;
+            default:
+                g5d g5dVar = (g5d) this.b;
+                kyc kycVar = (kyc) this.c;
+                WebView webView = (WebView) this.d;
+                yy5 yy5Var = (yy5) this.e;
+                String str = (String) obj;
+                ol.r(kycVar);
+                synchronized (g5dVar.a) {
+                    if (g5dVar.u || g5dVar.o != webView || g5dVar.p != yy5Var || g5dVar.r) {
+                        return;
+                    }
+                    if (!"true".equals(str)) {
+                        ue4.d("WEB proxy: Base64 bridge installation failed; transport stopped");
+                        g5dVar.q();
+                        return;
+                    } else {
+                        if (!g5dVar.j(webView)) {
+                            g5dVar.h();
+                            return;
+                        }
+                        g5dVar.s = false;
+                        g5dVar.r = true;
+                        ue4.b("WEB proxy: Base64 bridge ready");
+                        g5dVar.n(16, 0, new byte[]{1});
+                        return;
+                    }
+                }
         }
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj != null && (obj instanceof c4d)) {
-            c4d c4dVar = (c4d) obj;
-            if (q1f.a(this.b, c4dVar.b) && this.c == c4dVar.c && this.d == c4dVar.d) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.b, Integer.valueOf(this.c), Integer.valueOf(this.d)});
-    }
-
-    public final String toString() {
-        Locale locale = Locale.US;
-        String uri = this.b.toString();
-        StringBuilder p = wt2.p("Image ", this.c, "x", this.d, " ");
-        p.append(uri);
-        return p.toString();
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.k(parcel, 2, this.b, i);
-        w4f.q(parcel, 3, 4);
-        parcel.writeInt(this.c);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d);
-        w4f.s(parcel, r);
-    }
-
-    public c4d(Uri uri, int i, int i2) {
-        this(1, uri, i, i2);
-        if (uri == null) {
-            of6.i("url cannot be null");
-            throw null;
-        }
-        if (i < 0 || i2 < 0) {
-            of6.i("width and height must not be negative");
-            throw null;
-        }
-    }
-
-    public c4d(int i, Uri uri, int i2, int i3) {
-        this.a = i;
-        this.b = uri;
-        this.c = i2;
-        this.d = i3;
     }
 }

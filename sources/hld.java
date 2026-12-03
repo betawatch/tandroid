@@ -1,35 +1,55 @@
 // default package
 
-import android.content.Context;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final /* synthetic */ class hld implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ dmd b;
-
-    public /* synthetic */ hld(dmd dmdVar, byte b) {
-        this.a = b;
-        this.b = dmdVar;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        dmd dmdVar = this.b;
-        switch (b) {
-            case 0:
-                jpb jpbVar = dmdVar.e;
-                i07 i07Var = (i07) jpbVar.c;
-                if (i07Var == null) {
-                    i07Var = i07.d((Context) jpbVar.b);
-                    jpbVar.c = i07Var;
-                }
-                i07Var.h(dmdVar);
-                break;
-            default:
-                dmdVar.n();
-                break;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public abstract class hld {
+    public static dw4[] a(dw4[] dw4VarArr, dw4[] dw4VarArr2, long[] jArr) {
+        int i;
+        dw4[] dw4VarArr3 = (dw4[]) dw4VarArr2.clone();
+        Arrays.sort(dw4VarArr3, new b23((byte) 22));
+        long[] jArr2 = new long[dw4VarArr3.length];
+        for (int i2 = 0; i2 < dw4VarArr3.length; i2++) {
+            jArr2[i2] = dw4VarArr3[i2].b();
         }
+        dw4[] dw4VarArr4 = new dw4[dw4VarArr.length];
+        int i3 = 0;
+        boolean z = false;
+        for (dw4 dw4Var : dw4VarArr) {
+            long b = dw4Var.b();
+            int binarySearch = Arrays.binarySearch(jArr2, b);
+            if (binarySearch >= 0) {
+                if (dw4Var.c(dw4VarArr3[binarySearch])) {
+                    dw4VarArr3[binarySearch] = dw4Var;
+                }
+                z = true;
+            } else {
+                if (Arrays.binarySearch(jArr, b) >= 0) {
+                    dw4VarArr4[i3] = dw4Var;
+                    i3++;
+                }
+                z = true;
+            }
+        }
+        dw4[] dw4VarArr5 = new dw4[dw4VarArr3.length];
+        int i4 = 0;
+        for (dw4 dw4Var2 : dw4VarArr3) {
+            if (Arrays.binarySearch(jArr, dw4Var2.b()) >= 0) {
+                dw4VarArr5[i4] = dw4Var2;
+                i4++;
+            }
+        }
+        b23 b23Var = dw4.k;
+        Arrays.sort(dw4VarArr5, 0, i4, b23Var);
+        if (!z) {
+            for (0; i < i4; i + 1) {
+                dw4 dw4Var3 = dw4VarArr5[i];
+                int binarySearch2 = Arrays.binarySearch(dw4VarArr, dw4Var3, b23Var);
+                i = (binarySearch2 >= 0 && dw4VarArr[binarySearch2] == dw4Var3) ? i + 1 : 0;
+            }
+            return dw4VarArr;
+        }
+        return dx4.e(dw4VarArr4, i3, dw4VarArr5, 0, i4);
     }
 }

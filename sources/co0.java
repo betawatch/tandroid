@@ -10,7 +10,7 @@ import org.telegram.tgnet.tl.TL_update;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class co0 implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -18,9 +18,9 @@ public final /* synthetic */ class co0 implements RequestDelegate {
     public final /* synthetic */ Object c;
     public final /* synthetic */ Object d;
 
-    public /* synthetic */ co0(zg7 zg7Var, iv0 iv0Var, kn0 kn0Var) {
+    public /* synthetic */ co0(yg7 yg7Var, iv0 iv0Var, kn0 kn0Var) {
         this.a = (byte) 3;
-        this.b = zg7Var;
+        this.b = yg7Var;
         this.c = iv0Var;
         this.d = kn0Var;
     }
@@ -37,18 +37,18 @@ public final /* synthetic */ class co0 implements RequestDelegate {
         Object obj3 = this.c;
         switch (b) {
             case 0:
-                ol.d3(new pe7(tL_error, (qic) obj3, tLObject, (zg7) obj, (qic) obj2, (byte) 3));
+                ol.d3(new oe7(tL_error, (pic) obj3, tLObject, (yg7) obj, (pic) obj2, (byte) 3));
                 break;
             case 1:
-                ol.d3(new pe7(tL_error, (qic) obj3, tLObject, (zg7) obj, (qic) obj2, (byte) 2));
+                ol.d3(new oe7(tL_error, (pic) obj3, tLObject, (yg7) obj, (pic) obj2, (byte) 2));
                 break;
             case 2:
                 qo0 qo0Var = (qo0) obj3;
-                zg7 zg7Var = (zg7) obj;
+                yg7 yg7Var = (yg7) obj;
                 to0 to0Var = (to0) obj2;
                 if (tL_error == null) {
                     if (tLObject != null) {
-                        zg7Var.X3((TLRPC.Updates) tLObject, false);
+                        yg7Var.X3((TLRPC.Updates) tLObject, false);
                         ol.d3(new e00(to0Var, (byte) 18));
                         break;
                     }
@@ -58,25 +58,25 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                 }
                 break;
             case 3:
-                ol.d3(new pe7(tLObject, (zg7) obj, (iv0) obj3, (kn0) obj2, tL_error));
+                ol.d3(new oe7(tLObject, (yg7) obj, (iv0) obj3, (kn0) obj2, tL_error));
                 break;
             case 4:
-                ol.d3(new rd7((ip0) obj3, (CountDownLatch) obj2, tLObject, (yo0) obj, (byte) 11));
+                ol.d3(new qd7((ip0) obj3, (CountDownLatch) obj2, tLObject, (yo0) obj, (byte) 11));
                 break;
             case 5:
-                ol.d3(new rd7((ip0) obj3, (CountDownLatch) obj2, tLObject, (yo0) obj, (byte) 10));
+                ol.d3(new qd7((ip0) obj3, (CountDownLatch) obj2, tLObject, (yo0) obj, (byte) 10));
                 break;
             case 6:
-                ol.d3(new rd7((a61) obj3, tLObject, (ky0) obj2, (ou0) obj, (byte) 14));
+                ol.d3(new qd7((a61) obj3, tLObject, (ky0) obj2, (ou0) obj, (byte) 14));
                 break;
             case 7:
-                ol.d3(new pe7(obj3, tL_error, obj2, obj, (Object) tLObject, (byte) 5));
+                ol.d3(new oe7(obj3, tL_error, obj2, obj, (Object) tLObject, (byte) 5));
                 break;
             case 8:
-                ol.d3(new pe7((ow0) obj3, tLObject, (String[]) obj2, tL_error, (pd) obj));
+                ol.d3(new oe7((ow0) obj3, tLObject, (String[]) obj2, tL_error, (pd) obj));
                 break;
             case 9:
-                ol.d3(new rd7((p51) obj3, tLObject, (TL_account.TL_businessChatLink) obj2, (hx1) obj, (byte) 16));
+                ol.d3(new qd7((p51) obj3, tLObject, (TL_account.TL_businessChatLink) obj2, (hx1) obj, (byte) 16));
                 break;
             case 10:
                 final wf1 wf1Var = (wf1) obj3;
@@ -86,7 +86,7 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                 if (tL_error != null) {
                     if (!"USERNAME_NOT_MODIFIED".equals(tL_error.text)) {
                         if (!"USERNAME_PURCHASE_AVAILABLE".equals(tL_error.text) && !"USERNAME_INVALID".equals(tL_error.text)) {
-                            ol.d3(new rd7(wf1Var, pdVar, tL_error, updateusername, (byte) 22));
+                            ol.d3(new qd7(wf1Var, pdVar, tL_error, updateusername, (byte) 22));
                             break;
                         } else {
                             ol.d3(new Runnable() { // from class: kf1
@@ -101,7 +101,7 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                                             try {
                                                 pdVar2.dismiss();
                                             } catch (Exception e) {
-                                                ve4.g(e, true);
+                                                ue4.g(e, true);
                                             }
                                             wf1Var2.finishFragment();
                                             break;
@@ -109,7 +109,7 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                                             try {
                                                 pdVar2.dismiss();
                                             } catch (Exception e2) {
-                                                ve4.g(e2, true);
+                                                ue4.g(e2, true);
                                             }
                                             wf1Var2.m0();
                                             break;
@@ -131,7 +131,7 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                                         try {
                                             pdVar2.dismiss();
                                         } catch (Exception e) {
-                                            ve4.g(e, true);
+                                            ue4.g(e, true);
                                         }
                                         wf1Var2.finishFragment();
                                         break;
@@ -139,7 +139,7 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                                         try {
                                             pdVar2.dismiss();
                                         } catch (Exception e2) {
-                                            ve4.g(e2, true);
+                                            ue4.g(e2, true);
                                         }
                                         wf1Var2.m0();
                                         break;
@@ -154,19 +154,19 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                 }
                 break;
             case 11:
-                ol.d3(new pe7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 13));
+                ol.d3(new oe7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 13));
                 break;
             case 12:
-                ol.d3(new rd7((uh1) obj3, (CountDownLatch) obj2, tLObject, (rh1) obj, (byte) 26));
+                ol.d3(new qd7((uh1) obj3, (CountDownLatch) obj2, tLObject, (rh1) obj, (byte) 26));
                 break;
             case 13:
-                ol.d3(new rd7((uh1) obj3, (CountDownLatch) obj2, tLObject, (rh1) obj, (byte) 25));
+                ol.d3(new qd7((uh1) obj3, (CountDownLatch) obj2, tLObject, (rh1) obj, (byte) 25));
                 break;
             case 14:
-                ol.d3(new pe7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 16));
+                ol.d3(new oe7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 16));
                 break;
             case 15:
-                ol.d3(new rd7((bw1) obj3, (dr1) obj2, tLObject, (fv0) obj, (byte) 28));
+                ol.d3(new qd7((bw1) obj3, (dr1) obj2, tLObject, (fv0) obj, (byte) 28));
                 break;
             case 16:
                 bw1 bw1Var = (bw1) obj3;
@@ -184,48 +184,48 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                 long[] jArr = (long[]) obj;
                 ol.r((cp1) obj2);
                 bw1Var2.v5.k.voiceTranscriptionRated = true;
-                pj7 messagesStorage = bw1Var2.getMessagesStorage();
-                messagesStorage.a.c(new ub7(messagesStorage, bw1Var2.v5.e1(), t87.B0(bw1Var2.v5.k), (TLObject) bw1Var2.v5.k, (byte) 11));
+                oj7 messagesStorage = bw1Var2.getMessagesStorage();
+                messagesStorage.a.c(new tb7(messagesStorage, bw1Var2.v5.e1(), s87.B0(bw1Var2.v5.k), (TLObject) bw1Var2.v5.k, (byte) 11));
                 ol.e3(new ho1(bw1Var2, b2), jArr[0] > 0 ? Math.max(0L, 300 - (SystemClock.elapsedRealtime() - jArr[0])) : 0L);
                 break;
             case 18:
-                ol.d3(new pe7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 22));
+                ol.d3(new oe7((e) obj3, (String) obj2, tL_error, tLObject, (TLObject) obj, (byte) 22));
                 break;
             case 19:
                 ol.d3(new po1((th2) obj3, (TL_account.TL_connectedBot) obj2, (TL_account.TL_businessBotRecipients) obj, (byte) 23));
                 break;
             case 20:
-                ol.d3(new pe7(obj3, tL_error, (Object) tLObject, obj2, obj, (byte) 26));
+                ol.d3(new oe7(obj3, tL_error, (Object) tLObject, obj2, obj, (byte) 26));
                 break;
             case 21:
                 rl3 rl3Var = (rl3) obj3;
                 rl3Var.getClass();
-                ol.d3(new pe7((Object) rl3Var, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 27));
+                ol.d3(new oe7((Object) rl3Var, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 27));
                 break;
             case 22:
                 ol.d3(new ti3((rl3) obj3, (TLRPC.TL_attachMenuBot) obj2, (LaunchActivity) obj, b4));
                 break;
             case 23:
-                ol.d3(new cp1((o34) obj3, (pd[]) obj2, tLObject, (sfd) obj, false, (byte) 15));
+                ol.d3(new cp1((o34) obj3, (pd[]) obj2, tLObject, (rfd) obj, false, (byte) 15));
                 break;
             case 24:
                 ol.d3(new cp1((l44) obj3, (TLRPC.TL_messages_getStickers) obj2, tLObject, (Runnable) obj, false, (byte) 16));
                 break;
             case 25:
-                ol.d3(new ph4((dk4) obj3, (pd) obj2, (fg7) obj, b3));
+                ol.d3(new oh4((ck4) obj3, (pd) obj2, (eg7) obj, b3));
                 break;
             case 26:
-                ol.d3(new ph4(obj3, obj2, obj, (byte) 4));
+                ol.d3(new oh4(obj3, obj2, obj, (byte) 4));
                 break;
             case 27:
-                ol.d3(new c05(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 0));
+                ol.d3(new b05(obj3, (Object) tLObject, obj2, obj, (Object) tL_error, (byte) 0));
                 break;
             default:
-                ed5 ed5Var = (ed5) obj3;
+                dd5 dd5Var = (dd5) obj3;
                 TLRPC.Chat chat = (TLRPC.Chat) obj2;
                 TLRPC.InputPeer inputPeer = (TLRPC.InputPeer) obj;
                 if (tLObject == null) {
-                    ol.d3(new ji4(ed5Var, tL_error, b2));
+                    ol.d3(new ii4(dd5Var, tL_error, b2));
                     break;
                 } else {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
@@ -234,23 +234,23 @@ public final /* synthetic */ class co0 implements RequestDelegate {
                         if (i < updates.updates.size()) {
                             TLRPC.Update update = updates.updates.get(i);
                             if (update instanceof TL_update.TL_updateGroupCall) {
-                                ol.d3(new z95(ed5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 0));
+                                ol.d3(new y95(dd5Var, chat, inputPeer, (TL_update.TL_updateGroupCall) update, (byte) 0));
                             } else {
                                 i++;
                             }
                         }
                     }
-                    zg7.s1(ed5Var.j1.a).X3(updates, false);
+                    yg7.s1(dd5Var.j1.a).X3(updates, false);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ co0(qic qicVar, zg7 zg7Var, qic qicVar2, byte b) {
+    public /* synthetic */ co0(pic picVar, yg7 yg7Var, pic picVar2, byte b) {
         this.a = b;
-        this.c = qicVar;
-        this.b = zg7Var;
-        this.d = qicVar2;
+        this.c = picVar;
+        this.b = yg7Var;
+        this.d = picVar2;
     }
 
     public /* synthetic */ co0(Object obj, Object obj2, Object obj3, byte b) {

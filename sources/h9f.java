@@ -1,19 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.content.Context;
+import java.util.concurrent.atomic.AtomicLong;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class h9f implements xv7 {
-    public static final h9f a = new h9f();
+public final class h9f {
+    public final id4 a;
+    public final AtomicLong b;
 
-    static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)));
-    }
-
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    public h9f(Context context, byte b) {
+        switch (b) {
+            case 1:
+                this.b = new AtomicLong(-1L);
+                this.a = new id4(context, id4.o, new gqb("mlkit:vision"), p35.c);
+                break;
+            default:
+                this.b = new AtomicLong(-1L);
+                this.a = new id4(context, id4.o, new gqb("mlkit:natural_language"), p35.c);
+                break;
         }
-        throw null;
     }
 }

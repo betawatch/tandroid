@@ -10,7 +10,7 @@ import org.telegram.SQLite.SQLiteDatabase;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract /* synthetic */ class wt2 {
     public static void A(SQLiteDatabase sQLiteDatabase, String str, String str2, String str3, String str4) {
@@ -170,7 +170,7 @@ public abstract /* synthetic */ class wt2 {
 
     public static void r(float f, int i, int i2, TextView textView, String str) {
         textView.setTextSize(i, f);
-        textView.setText(pf6.M0(i2, str));
+        textView.setText(of6.M0(i2, str));
     }
 
     public static void s(cm3 cm3Var, int i, ArrayList arrayList) {
@@ -186,11 +186,11 @@ public abstract /* synthetic */ class wt2 {
         if (obj == null) {
             return;
         }
-        rkc.c();
+        qkc.c();
     }
 
     public static void v(String str, int i, b41 b41Var, int i2, int i3) {
-        b41Var.Q(i2, i3, pf6.M0(i, str)).j();
+        b41Var.Q(i2, i3, of6.M0(i, str)).j();
     }
 
     public static void w(StringBuilder sb, int i, String str, int i2, String str2) {

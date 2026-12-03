@@ -1,39 +1,17 @@
 // default package
 
-import android.os.SystemClock;
-import java.util.List;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lk5 extends th0 {
-    public int h;
+public final class lk5 {
+    public final xk5 a;
+    public final long b;
+    public final int c;
+    public final boolean d;
 
-    @Override // f94
-    public final void b(long j, long j2, long j3, List list, fq6[] fq6VarArr) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (a(this.h, elapsedRealtime)) {
-            for (int i = this.b - 1; i >= 0; i--) {
-                if (!a(i, elapsedRealtime)) {
-                    this.h = i;
-                    return;
-                }
-            }
-            knb.c();
-        }
-    }
-
-    @Override // f94
-    public final int d() {
-        return this.h;
-    }
-
-    @Override // f94
-    public final int o() {
-        return 0;
-    }
-
-    @Override // f94
-    public final Object r() {
-        return null;
+    public lk5(xk5 xk5Var, long j, int i) {
+        this.a = xk5Var;
+        this.b = j;
+        this.c = i;
+        this.d = (xk5Var instanceof uk5) && ((uk5) xk5Var).y;
     }
 }

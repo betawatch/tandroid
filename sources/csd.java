@@ -1,40 +1,57 @@
 // default package
 
-import android.os.BadParcelableException;
-import android.os.IInterface;
 import android.os.Parcel;
 import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
 /* loaded from: classes.dex */
-public abstract class csd {
-    public static final /* synthetic */ int a = 0;
+public final class csd extends c4 {
+    public static final Parcelable.Creator<csd> CREATOR = new rrd((byte) 18);
+    public final boolean a;
+    public final long b;
+    public final long c;
 
-    static {
-        csd.class.getClassLoader();
+    public csd(long j, long j2, boolean z) {
+        this.a = z;
+        this.b = j;
+        this.c = j2;
     }
 
-    public static void a(Parcel parcel) {
-        int dataAvail = parcel.dataAvail();
-        if (dataAvail > 0) {
-            throw new BadParcelableException(dn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
         }
+        if (obj instanceof csd) {
+            csd csdVar = (csd) obj;
+            if (this.a == csdVar.a && this.b == csdVar.b && this.c == csdVar.c) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    public static void b(Parcel parcel, Parcelable parcelable) {
-        if (parcelable == null) {
-            parcel.writeInt(0);
-        } else {
-            parcel.writeInt(1);
-            parcelable.writeToParcel(parcel, 0);
-        }
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a), Long.valueOf(this.b), Long.valueOf(this.c)});
     }
 
-    public static void c(Parcel parcel, IInterface iInterface) {
-        if (iInterface == null) {
-            parcel.writeStrongBinder(null);
-        } else {
-            parcel.writeStrongBinder(iInterface.asBinder());
-        }
+    public final String toString() {
+        StringBuilder sb = new StringBuilder("CollectForDebugParcelable[skipPersistentStorage: ");
+        sb.append(this.a);
+        sb.append(",collectForDebugStartTimeMillis: ");
+        sb.append(this.b);
+        sb.append(",collectForDebugExpiryTimeMillis: ");
+        return my6.p(sb, this.c, "]");
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.q(parcel, 2, 8);
+        parcel.writeLong(this.c);
+        v4f.q(parcel, 3, 8);
+        parcel.writeLong(this.b);
+        v4f.s(parcel, r);
     }
 }

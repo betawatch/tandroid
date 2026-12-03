@@ -1,39 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import j$.util.concurrent.ConcurrentHashMap;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vq5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xq5 b;
-    public final /* synthetic */ Boolean c;
+    public final /* synthetic */ wq5 b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ long d;
 
-    public /* synthetic */ vq5(xq5 xq5Var, Boolean bool, byte b) {
+    public /* synthetic */ vq5(wq5 wq5Var, long j, long j2, byte b) {
         this.a = b;
-        this.b = xq5Var;
-        this.c = bool;
+        this.b = wq5Var;
+        this.c = j;
+        this.d = j2;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
-        byte b = this.a;
-        Boolean bool = this.c;
-        xq5 xq5Var = this.b;
-        byte b2 = 1;
-        switch (b) {
+        switch (this.a) {
             case 0:
-                xq5Var.h.u.remove(xq5Var.a.e);
-                ol.d3(new vq5(xq5Var, bool, b2));
+                wq5 wq5Var = this.b;
+                ConcurrentHashMap concurrentHashMap = wq5Var.h.u;
+                String str = wq5Var.a.e;
+                long j = this.c;
+                long j2 = this.d;
+                concurrentHashMap.put(str, new long[]{j, j2});
+                ol.d3(new vq5(wq5Var, j, j2, (byte) 1));
                 break;
             default:
-                boolean booleanValue = bool.booleanValue();
-                qq5 qq5Var = xq5Var.a;
-                if (!booleanValue) {
-                    es7.f(qq5Var.o).k(es7.Z1, qq5Var.e, 2);
-                    break;
-                } else {
-                    es7.f(qq5Var.o).k(es7.Y1, qq5Var.e, qq5Var.p);
-                    break;
-                }
+                pq5 pq5Var = this.b.a;
+                ds7.f(pq5Var.o).k(ds7.X1, pq5Var.e, Long.valueOf(this.c), Long.valueOf(this.d));
+                break;
         }
     }
 }

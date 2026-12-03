@@ -1,113 +1,424 @@
 // default package
 
-import android.content.SharedPreferences;
-import org.telegram.messenger.Utilities;
-import org.telegram.tgnet.RequestDelegate;
-import org.telegram.tgnet.SerializedData;
-import org.telegram.tgnet.TLObject;
+import android.text.TextUtils;
+import java.util.ArrayList;
+import org.telegram.SQLite.SQLiteCursor;
+import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ft6 implements RequestDelegate {
+public final /* synthetic */ class ft6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw6 b;
-    public final /* synthetic */ SharedPreferences c;
+    public final /* synthetic */ gw6 b;
 
-    public /* synthetic */ ft6(hw6 hw6Var, SharedPreferences sharedPreferences, byte b) {
+    public /* synthetic */ ft6(gw6 gw6Var, byte b) {
         this.a = b;
-        this.b = hw6Var;
-        this.c = sharedPreferences;
+        this.b = gw6Var;
     }
 
-    @Override // org.telegram.tgnet.RequestDelegate
-    public final void run(final TLObject tLObject, TLRPC.TL_error tL_error) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:39:0x010a  */
+    /* JADX WARN: Removed duplicated region for block: B:77:0x0180  */
+    /* JADX WARN: Type inference failed for: r5v0 */
+    /* JADX WARN: Type inference failed for: r5v1 */
+    /* JADX WARN: Type inference failed for: r5v2, types: [org.telegram.SQLite.SQLiteCursor] */
+    /* JADX WARN: Type inference failed for: r5v4 */
+    /* JADX WARN: Type inference failed for: r5v5, types: [org.telegram.tgnet.TLRPC$TL_help_premiumPromo] */
+    /* JADX WARN: Type inference failed for: r5v57 */
+    /* JADX WARN: Type inference failed for: r5v6 */
+    /* JADX WARN: Type inference failed for: r9v0, types: [gw6, og0] */
+    @Override // java.lang.Runnable
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void run() {
+        TLRPC.TL_help_premiumPromo tL_help_premiumPromo;
+        SQLiteCursor queryFinalized;
+        ArrayList arrayList;
+        ArrayList arrayList2;
+        int i;
+        int i2;
+        ArrayList arrayList3;
+        int i3;
+        SQLiteCursor queryFinalized2;
+        int i4;
+        TLRPC.TL_attachMenuBots tL_attachMenuBots;
+        int i5;
+        long j;
+        int i6;
+        SQLiteCursor queryFinalized3;
+        int i7;
+        long j2;
         byte b = this.a;
-        final SharedPreferences sharedPreferences = this.c;
-        final hw6 hw6Var = this.b;
-        switch (b) {
-            case 0:
-                ol.d3(new z95(this.b, tL_error, tLObject, this.c, (byte) 25));
-                break;
-            case 1:
-                final byte b2 = 1;
-                ol.d3(new Runnable() { // from class: ju6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        hw6 hw6Var2 = hw6Var;
-                        switch (b3) {
-                            case 0:
-                                hw6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    hw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    hw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    break;
-                                }
-                                break;
-                        }
+        ?? r5 = 0;
+        r5 = null;
+        TLRPC.TL_attachMenuBots tL_attachMenuBots2 = null;
+        r5 = null;
+        SQLiteCursor sQLiteCursor = null;
+        r5 = null;
+        r5 = null;
+        ArrayList arrayList4 = null;
+        r5 = null;
+        SQLiteCursor sQLiteCursor2 = null;
+        r5 = null;
+        TLRPC.TL_help_premiumPromo tL_help_premiumPromo2 = null;
+        TLRPC.TL_help_premiumPromo tL_help_premiumPromo3 = null;
+        SQLiteCursor sQLiteCursor3 = null;
+        int i8 = 0;
+        ?? r9 = this.b;
+        try {
+            switch (b) {
+                case 0:
+                    ds7.f(r9.currentAccount).k(ds7.Z4, new Object[0]);
+                    return;
+                case 1:
+                    r9.getNotificationCenter().k(ds7.C1, new Object[0]);
+                    return;
+                case 2:
+                    r9.getNotificationCenter().k(ds7.C1, new Object[0]);
+                    return;
+                case 3:
+                    r9.getNotificationCenter().k(ds7.j5, new Object[0]);
+                    return;
+                case 4:
+                    try {
+                        long currentTimeMillis = System.currentTimeMillis() - 604800000;
+                        r9.getMessagesStorage().b.executeFast("DELETE FROM stickersets2 WHERE date < " + currentTimeMillis).stepThis().dispose();
+                        return;
+                    } catch (Exception e) {
+                        ue4.g(e, true);
+                        return;
                     }
-                });
-                break;
-            default:
-                hw6Var.getClass();
-                final byte b3 = 0;
-                ol.d3(new Runnable() { // from class: ju6
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        SharedPreferences sharedPreferences2 = sharedPreferences;
-                        TLObject tLObject2 = tLObject;
-                        hw6 hw6Var2 = hw6Var;
-                        switch (b32) {
-                            case 0:
-                                hw6Var2.getClass();
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData);
-                                    SharedPreferences.Editor edit = sharedPreferences2.edit();
-                                    hw6Var2.O1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit.putString("replyicons", Utilities.f(serializedData.toByteArray()));
-                                    edit.putLong("replyicons_last_check", System.currentTimeMillis());
-                                    edit.apply();
-                                    break;
-                                }
-                                break;
-                            default:
-                                if (tLObject2 instanceof TLRPC.TL_emojiList) {
-                                    SerializedData serializedData2 = new SerializedData(tLObject2.getObjectSize());
-                                    tLObject2.serializeToStream(serializedData2);
-                                    SharedPreferences.Editor edit2 = sharedPreferences2.edit();
-                                    hw6Var2.P1 = (TLRPC.TL_emojiList) tLObject2;
-                                    edit2.putString("restrictedstatuses", Utilities.f(serializedData2.toByteArray()));
-                                    edit2.putLong("restrictedstatuses_last_check", System.currentTimeMillis());
-                                    edit2.apply();
-                                    break;
-                                }
-                                break;
-                        }
+                case 5:
+                    r9.getNotificationCenter().k(82, new Object[0]);
+                    r9.getNotificationCenter().k(83, new Object[0]);
+                    r9.getNotificationCenter().k(84, new Object[0]);
+                    r9.getNotificationCenter().k(85, new Object[0]);
+                    return;
+                case 6:
+                    r9.getUserConfig().W = true;
+                    r9.getUserConfig().s = (int) (System.currentTimeMillis() / 1000);
+                    r9.getUserConfig().u(false);
+                    return;
+                case 7:
+                    r9.getMediaDataController().Y0(false, false, true, 2);
+                    return;
+                case 8:
+                    r9.m1();
+                    ds7.e().k(ds7.Y4, new Object[0]);
+                    return;
+                case 9:
+                    try {
+                        r9.getMessagesStorage().b.executeFast("DELETE FROM emoji_statuses WHERE type = 0").stepThis().dispose();
+                        return;
+                    } catch (Exception unused) {
+                        return;
                     }
-                });
-                break;
+                case 10:
+                    r9.getNotificationCenter().k(ds7.m3, new Object[0]);
+                    return;
+                case 11:
+                    r9.x1 = false;
+                    return;
+                case 12:
+                    r9.x1 = false;
+                    xgc userConfig = r9.getUserConfig();
+                    userConfig.w = true;
+                    userConfig.u(false);
+                    return;
+                case 13:
+                    try {
+                        r9.getMessagesStorage().b.executeFast("DELETE FROM web_recent_v3 WHERE type = 3").stepThis().dispose();
+                        return;
+                    } catch (Exception e2) {
+                        ue4.g(e2, true);
+                        return;
+                    }
+                case 14:
+                    ArrayList arrayList5 = new ArrayList();
+                    ArrayList arrayList6 = new ArrayList();
+                    ArrayList arrayList7 = new ArrayList();
+                    ArrayList arrayList8 = new ArrayList();
+                    ArrayList arrayList9 = new ArrayList();
+                    ArrayList arrayList10 = new ArrayList();
+                    gw6 gw6Var = this.b;
+                    long e3 = gw6Var.getUserConfig().e();
+                    try {
+                        ArrayList arrayList11 = new ArrayList();
+                        ArrayList arrayList12 = new ArrayList();
+                        SQLiteCursor queryFinalized4 = gw6Var.getMessagesStorage().b.queryFinalized("SELECT did, type, rating FROM chat_hints WHERE 1 ORDER BY rating DESC", new Object[0]);
+                        while (queryFinalized4.next()) {
+                            long j3 = e3;
+                            long longValue = queryFinalized4.longValue(i8);
+                            if (longValue == j3) {
+                                e3 = j3;
+                            } else {
+                                int intValue = queryFinalized4.intValue(1);
+                                TLRPC.TL_topPeer tL_topPeer = new TLRPC.TL_topPeer();
+                                gw6 gw6Var2 = gw6Var;
+                                ArrayList arrayList13 = arrayList9;
+                                tL_topPeer.rating = queryFinalized4.doubleValue(2);
+                                if (longValue > 0) {
+                                    TLRPC.TL_peerUser tL_peerUser = new TLRPC.TL_peerUser();
+                                    tL_topPeer.peer = tL_peerUser;
+                                    tL_peerUser.user_id = longValue;
+                                    arrayList11.add(Long.valueOf(longValue));
+                                } else {
+                                    TLRPC.TL_peerChat tL_peerChat = new TLRPC.TL_peerChat();
+                                    tL_topPeer.peer = tL_peerChat;
+                                    long j4 = -longValue;
+                                    tL_peerChat.chat_id = j4;
+                                    arrayList12.add(Long.valueOf(j4));
+                                }
+                                if (intValue == 0) {
+                                    arrayList5.add(tL_topPeer);
+                                } else if (intValue == 1) {
+                                    arrayList6.add(tL_topPeer);
+                                } else if (intValue == 2) {
+                                    arrayList8.add(tL_topPeer);
+                                } else if (intValue == 3) {
+                                    arrayList7.add(tL_topPeer);
+                                }
+                                i8 = 0;
+                                gw6Var = gw6Var2;
+                                e3 = j3;
+                                arrayList9 = arrayList13;
+                            }
+                        }
+                        gw6 gw6Var3 = gw6Var;
+                        ArrayList arrayList14 = arrayList9;
+                        queryFinalized4.dispose();
+                        if (arrayList11.isEmpty()) {
+                            arrayList = arrayList14;
+                        } else {
+                            arrayList = arrayList14;
+                            gw6Var3.getMessagesStorage().m0(arrayList11, arrayList, false);
+                        }
+                        if (!arrayList12.isEmpty()) {
+                            gw6Var3.getMessagesStorage().R(TextUtils.join(",", arrayList12), arrayList10);
+                        }
+                        ol.d3(new ue7((Object) gw6Var3, (Object) arrayList, (Object) arrayList10, (Object) arrayList5, (Object) arrayList6, (Object) arrayList7, (Object) arrayList8, (byte) 15));
+                        return;
+                    } catch (Exception e4) {
+                        ue4.g(e4, true);
+                        return;
+                    }
+                case 15:
+                    gw6 gw6Var4 = this.b;
+                    try {
+                        try {
+                            queryFinalized2 = gw6Var4.getMessagesStorage().b.queryFinalized("SELECT data, hash, date FROM reactions", new Object[0]);
+                        } catch (Exception e5) {
+                            e = e5;
+                            arrayList2 = null;
+                        }
+                        try {
+                            try {
+                                if (queryFinalized2.next()) {
+                                    NativeByteBuffer byteBufferValue = queryFinalized2.byteBufferValue(0);
+                                    if (byteBufferValue != null) {
+                                        int readInt32 = byteBufferValue.readInt32(false);
+                                        arrayList2 = new ArrayList(readInt32);
+                                        for (int i9 = 0; i9 < readInt32; i9++) {
+                                            try {
+                                                arrayList2.add(TLRPC.TL_availableReaction.TLdeserialize(byteBufferValue, byteBufferValue.readInt32(false), true));
+                                            } catch (Exception e6) {
+                                                e = e6;
+                                                sQLiteCursor2 = queryFinalized2;
+                                                i3 = 0;
+                                                ue4.g(e, false);
+                                                if (sQLiteCursor2 != null) {
+                                                    sQLiteCursor2.dispose();
+                                                }
+                                                i2 = i3;
+                                                i = 0;
+                                                arrayList3 = arrayList2;
+                                                ol.d3(new qt6(gw6Var4, arrayList3, i2, i, (byte) 0));
+                                                return;
+                                            }
+                                        }
+                                        byteBufferValue.reuse();
+                                        arrayList4 = arrayList2;
+                                    }
+                                    i3 = queryFinalized2.intValue(1);
+                                    try {
+                                        i4 = queryFinalized2.intValue(2);
+                                        i8 = i3;
+                                    } catch (Exception e7) {
+                                        e = e7;
+                                        arrayList2 = arrayList4;
+                                        sQLiteCursor2 = queryFinalized2;
+                                        ue4.g(e, false);
+                                        if (sQLiteCursor2 != null) {
+                                        }
+                                        i2 = i3;
+                                        i = 0;
+                                        arrayList3 = arrayList2;
+                                        ol.d3(new qt6(gw6Var4, arrayList3, i2, i, (byte) 0));
+                                        return;
+                                    }
+                                } else {
+                                    i4 = 0;
+                                }
+                                queryFinalized2.dispose();
+                                i = i4;
+                                i2 = i8;
+                                arrayList3 = arrayList4;
+                            } catch (Exception e8) {
+                                e = e8;
+                                arrayList2 = arrayList4;
+                                i3 = 0;
+                            }
+                            ol.d3(new qt6(gw6Var4, arrayList3, i2, i, (byte) 0));
+                            return;
+                        } catch (Throwable th) {
+                            th = th;
+                            sQLiteCursor2 = queryFinalized2;
+                            if (sQLiteCursor2 != null) {
+                                sQLiteCursor2.dispose();
+                            }
+                            throw th;
+                        }
+                    } catch (Throwable th2) {
+                        th = th2;
+                    }
+                case 16:
+                    gw6 gw6Var5 = this.b;
+                    try {
+                        try {
+                            queryFinalized3 = gw6Var5.getMessagesStorage().b.queryFinalized("SELECT data, hash, date FROM attach_menu_bots", new Object[0]);
+                        } catch (Exception e9) {
+                            e = e9;
+                            tL_attachMenuBots = null;
+                            i5 = 0;
+                            j = 0;
+                        }
+                    } catch (Throwable th3) {
+                        th = th3;
+                    }
+                    try {
+                        try {
+                            if (queryFinalized3.next()) {
+                                NativeByteBuffer byteBufferValue2 = queryFinalized3.byteBufferValue(0);
+                                if (byteBufferValue2 != null) {
+                                    TLRPC.AttachMenuBots TLdeserialize = TLRPC.AttachMenuBots.TLdeserialize(byteBufferValue2, byteBufferValue2.readInt32(false), true);
+                                    tL_attachMenuBots2 = TLdeserialize instanceof TLRPC.TL_attachMenuBots ? (TLRPC.TL_attachMenuBots) TLdeserialize : null;
+                                    byteBufferValue2.reuse();
+                                }
+                                j = queryFinalized3.longValue(1);
+                                try {
+                                    tL_attachMenuBots = tL_attachMenuBots2;
+                                    j2 = j;
+                                    i7 = queryFinalized3.intValue(2);
+                                } catch (Exception e10) {
+                                    e = e10;
+                                    tL_attachMenuBots = tL_attachMenuBots2;
+                                    sQLiteCursor = queryFinalized3;
+                                    i5 = 0;
+                                    ue4.g(e, false);
+                                    if (sQLiteCursor != null) {
+                                        sQLiteCursor.dispose();
+                                    }
+                                    i6 = i5;
+                                    gw6Var5.x1(tL_attachMenuBots, j, i6, true);
+                                    return;
+                                }
+                            } else {
+                                tL_attachMenuBots = null;
+                                i7 = 0;
+                                j2 = 0;
+                            }
+                            if (tL_attachMenuBots != null) {
+                                try {
+                                    ArrayList arrayList15 = new ArrayList();
+                                    for (int i10 = 0; i10 < tL_attachMenuBots.bots.size(); i10++) {
+                                        arrayList15.add(Long.valueOf(tL_attachMenuBots.bots.get(i10).bot_id));
+                                    }
+                                    tL_attachMenuBots.users.addAll(gw6Var5.getMessagesStorage().k0(arrayList15));
+                                } catch (Exception e11) {
+                                    e = e11;
+                                    sQLiteCursor = queryFinalized3;
+                                    i5 = i7;
+                                    j = j2;
+                                    ue4.g(e, false);
+                                    if (sQLiteCursor != null) {
+                                    }
+                                    i6 = i5;
+                                    gw6Var5.x1(tL_attachMenuBots, j, i6, true);
+                                    return;
+                                }
+                            }
+                            queryFinalized3.dispose();
+                            i6 = i7;
+                            j = j2;
+                        } catch (Exception e12) {
+                            e = e12;
+                            tL_attachMenuBots = tL_attachMenuBots2;
+                            j = 0;
+                        }
+                        gw6Var5.x1(tL_attachMenuBots, j, i6, true);
+                        return;
+                    } catch (Throwable th4) {
+                        th = th4;
+                        sQLiteCursor = queryFinalized3;
+                        if (sQLiteCursor != null) {
+                            sQLiteCursor.dispose();
+                        }
+                        throw th;
+                    }
+                case 17:
+                    try {
+                        r9.getMessagesStorage().b.executeFast("DELETE FROM chat_hints WHERE 1").stepThis().dispose();
+                        return;
+                    } catch (Exception unused2) {
+                        return;
+                    }
+                default:
+                    try {
+                        queryFinalized = r9.getMessagesStorage().b.queryFinalized("SELECT data, date FROM premium_promo", new Object[0]);
+                    } catch (Exception e13) {
+                        e = e13;
+                        tL_help_premiumPromo = null;
+                    }
+                    try {
+                        if (queryFinalized.next()) {
+                            NativeByteBuffer byteBufferValue3 = queryFinalized.byteBufferValue(0);
+                            if (byteBufferValue3 != null) {
+                                TLRPC.TL_help_premiumPromo TLdeserialize2 = TLRPC.TL_help_premiumPromo.TLdeserialize(byteBufferValue3, byteBufferValue3.readInt32(false), true);
+                                byteBufferValue3.reuse();
+                                tL_help_premiumPromo3 = TLdeserialize2;
+                            }
+                            i8 = queryFinalized.intValue(1);
+                            tL_help_premiumPromo2 = tL_help_premiumPromo3;
+                        }
+                        queryFinalized.dispose();
+                        r5 = tL_help_premiumPromo2;
+                    } catch (Exception e14) {
+                        e = e14;
+                        TLRPC.TL_help_premiumPromo tL_help_premiumPromo4 = tL_help_premiumPromo3;
+                        sQLiteCursor3 = queryFinalized;
+                        tL_help_premiumPromo = tL_help_premiumPromo4;
+                        ue4.g(e, false);
+                        if (sQLiteCursor3 != null) {
+                            sQLiteCursor3.dispose();
+                        }
+                        r5 = tL_help_premiumPromo;
+                        r9.y1(r5, i8, true);
+                        return;
+                    } catch (Throwable th5) {
+                        th = th5;
+                        r5 = queryFinalized;
+                        if (r5 != 0) {
+                            r5.dispose();
+                        }
+                        throw th;
+                    }
+                    r9.y1(r5, i8, true);
+                    return;
+            }
+        } catch (Throwable th6) {
+            th = th6;
         }
     }
 }

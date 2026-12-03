@@ -3,11 +3,11 @@
 import j$.util.Objects;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class g74 implements yj7 {
-    public static final dr4 g;
-    public static final dr4 h;
+public final class g74 implements xj7 {
+    public static final cr4 g;
+    public static final cr4 h;
     public final String a;
     public final String b;
     public final long c;
@@ -16,12 +16,12 @@ public final class g74 implements yj7 {
     public int f;
 
     static {
-        cr4 cr4Var = new cr4();
-        cr4Var.s = jk7.n("application/id3");
-        g = new dr4(cr4Var);
-        cr4 cr4Var2 = new cr4();
-        cr4Var2.s = jk7.n("application/x-scte35");
-        h = new dr4(cr4Var2);
+        br4 br4Var = new br4();
+        br4Var.s = ik7.n("application/id3");
+        g = new cr4(br4Var);
+        br4 br4Var2 = new br4();
+        br4Var2.s = ik7.n("application/x-scte35");
+        h = new cr4(br4Var2);
     }
 
     public g74(String str, String str2, long j, long j2, byte[] bArr) {
@@ -32,8 +32,8 @@ public final class g74 implements yj7 {
         this.e = bArr;
     }
 
-    @Override // yj7
-    public final dr4 a() {
+    @Override // xj7
+    public final cr4 a() {
         String str = this.a;
         str.getClass();
         switch (str) {
@@ -47,7 +47,7 @@ public final class g74 implements yj7 {
         }
     }
 
-    @Override // yj7
+    @Override // xj7
     public final byte[] c() {
         if (a() != null) {
             return this.e;
@@ -85,7 +85,7 @@ public final class g74 implements yj7 {
         return "EMSG: scheme=" + this.a + ", id=" + this.d + ", durationMs=" + this.c + ", value=" + this.b;
     }
 
-    @Override // yj7
-    public final void b(ix6 ix6Var) {
+    @Override // xj7
+    public final void b(hx6 hx6Var) {
     }
 }

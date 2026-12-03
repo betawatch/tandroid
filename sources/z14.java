@@ -5,9 +5,9 @@ import android.graphics.Canvas;
 import android.view.MotionEvent;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class z14 extends pc9 {
+public final class z14 extends oc9 {
     public boolean g3;
     public final /* synthetic */ r44 h3;
 
@@ -17,7 +17,7 @@ public final class z14 extends pc9 {
         this.h3 = r44Var;
     }
 
-    @Override // pc9, mc9, android.view.ViewGroup, android.view.View
+    @Override // oc9, lc9, android.view.ViewGroup, android.view.View
     public final void dispatchDraw(Canvas canvas) {
         super.dispatchDraw(canvas);
         this.h3.n2.g();
@@ -44,7 +44,7 @@ public final class z14 extends pc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         r44 r44Var = this.h3;
         if (r44Var.f) {
@@ -56,7 +56,7 @@ public final class z14 extends pc9 {
         return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, z14Var, r44Var.h2, this.o2);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         r44 r44Var = this.h3;
         if (r44Var.J0 && r44Var.z0.b() > 0) {
@@ -69,7 +69,7 @@ public final class z14 extends pc9 {
         r44Var.n(true);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.g3) {
             return;

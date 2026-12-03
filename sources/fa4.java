@@ -1,21 +1,25 @@
 // default package
 
-import java.util.List;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public interface fa4 {
-    fa4 a();
+public interface fa4 extends y83 {
+    void b(int i, int i2, byte[] bArr);
 
-    int b(ga4 ga4Var, t21 t21Var);
+    boolean c(byte[] bArr, int i, int i2, boolean z);
 
-    boolean c(ga4 ga4Var);
+    boolean d(byte[] bArr, int i, int i2, boolean z);
 
-    void d(long j, long j2);
+    long e();
 
-    List e();
+    void g(int i);
 
-    void f(ha4 ha4Var);
+    long getLength();
 
-    void release();
+    long getPosition();
+
+    void h();
+
+    void n(int i);
+
+    void readFully(byte[] bArr, int i, int i2);
 }

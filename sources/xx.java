@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class xx implements og3 {
     public final char a;
@@ -18,27 +18,27 @@ public final class xx implements og3 {
     }
 
     @Override // og3
-    public final void a(oqb oqbVar, oqb oqbVar2, int i) {
+    public final void a(nqb nqbVar, nqb nqbVar2, int i) {
         String.valueOf(this.a);
         s44 s44Var = i == 1 ? new s44((byte) 0) : new s44((byte) 3);
-        ym6 ym6Var = (ym6) oqbVar.f;
-        while (ym6Var != null && ym6Var != oqbVar2) {
-            ym6 ym6Var2 = (ym6) ym6Var.f;
-            s44Var.b(ym6Var);
-            ym6Var = ym6Var2;
+        xm6 xm6Var = (xm6) nqbVar.f;
+        while (xm6Var != null && xm6Var != nqbVar2) {
+            xm6 xm6Var2 = (xm6) xm6Var.f;
+            s44Var.b(xm6Var);
+            xm6Var = xm6Var2;
         }
         s44Var.g();
-        ym6 ym6Var3 = (ym6) oqbVar.f;
-        s44Var.f = ym6Var3;
-        if (ym6Var3 != null) {
-            ym6Var3.e = s44Var;
+        xm6 xm6Var3 = (xm6) nqbVar.f;
+        s44Var.f = xm6Var3;
+        if (xm6Var3 != null) {
+            xm6Var3.e = s44Var;
         }
-        s44Var.e = oqbVar;
-        oqbVar.f = s44Var;
-        ym6 ym6Var4 = (ym6) oqbVar.b;
-        s44Var.b = ym6Var4;
-        if (((ym6) s44Var.f) == null) {
-            ym6Var4.d = s44Var;
+        s44Var.e = nqbVar;
+        nqbVar.f = s44Var;
+        xm6 xm6Var4 = (xm6) nqbVar.b;
+        s44Var.b = xm6Var4;
+        if (((xm6) s44Var.f) == null) {
+            xm6Var4.d = s44Var;
         }
     }
 

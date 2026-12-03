@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class yi1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -34,7 +34,7 @@ public final /* synthetic */ class yi1 implements Runnable {
                 hj1Var.j0(false, true);
                 hj1Var.f.n(null, null, hj1Var.w, null);
                 hj1Var.n.setAnimation(hj1Var.L);
-                hj1Var.L.H(0);
+                hj1Var.L.I(0);
                 break;
             default:
                 hj1Var.l0 = true;

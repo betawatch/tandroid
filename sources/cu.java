@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class cu implements RequestDelegate {
     public final /* synthetic */ byte a = 6;
@@ -48,43 +48,43 @@ public final /* synthetic */ class cu implements RequestDelegate {
                 ol.d3(new du(obj5, this.b, obj4, (Object) tLObject, obj3, obj2, obj, (byte) 0));
                 break;
             case 1:
-                ol.d3(new du(tLObject, (pd) obj5, (Context) obj4, this.b, (TL_phone.exportGroupCallInvite) obj3, (stb) obj2, (bg5) obj));
+                ol.d3(new du(tLObject, (pd) obj5, (Context) obj4, this.b, (TL_phone.exportGroupCallInvite) obj3, (rtb) obj2, (ag5) obj));
                 break;
             case 2:
                 String str = LaunchActivity.C1;
                 ol.d3(new du((LaunchActivity) obj5, tLObject, this.b, (rl3) obj4, (e) obj2, (TLRPC.User) obj, (String) obj3));
                 break;
             case 3:
-                ol.d3(new ba4(tLObject, (e) obj5, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj4, (ar8) obj3, (cj0) obj2, this.b, tL_error, (TLRPC.TL_payments_canPurchaseStore) obj));
+                ol.d3(new xk0(tLObject, (e) obj5, (TLRPC.TL_inputStorePaymentPremiumSubscription) obj4, (zq8) obj3, (cj0) obj2, this.b, tL_error, (TLRPC.TL_payments_canPurchaseStore) obj, (byte) 4));
                 break;
             case 4:
                 Context context = (Context) obj5;
-                stb stbVar = (stb) obj4;
+                rtb rtbVar = (rtb) obj4;
                 byte[] bArr = (byte[]) obj3;
                 e eVar = (e) obj2;
-                ap9 ap9Var = (ap9) obj;
+                zo9 zo9Var = (zo9) obj;
                 if (tLObject == null) {
                     if (tL_error != null && "AD_EXPIRED".equalsIgnoreCase(tL_error.text)) {
-                        ol.e3(new pg9(eVar, context, stbVar, ap9Var, (byte) 1), 200L);
+                        ol.e3(new og9(eVar, context, rtbVar, zo9Var, (byte) 1), 200L);
                         break;
                     }
                 } else if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultChooseOption)) {
                     if (!(tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultReported)) {
                         if (tLObject instanceof TLRPC.TL_channels_sponsoredMessageReportResultAdsHidden) {
-                            ol.e3(new q49(eVar, i, ap9Var, (byte) 2), 200L);
+                            ol.e3(new p49(eVar, i, zo9Var, (byte) 2), 200L);
                             break;
                         }
                     } else {
-                        ol.e3(new pg9(eVar, context, stbVar, ap9Var, (byte) 0), 200L);
+                        ol.e3(new og9(eVar, context, rtbVar, zo9Var, (byte) 0), 200L);
                         break;
                     }
                 } else {
-                    ol.d3(new cd7(tLObject, (Object) context, (Object) stbVar, (Object) bArr, (Object) eVar, (Object) ap9Var, (byte) 26));
+                    ol.d3(new bd7(tLObject, (Object) context, (Object) rtbVar, (Object) bArr, (Object) eVar, (Object) zo9Var, (byte) 26));
                     break;
                 }
                 break;
             case 5:
-                ol.d3(new du((as7) obj5, tLObject, obj4, (TLObject) obj2, obj, this.b, (String) obj3, (byte) 17));
+                ol.d3(new du((zr7) obj5, tLObject, obj4, (TLObject) obj2, obj, this.b, (String) obj3, (byte) 17));
                 break;
             default:
                 boolean[] zArr = (boolean[]) obj5;
@@ -93,48 +93,48 @@ public final /* synthetic */ class cu implements RequestDelegate {
                 ArrayList arrayList = (ArrayList) obj2;
                 Activity activity = (Activity) obj;
                 if (tLObject instanceof TLRPC.TL_updates) {
-                    zg7.s1(i).X3((TLRPC.TL_updates) tLObject, false);
+                    yg7.s1(i).X3((TLRPC.TL_updates) tLObject, false);
                 }
                 if (zArr[0] && file.exists() && setcallrating.rating < 4) {
-                    dda.S(k5.a(ygc.t0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
-                    Toast.makeText(activity, pf6.M0(2131752575, null), 1).show();
+                    cda.S(k5.a(xgc.t0), file.getAbsolutePath(), file.getAbsolutePath(), null, TextUtils.join(" ", arrayList), "text/plain", 4244000L, null, null, null, null, true, null, null);
+                    Toast.makeText(activity, of6.M0(2131752575, null), 1).show();
                     break;
                 }
                 break;
         }
     }
 
-    public /* synthetic */ cu(pd pdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, stb stbVar, bg5 bg5Var) {
+    public /* synthetic */ cu(pd pdVar, Context context, int i, TL_phone.exportGroupCallInvite exportgroupcallinvite, rtb rtbVar, ag5 ag5Var) {
         this.c = pdVar;
         this.d = context;
         this.b = i;
         this.e = exportgroupcallinvite;
-        this.f = stbVar;
-        this.g = bg5Var;
+        this.f = rtbVar;
+        this.g = ag5Var;
     }
 
-    public /* synthetic */ cu(dda ddaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, pca pcaVar, int i, String str) {
-        this.c = ddaVar;
+    public /* synthetic */ cu(cda cdaVar, TLRPC.InputFile inputFile, TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument, oca ocaVar, int i, String str) {
+        this.c = cdaVar;
         this.d = inputFile;
         this.f = tL_inputMediaUploadedDocument;
-        this.g = pcaVar;
+        this.g = ocaVar;
         this.b = i;
         this.e = str;
     }
 
-    public /* synthetic */ cu(Context context, stb stbVar, byte[] bArr, e eVar, ap9 ap9Var, int i) {
+    public /* synthetic */ cu(Context context, rtb rtbVar, byte[] bArr, e eVar, zo9 zo9Var, int i) {
         this.c = context;
-        this.d = stbVar;
+        this.d = rtbVar;
         this.e = bArr;
         this.f = eVar;
-        this.g = ap9Var;
+        this.g = zo9Var;
         this.b = i;
     }
 
-    public /* synthetic */ cu(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, ar8 ar8Var, cj0 cj0Var, int i, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
+    public /* synthetic */ cu(e eVar, TLRPC.TL_inputStorePaymentPremiumSubscription tL_inputStorePaymentPremiumSubscription, zq8 zq8Var, cj0 cj0Var, int i, TLRPC.TL_payments_canPurchaseStore tL_payments_canPurchaseStore) {
         this.c = eVar;
         this.d = tL_inputStorePaymentPremiumSubscription;
-        this.e = ar8Var;
+        this.e = zq8Var;
         this.f = cj0Var;
         this.b = i;
         this.g = tL_payments_canPurchaseStore;

@@ -1,14 +1,461 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class mr5 {
-    public static final mr5 c = new mr5(-9223372036854775807L, -9223372036854775807L);
-    public final long a;
-    public final long b;
+import android.graphics.Bitmap;
+import android.os.Trace;
+import java.nio.ByteBuffer;
+import java.util.ArrayDeque;
 
-    public mr5(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class mr5 extends sh0 {
+    public final tk0 K;
+    public final rb3 L;
+    public final ArrayDeque M;
+    public boolean N;
+    public boolean O;
+    public lr5 P;
+    public long Q;
+    public long R;
+    public byte S;
+    public int T;
+    public cr4 U;
+    public uk0 V;
+    public rb3 W;
+    public w84 X;
+    public Bitmap Y;
+    public boolean Z;
+    public se1 a0;
+    public se1 b0;
+    public int c0;
+    public boolean d0;
+
+    public mr5(tk0 tk0Var) {
+        super(4);
+        this.K = tk0Var;
+        this.L = new rb3(0, 0);
+        this.P = lr5.c;
+        this.M = new ArrayDeque();
+        this.R = -9223372036854775807L;
+        this.Q = -9223372036854775807L;
+        this.S = (byte) 0;
+        this.T = 1;
+    }
+
+    @Override // sh0
+    public final void B(long j, long j2) {
+        if (this.O) {
+            return;
+        }
+        if (this.U == null) {
+            dm4 dm4Var = this.c;
+            dm4Var.i();
+            rb3 rb3Var = this.L;
+            rb3Var.clear();
+            int A = A(dm4Var, rb3Var, 2);
+            if (A != -5) {
+                if (A == -4) {
+                    v2f.p(rb3Var.isEndOfStream());
+                    this.N = true;
+                    this.O = true;
+                    return;
+                }
+                return;
+            }
+            cr4 cr4Var = (cr4) dm4Var.c;
+            cr4Var.getClass();
+            this.U = cr4Var;
+            this.d0 = true;
+        }
+        if (this.V == null) {
+            M();
+        }
+        try {
+            Trace.beginSection("drainAndFeedDecoder");
+            while (K(j)) {
+            }
+            while (L(j)) {
+            }
+            Trace.endSection();
+        } catch (yp5 e) {
+            throw e(e, null, false, 4003);
+        }
+    }
+
+    @Override // sh0
+    public final int G(cr4 cr4Var) {
+        return tk0.b(cr4Var);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:71:0x014c, code lost:
+    
+        if (r14 == ((r0 * r1.V) - 1)) goto L75;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean K(long j) {
+        Bitmap bitmap;
+        Bitmap bitmap2 = this.Y;
+        if ((bitmap2 == null || this.a0 != null) && (this.T != 0 || this.n == 2)) {
+            ArrayDeque arrayDeque = this.M;
+            if (bitmap2 == null) {
+                this.V.getClass();
+                sk0 sk0Var = (sk0) this.V.c();
+                if (sk0Var != null) {
+                    if (!sk0Var.isEndOfStream()) {
+                        v2f.l(sk0Var.a, "Non-EOS buffer came back from the decoder without bitmap.");
+                        this.Y = sk0Var.a;
+                        sk0Var.release();
+                    } else {
+                        if (this.S == 3) {
+                            N();
+                            this.U.getClass();
+                            M();
+                            return false;
+                        }
+                        sk0Var.release();
+                        if (arrayDeque.isEmpty()) {
+                            this.O = true;
+                            return false;
+                        }
+                    }
+                }
+            }
+            if (this.Z && this.Y != null && this.a0 != null) {
+                this.U.getClass();
+                cr4 cr4Var = this.U;
+                int i = cr4Var.V;
+                int i2 = cr4Var.W;
+                boolean z = ((i == 1 && i2 == 1) || i == -1 || i2 == -1) ? false : true;
+                se1 se1Var = this.a0;
+                if (((Bitmap) se1Var.c) == null) {
+                    if (z) {
+                        int i3 = se1Var.a;
+                        this.Y.getClass();
+                        int width = this.Y.getWidth();
+                        cr4 cr4Var2 = this.U;
+                        cr4Var2.getClass();
+                        int i4 = width / cr4Var2.V;
+                        int height = this.Y.getHeight();
+                        cr4 cr4Var3 = this.U;
+                        cr4Var3.getClass();
+                        int i5 = height / cr4Var3.W;
+                        int i6 = this.U.V;
+                        bitmap = Bitmap.createBitmap(this.Y, (i3 % i6) * i4, (i3 / i6) * i5, i4, i5);
+                    } else {
+                        bitmap = this.Y;
+                        bitmap.getClass();
+                    }
+                    se1Var.c = bitmap;
+                }
+                ((Bitmap) this.a0.c).getClass();
+                long j2 = this.a0.b - j;
+                boolean z2 = this.n == 2;
+                int i7 = this.T;
+                if (i7 != 0) {
+                    if (i7 == 1) {
+                        z2 = true;
+                    } else {
+                        if (i7 != 3) {
+                            jnb.c();
+                            return false;
+                        }
+                        z2 = false;
+                    }
+                }
+                if (z2 || j2 < 30000) {
+                    w84 w84Var = this.X;
+                    if (w84Var != null) {
+                        long j3 = this.P.b;
+                        this.U.getClass();
+                        d94 d94Var = w84Var.a;
+                        if (d94Var.V) {
+                            d94Var.h.a(37).b();
+                        }
+                    }
+                    long j4 = this.P.b;
+                    se1 se1Var2 = this.a0;
+                    se1Var2.getClass();
+                    long j5 = se1Var2.b;
+                    this.Q = j5;
+                    while (!arrayDeque.isEmpty() && j5 >= ((lr5) arrayDeque.peek()).a) {
+                        this.P = (lr5) arrayDeque.removeFirst();
+                    }
+                    this.T = 3;
+                    if (z) {
+                        se1 se1Var3 = this.a0;
+                        se1Var3.getClass();
+                        int i8 = se1Var3.a;
+                        cr4 cr4Var4 = this.U;
+                        cr4Var4.getClass();
+                        int i9 = cr4Var4.W;
+                        cr4 cr4Var5 = this.U;
+                        cr4Var5.getClass();
+                    }
+                    this.Y = null;
+                    this.a0 = this.b0;
+                    this.b0 = null;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:16:0x0028, code lost:
+    
+        if (r3 != null) goto L16;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:76:0x00fc, code lost:
+    
+        if (r2 == false) goto L74;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:35:0x0077  */
+    /* JADX WARN: Removed duplicated region for block: B:38:0x009a  */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x010f  */
+    /* JADX WARN: Removed duplicated region for block: B:43:0x0114  */
+    /* JADX WARN: Removed duplicated region for block: B:49:0x009e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean L(long j) {
+        boolean z;
+        rb3 rb3Var;
+        cr4 cr4Var;
+        int i;
+        rb3 rb3Var2;
+        if (!this.Z || this.a0 == null) {
+            dm4 dm4Var = this.c;
+            dm4Var.i();
+            uk0 uk0Var = this.V;
+            if (uk0Var != null && this.S != 3 && !this.N) {
+                rb3 rb3Var3 = this.W;
+                if (rb3Var3 == null) {
+                    rb3Var3 = (rb3) uk0Var.d();
+                    this.W = rb3Var3;
+                }
+                rb3 rb3Var4 = rb3Var3;
+                if (this.S == 2) {
+                    rb3Var4.setFlags(4);
+                    uk0 uk0Var2 = this.V;
+                    uk0Var2.getClass();
+                    uk0Var2.e(this.W);
+                    this.W = null;
+                    this.S = (byte) 3;
+                    return false;
+                }
+                int A = A(dm4Var, rb3Var3, 0);
+                if (A == -5) {
+                    cr4 cr4Var2 = (cr4) dm4Var.c;
+                    cr4Var2.getClass();
+                    this.U = cr4Var2;
+                    this.d0 = true;
+                    this.S = (byte) 2;
+                    return true;
+                }
+                if (A == -4) {
+                    this.W.e();
+                    ByteBuffer byteBuffer = this.W.c;
+                    if (byteBuffer == null || byteBuffer.remaining() <= 0) {
+                        rb3 rb3Var5 = this.W;
+                        rb3Var5.getClass();
+                        if (!rb3Var5.isEndOfStream()) {
+                            z = false;
+                            if (z) {
+                                rb3 rb3Var6 = this.W;
+                                rb3Var6.getClass();
+                                rb3Var6.a = this.U;
+                                uk0 uk0Var3 = this.V;
+                                uk0Var3.getClass();
+                                rb3 rb3Var7 = this.W;
+                                rb3Var7.getClass();
+                                uk0Var3.e(rb3Var7);
+                                this.c0 = 0;
+                            }
+                            rb3Var = this.W;
+                            rb3Var.getClass();
+                            if (rb3Var.isEndOfStream()) {
+                                int i2 = this.c0;
+                                long j2 = rb3Var.e;
+                                se1 se1Var = new se1();
+                                se1Var.a = i2;
+                                se1Var.b = j2;
+                                this.b0 = se1Var;
+                                this.c0 = i2 + 1;
+                                if (!this.Z) {
+                                    boolean z2 = j2 - 30000 <= j && j <= 30000 + j2;
+                                    se1 se1Var2 = this.a0;
+                                    boolean z3 = se1Var2 != null && se1Var2.b <= j && j < j2;
+                                    cr4 cr4Var3 = this.U;
+                                    cr4Var3.getClass();
+                                    this.Z = z2 || z3 || (cr4Var3.V == -1 || (i = (cr4Var = this.U).W) == -1 || i2 == (i * cr4Var.V) - 1);
+                                    if (z3) {
+                                    }
+                                }
+                                this.a0 = this.b0;
+                                this.b0 = null;
+                            } else {
+                                this.Z = true;
+                            }
+                            rb3Var2 = this.W;
+                            rb3Var2.getClass();
+                            if (!rb3Var2.isEndOfStream()) {
+                                this.N = true;
+                                this.W = null;
+                                return false;
+                            }
+                            long j3 = this.R;
+                            rb3 rb3Var8 = this.W;
+                            rb3Var8.getClass();
+                            this.R = Math.max(j3, rb3Var8.e);
+                            if (z) {
+                                this.W = null;
+                            } else {
+                                rb3 rb3Var9 = this.W;
+                                rb3Var9.getClass();
+                                rb3Var9.clear();
+                            }
+                            return !this.Z;
+                        }
+                    }
+                    z = true;
+                    if (z) {
+                    }
+                    rb3Var = this.W;
+                    rb3Var.getClass();
+                    if (rb3Var.isEndOfStream()) {
+                    }
+                    rb3Var2 = this.W;
+                    rb3Var2.getClass();
+                    if (!rb3Var2.isEndOfStream()) {
+                    }
+                } else if (A != -3) {
+                    jnb.c();
+                    return false;
+                }
+            }
+        }
+        return false;
+    }
+
+    public final void M() {
+        if (this.d0) {
+            cr4 cr4Var = this.U;
+            cr4Var.getClass();
+            int b = tk0.b(cr4Var);
+            if (b != my6.a(4, 0, 0, 0) && b != my6.a(3, 0, 0, 0)) {
+                throw e(new yp5("Provided decoder factory can't create decoder for format."), this.U, false, 4005);
+            }
+            uk0 uk0Var = this.V;
+            if (uk0Var != null) {
+                uk0Var.release();
+            }
+            this.V = new uk0(this.K.a);
+            this.d0 = false;
+        }
+    }
+
+    public final void N() {
+        this.W = null;
+        this.S = (byte) 0;
+        this.R = -9223372036854775807L;
+        uk0 uk0Var = this.V;
+        if (uk0Var != null) {
+            uk0Var.release();
+            this.V = null;
+        }
+    }
+
+    @Override // sh0, ql8
+    public final void d(int i, Object obj) {
+        if (i == 15 || i != 23) {
+            return;
+        }
+        this.X = (w84) obj;
+    }
+
+    @Override // sh0
+    public final String l() {
+        return "ImageRenderer";
+    }
+
+    @Override // sh0
+    public final boolean n() {
+        return this.O;
+    }
+
+    @Override // sh0
+    public final boolean o() {
+        int i = this.T;
+        if (i != 3) {
+            return i == 0 && this.Z;
+        }
+        return true;
+    }
+
+    @Override // sh0
+    public final void q() {
+        this.U = null;
+        this.P = lr5.c;
+        this.M.clear();
+        N();
+    }
+
+    @Override // sh0
+    public final void r(boolean z, boolean z2) {
+        this.T = z2 ? 1 : 0;
+    }
+
+    @Override // sh0
+    public final void s(long j, boolean z, boolean z2) {
+        this.T = Math.min(this.T, 1);
+        this.O = false;
+        this.N = false;
+        this.Y = null;
+        this.a0 = null;
+        this.b0 = null;
+        this.Z = false;
+        this.W = null;
+        uk0 uk0Var = this.V;
+        if (uk0Var != null) {
+            uk0Var.flush();
+        }
+        this.M.clear();
+    }
+
+    @Override // sh0
+    public final void t() {
+        N();
+    }
+
+    @Override // sh0
+    public final void v() {
+        N();
+        this.T = Math.min(this.T, 1);
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:10:0x0023, code lost:
+    
+        if (r2 >= r6) goto L14;
+     */
+    @Override // sh0
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void y(cr4[] cr4VarArr, long j, long j2, r37 r37Var) {
+        if (this.P.b != -9223372036854775807L) {
+            ArrayDeque arrayDeque = this.M;
+            if (arrayDeque.isEmpty()) {
+                long j3 = this.R;
+                if (j3 != -9223372036854775807L) {
+                    long j4 = this.Q;
+                    if (j4 != -9223372036854775807L) {
+                    }
+                }
+            }
+            arrayDeque.add(new lr5(this.R, j2));
+            return;
+        }
+        this.P = new lr5(-9223372036854775807L, j2);
     }
 }

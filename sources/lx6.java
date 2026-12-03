@@ -1,207 +1,78 @@
 // default package
 
-import android.content.res.Resources;
-import android.graphics.Bitmap;
-import android.media.Rating;
+import android.media.MediaMetadata;
 import android.os.Bundle;
-import android.text.TextUtils;
-import android.util.Log;
-import java.util.Arrays;
-import java.util.MissingFormatArgumentException;
-import org.json.JSONArray;
-import org.json.JSONException;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lx6 {
+public final class lx6 implements Parcelable {
+    public static final Parcelable.Creator<lx6> CREATOR;
+    public static final bt c;
+    public static final String[] d;
     public final Bundle a;
+    public MediaMetadata b;
+
+    static {
+        bt btVar = new bt(0);
+        c = btVar;
+        btVar.put("android.media.metadata.TITLE", 1);
+        btVar.put("android.media.metadata.ARTIST", 1);
+        btVar.put("android.media.metadata.DURATION", 0);
+        btVar.put("android.media.metadata.ALBUM", 1);
+        btVar.put("android.media.metadata.AUTHOR", 1);
+        btVar.put("android.media.metadata.WRITER", 1);
+        btVar.put("android.media.metadata.COMPOSER", 1);
+        btVar.put("android.media.metadata.COMPILATION", 1);
+        btVar.put("android.media.metadata.DATE", 1);
+        btVar.put("android.media.metadata.YEAR", 0);
+        btVar.put("android.media.metadata.GENRE", 1);
+        btVar.put("android.media.metadata.TRACK_NUMBER", 0);
+        btVar.put("android.media.metadata.NUM_TRACKS", 0);
+        btVar.put("android.media.metadata.DISC_NUMBER", 0);
+        btVar.put("android.media.metadata.ALBUM_ARTIST", 1);
+        btVar.put("android.media.metadata.ART", 2);
+        btVar.put("android.media.metadata.ART_URI", 1);
+        btVar.put("android.media.metadata.ALBUM_ART", 2);
+        btVar.put("android.media.metadata.ALBUM_ART_URI", 1);
+        btVar.put("android.media.metadata.USER_RATING", 3);
+        btVar.put("android.media.metadata.RATING", 3);
+        btVar.put("android.media.metadata.DISPLAY_TITLE", 1);
+        btVar.put("android.media.metadata.DISPLAY_SUBTITLE", 1);
+        btVar.put("android.media.metadata.DISPLAY_DESCRIPTION", 1);
+        btVar.put("android.media.metadata.DISPLAY_ICON", 2);
+        btVar.put("android.media.metadata.DISPLAY_ICON_URI", 1);
+        btVar.put("android.media.metadata.MEDIA_ID", 1);
+        btVar.put("android.media.metadata.BT_FOLDER_TYPE", 0);
+        btVar.put("android.media.metadata.MEDIA_URI", 1);
+        btVar.put("android.media.metadata.ADVERTISEMENT", 0);
+        btVar.put("android.media.metadata.DOWNLOAD_STATUS", 0);
+        d = new String[]{"android.media.metadata.TITLE", "android.media.metadata.ARTIST", "android.media.metadata.ALBUM", "android.media.metadata.ALBUM_ARTIST", "android.media.metadata.WRITER", "android.media.metadata.AUTHOR", "android.media.metadata.COMPOSER", "android.media.metadata.DISPLAY_SUBTITLE", "android.media.metadata.DISPLAY_DESCRIPTION"};
+        CREATOR = new e41((byte) 28);
+    }
 
     public lx6(Bundle bundle) {
-        this.a = new Bundle(bundle);
-    }
-
-    public static boolean f(Bundle bundle) {
-        return "1".equals(bundle.getString("gcm.n.e")) || "1".equals(bundle.getString("gcm.n.e".replace("gcm.n.", "gcm.notification.")));
-    }
-
-    public static String m(String str) {
-        return str.startsWith("gcm.n.") ? str.substring(6) : str;
-    }
-
-    public final boolean a(String str) {
-        String e = e(str);
-        return "1".equals(e) || Boolean.parseBoolean(e);
-    }
-
-    public final Integer b(String str) {
-        String e = e(str);
-        if (TextUtils.isEmpty(e)) {
-            return null;
-        }
-        try {
-            return Integer.valueOf(Integer.parseInt(e));
-        } catch (NumberFormatException unused) {
-            Log.w("NotificationParams", "Couldn't parse value of " + m(str) + "(" + e + ") into an int");
-            return null;
-        }
-    }
-
-    public final JSONArray c(String str) {
-        String e = e(str);
-        if (TextUtils.isEmpty(e)) {
-            return null;
-        }
-        try {
-            return new JSONArray(e);
-        } catch (JSONException unused) {
-            Log.w("NotificationParams", "Malformed JSON for key " + m(str) + ": " + e + ", falling back to default");
-            return null;
-        }
-    }
-
-    public final String d(Resources resources, String str, String str2) {
-        String[] strArr;
-        String e = e(str2);
-        if (!TextUtils.isEmpty(e)) {
-            return e;
-        }
-        String e2 = e(str2.concat("_loc_key"));
-        if (TextUtils.isEmpty(e2)) {
-            return null;
-        }
-        int identifier = resources.getIdentifier(e2, "string", str);
-        if (identifier == 0) {
-            Log.w("NotificationParams", m(str2.concat("_loc_key")) + " resource not found: " + str2 + " Default value will be used.");
-            return null;
-        }
-        JSONArray c = c(str2.concat("_loc_args"));
-        if (c == null) {
-            strArr = null;
-        } else {
-            int length = c.length();
-            strArr = new String[length];
-            for (int i = 0; i < length; i++) {
-                strArr[i] = c.optString(i);
-            }
-        }
-        if (strArr == null) {
-            return resources.getString(identifier);
-        }
-        try {
-            return resources.getString(identifier, strArr);
-        } catch (MissingFormatArgumentException e3) {
-            Log.w("NotificationParams", "Missing format argument for " + m(str2) + ": " + Arrays.toString(strArr) + " Default value will be used.", e3);
-            return null;
-        }
-    }
-
-    public final String e(String str) {
-        Bundle bundle = this.a;
-        if (!bundle.containsKey(str) && str.startsWith("gcm.n.")) {
-            String replace = !str.startsWith("gcm.n.") ? str : str.replace("gcm.n.", "gcm.notification.");
-            if (bundle.containsKey(replace)) {
-                str = replace;
-            }
-        }
-        return bundle.getString(str);
-    }
-
-    public final Bundle g() {
-        Bundle bundle = this.a;
         Bundle bundle2 = new Bundle(bundle);
-        for (String str : bundle.keySet()) {
-            if (!str.startsWith("google.c.a.") && !str.equals("from")) {
-                bundle2.remove(str);
-            }
-        }
-        return bundle2;
+        this.a = bundle2;
+        ClassLoader classLoader = m17.class.getClassLoader();
+        classLoader.getClass();
+        bundle2.setClassLoader(classLoader);
     }
 
-    public final void h(String str, Bitmap bitmap) {
-        Integer num = (Integer) mx6.c.get(str);
-        if (num == null || num.intValue() == 2) {
-            this.a.putParcelable(str, bitmap);
-        } else {
-            of6.i(jg4.y("The ", str, " key cannot be used to put a Bitmap"));
-        }
+    @Override // android.os.Parcelable
+    public final int describeContents() {
+        return 0;
     }
 
-    public final void i(long j, String str) {
-        Integer num = (Integer) mx6.c.get(str);
-        if (num == null || num.intValue() == 0) {
-            this.a.putLong(str, j);
-        } else {
-            of6.i(jg4.y("The ", str, " key cannot be used to put a long"));
-        }
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        parcel.writeBundle(this.a);
     }
 
-    public final void j(String str, e89 e89Var) {
-        Rating rating;
-        float f = e89Var.b;
-        Integer num = (Integer) mx6.c.get(str);
-        if (num != null && num.intValue() != 3) {
-            of6.i(jg4.y("The ", str, " key cannot be used to put a Rating"));
-            return;
-        }
-        Rating rating2 = e89Var.c;
-        if (rating2 == null) {
-            boolean b = e89Var.b();
-            int i = e89Var.a;
-            if (b) {
-                switch (i) {
-                    case 1:
-                        rating2 = Rating.newHeartRating(i == 1 && f == 1.0f);
-                        e89Var.c = rating2;
-                        break;
-                    case 2:
-                        rating2 = Rating.newThumbRating(i == 2 && f == 1.0f);
-                        e89Var.c = rating2;
-                        break;
-                    case 3:
-                    case 4:
-                    case 5:
-                        rating2 = Rating.newStarRating(i, e89Var.a());
-                        e89Var.c = rating2;
-                        break;
-                    case 6:
-                        if (i != 6 || !e89Var.b()) {
-                            f = -1.0f;
-                        }
-                        rating2 = Rating.newPercentageRating(f);
-                        e89Var.c = rating2;
-                        break;
-                    default:
-                        rating = null;
-                        break;
-                }
-                this.a.putParcelable(str, rating);
-            }
-            rating2 = Rating.newUnratedRating(i);
-            e89Var.c = rating2;
-        }
-        rating = rating2;
-        this.a.putParcelable(str, rating);
-    }
-
-    public final void k(String str, String str2) {
-        Integer num = (Integer) mx6.c.get(str);
-        if (num == null || num.intValue() == 1) {
-            this.a.putCharSequence(str, str2);
-        } else {
-            of6.i(jg4.y("The ", str, " key cannot be used to put a String"));
-        }
-    }
-
-    public final void l(CharSequence charSequence, String str) {
-        Integer num = (Integer) mx6.c.get(str);
-        if (num == null || num.intValue() == 1) {
-            this.a.putCharSequence(str, charSequence);
-        } else {
-            of6.i(jg4.y("The ", str, " key cannot be used to put a CharSequence"));
-        }
-    }
-
-    public lx6() {
-        this.a = new Bundle();
+    public lx6(Parcel parcel) {
+        Bundle readBundle = parcel.readBundle(m17.class.getClassLoader());
+        readBundle.getClass();
+        this.a = readBundle;
     }
 }

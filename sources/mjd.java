@@ -1,53 +1,20 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class mjd extends cid {
-    public static final mjd w = new mjd(0, new Object[0]);
-    public final transient Object[] r;
-    public final transient int s;
+public final class mjd {
+    public static final mjd a;
+    public static final /* synthetic */ mjd[] b;
 
-    public mjd(int i, Object[] objArr) {
-        super((byte) 2);
-        this.r = objArr;
-        this.s = i;
+    static {
+        mjd mjdVar = new mjd("DEFAULT", 0);
+        a = mjdVar;
+        b = new mjd[]{mjdVar, new mjd("SIGNED", 1), new mjd("FIXED", 2)};
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        cgf.a(i, this.s);
-        Object obj = this.r[i];
-        Objects.requireNonNull(obj);
-        return obj;
-    }
-
-    @Override // cid, tad
-    public final int p(Object[] objArr) {
-        Object[] objArr2 = this.r;
-        int i = this.s;
-        System.arraycopy(objArr2, 0, objArr, 0, i);
-        return i;
-    }
-
-    @Override // tad
-    public final int q() {
-        return this.s;
-    }
-
-    @Override // tad
-    public final int s() {
-        return 0;
-    }
-
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.s;
-    }
-
-    @Override // tad
-    public final Object[] v() {
-        return this.r;
+    public static mjd[] values() {
+        return (mjd[]) b.clone();
     }
 }

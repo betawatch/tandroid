@@ -1,41 +1,62 @@
 // default package
 
 import android.content.Context;
-import android.content.Intent;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
+import android.os.Bundle;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class afd extends r35 {
-    public static final mo m = new mo("Auth.Api.Identity.SignIn.API", new mv5(8), new ko());
-    public final String l;
+public final class afd extends m35 {
+    public final Bundle F;
 
-    public afd(Context context, ufd ufdVar) {
-        super(context, m, ufdVar, q35.c);
-        this.l = cfd.a();
+    public afd(yf4 yf4Var, t35 t35Var, u35 u35Var, Context context, Looper looper) {
+        super(ds7.o3, yf4Var, t35Var, u35Var, context, looper);
+        this.F = new Bundle();
     }
 
-    public static pqa f(Intent intent) {
-        Status status = Status.h;
-        if (intent == null) {
-            throw new no(status);
+    @Override // fh0
+    public final IInterface b(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        Parcelable.Creator<Status> creator = Status.CREATOR;
-        byte[] byteArrayExtra = intent.getByteArrayExtra("status");
-        Status status2 = (Status) (byteArrayExtra == null ? null : z4f.a(byteArrayExtra, creator));
-        if (status2 == null) {
-            throw new no(Status.r);
-        }
-        if (!status2.b()) {
-            throw new no(status2);
-        }
-        Parcelable.Creator<pqa> creator2 = pqa.CREATOR;
-        byte[] byteArrayExtra2 = intent.getByteArrayExtra("sign_in_credential");
-        pqa pqaVar = (pqa) (byteArrayExtra2 != null ? z4f.a(byteArrayExtra2, creator2) : null);
-        if (pqaVar != null) {
-            return pqaVar;
-        }
-        throw new no(status);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.auth.api.identity.internal.ISignInService");
+        return queryLocalInterface instanceof ufd ? (ufd) queryLocalInterface : new ufd(iBinder, "com.google.android.gms.auth.api.identity.internal.ISignInService", (byte) 2);
+    }
+
+    @Override // fh0
+    public final ab4[] f() {
+        return opd.b;
+    }
+
+    @Override // fh0
+    public final Bundle h() {
+        return this.F;
+    }
+
+    @Override // fh0
+    public final int i() {
+        return 17895000;
+    }
+
+    @Override // fh0
+    public final String l() {
+        return "com.google.android.gms.auth.api.identity.internal.ISignInService";
+    }
+
+    @Override // fh0
+    public final String n() {
+        return "com.google.android.gms.auth.api.identity.service.signin.START";
+    }
+
+    @Override // fh0
+    public final boolean p() {
+        return true;
+    }
+
+    @Override // fh0
+    public final boolean x() {
+        return true;
     }
 }

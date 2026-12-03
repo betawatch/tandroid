@@ -16,7 +16,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class cu3 extends CameraView {
     public static final int[] b0 = {1893745684, -215458996, -862041025, -1258375037, -1320049076, -215749424, 1901578030, -215451421, 1908491424, -1321491332, -1155551678, 1908524435, 976847578, -1489198134, 1910814392, -713271737, -2010722764, 1407170066, -821405251, -1394190955, -1394190055, 1407170066, 1407159934, 1407172057, 1231389747, -2076538925, 41497626, 846150482, -1198092731, -251277614, -2073158771, 1273004781};
@@ -72,7 +72,7 @@ public abstract class cu3 extends CameraView {
     public static boolean f0(Context context, boolean z) {
         int i = 0;
         boolean z2 = true;
-        boolean z3 = mka.o() >= 1 && Camera.getNumberOfCameras() > 1 && mka.b();
+        boolean z3 = lka.o() >= 1 && Camera.getNumberOfCameras() > 1 && lka.b();
         if (!z3) {
             return z3;
         }
@@ -98,11 +98,11 @@ public abstract class cu3 extends CameraView {
     }
 
     public static boolean g0(Context context) {
-        return zg7.e1().getBoolean("dual_available", f0(context, true));
+        return yg7.e1().getBoolean("dual_available", f0(context, true));
     }
 
     private Matrix getSavedDualMatrix() {
-        String string = zg7.e1().getString("dualmatrix", null);
+        String string = yg7.e1().getString("dualmatrix", null);
         if (string != null) {
             String[] split = string.split(";");
             if (split.length == 9) {
@@ -111,7 +111,7 @@ public abstract class cu3 extends CameraView {
                     try {
                         fArr[i] = Float.parseFloat(split[i]);
                     } catch (Exception e) {
-                        ve4.g(e, true);
+                        ue4.g(e, true);
                         return null;
                     }
                 }
@@ -126,11 +126,11 @@ public abstract class cu3 extends CameraView {
     public static void j0(boolean z) {
         byte b = 0;
         boolean f0 = f0(a.b, false);
-        if (zg7.s1(ygc.t0).l4.t3.f) {
+        if (yg7.s1(xgc.t0).l4.u3.f) {
             try {
                 TLRPC.TL_help_saveAppLog tL_help_saveAppLog = new TLRPC.TL_help_saveAppLog();
                 TLRPC.TL_inputAppEvent tL_inputAppEvent = new TLRPC.TL_inputAppEvent();
-                tL_inputAppEvent.time = ConnectionsManager.getInstance(ygc.t0).getCurrentTime();
+                tL_inputAppEvent.time = ConnectionsManager.getInstance(xgc.t0).getCurrentTime();
                 tL_inputAppEvent.type = "android_dual_camera";
                 TLRPC.TL_jsonObject tL_jsonObject = new TLRPC.TL_jsonObject();
                 TLRPC.TL_jsonObjectValue tL_jsonObjectValue = new TLRPC.TL_jsonObjectValue();
@@ -142,7 +142,7 @@ public abstract class cu3 extends CameraView {
                 tL_inputAppEvent.data = tL_jsonObject;
                 tL_inputAppEvent.peer = (z ? 1 : 0) | (f0 ? 2 : 0);
                 tL_help_saveAppLog.events.add(tL_inputAppEvent);
-                ConnectionsManager.getInstance(ygc.t0).sendRequest(tL_help_saveAppLog, new ng2(b));
+                ConnectionsManager.getInstance(xgc.t0).sendRequest(tL_help_saveAppLog, new ng2(b));
             } catch (Exception unused) {
             }
         }
@@ -166,11 +166,11 @@ public abstract class cu3 extends CameraView {
         fArr[1] = 0.0f;
         matrix.mapPoints(fArr);
         this.S = (float) Math.toDegrees(Math.atan2(fArr[1] - this.R, fArr[0] - this.Q));
-        this.T = yze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.T = xze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
         fArr[0] = 0.0f;
         fArr[1] = 1.0f;
         matrix.mapPoints(fArr);
-        this.U = yze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
+        this.U = xze.a(this.Q, this.R, fArr[0], fArr[1]) * 2.0f;
     }
 
     public final boolean i0(float f, float f2) {
@@ -200,12 +200,12 @@ public abstract class cu3 extends CameraView {
     public abstract void k0(boolean z);
 
     public final void l0() {
-        SharedPreferences.Editor edit = zg7.e1().edit();
+        SharedPreferences.Editor edit = yg7.e1().edit();
         edit.putBoolean("dualcam", isDual());
         if (isDual()) {
             float[] fArr = new float[9];
             getDualPosition().getValues(fArr);
-            StringBuilder sb = new StringBuilder(es7.s1);
+            StringBuilder sb = new StringBuilder(ds7.s1);
             sb.append(fArr[0]);
             for (int i = 1; i < 9; i++) {
                 sb.append(";");
@@ -280,7 +280,7 @@ public abstract class cu3 extends CameraView {
                 if (z3) {
                     pointF.x = (motionEvent.getX(1) + motionEvent.getX(0)) / 2.0f;
                     pointF.y = (motionEvent.getY(1) + motionEvent.getY(0)) / 2.0f;
-                    f = yze.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
+                    f = xze.a(motionEvent.getX(0), motionEvent.getY(0), motionEvent.getX(1), motionEvent.getY(1));
                     d = Math.atan2(motionEvent.getY(1) - motionEvent.getY(0), motionEvent.getX(1) - motionEvent.getX(0));
                 } else {
                     pointF.x = motionEvent.getX(0);
@@ -431,7 +431,7 @@ public abstract class cu3 extends CameraView {
                     f2 = 0.0f;
                 }
                 if (motionEvent.getAction() == 2 && this.s) {
-                    if (yze.a(f8, f9, f10, f11) > ol.M(2.0f) && (bu3Var = this.N) != null) {
+                    if (xze.a(f8, f9, f10, f11) > ol.M(2.0f) && (bu3Var = this.N) != null) {
                         ol.r(bu3Var);
                         this.N = null;
                     }
@@ -521,8 +521,8 @@ public abstract class cu3 extends CameraView {
                     boolean z7 = Math.max(f36, (this.U / 2.0f) + f36) > ((float) (getHeight() - ol.M(66.0f)));
                     if (this.G != z6) {
                         this.G = z6;
-                        ohb ohbVar = ((tgb) this).c0;
-                        ohbVar.p1.a(true, z6, ohbVar.j0);
+                        nhb nhbVar = ((sgb) this).c0;
+                        nhbVar.p1.a(true, z6, nhbVar.j0);
                     }
                     if (this.H != z7) {
                         this.H = z7;
@@ -537,8 +537,8 @@ public abstract class cu3 extends CameraView {
                     this.s = false;
                     if (this.G) {
                         this.G = false;
-                        ohb ohbVar2 = ((tgb) this).c0;
-                        ohbVar2.p1.a(true, false, ohbVar2.j0);
+                        nhb nhbVar2 = ((sgb) this).c0;
+                        nhbVar2.p1.a(true, false, nhbVar2.j0);
                     }
                     if (this.H) {
                         this.H = false;
@@ -548,8 +548,8 @@ public abstract class cu3 extends CameraView {
                     this.s = false;
                     if (this.G) {
                         this.G = false;
-                        ohb ohbVar3 = ((tgb) this).c0;
-                        ohbVar3.p1.a(true, false, ohbVar3.j0);
+                        nhb nhbVar3 = ((sgb) this).c0;
+                        nhbVar3.p1.a(true, false, nhbVar3.j0);
                     }
                     if (this.H) {
                         this.H = false;
@@ -563,7 +563,7 @@ public abstract class cu3 extends CameraView {
                 return this.s || z2;
             }
         } else if (motionEvent.getAction() == 1) {
-            if (System.currentTimeMillis() - this.L <= ViewConfiguration.getTapTimeout() && yze.a(this.J, this.K, motionEvent.getX(), motionEvent.getY()) < ol.M(10.0f)) {
+            if (System.currentTimeMillis() - this.L <= ViewConfiguration.getTapTimeout() && xze.a(this.J, this.K, motionEvent.getX(), motionEvent.getY()) < ol.M(10.0f)) {
                 if (i0(this.J, this.K)) {
                     switchCamera();
                     this.O = null;
@@ -595,13 +595,13 @@ public abstract class cu3 extends CameraView {
     public final void onDualCameraSuccess() {
         l0();
         if (this.I) {
-            tgb tgbVar = (tgb) this;
-            if (zg7.e1().getInt("storysvddualhint", 0) < 2) {
-                ol.e3(new ocb(tgbVar, (byte) 9), 340L);
+            sgb sgbVar = (sgb) this;
+            if (yg7.e1().getInt("storysvddualhint", 0) < 2) {
+                ol.e3(new ncb(sgbVar, (byte) 9), 340L);
             }
-            ohb ohbVar = tgbVar.c0;
-            ohbVar.G0.setValue(tgbVar.isDual());
-            ohbVar.G0.setContentDescription(pf6.M0(tgbVar.isDual() ? 2131754882 : 2131754883, null));
+            nhb nhbVar = sgbVar.c0;
+            nhbVar.G0.setValue(sgbVar.isDual());
+            nhbVar.G0.setContentDescription(of6.M0(sgbVar.isDual() ? 2131754882 : 2131754883, null));
         }
         j0(true);
     }
@@ -610,14 +610,14 @@ public abstract class cu3 extends CameraView {
     public final void onError(int i, Camera camera, CameraSessionWrapper cameraSessionWrapper) {
         if (isDual()) {
             if (!f0(getContext(), false)) {
-                SharedPreferences.Editor edit = zg7.e1().edit();
+                SharedPreferences.Editor edit = yg7.e1().edit();
                 this.a = false;
                 edit.putBoolean("dual_available", false).apply();
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(getContext());
-                String M0 = pf6.M0(2131751297, null);
+                String M0 = of6.M0(2131751297, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M0;
-                pdVar.U = pf6.M0(2131751298, null);
+                pdVar.U = of6.M0(2131751298, null);
                 z00.u(null, 2131747545, alertDialog$Builder, null);
             }
             j0(false);
@@ -626,7 +626,7 @@ public abstract class cu3 extends CameraView {
         if (getCameraSession(0) != null && getCameraSession(0).equals(cameraSessionWrapper)) {
             resetCamera();
         }
-        zg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+        yg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
     }
 
     @Override // android.view.ViewGroup
@@ -647,7 +647,7 @@ public abstract class cu3 extends CameraView {
     @Override // org.telegram.messenger.camera.CameraView, android.view.TextureView.SurfaceTextureListener
     public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
         if (this.F) {
-            if (g0(getContext()) && zg7.e1().getBoolean("dualcam", f0(a.b, false))) {
+            if (g0(getContext()) && yg7.e1().getBoolean("dualcam", f0(a.b, false))) {
                 this.I = true;
                 m0();
                 this.dual = true;
@@ -666,7 +666,7 @@ public abstract class cu3 extends CameraView {
     public void toggleDual() {
         if (isDual() || this.a) {
             if (isDual()) {
-                zg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
+                yg7.e1().edit().putBoolean("dualcam", false).remove("dualmatrix").apply();
             } else {
                 m0();
             }

@@ -5,31 +5,31 @@ import android.view.ViewGroup;
 import java.util.ArrayList;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class pf1 extends lc9 {
+public final class pf1 extends kc9 {
     public final /* synthetic */ wf1 c;
 
     public pf1(wf1 wf1Var) {
         this.c = wf1Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return pd9Var.f == 4;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        return od9Var.f == 4;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         wf1 wf1Var = this.c;
-        mc9 mc9Var = wf1Var.b;
+        lc9 lc9Var = wf1Var.b;
         ArrayList arrayList = wf1Var.w;
-        if (mc9Var != null) {
-            ArrayList arrayList2 = mc9Var.L2;
+        if (lc9Var != null) {
+            ArrayList arrayList2 = lc9Var.L2;
             if (arrayList2 != null) {
                 arrayList2.clear();
             } else {
-                mc9Var.L2 = new ArrayList();
+                lc9Var.L2 = new ArrayList();
             }
             if (arrayList.size() > 0) {
                 wf1Var.b.L2.add(Long.valueOf(ol.v2(3, arrayList.size() + 3)));
@@ -38,7 +38,7 @@ public final class pf1 extends lc9 {
         return (arrayList.size() > 0 ? arrayList.size() + 2 : 0) + 3;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         if (i == 0) {
             return 0;
@@ -55,18 +55,18 @@ public final class pf1 extends lc9 {
         return i != b() - 1 ? 4 : 2;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
         wf1 wf1Var = this.c;
         long j = wf1Var.y;
-        int i2 = pd9Var.f;
-        View view = pd9Var.a;
+        int i2 = od9Var.f;
+        View view = od9Var.a;
         if (i2 == 0) {
-            ((gj5) view).setText(pf6.M0(i == 0 ? j != 0 ? 2131752958 : 2131745213 : 2131743283, null));
+            ((fj5) view).setText(of6.M0(i == 0 ? j != 0 ? 2131752958 : 2131745213 : 2131743283, null));
             return;
         }
         if (i2 == 2) {
-            ((grb) view).setText(pf6.M0(j != 0 ? 2131752910 : 2131743282, null));
+            ((frb) view).setText(of6.M0(j != 0 ? 2131752910 : 2131743282, null));
             return;
         }
         if (i2 == 3) {
@@ -90,26 +90,26 @@ public final class pf1 extends lc9 {
         sf1Var.a(tL_username, i < b() - 2, false, wf1Var.y);
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         wf1 wf1Var = this.c;
         if (i == 0) {
-            return new wb9(new gj5(wf1Var.getParentActivity()));
+            return new vb9(new fj5(wf1Var.getParentActivity()));
         }
         if (i == 1) {
             vf1 vf1Var = new vf1(wf1Var, wf1Var.getParentActivity());
             vf1Var.setTag(-33024);
-            return new wb9(vf1Var);
+            return new vb9(vf1Var);
         }
         if (i == 2) {
-            return new wb9(new grb(wf1Var.getParentActivity()));
+            return new vb9(new frb(wf1Var.getParentActivity()));
         }
         if (i == 3) {
-            return new wb9(new qf1(wf1Var, wf1Var.getParentActivity()));
+            return new vb9(new qf1(wf1Var, wf1Var.getParentActivity()));
         }
         if (i != 4) {
             return null;
         }
-        return new wb9(new of1(this, wf1Var.getParentActivity(), wf1Var.getResourceProvider()));
+        return new vb9(new of1(this, wf1Var.getParentActivity(), wf1Var.getResourceProvider()));
     }
 }

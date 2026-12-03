@@ -11,24 +11,24 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ng1 extends vg1 {
-    public final n1d r0;
+    public final m1d r0;
     public final /* synthetic */ xg1 s0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public ng1(xg1 xg1Var, Context context) {
         super(xg1Var, context);
         this.s0 = xg1Var;
-        this.r0 = new n1d();
+        this.r0 = new m1d();
     }
 
-    @Override // psa
+    @Override // osa
     public final void U(Drawable drawable) {
-        n1d n1dVar = this.r0;
-        w25 c = n1dVar.c(drawable);
-        n1dVar.a(c);
+        m1d m1dVar = this.r0;
+        v25 c = m1dVar.c(drawable);
+        m1dVar.a(c);
         Typeface typeface = ol.a;
         xg1 xg1Var = this.s0;
         xg1Var.a.a = c;
@@ -40,11 +40,11 @@ public final class ng1 extends vg1 {
 
     @Override // android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        qk4 qk4Var = qk4.f;
-        if (qk4Var == null || !qk4Var.a) {
+        pk4 pk4Var = pk4.f;
+        if (pk4Var == null || !pk4Var.a) {
             return super.dispatchTouchEvent(motionEvent);
         }
-        qc0 qc0Var = (qc0) qk4.t().d;
+        qc0 qc0Var = (qc0) pk4.t().d;
         if (qc0Var == null) {
             return true;
         }
@@ -52,14 +52,14 @@ public final class ng1 extends vg1 {
         return true;
     }
 
-    @Override // psa, android.view.ViewGroup, android.view.View
+    @Override // osa, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
-        t87 t87Var = MediaController.y().v0;
-        if (t87Var == null || !t87Var.g4() || t87Var.T == 0) {
+        s87 s87Var = MediaController.y().v0;
+        if (s87Var == null || !s87Var.g4() || s87Var.T == 0) {
             return;
         }
-        long B0 = t87.B0(t87Var.k);
+        long B0 = s87.B0(s87Var.k);
         xg1 xg1Var = this.s0;
         if (B0 == (-xg1Var.f.id)) {
             MediaController.y().r0(xg1Var.N0(false), xg1Var.f0, xg1Var.e0, true);
@@ -70,7 +70,7 @@ public final class ng1 extends vg1 {
     /* JADX WARN: Removed duplicated region for block: B:23:0x0090  */
     /* JADX WARN: Removed duplicated region for block: B:31:0x00af  */
     /* JADX WARN: Removed duplicated region for block: B:49:0x0081  */
-    @Override // psa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    @Override // osa, android.widget.FrameLayout, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -106,7 +106,7 @@ public final class ng1 extends vg1 {
                 if (i13 == -1) {
                     i13 = 51;
                 }
-                int i14 = i13 & es7.w1;
+                int i14 = i13 & ds7.w1;
                 int i15 = i13 & 7;
                 if (i15 == 1) {
                     i5 = (((i3 - i) - measuredWidth) / 2) + layoutParams.leftMargin;
@@ -184,9 +184,9 @@ public final class ng1 extends vg1 {
         int size = View.MeasureSpec.getSize(i);
         int size2 = View.MeasureSpec.getSize(i2);
         xg1 xg1Var = this.s0;
-        w25 w25Var = xg1Var.a.a;
-        if (w25Var instanceof x25) {
-            ((x25) w25Var).b(size, size2);
+        v25 v25Var = xg1Var.a.a;
+        if (v25Var instanceof w25) {
+            ((w25) v25Var).b(size, size2);
         }
         setMeasuredDimension(size, size2);
         int paddingTop = size2 - getPaddingTop();

@@ -5,9 +5,9 @@ import java.util.List;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jj1 extends ulb implements av4 {
+public final class jj1 extends tlb implements zu4 {
     public final /* synthetic */ byte a;
     public boolean b;
     public /* synthetic */ Object c;
@@ -35,7 +35,7 @@ public final class jj1 extends ulb implements av4 {
                 jj1Var2.c = obj;
                 return jj1Var2;
             case 2:
-                jj1 jj1Var3 = new jj1((z9a) obj2, wy2Var, (byte) 2);
+                jj1 jj1Var3 = new jj1((y9a) obj2, wy2Var, (byte) 2);
                 jj1Var3.c = obj;
                 return jj1Var3;
             case 3:
@@ -43,47 +43,47 @@ public final class jj1 extends ulb implements av4 {
                 jj1Var4.c = obj;
                 return jj1Var4;
             case 4:
-                return new jj1((av4) this.c, (j83) obj2, wy2Var, (byte) 4);
+                return new jj1((zu4) this.c, (j83) obj2, wy2Var, (byte) 4);
             case 5:
                 jj1 jj1Var5 = new jj1((na3) obj2, wy2Var, (byte) 5);
                 jj1Var5.c = obj;
                 return jj1Var5;
             case 6:
-                return new jj1((xy5) this.c, (mu4) obj2, wy2Var, (byte) 6);
+                return new jj1((wy5) this.c, (lu4) obj2, wy2Var, (byte) 6);
             case 7:
-                jj1 jj1Var6 = new jj1((kf9) obj2, wy2Var, (byte) 7);
+                jj1 jj1Var6 = new jj1((jf9) obj2, wy2Var, (byte) 7);
                 jj1Var6.c = obj;
                 return jj1Var6;
             default:
-                jj1 jj1Var7 = new jj1((gp4) obj2, wy2Var, (byte) 8);
+                jj1 jj1Var7 = new jj1((fp4) obj2, wy2Var, (byte) 8);
                 jj1Var7.c = obj;
                 return jj1Var7;
         }
     }
 
-    @Override // av4
+    @Override // zu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         switch (b) {
             case 0:
-                return ((jj1) create((bu8) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((au8) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 1:
-                return ((jj1) create((gp4) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((fp4) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 2:
-                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 3:
-                return ((jj1) create((q93) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((q93) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 4:
-                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 5:
-                return ((jj1) create((i77) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((h77) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 6:
-                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             case 7:
-                return ((jj1) create((JSONObject) obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create((JSONObject) obj, (wy2) obj2)).invokeSuspend(ffcVar);
             default:
-                return ((jj1) create(obj, (wy2) obj2)).invokeSuspend(gfcVar);
+                return ((jj1) create(obj, (wy2) obj2)).invokeSuspend(ffcVar);
         }
     }
 
@@ -112,7 +112,7 @@ public final class jj1 extends ulb implements av4 {
     */
     public final Object invokeSuspend(Object obj) {
         Object invoke;
-        Object rj9Var;
+        Object qj9Var;
         Object a;
         Boolean bool;
         Double d;
@@ -121,7 +121,7 @@ public final class jj1 extends ulb implements av4 {
         Double d2;
         Boolean bool2;
         byte b = this.a;
-        Object obj2 = gfc.a;
+        Object obj2 = ffc.a;
         Object obj3 = this.d;
         byte b2 = 1;
         sz2 sz2Var = sz2.a;
@@ -133,22 +133,22 @@ public final class jj1 extends ulb implements av4 {
                 boolean z = this.b;
                 if (z) {
                     if (z) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                         return obj2;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    jnb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                k4f.b(obj);
-                bu8 bu8Var = (bu8) this.c;
+                j4f.b(obj);
+                au8 au8Var = (au8) this.c;
                 kj1 kj1Var = (kj1) obj3;
                 this.b = true;
                 switch (kj1Var.d) {
                     case 0:
-                        invoke = ((z93) kj1Var.e).invoke(bu8Var, this);
+                        invoke = ((z93) kj1Var.e).invoke(au8Var, this);
                         break;
                     default:
-                        invoke = ((fp4) kj1Var.e).k(new qda(bu8Var), this);
+                        invoke = ((ep4) kj1Var.e).k(new pda(au8Var), this);
                         if (invoke != sz2Var) {
                             invoke = obj2;
                             break;
@@ -160,16 +160,16 @@ public final class jj1 extends ulb implements av4 {
                 boolean z2 = this.b;
                 if (z2) {
                     if (z2) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                         return obj2;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    jnb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                k4f.b(obj);
-                gp4 gp4Var = (gp4) this.c;
+                j4f.b(obj);
+                fp4 fp4Var = (fp4) this.c;
                 this.b = true;
-                Object k = ((fp4) ((kj1) obj3).e).k(gp4Var, this);
+                Object k = ((ep4) ((kj1) obj3).e).k(fp4Var, this);
                 if (k != sz2Var) {
                     k = obj2;
                 }
@@ -178,117 +178,117 @@ public final class jj1 extends ulb implements av4 {
                 boolean z3 = this.b;
                 try {
                     if (!z3) {
-                        k4f.b(obj);
-                        z9a z9aVar = (z9a) obj3;
+                        j4f.b(obj);
+                        y9a y9aVar = (y9a) obj3;
                         this.b = true;
-                        if (z9aVar.a(this, obj2) == sz2Var) {
+                        if (y9aVar.a(this, obj2) == sz2Var) {
                             return sz2Var;
                         }
                     } else {
                         if (!z3) {
-                            knb.g("call to 'resume' before 'invoke' with coroutine");
+                            jnb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        k4f.b(obj);
+                        j4f.b(obj);
                     }
-                    rj9Var = obj2;
+                    qj9Var = obj2;
                 } catch (Throwable th) {
-                    rj9Var = new rj9(th);
+                    qj9Var = new qj9(th);
                 }
-                if (rj9Var instanceof rj9) {
-                    obj2 = new ok1(sj9.a(rj9Var));
+                if (qj9Var instanceof qj9) {
+                    obj2 = new ok1(rj9.a(qj9Var));
                 }
                 return new qk1(obj2);
             case 3:
                 boolean z4 = this.b;
                 if (!z4) {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     q93 q93Var = (q93) this.c;
                     this.b = true;
-                    return to6.c.P((List) obj3, q93Var, this) == sz2Var ? sz2Var : obj2;
+                    return so6.c.P((List) obj3, q93Var, this) == sz2Var ? sz2Var : obj2;
                 }
                 if (z4) {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     return obj2;
                 }
-                knb.g("call to 'resume' before 'invoke' with coroutine");
+                jnb.g("call to 'resume' before 'invoke' with coroutine");
                 return null;
             case 4:
                 boolean z5 = this.b;
                 if (z5) {
                     if (z5) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                         return obj;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    jnb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                k4f.b(obj);
-                av4 av4Var = (av4) this.c;
+                j4f.b(obj);
+                zu4 zu4Var = (zu4) this.c;
                 Object obj4 = ((j83) obj3).b;
                 this.b = true;
-                Object invoke2 = av4Var.invoke(obj4, this);
+                Object invoke2 = zu4Var.invoke(obj4, this);
                 return invoke2 == sz2Var ? sz2Var : invoke2;
             case 5:
                 boolean z6 = this.b;
                 if (!z6) {
-                    k4f.b(obj);
-                    i77 i77Var = (i77) this.c;
+                    j4f.b(obj);
+                    h77 h77Var = (h77) this.c;
                     this.b = true;
-                    return ((na3) obj3).d(i77Var, this) == sz2Var ? sz2Var : obj2;
+                    return ((na3) obj3).d(h77Var, this) == sz2Var ? sz2Var : obj2;
                 }
                 if (z6) {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     return obj2;
                 }
-                knb.g("call to 'resume' before 'invoke' with coroutine");
+                jnb.g("call to 'resume' before 'invoke' with coroutine");
                 return null;
             case 6:
-                xy5 xy5Var = (xy5) this.c;
-                ThreadLocal threadLocal = xy5Var.b;
+                wy5 wy5Var = (wy5) this.c;
+                ThreadLocal threadLocal = wy5Var.b;
                 boolean z7 = this.b;
                 try {
                     if (z7) {
                         if (!z7) {
-                            knb.g("call to 'resume' before 'invoke' with coroutine");
+                            jnb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        k4f.b(obj);
+                        j4f.b(obj);
                         a = obj;
-                        return (tn7) a;
+                        return (sn7) a;
                     }
-                    k4f.b(obj);
+                    j4f.b(obj);
                     Object obj5 = threadLocal.get();
                     Boolean bool3 = Boolean.TRUE;
-                    if (pv5.a(obj5, bool3)) {
-                        knb.g("Don't call JavaDataStorage.edit() from within an existing edit() callback.\nThis causes deadlocks, and is generally indicative of a code smell.\nInstead, either pass around the initial `MutablePreferences` instance, or don't do everything in a single callback. ");
+                    if (ov5.a(obj5, bool3)) {
+                        jnb.g("Don't call JavaDataStorage.edit() from within an existing edit() callback.\nThis causes deadlocks, and is generally indicative of a code smell.\nInstead, either pass around the initial `MutablePreferences` instance, or don't do everything in a single callback. ");
                         return null;
                     }
                     threadLocal.set(bool3);
-                    dp8 dp8Var = xy5Var.c;
-                    v93 v93Var = new v93((mu4) obj3, num3, (byte) 2);
+                    cp8 cp8Var = wy5Var.c;
+                    v93 v93Var = new v93((lu4) obj3, num3, (byte) 2);
                     this.b = true;
-                    a = dp8Var.a(new cp8(v93Var, num3, b2), this);
+                    a = cp8Var.a(new bp8(v93Var, num3, b2), this);
                     if (a == sz2Var) {
                         return sz2Var;
                     }
-                    return (tn7) a;
+                    return (sn7) a;
                 } finally {
                     threadLocal.set(Boolean.FALSE);
                 }
                 threadLocal.set(Boolean.FALSE);
             case 7:
-                kf9 kf9Var = (kf9) obj3;
+                jf9 jf9Var = (jf9) obj3;
                 boolean z8 = this.b;
                 if (z8) {
                     if (z8) {
-                        k4f.b(obj);
+                        j4f.b(obj);
                         return obj2;
                     }
-                    knb.g("call to 'resume' before 'invoke' with coroutine");
+                    jnb.g("call to 'resume' before 'invoke' with coroutine");
                     return null;
                 }
-                k4f.b(obj);
+                j4f.b(obj);
                 JSONObject jSONObject = (JSONObject) this.c;
                 Log.d("FirebaseSessions", "Fetched settings: " + jSONObject);
                 if (jSONObject.has("app_quality")) {
@@ -307,18 +307,18 @@ public final class jj1 extends ulb implements av4 {
                                     }
                                 } catch (JSONException e) {
                                     e = e;
-                                    r0e.a(Log.e("FirebaseSessions", "Error parsing the configs remotely fetched: ", e));
+                                    q0e.a(Log.e("FirebaseSessions", "Error parsing the configs remotely fetched: ", e));
                                     num = num2;
                                     d = d2;
                                     bool = bool2;
                                     num3 = num4;
-                                    kha khaVar = kf9Var.e;
+                                    jha jhaVar = jf9Var.e;
                                     if (num3 == 0) {
                                     }
-                                    kf9Var.a.getClass();
-                                    yea yeaVar = new yea(bool, d, num, new Integer(r4), new Long(pxb.a().c));
+                                    jf9Var.a.getClass();
+                                    xea xeaVar = new xea(bool, d, num, new Integer(r4), new Long(oxb.a().c));
                                     this.b = true;
-                                    if (khaVar.c(yeaVar, this) != sz2Var) {
+                                    if (jhaVar.c(xeaVar, this) != sz2Var) {
                                     }
                                 }
                             } catch (JSONException e2) {
@@ -345,25 +345,25 @@ public final class jj1 extends ulb implements av4 {
                     d = null;
                     num = null;
                 }
-                kha khaVar2 = kf9Var.e;
-                int intValue = num3 == 0 ? num3.intValue() : kf9.g;
-                kf9Var.a.getClass();
-                yea yeaVar2 = new yea(bool, d, num, new Integer(intValue), new Long(pxb.a().c));
+                jha jhaVar2 = jf9Var.e;
+                int intValue = num3 == 0 ? num3.intValue() : jf9.g;
+                jf9Var.a.getClass();
+                xea xeaVar2 = new xea(bool, d, num, new Integer(intValue), new Long(oxb.a().c));
                 this.b = true;
-                return khaVar2.c(yeaVar2, this) != sz2Var ? sz2Var : obj2;
+                return jhaVar2.c(xeaVar2, this) != sz2Var ? sz2Var : obj2;
             default:
                 boolean z9 = this.b;
                 if (!z9) {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     Object obj7 = this.c;
                     this.b = true;
-                    return ((gp4) obj3).c(obj7, this) == sz2Var ? sz2Var : obj2;
+                    return ((fp4) obj3).c(obj7, this) == sz2Var ? sz2Var : obj2;
                 }
                 if (z9) {
-                    k4f.b(obj);
+                    j4f.b(obj);
                     return obj2;
                 }
-                knb.g("call to 'resume' before 'invoke' with coroutine");
+                jnb.g("call to 'resume' before 'invoke' with coroutine");
                 return null;
         }
     }

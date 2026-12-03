@@ -1,18 +1,129 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Arrays;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class axb {
-    public static final ThreadLocal a = new ThreadLocal();
+    public static final /* synthetic */ long b = qx.a.objectFieldOffset(axb.class.getDeclaredField("_size$volatile"));
+    private volatile /* synthetic */ int _size$volatile;
+    public d74[] a;
 
-    public static a74 a() {
-        ThreadLocal threadLocal = a;
-        a74 a74Var = (a74) threadLocal.get();
-        if (a74Var != null) {
-            return a74Var;
+    public final void a(d74 d74Var) {
+        d74Var.d((e74) this);
+        d74[] d74VarArr = this.a;
+        if (d74VarArr == null) {
+            d74VarArr = new d74[4];
+            this.a = d74VarArr;
+        } else if (b() >= d74VarArr.length) {
+            d74VarArr = (d74[]) Arrays.copyOf(d74VarArr, b() << 1);
+            this.a = d74VarArr;
         }
-        nl0 nl0Var = new nl0(Thread.currentThread());
-        threadLocal.set(nl0Var);
-        return nl0Var;
+        int b2 = b();
+        qx.a.putIntVolatile(this, b, b2 + 1);
+        d74VarArr[b2] = d74Var;
+        d74Var.b = b2;
+        e(b2);
+    }
+
+    public final int b() {
+        return qx.a.getIntVolatile(this, b);
+    }
+
+    public final void c(d74 d74Var) {
+        synchronized (this) {
+            if (d74Var.b() != null) {
+                d(d74Var.b);
+            }
+        }
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:14:0x0061, code lost:
+    
+        if (r5.compareTo(r6) >= 0) goto L15;
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final d74 d(int i) {
+        Object[] objArr = this.a;
+        objArr.getClass();
+        qx.a.putIntVolatile(this, b, b() - 1);
+        if (i < b()) {
+            f(i, b());
+            int i2 = (i - 1) / 2;
+            if (i > 0) {
+                d74 d74Var = objArr[i];
+                d74Var.getClass();
+                Object obj = objArr[i2];
+                obj.getClass();
+                if (d74Var.compareTo(obj) < 0) {
+                    f(i, i2);
+                    e(i2);
+                }
+            }
+            while (true) {
+                int i3 = i << 1;
+                int i4 = i3 + 1;
+                if (i4 >= b()) {
+                    break;
+                }
+                Object[] objArr2 = this.a;
+                objArr2.getClass();
+                int i5 = i3 + 2;
+                if (i5 < b()) {
+                    Comparable comparable = objArr2[i5];
+                    comparable.getClass();
+                    Object obj2 = objArr2[i4];
+                    obj2.getClass();
+                }
+                i5 = i4;
+                Comparable comparable2 = objArr2[i];
+                comparable2.getClass();
+                Comparable comparable3 = objArr2[i5];
+                comparable3.getClass();
+                if (comparable2.compareTo(comparable3) <= 0) {
+                    break;
+                }
+                f(i, i5);
+                i = i5;
+            }
+        }
+        d74 d74Var2 = objArr[b()];
+        d74Var2.getClass();
+        d74Var2.d(null);
+        d74Var2.b = -1;
+        objArr[b()] = null;
+        return d74Var2;
+    }
+
+    public final void e(int i) {
+        while (i > 0) {
+            d74[] d74VarArr = this.a;
+            d74VarArr.getClass();
+            int i2 = (i - 1) / 2;
+            d74 d74Var = d74VarArr[i2];
+            d74Var.getClass();
+            d74 d74Var2 = d74VarArr[i];
+            d74Var2.getClass();
+            if (d74Var.compareTo(d74Var2) <= 0) {
+                return;
+            }
+            f(i, i2);
+            i = i2;
+        }
+    }
+
+    public final void f(int i, int i2) {
+        d74[] d74VarArr = this.a;
+        d74VarArr.getClass();
+        d74 d74Var = d74VarArr[i2];
+        d74Var.getClass();
+        d74 d74Var2 = d74VarArr[i];
+        d74Var2.getClass();
+        d74VarArr[i] = d74Var;
+        d74VarArr[i2] = d74Var2;
+        d74Var.b = i;
+        d74Var2.b = i2;
     }
 }

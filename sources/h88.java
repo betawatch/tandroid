@@ -1,53 +1,51 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stars;
+import android.view.View;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h88 implements jic {
+public final /* synthetic */ class h88 implements kw7, md {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ TL_stars.TL_starGiftUnique b;
-    public final /* synthetic */ long c;
-    public final /* synthetic */ as7 d;
-    public final /* synthetic */ Object e;
-    public final /* synthetic */ Object f;
+    public final /* synthetic */ g98 b;
 
-    public /* synthetic */ h88(as7 as7Var, Object obj, TL_stars.TL_starGiftUnique tL_starGiftUnique, long j, Object obj2, byte b) {
+    public /* synthetic */ h88(g98 g98Var, byte b) {
         this.a = b;
-        this.d = as7Var;
-        this.e = obj;
-        this.b = tL_starGiftUnique;
-        this.c = j;
-        this.f = obj2;
+        this.b = g98Var;
     }
 
-    @Override // jic
-    public final void a(Object obj, Object obj2) {
+    @Override // md
+    public final void n(pd pdVar, int i) {
         byte b = this.a;
-        Object obj3 = this.f;
-        Object obj4 = this.e;
-        as7 as7Var = this.d;
+        g98 g98Var = this.b;
         switch (b) {
-            case 0:
-                ((h98) as7Var).H0((boolean[]) obj4, this.b, this.c, (e88) obj3, (tza) obj, (j11) obj2);
+            case 1:
+                g98Var.finishFragment();
                 break;
             default:
-                q0b q0bVar = (q0b) as7Var;
-                qz4 qz4Var = (qz4) obj3;
-                ((j11) obj4).b();
-                if (((Boolean) obj).booleanValue()) {
-                    cza czaVar = q0bVar.I2;
-                    if (czaVar != null) {
-                        czaVar.b(this.b, this.c, qz4Var != null);
-                    }
-                    if (qz4Var != null) {
-                        ol.d3(new jz4(qz4Var, (byte) 3));
-                        q0bVar.M0 = true;
-                    }
-                    q0bVar.dismiss();
-                    break;
-                }
+                g98Var.B0();
                 break;
         }
+    }
+
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
+        eu5 I0 = ol.I0(d9dVar, false);
+        g98 g98Var = this.b;
+        g98Var.c0 = I0;
+        p88 p88Var = g98Var.h.b;
+        int i = I0.a;
+        int paddingTop = p88Var.getPaddingTop();
+        eu5 eu5Var = g98Var.c0;
+        p88Var.setPadding(i, paddingTop, eu5Var.c, ol.M(72.0f) + eu5Var.d);
+        p88 p88Var2 = g98Var.n.b;
+        int i2 = g98Var.c0.a;
+        int paddingTop2 = p88Var2.getPaddingTop();
+        eu5 eu5Var2 = g98Var.c0;
+        p88Var2.setPadding(i2, paddingTop2, eu5Var2.c, ol.M(72.0f) + eu5Var2.d);
+        FrameLayout frameLayout = g98Var.Q;
+        eu5 eu5Var3 = g98Var.c0;
+        frameLayout.setPadding(eu5Var3.a, 0, eu5Var3.c, eu5Var3.d);
+        return d9d.b;
     }
 }

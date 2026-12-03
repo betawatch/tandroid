@@ -7,14 +7,14 @@ import android.view.Menu;
 import android.view.MotionEvent;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class w12 extends nw3 {
     public final /* synthetic */ w22 d0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public w12(w22 w22Var, Context context, f22 f22Var, stb stbVar) {
-        super(context, f22Var, null, 1, true, stbVar);
+    public w12(w22 w22Var, Context context, f22 f22Var, rtb rtbVar) {
+        super(context, f22Var, null, 1, true, rtbVar);
         this.d0 = w22Var;
     }
 

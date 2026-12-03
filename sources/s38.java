@@ -1,40 +1,41 @@
 // default package
 
 import android.animation.ValueAnimator;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s38 implements Runnable {
+public final /* synthetic */ class s38 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ e48 b;
+    public final /* synthetic */ d48 b;
 
-    public /* synthetic */ s38(e48 e48Var, byte b) {
+    public /* synthetic */ s38(d48 d48Var, byte b) {
         this.a = b;
-        this.b = e48Var;
+        this.b = d48Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
         byte b = this.a;
-        e48 e48Var = this.b;
+        d48 d48Var = this.b;
         switch (b) {
             case 0:
-                EditTextBoldCursor editTextBoldCursor = e48Var.r;
-                if (!e48Var.Q && e48Var.isAttachedToWindow() && e48Var.y.getVisibility() != 0 && editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    ol.F3(editTextBoldCursor);
-                    break;
-                }
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                d48Var.b0 = floatValue;
+                d48Var.h(floatValue);
+                d48Var.setAlpha(d48Var.b0);
                 break;
             default:
-                ValueAnimator ofFloat = ValueAnimator.ofFloat(e48Var.b0, 0.0f);
-                e48Var.T = ofFloat;
-                ofFloat.addUpdateListener(new t38(e48Var, (byte) 0));
-                ofFloat.addListener(new ae5((Object) e48Var, (byte) 25));
-                ofFloat.setDuration(420L);
-                ofFloat.setInterpolator(j63.h);
-                ofFloat.start();
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b6 b6Var = d48Var.e;
+                b6Var.setScaleX(ol.S1(0.8f, 1.0f, floatValue2));
+                b6Var.setScaleY(ol.S1(0.8f, 1.0f, floatValue2));
+                b6Var.setAlpha(ol.S1(0.0f, 1.0f, floatValue2));
+                TextView textView = d48Var.x;
+                textView.setScaleX(ol.S1(1.0f, 0.9f, floatValue2));
+                textView.setScaleY(ol.S1(1.0f, 0.9f, floatValue2));
+                textView.setAlpha(ol.S1(1.0f, 0.0f, floatValue2));
+                d48Var.s.setAlpha(ol.S1(0.0f, 1.0f, floatValue2));
                 break;
         }
     }

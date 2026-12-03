@@ -1,21 +1,30 @@
 // default package
 
+import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class aw8 extends o6a {
-    public final /* synthetic */ ProfileActivity e;
+public final class aw8 extends gf2 {
+    public final /* synthetic */ boolean[] d1;
+    public final /* synthetic */ TLRPC.User e1;
+    public final /* synthetic */ ProfileActivity f1;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public aw8(ProfileActivity profileActivity, zv8 zv8Var) {
-        super(zv8Var);
-        this.e = profileActivity;
+    public aw8(ProfileActivity profileActivity, long j, long j2, TLRPC.TL_chatAdminRights tL_chatAdminRights, TLRPC.TL_chatBannedRights tL_chatBannedRights, TLRPC.TL_chatBannedRights tL_chatBannedRights2, String str, int i, boolean[] zArr, TLRPC.User user) {
+        super(j, j2, tL_chatAdminRights, tL_chatBannedRights, tL_chatBannedRights2, str, i, true, false, null);
+        this.f1 = profileActivity;
+        this.d1 = zArr;
+        this.e1 = user;
     }
 
-    @Override // o6a, android.widget.PopupWindow
-    public final void dismiss() {
-        super.dismiss();
-        this.e.T5 = null;
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onTransitionAnimationEnd(boolean z, boolean z2) {
+        if (!z && z2 && this.d1[0]) {
+            ProfileActivity profileActivity = this.f1;
+            if (b41.a(profileActivity)) {
+                b41.C(this.e1.first_name, profileActivity).j();
+            }
+        }
     }
 }

@@ -1,37 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
 public final /* synthetic */ class ef6 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pf6 b;
-    public final /* synthetic */ int c;
+    public final /* synthetic */ of6 b;
+    public final /* synthetic */ String c;
+    public final /* synthetic */ f36 d;
 
-    public /* synthetic */ ef6(pf6 pf6Var, int i, byte b) {
+    public /* synthetic */ ef6(of6 of6Var, String str, f36 f36Var, byte b) {
         this.a = b;
-        this.b = pf6Var;
-        this.c = i;
+        this.b = of6Var;
+        this.c = str;
+        this.d = f36Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        int i = this.c;
-        pf6 pf6Var = this.b;
+        byte b2 = 1;
+        f36 f36Var = this.d;
+        String str = this.c;
+        of6 of6Var = this.b;
         switch (b) {
             case 0:
-                pf6Var.P = false;
-                pf6Var.j(i);
-                break;
-            case 1:
-                pf6Var.P = false;
-                pf6Var.j(i);
-                break;
-            case 2:
-                pf6Var.Z0(i, null, true, null);
+                ol.d3(new ef6(of6Var, str, f36Var, b2));
                 break;
             default:
-                pf6Var.Z0(i, null, true, null);
+                yg7.e1().edit().putBoolean("langpack_patched" + str, true).apply();
+                f36Var.run();
+                of6Var.Q = false;
                 break;
         }
     }

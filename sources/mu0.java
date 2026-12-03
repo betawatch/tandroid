@@ -23,7 +23,7 @@ import javax.crypto.spec.GCMParameterSpec;
 import org.json.JSONObject;
 import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class mu0 {
     public final int a;
@@ -91,11 +91,11 @@ public final class mu0 {
                 }
                 return hashMap;
             } catch (OutOfMemoryError e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 throw new RuntimeException("QUOTA_EXCEEDED");
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
             return hashMap;
         }
     }
@@ -117,7 +117,7 @@ public final class mu0 {
             fileOutputStream.write(bytes);
             fileOutputStream.close();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -146,14 +146,14 @@ public final class mu0 {
                 cipher.init(2, g(), new GCMParameterSpec(128, bArr));
                 return cipher.doFinal(bArr2);
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
                 this.l(file, "{}".getBytes());
-                el4.i("UNKNOWN_ERROR");
+                dl4.i("UNKNOWN_ERROR");
                 return null;
             }
         } catch (OutOfMemoryError e2) {
-            ve4.g(e2, true);
-            el4.i("QUOTA_EXCEEDED");
+            ue4.g(e2, true);
+            dl4.i("QUOTA_EXCEEDED");
             return null;
         }
     }
@@ -181,7 +181,7 @@ public final class mu0 {
                 lu0 lu0Var = new lu0();
                 lu0Var.a = uuid;
                 lu0Var.b = j;
-                lu0Var.c = uh3.l(ygc.h(this.a).f());
+                lu0Var.c = uh3.l(xgc.h(this.a).f());
                 long currentTimeMillis = System.currentTimeMillis();
                 lu0Var.e = currentTimeMillis;
                 lu0Var.d = currentTimeMillis;
@@ -232,7 +232,7 @@ public final class mu0 {
         try {
             return new JSONObject(new String(a(file)));
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             return new JSONObject();
         }
     }
@@ -244,7 +244,7 @@ public final class mu0 {
         if (this.d && optString == null && !e.keys().hasNext()) {
             HashSet hashSet = new HashSet();
             for (int i = 0; i < 4; i++) {
-                ygc h = ygc.h(i);
+                xgc h = xgc.h(i);
                 if (h.o()) {
                     hashSet.add(Long.valueOf(h.e()));
                 }
@@ -261,7 +261,7 @@ public final class mu0 {
                         break;
                     }
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                 }
             }
         }
@@ -270,13 +270,13 @@ public final class mu0 {
 
     public final ArrayList h(String str) {
         if (e(c()).keys().hasNext()) {
-            el4.i("STORAGE_NOT_EMPTY");
+            dl4.i("STORAGE_NOT_EMPTY");
             return null;
         }
         ArrayList arrayList = new ArrayList();
         HashSet hashSet = new HashSet();
         for (int i = 0; i < 4; i++) {
-            ygc h = ygc.h(i);
+            xgc h = xgc.h(i);
             if (h.o()) {
                 hashSet.add(Long.valueOf(h.e()));
             }
@@ -288,7 +288,7 @@ public final class mu0 {
                     arrayList.add(lu0Var);
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         return arrayList;
@@ -296,12 +296,12 @@ public final class mu0 {
 
     public final void j(String str) {
         if (e(c()).keys().hasNext()) {
-            el4.i("STORAGE_NOT_EMPTY");
+            dl4.i("STORAGE_NOT_EMPTY");
             return;
         }
         HashSet hashSet = new HashSet();
         for (int i = 0; i < 4; i++) {
-            ygc h = ygc.h(i);
+            xgc h = xgc.h(i);
             if (h.o()) {
                 hashSet.add(Long.valueOf(h.e()));
             }
@@ -309,11 +309,11 @@ public final class mu0 {
         HashMap i2 = i();
         lu0 lu0Var = (lu0) i2.get(str);
         if (lu0Var == null) {
-            el4.i("STORAGE_NOT_FOUND");
+            dl4.i("STORAGE_NOT_FOUND");
             return;
         }
         lu0Var.b = this.c;
-        lu0Var.c = uh3.l(ygc.h(this.a).f());
+        lu0Var.c = uh3.l(xgc.h(this.a).f());
         lu0Var.e = System.currentTimeMillis();
         k(i2);
         this.e = lu0Var.a;
@@ -330,8 +330,8 @@ public final class mu0 {
                 fileOutputStream.write(iv);
                 bArr = cipher.doFinal(bArr);
             } catch (Exception e) {
-                ve4.g(e, true);
-                el4.i("UNKNOWN_ERROR");
+                ue4.g(e, true);
+                dl4.i("UNKNOWN_ERROR");
                 return;
             }
         }
@@ -343,27 +343,27 @@ public final class mu0 {
         try {
             byte[] bytes = jSONObject.toString().getBytes();
             if (bytes.length > 5242880) {
-                el4.i("QUOTA_EXCEEDED");
+                dl4.i("QUOTA_EXCEEDED");
                 return;
             }
             try {
                 l(c(), bytes);
             } catch (Exception e) {
-                ve4.g(e, true);
-                el4.i("UNKNOWN_ERROR");
+                ue4.g(e, true);
+                dl4.i("UNKNOWN_ERROR");
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
-            el4.i("UNKNOWN_ERROR");
+            ue4.g(e2, true);
+            dl4.i("UNKNOWN_ERROR");
         } catch (OutOfMemoryError e3) {
-            ve4.g(e3, true);
-            el4.i("QUOTA_EXCEEDED");
+            ue4.g(e3, true);
+            dl4.i("QUOTA_EXCEEDED");
         }
     }
 
     public final void n(String str, String str2) {
         if (str2.length() + str.length() > 5242880) {
-            el4.i("QUOTA_EXCEEDED");
+            dl4.i("QUOTA_EXCEEDED");
             return;
         }
         JSONObject e = e(c());
@@ -372,7 +372,7 @@ public final class mu0 {
             int length = e.length();
             boolean z = this.d;
             if (length > 10 && z) {
-                el4.i("QUOTA_EXCEEDED");
+                dl4.i("QUOTA_EXCEEDED");
                 return;
             }
             m(e);
@@ -388,8 +388,8 @@ public final class mu0 {
                 }
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
-            el4.i("UNKNOWN_ERROR");
+            ue4.g(e2, true);
+            dl4.i("UNKNOWN_ERROR");
         }
     }
 }

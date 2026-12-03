@@ -1,131 +1,688 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.app.Activity;
+import android.content.Context;
+import android.content.res.Resources;
+import android.os.BadParcelableException;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ot4 implements Parcelable {
-    public static final Parcelable.Creator<ot4> CREATOR = new e41((byte) 20);
-    public final int E;
-    public final boolean F;
-    public final String a;
-    public final String b;
-    public final boolean c;
-    public final boolean d;
-    public final int e;
-    public final int f;
-    public final String h;
-    public final boolean n;
-    public final boolean r;
-    public final boolean s;
-    public final boolean w;
-    public final int x;
-    public final String y;
+public final class ot4 {
+    public final sp4 a;
+    public final gea b;
+    public final yr4 c;
+    public boolean d = false;
+    public int e = -1;
 
-    public ot4(Parcel parcel) {
-        this.a = parcel.readString();
-        this.b = parcel.readString();
-        this.c = parcel.readInt() != 0;
-        this.d = parcel.readInt() != 0;
-        this.e = parcel.readInt();
-        this.f = parcel.readInt();
-        this.h = parcel.readString();
-        this.n = parcel.readInt() != 0;
-        this.r = parcel.readInt() != 0;
-        this.s = parcel.readInt() != 0;
-        this.w = parcel.readInt() != 0;
-        this.x = parcel.readInt();
-        this.y = parcel.readString();
-        this.E = parcel.readInt();
-        this.F = parcel.readInt() != 0;
+    public ot4(sp4 sp4Var, gea geaVar, ClassLoader classLoader, vs4 vs4Var, Bundle bundle) {
+        this.a = sp4Var;
+        this.b = geaVar;
+        nt4 nt4Var = (nt4) bundle.getParcelable("state");
+        yr4 a = vs4Var.a(nt4Var.a);
+        a.e = nt4Var.b;
+        a.E = nt4Var.c;
+        a.G = nt4Var.d;
+        a.H = true;
+        a.O = nt4Var.e;
+        a.P = nt4Var.f;
+        a.Q = nt4Var.h;
+        a.T = nt4Var.n;
+        a.x = nt4Var.r;
+        a.S = nt4Var.s;
+        a.R = nt4Var.w;
+        a.d0 = v66.values()[nt4Var.x];
+        a.n = nt4Var.y;
+        a.r = nt4Var.E;
+        a.Y = nt4Var.F;
+        this.c = a;
+        a.b = bundle;
+        Bundle bundle2 = bundle.getBundle("arguments");
+        if (bundle2 != null) {
+            bundle2.setClassLoader(classLoader);
+        }
+        a.N(bundle2);
+        if (bt4.K(2)) {
+            Log.v("FragmentManager", "Instantiated fragment " + a);
+        }
     }
 
-    @Override // android.os.Parcelable
-    public final int describeContents() {
-        return 0;
+    public final void a() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto ACTIVITY_CREATED: " + yr4Var);
+        }
+        Bundle bundle = yr4Var.b;
+        if (bundle != null) {
+            bundle.getBundle("savedInstanceState");
+        }
+        yr4Var.M.R();
+        yr4Var.a = 3;
+        yr4Var.V = false;
+        yr4Var.w();
+        if (!yr4Var.V) {
+            dl4.f(yr4Var, " did not call through to super.onActivityCreated()");
+            return;
+        }
+        if (bt4.K(3)) {
+            Log.d("FragmentManager", "moveto RESTORE_VIEW_STATE: " + yr4Var);
+        }
+        yr4Var.b = null;
+        ct4 ct4Var = yr4Var.M;
+        ct4Var.H = false;
+        ct4Var.I = false;
+        ct4Var.O.g = false;
+        ct4Var.u(4);
+        this.a.b(yr4Var, false);
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder(128);
-        sb.append("FragmentState{");
-        sb.append(this.a);
-        sb.append(" (");
-        sb.append(this.b);
-        sb.append(")}:");
-        if (this.c) {
-            sb.append(" fromLayout");
+    public final void b() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto ATTACHED: " + yr4Var);
         }
-        if (this.d) {
-            sb.append(" dynamicContainer");
+        yr4 yr4Var2 = yr4Var.h;
+        ot4 ot4Var = null;
+        gea geaVar = this.b;
+        if (yr4Var2 != null) {
+            ot4 ot4Var2 = (ot4) ((HashMap) geaVar.b).get(yr4Var2.e);
+            if (ot4Var2 == null) {
+                StringBuilder sb = new StringBuilder("Fragment ");
+                sb.append(yr4Var);
+                yr4 yr4Var3 = yr4Var.h;
+                sb.append(" declared target fragment ");
+                sb.append(yr4Var3);
+                sb.append(" that does not belong to this FragmentManager!");
+                throw new IllegalStateException(sb.toString());
+            }
+            yr4Var.n = yr4Var.h.e;
+            yr4Var.h = null;
+            ot4Var = ot4Var2;
+        } else {
+            String str = yr4Var.n;
+            if (str != null && (ot4Var = (ot4) ((HashMap) geaVar.b).get(str)) == null) {
+                StringBuilder sb2 = new StringBuilder("Fragment ");
+                sb2.append(yr4Var);
+                sb2.append(" declared target fragment ");
+                jnb.g(z00.k(sb2, yr4Var.n, " that does not belong to this FragmentManager!"));
+                return;
+            }
         }
-        int i = this.f;
-        if (i != 0) {
-            sb.append(" id=0x");
-            sb.append(Integer.toHexString(i));
+        if (ot4Var != null) {
+            ot4Var.j();
         }
-        String str = this.h;
-        if (str != null && !str.isEmpty()) {
-            sb.append(" tag=");
-            sb.append(str);
+        bt4 bt4Var = yr4Var.K;
+        yr4Var.L = bt4Var.w;
+        yr4Var.N = bt4Var.y;
+        sp4 sp4Var = this.a;
+        sp4Var.J(yr4Var, false);
+        ArrayList arrayList = yr4Var.i0;
+        int size = arrayList.size();
+        int i = 0;
+        while (i < size) {
+            Object obj = arrayList.get(i);
+            i++;
+            ((vr4) obj).a();
         }
-        if (this.n) {
-            sb.append(" retainInstance");
+        arrayList.clear();
+        yr4Var.M.b(yr4Var.L, yr4Var.h(), yr4Var);
+        yr4Var.a = 0;
+        yr4Var.V = false;
+        yr4Var.y(yr4Var.L.b);
+        if (!yr4Var.V) {
+            dl4.f(yr4Var, " did not call through to super.onAttach()");
+            return;
         }
-        if (this.r) {
-            sb.append(" removing");
+        Iterator it = yr4Var.K.p.iterator();
+        while (it.hasNext()) {
+            ((ft4) it.next()).a();
         }
-        if (this.s) {
-            sb.append(" detached");
+        ct4 ct4Var = yr4Var.M;
+        ct4Var.H = false;
+        ct4Var.I = false;
+        ct4Var.O.g = false;
+        ct4Var.u(0);
+        sp4Var.i(yr4Var, false);
+    }
+
+    public final int c() {
+        se3 se3Var;
+        yr4 yr4Var = this.c;
+        if (yr4Var.K == null) {
+            return yr4Var.a;
         }
-        if (this.w) {
-            sb.append(" hidden");
+        int i = this.e;
+        int ordinal = yr4Var.d0.ordinal();
+        if (ordinal == 1) {
+            i = Math.min(i, 0);
+        } else if (ordinal == 2) {
+            i = Math.min(i, 1);
+        } else if (ordinal == 3) {
+            i = Math.min(i, 5);
+        } else if (ordinal != 4) {
+            i = Math.min(i, -1);
         }
-        String str2 = this.y;
+        if (yr4Var.E) {
+            boolean z = yr4Var.F;
+            int i2 = this.e;
+            i = z ? Math.max(i2, 2) : i2 < 4 ? Math.min(i, yr4Var.a) : Math.min(i, 1);
+        }
+        if (yr4Var.G && yr4Var.W == null) {
+            i = Math.min(i, 4);
+        }
+        if (!yr4Var.w) {
+            i = Math.min(i, 1);
+        }
+        ViewGroup viewGroup = yr4Var.W;
+        if (viewGroup != null) {
+            yr4Var.p().I().getClass();
+            Object tag = viewGroup.getTag(R.id.special_effects_controller_view_tag);
+            if (tag instanceof se3) {
+                se3Var = (se3) tag;
+            } else {
+                se3Var = new se3(viewGroup);
+                viewGroup.setTag(R.id.special_effects_controller_view_tag, se3Var);
+            }
+            Iterator it = se3Var.b.iterator();
+            if (it.hasNext()) {
+                throw null;
+            }
+            Iterator it2 = se3Var.c.iterator();
+            if (it2.hasNext()) {
+                throw null;
+            }
+        }
+        if (yr4Var.x) {
+            i = yr4Var.v() ? Math.min(i, 1) : Math.min(i, -1);
+        }
+        if (yr4Var.X && yr4Var.a < 5) {
+            i = Math.min(i, 4);
+        }
+        if (yr4Var.y) {
+            i = Math.max(i, 3);
+        }
+        if (bt4.K(2)) {
+            Log.v("FragmentManager", "computeExpectedState() of " + i + " for " + yr4Var);
+        }
+        return i;
+    }
+
+    public final void d() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto CREATED: " + yr4Var);
+        }
+        Bundle bundle = yr4Var.b;
+        Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
+        if (yr4Var.b0) {
+            yr4Var.a = 1;
+            yr4Var.L();
+            return;
+        }
+        sp4 sp4Var = this.a;
+        sp4Var.L(yr4Var, false);
+        yr4Var.M.R();
+        yr4Var.a = 1;
+        yr4Var.V = false;
+        yr4Var.e0.a(new wr4());
+        yr4Var.z(bundle2);
+        yr4Var.b0 = true;
+        if (!yr4Var.V) {
+            dl4.f(yr4Var, " did not call through to super.onCreate()");
+        } else {
+            yr4Var.e0.e(u66.ON_CREATE);
+            sp4Var.m(yr4Var, false);
+        }
+    }
+
+    public final void e() {
+        String str;
+        yr4 yr4Var = this.c;
+        if (yr4Var.E) {
+            return;
+        }
+        if (bt4.K(3)) {
+            Log.d("FragmentManager", "moveto CREATE_VIEW: " + yr4Var);
+        }
+        Bundle bundle = yr4Var.b;
+        ViewGroup viewGroup = null;
+        Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
+        LayoutInflater D = yr4Var.D(bundle2);
+        ViewGroup viewGroup2 = yr4Var.W;
+        if (viewGroup2 != null) {
+            viewGroup = viewGroup2;
+        } else {
+            int i = yr4Var.P;
+            if (i != 0) {
+                if (i == -1) {
+                    throw new IllegalArgumentException("Cannot create fragment " + yr4Var + " for a container view with no id");
+                }
+                viewGroup = (ViewGroup) yr4Var.K.x.b(i);
+                if (viewGroup == null) {
+                    if (!yr4Var.H && !yr4Var.G) {
+                        try {
+                            str = yr4Var.K().getResources().getResourceName(yr4Var.P);
+                        } catch (Resources.NotFoundException unused) {
+                            str = "unknown";
+                        }
+                        throw new IllegalArgumentException("No view found for id 0x" + Integer.toHexString(yr4Var.P) + " (" + str + ") for fragment " + yr4Var);
+                    }
+                } else if (!(viewGroup instanceof cs4)) {
+                    pt4 pt4Var = qt4.a;
+                    qt4.b(new gt4(yr4Var, "Attempting to add fragment " + yr4Var + " to container " + viewGroup + " which is not a FragmentContainerView"));
+                    qt4.a(yr4Var).getClass();
+                }
+            }
+        }
+        yr4Var.W = viewGroup;
+        yr4Var.J(D, viewGroup, bundle2);
+        yr4Var.a = 2;
+    }
+
+    public final void f() {
+        yr4 m;
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom CREATED: " + yr4Var);
+        }
+        boolean z = true;
+        int i = 0;
+        boolean z2 = yr4Var.x && !yr4Var.v();
+        gea geaVar = this.b;
+        if (z2) {
+            geaVar.H(yr4Var.e, null);
+        } else {
+            et4 et4Var = (et4) geaVar.d;
+            if (!((et4Var.b.containsKey(yr4Var.e) && et4Var.e) ? et4Var.f : true)) {
+                String str = yr4Var.n;
+                if (str != null && (m = geaVar.m(str)) != null && m.T) {
+                    yr4Var.h = m;
+                }
+                yr4Var.a = 0;
+                return;
+            }
+        }
+        as4 as4Var = yr4Var.L;
+        if (as4Var != null) {
+            z = ((et4) geaVar.d).f;
+        } else {
+            Context context = as4Var.b;
+            if (context instanceof Activity) {
+                z = true ^ ((Activity) context).isChangingConfigurations();
+            }
+        }
+        if (z2 || z) {
+            ((et4) geaVar.d).c(yr4Var, false);
+        }
+        yr4Var.M.l();
+        yr4Var.e0.e(u66.ON_DESTROY);
+        yr4Var.a = 0;
+        yr4Var.V = false;
+        yr4Var.b0 = false;
+        yr4Var.A();
+        if (!yr4Var.V) {
+            dl4.f(yr4Var, " did not call through to super.onDestroy()");
+            return;
+        }
+        this.a.o(yr4Var, false);
+        ArrayList p = geaVar.p();
+        int size = p.size();
+        while (i < size) {
+            Object obj = p.get(i);
+            i++;
+            ot4 ot4Var = (ot4) obj;
+            if (ot4Var != null) {
+                yr4 yr4Var2 = ot4Var.c;
+                if (yr4Var.e.equals(yr4Var2.n)) {
+                    yr4Var2.h = yr4Var;
+                    yr4Var2.n = null;
+                }
+            }
+        }
+        String str2 = yr4Var.n;
         if (str2 != null) {
-            op8.z(" targetWho=", str2, " targetRequestCode=", sb);
-            sb.append(this.E);
+            yr4Var.h = geaVar.m(str2);
         }
-        if (this.F) {
-            sb.append(" userVisibleHint");
-        }
-        return sb.toString();
+        geaVar.x(this);
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.writeString(this.a);
-        parcel.writeString(this.b);
-        parcel.writeInt(this.c ? 1 : 0);
-        parcel.writeInt(this.d ? 1 : 0);
-        parcel.writeInt(this.e);
-        parcel.writeInt(this.f);
-        parcel.writeString(this.h);
-        parcel.writeInt(this.n ? 1 : 0);
-        parcel.writeInt(this.r ? 1 : 0);
-        parcel.writeInt(this.s ? 1 : 0);
-        parcel.writeInt(this.w ? 1 : 0);
-        parcel.writeInt(this.x);
-        parcel.writeString(this.y);
-        parcel.writeInt(this.E);
-        parcel.writeInt(this.F ? 1 : 0);
+    public final void g() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom CREATE_VIEW: " + yr4Var);
+        }
+        yr4Var.M.u(1);
+        yr4Var.a = 1;
+        yr4Var.V = false;
+        yr4Var.B();
+        if (!yr4Var.V) {
+            dl4.f(yr4Var, " did not call through to super.onDestroyView()");
+            return;
+        }
+        cua cuaVar = ((se6) new xc9(yr4Var.f(), se6.d).m(se6.class)).b;
+        int i = cuaVar.c;
+        for (int i2 = 0; i2 < i; i2++) {
+            ((re6) cuaVar.b[i2]).j();
+        }
+        yr4Var.I = false;
+        this.a.U(yr4Var, false);
+        yr4Var.W = null;
+        yr4Var.f0.i(null);
+        yr4Var.F = false;
     }
 
-    public ot4(zr4 zr4Var) {
-        this.a = zr4Var.getClass().getName();
-        this.b = zr4Var.e;
-        this.c = zr4Var.E;
-        this.d = zr4Var.G;
-        this.e = zr4Var.O;
-        this.f = zr4Var.P;
-        this.h = zr4Var.Q;
-        this.n = zr4Var.T;
-        this.r = zr4Var.x;
-        this.s = zr4Var.S;
-        this.w = zr4Var.R;
-        this.x = zr4Var.d0.ordinal();
-        this.y = zr4Var.n;
-        this.E = zr4Var.r;
-        this.F = zr4Var.Y;
+    public final void h() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom ATTACHED: " + yr4Var);
+        }
+        yr4Var.a = -1;
+        yr4Var.V = false;
+        yr4Var.C();
+        if (!yr4Var.V) {
+            dl4.f(yr4Var, " did not call through to super.onDetach()");
+            return;
+        }
+        ct4 ct4Var = yr4Var.M;
+        if (!ct4Var.J) {
+            ct4Var.l();
+            yr4Var.M = new ct4();
+        }
+        this.a.H(yr4Var, false);
+        yr4Var.a = -1;
+        yr4Var.L = null;
+        yr4Var.N = null;
+        yr4Var.K = null;
+        if (!yr4Var.x || yr4Var.v()) {
+            et4 et4Var = (et4) this.b.d;
+            if (!((et4Var.b.containsKey(yr4Var.e) && et4Var.e) ? et4Var.f : true)) {
+                return;
+            }
+        }
+        if (bt4.K(3)) {
+            Log.d("FragmentManager", "initState called for fragment: " + yr4Var);
+        }
+        yr4Var.s();
+    }
+
+    public final void i() {
+        yr4 yr4Var = this.c;
+        if (yr4Var.E && yr4Var.F && !yr4Var.I) {
+            if (bt4.K(3)) {
+                Log.d("FragmentManager", "moveto CREATE_VIEW: " + yr4Var);
+            }
+            Bundle bundle = yr4Var.b;
+            Bundle bundle2 = bundle != null ? bundle.getBundle("savedInstanceState") : null;
+            yr4Var.J(yr4Var.D(bundle2), null, bundle2);
+        }
+    }
+
+    public final void j() {
+        gea geaVar = this.b;
+        boolean z = this.d;
+        yr4 yr4Var = this.c;
+        if (z) {
+            if (bt4.K(2)) {
+                Log.v("FragmentManager", "Ignoring re-entrant call to moveToExpectedState() for " + yr4Var);
+                return;
+            }
+            return;
+        }
+        try {
+            this.d = true;
+            boolean z2 = false;
+            while (true) {
+                int c = c();
+                int i = yr4Var.a;
+                if (c == i) {
+                    if (!z2 && i == -1 && yr4Var.x && !yr4Var.v()) {
+                        if (bt4.K(3)) {
+                            Log.d("FragmentManager", "Cleaning up state of never attached fragment: " + yr4Var);
+                        }
+                        ((et4) geaVar.d).c(yr4Var, true);
+                        geaVar.x(this);
+                        if (bt4.K(3)) {
+                            Log.d("FragmentManager", "initState called for fragment: " + yr4Var);
+                        }
+                        yr4Var.s();
+                    }
+                    if (yr4Var.a0) {
+                        bt4 bt4Var = yr4Var.K;
+                        if (bt4Var != null && yr4Var.w && bt4.L(yr4Var)) {
+                            bt4Var.G = true;
+                        }
+                        yr4Var.a0 = false;
+                        yr4Var.M.o();
+                    }
+                    return;
+                }
+                if (c <= i) {
+                    switch (i - 1) {
+                        case -1:
+                            h();
+                            break;
+                        case 0:
+                            f();
+                            break;
+                        case 1:
+                            g();
+                            yr4Var.a = 1;
+                            break;
+                        case 2:
+                            yr4Var.F = false;
+                            yr4Var.a = 2;
+                            break;
+                        case 3:
+                            if (bt4.K(3)) {
+                                Log.d("FragmentManager", "movefrom ACTIVITY_CREATED: " + yr4Var);
+                            }
+                            yr4Var.a = 3;
+                            break;
+                        case 4:
+                            o();
+                            break;
+                        case 5:
+                            yr4Var.a = 5;
+                            break;
+                        case 6:
+                            k();
+                            break;
+                    }
+                } else {
+                    switch (i + 1) {
+                        case 0:
+                            b();
+                            break;
+                        case 1:
+                            d();
+                            break;
+                        case 2:
+                            i();
+                            e();
+                            break;
+                        case 3:
+                            a();
+                            break;
+                        case 4:
+                            yr4Var.a = 4;
+                            break;
+                        case 5:
+                            n();
+                            break;
+                        case 6:
+                            yr4Var.a = 6;
+                            break;
+                        case 7:
+                            m();
+                            break;
+                    }
+                }
+                z2 = true;
+            }
+        } finally {
+            this.d = false;
+        }
+    }
+
+    public final void k() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom RESUMED: " + yr4Var);
+        }
+        yr4Var.M.u(5);
+        yr4Var.e0.e(u66.ON_PAUSE);
+        yr4Var.a = 6;
+        yr4Var.V = false;
+        yr4Var.E();
+        if (yr4Var.V) {
+            this.a.I(yr4Var, false);
+        } else {
+            dl4.f(yr4Var, " did not call through to super.onPause()");
+        }
+    }
+
+    public final void l(ClassLoader classLoader) {
+        yr4 yr4Var = this.c;
+        Bundle bundle = yr4Var.b;
+        if (bundle != null) {
+            bundle.setClassLoader(classLoader);
+            if (yr4Var.b.getBundle("savedInstanceState") == null) {
+                yr4Var.b.putBundle("savedInstanceState", new Bundle());
+            }
+            try {
+                yr4Var.c = yr4Var.b.getSparseParcelableArray("viewState");
+                yr4Var.d = yr4Var.b.getBundle("viewRegistryState");
+                nt4 nt4Var = (nt4) yr4Var.b.getParcelable("state");
+                if (nt4Var != null) {
+                    yr4Var.n = nt4Var.y;
+                    yr4Var.r = nt4Var.E;
+                    yr4Var.Y = nt4Var.F;
+                }
+                if (yr4Var.Y) {
+                    return;
+                }
+                yr4Var.X = true;
+            } catch (BadParcelableException e) {
+                throw new IllegalStateException("Failed to restore view hierarchy state for fragment " + yr4Var, e);
+            }
+        }
+    }
+
+    public final void m() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto RESUMED: " + yr4Var);
+        }
+        xr4 xr4Var = yr4Var.Z;
+        View view = xr4Var == null ? null : xr4Var.i;
+        if (view != null) {
+            for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
+            }
+        }
+        yr4Var.j().i = null;
+        yr4Var.M.R();
+        yr4Var.M.A(true);
+        yr4Var.a = 7;
+        yr4Var.V = false;
+        yr4Var.F();
+        if (!yr4Var.V) {
+            dl4.f(yr4Var, " did not call through to super.onResume()");
+            return;
+        }
+        yr4Var.e0.e(u66.ON_RESUME);
+        ct4 ct4Var = yr4Var.M;
+        ct4Var.H = false;
+        ct4Var.I = false;
+        ct4Var.O.g = false;
+        ct4Var.u(7);
+        this.a.N(yr4Var, false);
+        this.b.H(yr4Var.e, null);
+        yr4Var.b = null;
+        yr4Var.c = null;
+        yr4Var.d = null;
+    }
+
+    public final void n() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "moveto STARTED: " + yr4Var);
+        }
+        yr4Var.M.R();
+        yr4Var.M.A(true);
+        yr4Var.a = 5;
+        yr4Var.V = false;
+        yr4Var.H();
+        if (!yr4Var.V) {
+            dl4.f(yr4Var, " did not call through to super.onStart()");
+            return;
+        }
+        yr4Var.e0.e(u66.ON_START);
+        ct4 ct4Var = yr4Var.M;
+        ct4Var.H = false;
+        ct4Var.I = false;
+        ct4Var.O.g = false;
+        ct4Var.u(5);
+        this.a.R(yr4Var, false);
+    }
+
+    public final void o() {
+        boolean K = bt4.K(3);
+        yr4 yr4Var = this.c;
+        if (K) {
+            Log.d("FragmentManager", "movefrom STARTED: " + yr4Var);
+        }
+        ct4 ct4Var = yr4Var.M;
+        ct4Var.I = true;
+        ct4Var.O.g = true;
+        ct4Var.u(4);
+        yr4Var.e0.e(u66.ON_STOP);
+        yr4Var.a = 4;
+        yr4Var.V = false;
+        yr4Var.I();
+        if (yr4Var.V) {
+            this.a.T(yr4Var, false);
+        } else {
+            dl4.f(yr4Var, " did not call through to super.onStop()");
+        }
+    }
+
+    public ot4(sp4 sp4Var, gea geaVar, yr4 yr4Var) {
+        this.a = sp4Var;
+        this.b = geaVar;
+        this.c = yr4Var;
+    }
+
+    public ot4(sp4 sp4Var, gea geaVar, yr4 yr4Var, Bundle bundle) {
+        this.a = sp4Var;
+        this.b = geaVar;
+        this.c = yr4Var;
+        yr4Var.c = null;
+        yr4Var.d = null;
+        yr4Var.J = 0;
+        yr4Var.F = false;
+        yr4Var.w = false;
+        yr4 yr4Var2 = yr4Var.h;
+        yr4Var.n = yr4Var2 != null ? yr4Var2.e : null;
+        yr4Var.h = null;
+        yr4Var.b = bundle;
+        yr4Var.f = bundle.getBundle("arguments");
     }
 }

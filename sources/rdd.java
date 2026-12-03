@@ -1,55 +1,20 @@
 // default package
 
-import android.content.Context;
-import android.os.Bundle;
-import java.util.Set;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class rdd extends icd implements u35, v35 {
-    public static final mv5 l = wdd.a;
-    public final Context c;
-    public final le9 d;
-    public final mv5 e;
-    public final Set f;
-    public final zf4 i;
-    public oqa j;
-    public fdd k;
+public final class rdd extends tpb {
+    public final /* synthetic */ spb d;
 
-    public rdd(Context context, le9 le9Var, zf4 zf4Var) {
-        super((byte) 1);
-        this.c = context;
-        this.d = le9Var;
-        this.i = zf4Var;
-        this.f = (Set) zf4Var.b;
-        this.e = l;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rdd(spb spbVar, ab4[] ab4VarArr, boolean z, int i) {
+        super(ab4VarArr, z, i);
+        this.d = spbVar;
     }
 
-    @Override // icd
-    public final void U(led ledVar) {
-        this.d.post(new dxd((Object) this, (Object) ledVar, false, (byte) 13));
-    }
-
-    @Override // u35
-    public final void onConnected(Bundle bundle) {
-        this.j.B(this);
-    }
-
-    @Override // v35
-    public final void onConnectionFailed(ru2 ru2Var) {
-        this.k.b(ru2Var);
-    }
-
-    @Override // u35
-    public final void onConnectionSuspended(int i) {
-        fdd fddVar = this.k;
-        ddd dddVar = (ddd) fddVar.f.s.get(fddVar.b);
-        if (dddVar != null) {
-            if (dddVar.k) {
-                dddVar.k(new ru2(17, null, null));
-            } else {
-                dddVar.onConnectionSuspended(i);
-            }
-        }
+    @Override // tpb
+    public final void c(m35 m35Var, TaskCompletionSource taskCompletionSource) {
+        this.d.a.accept(m35Var, taskCompletionSource);
     }
 }

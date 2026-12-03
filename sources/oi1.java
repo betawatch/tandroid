@@ -7,42 +7,42 @@ import android.widget.FrameLayout;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class oi1 extends FrameLayout implements ptb {
-    public final stb a;
-    public final nub b;
-    public final v86 c;
+public final class oi1 extends FrameLayout implements otb {
+    public final rtb a;
+    public final mub b;
+    public final u86 c;
     public final int d;
     public int e;
 
-    public oi1(int i, stb stbVar, Activity activity) {
+    public oi1(int i, rtb rtbVar, Activity activity) {
         super(activity);
         this.d = i;
-        this.a = stbVar;
-        nub nubVar = new nub(activity, stbVar, (byte) 1);
-        this.b = nubVar;
-        nubVar.setPadding(ol.M(6.0f), ol.M(5.0f), ol.M(6.0f), 0);
-        nubVar.setClipToPadding(false);
-        nubVar.setAdapter(new mi1(this, activity, stbVar, i));
-        v86 v86Var = new v86();
-        this.c = v86Var;
-        v86Var.i1(0);
-        nubVar.setLayoutManager(v86Var);
-        addView(nubVar, tye.c(-1.0f, -1));
+        this.a = rtbVar;
+        mub mubVar = new mub(activity, rtbVar, (byte) 1);
+        this.b = mubVar;
+        mubVar.setPadding(ol.M(6.0f), ol.M(5.0f), ol.M(6.0f), 0);
+        mubVar.setClipToPadding(false);
+        mubVar.setAdapter(new mi1(this, activity, rtbVar, i));
+        u86 u86Var = new u86();
+        this.c = u86Var;
+        u86Var.i1(0);
+        mubVar.setLayoutManager(u86Var);
+        addView(mubVar, sye.c(-1.0f, -1));
     }
 
     public final void a(int i, boolean z) {
-        qg7 qg7Var = zg7.s1(this.d).F3;
+        pg7 pg7Var = yg7.s1(this.d).F3;
         int i2 = 0;
-        if (qg7Var != null) {
-            ArrayList arrayList = qg7Var.c;
+        if (pg7Var != null) {
+            ArrayList arrayList = pg7Var.c;
             int i3 = 0;
             while (true) {
                 if (i3 >= arrayList.size()) {
                     break;
                 }
-                if (((pg7) arrayList.get(i3)).c == i) {
+                if (((og7) arrayList.get(i3)).c == i) {
                     i2 = i3;
                     break;
                 }
@@ -71,12 +71,12 @@ public final class oi1 extends FrameLayout implements ptb {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
-        ol.e0(this.b, new y0(this, zg7.s1(this.d).F3, (byte) 15));
+        ol.e0(this.b, new y0(this, yg7.s1(this.d).F3, (byte) 15));
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

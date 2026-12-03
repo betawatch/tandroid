@@ -4,10 +4,10 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class fi0 extends c4 {
-    public static final Parcelable.Creator<fi0> CREATOR = new kcd((byte) 17);
+    public static final Parcelable.Creator<fi0> CREATOR = new jcd((byte) 17);
     public final ei0 a;
     public final bi0 b;
     public final String c;
@@ -18,9 +18,9 @@ public final class fi0 extends c4 {
     public final boolean n;
 
     public fi0(ei0 ei0Var, bi0 bi0Var, String str, boolean z, int i, di0 di0Var, ci0 ci0Var, boolean z2) {
-        v2f.h(ei0Var);
+        u2f.h(ei0Var);
         this.a = ei0Var;
-        v2f.h(bi0Var);
+        u2f.h(bi0Var);
         this.b = bi0Var;
         this.c = str;
         this.d = z;
@@ -35,7 +35,7 @@ public final class fi0 extends c4 {
             return false;
         }
         fi0 fi0Var = (fi0) obj;
-        return q1f.a(this.a, fi0Var.a) && q1f.a(this.b, fi0Var.b) && q1f.a(this.f, fi0Var.f) && q1f.a(this.h, fi0Var.h) && q1f.a(this.c, fi0Var.c) && this.d == fi0Var.d && this.e == fi0Var.e && this.n == fi0Var.n;
+        return p1f.a(this.a, fi0Var.a) && p1f.a(this.b, fi0Var.b) && p1f.a(this.f, fi0Var.f) && p1f.a(this.h, fi0Var.h) && p1f.a(this.c, fi0Var.c) && this.d == fi0Var.d && this.e == fi0Var.e && this.n == fi0Var.n;
     }
 
     public final int hashCode() {
@@ -44,18 +44,18 @@ public final class fi0 extends c4 {
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 1, this.a, i);
-        w4f.k(parcel, 2, this.b, i);
-        w4f.l(parcel, 3, this.c);
-        w4f.q(parcel, 4, 4);
+        int r = v4f.r(parcel, 20293);
+        v4f.k(parcel, 1, this.a, i);
+        v4f.k(parcel, 2, this.b, i);
+        v4f.l(parcel, 3, this.c);
+        v4f.q(parcel, 4, 4);
         parcel.writeInt(this.d ? 1 : 0);
-        w4f.q(parcel, 5, 4);
+        v4f.q(parcel, 5, 4);
         parcel.writeInt(this.e);
-        w4f.k(parcel, 6, this.f, i);
-        w4f.k(parcel, 7, this.h, i);
-        w4f.q(parcel, 8, 4);
+        v4f.k(parcel, 6, this.f, i);
+        v4f.k(parcel, 7, this.h, i);
+        v4f.q(parcel, 8, 4);
         parcel.writeInt(this.n ? 1 : 0);
-        w4f.s(parcel, r);
+        v4f.s(parcel, r);
     }
 }

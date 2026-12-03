@@ -6,22 +6,22 @@ import android.view.View;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class lp0 extends View {
-    public final stb a;
+    public final rtb a;
     public final mp0 b;
-    public final b4c c;
+    public final a4c c;
     public int d;
     public float e;
 
-    public lp0(int i, stb stbVar, Context context) {
+    public lp0(int i, rtb rtbVar, Context context) {
         super(context);
-        this.a = stbVar;
-        this.b = new mp0(i, stbVar, context);
-        b4c b4cVar = new b4c(i, this, stbVar, true);
-        this.c = b4cVar;
-        b4cVar.e = new nqb("", 14.0f, ol.o());
+        this.a = rtbVar;
+        this.b = new mp0(i, rtbVar, context);
+        a4c a4cVar = new a4c(i, this, rtbVar, true);
+        this.c = a4cVar;
+        a4cVar.e = new mqb("", 14.0f, ol.o());
     }
 
     public final void a(float f, int i) {
@@ -46,11 +46,11 @@ public abstract class lp0 extends View {
         float f2 = f / 2.0f;
         int i2 = this.d;
         float f3 = this.e;
-        stb stbVar = this.a;
-        if (stbVar != null) {
-            stbVar.c(f2, f3, measuredWidth2, i2);
+        rtb rtbVar = this.a;
+        if (rtbVar != null) {
+            rtbVar.c(f2, f3, measuredWidth2, i2);
         } else {
-            xtb.q(f2, f3, measuredWidth2, i2);
+            wtb.q(f2, f3, measuredWidth2, i2);
         }
         this.c.c(canvas, getWidth(), f, 0.0f, 1.0f, 1.0f, false);
         mp0Var.setBounds(i, M, mp0Var.h + i, mp0Var.i + M);
@@ -59,26 +59,26 @@ public abstract class lp0 extends View {
 
     @Override // android.view.View
     public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), op8.E(40.0f, this.b.i, TLObject.FLAG_30));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), np8.E(40.0f, this.b.i, TLObject.FLAG_30));
     }
 
     public void setDialogId(long j) {
         mp0 mp0Var = this.b;
-        nqb nqbVar = mp0Var.d;
-        TLRPC.User X1 = zg7.s1(mp0Var.b).X1(Long.valueOf(j));
-        nqb nqbVar2 = mp0Var.e;
-        nqbVar2.l(1);
-        nqbVar2.o(9999.0f);
-        nqbVar2.p(pf6.a0(null, null, 2131753055, mhc.r(X1)));
-        float b = (nqbVar2.b() / 2.0f) * 1.2f;
-        nqbVar2.l(4);
+        mqb mqbVar = mp0Var.d;
+        TLRPC.User X1 = yg7.s1(mp0Var.b).X1(Long.valueOf(j));
+        mqb mqbVar2 = mp0Var.e;
+        mqbVar2.l(1);
+        mqbVar2.o(9999.0f);
+        mqbVar2.p(of6.a0(null, null, 2131753055, lhc.r(X1)));
+        float b = (mqbVar2.b() / 2.0f) * 1.2f;
+        mqbVar2.l(4);
         float f = (int) (ol.q.x * 0.95f);
-        nqbVar2.o(Math.min(f, b));
-        if (nqbVar2.b.getLineCount() > 2) {
-            nqbVar2.o(Math.min(f, b * 1.2f));
+        mqbVar2.o(Math.min(f, b));
+        if (mqbVar2.b.getLineCount() > 2) {
+            mqbVar2.o(Math.min(f, b * 1.2f));
         }
-        float min = Math.min(Math.max(Math.max(0.0f, nqbVar2.b()), nqbVar.b()) + ol.M(32.0f), f);
-        float h = nqbVar2.h() + nqbVar.h() + ol.M(17.0f) + 0.0f + ol.M(70.0f) + ol.M(14.0f) + ol.M(4.0f) + ol.M(2.0f) + ol.M(20.0f) + ol.M(5.0f);
+        float min = Math.min(Math.max(Math.max(0.0f, mqbVar2.b()), mqbVar.b()) + ol.M(32.0f), f);
+        float h = mqbVar2.h() + mqbVar.h() + ol.M(17.0f) + 0.0f + ol.M(70.0f) + ol.M(14.0f) + ol.M(4.0f) + ol.M(2.0f) + ol.M(20.0f) + ol.M(5.0f);
         mp0Var.h = (int) min;
         mp0Var.i = (int) h;
     }

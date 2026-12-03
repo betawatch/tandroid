@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class rn3 {
     public static final String[] D = {"crownGradient", "pavilionGradient", "lightSweep", "crownSweep", "rightCrownSweep", "leftCrownSweep", "pavilionSweep", "rightPavilionSweep", "leftPavilionSweep"};
@@ -51,7 +51,7 @@ public final class rn3 {
         try {
             String[] strArr = {"diamond", "sparkle", "copy"};
             for (int i2 = 0; i2 < 3; i2++) {
-                this.a[i2] = mpe.a(context, j(context, i2 == 2 ? "fullscreenVertex" : strArr[i2] + "Vertex"), j(context, strArr[i2] + "Fragment"));
+                this.a[i2] = lpe.a(context, j(context, i2 == 2 ? "fullscreenVertex" : strArr[i2] + "Vertex"), j(context, strArr[i2] + "Fragment"));
             }
             float[] a = a(context, "frames");
             this.m = a;
@@ -149,7 +149,7 @@ public final class rn3 {
 
     public static float i(float f) {
         float max = Math.max(0.0f, Math.min(1.0f, f));
-        return utb.B(max, 2.0f, 3.0f, max * max);
+        return ttb.B(max, 2.0f, 3.0f, max * max);
     }
 
     public static String j(Context context, String str) {
@@ -197,7 +197,7 @@ public final class rn3 {
             }
             float[] fArr2 = this.m;
             float f9 = fArr2[(i5 * 42) + i7];
-            fArr[i7] = jg4.A(fArr2[((1 + i5) * 42) + i7], f9, f8, f9);
+            fArr[i7] = ig4.A(fArr2[((1 + i5) * 42) + i7], f9, f8, f9);
             i7++;
         }
         float f10 = i;
@@ -230,7 +230,7 @@ public final class rn3 {
             int i13 = i6;
             int i14 = i9;
             if (GLES20.glCheckFramebufferStatus(i14) != 36053) {
-                knb.g("Incomplete diamond framebuffer");
+                jnb.g("Incomplete diamond framebuffer");
                 return;
             }
             GLES20.glBindFramebuffer(i14, iArr[1]);
@@ -241,7 +241,7 @@ public final class rn3 {
             i4 = i13;
             GLES20.glFramebufferTexture2D(i14, 36064, 3553, iArr3[i13], i4);
             if (GLES20.glCheckFramebufferStatus(i14) != 36053) {
-                knb.g("Incomplete diamond framebuffer");
+                jnb.g("Incomplete diamond framebuffer");
                 return;
             }
         }

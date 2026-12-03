@@ -54,15 +54,15 @@ import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
+public class ChatAttachAlertPhotoLayout extends k22 implements zr7 {
     public static boolean J1;
     public static final ArrayList K1 = new ArrayList();
     public static final HashMap L1 = new HashMap();
     public static final ArrayList M1 = new ArrayList();
     public static int N1 = -1;
-    public static final xw4 O1 = new xw4((byte) 0);
+    public static final ww4 O1 = new ww4((byte) 0);
     public Boolean A0;
     public ObjectAnimator A1;
     public final TextView B0;
@@ -103,7 +103,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public boolean S0;
     public final e54 T;
     public boolean T0;
-    public final td9 U;
+    public final sd9 U;
     public boolean U0;
     public int V;
     public boolean V0;
@@ -123,15 +123,15 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public c72 e0;
     public int e1;
     public final d72 f0;
-    public bw4 f1;
+    public aw4 f1;
     public final a72 g0;
-    public bw4 g1;
+    public aw4 g1;
     public final ImageView[] h0;
     public ArrayList h1;
     public boolean i0;
-    public ex4 i1;
+    public dx4 i1;
     public final float[] j0;
-    public ex4 j1;
+    public dx4 j1;
     public final int[] k0;
     public final f62 k1;
     public float l0;
@@ -149,7 +149,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public final int[] r0;
     public final a8 r1;
     public int s0;
-    public final u97 s1;
+    public final t97 s1;
     public p62 t0;
     public final boolean t1;
     public final DecelerateInterpolator u0;
@@ -158,16 +158,16 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public boolean v1;
     public final ShutterButton w0;
     public final v62 w1;
-    public final jad x0;
+    public final iad x0;
     public final ih x1;
     public AnimatorSet y0;
-    public ls6 y1;
+    public ks6 y1;
     public Runnable z0;
     public final f62 z1;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public ChatAttachAlertPhotoLayout(w22 w22Var, Context context, boolean z, boolean z2, stb stbVar) {
-        super(w22Var, stbVar, context);
+    public ChatAttachAlertPhotoLayout(w22 w22Var, Context context, boolean z, boolean z2, rtb rtbVar) {
+        super(w22Var, rtbVar, context);
         this.h0 = new ImageView[2];
         this.j0 = new float[2];
         this.k0 = new int[2];
@@ -191,16 +191,16 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         this.z1 = new f62(this, b);
         this.t1 = z;
         this.J = z2;
-        ArrayList arrayList = ix4.a().c;
+        ArrayList arrayList = hx4.a().c;
         if (!arrayList.contains(e72Var)) {
             arrayList.add(e72Var);
         }
-        es7.e().b(this, es7.o4);
+        ds7.e().b(this, ds7.o4);
         ty tyVar = w22Var.b;
         w22 w22Var2 = this.d;
         byte b4 = 0;
         this.v1 = w22Var2.Z1 != 0;
-        x62 x62Var = new x62(this, context, w22Var2.g2.w(), stbVar, (byte) 0);
+        x62 x62Var = new x62(this, context, w22Var2.g2.w(), rtbVar, (byte) 0);
         this.N = x62Var;
         x62Var.setSubMenuOpenSide(1);
         TextView textView = new TextView(context);
@@ -211,44 +211,44 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         textView.setLines(1);
         textView.setMaxLines(1);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        int i = xtb.j5;
-        vub.X(textView, i, stbVar);
-        textView.setText(pf6.M0(2131752195, null));
+        int i = wtb.j5;
+        uub.X(textView, i, rtbVar);
+        textView.setText(of6.M0(2131752195, null));
         textView.setTypeface(ol.o());
         Drawable e = z00.e(context, R.drawable.ic_arrow_drop_down);
         this.P = e;
-        vub.x(this, e, i, stbVar, PorterDuff.Mode.MULTIPLY);
+        uub.x(this, e, i, rtbVar, PorterDuff.Mode.MULTIPLY);
         textView.setPadding(0, 0, ol.M(10.0f), 0);
-        x62Var.addView(textView, tye.d(-2, -2.0f, 16, 16.0f, 0.0f, 0.0f, 0.0f));
+        x62Var.addView(textView, sye.d(-2, -2.0f, 16, 16.0f, 0.0f, 0.0f, 0.0f));
         this.d.E(true);
         j0(false);
-        u97 u97Var = new u97(context, R.raw.position_below, pf6.M0(2131752533, null), R.raw.position_above, pf6.M0(2131752532, null), stbVar);
-        this.s1 = u97Var;
-        u97Var.a(!this.d.h1, false);
-        this.r1 = this.d.q2.e(7, R.drawable.msg_view_file, pf6.M0(2131753942, null));
+        t97 t97Var = new t97(context, R.raw.position_below, of6.M0(2131752533, null), R.raw.position_above, of6.M0(2131752532, null), rtbVar);
+        this.s1 = t97Var;
+        t97Var.a(!this.d.h1, false);
+        this.r1 = this.d.q2.e(7, R.drawable.msg_view_file, of6.M0(2131753942, null));
         this.d.q2.a(5);
-        this.d.q2.e(4, R.drawable.msg_openin, pf6.M0(2131747510, null));
-        this.o1 = this.d.q2.e(1, R.drawable.msg_filehq, pf6.M0(2131745300, null));
-        this.d.q2.e(0, R.drawable.msg_ungroup, pf6.M0(2131745299, null));
+        this.d.q2.e(4, R.drawable.msg_openin, of6.M0(2131747510, null));
+        this.o1 = this.d.q2.e(1, R.drawable.msg_filehq, of6.M0(2131745300, null));
+        this.d.q2.e(0, R.drawable.msg_ungroup, of6.M0(2131745299, null));
         this.d.q2.a(6);
-        this.n1 = this.d.q2.e(3, R.drawable.msg_spoiler, pf6.M0(2131751111, null));
-        this.p1 = this.d.q2.e(2, R.drawable.menu_quality_hd, pf6.M0(2131745336, null));
+        this.n1 = this.d.q2.e(3, R.drawable.msg_spoiler, of6.M0(2131751111, null));
+        this.p1 = this.d.q2.e(2, R.drawable.menu_quality_hd, of6.M0(2131745336, null));
         r7 r7Var = this.d.q2;
         r7Var.q();
-        u97Var.setMinimumWidth(ol.M(196.0f));
-        u97Var.setTag(8);
-        r7Var.b.addView(u97Var);
-        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) u97Var.getLayoutParams();
-        if (pf6.a0) {
+        t97Var.setMinimumWidth(ol.M(196.0f));
+        t97Var.setTag(8);
+        r7Var.b.addView(t97Var);
+        LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) t97Var.getLayoutParams();
+        if (of6.a0) {
             layoutParams.gravity = 5;
         }
         layoutParams.width = -1;
         layoutParams.height = ol.M(48.0f);
-        u97Var.setLayoutParams(layoutParams);
-        u97Var.setOnClickListener(new s6(r7Var, b2));
-        this.q1 = this.d.q2.e(9, R.drawable.menu_feature_paid, pf6.M0(2131747444, null));
+        t97Var.setLayoutParams(layoutParams);
+        t97Var.setOnClickListener(new s6(r7Var, b2));
+        this.q1 = this.d.q2.e(9, R.drawable.menu_feature_paid, of6.M0(2131747444, null));
         this.d.q2.setFitSubItems(true);
-        s62 s62Var = new s62(this, context, stbVar, b3);
+        s62 s62Var = new s62(this, context, rtbVar, b3);
         this.Q = s62Var;
         s62Var.setFastScrollEnabled(1);
         s62Var.setFastScrollVisible(true);
@@ -260,11 +260,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         h72 h72Var = new h72(this, context, z2);
         this.S = h72Var;
         s62Var.setAdapter(h72Var);
-        gd9 b5 = s62Var.getRecycledViewPool().b(0);
+        fd9 b5 = s62Var.getRecycledViewPool().b(0);
         b5.b = (byte) 64;
         ArrayList arrayList2 = b5.a;
         while (arrayList2.size() > 64) {
-            jg4.v(1, arrayList2);
+            ig4.v(1, arrayList2);
         }
         this.Q.i(new f72(this));
         s62 s62Var2 = this.Q;
@@ -280,8 +280,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         this.Q.setItemAnimator(null);
         this.Q.setLayoutAnimation(null);
         this.Q.setVerticalScrollBarEnabled(false);
-        vub.H(this.Q, xtb.A5, stbVar);
-        addView(this.Q, tye.d(-1, -1.0f, es7.D1, 0.0f, 0.0f, 0.0f, -48.0f));
+        uub.H(this.Q, wtb.A5, rtbVar);
+        addView(this.Q, sye.d(-1, -1.0f, ds7.D1, 0.0f, 0.0f, 0.0f, -48.0f));
         this.Q.setOnScrollListener(new y62(this, b4));
         byte b6 = 2;
         xr0 xr0Var = new xr0(this, this.W0, b6);
@@ -289,21 +289,21 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         xr0Var.O = new as1(this, b6);
         this.Q.setLayoutManager(xr0Var);
         s62 s62Var3 = this.Q;
-        ih ihVar = new ih(this, z2, stbVar, b);
+        ih ihVar = new ih(this, z2, rtbVar, b);
         this.x1 = ihVar;
         s62Var3.setOnItemClickListener(ihVar);
         this.Q.setOnItemLongClickListener(new g62(this, b6));
-        td9 td9Var = new td9(new if9(this, (byte) 18));
-        this.U = td9Var;
-        this.Q.F.add(td9Var);
+        sd9 sd9Var = new sd9(new hf9(this, (byte) 18));
+        this.U = sd9Var;
+        this.Q.F.add(sd9Var);
         setBlur3Capture(this.Q);
         this.n = true;
-        e54 e54Var = new e54(context, stbVar);
+        e54 e54Var = new e54(context, rtbVar);
         this.T = e54Var;
-        e54Var.setText(pf6.M0(2131747898, null));
+        e54Var.setText(of6.M0(2131747898, null));
         e54Var.setOnTouchListener(null);
         e54Var.setTextSize(16);
-        addView(e54Var, tye.c(-2.0f, -1));
+        addView(e54Var, sye.c(-2.0f, -1));
         if (this.m1) {
             e54Var.b();
         } else {
@@ -321,12 +321,12 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         a72Var.setAlpha(0.0f);
         a72Var.setTextColor(-1);
         a72Var.setPadding(ol.M(24.0f), ol.M(5.0f), ol.M(10.0f), ol.M(5.0f));
-        tyVar.addView(a72Var, tye.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
+        tyVar.addView(a72Var, sye.d(-2, -2.0f, 49, 0.0f, 16.0f, 0.0f, 0.0f));
         gd gdVar = new gd((byte) 11, context, (Object) this);
         this.v0 = gdVar;
         gdVar.setVisibility(8);
         gdVar.setAlpha(0.0f);
-        tyVar.addView(gdVar, tye.e(-1, es7.J1, 83));
+        tyVar.addView(gdVar, sye.e(-1, ds7.J1, 83));
         TextView textView2 = new TextView(context);
         this.B0 = textView2;
         textView2.setBackgroundResource(R.drawable.photos_rounded);
@@ -339,7 +339,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         textView2.setCompoundDrawablesWithIntrinsicBounds(0, 0, R.drawable.photos_arrow, 0);
         textView2.setCompoundDrawablePadding(ol.M(4.0f));
         textView2.setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
-        tyVar.addView(textView2, tye.d(-2, 38.0f, 51, 0.0f, 0.0f, 0.0f, 116.0f));
+        tyVar.addView(textView2, sye.d(-2, 38.0f, 51, 0.0f, 0.0f, 0.0f, 116.0f));
         textView2.setOnClickListener(new View.OnClickListener(this) { // from class: e62
             public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
@@ -406,15 +406,15 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 }
             }
         });
-        jad jadVar = new jad(context);
-        this.x0 = jadVar;
-        jadVar.setVisibility(8);
-        jadVar.setAlpha(0.0f);
-        tyVar.addView(jadVar, tye.d(-2, 50.0f, 51, 0.0f, 0.0f, 0.0f, 116.0f));
-        jadVar.setDelegate(new g62(this, (byte) 3));
+        iad iadVar = new iad(context);
+        this.x0 = iadVar;
+        iadVar.setVisibility(8);
+        iadVar.setAlpha(0.0f);
+        tyVar.addView(iadVar, sye.d(-2, 50.0f, 51, 0.0f, 0.0f, 0.0f, 116.0f));
+        iadVar.setDelegate(new g62(this, (byte) 3));
         ShutterButton shutterButton = new ShutterButton(context);
         shutterButton.b = new DecelerateInterpolator();
-        shutterButton.x = new ppa(shutterButton, b3);
+        shutterButton.x = new opa(shutterButton, b3);
         shutterButton.a = shutterButton.getResources().getDrawable(R.drawable.camera_btn);
         Paint paint2 = new Paint(1);
         shutterButton.c = paint2;
@@ -425,16 +425,16 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         shutterButton.d = paint3;
         paint3.setStyle(style);
         paint3.setColor(-3324089);
-        shutterButton.f = iqa.a;
+        shutterButton.f = hqa.a;
         this.w0 = shutterButton;
-        gdVar.addView(shutterButton, tye.e(84, 84, 17));
-        shutterButton.setDelegate(new q62(this, stbVar, tyVar));
+        gdVar.addView(shutterButton, sye.e(84, 84, 17));
+        shutterButton.setDelegate(new q62(this, rtbVar, tyVar));
         shutterButton.setFocusable(true);
-        shutterButton.setContentDescription(pf6.M0(2131754755, null));
+        shutterButton.setContentDescription(of6.M0(2131754755, null));
         ImageView imageView = new ImageView(context);
         this.D0 = imageView;
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        gdVar.addView(imageView, tye.e(48, 48, 21));
+        gdVar.addView(imageView, sye.e(48, 48, 21));
         final byte b7 = 2;
         imageView.setOnClickListener(new View.OnClickListener(this) { // from class: e62
             public final /* synthetic */ ChatAttachAlertPhotoLayout b;
@@ -502,13 +502,13 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 }
             }
         });
-        imageView.setContentDescription(pf6.M0(2131754747, null));
+        imageView.setContentDescription(of6.M0(2131754747, null));
         int i3 = 0;
         while (i3 < b7) {
             this.h0[i3] = new ImageView(context);
             this.h0[i3].setScaleType(ImageView.ScaleType.CENTER);
             this.h0[i3].setVisibility(4);
-            this.v0.addView(this.h0[i3], tye.e(48, 48, 51));
+            this.v0.addView(this.h0[i3], sye.e(48, 48, 51));
             ImageView imageView2 = this.h0[i3];
             final Object[] objArr = null == true ? 1 : 0;
             imageView2.setOnClickListener(new View.OnClickListener(this) { // from class: e62
@@ -585,11 +585,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         this.C0 = textView3;
         textView3.setTextSize(1, 15.0f);
         textView3.setTextColor(-1);
-        textView3.setText(pf6.M0(2131743909, null));
+        textView3.setText(of6.M0(2131743909, null));
         textView3.setShadowLayer(ol.M(3.33333f), 0.0f, ol.M(0.666f), 1275068416);
         textView3.setPadding(ol.M(6.0f), 0, ol.M(6.0f), 0);
-        this.v0.addView(textView3, tye.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
-        s62 s62Var4 = new s62(this, context, stbVar, null == true ? 1 : 0);
+        this.v0.addView(textView3, sye.d(-2, -2.0f, 81, 0.0f, 0.0f, 0.0f, 16.0f));
+        s62 s62Var4 = new s62(this, context, rtbVar, null == true ? 1 : 0);
         this.K = s62Var4;
         s62Var4.setVerticalScrollBarEnabled(true);
         h72 h72Var3 = new h72(this, context, false);
@@ -605,7 +605,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         s62Var4.setOverScrollMode(2);
         s62Var4.setVisibility(4);
         s62Var4.setAlpha(0.0f);
-        tyVar.addView(s62Var4, tye.c(80.0f, -1));
+        tyVar.addView(s62Var4, sye.c(80.0f, -1));
         ls lsVar = new ls((byte) 3, null == true ? 1 : 0, null == true ? 1 : 0);
         this.L = lsVar;
         s62Var4.setLayoutManager(lsVar);
@@ -617,15 +617,15 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         switch (str) {
             case "on":
                 imageView.setImageResource(R.drawable.flash_on);
-                imageView.setContentDescription(pf6.M0(2131754909, null));
+                imageView.setContentDescription(of6.M0(2131754909, null));
                 break;
             case "off":
                 imageView.setImageResource(R.drawable.flash_off);
-                imageView.setContentDescription(pf6.M0(2131754910, null));
+                imageView.setContentDescription(of6.M0(2131754910, null));
                 break;
             case "auto":
                 imageView.setImageResource(R.drawable.flash_auto);
-                imageView.setContentDescription(pf6.M0(2131754911, null));
+                imageView.setContentDescription(of6.M0(2131754911, null));
                 break;
         }
     }
@@ -641,9 +641,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             return false;
         }
         for (Map.Entry entry : hashMap.entrySet()) {
-            if (entry.getValue() instanceof ls6) {
-                ls6 ls6Var = (ls6) entry.getValue();
-                if (ls6Var.d() && ls6Var.i()) {
+            if (entry.getValue() instanceof ks6) {
+                ks6 ks6Var = (ks6) entry.getValue();
+                if (ks6Var.d() && ks6Var.i()) {
                     return false;
                 }
             }
@@ -660,7 +660,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 break;
             }
             Object obj = L1.get(arrayList.get(i));
-            if (!TextUtils.isEmpty(obj instanceof ls6 ? ((ls6) obj).a : obj instanceof ps6 ? ((ps6) obj).I : null)) {
+            if (!TextUtils.isEmpty(obj instanceof ks6 ? ((ks6) obj).a : obj instanceof os6 ? ((os6) obj).I : null)) {
                 i2++;
             }
             i++;
@@ -689,7 +689,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             return false;
         }
         for (Map.Entry entry : hashMap.entrySet()) {
-            if ((entry.getValue() instanceof ls6) && ((ls6) entry.getValue()).d()) {
+            if ((entry.getValue() instanceof ks6) && ((ks6) entry.getValue()).d()) {
                 return true;
             }
         }
@@ -697,7 +697,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     }
 
     public static void x0() {
-        if (ix4.a().d == null) {
+        if (hx4.a().d == null) {
             MediaController.Q();
         }
     }
@@ -709,8 +709,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             c72Var.setVisibility(8);
         }
         for (Map.Entry entry : L1.entrySet()) {
-            if (entry.getValue() instanceof ls6) {
-                ((ls6) entry.getValue()).getClass();
+            if (entry.getValue() instanceof ks6) {
+                ((ks6) entry.getValue()).getClass();
             }
         }
         this.S.f();
@@ -748,9 +748,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         if (w22Var.j0().w && isFocusable()) {
             w22Var.j0().l();
         }
-        jad jadVar = this.x0;
-        jadVar.setVisibility(0);
-        jadVar.setAlpha(0.0f);
+        iad iadVar = this.x0;
+        iadVar.setVisibility(0);
+        iadVar.setAlpha(0.0f);
         gd gdVar = this.v0;
         gdVar.setVisibility(0);
         gdVar.setTag(null);
@@ -834,7 +834,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         }
         s62Var2.setImportantForAccessibility(4);
         s62Var2.invalidate();
-        if (gc6.e(360928) || (c72Var = this.e0) == null || !c72Var.isInited()) {
+        if (fc6.e(360928) || (c72Var = this.e0) == null || !c72Var.isInited()) {
             return;
         }
         this.e0.showTexture(true, z);
@@ -853,7 +853,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 if (i >= childCount) {
                     break;
                 }
-                if (s62Var.getChildAt(i) instanceof xc8) {
+                if (s62Var.getChildAt(i) instanceof wc8) {
                     G0();
                     break;
                 } else {
@@ -881,7 +881,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     }
 
     public final void B0() {
-        if (mka.u0) {
+        if (lka.u0) {
             A0(true);
             return;
         }
@@ -908,7 +908,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         }
     }
 
-    public final void C0(ls6 ls6Var, boolean z, boolean z2) {
+    public final void C0(ks6 ks6Var, boolean z, boolean z2) {
         int i;
         bw1 bw1Var;
         bw1 bw1Var2;
@@ -916,10 +916,10 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         List<Object> list;
         ArrayList arrayList = K1;
         w22 w22Var = this.d;
-        if (ls6Var != null) {
-            int i3 = ls6Var.C;
-            arrayList.add(ls6Var);
-            L1.put(Integer.valueOf(i3), ls6Var);
+        if (ks6Var != null) {
+            int i3 = ks6Var.C;
+            arrayList.add(ks6Var);
+            L1.put(Integer.valueOf(i3), ks6Var);
             M1.add(Integer.valueOf(i3));
             w22Var.m1(0);
             this.S.f();
@@ -977,7 +977,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             int i5 = i;
             if (w22Var.Z1 != 0 || z4) {
                 ArrayList arrayList2 = new ArrayList();
-                arrayList2.add(ls6Var);
+                arrayList2.add(ks6Var);
                 i2 = 0;
                 list = arrayList2;
             } else {
@@ -986,9 +986,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 list = allPhotosArray;
             }
             List<Object> list2 = list;
-            rr5 rr5Var = w22Var.R0;
-            if (rr5Var != null && ls6Var != null) {
-                rr5Var.e = ls6Var.b;
+            qr5 qr5Var = w22Var.R0;
+            if (qr5Var != null && ks6Var != null) {
+                qr5Var.e = ks6Var.b;
             }
             PhotoViewer.r0().o1(list2, i2, i5, false, new t62(this, z), bw1Var2);
             PhotoViewer.r0().G1(w22Var.R0);
@@ -1005,7 +1005,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 CameraController.getInstance().stopPreview(this.e0.getCameraSessionObject());
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -1033,7 +1033,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 CameraController.getInstance().startPreview(this.e0.getCameraSessionObject());
             }
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -1077,20 +1077,20 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             i = r0.O4;
         }
         AbstractList abstractList = r0.g7;
-        if (abstractList == null || abstractList.isEmpty() || i >= abstractList.size() || !(abstractList.get(i) instanceof ls6) || !((ls6) abstractList.get(i)).M) {
+        if (abstractList == null || abstractList.isEmpty() || i >= abstractList.size() || !(abstractList.get(i) instanceof ks6) || !((ks6) abstractList.get(i)).M) {
             return;
         }
-        final ls6 ls6Var = (ls6) abstractList.get(i);
+        final ks6 ks6Var = (ks6) abstractList.get(i);
         this.Q.N(new lv2() { // from class: m62
             @Override // lv2
             public final void accept(Object obj) {
                 View view = (View) obj;
                 boolean z2 = ChatAttachAlertPhotoLayout.J1;
-                if (view instanceof dd8) {
-                    dd8 dd8Var = (dd8) view;
-                    if (dd8Var.getPhotoEntry() == ls6Var) {
-                        dd8Var.d(z, Float.valueOf(250.0f));
-                        dd8Var.g(ChatAttachAlertPhotoLayout.this.getStarsPrice(), ChatAttachAlertPhotoLayout.L1.size() > 1);
+                if (view instanceof cd8) {
+                    cd8 cd8Var = (cd8) view;
+                    if (cd8Var.getPhotoEntry() == ks6Var) {
+                        cd8Var.d(z, Float.valueOf(250.0f));
+                        cd8Var.g(ChatAttachAlertPhotoLayout.this.getStarsPrice(), ChatAttachAlertPhotoLayout.L1.size() > 1);
                     }
                 }
             }
@@ -1110,9 +1110,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         if (i == 8) {
             w22Var.T0(!w22Var.h1, true);
             this.s1.a(!w22Var.h1, true);
-            bra braVar = w22Var.h2;
-            if (braVar != null) {
-                braVar.v(true);
+            ara araVar = w22Var.h2;
+            if (araVar != null) {
+                araVar.v(true);
             }
             r7 r7Var = w22Var.q2;
             if (r7Var != null) {
@@ -1122,27 +1122,27 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             return;
         }
         if ((i == 0 || i == 1) && w22Var.W2 > 0 && M1.size() > 1 && (h0 = w22Var.h0()) != null && !ne2.N(h0) && h0.slowmode_enabled) {
-            qj.L(getContext(), pf6.M0(2131745025, null), pf6.M0(2131745017, null), null, null, this.c).o();
+            qj.L(getContext(), of6.M0(2131745025, null), of6.M0(2131745017, null), null, null, this.c).o();
             return;
         }
-        stb stbVar = this.c;
+        rtb rtbVar = this.c;
         HashMap hashMap = L1;
         final byte b = 0;
         if (i == 0) {
-            t87 t87Var = w22Var.L2;
+            s87 s87Var = w22Var.L2;
             org.telegram.ui.ActionBar.e eVar = w22Var.k1;
-            if (t87Var == null && (eVar instanceof bw1) && ((bw1) eVar).W7()) {
-                qj.I(getContext(), ((bw1) eVar).a(), new g62(this, b), stbVar);
+            if (s87Var == null && (eVar instanceof bw1) && ((bw1) eVar).W7()) {
+                qj.I(getContext(), ((bw1) eVar).a(), new g62(this, b), rtbVar);
                 return;
             } else {
-                qj.X(w22Var.N2, w22Var.k0(), w22Var.f0() + hashMap.size(), new qic(this) { // from class: h62
+                qj.X(w22Var.N2, w22Var.k0(), w22Var.f0() + hashMap.size(), new pic(this) { // from class: h62
                     public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
                     {
                         this.b = this;
                     }
 
-                    @Override // qic
+                    @Override // pic
                     public final void a(Object obj) {
                         byte b2 = b;
                         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
@@ -1167,24 +1167,24 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             }
         }
         if (i == 1) {
-            t87 t87Var2 = w22Var.L2;
+            s87 s87Var2 = w22Var.L2;
             org.telegram.ui.ActionBar.e eVar2 = w22Var.k1;
-            if (t87Var2 == null && (eVar2 instanceof bw1) && ((bw1) eVar2).W7()) {
-                qj.I(getContext(), ((bw1) eVar2).a(), new g62(this, c4 == true ? 1 : 0), stbVar);
+            if (s87Var2 == null && (eVar2 instanceof bw1) && ((bw1) eVar2).W7()) {
+                qj.I(getContext(), ((bw1) eVar2).a(), new g62(this, c4 == true ? 1 : 0), rtbVar);
                 return;
             }
             int i2 = w22Var.N2;
             long k0 = w22Var.k0();
             int f0 = w22Var.f0() + hashMap.size();
             final char c5 = c3 == true ? 1 : 0;
-            qj.X(i2, k0, f0, new qic(this) { // from class: h62
+            qj.X(i2, k0, f0, new pic(this) { // from class: h62
                 public final /* synthetic */ ChatAttachAlertPhotoLayout b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // qic
+                @Override // pic
                 public final void a(Object obj) {
                     byte b2 = c5;
                     ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = this.b;
@@ -1217,7 +1217,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             Iterator it = hashMap.entrySet().iterator();
             while (true) {
                 if (it.hasNext()) {
-                    if (((ls6) ((Map.Entry) it.next()).getValue()).M) {
+                    if (((ks6) ((Map.Entry) it.next()).getValue()).M) {
                         z2 = true;
                         break;
                     }
@@ -1244,7 +1244,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                             boolean z5 = ChatAttachAlertPhotoLayout.J1;
                             w22 w22Var2 = chatAttachAlertPhotoLayout.d;
                             a8 a8Var = chatAttachAlertPhotoLayout.n1;
-                            a8Var.setText(pf6.M0(z4 ? 2131751387 : 2131751111, null));
+                            a8Var.setText(of6.M0(z4 ? 2131751387 : 2131751111, null));
                             if (!z4) {
                                 a8Var.setAnimatedIcon(R.raw.photo_spoiler);
                                 w22Var2.q2.S(1);
@@ -1264,7 +1264,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                         default:
                             boolean z6 = ChatAttachAlertPhotoLayout.J1;
                             a8 a8Var2 = chatAttachAlertPhotoLayout.p1;
-                            a8Var2.setText(pf6.M0(z4 ? 2131745335 : 2131745336, null));
+                            a8Var2.setText(of6.M0(z4 ? 2131745335 : 2131745336, null));
                             if (!z4) {
                                 a8Var2.setIcon(R.drawable.menu_quality_hd);
                                 break;
@@ -1277,11 +1277,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             }, 200L);
             ArrayList arrayList = new ArrayList();
             for (Map.Entry entry : hashMap.entrySet()) {
-                if (entry.getValue() instanceof ls6) {
-                    ls6 ls6Var = (ls6) entry.getValue();
-                    ls6Var.M = z3;
-                    ls6Var.R = false;
-                    arrayList.add(Integer.valueOf(ls6Var.C));
+                if (entry.getValue() instanceof ks6) {
+                    ks6 ks6Var = (ks6) entry.getValue();
+                    ks6Var.M = z3;
+                    ks6Var.R = false;
+                    arrayList.add(Integer.valueOf(ks6Var.C));
                 }
             }
             s62Var.N(new j62(b, arrayList, z3));
@@ -1303,7 +1303,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             Iterator it2 = hashMap.entrySet().iterator();
             while (true) {
                 if (it2.hasNext()) {
-                    if (((ls6) ((Map.Entry) it2.next()).getValue()).c()) {
+                    if (((ks6) ((Map.Entry) it2.next()).getValue()).c()) {
                         z = true;
                         break;
                     }
@@ -1331,7 +1331,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                             boolean z5 = ChatAttachAlertPhotoLayout.J1;
                             w22 w22Var2 = chatAttachAlertPhotoLayout.d;
                             a8 a8Var = chatAttachAlertPhotoLayout.n1;
-                            a8Var.setText(pf6.M0(z42 ? 2131751387 : 2131751111, null));
+                            a8Var.setText(of6.M0(z42 ? 2131751387 : 2131751111, null));
                             if (!z42) {
                                 a8Var.setAnimatedIcon(R.raw.photo_spoiler);
                                 w22Var2.q2.S(1);
@@ -1351,7 +1351,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                         default:
                             boolean z6 = ChatAttachAlertPhotoLayout.J1;
                             a8 a8Var2 = chatAttachAlertPhotoLayout.p1;
-                            a8Var2.setText(pf6.M0(z42 ? 2131745335 : 2131745336, null));
+                            a8Var2.setText(of6.M0(z42 ? 2131745335 : 2131745336, null));
                             if (!z42) {
                                 a8Var2.setIcon(R.drawable.menu_quality_hd);
                                 break;
@@ -1364,11 +1364,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             }, 200L);
             ArrayList arrayList2 = new ArrayList();
             for (Map.Entry entry2 : hashMap.entrySet()) {
-                if (entry2.getValue() instanceof ls6) {
-                    ls6 ls6Var2 = (ls6) entry2.getValue();
-                    ls6Var2.z = Boolean.valueOf(z4);
-                    ls6Var2.R = false;
-                    arrayList2.add(Integer.valueOf(ls6Var2.C));
+                if (entry2.getValue() instanceof ks6) {
+                    ks6 ks6Var2 = (ks6) entry2.getValue();
+                    ks6Var2.z = Boolean.valueOf(z4);
+                    ks6Var2.R = false;
+                    arrayList2.add(Integer.valueOf(ks6Var2.C));
                 }
             }
             s62Var.N(new j62(c == true ? 1 : 0, arrayList2, z4));
@@ -1388,18 +1388,18 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 return;
             }
             if (i == 9) {
-                f5b.k1(getContext(), getStarsPrice(), true, new c(this, (byte) 28), this.c);
+                e5b.k1(getContext(), getStarsPrice(), true, new c(this, (byte) 28), this.c);
                 return;
             }
             if (i >= 10) {
-                bw4 bw4Var = (bw4) this.h1.get(i - 10);
-                this.f1 = bw4Var;
-                bw4 bw4Var2 = this.g1;
+                aw4 aw4Var = (aw4) this.h1.get(i - 10);
+                this.f1 = aw4Var;
+                aw4 aw4Var2 = this.g1;
                 TextView textView = this.O;
-                if (bw4Var == bw4Var2) {
-                    textView.setText(pf6.M0(2131752195, null));
+                if (aw4Var == aw4Var2) {
+                    textView.setText(of6.M0(2131752195, null));
                 } else {
-                    textView.setText(bw4Var.c);
+                    textView.setText(aw4Var.c);
                 }
                 w22Var.E(true);
                 h72Var.f();
@@ -1439,7 +1439,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             }
             w22Var.W(true);
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -1463,8 +1463,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public final void K0(nc0 nc0Var, TLRPC.VideoSize videoSize, long j) {
         w22 w22Var = this.d;
         lc0 lc0Var = new lc0(w22Var.V0, w22Var.R0);
-        rr5 rr5Var = w22Var.R0;
-        lc0Var.R = rr5Var == null || rr5Var.c != 2;
+        qr5 qr5Var = w22Var.R0;
+        lc0Var.R = qr5Var == null || qr5Var.c != 2;
         w22Var.k1.presentFragment(lc0Var);
         if (nc0Var != null) {
             lc0Var.q0(nc0Var);
@@ -1486,19 +1486,19 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         }
         boolean z = this.c1;
         c72 c72Var = this.e0;
-        iqa iqaVar = iqa.a;
-        iqa iqaVar2 = iqa.b;
+        hqa hqaVar = hqa.a;
+        hqa hqaVar2 = hqa.b;
         if (z) {
-            if (c72Var != null && shutterButton.getState() == iqaVar2) {
-                shutterButton.a(iqaVar);
+            if (c72Var != null && shutterButton.getState() == hqaVar2) {
+                shutterButton.a(hqaVar);
             }
             this.c1 = false;
             return;
         }
-        if (c72Var != null && shutterButton.getState() == iqaVar2) {
+        if (c72Var != null && shutterButton.getState() == hqaVar2) {
             E0();
             CameraController.getInstance().stopVideoRecording(this.e0.getCameraSession(), false);
-            shutterButton.a(iqaVar);
+            shutterButton.a(hqaVar);
         }
         if (this.n0) {
             p0(false);
@@ -1510,7 +1510,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         w22 w22Var = this.d;
         if (!w22Var.g3 && this.H0 && CameraView.isCameraAllowed()) {
             if (this.e0 == null) {
-                boolean z = !gc6.e(360928);
+                boolean z = !fc6.e(360928);
                 Context context = getContext();
                 Boolean bool = this.A0;
                 c72 c72Var = new c72(this, context, bool != null ? bool.booleanValue() : w22Var.Y2, z);
@@ -1521,7 +1521,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 this.e0.setFpsLimit(30);
                 this.e0.setOutlineProvider(new am0(this, (byte) 4));
                 this.e0.setClipToOutline(true);
-                this.e0.setContentDescription(pf6.M0(2131754847, null));
+                this.e0.setContentDescription(of6.M0(2131754847, null));
                 ty tyVar = w22Var.b;
                 c72 c72Var2 = this.e0;
                 int indexOfChild = tyVar.indexOfChild(w22Var.d) + 1;
@@ -1542,9 +1542,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 }
                 invalidate();
             }
-            jad jadVar = this.x0;
-            if (jadVar != null) {
-                jadVar.b(false, 0.0f);
+            iad iadVar = this.x0;
+            if (iadVar != null) {
+                iadVar.b(false, 0.0f);
                 this.N0 = 0.0f;
             }
             if (this.n0) {
@@ -1555,9 +1555,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     }
 
     public final void M0(boolean z) {
-        jad jadVar = this.x0;
+        iad iadVar = this.x0;
         byte b = 1;
-        if (jadVar.getTag() != null && z) {
+        if (iadVar.getTag() != null && z) {
             Runnable runnable = this.z0;
             if (runnable != null) {
                 ol.r(runnable);
@@ -1567,16 +1567,16 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             ol.e3(f62Var, 2000L);
             return;
         }
-        if (jadVar.getTag() != null || z) {
+        if (iadVar.getTag() != null || z) {
             AnimatorSet animatorSet = this.y0;
             if (animatorSet != null) {
                 animatorSet.cancel();
             }
-            jadVar.setTag(z ? 1 : null);
+            iadVar.setTag(z ? 1 : null);
             AnimatorSet animatorSet2 = new AnimatorSet();
             this.y0 = animatorSet2;
             animatorSet2.setDuration(180L);
-            this.y0.playTogether(ObjectAnimator.ofFloat(jadVar, (Property<jad, Float>) View.ALPHA, z ? 1.0f : 0.0f));
+            this.y0.playTogether(ObjectAnimator.ofFloat(iadVar, (Property<iad, Float>) View.ALPHA, z ? 1.0f : 0.0f));
             this.y0.addListener(new r62(this, b));
             this.y0.start();
             if (z) {
@@ -1621,9 +1621,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         this.R.x1(Math.max(1, ((this.Y0 - 1) * ol.M(2.0f)) + (this.W0 * this.Y0)));
         h72 h72Var = this.S;
         int ceil = (int) Math.ceil((h72Var.b() - 1) / this.Y0);
-        int M2 = this.b1 ? ol.M(400.0f) : dn9.y(2.0f, ceil - 1, this.W0 * ceil);
+        int M2 = this.b1 ? ol.M(400.0f) : cn9.y(2.0f, ceil - 1, this.W0 * ceil);
         int N0 = w22Var.N0();
-        int e = ny6.e(6.0f, jg4.f(i2, M2, N0, w22Var.T.e) - ol.M(12.0f), 0);
+        int e = my6.e(6.0f, ig4.f(i2, M2, N0, w22Var.T.e) - ol.M(12.0f), 0);
         if (this.V != e) {
             this.V = e;
             h72Var.f();
@@ -1651,8 +1651,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 list = Collections.EMPTY_LIST;
             } else {
                 boolean J0 = J0();
-                ex4 ex4Var = this.i1;
-                list = J0 ? ex4Var.h : ex4Var.i;
+                dx4 dx4Var = this.i1;
+                list = J0 ? dx4Var.h : dx4Var.i;
             }
             ArrayList arrayList = new ArrayList(list);
             this.h1 = arrayList;
@@ -1668,8 +1668,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             textView.setCompoundDrawablesWithIntrinsicBounds((Drawable) null, (Drawable) null, this.P, (Drawable) null);
             int size = this.h1.size();
             for (int i = 0; i < size; i++) {
-                bw4 bw4Var = (bw4) this.h1.get(i);
-                sc scVar = new sc(getContext(), O1.a(bw4Var.d), bw4Var.c, bw4Var.e.length, this.c);
+                aw4 aw4Var = (aw4) this.h1.get(i);
+                sc scVar = new sc(getContext(), O1.a(aw4Var.d), aw4Var.c, aw4Var.e.length, this.c);
                 x62Var.getPopupLayout().addView(scVar);
                 scVar.setOnClickListener(new w0(this, i + 10, (byte) 4));
             }
@@ -1691,8 +1691,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         if (s62Var != null) {
             for (int i = 0; i < s62Var.getChildCount(); i++) {
                 View childAt = s62Var.getChildAt(i);
-                if (childAt instanceof dd8) {
-                    ((dd8) childAt).a.invalidate();
+                if (childAt instanceof cd8) {
+                    ((cd8) childAt).a.invalidate();
                 }
             }
         }
@@ -1734,9 +1734,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         byte b = 0;
         w22 w22Var = this.d;
         if (i > 1) {
-            t87 t87Var = w22Var.L2;
+            s87 s87Var = w22Var.L2;
             r7 r7Var = w22Var.q2;
-            if (t87Var == null) {
+            if (s87Var == null) {
                 if (getStarsPrice() <= 0) {
                     r7Var.S(0);
                     z = true;
@@ -1754,12 +1754,12 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     if (i <= 1) {
                         w22Var.q2.S(5);
                         w22Var.q2.S(7);
-                        a8Var.setText(pf6.M0(2131745350, null));
+                        a8Var.setText(of6.M0(2131745350, null));
                     } else {
                         w22Var.q2.u(5);
                         w22Var.q2.u(7);
                         if (i != 0) {
-                            a8Var.setText(pf6.M0(2131745351, null));
+                            a8Var.setText(of6.M0(2131745351, null));
                         }
                     }
                     if (i > 0 && getStarsPrice() <= 0) {
@@ -1791,7 +1791,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                         for (int i5 = 0; i5 < min; i5++) {
                                             int i6 = i4 + i5;
                                             if (i6 < selectedPhotosOrder.size()) {
-                                                CharSequence charSequence = ((ls6) selectedPhotos.get(selectedPhotosOrder.get(i6))).a;
+                                                CharSequence charSequence = ((ks6) selectedPhotos.get(selectedPhotosOrder.get(i6))).a;
                                                 String charSequence2 = charSequence == null ? "" : charSequence.toString();
                                                 if (w22Var.j0() != null && TextUtils.isEmpty(charSequence2) && i5 == 0) {
                                                     charSequence2 = w22Var.j0().getText().toString();
@@ -1815,7 +1815,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                             if ((eVar instanceof bw1) && ne2.V(((bw1) eVar).e) && (chatFull = ((bw1) eVar).s8) != null && chatFull.paid_media_allowed) {
                                                 z5 = true;
                                                 if (z3) {
-                                                    String M0 = pf6.M0(2131751111, null);
+                                                    String M0 = of6.M0(2131751111, null);
                                                     a8 a8Var2 = this.n1;
                                                     a8Var2.setText(M0);
                                                     a8Var2.setAnimatedIcon(R.raw.photo_spoiler);
@@ -1829,10 +1829,10 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                                         int selectedPhotosHighQualityCount = getSelectedPhotosHighQualityCount();
                                                         a8 a8Var3 = this.p1;
                                                         if (selectedPhotosHighQualityCount > 0) {
-                                                            a8Var3.setText(pf6.M0(2131745335, null));
+                                                            a8Var3.setText(of6.M0(2131745335, null));
                                                             a8Var3.setIcon(R.drawable.menu_quality_sd);
                                                         } else {
-                                                            a8Var3.setText(pf6.M0(2131745336, null));
+                                                            a8Var3.setText(of6.M0(2131745336, null));
                                                             a8Var3.setIcon(R.drawable.menu_quality_hd);
                                                         }
                                                         r7Var2.S(2);
@@ -1840,11 +1840,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                                         r7Var2.u(2);
                                                     }
                                                 }
-                                                u97 u97Var = this.s1;
+                                                t97 t97Var = this.s1;
                                                 if (z4) {
-                                                    u97Var.setVisibility(8);
+                                                    t97Var.setVisibility(8);
                                                 } else {
-                                                    u97Var.setVisibility(0);
+                                                    t97Var.setVisibility(0);
                                                 }
                                                 if ((!z3 || z4) && (z2 || z)) {
                                                     w22Var.q2.S(6);
@@ -1859,10 +1859,10 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                                 if (a8Var4 != null) {
                                                     long starsPrice = getStarsPrice();
                                                     if (starsPrice > j) {
-                                                        a8Var4.setText(pf6.M0(2131747442, null));
-                                                        a8Var4.setSubtext(pf6.G((int) starsPrice, "Stars", new Object[0]));
+                                                        a8Var4.setText(of6.M0(2131747442, null));
+                                                        a8Var4.setSubtext(of6.G((int) starsPrice, "Stars", new Object[0]));
                                                     } else {
-                                                        a8Var4.setText(pf6.M0(2131747444, null));
+                                                        a8Var4.setText(of6.M0(2131747444, null));
                                                         a8Var4.setSubtext(null);
                                                     }
                                                 }
@@ -1876,7 +1876,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                         }
                                         if (w22Var != null) {
                                         }
-                                        u97 u97Var2 = this.s1;
+                                        t97 t97Var2 = this.s1;
                                         if (z4) {
                                         }
                                         if (z3) {
@@ -1899,7 +1899,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                         }
                                         if (w22Var != null) {
                                         }
-                                        u97 u97Var22 = this.s1;
+                                        t97 t97Var22 = this.s1;
                                         if (z4) {
                                         }
                                         if (z3) {
@@ -1914,7 +1914,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                 }
                                 if (w22Var != null) {
                                 }
-                                u97 u97Var222 = this.s1;
+                                t97 t97Var222 = this.s1;
                                 if (z4) {
                                 }
                                 if (z3) {
@@ -1932,7 +1932,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                         }
                         if (w22Var != null) {
                         }
-                        u97 u97Var2222 = this.s1;
+                        t97 t97Var2222 = this.s1;
                         if (z4) {
                         }
                         if (z3) {
@@ -1953,7 +1953,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     }
                     if (w22Var != null) {
                     }
-                    u97 u97Var22222 = this.s1;
+                    t97 t97Var22222 = this.s1;
                     if (z4) {
                     }
                     if (z3) {
@@ -1984,7 +1984,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                         }
                         if (w22Var != null) {
                         }
-                        u97 u97Var222222 = this.s1;
+                        t97 t97Var222222 = this.s1;
                         if (z4) {
                         }
                         if (z3) {
@@ -2005,7 +2005,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     }
                     if (w22Var != null) {
                     }
-                    u97 u97Var2222222 = this.s1;
+                    t97 t97Var2222222 = this.s1;
                     if (z4) {
                     }
                     if (z3) {
@@ -2045,7 +2045,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             }
             if (w22Var != null) {
             }
-            u97 u97Var22222222 = this.s1;
+            t97 t97Var22222222 = this.s1;
             if (z4) {
             }
             if (z3) {
@@ -2077,7 +2077,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         }
         if (w22Var != null) {
         }
-        u97 u97Var222222222 = this.s1;
+        t97 t97Var222222222 = this.s1;
         if (z4) {
         }
         if (z3) {
@@ -2099,11 +2099,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     break;
                 }
                 View childAt = s62Var.getChildAt(i);
-                if (childAt instanceof dd8) {
-                    dd8 dd8Var = (dd8) childAt;
-                    ls6 t0 = t0(((Integer) dd8Var.getTag()).intValue());
+                if (childAt instanceof cd8) {
+                    cd8 cd8Var = (cd8) childAt;
+                    ks6 t0 = t0(((Integer) cd8Var.getTag()).intValue());
                     if (t0 != null) {
-                        dd8Var.setNum(arrayList.indexOf(Integer.valueOf(t0.C)));
+                        cd8Var.setNum(arrayList.indexOf(Integer.valueOf(t0.C)));
                     }
                 }
                 i++;
@@ -2112,11 +2112,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             int childCount2 = s62Var2.getChildCount();
             for (int i2 = 0; i2 < childCount2; i2++) {
                 View childAt2 = s62Var2.getChildAt(i2);
-                if (childAt2 instanceof dd8) {
-                    dd8 dd8Var2 = (dd8) childAt2;
-                    ls6 t02 = t0(((Integer) dd8Var2.getTag()).intValue());
+                if (childAt2 instanceof cd8) {
+                    cd8 cd8Var2 = (cd8) childAt2;
+                    ks6 t02 = t0(((Integer) cd8Var2.getTag()).intValue());
                     if (t02 != null) {
-                        dd8Var2.setNum(arrayList.indexOf(Integer.valueOf(t02.C)));
+                        cd8Var2.setNum(arrayList.indexOf(Integer.valueOf(t02.C)));
                     }
                 }
             }
@@ -2154,8 +2154,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     break;
                 }
                 View childAt = s62Var.getChildAt(i);
-                if (childAt instanceof dd8) {
-                    dd8 dd8Var = (dd8) childAt;
+                if (childAt instanceof cd8) {
+                    cd8 cd8Var = (cd8) childAt;
                     int S = RecyclerView.S(childAt);
                     if (h72Var.f && S > this.Y0) {
                         S--;
@@ -2163,13 +2163,13 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     if (h72Var.d && this.f1 == this.g1) {
                         S--;
                     }
-                    ls6 t0 = t0(S);
-                    dd8Var.setHasSpoiler(t0 != null && t0.M);
-                    dd8Var.setHighQuality(t0 != null && t0.c());
+                    ks6 t0 = t0(S);
+                    cd8Var.setHasSpoiler(t0 != null && t0.M);
+                    cd8Var.setHighQuality(t0 != null && t0.c());
                     if ((eVar2 instanceof bw1) && w22Var.X2) {
-                        dd8Var.c(t0 != null ? arrayList.indexOf(Integer.valueOf(t0.C)) : -1, t0 != null && hashMap.containsKey(Integer.valueOf(t0.C)), true);
+                        cd8Var.c(t0 != null ? arrayList.indexOf(Integer.valueOf(t0.C)) : -1, t0 != null && hashMap.containsKey(Integer.valueOf(t0.C)), true);
                     } else {
-                        dd8Var.c(-1, t0 != null && hashMap.containsKey(Integer.valueOf(t0.C)), true);
+                        cd8Var.c(-1, t0 != null && hashMap.containsKey(Integer.valueOf(t0.C)), true);
                     }
                 }
                 i++;
@@ -2178,8 +2178,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             int childCount2 = s62Var2.getChildCount();
             for (int i2 = 0; i2 < childCount2; i2++) {
                 View childAt2 = s62Var2.getChildAt(i2);
-                if (childAt2 instanceof dd8) {
-                    dd8 dd8Var2 = (dd8) childAt2;
+                if (childAt2 instanceof cd8) {
+                    cd8 cd8Var2 = (cd8) childAt2;
                     int S2 = RecyclerView.S(childAt2);
                     if (h72Var.f && S2 > this.Y0) {
                         S2--;
@@ -2187,13 +2187,13 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     if (h72Var.d && this.f1 == this.g1) {
                         S2--;
                     }
-                    ls6 t02 = t0(S2);
-                    dd8Var2.setHasSpoiler(t02 != null && t02.M);
-                    dd8Var2.setHighQuality(t02 != null && t02.c());
+                    ks6 t02 = t0(S2);
+                    cd8Var2.setHasSpoiler(t02 != null && t02.M);
+                    cd8Var2.setHighQuality(t02 != null && t02.c());
                     if ((eVar2 instanceof bw1) && w22Var.X2) {
-                        dd8Var2.c(t02 != null ? arrayList.indexOf(Integer.valueOf(t02.C)) : -1, t02 != null && hashMap.containsKey(Integer.valueOf(t02.C)), true);
+                        cd8Var2.c(t02 != null ? arrayList.indexOf(Integer.valueOf(t02.C)) : -1, t02 != null && hashMap.containsKey(Integer.valueOf(t02.C)), true);
                     } else {
-                        dd8Var2.c(-1, t02 != null && hashMap.containsKey(Integer.valueOf(t02.C)), true);
+                        cd8Var2.c(-1, t02 != null && hashMap.containsKey(Integer.valueOf(t02.C)), true);
                     }
                 }
             }
@@ -2214,7 +2214,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             boolean z2 = false;
             boolean z3 = false;
             while (it.hasNext()) {
-                if (((ls6) ((Map.Entry) it.next()).getValue()).b) {
+                if (((ks6) ((Map.Entry) it.next()).getValue()).b) {
                     z2 = true;
                 } else {
                     z3 = true;
@@ -2225,19 +2225,19 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             }
             int max = Math.max(1, hashMap.size());
             if (!z2) {
-                textView.setText(pf6.G(hashMap.size(), "Photos", new Object[0]).toUpperCase());
+                textView.setText(of6.G(hashMap.size(), "Photos", new Object[0]).toUpperCase());
                 if (max != this.b0 || z) {
-                    cy0Var.setText(pf6.G(max, "PhotosSelected", new Object[0]));
+                    cy0Var.setText(of6.G(max, "PhotosSelected", new Object[0]));
                 }
             } else if (z3) {
-                textView.setText(pf6.G(hashMap.size(), "Media", new Object[0]).toUpperCase());
+                textView.setText(of6.G(hashMap.size(), "Media", new Object[0]).toUpperCase());
                 if (max != this.b0 || z) {
-                    cy0Var.setText(pf6.G(max, "MediaSelected", new Object[0]));
+                    cy0Var.setText(of6.G(max, "MediaSelected", new Object[0]));
                 }
             } else {
-                textView.setText(pf6.G(hashMap.size(), "Videos", new Object[0]).toUpperCase());
+                textView.setText(of6.G(hashMap.size(), "Videos", new Object[0]).toUpperCase());
                 if (max != this.b0 || z) {
-                    cy0Var.setText(pf6.G(max, "VideosSelected", new Object[0]));
+                    cy0Var.setText(of6.G(max, "VideosSelected", new Object[0]));
                 }
             }
             w22Var.N0 = max > 1;
@@ -2312,19 +2312,19 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 Object obj2 = arrayList.get(i);
                 HashMap hashMap = L1;
                 Object obj3 = hashMap.get(obj2);
-                if (obj3 instanceof ls6) {
-                    ls6 clone = ((ls6) obj3).clone();
+                if (obj3 instanceof ks6) {
+                    ks6 clone = ((ks6) obj3).clone();
                     CharSequence[] charSequenceArr = {editable};
-                    clone.n = hw6.d0(ygc.t0).Y(charSequenceArr, false, true);
+                    clone.n = gw6.d0(xgc.t0).Y(charSequenceArr, false, true);
                     clone.a = charSequenceArr[0];
                     obj = clone;
                 } else {
-                    boolean z = obj3 instanceof ps6;
+                    boolean z = obj3 instanceof os6;
                     obj = obj3;
                     if (z) {
-                        ps6 clone2 = ((ps6) obj3).clone();
+                        os6 clone2 = ((os6) obj3).clone();
                         CharSequence[] charSequenceArr2 = {editable};
-                        clone2.n = hw6.d0(ygc.t0).Y(charSequenceArr2, false, true);
+                        clone2.n = gw6.d0(xgc.t0).Y(charSequenceArr2, false, true);
                         clone2.I = charSequenceArr2[0];
                         obj = clone2;
                     }
@@ -2340,9 +2340,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         return !this.n0;
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.o4) {
+        if (i == ds7.o4) {
             j0(false);
         }
     }
@@ -2352,27 +2352,27 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         Iterator it = L1.entrySet().iterator();
         while (it.hasNext()) {
             Object value = ((Map.Entry) it.next()).getValue();
-            if (value instanceof ls6) {
-                if (((ls6) value).x != 0) {
+            if (value instanceof ks6) {
+                if (((ks6) value).x != 0) {
                     return false;
                 }
-            } else if ((value instanceof ps6) && ((ps6) value).x != 0) {
+            } else if ((value instanceof os6) && ((os6) value).x != 0) {
                 return false;
             }
         }
         return true;
     }
 
-    public final int e0(ls6 ls6Var, int i) {
-        Integer valueOf = Integer.valueOf(ls6Var.C);
+    public final int e0(ks6 ks6Var, int i) {
+        Integer valueOf = Integer.valueOf(ks6Var.C);
         HashMap hashMap = L1;
         boolean containsKey = hashMap.containsKey(valueOf);
         ArrayList arrayList = M1;
         if (containsKey) {
-            ls6Var.N = 0L;
-            ls6Var.M = false;
-            ls6Var.O = null;
-            ls6Var.z = null;
+            ks6Var.N = 0L;
+            ks6Var.M = false;
+            ks6Var.O = null;
+            ks6Var.z = null;
             hashMap.remove(valueOf);
             int indexOf = arrayList.indexOf(valueOf);
             if (indexOf >= 0) {
@@ -2381,20 +2381,20 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             R0(false);
             P0();
             if (i >= 0) {
-                ls6Var.e();
+                ks6Var.e();
                 this.w1.X(i);
             }
             return indexOf;
         }
-        ls6Var.N = getStarsPrice();
-        ls6Var.M = getStarsPrice() > 0;
-        ls6Var.R = false;
+        ks6Var.N = getStarsPrice();
+        ks6Var.M = getStarsPrice() > 0;
+        ks6Var.R = false;
         if (u0()) {
-            ls6Var.O = Boolean.valueOf(!h0());
+            ks6Var.O = Boolean.valueOf(!h0());
         }
-        ls6Var.z = Boolean.valueOf(ls6Var.c());
+        ks6Var.z = Boolean.valueOf(ks6Var.c());
         boolean l0 = l0(true);
-        hashMap.put(valueOf, ls6Var);
+        hashMap.put(valueOf, ks6Var);
         arrayList.add(valueOf);
         if (l0) {
             Q0();
@@ -2436,11 +2436,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
 
     /* JADX WARN: Type inference failed for: r2v13, types: [int[], java.io.Serializable] */
     public final void g0() {
-        ew4 ew4Var;
+        dw4 dw4Var;
         int i;
         int i2;
-        bw4 bw4Var;
-        bw4 bw4Var2;
+        aw4 aw4Var;
+        aw4 aw4Var2;
         if (this.j1 == null) {
             return;
         }
@@ -2448,11 +2448,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             ol.e3(this.k1, 500L);
             return;
         }
-        ex4 ex4Var = this.j1;
+        dx4 dx4Var = this.j1;
         bo boVar = null;
         this.j1 = null;
-        bw4 bw4Var3 = this.f1;
-        boolean z = bw4Var3 == this.g1;
+        aw4 aw4Var3 = this.f1;
+        boolean z = aw4Var3 == this.g1;
         h72 h72Var = this.S;
         Object[] O = h72Var.O();
         xr0 xr0Var = this.R;
@@ -2460,80 +2460,80 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         View m = K0 != -1 ? xr0Var.m(K0) : null;
         s62 s62Var = this.Q;
         if (m != null) {
-            i = ad9.y(m) - s62Var.getPaddingTop();
+            i = zc9.y(m) - s62Var.getPaddingTop();
             if (K0 < O.length) {
                 Object obj = O[K0];
-                if ((obj instanceof ew4) && (bw4Var2 = this.f1) != null) {
-                    ew4[] ew4VarArr = bw4Var2.e;
-                    if (ew4VarArr.length > 0 && obj != ew4VarArr[0]) {
-                        ew4Var = (ew4) obj;
+                if ((obj instanceof dw4) && (aw4Var2 = this.f1) != null) {
+                    dw4[] dw4VarArr = aw4Var2.e;
+                    if (dw4VarArr.length > 0 && obj != dw4VarArr[0]) {
+                        dw4Var = (dw4) obj;
                     }
                 }
             }
-            ew4Var = null;
+            dw4Var = null;
         } else {
-            ew4Var = null;
+            dw4Var = null;
             i = 0;
             K0 = -1;
         }
-        this.i1 = ex4Var;
-        O1.c(ex4Var, new k32((byte) 8));
-        bw4 bw4Var4 = ex4Var == null ? null : J0() ? ex4Var.e : ex4Var.f;
-        this.g1 = bw4Var4;
-        bw4 bw4Var5 = this.f1;
+        this.i1 = dx4Var;
+        O1.c(dx4Var, new k32((byte) 8));
+        aw4 aw4Var4 = dx4Var == null ? null : J0() ? dx4Var.e : dx4Var.f;
+        this.g1 = aw4Var4;
+        aw4 aw4Var5 = this.f1;
         w22 w22Var = this.d;
-        if (bw4Var5 == null || z || (w22Var != null && w22Var.H0)) {
-            this.f1 = bw4Var4;
+        if (aw4Var5 == null || z || (w22Var != null && w22Var.H0)) {
+            this.f1 = aw4Var4;
         } else {
-            bw4 d = ex4Var.d(bw4Var5);
+            aw4 d = dx4Var.d(aw4Var5);
             this.f1 = d != null ? d : this.g1;
             if (d == null) {
-                this.O.setText(pf6.M0(2131752195, null));
+                this.O.setText(of6.M0(2131752195, null));
             }
         }
         this.m1 = false;
         this.T.c();
-        boolean z2 = bw4Var3 != null && (bw4Var = this.f1) != null && bw4Var3.a == bw4Var.a && bw4Var3.b == bw4Var.b;
+        boolean z2 = aw4Var3 != null && (aw4Var = this.f1) != null && aw4Var3.a == aw4Var.a && aw4Var3.b == aw4Var.b;
         boolean z3 = s62Var.H && w22Var.isShowing() && w22Var.H1 == this;
         if (z2 && z3) {
-            ew4[] ew4VarArr2 = bw4Var3.e;
-            ew4[] ew4VarArr3 = this.f1.e;
-            cw4 cw4Var = new cw4();
-            cw4Var.e = new int[24];
+            dw4[] dw4VarArr2 = aw4Var3.e;
+            dw4[] dw4VarArr3 = this.f1.e;
+            bw4 bw4Var = new bw4();
+            bw4Var.e = new int[24];
             int i3 = 0;
             int i4 = 0;
             while (true) {
-                if (i3 >= ew4VarArr2.length && i4 >= ew4VarArr3.length) {
+                if (i3 >= dw4VarArr2.length && i4 >= dw4VarArr3.length) {
                     break;
                 }
-                if (i3 < ew4VarArr2.length && i4 < ew4VarArr3.length) {
-                    ew4 ew4Var2 = ew4VarArr2[i3];
-                    ew4 ew4Var3 = ew4VarArr3[i4];
-                    if (ew4Var2 != ew4Var3) {
-                        int a = ew4.a(ew4Var2, ew4Var3);
+                if (i3 < dw4VarArr2.length && i4 < dw4VarArr3.length) {
+                    dw4 dw4Var2 = dw4VarArr2[i3];
+                    dw4 dw4Var3 = dw4VarArr3[i4];
+                    if (dw4Var2 != dw4Var3) {
+                        int a = dw4.a(dw4Var2, dw4Var3);
                         if (a == 0) {
-                            if (!ew4Var2.c(ew4Var3)) {
-                                cw4Var.a(2, i4, 1);
+                            if (!dw4Var2.c(dw4Var3)) {
+                                bw4Var.a(2, i4, 1);
                             }
                         } else if (a < 0) {
-                            cw4Var.a(0, i4, 1);
+                            bw4Var.a(0, i4, 1);
                             i3++;
                         } else {
-                            cw4Var.a(1, i4, 1);
+                            bw4Var.a(1, i4, 1);
                             i4++;
                         }
                     }
                     i3++;
                     i4++;
-                } else if (i3 < ew4VarArr2.length) {
-                    cw4Var.a(0, i4, ew4VarArr2.length - i3);
-                    i3 = ew4VarArr2.length;
+                } else if (i3 < dw4VarArr2.length) {
+                    bw4Var.a(0, i4, dw4VarArr2.length - i3);
+                    i3 = dw4VarArr2.length;
                 } else {
-                    cw4Var.a(1, i4, ew4VarArr3.length - i4);
-                    i4 = ew4VarArr3.length;
+                    bw4Var.a(1, i4, dw4VarArr3.length - i4);
+                    i4 = dw4VarArr3.length;
                 }
             }
-            boVar = new bo(cw4Var.a, cw4Var.b, cw4Var.c, (int[]) cw4Var.e);
+            boVar = new bo(bw4Var.a, bw4Var.b, bw4Var.c, (int[]) bw4Var.e);
         }
         Object[] O2 = h72Var.O();
         if (boVar == null || boVar.d + boVar.e > 300) {
@@ -2541,19 +2541,19 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             h72Var.f();
         } else {
             i2 = 0;
-            b38.a(new u62(O, O2), false).c(h72Var);
+            a38.a(new u62(O, O2), false).c(h72Var);
             h72Var.m(0, h72Var.b());
         }
         if (K0 != -1 && z2 && z3) {
-            if (ew4Var != null) {
+            if (dw4Var != null) {
                 while (true) {
                     if (i2 >= O2.length) {
                         break;
                     }
                     Object obj2 = O2[i2];
-                    if (obj2 instanceof ew4) {
-                        ew4 ew4Var4 = (ew4) obj2;
-                        if (ew4Var4.a == ew4Var.a && ew4Var4.c == ew4Var.c) {
+                    if (obj2 instanceof dw4) {
+                        dw4 dw4Var4 = (dw4) obj2;
+                        if (dw4Var4.a == dw4Var.a && dw4Var4.c == dw4Var.c) {
                             K0 = i2;
                             break;
                         }
@@ -2570,9 +2570,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     }
 
     public List<Object> getAllPhotosArray() {
-        bw4 bw4Var = this.f1;
+        aw4 aw4Var = this.f1;
         ArrayList arrayList = K1;
-        return bw4Var != null ? new tw4(arrayList, this.f1.e, O1) : !arrayList.isEmpty() ? arrayList : new ArrayList(0);
+        return aw4Var != null ? new sw4(arrayList, this.f1.e, O1) : !arrayList.isEmpty() ? arrayList : new ArrayList(0);
     }
 
     @Override // k22
@@ -2595,10 +2595,10 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
         View childAt = s62Var.getChildAt(0);
-        wb9 wb9Var = (wb9) s62Var.H(childAt);
+        vb9 vb9Var = (vb9) s62Var.H(childAt);
         int top = childAt.getTop() - this.I1;
         int M = ol.M(7.0f);
-        if (top < ol.M(7.0f) || wb9Var == null || wb9Var.b() != 0) {
+        if (top < ol.M(7.0f) || vb9Var == null || vb9Var.b() != 0) {
             top = M;
         }
         e54Var.setTranslationY(s62Var.getTranslationY() + ((((getMeasuredHeight() - top) - ol.M(50.0f)) - e54Var.getMeasuredHeight()) / 2.0f) + top);
@@ -2643,9 +2643,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public int getSelectedPhotosCount() {
         int i = 0;
         for (Object obj : L1.values()) {
-            if (obj instanceof ls6) {
-                ls6 ls6Var = (ls6) obj;
-                if (!ls6Var.b && ls6Var.s == null) {
+            if (obj instanceof ks6) {
+                ks6 ks6Var = (ks6) obj;
+                if (!ks6Var.b && ks6Var.s == null) {
                     i++;
                 }
             }
@@ -2656,9 +2656,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public int getSelectedPhotosHighQualityCount() {
         int i = 0;
         for (Object obj : L1.values()) {
-            if (obj instanceof ls6) {
-                ls6 ls6Var = (ls6) obj;
-                if (ls6Var.c() && !ls6Var.b && ls6Var.s == null) {
+            if (obj instanceof ks6) {
+                ks6 ks6Var = (ks6) obj;
+                if (ks6Var.c() && !ks6Var.b && ks6Var.s == null) {
                     i++;
                 }
             }
@@ -2673,7 +2673,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public long getStarsPrice() {
         Iterator it = L1.entrySet().iterator();
         if (it.hasNext()) {
-            return ((ls6) ((Map.Entry) it.next()).getValue()).N;
+            return ((ks6) ((Map.Entry) it.next()).getValue()).N;
         }
         return 0L;
     }
@@ -2681,21 +2681,21 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     @Override // k22
     public final void i() {
         boolean z = this.t1;
-        int i = z ? xtb.Yg : xtb.j5;
-        int i2 = xtb.c7;
-        stb stbVar = this.c;
-        this.T.setTextColor(xtb.v0(i2, stbVar));
-        int i3 = xtb.A5;
+        int i = z ? wtb.Yg : wtb.j5;
+        int i2 = wtb.c7;
+        rtb rtbVar = this.c;
+        this.T.setTextColor(wtb.v0(i2, rtbVar));
+        int i3 = wtb.A5;
         s62 s62Var = this.Q;
-        vub.H(s62Var, i3, stbVar);
+        uub.H(s62Var, i3, rtbVar);
         s62Var.L(0);
-        vub.X(this.O, i, stbVar);
-        int v0 = xtb.v0(z ? xtb.Yg : xtb.E8, stbVar);
+        uub.X(this.O, i, rtbVar);
+        int v0 = wtb.v0(z ? wtb.Yg : wtb.E8, rtbVar);
         x62 x62Var = this.N;
         x62Var.O(v0, false);
-        x62Var.O(xtb.v0(z ? xtb.Yg : xtb.E8, stbVar), true);
-        x62Var.I(xtb.v0(z ? xtb.ah : xtb.G8, stbVar));
-        xtb.A1(xtb.v0(i, stbVar), this.P);
+        x62Var.O(wtb.v0(z ? wtb.Yg : wtb.E8, rtbVar), true);
+        x62Var.I(wtb.v0(z ? wtb.ah : wtb.G8, rtbVar));
+        wtb.A1(wtb.v0(i, rtbVar), this.P);
     }
 
     @Override // k22
@@ -2719,7 +2719,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             return;
         }
         boolean z5 = false;
-        if (mka.u0) {
+        if (lka.u0) {
             boolean z6 = Q.getParentActivity().checkSelfPermission("android.permission.CAMERA") != 0;
             this.a1 = z6;
             if (z6) {
@@ -2731,7 +2731,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 }
                 this.Z0 = false;
             } else {
-                if (z || mka.K0) {
+                if (z || lka.K0) {
                     CameraController.getInstance().initCamera(null);
                 }
                 z5 = CameraController.getInstance().isCameraInitied();
@@ -2750,7 +2750,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     }
 
     public final void k0() {
-        pd9 L;
+        od9 L;
         float[] fArr;
         if (PhotoViewer.C0() && PhotoViewer.r0().o5 != null && PhotoViewer.r0().o5.W) {
             return;
@@ -2761,7 +2761,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         }
         int i = this.Y0 - 1;
         s62 s62Var = this.Q;
-        pd9 L2 = s62Var.L(i);
+        od9 L2 = s62Var.L(i);
         if (L2 != null) {
             L2.a.invalidateOutline();
         }
@@ -2786,7 +2786,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     break;
                 }
                 View childAt = s62Var.getChildAt(i2);
-                if (!(childAt instanceof xc8)) {
+                if (!(childAt instanceof wc8)) {
                     i2++;
                 } else if (childAt.isAttachedToWindow()) {
                     float y = getY() + s62Var.getY() + childAt.getY();
@@ -2851,10 +2851,10 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             ArrayList arrayList = M1;
             if (!arrayList.isEmpty()) {
                 Object obj = hashMap.get(arrayList.get(0));
-                if (!(obj instanceof ls6)) {
+                if (!(obj instanceof ks6)) {
                     break;
                 }
-                e0((ls6) obj, -1);
+                e0((ks6) obj, -1);
                 z2 = true;
             } else {
                 break;
@@ -2863,20 +2863,20 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         return z2;
     }
 
-    public final boolean m0(ls6 ls6Var) {
+    public final boolean m0(ks6 ks6Var) {
         boolean z = this.I0;
-        stb stbVar = this.c;
+        rtb rtbVar = this.c;
         w22 w22Var = this.d;
-        if (z || !ls6Var.b) {
-            if (this.J0 || ls6Var.b) {
+        if (z || !ks6Var.b) {
+            if (this.J0 || ks6Var.b) {
                 return false;
             }
             if (!w22Var.L()) {
-                utb.x(null, 2131749305, new b41(w22Var.y2, stbVar), null);
+                ttb.x(null, 2131749305, new b41(w22Var.y2, rtbVar), null);
                 return true;
             }
         } else if (!w22Var.L()) {
-            utb.x(null, 2131749301, new b41(w22Var.y2, stbVar), null);
+            ttb.x(null, 2131749301, new b41(w22Var.y2, rtbVar), null);
             return true;
         }
         return true;
@@ -2895,7 +2895,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     }
 
     public final void o0() {
-        String M0 = pf6.M0(2131751111, null);
+        String M0 = of6.M0(2131751111, null);
         a8 a8Var = this.n1;
         a8Var.setText(M0);
         a8Var.setAnimatedIcon(R.raw.photo_spoiler);
@@ -2904,7 +2904,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         if (!hashMap.isEmpty()) {
             Iterator it = hashMap.entrySet().iterator();
             while (it.hasNext()) {
-                ((ls6) ((Map.Entry) it.next()).getValue()).e();
+                ((ks6) ((Map.Entry) it.next()).getValue()).e();
             }
             hashMap.clear();
             M1.clear();
@@ -2913,13 +2913,13 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         if (!arrayList.isEmpty()) {
             int size = arrayList.size();
             for (int i = 0; i < size; i++) {
-                ls6 ls6Var = (ls6) arrayList.get(i);
-                new File(ls6Var.I).delete();
-                if (ls6Var.h != null) {
-                    new File(ls6Var.h).delete();
+                ks6 ks6Var = (ks6) arrayList.get(i);
+                new File(ks6Var.I).delete();
+                if (ks6Var.h != null) {
+                    new File(ks6Var.h).delete();
                 }
-                if (ls6Var.c != null) {
-                    new File(ls6Var.c).delete();
+                if (ks6Var.c != null) {
+                    new File(ks6Var.c).delete();
                 }
             }
             arrayList.clear();
@@ -2956,13 +2956,13 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             ol.r(runnable);
             this.z0 = null;
         }
-        ol.j3(this.d, ((double) ol.B(xtb.v0(xtb.a7, this.c))) > 0.721d);
+        ol.j3(this.d, ((double) ol.B(wtb.v0(wtb.a7, this.c))) > 0.721d);
         TextView textView = this.B0;
         s62 s62Var = this.K;
         gd gdVar = this.v0;
         s62 s62Var2 = this.Q;
         ImageView[] imageViewArr = this.h0;
-        jad jadVar = this.x0;
+        iad iadVar = this.x0;
         if (z) {
             this.C1 = this.e0.getTranslationY();
             this.p0 = true;
@@ -2973,7 +2973,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             arrayList.add(ObjectAnimator.ofFloat(this, "cameraOpenProgress", 0.0f));
             Property property = View.ALPHA;
             arrayList.add(ObjectAnimator.ofFloat(gdVar, (Property<gd, Float>) property, 0.0f));
-            arrayList.add(ObjectAnimator.ofFloat(jadVar, (Property<jad, Float>) property, 0.0f));
+            arrayList.add(ObjectAnimator.ofFloat(iadVar, (Property<iad, Float>) property, 0.0f));
             arrayList.add(ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f));
             arrayList.add(ObjectAnimator.ofFloat(s62Var, (Property<s62, Float>) property, 0.0f));
             int i2 = 0;
@@ -3002,9 +3002,9 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             setCameraOpenProgress(0.0f);
             gdVar.setAlpha(0.0f);
             gdVar.setVisibility(8);
-            jadVar.setAlpha(0.0f);
-            jadVar.setTag(null);
-            jadVar.setVisibility(8);
+            iadVar.setAlpha(0.0f);
+            iadVar.setTag(null);
+            iadVar.setVisibility(8);
             s62Var.setAlpha(0.0f);
             textView.setAlpha(0.0f);
             s62Var.setVisibility(8);
@@ -3034,7 +3034,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             c72Var3.setImportantForAccessibility(0);
         }
         s62Var2.setImportantForAccessibility(0);
-        if (gc6.e(360928) || (c72Var = this.e0) == null) {
+        if (fc6.e(360928) || (c72Var = this.e0) == null) {
             return;
         }
         c72Var.showTexture(false, z);
@@ -3071,15 +3071,15 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         invalidate();
     }
 
-    public final dd8 s0(int i) {
+    public final cd8 s0(int i) {
         s62 s62Var = this.Q;
         int childCount = s62Var.getChildCount();
         for (int i2 = 0; i2 < childCount; i2++) {
             View childAt = s62Var.getChildAt(i2);
-            if (childAt.getTop() < s62Var.getMeasuredHeight() - this.d.i0() && (childAt instanceof dd8)) {
-                dd8 dd8Var = (dd8) childAt;
-                if (dd8Var.getImageView().getTag() != null && ((Integer) dd8Var.getImageView().getTag()).intValue() == i) {
-                    return dd8Var;
+            if (childAt.getTop() < s62Var.getMeasuredHeight() - this.d.i0() && (childAt instanceof cd8)) {
+                cd8 cd8Var = (cd8) childAt;
+                if (cd8Var.getImageView().getTag() != null && ((Integer) cd8Var.getImageView().getTag()).intValue() == i) {
+                    return cd8Var;
                 }
             }
         }
@@ -3160,10 +3160,10 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         if (!hashMap.isEmpty()) {
             Iterator it = hashMap.entrySet().iterator();
             while (it.hasNext()) {
-                ls6 ls6Var = (ls6) ((Map.Entry) it.next()).getValue();
-                ls6Var.N = j;
-                ls6Var.M = j > 0;
-                ls6Var.R = false;
+                ks6 ks6Var = (ks6) ((Map.Entry) it.next()).getValue();
+                ks6Var.N = j;
+                ks6Var.M = j > 0;
+                ks6Var.R = false;
             }
         }
         P(getSelectedItemsCount());
@@ -3181,11 +3181,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             int childCount = s62Var.getChildCount();
             for (int i = 0; i < childCount; i++) {
                 View childAt = s62Var.getChildAt(i);
-                if (childAt instanceof dd8) {
-                    dd8 dd8Var = (dd8) childAt;
+                if (childAt instanceof cd8) {
+                    cd8 cd8Var = (cd8) childAt;
                     float f3 = 1.0f + f2;
-                    dd8Var.getCheckBox().setScaleX(f3);
-                    dd8Var.getCheckBox().setScaleY(f3);
+                    cd8Var.getCheckBox().setScaleX(f3);
+                    cd8Var.getCheckBox().setScaleY(f3);
                 }
             }
         }
@@ -3205,23 +3205,23 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         invalidate();
     }
 
-    public final ls6 t0(int i) {
+    public final ks6 t0(int i) {
         if (i < 0) {
             return null;
         }
         ArrayList arrayList = K1;
         int size = arrayList.size();
         if (i < size) {
-            return (ls6) arrayList.get(i);
+            return (ks6) arrayList.get(i);
         }
         int i2 = i - size;
-        bw4 bw4Var = this.f1;
-        if (bw4Var == null) {
+        aw4 aw4Var = this.f1;
+        if (aw4Var == null) {
             return null;
         }
-        ew4[] ew4VarArr = bw4Var.e;
-        if (i2 < ew4VarArr.length) {
-            return O1.a(ew4VarArr[i2]);
+        dw4[] dw4VarArr = aw4Var.e;
+        if (i2 < dw4VarArr.length) {
+            return O1.a(dw4VarArr[i2]);
         }
         return null;
     }
@@ -3232,11 +3232,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
         if (!this.p0) {
             if (this.n0 && motionEvent != null) {
                 boolean z = this.S0;
-                jad jadVar = this.x0;
+                iad iadVar = this.x0;
                 if ((!z && motionEvent.getActionMasked() == 0) || motionEvent.getActionMasked() == 5) {
                     Rect rect = this.Q0;
-                    jadVar.getHitRect(rect);
-                    if (jadVar.getTag() == null || !rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
+                    iadVar.getHitRect(rect);
+                    if (iadVar.getTag() == null || !rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
                         if (!this.E0 && !this.U0) {
                             if (motionEvent.getPointerCount() == 2) {
                                 this.M0 = (float) Math.hypot(motionEvent.getX(1) - motionEvent.getX(0), motionEvent.getY(1) - motionEvent.getY(0));
@@ -3276,7 +3276,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                     } else {
                                         f = f2;
                                     }
-                                    jadVar.b(false, f);
+                                    iadVar.b(false, f);
                                     this.d.d.invalidate();
                                     this.e0.setZoom(this.N0);
                                     M0(true);
@@ -3299,7 +3299,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                             } else if (this.U0 && (c72Var = this.e0) != null) {
                                 c72Var.setTranslationY(c72Var.getTranslationY() + f3);
                                 this.R0 = y;
-                                jadVar.setTag(null);
+                                iadVar.setTag(null);
                                 Runnable runnable = this.z0;
                                 if (runnable != null) {
                                     ol.r(runnable);
@@ -3308,7 +3308,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                                 if (gdVar.getTag() == null) {
                                     gdVar.setTag(1);
                                     AnimatorSet animatorSet = new AnimatorSet();
-                                    animatorSet.playTogether(ObjectAnimator.ofFloat(gdVar, (Property<gd, Float>) property, 0.0f), ObjectAnimator.ofFloat(jadVar, (Property<jad, Float>) property, 0.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(imageViewArr[0], (Property<ImageView, Float>) property, 0.0f), ObjectAnimator.ofFloat(imageViewArr[1], (Property<ImageView, Float>) property, 0.0f), ObjectAnimator.ofFloat(s62Var, (Property<s62, Float>) property, 0.0f));
+                                    animatorSet.playTogether(ObjectAnimator.ofFloat(gdVar, (Property<gd, Float>) property, 0.0f), ObjectAnimator.ofFloat(iadVar, (Property<iad, Float>) property, 0.0f), ObjectAnimator.ofFloat(textView, (Property<TextView, Float>) property, 0.0f), ObjectAnimator.ofFloat(imageViewArr[0], (Property<ImageView, Float>) property, 0.0f), ObjectAnimator.ofFloat(imageViewArr[1], (Property<ImageView, Float>) property, 0.0f), ObjectAnimator.ofFloat(s62Var, (Property<s62, Float>) property, 0.0f));
                                     animatorSet.setDuration(220L);
                                     animatorSet.setInterpolator(j63.f);
                                     animatorSet.start();
@@ -3352,8 +3352,8 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
 
     @Override // k22
     public final void v() {
-        es7.e().n(this, es7.o4);
-        ix4.a().c(this.l1);
+        ds7.e().n(this, ds7.o4);
+        hx4.a().c(this.l1);
         ol.r(this.k1);
         this.j1 = null;
     }
@@ -3411,7 +3411,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
     public final int y0() {
         w22 w22Var = this.d;
         org.telegram.ui.ActionBar.e eVar = w22Var.k1;
-        return ((eVar instanceof bw1) && ((bw1) eVar).g4 == 5) ? eVar.getMessagesController().l4.q0.f() - ((bw1) w22Var.k1).M6.size() : ConnectionsManager.DEFAULT_DATACENTER_ID;
+        return ((eVar instanceof bw1) && ((bw1) eVar).g4 == 5) ? eVar.getMessagesController().l4.r0.f() - ((bw1) w22Var.k1).M6.size() : ConnectionsManager.DEFAULT_DATACENTER_ID;
     }
 
     /* JADX WARN: Can't wrap try/catch for region: R(16:22|(1:24)|(1:29)|(6:31|(5:33|(1:35)|36|(1:38)|(1:40))|98|42|(1:97)|46)(1:99)|(1:96)(1:51)|52|53|54|55|(4:57|58|(2:60|61)|63)|64|65|66|67|68|69) */
@@ -3425,7 +3425,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:72:0x015e, code lost:
     
-        ve4.g(r0, true);
+        ue4.g(r0, true);
      */
     /* JADX WARN: Unsupported multi-entry loop pattern (BACK_EDGE: B:91:0x0127 -> B:62:0x012b). Please report as a decompilation issue!!! */
     /*
@@ -3466,10 +3466,10 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     int i5 = i2;
                     int i6 = N1;
                     N1 = i6 - 1;
-                    ls6 ls6Var = new ls6(i6, str, ((Integer) O0.first).intValue(), false, i5, i3);
-                    ls6Var.m(O0);
-                    ls6Var.L = true;
-                    C0(ls6Var, false, true);
+                    ks6 ks6Var = new ks6(i6, str, ((Integer) O0.first).intValue(), false, i5, i3);
+                    ks6Var.m(O0);
+                    ks6Var.L = true;
+                    C0(ks6Var, false, true);
                     return;
                 }
             } catch (Exception unused2) {
@@ -3478,15 +3478,15 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             int i52 = i2;
             int i62 = N1;
             N1 = i62 - 1;
-            ls6 ls6Var2 = new ls6(i62, str, ((Integer) O0.first).intValue(), false, i52, i3);
-            ls6Var2.m(O0);
-            ls6Var2.L = true;
-            C0(ls6Var2, false, true);
+            ks6 ks6Var2 = new ks6(i62, str, ((Integer) O0.first).intValue(), false, i52, i3);
+            ks6Var2.m(O0);
+            ks6Var2.L = true;
+            C0(ks6Var2, false, true);
             return;
         }
         if (i == 2) {
             if (d21.a) {
-                ve4.b("pic path " + str);
+                ue4.b("pic path " + str);
             }
             if (intent != null && str != null && cq1.t(str)) {
                 intent = null;
@@ -3495,11 +3495,11 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                 Uri data = intent.getData();
                 if (data != null) {
                     if (d21.a) {
-                        ve4.b("video record uri " + data.toString());
+                        ue4.b("video record uri " + data.toString());
                     }
                     str2 = ol.T0(data);
                     if (d21.a) {
-                        ve4.b("resolved path = " + str2);
+                        ue4.b("resolved path = " + str2);
                     }
                     if (str2 != null) {
                     }
@@ -3525,7 +3525,7 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     th = th2;
                 }
             } catch (Exception e2) {
-                ve4.g(e2, true);
+                ue4.g(e2, true);
             }
             try {
                 mediaMetadataRetriever.setDataSource(str4);
@@ -3534,20 +3534,20 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
             } catch (Exception e3) {
                 e = e3;
                 mediaMetadataRetriever2 = mediaMetadataRetriever;
-                ve4.g(e, true);
+                ue4.g(e, true);
                 if (mediaMetadataRetriever2 != null) {
                     mediaMetadataRetriever2.release();
                 }
-                Bitmap q = dda.q(1, str4);
-                File file = new File(qe4.A(4), "-2147483648_" + mka.p() + ".jpg");
+                Bitmap q = cda.q(1, str4);
+                File file = new File(pe4.A(4), "-2147483648_" + lka.p() + ".jpg");
                 q.compress(Bitmap.CompressFormat.JPEG, 55, new FileOutputStream(file));
-                mka.x();
+                lka.x();
                 int i7 = N1;
                 N1 = i7 - 1;
-                ls6 ls6Var3 = new ls6(i7, str4, 0, true, q.getWidth(), q.getHeight());
-                ls6Var3.E = (int) r13;
-                ls6Var3.c = file.getAbsolutePath();
-                C0(ls6Var3, false, true);
+                ks6 ks6Var3 = new ks6(i7, str4, 0, true, q.getWidth(), q.getHeight());
+                ks6Var3.E = (int) r13;
+                ks6Var3.c = file.getAbsolutePath();
+                C0(ks6Var3, false, true);
             } catch (Throwable th3) {
                 th = th3;
                 mediaMetadataRetriever2 = mediaMetadataRetriever;
@@ -3558,20 +3558,20 @@ public class ChatAttachAlertPhotoLayout extends k22 implements as7 {
                     mediaMetadataRetriever2.release();
                     throw th;
                 } catch (Exception e4) {
-                    ve4.g(e4, true);
+                    ue4.g(e4, true);
                     throw th;
                 }
             }
-            Bitmap q2 = dda.q(1, str4);
-            File file2 = new File(qe4.A(4), "-2147483648_" + mka.p() + ".jpg");
+            Bitmap q2 = cda.q(1, str4);
+            File file2 = new File(pe4.A(4), "-2147483648_" + lka.p() + ".jpg");
             q2.compress(Bitmap.CompressFormat.JPEG, 55, new FileOutputStream(file2));
-            mka.x();
+            lka.x();
             int i72 = N1;
             N1 = i72 - 1;
-            ls6 ls6Var32 = new ls6(i72, str4, 0, true, q2.getWidth(), q2.getHeight());
-            ls6Var32.E = (int) r13;
-            ls6Var32.c = file2.getAbsolutePath();
-            C0(ls6Var32, false, true);
+            ks6 ks6Var32 = new ks6(i72, str4, 0, true, q2.getWidth(), q2.getHeight());
+            ks6Var32.E = (int) r13;
+            ks6Var32.c = file2.getAbsolutePath();
+            C0(ks6Var32, false, true);
         }
     }
 }

@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class j84 implements zb6, kv2 {
+public final /* synthetic */ class j84 implements yb6, kv2 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ float b;
 
@@ -15,19 +15,19 @@ public final /* synthetic */ class j84 implements zb6, kv2 {
     public final void accept(Object obj) {
         byte b = this.a;
         float f = this.b;
-        ul8 ul8Var = (ul8) obj;
+        tl8 tl8Var = (tl8) obj;
         switch (b) {
             case 1:
-                ul8Var.e(f);
+                tl8Var.e(f);
                 break;
             default:
-                ul8Var.R(f);
+                tl8Var.R(f);
                 break;
         }
     }
 
-    @Override // zb6
+    @Override // yb6
     public final void invoke(Object obj) {
-        ((hl8) obj).q(this.b);
+        ((gl8) obj).q(this.b);
     }
 }

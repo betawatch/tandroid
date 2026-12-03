@@ -4,7 +4,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.AnimatorSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class hy0 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -25,7 +25,7 @@ public final class hy0 extends AnimatorListenerAdapter {
                 if (animatorSet != null && animatorSet.equals(animator)) {
                     iy0Var.h = null;
                 }
-                es7.e().k(100, 512);
+                ds7.e().k(100, 512);
                 break;
             case 1:
                 iy0Var.E = 0.0f;

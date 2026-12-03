@@ -7,7 +7,7 @@ import android.widget.FrameLayout;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class lx0 extends q32 {
     public final /* synthetic */ byte d0;
@@ -62,7 +62,7 @@ public final class lx0 extends q32 {
                         if (qx0Var != null && qx0Var.getTotalHeight() > 0) {
                             size -= qx0Var.getTotalHeight();
                         }
-                        super.onMeasure(i, op8.E(24.0f, size, TLObject.FLAG_30));
+                        super.onMeasure(i, np8.E(24.0f, size, TLObject.FLAG_30));
                         break;
                     }
                 }
@@ -86,7 +86,7 @@ public final class lx0 extends q32 {
                 if (qx0Var != null) {
                     size -= qx0Var.getTotalHeight();
                 }
-                super.onMeasure(i, op8.E(24.0f, size, TLObject.FLAG_30));
+                super.onMeasure(i, np8.E(24.0f, size, TLObject.FLAG_30));
             default:
                 r32 r32Var = (r32) obj;
                 super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(((View.MeasureSpec.getSize(i2) - r32Var.d.N0()) - ol.M(84.0f)) + r32Var.b0, TLObject.FLAG_30));

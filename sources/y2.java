@@ -3,7 +3,7 @@
 import java.util.List;
 import java.util.RandomAccess;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class y2 extends z2 implements RandomAccess {
     public final z2 a;
@@ -13,7 +13,7 @@ public final class y2 extends z2 implements RandomAccess {
     public y2(z2 z2Var, int i, int i2) {
         this.a = z2Var;
         this.b = i;
-        swd.a(i, i2, z2Var.h());
+        rwd.a(i, i2, z2Var.h());
         this.c = i2 - i;
     }
 
@@ -34,7 +34,7 @@ public final class y2 extends z2 implements RandomAccess {
 
     @Override // z2, java.util.List
     public final List subList(int i, int i2) {
-        swd.a(i, i2, this.c);
+        rwd.a(i, i2, this.c);
         int i3 = this.b;
         return new y2(this.a, i + i3, i3 + i2);
     }

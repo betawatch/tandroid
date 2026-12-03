@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class mz2 extends d2 implements hz2 {
     public static final lz2 b = new lz2(gl2.b, new kz2((byte) 0));
@@ -14,12 +14,12 @@ public abstract class mz2 extends d2 implements hz2 {
     }
 
     public boolean d(jz2 jz2Var) {
-        return !(this instanceof qec);
+        return !(this instanceof pec);
     }
 
     public mz2 e(int i) {
-        gze.a(i);
-        return new k86(this, i);
+        fze.a(i);
+        return new j86(this, i);
     }
 
     @Override // d2, jz2

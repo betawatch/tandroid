@@ -3,14 +3,14 @@
 import android.content.Context;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class y12 extends c02 {
     public final /* synthetic */ w22 z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y12(w22 w22Var, stb stbVar, Context context) {
-        super(R.drawable.send_plane_24, stbVar, context, false);
+    public y12(w22 w22Var, rtb rtbVar, Context context) {
+        super(R.drawable.send_plane_24, rtbVar, context, false);
         this.z0 = w22Var;
     }
 
@@ -26,6 +26,6 @@ public final class y12 extends c02 {
 
     @Override // c02
     public final int getFillColor() {
-        return xtb.v0(xtb.S5, this.z0.a);
+        return wtb.v0(wtb.S5, this.z0.a);
     }
 }

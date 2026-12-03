@@ -5,29 +5,29 @@ import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ir3 extends View {
     public boolean a;
     public final Paint b;
-    public final stb c;
+    public final rtb c;
 
-    public ir3(Context context, stb stbVar) {
+    public ir3(Context context, rtb rtbVar) {
         super(context);
         this.b = new Paint();
-        this.c = stbVar;
+        this.c = rtbVar;
         setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
     }
 
     @Override // android.view.View
     public final void onDraw(Canvas canvas) {
         boolean z = this.a;
-        stb stbVar = this.c;
+        rtb rtbVar = this.c;
         Paint paint = this.b;
         if (z) {
-            paint.setColor(lo2.f(0.2f, -16777216, xtb.v0(xtb.lh, stbVar)));
+            paint.setColor(lo2.f(0.2f, -16777216, wtb.v0(wtb.lh, rtbVar)));
         } else {
-            paint.setColor(xtb.v0(xtb.d7, stbVar));
+            paint.setColor(wtb.v0(wtb.d7, rtbVar));
         }
         canvas.drawLine(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getPaddingTop(), paint);
     }

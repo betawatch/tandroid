@@ -1,20 +1,19 @@
 // default package
 
-import com.google.android.gms.common.api.Status;
-import com.google.android.gms.common.api.internal.BasePendingResult;
+import com.google.android.gms.common.api.Scope;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class vdd extends BasePendingResult {
-    public final Status o;
+public abstract class vdd {
+    public static final lv5 a;
+    public static final mo b;
 
-    public vdd(Status status) {
-        super(null);
-        this.o = status;
-    }
-
-    @Override // com.google.android.gms.common.api.internal.BasePendingResult
-    public final tj9 d(Status status) {
-        return this.o;
+    static {
+        ko koVar = new ko();
+        lv5 lv5Var = new lv5((byte) 2);
+        a = lv5Var;
+        new Scope(1, "profile");
+        new Scope(1, "email");
+        b = new mo("SignIn.API", lv5Var, koVar);
     }
 }

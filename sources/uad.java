@@ -1,80 +1,51 @@
 // default package
 
-import java.util.ListIterator;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class uad extends vfc implements ListIterator {
-    public final int b;
-    public int c;
-    public final wad d;
+public final class uad extends vad {
+    public final transient int r;
+    public final transient int s;
+    public final /* synthetic */ vad w;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public uad(wad wadVar, int i) {
-        super((byte) 1);
-        int size = wadVar.size();
-        if (i < 0 || i > size) {
-            xt3.g(haf.c(i, size, "index"));
-            throw null;
-        }
-        this.b = size;
-        this.c = i;
-        this.d = wadVar;
+    public uad(vad vadVar, int i, int i2) {
+        super((byte) 0);
+        this.w = vadVar;
+        this.r = i;
+        this.s = i2;
     }
 
-    public final Object a(int i) {
-        return this.d.get(i);
+    @Override // java.util.List
+    public final Object get(int i) {
+        gaf.a(i, this.s);
+        return this.w.get(i + this.r);
     }
 
-    @Override // java.util.ListIterator
-    public final void add(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // sad
+    public final int i() {
+        return this.w.j() + this.r + this.s;
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final boolean hasNext() {
-        return this.c < this.b;
+    @Override // sad
+    public final int j() {
+        return this.w.j() + this.r;
     }
 
-    @Override // java.util.ListIterator
-    public final boolean hasPrevious() {
-        return this.c > 0;
+    @Override // sad
+    public final Object[] k() {
+        return this.w.k();
     }
 
-    @Override // java.util.Iterator, java.util.ListIterator
-    public final Object next() {
-        if (!hasNext()) {
-            v95.m();
-            return null;
-        }
-        int i = this.c;
-        this.c = i + 1;
-        return a(i);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
     }
 
-    @Override // java.util.ListIterator
-    public final int nextIndex() {
-        return this.c;
-    }
-
-    @Override // java.util.ListIterator
-    public final Object previous() {
-        if (!hasPrevious()) {
-            v95.m();
-            return null;
-        }
-        int i = this.c - 1;
-        this.c = i;
-        return a(i);
-    }
-
-    @Override // java.util.ListIterator
-    public final int previousIndex() {
-        return this.c - 1;
-    }
-
-    @Override // java.util.ListIterator
-    public final void set(Object obj) {
-        throw new UnsupportedOperationException();
+    @Override // vad, java.util.List
+    /* renamed from: y, reason: merged with bridge method [inline-methods] */
+    public final vad subList(int i, int i2) {
+        gaf.b(i, i2, this.s);
+        int i3 = this.r;
+        return this.w.subList(i + i3, i2 + i3);
     }
 }

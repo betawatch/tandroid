@@ -28,7 +28,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class pg1 implements fd2 {
     public final /* synthetic */ ug1 a;
@@ -54,27 +54,27 @@ public final class pg1 implements fd2 {
 
     @Override // fd2
     public final void H(ld2 ld2Var, int i, float f, float f2, boolean z) {
-        t87 t87Var = ld2Var.getMessageObject().C;
-        long B0 = t87.B0(t87Var.k);
+        s87 s87Var = ld2Var.getMessageObject().C;
+        long B0 = s87.B0(s87Var.k);
         xg1 xg1Var = this.a.n;
         if (B0 == (-xg1Var.f.id)) {
             for (int i2 = 0; i2 < xg1Var.q0.size(); i2++) {
-                t87 t87Var2 = (t87) xg1Var.q0.get(i2);
-                if (t87Var2 != null && t87Var2.U != 1 && t87Var2.L1() == t87Var.L1()) {
-                    xg1Var.c1(t87Var2);
+                s87 s87Var2 = (s87) xg1Var.q0.get(i2);
+                if (s87Var2 != null && s87Var2.U != 1 && s87Var2.L1() == s87Var.L1()) {
+                    xg1Var.c1(s87Var2);
                     return;
                 }
             }
         }
         Bundle bundle = new Bundle();
         bundle.putLong("chat_id", xg1Var.f.id);
-        bundle.putInt("message_id", t87Var.L1());
+        bundle.putInt("message_id", s87Var.L1());
         xg1Var.presentFragment(new bw1(bundle));
     }
 
     @Override // fd2
     public final void I0(ld2 ld2Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto) {
-        t87 messageObject = ld2Var.getMessageObject();
+        s87 messageObject = ld2Var.getMessageObject();
         xg1 xg1Var = this.a.n;
         if (xg1Var.r0.contains(Long.valueOf(messageObject.T))) {
             xg1Var.r0.remove(Long.valueOf(messageObject.T));
@@ -87,7 +87,7 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final ij8 J1() {
+    public final hj8 J1() {
         return null;
     }
 
@@ -106,42 +106,42 @@ public final class pg1 implements fd2 {
         int i5;
         xg1 xg1Var = this.a.n;
         if (characterStyle != null) {
-            t87 messageObject = ld2Var.getMessageObject();
-            if (characterStyle instanceof fec) {
-                ((fec) characterStyle).a();
+            s87 messageObject = ld2Var.getMessageObject();
+            if (characterStyle instanceof eec) {
+                ((eec) characterStyle).a();
                 if (ol.D3()) {
-                    Toast.makeText(xg1Var.getParentActivity(), pf6.M0(2131743833, null), 0).show();
+                    Toast.makeText(xg1Var.getParentActivity(), of6.M0(2131743833, null), 0).show();
                     return;
                 }
                 return;
             }
-            if (characterStyle instanceof jec) {
-                Long A = Utilities.A(((jec) characterStyle).getURL());
+            if (characterStyle instanceof iec) {
+                Long A = Utilities.A(((iec) characterStyle).getURL());
                 long longValue = A.longValue();
                 if (longValue > 0) {
                     i4 = ((e) xg1Var).currentAccount;
-                    TLRPC.User X1 = zg7.s1(i4).X1(A);
+                    TLRPC.User X1 = yg7.s1(i4).X1(A);
                     if (X1 != null) {
                         i5 = ((e) xg1Var).currentAccount;
-                        zg7.s1(i5).H3(X1, null, xg1Var, 0);
+                        yg7.s1(i5).H3(X1, null, xg1Var, 0);
                         return;
                     }
                     return;
                 }
                 i2 = ((e) xg1Var).currentAccount;
-                TLRPC.Chat M0 = zg7.s1(i2).M0(Long.valueOf(-longValue));
+                TLRPC.Chat M0 = yg7.s1(i2).M0(Long.valueOf(-longValue));
                 if (M0 != null) {
                     i3 = ((e) xg1Var).currentAccount;
-                    zg7.s1(i3).H3(null, M0, xg1Var, 0);
+                    yg7.s1(i3).H3(null, M0, xg1Var, 0);
                     return;
                 }
                 return;
             }
-            if (characterStyle instanceof gec) {
-                String url = ((gec) characterStyle).getURL();
+            if (characterStyle instanceof fec) {
+                String url = ((fec) characterStyle).getURL();
                 if (url.startsWith("@")) {
                     i = ((e) xg1Var).currentAccount;
-                    zg7.s1(i).G3(url.substring(1), xg1Var, 0, null);
+                    yg7.s1(i).G3(url.substring(1), xg1Var, 0, null);
                     return;
                 } else {
                     if (url.startsWith("#")) {
@@ -155,29 +155,29 @@ public final class pg1 implements fd2 {
             }
             String url2 = ((URLSpan) characterStyle).getURL();
             if (z) {
-                ky0 i6 = op8.i(xg1Var.getParentActivity(), false, 1, null);
+                ky0 i6 = np8.i(xg1Var.getParentActivity(), false, 1, null);
                 i6.O = url2;
                 i6.P = false;
-                CharSequence[] charSequenceArr = {pf6.M0(2131747531, null), pf6.M0(2131751724, null)};
+                CharSequence[] charSequenceArr = {of6.M0(2131747531, null), of6.M0(2131751724, null)};
                 vh vhVar = new vh((Object) this, (Object) url2, (byte) 2);
                 i6.L = charSequenceArr;
                 i6.K = vhVar;
                 xg1Var.showDialog(i6);
                 return;
             }
-            if (characterStyle instanceof iec) {
-                String url3 = ((iec) characterStyle).getURL();
+            if (characterStyle instanceof hec) {
+                String url3 = ((hec) characterStyle).getURL();
                 if (k11.h(url3)) {
                     k11.q(xg1Var.getParentActivity(), url3, true);
                     return;
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(xg1Var.getParentActivity());
-                String M02 = pf6.M0(2131747493, null);
+                String M02 = of6.M0(2131747493, null);
                 pd pdVar = alertDialog$Builder.a;
                 pdVar.S = M02;
-                pdVar.U = pf6.a0(null, null, 2131747496, url3);
-                alertDialog$Builder.j(pf6.M0(2131747531, null), new f11((Object) xg1Var, (Object) url3, (byte) 6));
-                alertDialog$Builder.g(pf6.M0(2131752562, null), null);
+                pdVar.U = of6.a0(null, null, 2131747496, url3);
+                alertDialog$Builder.j(of6.M0(2131747531, null), new f11((Object) xg1Var, (Object) url3, (byte) 6));
+                alertDialog$Builder.g(of6.M0(2131752562, null), null);
                 xg1Var.showDialog(pdVar);
                 return;
             }
@@ -229,7 +229,7 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final boolean R1(t87 t87Var) {
+    public final boolean R1(s87 s87Var) {
         return true;
     }
 
@@ -251,7 +251,7 @@ public final class pg1 implements fd2 {
             bundle.putInt("message_id", i);
         }
         i2 = ((e) xg1Var).currentAccount;
-        if (zg7.s1(i2).C(bundle, xg1Var, null, null)) {
+        if (yg7.s1(i2).C(bundle, xg1Var, null, null)) {
             xg1Var.presentFragment(new bw1(bundle), true);
         }
     }
@@ -265,7 +265,7 @@ public final class pg1 implements fd2 {
         if (user != null) {
             long j = user.id;
             i = ((e) xg1Var).currentAccount;
-            if (j != ygc.h(i).e()) {
+            if (j != xgc.h(i).e()) {
                 bd0[] bd0VarArr = {bd0.d, bd0.h};
                 TLRPC.UserFull Y1 = xg1Var.getMessagesController().Y1(user.id);
                 if (Y1 != null) {
@@ -274,8 +274,8 @@ public final class pg1 implements fd2 {
                     i2 = ((e) xg1Var).classGuid;
                     b = vc0.b(user, i2, bd0VarArr);
                 }
-                if (qk4.i(b)) {
-                    qk4.t().J((ViewGroup) xg1Var.fragmentView, xg1Var.getResourceProvider(), b, new f11(this, ld2Var, user));
+                if (pk4.i(b)) {
+                    pk4.t().J((ViewGroup) xg1Var.fragmentView, xg1Var.getResourceProvider(), b, new f11(this, ld2Var, user));
                     return true;
                 }
             }
@@ -289,7 +289,7 @@ public final class pg1 implements fd2 {
         if (user != null) {
             long j = user.id;
             i = ((e) this.a.n).currentAccount;
-            if (j != ygc.h(i).e()) {
+            if (j != xgc.h(i).e()) {
                 a(user);
             }
         }
@@ -312,7 +312,7 @@ public final class pg1 implements fd2 {
         if (xg1Var.getParentActivity() == null) {
             return;
         }
-        xg1Var.showDialog(zja.B0(ug1Var.c, ld2Var.getMessageObject(), null, ne2.T(xg1Var.f) && !xg1Var.f.megagroup, null));
+        xg1Var.showDialog(yja.B0(ug1Var.c, ld2Var.getMessageObject(), null, ne2.T(xg1Var.f) && !xg1Var.f.megagroup, null));
     }
 
     public final void a(TLRPC.User user) {
@@ -373,19 +373,19 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final /* synthetic */ boolean j1(t87 t87Var) {
-        return cq1.a(t87Var);
+    public final /* synthetic */ boolean j1(s87 s87Var) {
+        return cq1.a(s87Var);
     }
 
     @Override // fd2
-    public final boolean j2(ld2 ld2Var, t87 t87Var) {
-        if (t87.Q4(t87Var.k) || t87Var.g4()) {
-            boolean U = MediaController.y().U(t87Var);
+    public final boolean j2(ld2 ld2Var, s87 s87Var) {
+        if (s87.Q4(s87Var.k) || s87Var.g4()) {
+            boolean U = MediaController.y().U(s87Var);
             MediaController.y().t0(null, false);
             return U;
         }
-        if (t87Var.I3()) {
-            return MediaController.y().p0(this.a.n.q0, t87Var, 0L, true, null, 0L);
+        if (s87Var.I3()) {
+            return MediaController.y().p0(this.a.n.q0, s87Var, 0L, true, null, 0L);
         }
         return false;
     }
@@ -401,7 +401,7 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final asb l2() {
+    public final zrb l2() {
         return null;
     }
 
@@ -422,13 +422,13 @@ public final class pg1 implements fd2 {
         int i;
         File file;
         xg1 xg1Var = this.a.n;
-        t87 messageObject = ld2Var.getMessageObject();
-        if (t87.j1(messageObject.k) != null) {
-            xg1Var.showDialog(new nab(xg1Var.getParentActivity(), xg1Var, t87.j1(messageObject.k), null, null, null));
+        s87 messageObject = ld2Var.getMessageObject();
+        if (s87.j1(messageObject.k) != null) {
+            xg1Var.showDialog(new mab(xg1Var.getParentActivity(), xg1Var, s87.j1(messageObject.k), null, null, null));
             return;
         }
         File file2 = null;
-        if (t87.K4(messageObject.k) || (i = messageObject.D) == 1 || ((i == 0 && !messageObject.Z4()) || t87.t3(messageObject.k))) {
+        if (s87.K4(messageObject.k) || (i = messageObject.D) == 1 || ((i == 0 && !messageObject.Z4()) || s87.t3(messageObject.k))) {
             PhotoViewer.r0().T1(null, xg1Var, null);
             PhotoViewer.r0().l1(messageObject, null, 0L, 0L, 0L, xg1Var.D0);
             return;
@@ -441,10 +441,10 @@ public final class pg1 implements fd2 {
                     file2 = new File(messageObject.k.attachPath);
                 }
                 if (file2 == null || !file2.exists()) {
-                    qe4 fileLoader = xg1Var.getFileLoader();
+                    pe4 fileLoader = xg1Var.getFileLoader();
                     TLRPC.Message message = messageObject.k;
                     fileLoader.getClass();
-                    file2 = qe4.O(message, false, true);
+                    file2 = pe4.O(message, false, true);
                 }
                 Intent intent = new Intent("android.intent.action.VIEW");
                 if (Build.VERSION.SDK_INT >= 24) {
@@ -465,9 +465,9 @@ public final class pg1 implements fd2 {
         }
         if (i2 == 4) {
             if (ol.I1(xg1Var)) {
-                vg6 vg6Var = new vg6(0);
-                vg6Var.G0(messageObject);
-                xg1Var.presentFragment(vg6Var);
+                ug6 ug6Var = new ug6(0);
+                ug6Var.G0(messageObject);
+                xg1Var.presentFragment(ug6Var);
                 return;
             }
             return;
@@ -480,10 +480,10 @@ public final class pg1 implements fd2 {
                 }
                 file = null;
                 if (file == null) {
-                    qe4 fileLoader2 = xg1Var.getFileLoader();
+                    pe4 fileLoader2 = xg1Var.getFileLoader();
                     TLRPC.Message message2 = messageObject.k;
                     fileLoader2.getClass();
-                    File O = qe4.O(message2, false, true);
+                    File O = pe4.O(message2, false, true);
                     if (O.exists()) {
                         file = O;
                     }
@@ -492,9 +492,9 @@ public final class pg1 implements fd2 {
                 if (lsVar != null) {
                     if (lsVar.M0() < xg1Var.y.A() - 1) {
                         xg1Var.i0 = xg1Var.y.K0();
-                        wb9 wb9Var = (wb9) xg1Var.w.L(xg1Var.i0);
-                        if (wb9Var != null) {
-                            xg1Var.j0 = wb9Var.a.getTop();
+                        vb9 vb9Var = (vb9) xg1Var.w.L(xg1Var.i0);
+                        if (vb9Var != null) {
+                            xg1Var.j0 = vb9Var.a.getTop();
                         } else {
                             xg1Var.i0 = -1;
                         }
@@ -502,9 +502,9 @@ public final class pg1 implements fd2 {
                         xg1Var.i0 = -1;
                     }
                 }
-                wtb u = xtb.u(file, messageObject.I0(), null, true);
+                vtb u = wtb.u(file, messageObject.I0(), null, true);
                 if (u != null) {
-                    xg1Var.presentFragment(new nwb(u));
+                    xg1Var.presentFragment(new mwb(u));
                     return;
                 }
                 xg1Var.i0 = -1;
@@ -523,17 +523,17 @@ public final class pg1 implements fd2 {
         TLRPC.WebPage webPage;
         int i2;
         xg1 xg1Var = this.a.n;
-        t87 messageObject = ld2Var.getMessageObject();
+        s87 messageObject = ld2Var.getMessageObject();
         TLRPC.TL_channelAdminLogEvent tL_channelAdminLogEvent = messageObject.L1;
         if (tL_channelAdminLogEvent != null && (tL_channelAdminLogEvent.action instanceof TLRPC.TL_channelAdminLogEventActionEditMessage)) {
             Bundle bundle = new Bundle();
-            bundle.putLong("chat_id", -t87.B0(messageObject.k));
+            bundle.putLong("chat_id", -s87.B0(messageObject.k));
             bundle.putInt("message_id", messageObject.L1());
             bw1 bw1Var = new bw1(bundle);
             if (ne2.c0(xg1Var.f)) {
-                long B0 = t87.B0(messageObject.k);
+                long B0 = s87.B0(messageObject.k);
                 i2 = ((e) xg1Var).currentAccount;
-                kr4.a(bw1Var, oj7.a(B0, t87.b2(i2, messageObject.k, true, false)));
+                jr4.a(bw1Var, nj7.a(B0, s87.b2(i2, messageObject.k, true, false)));
             }
             xg1Var.presentFragment(bw1Var);
             return;
@@ -570,9 +570,9 @@ public final class pg1 implements fd2 {
             BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file));
             bufferedWriter.write(str);
             bufferedWriter.close();
-            xg1Var.showDialog(new rc8(xg1Var, null, X1, null, file, null, str2, str3, null));
+            xg1Var.showDialog(new qc8(xg1Var, null, X1, null, file, null, str2, str3, null));
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
@@ -582,9 +582,9 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final void t1(t87 t87Var, String str, String str2, String str3, String str4, int i, int i2) {
+    public final void t1(s87 s87Var, String str, String str2, String str3, String str4, int i, int i2) {
         xg1 xg1Var = this.a.n;
-        lx3.D0(xg1Var, t87Var, xg1Var.D0, str2, str3, str4, str, i, i2, -1, false);
+        lx3.D0(xg1Var, s87Var, xg1Var.D0, str2, str3, str4, str, i, i2, -1, false);
     }
 
     @Override // fd2
@@ -664,7 +664,7 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final void T(t87 t87Var) {
+    public final void T(s87 s87Var) {
     }
 
     @Override // fd2
@@ -684,7 +684,7 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final void d0(t87 t87Var) {
+    public final void d0(s87 s87Var) {
     }
 
     @Override // fd2
@@ -720,7 +720,7 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final void n1(q87 q87Var) {
+    public final void n1(p87 p87Var) {
     }
 
     @Override // fd2
@@ -748,7 +748,7 @@ public final class pg1 implements fd2 {
     }
 
     @Override // fd2
-    public final void M1(ld2 ld2Var, r88 r88Var) {
+    public final void M1(ld2 ld2Var, q88 q88Var) {
     }
 
     @Override // fd2

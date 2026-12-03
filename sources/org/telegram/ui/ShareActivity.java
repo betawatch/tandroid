@@ -13,11 +13,11 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class ShareActivity extends Activity {
     public static final /* synthetic */ int b = 0;
-    public zja a;
+    public yja a;
 
     @Override // android.app.Activity
     public final void onCreate(Bundle bundle) {
@@ -56,16 +56,16 @@ public class ShareActivity extends Activity {
         TLdeserialize.readAttachPath(serializedData, 0L);
         serializedData.cleanup();
         String string2 = sharedPreferences.getString(queryParameter + "_link", null);
-        t87 t87Var = new t87(ygc.t0, TLdeserialize, false, true);
-        t87Var.k.with_my_score = true;
+        s87 s87Var = new s87(xgc.t0, TLdeserialize, false, true);
+        s87Var.k.with_my_score = true;
         try {
-            zja B0 = zja.B0(this, t87Var, null, false, string2);
+            yja B0 = yja.B0(this, s87Var, null, false, string2);
             this.a = B0;
             B0.setCanceledOnTouchOutside(true);
-            this.a.setOnDismissListener(new jf8(this, (byte) 8));
+            this.a.setOnDismissListener(new if8(this, (byte) 8));
             this.a.show();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
             finish();
         }
     }
@@ -74,14 +74,14 @@ public class ShareActivity extends Activity {
     public final void onPause() {
         super.onPause();
         try {
-            zja zjaVar = this.a;
-            if (zjaVar == null || !zjaVar.isShowing()) {
+            yja yjaVar = this.a;
+            if (yjaVar == null || !yjaVar.isShowing()) {
                 return;
             }
             this.a.dismiss();
             this.a = null;
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 }

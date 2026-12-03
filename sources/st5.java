@@ -1,31 +1,29 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class st5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ vt5 b;
+    public final /* synthetic */ ut5 b;
+    public final /* synthetic */ i68 c;
 
-    public /* synthetic */ st5(vt5 vt5Var, byte b) {
+    public /* synthetic */ st5(ut5 ut5Var, i68 i68Var, byte b) {
         this.a = b;
-        this.b = vt5Var;
+        this.b = ut5Var;
+        this.c = i68Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        vt5 vt5Var = this.b;
+        i68 i68Var = this.c;
+        ut5 ut5Var = this.b;
         switch (b) {
             case 0:
-                t11 t11Var = vt5Var.A;
-                if (t11Var != null) {
-                    vt5Var.a.g(t11Var);
-                    vt5Var.A = null;
-                    break;
-                }
+                ol.d3(new st5(ut5Var, i68Var, (byte) 1));
                 break;
             default:
-                vt5Var.a(null, true, null);
+                ut5Var.i = i68Var.a;
                 break;
         }
     }

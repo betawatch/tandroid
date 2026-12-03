@@ -1,70 +1,47 @@
 // default package
 
-import android.util.Pair;
+import com.google.android.gms.tasks.CancellationTokenSource;
+import com.google.android.gms.tasks.Task;
+import com.google.android.gms.tasks.Tasks;
+import java.io.Closeable;
+import java.util.concurrent.Executor;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class tk7 implements p4a {
-    public final long[] a;
-    public final long[] b;
-    public final long c;
+public abstract class tk7 implements Closeable, d76 {
+    public static final w23 e = new w23("MobileVisionBase", "", (byte) 1);
+    public final AtomicBoolean a = new AtomicBoolean(false);
+    public final qm6 b;
+    public final CancellationTokenSource c;
+    public final Executor d;
 
-    public tk7(long j, long[] jArr, long[] jArr2) {
-        this.a = jArr;
-        this.b = jArr2;
-        this.c = j == -9223372036854775807L ? hic.T(jArr2[jArr2.length - 1]) : j;
+    public tk7(qm6 qm6Var, Executor executor) {
+        this.b = qm6Var;
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        this.c = cancellationTokenSource;
+        this.d = executor;
+        ((AtomicInteger) qm6Var.b).incrementAndGet();
+        qm6Var.a(executor, xmd.a, cancellationTokenSource.getToken()).addOnFailureListener(qdf.f);
     }
 
-    public static Pair i(long j, long[] jArr, long[] jArr2) {
-        int f = hic.f(jArr, j, true);
-        long j2 = jArr[f];
-        long j3 = jArr2[f];
-        int i = f + 1;
-        if (i == jArr.length) {
-            return Pair.create(Long.valueOf(j2), Long.valueOf(j3));
+    public final synchronized Task c(cu5 cu5Var) {
+        if (this.a.get()) {
+            return Tasks.forException(new pk7("This detector is already closed!", 14));
         }
-        return Pair.create(Long.valueOf(j), Long.valueOf(((long) ((jArr[i] == j2 ? 0.0d : (j - j2) / (r6 - j2)) * (jArr2[i] - j3))) + j3));
+        if (cu5Var.b < 32 || cu5Var.c < 32) {
+            return Tasks.forException(new pk7("InputImage width and height should be at least 32!", 3));
+        }
+        return this.b.a(this.d, new aqa(this, cu5Var), this.c.getToken());
     }
 
-    @Override // p4a
-    public final long a() {
-        return -1L;
-    }
-
-    @Override // p4a
-    public final long b() {
-        return 0L;
-    }
-
-    @Override // k4a
-    public final boolean c() {
-        return true;
-    }
-
-    @Override // k4a
-    public final boolean d() {
-        return false;
-    }
-
-    @Override // k4a
-    public final j4a e(long j) {
-        Pair i = i(hic.i0(hic.j(j, 0L, this.c)), this.b, this.a);
-        m4a m4aVar = new m4a(hic.T(((Long) i.first).longValue()), ((Long) i.second).longValue());
-        return new j4a(m4aVar, m4aVar);
-    }
-
-    @Override // p4a
-    public final long f(long j) {
-        return hic.T(((Long) i(j, this.a, this.b).second).longValue());
-    }
-
-    @Override // p4a
-    public final int g() {
-        return -2147483647;
-    }
-
-    @Override // k4a
-    public final long h() {
-        return this.c;
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    @bx7(u66.ON_DESTROY)
+    public synchronized void close() {
+        if (!this.a.getAndSet(true)) {
+            this.c.cancel();
+            this.b.g(this.d);
+        }
     }
 }

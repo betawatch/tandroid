@@ -1,42 +1,82 @@
 // default package
 
-import android.os.Looper;
-import java.lang.ref.WeakReference;
-import java.util.concurrent.locks.ReentrantLock;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.util.Log;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ncd implements dh0 {
-    public final WeakReference a;
-    public final mo b;
-    public final boolean c;
+public final class ncd extends ycd {
+    public final /* synthetic */ byte b = 0;
+    public final /* synthetic */ Object c;
+    public final /* synthetic */ Object d;
 
-    public ncd(scd scdVar, mo moVar, boolean z) {
-        this.a = new WeakReference(scdVar);
-        this.b = moVar;
-        this.c = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ncd(ocd ocdVar, xcd xcdVar, ru2 ru2Var) {
+        super(xcdVar);
+        this.c = ru2Var;
+        this.d = ocdVar;
     }
 
-    @Override // dh0
-    public final void a(ru2 ru2Var) {
-        scd scdVar = (scd) this.a.get();
-        if (scdVar == null) {
-            return;
-        }
-        ReentrantLock reentrantLock = scdVar.b;
-        v2f.j("onReportServiceBinding must be called on the GoogleApiClient handler thread", Looper.myLooper() == scdVar.a.o.h);
-        reentrantLock.lock();
-        try {
-            if (scdVar.i(0)) {
-                if (!ru2Var.c()) {
-                    scdVar.e(ru2Var, this.b, this.c);
+    @Override // ycd
+    public final void a() {
+        qm5 rpfVar;
+        byte b = this.b;
+        Object obj = this.d;
+        Object obj2 = this.c;
+        switch (b) {
+            case 0:
+                ((ocd) obj).c.g((ru2) obj2);
+                break;
+            default:
+                rcd rcdVar = (rcd) obj2;
+                ked kedVar = (ked) obj;
+                if (rcdVar.i(0)) {
+                    ru2 ru2Var = kedVar.b;
+                    if (!ru2Var.c()) {
+                        if (rcdVar.x && !ru2Var.b()) {
+                            rcdVar.f();
+                            rcdVar.b();
+                            break;
+                        } else {
+                            rcdVar.g(ru2Var);
+                            break;
+                        }
+                    } else {
+                        ted tedVar = kedVar.c;
+                        u2f.h(tedVar);
+                        ru2 ru2Var2 = tedVar.c;
+                        if (!ru2Var2.c()) {
+                            Log.wtf("GACConnecting", "Sign-in succeeded with resolve account failure: ".concat(String.valueOf(ru2Var2)), new Exception());
+                            rcdVar.g(ru2Var2);
+                            break;
+                        } else {
+                            rcdVar.E = true;
+                            IBinder iBinder = tedVar.b;
+                            if (iBinder == null) {
+                                rpfVar = null;
+                            } else {
+                                int i = f5.b;
+                                IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
+                                rpfVar = queryLocalInterface instanceof qm5 ? (qm5) queryLocalInterface : new rpf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
+                            }
+                            u2f.h(rpfVar);
+                            rcdVar.F = rpfVar;
+                            rcdVar.G = tedVar.d;
+                            rcdVar.H = tedVar.e;
+                            rcdVar.b();
+                            break;
+                        }
+                    }
                 }
-                if (scdVar.j()) {
-                    scdVar.b();
-                }
-            }
-        } finally {
-            reentrantLock.unlock();
+                break;
         }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ncd(pcd pcdVar, rcd rcdVar, rcd rcdVar2, ked kedVar) {
+        super(rcdVar);
+        this.c = rcdVar2;
+        this.d = kedVar;
     }
 }

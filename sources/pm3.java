@@ -11,7 +11,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class pm3 extends LinearLayout {
     public float a;
@@ -19,9 +19,9 @@ public final class pm3 extends LinearLayout {
     public lv2 c;
     public boolean d;
     public ValueAnimator e;
-    public final o79 f;
+    public final n79 f;
     public final TextView h;
-    public final usb n;
+    public final tsb n;
     public int r;
     public int s;
     public final int w;
@@ -29,26 +29,26 @@ public final class pm3 extends LinearLayout {
     public pm3(Context context) {
         super(context);
         this.r = -1;
-        this.w = ygc.t0;
+        this.w = xgc.t0;
         setGravity(17);
         setOrientation(1);
         setOnTouchListener(new d12((byte) 6));
-        o79 o79Var = new o79(context);
-        this.f = o79Var;
-        o79Var.setScaleType(ImageView.ScaleType.CENTER);
-        addView(o79Var, tye.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
-        o79Var.setOnClickListener(new kj3(this, (byte) 2));
+        n79 n79Var = new n79(context);
+        this.f = n79Var;
+        n79Var.setScaleType(ImageView.ScaleType.CENTER);
+        addView(n79Var, sye.d(100, 100.0f, 17, 52.0f, 4.0f, 52.0f, 0.0f));
+        n79Var.setOnClickListener(new kj3(this, (byte) 2));
         TextView textView = new TextView(context);
         this.h = textView;
-        jg4.w(textView, xtb.m9, null, 1, 20.0f);
+        ig4.w(textView, wtb.m9, null, 1, 20.0f);
         textView.setGravity(17);
-        addView(textView, tye.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
-        usb usbVar = new usb(context);
-        this.n = usbVar;
-        usbVar.setFactory(new mm3(context, (byte) 0));
-        usbVar.setInAnimation(context, R.anim.alpha_in);
-        usbVar.setOutAnimation(context, R.anim.alpha_out);
-        addView(usbVar, tye.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
+        addView(textView, sye.d(-1, -2.0f, 51, 52.0f, 10.0f, 52.0f, 0.0f));
+        tsb tsbVar = new tsb(context);
+        this.n = tsbVar;
+        tsbVar.setFactory(new mm3(context, (byte) 0));
+        tsbVar.setInAnimation(context, R.anim.alpha_in);
+        tsbVar.setOutAnimation(context, R.anim.alpha_out);
+        addView(tsbVar, sye.d(-1, -2.0f, 51, 52.0f, 7.0f, 52.0f, 0.0f));
     }
 
     public final void a(boolean z) {
@@ -58,7 +58,7 @@ public final class pm3 extends LinearLayout {
         }
         this.d = true;
         if (z) {
-            String M0 = pf6.M0(2131747947, null);
+            String M0 = of6.M0(2131747947, null);
             if (ol.P1() && !ol.O1()) {
                 M0 = M0.replace('\n', ' ');
             }
@@ -138,9 +138,9 @@ public final class pm3 extends LinearLayout {
         if (getParent() instanceof pm0) {
             size2 -= ((pm0) getParent()).f3;
         }
-        ArrayList arrayList = zg7.s1(this.w).s;
+        ArrayList arrayList = yg7.s1(this.w).s;
         if (!arrayList.isEmpty()) {
-            size2 = op8.B(50.0f, (arrayList.size() + (arrayList.size() * ol.M(72.0f))) - 1, size2);
+            size2 = np8.B(50.0f, (arrayList.size() + (arrayList.size() * ol.M(72.0f))) - 1, size2);
         }
         super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
     }

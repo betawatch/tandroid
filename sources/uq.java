@@ -17,7 +17,7 @@ import java.util.WeakHashMap;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class uq {
     public int a;
@@ -26,7 +26,7 @@ public class uq {
     public Object d;
 
     public uq(int[] iArr) {
-        SecureRandom secureRandom = nk7.a;
+        SecureRandom secureRandom = mk7.a;
         int i = ConnectionsManager.DEFAULT_DATACENTER_ID;
         for (int i2 : iArr) {
             if (i2 < i) {
@@ -133,7 +133,7 @@ public class uq {
     }
 
     public final void e() {
-        new Handler(Looper.getMainLooper()).post(new rk6((Object) this, (byte) 20));
+        new Handler(Looper.getMainLooper()).post(new qk6((Object) this, (byte) 20));
     }
 
     public final synchronized void f() {
@@ -166,7 +166,7 @@ public class uq {
 
     public final Object i(String str) {
         if (str == null) {
-            h7d.j("key == null");
+            g7d.j("key == null");
             return null;
         }
         synchronized (this) {
@@ -198,7 +198,7 @@ public class uq {
             brVar.l = typeface;
             TextView textView = (TextView) weakReference.get();
             if (textView != null) {
-                WeakHashMap weakHashMap = knc.a;
+                WeakHashMap weakHashMap = jnc.a;
                 boolean isAttachedToWindow = textView.isAttachedToWindow();
                 int i2 = brVar.j;
                 if (isAttachedToWindow) {
@@ -224,7 +224,7 @@ public class uq {
     }
 
     public final Object n() {
-        w2f.p(this.b > 0);
+        v2f.p(this.b > 0);
         Object[] objArr = (Object[]) this.d;
         int i = this.a;
         Object obj = objArr[i];
@@ -237,7 +237,7 @@ public class uq {
     public Object o(String str, Object obj) {
         Object put;
         if (str == null || obj == null) {
-            h7d.j("key == null || value == null");
+            g7d.j("key == null || value == null");
             return null;
         }
         synchronized (this) {
@@ -298,7 +298,7 @@ public class uq {
         Object remove;
         ArrayList arrayList;
         if (str == null) {
-            h7d.j("key == null");
+            g7d.j("key == null");
             return;
         }
         synchronized (this) {
@@ -369,7 +369,7 @@ public class uq {
             this.d = new LinkedHashMap();
             return;
         }
-        of6.i("maxSize <= 0");
+        nf6.i("maxSize <= 0");
         throw null;
     }
 

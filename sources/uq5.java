@@ -1,39 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class uq5 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xq5 b;
+    public final /* synthetic */ wq5 b;
+    public final /* synthetic */ Boolean c;
 
-    public /* synthetic */ uq5(xq5 xq5Var, byte b) {
+    public /* synthetic */ uq5(wq5 wq5Var, Boolean bool, byte b) {
         this.a = b;
-        this.b = xq5Var;
+        this.b = wq5Var;
+        this.c = bool;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        xq5 xq5Var = this.b;
+        Boolean bool = this.c;
+        wq5 wq5Var = this.b;
+        byte b2 = 1;
         switch (b) {
             case 0:
-                cr5 cr5Var = xq5Var.h;
-                ThreadLocal threadLocal = cr5.I;
-                cr5Var.R(true);
-                break;
-            case 1:
-                xq5Var.h.u.remove(xq5Var.a.e);
-                ol.d3(new uq5(xq5Var, (byte) 3));
-                break;
-            case 2:
-                cr5 cr5Var2 = xq5Var.h;
-                ThreadLocal threadLocal2 = cr5.I;
-                cr5Var2.R(true);
+                wq5Var.h.u.remove(wq5Var.a.e);
+                ol.d3(new uq5(wq5Var, bool, b2));
                 break;
             default:
-                qq5 qq5Var = xq5Var.a;
-                es7.f(qq5Var.o).k(es7.Z1, qq5Var.e, 1);
-                break;
+                boolean booleanValue = bool.booleanValue();
+                pq5 pq5Var = wq5Var.a;
+                if (!booleanValue) {
+                    ds7.f(pq5Var.o).k(ds7.Z1, pq5Var.e, 2);
+                    break;
+                } else {
+                    ds7.f(pq5Var.o).k(ds7.Y1, pq5Var.e, pq5Var.p);
+                    break;
+                }
         }
     }
 }

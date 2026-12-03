@@ -3,9 +3,9 @@
 import android.net.Uri;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class cs3 implements qic {
+public final /* synthetic */ class cs3 implements pic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gs3 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class cs3 implements qic {
         this.b = gs3Var;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
         byte b = this.a;
         gs3 gs3Var = this.b;
@@ -30,7 +30,7 @@ public final /* synthetic */ class cs3 implements qic {
             case 1:
                 Uri uri = (Uri) obj;
                 if (gs3Var.c && gs3Var.r != null) {
-                    gs3Var.n.b(R.raw.ic_save_to_gallery, 3500, pf6.N0("VideoSavedHint"));
+                    gs3Var.n.b(R.raw.ic_save_to_gallery, 3500, of6.N0("VideoSavedHint"));
                     gs3Var.c = false;
                     gs3Var.d();
                     gs3Var.w = uri;
@@ -48,7 +48,7 @@ public final /* synthetic */ class cs3 implements qic {
                 }
                 fs3 fs3Var3 = new fs3(gs3Var.getContext());
                 gs3Var.n = fs3Var3;
-                fs3Var3.b(R.raw.ic_save_to_gallery, 2500, pf6.N0("PhotoSavedHint"));
+                fs3Var3.b(R.raw.ic_save_to_gallery, 2500, of6.N0("PhotoSavedHint"));
                 gs3Var.b.addView(gs3Var.n);
                 gs3Var.w = uri2;
                 break;

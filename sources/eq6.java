@@ -1,25 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class eq6 extends gj2 {
-    public final long s;
+public interface eq6 {
+    public static final qdf z = new qdf((byte) 21);
 
-    public eq6(g93 g93Var, m93 m93Var, dr4 dr4Var, int i, Object obj, long j, long j2, long j3, String str) {
-        super(g93Var, m93Var, 1, dr4Var, i, obj, j, j2, str);
-        dr4Var.getClass();
-        this.s = j3;
-    }
+    long a();
 
-    public long b() {
-        long j = this.s;
-        if (j != -1) {
-            return j + 1;
-        }
-        return -1L;
-    }
+    long i();
 
-    public boolean c() {
-        throw null;
-    }
+    boolean next();
 }

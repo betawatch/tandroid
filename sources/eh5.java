@@ -1,76 +1,147 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import java.util.HashSet;
-import org.telegram.tgnet.TLObject;
+import android.text.SpannableStringBuilder;
+import android.text.TextWatcher;
+import android.view.View;
+import android.view.ViewGroup;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class eh5 extends LinearLayout implements ptb {
-    public final zv3 a;
-    public boolean b;
-    public int c;
-    public ji4 d;
-    public String e;
-    public final dh5 f;
-    public final /* synthetic */ hh5 h;
+public final class eh5 extends kc9 {
+    public final Context c;
+    public final /* synthetic */ gh5 d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public eh5(hh5 hh5Var, Context context) {
-        super(context);
-        this.h = hh5Var;
-        this.f = new dh5(this);
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        vub.X(textView, xtb.j5, null);
-        textView.setText("t.me/addemoji/");
-        zv3 zv3Var = new zv3(context, null);
-        this.a = zv3Var;
-        zv3Var.setLines(1);
-        zv3Var.setSingleLine(true);
-        zv3Var.setInputType(TLObject.FLAG_14);
-        zv3Var.setTextSize(1, 16.0f);
-        vub.X(zv3Var, xtb.Le, null);
-        vub.G(zv3Var, xtb.Yc, null);
-        vub.C(zv3Var, xtb.lg, null);
-        int i = xtb.Me;
-        vub.l(zv3Var, 34, i, null);
-        vub.D(zv3Var, i, null);
-        vub.l(zv3Var, 30, xtb.Ne, null);
-        vub.l(zv3Var, 36, xtb.mg, null);
-        zv3Var.setBackground(null);
-        zv3Var.setHint(pf6.M0(2131754426, null));
-        addView(textView, tye.t(-2, -2, 16, 20, 0, 0, 0));
-        addView(zv3Var, tye.t(-1, -2, 16, -4, 0, 0, 0));
-        vub.h(xtb.d6, null, this);
-        setPadding(0, ol.M(5.0f), 0, ol.M(5.0f));
-        setWillNotDraw(false);
+    public eh5(gh5 gh5Var, Context context) {
+        this.d = gh5Var;
+        this.c = context;
     }
 
-    @Override // android.widget.LinearLayout, android.view.View
-    public final void onDraw(Canvas canvas) {
-        if (this.b) {
-            canvas.drawLine(ol.M(20.0f), getHeight() - 1, getWidth() - getPaddingRight(), getHeight() - 1, xtb.j0);
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        return od9Var.f == 0;
+    }
+
+    @Override // rc9
+    public final int b() {
+        return this.d.H;
+    }
+
+    @Override // rc9
+    public final int d(int i) {
+        gh5 gh5Var = this.d;
+        if ((i >= gh5Var.F && i < gh5Var.G) || i == gh5Var.K) {
+            return 0;
+        }
+        if (i == gh5Var.E || i == gh5Var.I) {
+            return 4;
+        }
+        if (i == gh5Var.y || i == gh5Var.L) {
+            return 1;
+        }
+        return i == gh5Var.J ? 5 : 0;
+    }
+
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
+        int i2;
+        gh5 gh5Var = this.d;
+        boolean z = gh5Var.O;
+        int i3 = od9Var.f;
+        View view = od9Var.a;
+        if (i3 == 0) {
+            j9b j9bVar = (j9b) view;
+            if (i == gh5Var.K) {
+                j9bVar.b(false, false);
+                j9bVar.d(gh5Var.r, false, false);
+                j9bVar.setDeleteAction(new me5(this, (byte) 6));
+                return;
+            }
+            i2 = ((e) gh5Var).currentAccount;
+            ArrayList t0 = gw6.d0(i2).t0(gh5Var.e0());
+            int i4 = i - gh5Var.F;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet = (TLRPC.TL_messages_stickerSet) t0.get(i4);
+            j9bVar.d((TLRPC.TL_messages_stickerSet) t0.get(i4), i4 != t0.size() - 1, false);
+            j9bVar.setDeleteAction(null);
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet2 = gh5Var.r;
+            j9bVar.b(tL_messages_stickerSet.set.id == (tL_messages_stickerSet2 != null ? tL_messages_stickerSet2.set.id : gh5Var.d0(gh5Var.w) != null ? gh5Var.d0(gh5Var.w).id : 0L), false);
+            return;
+        }
+        if (i3 == 1) {
+            if (i != gh5Var.y) {
+                if (i == gh5Var.L) {
+                    ((frb) view).setText(of6.M0(2131754422, null));
+                    return;
+                }
+                return;
+            }
+            String M0 = of6.M0(z ? 2131752086 : 2131752071, null);
+            int indexOf = M0.indexOf("@stickers");
+            if (indexOf == -1) {
+                ((frb) view).setText(M0);
+                return;
+            }
+            try {
+                SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(M0);
+                spannableStringBuilder.setSpan(new cj(this, r4 ? (byte) 1 : (byte) 0), indexOf, indexOf + 9, 18);
+                ((frb) view).setText(spannableStringBuilder);
+                return;
+            } catch (Exception e) {
+                ue4.g(e, true);
+                ((frb) view).setText(M0);
+                return;
+            }
+        }
+        if (i3 == 4) {
+            if (i == gh5Var.I) {
+                ((fj5) view).setText(of6.M0(2131754427, null));
+                return;
+            } else {
+                ((fj5) view).setText(of6.M0(z ? 2131752087 : 2131752072, null));
+                return;
+            }
+        }
+        if (i3 == 5) {
+            dh5 dh5Var = (dh5) view;
+            boolean z2 = gh5Var.K > 0;
+            TLRPC.TL_messages_stickerSet tL_messages_stickerSet3 = gh5Var.r;
+            dh5Var.b = z2;
+            zv3 zv3Var = dh5Var.a;
+            TextWatcher textWatcher = dh5Var.f;
+            zv3Var.removeTextChangedListener(textWatcher);
+            if (tL_messages_stickerSet3 == null) {
+                zv3Var.setText("");
+            } else {
+                String str = tL_messages_stickerSet3.set.short_name;
+                zv3Var.setText(str);
+                zv3Var.setSelection(str.length());
+            }
+            zv3Var.addTextChangedListener(textWatcher);
         }
     }
 
-    @Override // ptb
-    public final void updateColors() {
-        zv3 zv3Var = this.a;
-        try {
-            zv3Var.setHintColor(xtb.w0(null, xtb.Me, false));
-            zv3Var.setCursorColor(xtb.w0(null, xtb.Ne, false));
-            zv3Var.setHandlesColor(xtb.w0(null, xtb.mg, false));
-            invalidate();
-        } catch (Exception e) {
-            ve4.g(e, true);
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
+        View j9bVar;
+        Context context = this.c;
+        if (i == 0) {
+            j9bVar = new j9b(context, 3);
+            uub.h(wtb.d6, null, j9bVar);
+        } else if (i == 1) {
+            j9bVar = new frb(context);
+        } else if (i != 5) {
+            j9bVar = new fj5(context);
+            uub.h(wtb.d6, null, j9bVar);
+        } else {
+            gh5 gh5Var = this.d;
+            dh5 dh5Var = new dh5(gh5Var, context);
+            gh5Var.P = dh5Var;
+            j9bVar = dh5Var;
         }
-    }
-
-    @Override // ptb
-    public final void addColorKeys(HashSet hashSet) {
+        j9bVar.setLayoutParams(new ad9(-1, -2));
+        return new vb9(j9bVar);
     }
 }

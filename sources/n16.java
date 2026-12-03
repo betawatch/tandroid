@@ -1,97 +1,33 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import java.util.WeakHashMap;
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class n16 {
+    public static final n16 a;
+    public static final n16 b;
+    public static final n16 c;
+    public static final n16 d;
+    public static final /* synthetic */ n16[] e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public class n16 {
-    public final View a;
-    public View b;
-    public final qic c;
-    public boolean d;
-    public boolean e;
-    public boolean f;
-    public boolean g;
-    public final Rect h = new Rect();
-    public final ql1 i;
-    public final d85 j;
-    public int k;
-    public int l;
-
-    public n16(View view, boolean z, qic qicVar) {
-        ql1 ql1Var = new ql1(this, (byte) 5);
-        this.i = ql1Var;
-        d85 d85Var = new d85(this, (byte) 1);
-        this.j = d85Var;
-        this.a = view;
-        this.c = qicVar;
-        this.b = view;
-        if (view.isAttachedToWindow()) {
-            view.getViewTreeObserver().addOnGlobalLayoutListener(d85Var);
-            view.addOnLayoutChangeListener(ql1Var);
-        }
-        view.addOnAttachStateChangeListener(new m16(this, z, view));
+    static {
+        n16 n16Var = new n16("STATE_FULLY_HIDDEN", 0);
+        a = n16Var;
+        n16 n16Var2 = new n16("STATE_ANIMATING_TO_FULLY_HIDDEN", 1);
+        b = n16Var2;
+        n16 n16Var3 = new n16("STATE_ANIMATING_TO_FULLY_VISIBLE", 2);
+        c = n16Var3;
+        n16 n16Var4 = new n16("STATE_FULLY_VISIBLE", 3);
+        d = n16Var4;
+        e = new n16[]{n16Var, n16Var2, n16Var3, n16Var4};
     }
 
-    public final void a() {
-        if (this.e) {
-            if (this.l < ol.M(20.0f) + ol.n) {
-                return;
-            } else {
-                this.e = false;
-            }
-        }
-        qic qicVar = this.c;
-        if (qicVar != null) {
-            qicVar.a(Integer.valueOf(this.l));
-        }
+    public static n16 valueOf(String str) {
+        return (n16) Enum.valueOf(n16.class, str);
     }
 
-    public void b(boolean z) {
-        this.d = z;
-        d();
-    }
-
-    public final boolean c() {
-        return this.l > ol.M(20.0f) + ol.n || this.e;
-    }
-
-    public final void d() {
-        int height;
-        if (this.d) {
-            return;
-        }
-        boolean z = this.f;
-        View view = this.a;
-        if (z) {
-            View view2 = this.b;
-            if (view2 != null) {
-                view = view2;
-            }
-            WeakHashMap weakHashMap = knc.a;
-            e9d a = dnc.a(view);
-            height = a != null ? a.a.f(8).d : 0;
-            this.l = height;
-        } else {
-            Rect rect = this.h;
-            view.getWindowVisibleDisplayFrame(rect);
-            View view3 = this.b;
-            if (view3 != null) {
-                view = view3;
-            }
-            height = view.getHeight() - rect.bottom;
-            this.l = height;
-        }
-        if (this.g) {
-            height = Math.max(0, height - ol.n);
-            this.l = height;
-        }
-        boolean z2 = this.k != height;
-        this.k = height;
-        if (z2) {
-            a();
-        }
+    public static n16[] values() {
+        return (n16[]) e.clone();
     }
 }

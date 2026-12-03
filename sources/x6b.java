@@ -1,66 +1,48 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.view.Window;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextPaint;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class x6b extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z6b b;
+public final class x6b {
+    public final jn4 a;
+    public l86 b;
+    public final int c;
+    public final /* synthetic */ y6b d;
 
-    public /* synthetic */ x6b(z6b z6bVar, byte b) {
-        this.a = b;
-        this.b = z6bVar;
-    }
-
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        byte b = this.a;
-        z6b z6bVar = this.b;
-        switch (b) {
-            case 0:
-                mg0 mg0Var = z6bVar.b;
-                mg0Var.setVisibility(4);
-                mg0Var.K = false;
-                mg0 mg0Var2 = z6bVar.c;
-                mg0Var2.K = true;
-                mg0Var.z0 = (byte) 0;
-                mg0Var2.z0 = (byte) 0;
-                Window window = z6bVar.a;
-                if (window != null) {
-                    window.clearFlags(16);
-                    break;
-                }
-                break;
-            case 1:
-                mg0 mg0Var3 = z6bVar.c;
-                mg0Var3.setVisibility(4);
-                mg0 mg0Var4 = z6bVar.b;
-                mg0Var4.z0 = (byte) 0;
-                mg0Var3.z0 = (byte) 0;
-                mg0Var4.K = true;
-                mg0Var3.K = false;
-                if (mg0Var4 instanceof bwa) {
-                    mg0Var4.v0 = false;
-                    mg0Var4.d();
-                } else {
-                    mg0Var4.v0 = true;
-                    mg0Var4.x((mg0Var4.H0 * mg0Var4.h0.k) - mg0.l1);
-                    mg0Var4.c(true);
-                    mg0Var4.invalidate();
-                }
-                Window window2 = z6bVar.a;
-                if (window2 != null) {
-                    window2.clearFlags(16);
-                    break;
-                }
-                break;
-            default:
-                z6bVar.b.z0 = (byte) 0;
-                z6bVar.e.setVisibility(8);
-                break;
-        }
+    public x6b(y6b y6bVar, int i) {
+        this.d = y6bVar;
+        this.c = i;
+        jn4 jn4Var = new jn4(y6bVar.getContext());
+        jn4Var.c = true;
+        TextPaint textPaint = new TextPaint(1);
+        jn4Var.e = textPaint;
+        jn4Var.f = new Paint(1);
+        Paint paint = new Paint(1);
+        jn4Var.h = paint;
+        Paint paint2 = new Paint(1);
+        jn4Var.n = paint2;
+        jn4Var.x = ol.M(35.0f);
+        jn4Var.y = ol.M(22.0f);
+        jn4Var.E = ol.M(8.0f);
+        jn4Var.F = ol.M(3.5f);
+        jn4Var.G = new RectF();
+        jn4Var.H = 0.0f;
+        textPaint.setTextSize(ol.M(14.0f));
+        textPaint.setTextAlign(Paint.Align.CENTER);
+        textPaint.setTypeface(Typeface.create("sans-serif-medium", 0));
+        paint.setStrokeWidth(ol.O(1.5f));
+        Paint.Style style = Paint.Style.STROKE;
+        paint.setStyle(style);
+        paint2.setStyle(style);
+        paint2.setStrokeCap(Paint.Cap.ROUND);
+        paint2.setStrokeWidth(ol.M(2.0f));
+        this.a = jn4Var;
+        jn4Var.setPadding(ol.M(16.0f), 0, ol.M(16.0f), 0);
+        y6bVar.h.addView(jn4Var);
+        y6bVar.n.add(this);
     }
 }

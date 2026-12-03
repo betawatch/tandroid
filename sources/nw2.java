@@ -8,13 +8,13 @@ import org.telegram.messenger.SmsReceiver;
 import org.telegram.messenger.a;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class nw2 implements Runnable {
     public final /* synthetic */ byte a;
     public final /* synthetic */ String b;
 
-    public /* synthetic */ nw2(l6d l6dVar, String str) {
+    public /* synthetic */ nw2(k6d k6dVar, String str) {
         this.a = (byte) 9;
         this.b = str;
     }
@@ -29,13 +29,13 @@ public final /* synthetic */ class nw2 implements Runnable {
                 a.b.getContentResolver().update(parse, contentValues, null, null);
                 return;
             case 1:
-                wc4.h(this.b).d(0L);
+                vc4.h(this.b).d(0L);
                 return;
             case 2:
                 String str = this.b;
                 try {
-                    ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
-                    ve4.j().a.flush();
+                    ue4.j().a.write(ue4.j().b.format(System.currentTimeMillis()) + " W/tmessages: " + str + "\n");
+                    ue4.j().a.flush();
                     return;
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -44,8 +44,8 @@ public final /* synthetic */ class nw2 implements Runnable {
             case 3:
                 String str2 = this.b;
                 try {
-                    ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
-                    ve4.j().a.flush();
+                    ue4.j().a.write(ue4.j().b.format(System.currentTimeMillis()) + " E/tmessages: " + str2 + "\n");
+                    ue4.j().a.flush();
                     return;
                 } catch (Exception e2) {
                     e2.printStackTrace();
@@ -54,8 +54,8 @@ public final /* synthetic */ class nw2 implements Runnable {
             case 4:
                 String str3 = this.b;
                 try {
-                    ve4.j().a.write(ve4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
-                    ve4.j().a.flush();
+                    ue4.j().a.write(ue4.j().b.format(System.currentTimeMillis()) + " D/tmessages: " + str3 + "\n");
+                    ue4.j().a.flush();
                     return;
                 } catch (Exception e3) {
                     e3.printStackTrace();
@@ -69,24 +69,24 @@ public final /* synthetic */ class nw2 implements Runnable {
                 String str4 = this.b;
                 int i = GcmPushListenerService.n;
                 if (d21.a) {
-                    ve4.b("Refreshed FCM token: " + str4);
+                    ue4.b("Refreshed FCM token: " + str4);
                 }
                 a.v();
                 PushListenerController.sendRegistrationToServer(2, str4);
                 return;
             case 6:
                 String str5 = this.b;
-                i75 i75Var = yue.b;
-                if (i75Var == null || !str5.equals(i75Var.d)) {
+                h75 h75Var = xue.b;
+                if (h75Var == null || !str5.equals(h75Var.d)) {
                     return;
                 }
-                yue.b.c("STORAGE_CANCELED");
-                yue.b.e();
+                xue.b.c("STORAGE_CANCELED");
+                xue.b.e();
                 return;
             case 7:
                 String str6 = this.b;
                 int i2 = SmsReceiver.a;
-                es7.e().k(es7.j4, str6);
+                ds7.e().k(ds7.j4, str6);
                 return;
             case 8:
                 ol.g(this.b);

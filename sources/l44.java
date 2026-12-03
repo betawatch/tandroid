@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class l44 implements Runnable {
     public String a;
@@ -28,7 +28,7 @@ public final class l44 implements Runnable {
 
     public final void a(Runnable runnable, boolean z) {
         String[] G0 = ol.G0();
-        hw6.d0(this.x.R.d1).c2(false, G0.length == 0 ? "" : G0[0], this.a, new o62((Object) this, z, (Object) runnable, (byte) 1), z);
+        gw6.d0(this.x.R.d1).c2(false, G0.length == 0 ? "" : G0[0], this.a, new o62((Object) this, z, (Object) runnable, (byte) 1), z);
     }
 
     @Override // java.lang.Runnable
@@ -36,7 +36,7 @@ public final class l44 implements Runnable {
         m44 m44Var = this.x;
         r44 r44Var = m44Var.R;
         if (TextUtils.isEmpty(m44Var.O)) {
-            sc9 adapter = r44Var.E0.getAdapter();
+            rc9 adapter = r44Var.E0.getAdapter();
             j44 j44Var = r44Var.z0;
             if (adapter != j44Var) {
                 r44Var.E0.setAdapter(j44Var);

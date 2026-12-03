@@ -1,56 +1,70 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
 import android.widget.FrameLayout;
-import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class r5a extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ boolean b;
-    public final /* synthetic */ y6a c;
+public final class r5a extends FrameLayout {
+    private final Path a;
+    public final Paint b;
+    public final /* synthetic */ boolean c;
+    public final /* synthetic */ boolean d;
+    public final /* synthetic */ rtb e;
+    public final /* synthetic */ Integer f;
+    public final /* synthetic */ x6a h;
 
-    public /* synthetic */ r5a(y6a y6aVar, boolean z, byte b) {
-        this.a = b;
-        this.c = y6aVar;
-        this.b = z;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public r5a(x6a x6aVar, Context context, boolean z, boolean z2, rtb rtbVar, Integer num) {
+        super(context);
+        this.h = x6aVar;
+        this.c = z;
+        this.d = z2;
+        this.e = rtbVar;
+        this.f = num;
+        this.a = new Path();
+        this.b = new Paint(1);
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        ArrayList arrayList;
-        ArrayList arrayList2;
-        byte b = this.a;
-        boolean z = this.b;
-        y6a y6aVar = this.c;
-        switch (b) {
-            case 0:
-                y6aVar.j0.setVisibility(z ? 0 : 8);
-                y6aVar.i0.setVisibility(z ? 8 : 0);
-                y6aVar.G1 = null;
-                if (!z && (arrayList2 = y6aVar.C1) != null) {
-                    arrayList2.clear();
-                    ArrayList arrayList3 = y6aVar.F1;
-                    if (arrayList3 != null) {
-                        arrayList3.clear();
-                    }
-                    y6aVar.r0.E(false);
-                }
-                if (!z && (arrayList = y6aVar.D1) != null) {
-                    arrayList.clear();
-                    break;
-                }
-                break;
-            default:
-                FrameLayout frameLayout = y6aVar.k0;
-                if (z && y6aVar.j0.getVisibility() == 0) {
-                    r1 = 0;
-                }
-                frameLayout.setVisibility(r1);
-                y6aVar.J1 = null;
-                break;
+    @Override // android.view.ViewGroup, android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        RectF rectF;
+        x6a x6aVar = this.h;
+        if (!x6aVar.R0) {
+            super.dispatchDraw(canvas);
+            return;
         }
+        if (!this.c) {
+            super.dispatchDraw(canvas);
+            return;
+        }
+        canvas.save();
+        boolean z = this.d;
+        Paint paint = this.b;
+        if (z) {
+            wtb.m(paint);
+        }
+        paint.setColor(wtb.v0(wtb.G8, this.e));
+        paint.setAlpha((int) (getAlpha() * 255.0f));
+        float width = (this.f == null ? getWidth() / 2.0f : r1.intValue()) + ol.M(20.0f);
+        float width2 = (getWidth() - getPaddingLeft()) - getPaddingRight();
+        float height = (getHeight() - getPaddingBottom()) - getPaddingTop();
+        if (x6aVar.m()) {
+            rectF = ol.P;
+            rectF.set((width - (x6aVar.b1 * width)) + getPaddingLeft(), ig4.A(1.0f, x6aVar.c1, height, getPaddingTop()), ((width2 - width) * x6aVar.b1) + getPaddingLeft() + width, getPaddingTop() + height);
+        } else {
+            rectF = ol.P;
+            rectF.set((width - (x6aVar.b1 * width)) + getPaddingLeft(), getPaddingTop(), ((width2 - width) * x6aVar.b1) + getPaddingLeft() + width, (height * x6aVar.c1) + getPaddingTop());
+        }
+        this.a.rewind();
+        this.a.addRoundRect(rectF, ol.M(12.0f), ol.M(12.0f), Path.Direction.CW);
+        canvas.drawPath(this.a, paint);
+        canvas.clipPath(this.a);
+        super.dispatchDraw(canvas);
+        canvas.restore();
     }
 }

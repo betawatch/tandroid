@@ -1,30 +1,9 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class f05 extends bec {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        bec.h(new f05());
-    }
-
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        p8a p8aVar = (p8a) view;
-        p8aVar.setUser((TLRPC.User) cecVar.H);
-        p8aVar.c(cecVar.e, false);
-        p8aVar.setDivider(z);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        p8a p8aVar = new p8a(context, false, true, stbVar, false);
-        p8aVar.setCellBackgroundVisible(false);
-        return p8aVar;
-    }
+public final class f05 {
+    public String a;
+    public String b;
+    public gr0 c;
 }

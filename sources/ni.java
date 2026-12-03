@@ -12,7 +12,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ni implements TextWatcher {
     public final /* synthetic */ byte a = 2;
@@ -74,21 +74,21 @@ public final class ni implements TextWatcher {
             case 2:
                 break;
             default:
-                uj6 uj6Var = (uj6) this.d;
-                l7 l7Var = uj6Var.c;
+                tj6 tj6Var = (tj6) this.d;
+                l7 l7Var = tj6Var.c;
                 if (!this.c) {
-                    uj6Var.p(true);
-                    ol.r(uj6Var.W);
-                    uj6Var.n(false);
+                    tj6Var.p(true);
+                    ol.r(tj6Var.W);
+                    tj6Var.n(false);
                     if (TextUtils.isEmpty(editable)) {
-                        uj6Var.E = false;
+                        tj6Var.E = false;
                     }
-                    if (!uj6Var.o(editable.toString())) {
-                        uj6Var.r(true);
+                    if (!tj6Var.o(editable.toString())) {
+                        tj6Var.r(true);
                         this.c = true;
                         boolean z = l7Var.getSelectionEnd() >= l7Var.getText().length();
-                        if (!uj6Var.E) {
-                            String str = uj6Var.L;
+                        if (!tj6Var.E) {
+                            String str = tj6Var.L;
                             l7Var.setText(str.substring(0, Utilities.j(this.b, str.length(), 0)));
                             if (z) {
                                 l7Var.setSelection(l7Var.getText().length());
@@ -143,8 +143,8 @@ public final class ni implements TextWatcher {
                 }
                 break;
             default:
-                if (!this.c && charSequence != null && ((uj6) this.d).L != null) {
-                    this.b = uj6.s(charSequence.toString()).length();
+                if (!this.c && charSequence != null && ((tj6) this.d).L != null) {
+                    this.b = tj6.s(charSequence.toString()).length();
                     break;
                 }
                 break;
@@ -187,8 +187,8 @@ public final class ni implements TextWatcher {
         this.d = pjVar;
     }
 
-    public ni(uj6 uj6Var) {
-        this.d = uj6Var;
+    public ni(tj6 tj6Var) {
+        this.d = tj6Var;
     }
 
     private final void a(Editable editable) {

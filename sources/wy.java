@@ -38,11 +38,11 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_wallet;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class wy extends Dialog {
     public static final DecelerateInterpolator q0 = new DecelerateInterpolator(1.5f);
-    public static final ya4 r0 = new ya4((byte) 0);
+    public static final xa4 r0 = new xa4((byte) 0);
     public byte E;
     public Interpolator F;
     public boolean G;
@@ -57,7 +57,7 @@ public abstract class wy extends Dialog {
     public boolean P;
     public int Q;
     public DialogInterface.OnDismissListener R;
-    public djc S;
+    public cjc S;
     public vy T;
     public boolean U;
     public final ny V;
@@ -65,7 +65,7 @@ public abstract class wy extends Dialog {
     public float X;
     public float Y;
     public TimeAnimator Z;
-    public final stb a;
+    public final rtb a;
     public float a0;
     public final ty b;
     public int b0;
@@ -73,7 +73,7 @@ public abstract class wy extends Dialog {
     public int c0;
     public f22 d;
     public boolean d0;
-    public final e25 e;
+    public final d25 e;
     public final ny e0;
     public final y9 f;
     public boolean f0;
@@ -95,9 +95,9 @@ public abstract class wy extends Dialog {
     public w22 x;
     public AnimatorSet y;
 
-    public wy(Context context, stb stbVar) {
+    public wy(Context context, rtb rtbVar) {
         super(context, R.style.TransparentDialog);
-        this.e = new e25();
+        this.e = new d25();
         y9 y9Var = new y9(new ny(this, (byte) 0));
         this.f = y9Var;
         this.h = true;
@@ -115,7 +115,7 @@ public abstract class wy extends Dialog {
         this.j0 = new Rect();
         this.n0 = -1;
         this.p0 = new int[2];
-        this.a = stbVar;
+        this.a = rtbVar;
         Window window = getWindow();
         ol.T(window);
         int i = Build.VERSION.SDK_INT;
@@ -127,7 +127,7 @@ public abstract class wy extends Dialog {
         Rect rect = new Rect();
         Drawable e = z00.e(context, R.drawable.sheet_shadow_round);
         this.r = e;
-        e.setColorFilter(new PorterDuffColorFilter(xtb.v0(xtb.h5, stbVar), PorterDuff.Mode.MULTIPLY));
+        e.setColorFilter(new PorterDuffColorFilter(wtb.v0(wtb.h5, rtbVar), PorterDuff.Mode.MULTIPLY));
         e.getPadding(rect);
         this.w = rect.left;
         this.s = rect.top;
@@ -143,8 +143,8 @@ public abstract class wy extends Dialog {
         }
         y9Var.setAlpha(0);
         m0 m0Var = new m0(this, (byte) 22);
-        WeakHashMap weakHashMap = knc.a;
-        cnc.i(tyVar, m0Var);
+        WeakHashMap weakHashMap = jnc.a;
+        bnc.i(tyVar, m0Var);
         py pyVar = new py(this, tyVar);
         this.I = pyVar;
         oyVar.E = pyVar;
@@ -159,7 +159,7 @@ public abstract class wy extends Dialog {
         try {
             super.dismiss();
         } catch (Exception e) {
-            ve4.g(e, false);
+            ue4.g(e, false);
         }
     }
 
@@ -191,16 +191,16 @@ public abstract class wy extends Dialog {
         if (this.K && (p52Var = (w22Var = (w22) this).C1) != null && w22Var.H1 == p52Var) {
             final sr0 sr0Var = new sr0(w22Var, (byte) 5);
             int i = p52Var.J;
-            j0d j0dVar = p52Var.g0;
+            i0d i0dVar = p52Var.g0;
             w22 w22Var2 = p52Var.d;
             AnimatorSet animatorSet = null;
             if (!p52Var.W && (wallettransaction = p52Var.a1) != null && p52Var.b1 == null && p52Var.c1 == null) {
                 if (p52Var.d1) {
-                    ywc ywcVar = new ywc();
-                    ywcVar.setCurrentAccount(i);
+                    xwc xwcVar = new xwc();
+                    xwcVar.setCurrentAccount(i);
                     e eVar = w22Var2.k1;
-                    if (eVar != null && eVar.presentFragment(ywcVar, false, true)) {
-                        w0d w0dVar = new w0d(w22Var2.b, w22Var2.d, j0dVar.getDiamondView(), ywcVar, p52Var.a1, new Runnable() { // from class: h52
+                    if (eVar != null && eVar.presentFragment(xwcVar, false, true)) {
+                        v0d v0dVar = new v0d(w22Var2.b, w22Var2.d, i0dVar.getDiamondView(), xwcVar, p52Var.a1, new Runnable() { // from class: h52
                             @Override // java.lang.Runnable
                             public final void run() {
                                 byte b3 = b2;
@@ -222,11 +222,11 @@ public abstract class wy extends Dialog {
                                 }
                             }
                         }, w22Var2);
-                        p52Var.c1 = w0dVar;
-                        animatorSet = w0dVar.m;
+                        p52Var.c1 = v0dVar;
+                        animatorSet = v0dVar.m;
                     }
                 } else if (wallettransaction.localMessageId != 0) {
-                    fyc diamondView = j0dVar.getDiamondView();
+                    eyc diamondView = i0dVar.getDiamondView();
                     if (diamondView.f != null && diamondView.isShown() && diamondView.getAlpha() > 0.01f) {
                         e eVar2 = w22Var2.k1;
                         if (eVar2 instanceof bw1) {
@@ -234,7 +234,7 @@ public abstract class wy extends Dialog {
                             if (bw1Var.getCurrentAccount() == i) {
                                 j = 0;
                                 if (bw1Var.a() == p52Var.K.id && bw1Var.g4 == 0 && bw1Var.getFragmentView() != null && bw1Var.getFragmentView().isAttachedToWindow()) {
-                                    txc txcVar = new txc(w22Var2.b, w22Var2.d, j0dVar.getDiamondView(), bw1Var, p52Var.a1, new Runnable() { // from class: h52
+                                    sxc sxcVar = new sxc(w22Var2.b, w22Var2.d, i0dVar.getDiamondView(), bw1Var, p52Var.a1, new Runnable() { // from class: h52
                                         @Override // java.lang.Runnable
                                         public final void run() {
                                             byte b3 = b;
@@ -256,8 +256,8 @@ public abstract class wy extends Dialog {
                                             }
                                         }
                                     }, w22Var2);
-                                    p52Var.b1 = txcVar;
-                                    animatorSet = txcVar.m;
+                                    p52Var.b1 = sxcVar;
+                                    animatorSet = sxcVar.m;
                                 }
                                 if (animatorSet != null) {
                                     w22Var.y = animatorSet;
@@ -266,7 +266,7 @@ public abstract class wy extends Dialog {
                                     t31Var = t31.x;
                                     if (t31Var == null && t31Var.m && t31Var.s) {
                                         if (j2 > j) {
-                                            t31Var.c((long) (j2 * 0.6f), zg7.e1().getBoolean("view_animations", true));
+                                            t31Var.c((long) (j2 * 0.6f), yg7.e1().getBoolean("view_animations", true));
                                             return;
                                         } else {
                                             t31Var.b();
@@ -304,7 +304,7 @@ public abstract class wy extends Dialog {
         this.y.setDuration(250L);
         this.y.setInterpolator(j63.g);
         this.y.addListener(new h0(this, (byte) 14));
-        es7.e().k(es7.j1, 512);
+        ds7.e().k(ds7.j1, 512);
         this.y.start();
         t31Var = t31.x;
         if (t31Var == null) {
@@ -387,17 +387,17 @@ public abstract class wy extends Dialog {
 
     public abstract ArrayList h();
 
-    public final boolean i(e9d e9dVar) {
+    public final boolean i(d9d d9dVar) {
         if (!this.L) {
             return false;
         }
         if (Build.VERSION.SDK_INT >= 30) {
             return true;
         }
-        b9d b9dVar = e9dVar.a;
-        int i = b9dVar.f(8).d;
-        fu5 g = b9dVar.g(2);
-        fu5 f = b9dVar.f(519);
+        a9d a9dVar = d9dVar.a;
+        int i = a9dVar.f(8).d;
+        eu5 g = a9dVar.g(2);
+        eu5 f = a9dVar.f(519);
         return i > Math.max(Math.max(g.a, g.c), Math.max(g.d, Math.max(f.d, Math.max(f.a, f.c))));
     }
 
@@ -418,7 +418,7 @@ public abstract class wy extends Dialog {
                 }
                 t();
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
     }
@@ -478,11 +478,11 @@ public abstract class wy extends Dialog {
         ViewGroup.LayoutParams layoutParams = new ViewGroup.LayoutParams(-1, -1);
         ty tyVar = this.b;
         setContentView(tyVar, layoutParams);
-        if (xtb.w0(null, xtb.s8, true) == -1) {
+        if (wtb.w0(null, wtb.s8, true) == -1) {
             tyVar.setSystemUiVisibility(tyVar.getSystemUiVisibility() | TLObject.FLAG_13);
         }
         this.d.setVisibility(4);
-        tyVar.addView(this.d, 0, tye.e(-1, -2, 80));
+        tyVar.addView(this.d, 0, sye.e(-1, -2, 80));
         View view = this.c;
         view.setFocusable(true);
         view.setFocusableInTouchMode(true);
@@ -694,7 +694,7 @@ public abstract class wy extends Dialog {
                 float f5 = this.c;
                 float min2 = Math.min(f5, min);
                 fArr2[0] = min2;
-                wyVar.Y = this.g.getInterpolation(zze.a((((min2 / f5) * (j5 + j6)) - j5) / j6, 0.0f, 1.0f));
+                wyVar.Y = this.g.getInterpolation(yze.a((((min2 / f5) * (j5 + j6)) - j5) / j6, 0.0f, 1.0f));
                 if (fArr2[0] >= f5) {
                     wyVar.Z = null;
                     wyVar.W = false;

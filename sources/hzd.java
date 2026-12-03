@@ -1,27 +1,19 @@
 // default package
 
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hzd extends dyd {
-    @Override // dyd
-    public final void a(long j, Object obj) {
-        ((pld) ((wvd) dbe.l(j, obj))).a = false;
+public final class hzd implements wv7 {
+    public static final hzd a = new hzd();
+
+    static {
+        ttb.y(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, ttb.s(ttb.o(sjd.class, new lid(1)), 2)), 3)));
     }
 
-    @Override // dyd
-    public final void b(fud fudVar, fud fudVar2, long j) {
-        wvd wvdVar = (wvd) dbe.l(j, fudVar);
-        wvd wvdVar2 = (wvd) dbe.l(j, fudVar2);
-        int size = wvdVar.size();
-        int size2 = wvdVar2.size();
-        if (size > 0 && size2 > 0) {
-            if (!((pld) wvdVar).a) {
-                wvdVar = wvdVar.f(size2 + size);
-            }
-            wvdVar.addAll(wvdVar2);
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        if (size > 0) {
-            wvdVar2 = wvdVar;
-        }
-        dbe.d(j, fudVar, wvdVar2);
+        throw null;
     }
 }

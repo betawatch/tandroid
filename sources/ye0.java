@@ -2,14 +2,14 @@
 
 import java.util.regex.Pattern;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ye0 extends qt5 {
+public final class ye0 extends pt5 {
     public static final Pattern e = Pattern.compile("`+");
     public static final Pattern f = Pattern.compile("^`+");
 
-    @Override // qt5
-    public final ym6 b() {
+    @Override // pt5
+    public final xm6 b() {
         String a;
         String a2 = a(f);
         if (a2 == null) {
@@ -27,7 +27,7 @@ public final class ye0 extends qt5 {
         String replace = this.c.substring(i, this.d - a2.length()).replace('\n', ' ');
         if (replace.length() >= 3 && replace.charAt(0) == ' ' && replace.charAt(replace.length() - 1) == ' ') {
             int length = replace.length();
-            if (a2f.b(' ', replace, 0, length) != length) {
+            if (z1f.b(' ', replace, 0, length) != length) {
                 replace = wt2.n(1, 1, replace);
             }
         }
@@ -35,7 +35,7 @@ public final class ye0 extends qt5 {
         return nl2Var;
     }
 
-    @Override // qt5
+    @Override // pt5
     public final char c() {
         return '`';
     }

@@ -1,19 +1,31 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum n0c extends q2c {
+public enum n0c extends p2c {
     public n0c() {
-        super("ScriptDataEscapeStartDash", 20);
+        super("ScriptDataEscaped", 21);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        if (!jl1Var.m('-')) {
-            a0cVar.c = q2c.f;
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        if (jl1Var.j()) {
+            zzbVar.l(this);
+            zzbVar.c = p2c.a;
+            return;
+        }
+        char i = jl1Var.i();
+        if (i == 0) {
+            zzbVar.m(this);
+            jl1Var.a();
+            zzbVar.f((char) 65533);
+        } else if (i == '-') {
+            zzbVar.f('-');
+            zzbVar.a(p2c.M);
+        } else if (i != '<') {
+            zzbVar.h(jl1Var.g('-', '<', 0));
         } else {
-            a0cVar.f('-');
-            a0cVar.a(q2c.N);
+            zzbVar.a(p2c.O);
         }
     }
 }

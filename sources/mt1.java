@@ -5,15 +5,15 @@ import android.text.style.CharacterStyle;
 import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class mt1 extends UndoView {
     public final /* synthetic */ byte k0 = 0;
     public final /* synthetic */ Object l0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mt1(bw1 bw1Var, Activity activity, bw1 bw1Var2, stb stbVar) {
-        super(activity, bw1Var2, true, stbVar);
+    public mt1(bw1 bw1Var, Activity activity, bw1 bw1Var2, rtb rtbVar) {
+        super(activity, bw1Var2, true, rtbVar);
         this.l0 = bw1Var;
     }
 
@@ -31,7 +31,7 @@ public final class mt1 extends UndoView {
         switch (this.k0) {
             case 1:
                 super.invalidate();
-                ((za5) this.l0).invalidate();
+                ((ya5) this.l0).invalidate();
                 break;
             default:
                 super.invalidate();
@@ -55,8 +55,8 @@ public final class mt1 extends UndoView {
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mt1(za5 za5Var, LaunchActivity launchActivity) {
+    public mt1(ya5 ya5Var, LaunchActivity launchActivity) {
         super(launchActivity);
-        this.l0 = za5Var;
+        this.l0 = ya5Var;
     }
 }

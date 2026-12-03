@@ -7,7 +7,7 @@ import android.widget.ImageView;
 import java.util.ArrayList;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rn1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -86,27 +86,27 @@ public final /* synthetic */ class rn1 implements ValueAnimator.AnimatorUpdateLi
                 }
                 break;
             case 5:
-                qo4 qo4Var = (qo4) obj;
-                WindowManager.LayoutParams layoutParams = qo4Var.f;
+                po4 po4Var = (po4) obj;
+                WindowManager.LayoutParams layoutParams = po4Var.f;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qo4Var.E = floatValue5;
+                po4Var.E = floatValue5;
                 layoutParams.x = (int) floatValue5;
-                qo4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
-                qo4Var.v();
+                po4Var.j.setAlpha((1.0f - valueAnimator.getAnimatedFraction()) * f);
+                po4Var.v();
                 break;
             case 6:
-                ((cn8) obj).S.setTranslationY(ol.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
+                ((bn8) obj).S.setTranslationY(ol.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 break;
             case 7:
-                r29 r29Var = (r29) obj;
+                q29 q29Var = (q29) obj;
                 float floatValue6 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float S13 = ol.S1(0.0f, f, floatValue6);
-                r29Var.a.setTranslationX(S13);
-                r29Var.b.setTranslationX(S13);
-                ImageView imageView = r29Var.c;
+                q29Var.a.setTranslationX(S13);
+                q29Var.b.setTranslationX(S13);
+                ImageView imageView = q29Var.c;
                 imageView.setTranslationX(S13);
-                di2 di2Var = r29Var.f;
-                di2Var.setTranslationX((pf6.a0 ? ol.M(32.0f) : -ol.M(32.0f)) + S13);
+                di2 di2Var = q29Var.f;
+                di2Var.setTranslationX((of6.a0 ? ol.M(32.0f) : -ol.M(32.0f)) + S13);
                 float f2 = (floatValue6 * 0.5f) + 0.5f;
                 di2Var.setScaleX(f2);
                 di2Var.setScaleY(f2);
@@ -118,17 +118,17 @@ public final /* synthetic */ class rn1 implements ValueAnimator.AnimatorUpdateLi
                 imageView.setAlpha(f3);
                 break;
             case 8:
-                dvc dvcVar = (dvc) obj;
-                dvcVar.getClass();
-                dvcVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
-                dvcVar.a.invalidate();
+                cvc cvcVar = (cvc) obj;
+                cvcVar.getClass();
+                cvcVar.R = ((((Float) valueAnimator.getAnimatedValue()).floatValue() * 240.0f) + f) % 360.0f;
+                cvcVar.a.invalidate();
                 break;
             default:
-                pzc pzcVar = (pzc) obj;
+                ozc ozcVar = (ozc) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                pzcVar.c = pzcVar.c();
-                pzcVar.d = f * floatValue7;
-                pzcVar.s = floatValue7 > 0.0f;
+                ozcVar.c = ozcVar.c();
+                ozcVar.d = f * floatValue7;
+                ozcVar.s = floatValue7 > 0.0f;
                 break;
         }
     }

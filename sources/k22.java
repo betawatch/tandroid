@@ -12,7 +12,7 @@ import android.widget.FrameLayout;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class k22 extends FrameLayout {
     public boolean E;
@@ -22,9 +22,9 @@ public abstract class k22 extends FrameLayout {
     public final j22 I;
     public CharSequence a;
     public int b;
-    public final stb c;
+    public final rtb c;
     public final w22 d;
-    public mc9 e;
+    public lc9 e;
     public int f;
     public int h;
     public boolean n;
@@ -34,7 +34,7 @@ public abstract class k22 extends FrameLayout {
     public final RectF x;
     public View y;
 
-    public k22(w22 w22Var, stb stbVar, Context context) {
+    public k22(w22 w22Var, rtb rtbVar, Context context) {
         super(context);
         this.s = new ArrayList();
         this.w = new ArrayList();
@@ -42,7 +42,7 @@ public abstract class k22 extends FrameLayout {
         this.G = new j22(this, (byte) 0);
         this.H = new j22(this, (byte) 1);
         this.I = new j22(this, (byte) 2);
-        this.c = stbVar;
+        this.c = rtbVar;
         this.d = w22Var;
     }
 
@@ -68,10 +68,10 @@ public abstract class k22 extends FrameLayout {
         return !(this instanceof t82);
     }
 
-    public final void a(mc9 mc9Var) {
+    public final void a(lc9 lc9Var) {
         w22 w22Var = this.d;
         if (w22Var.H4 != null) {
-            w22Var.e.b(mc9Var);
+            w22Var.e.b(lc9Var);
         }
     }
 
@@ -193,7 +193,7 @@ public abstract class k22 extends FrameLayout {
         return ol.M(4.0f);
     }
 
-    public ArrayList<xub> getThemeDescriptions() {
+    public ArrayList<wub> getThemeDescriptions() {
         return null;
     }
 
@@ -225,9 +225,9 @@ public abstract class k22 extends FrameLayout {
     }
 
     public void j(ArrayList arrayList) {
-        mc9 mc9Var = this.e;
-        if (mc9Var != null) {
-            arrayList.add(mc9Var);
+        lc9 lc9Var = this.e;
+        if (lc9Var != null) {
+            arrayList.add(lc9Var);
         }
     }
 
@@ -259,12 +259,12 @@ public abstract class k22 extends FrameLayout {
         return false;
     }
 
-    public void setBlur3Capture(mc9 mc9Var) {
+    public void setBlur3Capture(lc9 lc9Var) {
         w22 w22Var = this.d;
         if (w22Var.H4 != null) {
-            w22Var.e.b(mc9Var);
+            w22Var.e.b(lc9Var);
         }
-        this.e = mc9Var;
+        this.e = lc9Var;
     }
 
     public final void setHeaderBackIcon(int i) {

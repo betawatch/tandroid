@@ -1,28 +1,13 @@
 // default package
 
-import android.graphics.Paint;
-import android.text.style.LineHeightSpan;
+import android.view.animation.DecelerateInterpolator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class th8 implements LineHeightSpan {
-    public final /* synthetic */ byte a;
-
-    public /* synthetic */ th8(byte b) {
-        this.a = b;
-    }
-
-    @Override // android.text.style.LineHeightSpan
-    public final void chooseHeight(CharSequence charSequence, int i, int i2, int i3, int i4, Paint.FontMetricsInt fontMetricsInt) {
-        switch (this.a) {
-            case 0:
-                fontMetricsInt.descent = ol.M(4.0f) + fontMetricsInt.descent;
-                fontMetricsInt.ascent = fontMetricsInt.ascent;
-                break;
-            default:
-                fontMetricsInt.ascent -= ol.M(2.0f);
-                fontMetricsInt.top -= ol.M(2.0f);
-                break;
-        }
-    }
+public final class th8 {
+    public static final th8 e = new th8();
+    public DecelerateInterpolator b;
+    public short a = 200;
+    public boolean c = true;
+    public boolean d = true;
 }

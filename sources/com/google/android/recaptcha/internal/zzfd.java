@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzfd extends ulb implements av4 {
+final class zzfd extends tlb implements zu4 {
     int zza;
     final /* synthetic */ long zzb;
     final /* synthetic */ zzfp zzc;
@@ -24,32 +24,32 @@ final class zzfd extends ulb implements av4 {
         return zzfdVar;
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzfd) create((zzhk) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzfd) create((zzhk) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     @Override // ng0
     public final Object invokeSuspend(Object obj) {
         try {
             if (this.zza != 0) {
-                k4f.b(obj);
+                j4f.b(obj);
             } else {
-                k4f.b(obj);
+                j4f.b(obj);
                 zzhk zzhkVar = (zzhk) this.zze;
                 long j = this.zzb;
                 zzfc zzfcVar = new zzfc(zzhkVar, this.zzc, this.zzd, j, null);
                 this.zza = 1;
-                Object a = c7f.a(j, zzfcVar, this);
+                Object a = b7f.a(j, zzfcVar, this);
                 sz2 sz2Var = sz2.a;
                 if (a == sz2Var) {
                     return sz2Var;
                 }
             }
-            return gfc.a;
+            return ffc.a;
         } catch (zzcg e) {
             throw e;
-        } catch (kyb e2) {
+        } catch (jyb e2) {
             throw new zzcg(zzce.zzb, zzcd.zzb, e2.getMessage(), null, 8, null);
         } catch (Exception e3) {
             throw new zzcg(zzce.zzb, zzcd.zzap, e3.getMessage(), null, 8, null);

@@ -1,36 +1,16 @@
 // default package
 
-import android.animation.ValueAnimator;
-import android.view.WindowManager;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class erc implements ValueAnimator.AnimatorUpdateListener {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ hrc b;
-
-    public /* synthetic */ erc(hrc hrcVar, byte b) {
-        this.a = b;
-        this.b = hrcVar;
+public final class erc implements RendererCommon.RendererEvents {
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFrameResolutionChanged(int i, int i2, int i3) {
+        ol.d3(new gya((byte) 12));
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
-        byte b = this.a;
-        hrc hrcVar = this.b;
-        switch (b) {
-            case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams = hrcVar.d;
-                layoutParams.x = (int) floatValue;
-                ol.O3(hrcVar.c, hrcVar.a, layoutParams);
-                break;
-            default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                WindowManager.LayoutParams layoutParams2 = hrcVar.d;
-                layoutParams2.y = (int) floatValue2;
-                ol.O3(hrcVar.c, hrcVar.a, layoutParams2);
-                break;
-        }
+    @Override // org.webrtc.RendererCommon.RendererEvents
+    public final void onFirstFrameRendered() {
     }
 }

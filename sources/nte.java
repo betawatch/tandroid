@@ -1,67 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nte extends lde {
-    private static final nte zzb;
-    private int zzd;
-    private int zze = 0;
-    private Object zzf;
-    private int zzg;
-    private int zzh;
-
-    static {
-        nte nteVar = new nte();
-        zzb = nteVar;
-        lde.k(nte.class, nteVar);
-    }
-
-    public static void o(nte nteVar, lve lveVar) {
-        nteVar.zzh = lveVar.a;
-        nteVar.zzd |= 2;
-    }
-
-    public static /* synthetic */ void p(nte nteVar, nze nzeVar) {
-        nteVar.zzf = nzeVar;
-        nteVar.zze = 4;
-    }
-
-    public static /* synthetic */ void q(nte nteVar, l2f l2fVar) {
-        nteVar.zzf = l2fVar;
-        nteVar.zze = 3;
-    }
-
-    public static /* synthetic */ void r(nte nteVar, int i) {
-        nteVar.zzg = i - 1;
-        nteVar.zzd |= 1;
-    }
-
-    public static vse s() {
-        return (vse) zzb.f();
-    }
-
-    @Override // lde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
-        }
-        if (i2 == 2) {
-            return new dme(zzb, "\u0004\u0005\u0001\u0001\u0001\u0005\u0005\u0000\u0000\u0000\u0001᠌\u0000\u0002<\u0000\u0003<\u0000\u0004<\u0000\u0005᠌\u0001", new Object[]{"zzf", "zze", "zzd", "zzg", h2e.c, txe.class, l2f.class, nze.class, "zzh", h2e.e});
-        }
-        if (i2 == 3) {
-            return new nte();
-        }
-        if (i2 == 4) {
-            return new vse(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
-    }
-
-    public final nze n() {
-        return this.zze == 4 ? (nze) this.zzf : nze.o();
+public final class nte extends ggd {
+    @Override // ggd
+    public final void U() {
     }
 }

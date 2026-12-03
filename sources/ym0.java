@@ -12,19 +12,19 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.PhotoViewer;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ym0 implements qic {
+public final /* synthetic */ class ym0 implements pic {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ ym0(xi1 xi1Var) {
         this.a = (byte) 3;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
-        t87 messageObject;
-        t87 messageObject2;
+        s87 messageObject;
+        s87 messageObject2;
         switch (this.a) {
             case 0:
                 View view = (View) obj;
@@ -57,8 +57,8 @@ public final /* synthetic */ class ym0 implements qic {
                 break;
             case 6:
                 View view4 = (View) obj;
-                if (view4 instanceof g69) {
-                    ((g69) view4).c.invalidate();
+                if (view4 instanceof f69) {
+                    ((f69) view4).c.invalidate();
                     break;
                 }
                 break;
@@ -89,10 +89,10 @@ public final /* synthetic */ class ym0 implements qic {
                 ((View) obj).invalidate();
                 break;
             case 13:
-                ((e95) obj).a();
+                ((d95) obj).a();
                 break;
             case 14:
-                ((e95) obj).b();
+                ((d95) obj).b();
                 break;
             case 15:
                 ((Boolean) obj).getClass();
@@ -108,13 +108,13 @@ public final /* synthetic */ class ym0 implements qic {
                 break;
             case 18:
                 View view8 = (View) obj;
-                if (view8 instanceof d57) {
-                    d57 d57Var = (d57) view8;
-                    d57Var.b.invalidate();
-                    d57Var.c.invalidate();
+                if (view8 instanceof c57) {
+                    c57 c57Var = (c57) view8;
+                    c57Var.b.invalidate();
+                    c57Var.c.invalidate();
                     break;
-                } else if (view8 instanceof g69) {
-                    ((g69) view8).c.invalidate();
+                } else if (view8 instanceof f69) {
+                    ((f69) view8).c.invalidate();
                     break;
                 } else {
                     view8.invalidate();
@@ -129,7 +129,7 @@ public final /* synthetic */ class ym0 implements qic {
                         break;
                     }
                 } else {
-                    ol.d3(new rk6((byte) 7));
+                    ol.d3(new qk6((byte) 7));
                     break;
                 }
                 break;
@@ -149,32 +149,32 @@ public final /* synthetic */ class ym0 implements qic {
                 break;
             case 23:
                 View view9 = (View) obj;
-                if (view9 instanceof g69) {
-                    ((g69) view9).d.a(false, true);
+                if (view9 instanceof f69) {
+                    ((f69) view9).d.a(false, true);
                     break;
                 }
                 break;
             case 24:
                 HashSet hashSet = (HashSet) obj;
-                String str = pf6.D0().B.f;
-                hashSet.addAll(pj9.c0());
-                SharedPreferences.Editor edit = zg7.e1().edit();
+                String str = of6.D0().B.f;
+                hashSet.addAll(oj9.c0());
+                SharedPreferences.Editor edit = yg7.e1().edit();
                 if (hashSet.size() == 1 && TextUtils.equals((CharSequence) hashSet.iterator().next(), str)) {
                     edit.remove("translate_button_restricted_languages");
                 } else {
                     edit.putStringSet("translate_button_restricted_languages", hashSet);
                 }
                 edit.putInt("translate_button_restricted_languages_version", 2).apply();
-                pj9.s = false;
+                oj9.s = false;
                 for (int i = 0; i < 4; i++) {
                     try {
-                        zg7.s1(i).j4.f();
+                        yg7.s1(i).j4.f();
                     } catch (Exception unused) {
                     }
                 }
                 break;
             case 25:
-                es7.e().k(((Boolean) obj).booleanValue() ? 99 : 100, 4);
+                ds7.e().k(((Boolean) obj).booleanValue() ? 99 : 100, 4);
                 break;
             case 26:
                 View view10 = (View) obj;
@@ -185,15 +185,15 @@ public final /* synthetic */ class ym0 implements qic {
                 break;
             case 28:
                 View view11 = (View) obj;
-                if (view11 instanceof r8b) {
-                    ((r8b) view11).a(true);
+                if (view11 instanceof q8b) {
+                    ((q8b) view11).a(true);
                     break;
                 }
                 break;
             default:
                 View view12 = (View) obj;
-                if (view12 instanceof r8b) {
-                    ((r8b) view12).c(true);
+                if (view12 instanceof q8b) {
+                    ((q8b) view12).c(true);
                     break;
                 }
                 break;

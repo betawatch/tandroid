@@ -1,33 +1,50 @@
 // default package
 
-import android.graphics.RenderNode;
 import android.view.View;
-import android.view.ViewGroup;
+import java.util.List;
+import org.telegram.messenger.beta.R;
+import org.telegram.messenger.voip.GroupCallMessage;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class vd5 extends rd5 {
-    public final /* synthetic */ yd5 h;
+public final class vd5 extends yd3 {
+    public final /* synthetic */ xd5 F;
 
-    public vd5(yd5 yd5Var) {
-        this.h = yd5Var;
-        this.e = -1;
+    public vd5(xd5 xd5Var) {
+        this.F = xd5Var;
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        qd5 qd5Var = new qd5(viewGroup.getContext());
-        qd5Var.setPadding(ol.M(22.0f), 0, ol.M(22.0f), 0);
-        pd5 pd5Var = new pd5(qd5Var);
-        yd5 yd5Var = this.h;
-        View view = yd5Var.X0;
-        RenderNode renderNode = yd5Var.V0;
-        float f = yd5Var.W0;
-        qd5 qd5Var2 = pd5Var.v;
-        qd5Var2.H = view;
-        qd5Var2.F = renderNode;
-        qd5Var2.G = f;
-        qd5Var2.setDelegate(yd5Var.Z0);
-        return pd5Var;
+    @Override // yd3
+    public final float A(View view) {
+        return 0.6f;
+    }
+
+    @Override // rra
+    public final void w(od9 od9Var) {
+        ea9 ea9Var;
+        wd5 wd5Var;
+        xd5 xd5Var = this.F;
+        ud5 ud5Var = xd5Var.T0;
+        int b = od9Var.b();
+        List list = ud5Var.c;
+        GroupCallMessage groupCallMessage = null;
+        if (list != null && b >= 0 && b < list.size()) {
+            groupCallMessage = (GroupCallMessage) ud5Var.c.get(b);
+        }
+        if (groupCallMessage == null || (ea9Var = groupCallMessage.visibleReaction) == null) {
+            return;
+        }
+        View view = od9Var.a;
+        if (!(view instanceof pd5) || (wd5Var = xd5Var.Y0) == null) {
+            return;
+        }
+        dd5 dd5Var = ((fb5) wd5Var).a;
+        aa9 aa9Var = new aa9(dd5Var.getContext(), null, dd5Var.z1, (pd5) view, null, 0.0f, 0.0f, ea9Var, dd5Var.a, 1, false);
+        aa9.B = aa9Var;
+        x99 x99Var = aa9Var.i;
+        x99Var.setTag(R.id.parent_tag, 1);
+        dd5Var.c.addView(x99Var);
+        aa9Var.s = true;
+        aa9Var.y = System.currentTimeMillis();
     }
 }

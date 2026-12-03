@@ -1,37 +1,13 @@
 // default package
 
-import org.telegram.ui.PremiumPreviewFragment;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class bg5 implements Runnable {
+public final /* synthetic */ class bg5 {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ mg5 b;
+    public final /* synthetic */ Object b;
 
-    public /* synthetic */ bg5(mg5 mg5Var, byte b) {
+    public /* synthetic */ bg5(Object obj, byte b) {
         this.a = b;
-        this.b = mg5Var;
-    }
-
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        mg5 mg5Var = this.b;
-        switch (b) {
-            case 0:
-                mg5Var.finishFragment();
-                break;
-            case 1:
-                mg5Var.k0();
-                mg5Var.g0();
-                break;
-            case 2:
-                mg5Var.getClass();
-                mg5Var.presentFragment(new PremiumPreviewFragment(0, "noncontacts"));
-                break;
-            default:
-                mg5Var.n.postOnAnimation(new bg5(mg5Var, (byte) 1));
-                break;
-        }
+        this.b = obj;
     }
 }

@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class n54 {
     public static final int[] a = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, 36, -1, -1, -1, 37, 38, -1, -1, -1, -1, 39, 40, -1, 41, 42, 43, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 44, -1, -1, -1, -1, -1, -1, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, -1, -1, -1, -1, -1};
@@ -19,9 +19,9 @@ public abstract class n54 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static void a(String str, vk7 vk7Var, ok0 ok0Var, Charset charset) {
+    public static void a(String str, uk7 uk7Var, ok0 ok0Var, Charset charset) {
         int i;
-        int ordinal = vk7Var.ordinal();
+        int ordinal = uk7Var.ordinal();
         int i2 = 0;
         if (ordinal == 1) {
             int length = str.length();
@@ -78,9 +78,9 @@ public abstract class n54 {
             return;
         }
         if (ordinal != 6) {
-            throw new s40("Invalid mode: " + vk7Var);
+            throw new s40("Invalid mode: " + uk7Var);
         }
-        Charset charset2 = yib.b;
+        Charset charset2 = xib.b;
         if (charset2 == null) {
             throw new s40("SJIS Charset not supported on this platform");
         }
@@ -98,7 +98,7 @@ public abstract class n54 {
                     if (i != -1) {
                         throw new s40("Invalid byte sequence");
                     }
-                    ok0Var.b(((i >> 8) * es7.V2) + (i & es7.d4), 13);
+                    ok0Var.b(((i >> 8) * ds7.V2) + (i & ds7.d4), 13);
                     i2 += 2;
                 } else {
                     i8 = 49472;
@@ -123,14 +123,14 @@ public abstract class n54 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static b8c b(String str, t64 t64Var, AbstractMap abstractMap) {
+    public static a8c b(String str, t64 t64Var, AbstractMap abstractMap) {
         Charset forName;
         int i;
         int i2;
-        vk7 vk7Var;
+        uk7 uk7Var;
         int i3;
-        yjc yjcVar;
-        yjc yjcVar2;
+        xjc xjcVar;
+        xjc xjcVar2;
         ok0 ok0Var;
         kl1 a2;
         int length;
@@ -154,15 +154,15 @@ public abstract class n54 {
                 forName = Charset.forName(abstractMap.get(l54Var3).toString());
             } catch (UnsupportedCharsetException unused) {
             }
-            vk7 vk7Var2 = vk7.h;
+            uk7 uk7Var2 = uk7.h;
             int i11 = 8;
             int i12 = 4;
             if (z2) {
                 i = 0;
                 i2 = 1;
-                Charset charset2 = yib.b;
+                Charset charset2 = xib.b;
                 if (charset2 != null && charset2.equals(forName) && c(str)) {
-                    vk7Var = vk7.r;
+                    uk7Var = uk7.r;
                 } else {
                     boolean z3 = false;
                     boolean z4 = false;
@@ -180,15 +180,15 @@ public abstract class n54 {
                             }
                             i13++;
                         } else if (z3) {
-                            vk7Var = vk7.e;
+                            uk7Var = uk7.e;
                         } else if (z4) {
-                            vk7Var = vk7.d;
+                            uk7Var = uk7.d;
                         }
                     }
-                    vk7Var = vk7Var2;
+                    uk7Var = uk7Var2;
                 }
                 ok0 ok0Var2 = new ok0();
-                if (vk7Var == vk7Var2 && containsKey && (a2 = kl1.a(forName)) != null) {
+                if (uk7Var == uk7Var2 && containsKey && (a2 = kl1.a(forName)) != null) {
                     i3 = 4;
                     ok0Var2.b(7, 4);
                     ok0Var2.b(a2.a[0], 8);
@@ -198,22 +198,22 @@ public abstract class n54 {
                 if (z) {
                     ok0Var2.b(5, i3);
                 }
-                ok0Var2.b(vk7Var.b, i3);
+                ok0Var2.b(uk7Var.b, i3);
                 ok0 ok0Var3 = new ok0();
-                a(str, vk7Var, ok0Var3, forName);
+                a(str, uk7Var, ok0Var3, forName);
                 l54 l54Var4 = l54.r;
                 if (!abstractMap.containsKey(l54Var4)) {
-                    int a3 = vk7Var.a(yjc.c(1)) + ok0Var2.b + ok0Var3.b;
+                    int a3 = uk7Var.a(xjc.c(1)) + ok0Var2.b + ok0Var3.b;
                     int i14 = 1;
                     while (i14 <= 40) {
-                        yjc c = yjc.c(i14);
+                        xjc c = xjc.c(i14);
                         if (d(a3, c, t64Var)) {
-                            int a4 = vk7Var.a(c) + ok0Var2.b + ok0Var3.b;
+                            int a4 = uk7Var.a(c) + ok0Var2.b + ok0Var3.b;
                             int i15 = 1;
                             while (i15 <= 40) {
-                                yjc c2 = yjc.c(i15);
+                                xjc c2 = xjc.c(i15);
                                 if (d(a4, c2, t64Var)) {
-                                    yjcVar = c2;
+                                    xjcVar = c2;
                                 } else {
                                     i15++;
                                     i11 = 8;
@@ -228,8 +228,8 @@ public abstract class n54 {
                     }
                     throw new s40("Data too big");
                 }
-                yjcVar = yjc.c(Integer.parseInt(abstractMap.get(l54Var4).toString()));
-                if (!d(vk7Var.a(yjcVar) + ok0Var2.b + ok0Var3.b, yjcVar, t64Var)) {
+                xjcVar = xjc.c(Integer.parseInt(abstractMap.get(l54Var4).toString()));
+                if (!d(uk7Var.a(xjcVar) + ok0Var2.b + ok0Var3.b, xjcVar, t64Var)) {
                     throw new s40("Data too big for requested version");
                 }
                 ok0 ok0Var4 = new ok0();
@@ -238,8 +238,8 @@ public abstract class n54 {
                 for (int i17 = i; i17 < i16; i17++) {
                     ok0Var4.a(ok0Var2.d(i17));
                 }
-                int e = vk7Var == vk7Var2 ? ok0Var3.e() : str.length();
-                int a5 = vk7Var.a(yjcVar);
+                int e = uk7Var == uk7Var2 ? ok0Var3.e() : str.length();
+                int a5 = uk7Var.a(xjcVar);
                 int i18 = 1 << a5;
                 if (e >= i18) {
                     StringBuilder sb = new StringBuilder();
@@ -254,29 +254,29 @@ public abstract class n54 {
                 for (int i20 = i; i20 < i19; i20++) {
                     ok0Var4.a(ok0Var3.d(i20));
                 }
-                vk7Var2 = vk7Var;
-                yjcVar2 = yjcVar;
+                uk7Var2 = uk7Var;
+                xjcVar2 = xjcVar;
                 ok0Var = ok0Var4;
             } else {
                 if (forName.equals(charset)) {
                     forName = null;
                 }
-                qk4 qk4Var = new qk4();
-                qk4Var.b = str;
-                qk4Var.a = z;
-                qk4Var.c = new zu3(str, forName);
-                qk4Var.d = t64Var;
-                t64 t64Var2 = (t64) qk4Var.d;
-                yjc[] yjcVarArr = {qk4.v(1), qk4.v(2), qk4.v(3)};
-                no3[] no3VarArr = {qk4Var.n(yjcVarArr[0]), qk4Var.n(yjcVarArr[1]), qk4Var.n(yjcVarArr[2])};
+                pk4 pk4Var = new pk4();
+                pk4Var.b = str;
+                pk4Var.a = z;
+                pk4Var.c = new zu3(str, forName);
+                pk4Var.d = t64Var;
+                t64 t64Var2 = (t64) pk4Var.d;
+                xjc[] xjcVarArr = {pk4.v(1), pk4.v(2), pk4.v(3)};
+                no3[] no3VarArr = {pk4Var.n(xjcVarArr[0]), pk4Var.n(xjcVarArr[1]), pk4Var.n(xjcVarArr[2])};
                 int i21 = 0;
                 int i22 = -1;
                 int i23 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 for (int i24 = 3; i21 < i24; i24 = 3) {
                     no3 no3Var = no3VarArr[i21];
                     int i25 = i10;
-                    int x = no3Var.x((yjc) no3Var.b);
-                    if (d(x, yjcVarArr[i21], t64Var2) && x < i23) {
+                    int x = no3Var.x((xjc) no3Var.b);
+                    if (d(x, xjcVarArr[i21], t64Var2) && x < i23) {
                         i22 = i21;
                         i23 = x;
                     }
@@ -295,40 +295,40 @@ public abstract class n54 {
                 while (i26 < size) {
                     Object obj = arrayList.get(i26);
                     i26++;
-                    mk7 mk7Var = (mk7) obj;
-                    int i27 = mk7Var.c;
-                    no3 no3Var3 = mk7Var.e;
+                    lk7 lk7Var = (lk7) obj;
+                    int i27 = lk7Var.c;
+                    no3 no3Var3 = lk7Var.e;
                     int i28 = i9;
-                    qk4 qk4Var2 = (qk4) no3Var3.c;
-                    vk7 vk7Var3 = mk7Var.a;
-                    ok0Var5.b(vk7Var3.b, i12);
-                    int i29 = mk7Var.d;
+                    pk4 pk4Var2 = (pk4) no3Var3.c;
+                    uk7 uk7Var3 = lk7Var.a;
+                    ok0Var5.b(uk7Var3.b, i12);
+                    int i29 = lk7Var.d;
                     if (i29 > 0) {
-                        ok0Var5.b(mk7Var.a(), vk7Var3.a((yjc) no3Var3.b));
+                        ok0Var5.b(lk7Var.a(), uk7Var3.a((xjc) no3Var3.b));
                     }
-                    if (vk7Var3 == vk7.n) {
-                        ok0Var5.b(kl1.a(((zu3) qk4Var2.c).a[i27].charset()).a[i28], 8);
+                    if (uk7Var3 == uk7.n) {
+                        ok0Var5.b(kl1.a(((zu3) pk4Var2.c).a[i27].charset()).a[i28], 8);
                     } else if (i29 > 0) {
-                        String str2 = (String) qk4Var2.b;
-                        int i30 = mk7Var.b;
-                        a(str2.substring(i30, i29 + i30), vk7Var3, ok0Var5, ((zu3) qk4Var2.c).a[i27].charset());
+                        String str2 = (String) pk4Var2.b;
+                        int i30 = lk7Var.b;
+                        a(str2.substring(i30, i29 + i30), uk7Var3, ok0Var5, ((zu3) pk4Var2.c).a[i27].charset());
                     }
                     i9 = i28;
                     i12 = 4;
                 }
                 i = i9;
-                yjcVar2 = (yjc) no3Var2.b;
+                xjcVar2 = (xjc) no3Var2.b;
                 ok0Var = ok0Var5;
             }
-            cj0 cj0Var = yjcVar2.c[t64Var.ordinal()];
-            int i31 = yjcVar2.d;
+            cj0 cj0Var = xjcVar2.c[t64Var.ordinal()];
+            int i31 = xjcVar2.d;
             int i32 = cj0Var.a;
-            xjc[] xjcVarArr = (xjc[]) cj0Var.b;
-            length = xjcVarArr.length;
+            wjc[] wjcVarArr = (wjc[]) cj0Var.b;
+            length = wjcVarArr.length;
             i4 = i;
             int i33 = i4;
             while (i4 < length) {
-                i33 += xjcVarArr[i4].a;
+                i33 += wjcVarArr[i4].a;
                 i4++;
             }
             int i34 = i31 - (i33 * i32);
@@ -356,8 +356,8 @@ public abstract class n54 {
                 throw new s40("Bits size does not equal capacity");
             }
             int i38 = 0;
-            for (xjc xjcVar : xjcVarArr) {
-                i38 += xjcVar.a;
+            for (wjc wjcVar : wjcVarArr) {
+                i38 += wjcVar.a;
             }
             if (ok0Var.e() != i34) {
                 throw new s40("Number of bits and data bytes does not match");
@@ -422,7 +422,7 @@ public abstract class n54 {
                 for (int i61 = 0; i61 < i51; i61++) {
                     iArr3[i61] = bArr2[i61] & 255;
                 }
-                new tp4(ux4.l).W(iArr3, i60);
+                new sp4(tx4.l).W(iArr3, i60);
                 byte[] bArr3 = new byte[i60];
                 int i62 = 0;
                 while (i62 < i60) {
@@ -468,17 +468,17 @@ public abstract class n54 {
                 }
             }
             if (i31 != ok0Var6.e()) {
-                StringBuilder m = dn9.m(i31, "Interleaving error: ", " and ");
+                StringBuilder m = cn9.m(i31, "Interleaving error: ", " and ");
                 m.append(ok0Var6.e());
                 m.append(" differ.");
                 throw new s40(m.toString());
             }
-            b8c b8cVar = new b8c();
-            b8cVar.b = -1;
-            b8cVar.d = t64Var;
-            b8cVar.c = vk7Var2;
-            b8cVar.e = yjcVar2;
-            int i67 = (yjcVar2.a << 2) + 17;
+            a8c a8cVar = new a8c();
+            a8cVar.b = -1;
+            a8cVar.d = t64Var;
+            a8cVar.c = uk7Var2;
+            a8cVar.e = xjcVar2;
+            int i67 = (xjcVar2.a << 2) + 17;
             qk0 qk0Var = new qk0(i67, i67);
             l54 l54Var5 = l54.s;
             if (abstractMap.containsKey(l54Var5)) {
@@ -495,9 +495,9 @@ public abstract class n54 {
                 int i69 = ConnectionsManager.DEFAULT_DATACENTER_ID;
                 int i70 = 0;
                 while (i70 < i6) {
-                    fmd.a(ok0Var6, t64Var, yjcVar2, i70, qk0Var);
+                    emd.a(ok0Var6, t64Var, xjcVar2, i70, qk0Var);
                     int i71 = 0;
-                    int a6 = vze.a(qk0Var, false) + vze.a(qk0Var, true);
+                    int a6 = uze.a(qk0Var, false) + uze.a(qk0Var, true);
                     byte[][] bArr6 = (byte[][]) qk0Var.d;
                     int i72 = qk0Var.b;
                     int i73 = qk0Var.c;
@@ -639,22 +639,22 @@ public abstract class n54 {
                 }
                 i7 = i68;
             }
-            b8cVar.b = i7;
-            fmd.a(ok0Var6, t64Var, yjcVar2, i7, qk0Var);
-            b8cVar.f = qk0Var;
-            return b8cVar;
+            a8cVar.b = i7;
+            emd.a(ok0Var6, t64Var, xjcVar2, i7, qk0Var);
+            a8cVar.f = qk0Var;
+            return a8cVar;
         }
         forName = charset;
-        vk7 vk7Var22 = vk7.h;
+        uk7 uk7Var22 = uk7.h;
         int i112 = 8;
         int i122 = 4;
         if (z2) {
         }
-        cj0 cj0Var2 = yjcVar2.c[t64Var.ordinal()];
-        int i312 = yjcVar2.d;
+        cj0 cj0Var2 = xjcVar2.c[t64Var.ordinal()];
+        int i312 = xjcVar2.d;
         int i322 = cj0Var2.a;
-        xjc[] xjcVarArr2 = (xjc[]) cj0Var2.b;
-        length = xjcVarArr2.length;
+        wjc[] wjcVarArr2 = (wjc[]) cj0Var2.b;
+        length = wjcVarArr2.length;
         i4 = i;
         int i332 = i4;
         while (i4 < length) {
@@ -666,7 +666,7 @@ public abstract class n54 {
     }
 
     public static boolean c(String str) {
-        byte[] bytes = str.getBytes(yib.b);
+        byte[] bytes = str.getBytes(xib.b);
         int length = bytes.length;
         if (length % 2 != 0) {
             return false;
@@ -680,13 +680,13 @@ public abstract class n54 {
         return true;
     }
 
-    public static boolean d(int i, yjc yjcVar, t64 t64Var) {
-        int i2 = yjcVar.d;
-        cj0 cj0Var = yjcVar.c[t64Var.ordinal()];
+    public static boolean d(int i, xjc xjcVar, t64 t64Var) {
+        int i2 = xjcVar.d;
+        cj0 cj0Var = xjcVar.c[t64Var.ordinal()];
         byte b2 = cj0Var.a;
         int i3 = 0;
-        for (xjc xjcVar : (xjc[]) cj0Var.b) {
-            i3 += xjcVar.a;
+        for (wjc wjcVar : (wjc[]) cj0Var.b) {
+            i3 += wjcVar.a;
         }
         return i2 - (i3 * b2) >= (i + 7) / 8;
     }

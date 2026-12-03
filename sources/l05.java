@@ -1,69 +1,44 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class l05 implements ta4, b25, zi0 {
-    public final /* synthetic */ h15 a;
+public final /* synthetic */ class l05 implements pic {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ g15 b;
 
-    public /* synthetic */ l05(h15 h15Var) {
-        this.a = h15Var;
+    public /* synthetic */ l05(g15 g15Var, byte b) {
+        this.a = b;
+        this.b = g15Var;
     }
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
-        bra braVar = this.a.q2;
-        if (braVar != null) {
-            braVar.setTitlesAlpha(f);
-        }
-    }
-
-    @Override // zi0
-    public final void f(ej0 ej0Var, List list) {
-        int i;
-        h15 h15Var = this.a;
-        ArrayList arrayList = h15Var.c2;
-        Iterator it = list.iterator();
-        long j = 0;
-        while (true) {
-            i = 0;
-            if (!it.hasNext()) {
+    @Override // pic
+    public final void a(Object obj) {
+        byte b = this.a;
+        g15 g15Var = this.b;
+        switch (b) {
+            case 0:
+                g15Var.q2.setTitleMinSideInset(ol.M(6.0f) + ((Integer) obj).intValue());
                 break;
-            }
-            gu8 gu8Var = (gu8) it.next();
-            int size = arrayList.size();
-            while (true) {
-                if (i < size) {
-                    Object obj = arrayList.get(i);
-                    i++;
-                    yz4 yz4Var = (yz4) obj;
-                    if (yz4Var.h() != null && yz4Var.h().equals(gu8Var.c)) {
-                        yz4Var.h = gu8Var;
-                        if (yz4Var.f() > j) {
-                            j = yz4Var.f();
+            default:
+                List list = (List) obj;
+                if (g15Var.getContext() != null && !g15Var.I) {
+                    ArrayList c = lo0.c(1, list);
+                    g15Var.Q1 = c;
+                    List d = lo0.d(c);
+                    g15Var.Q1 = d;
+                    if (!((ArrayList) d).isEmpty()) {
+                        g15Var.W0();
+                        kfc kfcVar = g15Var.P1;
+                        if (kfcVar != null) {
+                            kfcVar.O(true);
+                            break;
                         }
                     }
                 }
-            }
+                break;
         }
-        int size2 = arrayList.size();
-        while (i < size2) {
-            Object obj2 = arrayList.get(i);
-            i++;
-            ((yz4) obj2).g = j;
-        }
-        ol.d3(new vl4(h15Var, (byte) 18));
-    }
-
-    @Override // b25
-    public final int g() {
-        return xtb.v0(xtb.b6, this.a.H0);
-    }
-
-    @Override // ta4
-    public final void G(float f, int i) {
     }
 }

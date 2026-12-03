@@ -1,100 +1,100 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class twe extends lde {
-    private static final twe zzb;
-    private int zzd;
-    private String zze = "";
-    private String zzf = "";
-    private String zzg = "";
-    private int zzh;
-    private long zzi;
-    private long zzj;
-    private boolean zzk;
-    private int zzl;
-    private int zzm;
-    private long zzn;
-
-    static {
-        twe tweVar = new twe();
-        zzb = tweVar;
-        lde.k(twe.class, tweVar);
+public abstract class twe {
+    public static List a(int... iArr) {
+        return iArr.length == 0 ? Collections.EMPTY_LIST : new tv5(0, iArr.length, iArr);
     }
 
-    public static /* synthetic */ void n(twe tweVar, int i) {
-        tweVar.zzd |= 128;
-        tweVar.zzl = i;
+    public static int b(long j) {
+        int i = (int) j;
+        v2f.d(j, "Out of range: %s", ((long) i) == j);
+        return i;
     }
 
-    public static /* synthetic */ void o(twe tweVar, int i) {
-        tweVar.zzd |= 256;
-        tweVar.zzm = i;
+    public static int c(byte b, byte b2, byte b3, byte b4) {
+        return (b << 24) | ((b2 & 255) << 16) | ((b3 & 255) << 8) | (b4 & 255);
     }
 
-    public static /* synthetic */ void p(twe tweVar, int i) {
-        tweVar.zzd |= 8;
-        tweVar.zzh = i;
+    public static int d(long j) {
+        return j > 2147483647L ? ConnectionsManager.DEFAULT_DATACENTER_ID : j < -2147483648L ? TLObject.FLAG_31 : (int) j;
     }
 
-    public static /* synthetic */ void q(twe tweVar, long j) {
-        tweVar.zzd |= 16;
-        tweVar.zzi = j;
+    public static int[] e(Collection collection) {
+        if (collection instanceof tv5) {
+            tv5 tv5Var = (tv5) collection;
+            return Arrays.copyOfRange(tv5Var.a, tv5Var.b, tv5Var.c);
+        }
+        Object[] array = collection.toArray();
+        int length = array.length;
+        int[] iArr = new int[length];
+        for (int i = 0; i < length; i++) {
+            Object obj = array[i];
+            obj.getClass();
+            iArr[i] = ((Number) obj).intValue();
+        }
+        return iArr;
     }
 
-    public static /* synthetic */ void r(twe tweVar, long j) {
-        tweVar.zzd |= 32;
-        tweVar.zzj = j;
-    }
-
-    public static /* synthetic */ void s(twe tweVar) {
-        tweVar.zzd |= 512;
-        tweVar.zzn = 772604006L;
-    }
-
-    public static /* synthetic */ void t(twe tweVar, String str) {
+    public static Integer f(String str) {
+        Long l;
+        byte b;
+        byte b2;
         str.getClass();
-        tweVar.zzd |= 4;
-        tweVar.zzg = str;
-    }
-
-    public static /* synthetic */ void u(twe tweVar) {
-        tweVar.zzd |= 64;
-        tweVar.zzk = false;
-    }
-
-    public static /* synthetic */ void v(twe tweVar) {
-        tweVar.zzd |= 1;
-        tweVar.zze = "8.0.0";
-    }
-
-    public static /* synthetic */ void w(twe tweVar, String str) {
-        tweVar.zzd |= 2;
-        tweVar.zzf = str;
-    }
-
-    public static iwe x() {
-        return (iwe) zzb.f();
-    }
-
-    @Override // lde
-    public final Object d(int i) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+        if (!str.isEmpty()) {
+            int i = str.charAt(0) == '-' ? 1 : 0;
+            if (i != str.length()) {
+                int i2 = i + 1;
+                char charAt = str.charAt(i);
+                if (charAt < 128) {
+                    b = bm6.a[charAt];
+                } else {
+                    byte[] bArr = bm6.a;
+                    b = -1;
+                }
+                if (b >= 0 && b < 10) {
+                    long j = -b;
+                    while (true) {
+                        if (i2 < str.length()) {
+                            int i3 = i2 + 1;
+                            char charAt2 = str.charAt(i2);
+                            if (charAt2 < 128) {
+                                b2 = bm6.a[charAt2];
+                            } else {
+                                byte[] bArr2 = bm6.a;
+                                b2 = -1;
+                            }
+                            if (b2 < 0 || b2 >= 10 || j < -922337203685477580L) {
+                                break;
+                            }
+                            long j2 = j * 10;
+                            long j3 = b2;
+                            if (j2 < Long.MIN_VALUE + j3) {
+                                break;
+                            }
+                            j = j2 - j3;
+                            i2 = i3;
+                        } else if (i != 0) {
+                            l = Long.valueOf(j);
+                        } else if (j != Long.MIN_VALUE) {
+                            l = Long.valueOf(-j);
+                        }
+                    }
+                }
+            }
         }
-        if (i2 == 2) {
-            return new dme(zzb, "\u0004\n\u0000\u0001\u0001\n\n\u0000\u0000\u0000\u0001ဈ\u0000\u0002ဈ\u0002\u0003င\u0003\u0004ဂ\u0004\u0005ဈ\u0001\u0006ဂ\u0005\u0007ဇ\u0006\bင\u0007\tင\b\nဂ\t", new Object[]{"zzd", "zze", "zzg", "zzh", "zzi", "zzf", "zzj", "zzk", "zzl", "zzm", "zzn"});
+        l = null;
+        if (l == null || l.longValue() != l.intValue()) {
+            return null;
         }
-        if (i2 == 3) {
-            return new twe();
-        }
-        if (i2 == 4) {
-            return new iwe(zzb);
-        }
-        if (i2 == 5) {
-            return zzb;
-        }
-        throw null;
+        return Integer.valueOf(l.intValue());
     }
 }

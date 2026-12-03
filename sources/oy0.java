@@ -6,9 +6,9 @@ import android.graphics.Paint;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class oy0 extends View implements ptb {
+public final class oy0 extends View implements otb {
     public final /* synthetic */ qy0 a;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -28,14 +28,14 @@ public final class oy0 extends View implements ptb {
         setTranslationY(ol.n);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         qy0 qy0Var = this.a;
         Paint paint = qy0Var.d;
         try {
             bz0 bz0Var = qy0Var.a;
             if (bz0Var != null) {
-                int e = bz0Var.e(xtb.w0(null, xtb.a7, false));
+                int e = bz0Var.e(wtb.w0(null, wtb.a7, false));
                 if (paint.getColor() != e) {
                     paint.setColor(e);
                     invalidate();
@@ -44,11 +44,11 @@ public final class oy0 extends View implements ptb {
                 }
             }
         } catch (Exception e2) {
-            ve4.g(e2, true);
+            ue4.g(e2, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

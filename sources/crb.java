@@ -1,9 +1,24 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.regex.Pattern;
+import org.telegram.messenger.voip.CallAudioDevice;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class crb {
-    public static final l41 a = new l41((gl2) null, false);
-    public static final l41 b = new l41((gl2) null, true);
-    public static final l41 c = new l41(gl2.d, false);
+public final class crb {
+    public static final Pattern d = Pattern.compile("\\s+");
+    public static final us5 e = us5.p(2, CallAudioDevice.NAME_AUTO, "none");
+    public static final us5 f = us5.p(3, "dot", "sesame", "circle");
+    public static final us5 g = us5.p(2, "filled", "open");
+    public static final us5 h = us5.p(3, "after", "before", "outside");
+    public final int a;
+    public final byte b;
+    public final int c;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    public crb(int i, int i2, int i3) {
+        this.a = i;
+        this.b = i2;
+        this.c = i3;
+    }
 }

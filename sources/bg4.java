@@ -1,66 +1,52 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.util.Iterator;
-import java.util.LinkedList;
+import android.util.SparseIntArray;
+import org.telegram.messenger.a;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class bg4 extends z1 {
-    public static final /* synthetic */ gj4 d;
-    public static final /* synthetic */ gj4 e;
-    public String a;
-    public long b;
-    public LinkedList c;
+public final /* synthetic */ class bg4 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ fg4 b;
 
-    static {
-        va4 va4Var = new va4(bg4.class, "FileTypeBox.java");
-        d = va4Var.e(va4Var.d("getMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.lang.String"));
-        va4Var.e(va4Var.d("setMajorBrand", "com.coremedia.iso.boxes.FileTypeBox", "java.lang.String", "majorBrand", "void"));
-        va4Var.e(va4Var.d("setMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "long", "minorVersion", "void"));
-        e = va4Var.e(va4Var.d("getMinorVersion", "com.coremedia.iso.boxes.FileTypeBox", "", "", "long"));
-        va4Var.e(va4Var.d("getCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "", "", "java.util.List"));
-        va4Var.e(va4Var.d("setCompatibleBrands", "com.coremedia.iso.boxes.FileTypeBox", "java.util.List", "compatibleBrands", "void"));
+    public /* synthetic */ bg4(fg4 fg4Var, byte b) {
+        this.a = b;
+        this.b = fg4Var;
     }
 
-    @Override // z1
-    public final void _parseDetails(ByteBuffer byteBuffer) {
-        this.a = vwe.b(byteBuffer);
-        this.b = vwe.g(byteBuffer);
-        int remaining = byteBuffer.remaining() / 4;
-        this.c = new LinkedList();
-        for (int i = 0; i < remaining; i++) {
-            this.c.add(vwe.b(byteBuffer));
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        int i = 0;
+        fg4 fg4Var = this.b;
+        switch (b) {
+            case 0:
+                fg4Var.L = a.b.getSharedPreferences("uploadinfo", 0);
+                fg4Var.i = a.p();
+                if (d21.a) {
+                    ue4.b("start upload on slow network = " + fg4Var.i);
+                }
+                int i2 = fg4Var.i ? 1 : 8;
+                while (i < i2) {
+                    fg4Var.d();
+                    i++;
+                }
+                fg4Var.e();
+                break;
+            case 1:
+                SparseIntArray sparseIntArray = fg4Var.p;
+                while (i < sparseIntArray.size()) {
+                    ConnectionsManager.getInstance(fg4Var.a).cancelRequest(sparseIntArray.valueAt(i), true);
+                    i++;
+                }
+                break;
+            case 2:
+                fg4Var.q.clear();
+                break;
+            default:
+                fg4Var.e();
+                break;
         }
-    }
-
-    @Override // z1
-    public final void getContent(ByteBuffer byteBuffer) {
-        byteBuffer.put(mx5.d(this.a));
-        byteBuffer.putInt((int) this.b);
-        Iterator it = this.c.iterator();
-        while (it.hasNext()) {
-            byteBuffer.put(mx5.d((String) it.next()));
-        }
-    }
-
-    @Override // z1
-    public final long getContentSize() {
-        return (this.c.size() << 2) + 8;
-    }
-
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("FileTypeBox[majorBrand=");
-        cq1.r(va4.b(d, this, this));
-        sb.append(this.a);
-        sb.append(";minorVersion=");
-        cq1.r(va4.b(e, this, this));
-        sb.append(this.b);
-        for (String str : this.c) {
-            sb.append(";compatibleBrand=");
-            sb.append(str);
-        }
-        sb.append("]");
-        return sb.toString();
     }
 }

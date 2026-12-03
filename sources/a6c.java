@@ -1,42 +1,40 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class a6c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ l6c b;
+import j$.util.Objects;
+import java.util.ArrayList;
 
-    public /* synthetic */ a6c(l6c l6cVar, byte b) {
-        this.a = b;
-        this.b = l6cVar;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final /* synthetic */ class a6c implements kic {
+    public final /* synthetic */ k6c a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ long c;
+    public final /* synthetic */ Boolean d;
+
+    public /* synthetic */ a6c(k6c k6cVar, String str, long j, Boolean bool) {
+        this.a = k6cVar;
+        this.b = str;
+        this.c = j;
+        this.d = bool;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        v86 v86Var;
-        byte b = this.a;
-        l6c l6cVar = this.b;
-        switch (b) {
-            case 0:
-                l6cVar.P = null;
-                l6cVar.j();
-                break;
-            default:
-                long j = l6cVar.b;
-                if (!l6cVar.d && l6cVar.y > 0.0f && (v86Var = (v86) l6cVar.r.getLayoutManager()) != null && v86Var.M0() >= l6cVar.s.c.size() - 3) {
-                    if (!l6cVar.i()) {
-                        q4c q4cVar = zg7.s1(l6cVar.a).h4;
-                        long j2 = -j;
-                        if (!q4cVar.e(j2)) {
-                            q4cVar.o(j2);
-                            break;
-                        }
-                    } else {
-                        l6cVar.j();
-                        break;
-                    }
+    @Override // kic
+    public final void a(Object obj, Object obj2, Object obj3) {
+        ArrayList arrayList = (ArrayList) obj;
+        o4c o4cVar = (o4c) obj2;
+        Integer num = (Integer) obj3;
+        k6c k6cVar = this.a;
+        ArrayList arrayList2 = k6cVar.N;
+        k6cVar.O = 0;
+        if (this.b.equals(k6cVar.M)) {
+            if (this.c == k6cVar.V) {
+                if (Objects.equals(this.d, k6cVar.W)) {
+                    arrayList2.addAll(arrayList);
+                    k6cVar.Q = o4cVar;
+                    k6cVar.R = o4cVar == null || arrayList2.size() >= num.intValue();
+                    k6cVar.n();
                 }
-                break;
+            }
         }
     }
 }

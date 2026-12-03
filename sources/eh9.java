@@ -1,35 +1,38 @@
 // default package
 
-import android.net.Uri;
+import j$.util.DesugarCollections;
+import java.math.RoundingMode;
 import java.util.ArrayList;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class eh9 extends fh9 {
-    public final x79 f;
-    public final yt8 h;
+public abstract class eh9 {
+    public final cr4 a;
+    public final is5 b;
+    public final long c;
+    public final List d;
+    public final w79 e;
 
-    public eh9(dr4 dr4Var, js5 js5Var, x4a x4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        super(dr4Var, js5Var, x4aVar, arrayList, arrayList2, arrayList3);
-        Uri.parse(((uh0) js5Var.get(0)).a);
-        long j = x4aVar.e;
-        x79 x79Var = j <= 0 ? null : new x79(x4aVar.d, j, null);
-        this.f = x79Var;
-        this.h = x79Var == null ? new yt8(new x79(0L, -1L, null), (byte) 17) : null;
+    public eh9(cr4 cr4Var, is5 is5Var, x4a x4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
+        v2f.f(!is5Var.isEmpty());
+        this.a = cr4Var;
+        this.b = is5.q(is5Var);
+        this.d = DesugarCollections.unmodifiableList(arrayList);
+        this.e = x4aVar.b(this);
+        long j = x4aVar.c;
+        long j2 = x4aVar.b;
+        String str = gic.a;
+        this.c = gic.b0(j, 1000000L, j2, RoundingMode.DOWN);
     }
 
-    @Override // fh9
-    public final String a() {
+    public String a() {
         return null;
     }
 
-    @Override // fh9
-    public final i83 b() {
-        return this.h;
-    }
+    public abstract i83 b();
 
-    @Override // fh9
-    public final x79 c() {
-        return this.f;
+    public w79 c() {
+        return null;
     }
 }

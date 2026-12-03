@@ -4,37 +4,37 @@ import android.os.SystemClock;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class th0 implements f94 {
     public static final ta g = new ta(7);
-    public final r7c a;
+    public final q7c a;
     public final int b;
     public final int[] c;
-    public final dr4[] d;
+    public final cr4[] d;
     public final long[] e;
     public int f;
 
-    public th0(int i, r7c r7cVar, int[] iArr) {
-        dr4[] dr4VarArr;
+    public th0(int i, q7c q7cVar, int[] iArr) {
+        cr4[] cr4VarArr;
         int i2 = 0;
-        w2f.p(iArr.length > 0);
-        r7cVar.getClass();
-        this.a = r7cVar;
+        v2f.p(iArr.length > 0);
+        q7cVar.getClass();
+        this.a = q7cVar;
         int length = iArr.length;
         this.b = length;
-        this.d = new dr4[length];
+        this.d = new cr4[length];
         int i3 = 0;
         while (true) {
             int length2 = iArr.length;
-            dr4VarArr = this.d;
+            cr4VarArr = this.d;
             if (i3 >= length2) {
                 break;
             }
-            dr4VarArr[i3] = r7cVar.d[iArr[i3]];
+            cr4VarArr[i3] = q7cVar.d[iArr[i3]];
             i3++;
         }
-        Arrays.sort(dr4VarArr, g);
+        Arrays.sort(cr4VarArr, g);
         this.c = new int[this.b];
         while (true) {
             int i4 = this.b;
@@ -42,7 +42,7 @@ public abstract class th0 implements f94 {
                 this.e = new long[i4];
                 return;
             } else {
-                this.c[i2] = r7cVar.a(this.d[i2]);
+                this.c[i2] = q7cVar.a(this.d[i2]);
                 i2++;
             }
         }
@@ -54,14 +54,14 @@ public abstract class th0 implements f94 {
     }
 
     @Override // f94
-    public final r7c c() {
+    public final q7c c() {
         return this.a;
     }
 
     @Override // f94
-    public final int e(dr4 dr4Var) {
+    public final int e(cr4 cr4Var) {
         for (int i = 0; i < this.b; i++) {
-            if (this.d[i] == dr4Var) {
+            if (this.d[i] == cr4Var) {
                 return i;
             }
         }
@@ -102,7 +102,7 @@ public abstract class th0 implements f94 {
     }
 
     @Override // f94
-    public final dr4 i(int i) {
+    public final cr4 i(int i) {
         return this.d[i];
     }
 
@@ -127,7 +127,7 @@ public abstract class th0 implements f94 {
     }
 
     @Override // f94
-    public final dr4 n() {
+    public final cr4 n() {
         return this.d[d()];
     }
 
@@ -144,7 +144,7 @@ public abstract class th0 implements f94 {
             return false;
         }
         long[] jArr = this.e;
-        jArr[i] = Math.max(jArr[i], hic.a(elapsedRealtime, j));
+        jArr[i] = Math.max(jArr[i], gic.a(elapsedRealtime, j));
         return true;
     }
 

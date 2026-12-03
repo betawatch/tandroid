@@ -1,60 +1,15 @@
 // default package
 
-import android.content.Context;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class iff {
-    public static sqd k;
-    public static final qrd l;
-    public final String a;
-    public final String b;
-    public final xef c;
-    public final apa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+    public final Long a;
+    public final ugf b;
+    public final Boolean c;
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new qrd(objArr);
-    }
-
-    public iff(Context context, apa apaVar, xef xefVar) {
-        this.a = context.getPackageName();
-        this.b = xo2.a(context);
-        this.d = apaVar;
-        this.c = xefVar;
-        xgf.D0();
-        this.g = "play-services-mlkit-image-labeling";
-        if9.I0();
-        this.e = if9.O0(new yk7(this, (byte) 7));
-        if9.I0();
-        apaVar.getClass();
-        this.f = if9.O0(new r8f(apaVar, (byte) 2));
-        qrd qrdVar = l;
-        this.h = qrdVar.containsKey("play-services-mlkit-image-labeling") ? xu3.d(context, (String) qrdVar.get("play-services-mlkit-image-labeling"), false) : -1;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final String b() {
-        Task task = this.e;
-        return task.isSuccessful() ? (String) task.getResult() : s66.c.a(this.g);
-    }
-
-    public final boolean c(m4f m4fVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(m4fVar) == null || j - ((Long) hashMap.get(m4fVar)).longValue() > 30000;
+    public /* synthetic */ iff(myd mydVar) {
+        this.a = (Long) mydVar.b;
+        this.b = (ugf) mydVar.c;
+        this.c = (Boolean) mydVar.d;
     }
 }

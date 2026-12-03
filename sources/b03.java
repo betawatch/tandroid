@@ -4,15 +4,15 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class b03 extends View {
     public final a03 a;
 
-    public b03(Context context, stb stbVar) {
+    public b03(Context context, rtb rtbVar) {
         super(context);
         setVisibility(8);
-        a03 a03Var = new a03(this, true, stbVar);
+        a03 a03Var = new a03(this, true, rtbVar);
         this.a = a03Var;
         a03Var.F = true;
     }

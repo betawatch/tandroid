@@ -12,10 +12,10 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class tv extends View implements yrb, pw {
-    public final sm5 a;
+public final class tv extends View implements xrb, pw {
+    public final rm5 a;
     public final px b;
     public nw c;
     public nw d;
@@ -24,9 +24,9 @@ public final class tv extends View implements yrb, pw {
     public int h;
     public TL_iv.pageBlockPullquote n;
 
-    public tv(Activity activity, sm5 sm5Var, px pxVar) {
+    public tv(Activity activity, rm5 rm5Var, px pxVar) {
         super(activity);
-        this.a = sm5Var;
+        this.a = rm5Var;
         this.b = pxVar;
     }
 
@@ -46,7 +46,7 @@ public final class tv extends View implements yrb, pw {
         if (i == Integer.MAX_VALUE) {
             return -1;
         }
-        return op8.h(this.a, 18.0f, i);
+        return np8.h(this.a, 18.0f, i);
     }
 
     @Override // pw
@@ -65,16 +65,16 @@ public final class tv extends View implements yrb, pw {
         if (i == Integer.MIN_VALUE) {
             return -1;
         }
-        return op8.C(this.a, 18.0f, i);
+        return np8.C(this.a, 18.0f, i);
     }
 
     @Override // pw
     public int getLastLineBoundRight() {
         nw nwVar = this.d;
-        sm5 sm5Var = this.a;
+        rm5 rm5Var = this.a;
         if (nwVar != null) {
             int o = nwVar.o() + nwVar.s;
-            sm5Var.getClass();
+            rm5Var.getClass();
             return ol.M(18.0f) + o;
         }
         nw nwVar2 = this.c;
@@ -82,15 +82,15 @@ public final class tv extends View implements yrb, pw {
             return -1;
         }
         int o2 = nwVar2.o() + nwVar2.s;
-        sm5Var.getClass();
+        rm5Var.getClass();
         return ol.M(18.0f) + o2;
     }
 
     public /* bridge */ /* synthetic */ int getMinWidth() {
-        return op8.a(this);
+        return np8.a(this);
     }
 
-    @Override // yrb
+    @Override // xrb
     public final void k(ArrayList arrayList) {
         nw nwVar = this.c;
         if (nwVar != null) {
@@ -132,12 +132,12 @@ public final class tv extends View implements yrb, pw {
     public final void onDraw(Canvas canvas) {
         if (this.n != null) {
             nw nwVar = this.c;
-            sm5 sm5Var = this.a;
+            rm5 rm5Var = this.a;
             int i = 0;
             if (nwVar != null) {
                 canvas.save();
                 canvas.translate(this.f, this.h);
-                o.s(sm5Var, canvas, this, 0);
+                o.s(rm5Var, canvas, this, 0);
                 this.c.d(canvas, this);
                 canvas.restore();
                 i = 1;
@@ -145,7 +145,7 @@ public final class tv extends View implements yrb, pw {
             if (this.d != null) {
                 canvas.save();
                 canvas.translate(this.f, this.e);
-                o.s(sm5Var, canvas, this, i);
+                o.s(rm5Var, canvas, this, i);
                 this.d.d(canvas, this);
                 canvas.restore();
             }
@@ -164,12 +164,12 @@ public final class tv extends View implements yrb, pw {
         SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
         nw nwVar = this.c;
         px pxVar = this.b;
-        sm5 sm5Var = this.a;
-        if (nwVar != null && (g2 = o.g(sm5Var, pxVar, nwVar)) != null) {
+        rm5 rm5Var = this.a;
+        if (nwVar != null && (g2 = o.g(rm5Var, pxVar, nwVar)) != null) {
             spannableStringBuilder.append(g2);
         }
         nw nwVar2 = this.d;
-        if (nwVar2 != null && (g = o.g(sm5Var, pxVar, nwVar2)) != null) {
+        if (nwVar2 != null && (g = o.g(rm5Var, pxVar, nwVar2)) != null) {
             if (spannableStringBuilder.length() > 0) {
                 spannableStringBuilder.append((CharSequence) ", ");
             }
@@ -178,7 +178,7 @@ public final class tv extends View implements yrb, pw {
         if (spannableStringBuilder.length() == 0) {
             return;
         }
-        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) pf6.M0(2131754854, null));
+        spannableStringBuilder.append((CharSequence) ", ").append((CharSequence) of6.M0(2131754854, null));
         accessibilityNodeInfo.setText(spannableStringBuilder);
     }
 
@@ -188,20 +188,20 @@ public final class tv extends View implements yrb, pw {
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
-        sm5 sm5Var = this.a;
-        sm5Var.getClass();
+        rm5 rm5Var = this.a;
+        rm5Var.getClass();
         this.f = ol.M(18.0f);
-        sm5Var.getClass();
+        rm5Var.getClass();
         this.h = ol.M(8.0f);
         TL_iv.pageBlockPullquote pageblockpullquote = this.n;
         if (pageblockpullquote != null) {
             TL_iv.RichText richText = pageblockpullquote.text;
-            sm5 sm5Var2 = this.a;
+            rm5 rm5Var2 = this.a;
             tvVar = this;
-            nw m = o.m(sm5Var2, tvVar, null, richText, op8.h(sm5Var2, 36.0f, size), this.h, this.n, this.b);
+            nw m = o.m(rm5Var2, tvVar, null, richText, np8.h(rm5Var2, 36.0f, size), this.h, this.n, this.b);
             tvVar.c = m;
             if (m != null) {
-                sm5Var.getClass();
+                rm5Var.getClass();
                 i4 = tvVar.c.d.getHeight() + ol.M(8.0f);
                 nw nwVar = tvVar.c;
                 nwVar.s = tvVar.f;
@@ -212,18 +212,18 @@ public final class tv extends View implements yrb, pw {
             i3 = i4;
             tvVar.e = ol.M(2.0f) + i3;
             TL_iv.RichText richText2 = tvVar.n.caption;
-            sm5 sm5Var3 = tvVar.a;
-            nw m2 = o.m(sm5Var3, tvVar, null, richText2, op8.h(sm5Var3, 36.0f, size), tvVar.e, tvVar.n, tvVar.b);
+            rm5 rm5Var3 = tvVar.a;
+            nw m2 = o.m(rm5Var3, tvVar, null, richText2, np8.h(rm5Var3, 36.0f, size), tvVar.e, tvVar.n, tvVar.b);
             tvVar.d = m2;
             if (m2 != null) {
-                sm5Var.getClass();
+                rm5Var.getClass();
                 i3 += tvVar.d.d.getHeight() + ol.M(8.0f);
                 nw nwVar2 = tvVar.d;
                 nwVar2.s = tvVar.f;
                 nwVar2.w = tvVar.e;
             }
             if (i3 != 0) {
-                i3 = op8.C(sm5Var, 8.0f, i3);
+                i3 = np8.C(rm5Var, 8.0f, i3);
             }
         } else {
             tvVar = this;

@@ -1,80 +1,78 @@
 // default package
 
 import android.animation.ValueAnimator;
+import android.graphics.RectF;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class h28 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class h28 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ m28 b;
+    public final /* synthetic */ l28 b;
+    public final /* synthetic */ gia c;
 
-    public /* synthetic */ h28(m28 m28Var, byte b) {
+    public /* synthetic */ h28(l28 l28Var, gia giaVar, byte b) {
         this.a = b;
-        this.b = m28Var;
+        this.b = l28Var;
+        this.c = giaVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(final ValueAnimator valueAnimator) {
+    @Override // java.lang.Runnable
+    public final void run() {
         byte b = this.a;
-        final m28 m28Var = this.b;
+        gia giaVar = this.c;
+        l28 l28Var = this.b;
         switch (b) {
             case 0:
-                final byte b2 = 1;
-                m28Var.f.f(new Runnable() { // from class: g28
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b3 = b2;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        m28 m28Var2 = m28Var;
-                        switch (b3) {
-                            case 0:
-                                m28Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                yt8 yt8Var = m28Var2.a;
-                                if (yt8Var != null) {
-                                    yt8Var.Z();
-                                    break;
-                                }
-                                break;
-                            default:
-                                m28Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                yt8 yt8Var2 = m28Var2.a;
-                                if (yt8Var2 != null) {
-                                    yt8Var2.Z();
-                                    break;
-                                }
-                                break;
-                        }
-                    }
-                });
+                l28Var.c = giaVar;
+                RectF rectF = l28Var.h;
+                if (rectF == null) {
+                    rectF = new RectF();
+                    l28Var.h = rectF;
+                }
+                l28Var.c.a(rectF);
+                xt8 xt8Var = l28Var.a;
+                if (xt8Var != null) {
+                    xt8Var.Z();
+                    break;
+                }
                 break;
             default:
-                final byte b3 = 0;
-                m28Var.f.f(new Runnable() { // from class: g28
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b32 = b3;
-                        ValueAnimator valueAnimator2 = valueAnimator;
-                        m28 m28Var2 = m28Var;
-                        switch (b32) {
-                            case 0:
-                                m28Var2.J = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                yt8 yt8Var = m28Var2.a;
-                                if (yt8Var != null) {
-                                    yt8Var.Z();
-                                    break;
-                                }
-                                break;
-                            default:
-                                m28Var2.I = ((Float) valueAnimator2.getAnimatedValue()).floatValue();
-                                yt8 yt8Var2 = m28Var2.a;
-                                if (yt8Var2 != null) {
-                                    yt8Var2.Z();
-                                    break;
-                                }
-                                break;
+                if (giaVar != null && l28Var.q == 0) {
+                    l28Var.q = vsb.b(l28Var.g);
+                }
+                byte b2 = 0;
+                if (l28Var.H == (giaVar != null)) {
+                    if (giaVar != l28Var.d) {
+                        l28Var.d = giaVar;
+                        xt8 xt8Var2 = l28Var.a;
+                        if (xt8Var2 != null) {
+                            xt8Var2.Z();
+                            break;
                         }
                     }
-                });
+                } else {
+                    l28Var.H = giaVar != null;
+                    ValueAnimator valueAnimator = l28Var.K;
+                    if (valueAnimator != null) {
+                        valueAnimator.cancel();
+                        l28Var.K = null;
+                    }
+                    ValueAnimator ofFloat = ValueAnimator.ofFloat(l28Var.I, l28Var.H ? 1.0f : 0.0f);
+                    l28Var.K = ofFloat;
+                    ofFloat.addUpdateListener(new g28(l28Var, b2));
+                    l28Var.K.addListener(new k28(l28Var, b2));
+                    l28Var.K.setInterpolator(j63.h);
+                    l28Var.K.start();
+                    l28Var.d = giaVar;
+                    xt8 xt8Var3 = l28Var.a;
+                    if (xt8Var3 != null) {
+                        xt8Var3.Z();
+                    }
+                    if (l28Var.H) {
+                        vx0.y.a();
+                        break;
+                    }
+                }
                 break;
         }
     }

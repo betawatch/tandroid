@@ -2,9 +2,9 @@
 
 import android.text.TextPaint;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class dd1 implements kxc {
+public final /* synthetic */ class dd1 implements jxc {
     public final /* synthetic */ byte a;
     public final /* synthetic */ TextPaint b;
 
@@ -21,7 +21,7 @@ public final /* synthetic */ class dd1 implements kxc {
         return textPaint.measureText(charSequence, 0, charSequence.length());
     }
 
-    @Override // kxc
+    @Override // jxc
     public final void b(float f, float f2, int i) {
         this.b.setShadowLayer(f, 0.0f, f2, i);
     }

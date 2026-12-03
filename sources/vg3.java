@@ -1,21 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vg3 {
-    public static final vg3 c = new vg3(new xk7(18));
+    public static final vg3 c = new vg3(new wk7(18));
     public static final String d;
     public static final String e;
     public final int a = 0;
     public final int b = 0;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         d = "1";
         e = "2";
     }
 
-    public vg3(xk7 xk7Var) {
+    public vg3(wk7 wk7Var) {
     }
 
     public final boolean equals(Object obj) {

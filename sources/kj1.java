@@ -3,9 +3,9 @@
 import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class kj1 implements nv4 {
+public final class kj1 implements mv4 {
     public final jz2 a;
     public final int b;
     public final v11 c;
@@ -20,8 +20,8 @@ public final class kj1 implements nv4 {
         this.e = obj;
     }
 
-    @Override // nv4
-    public final fp4 D(int i, v11 v11Var) {
+    @Override // mv4
+    public final ep4 D(int i, v11 v11Var) {
         v11 v11Var2;
         jz2 jz2Var = this.a;
         jz2Var.getClass();
@@ -55,13 +55,13 @@ public final class kj1 implements nv4 {
             case 0:
                 return new kj1((z93) obj, jz2Var, i, v11Var2, (byte) 0);
             default:
-                return new kj1((fp4) obj, jz2Var, i, v11Var2, (byte) 1);
+                return new kj1((ep4) obj, jz2Var, i, v11Var2, (byte) 1);
         }
     }
 
-    public final Object a(gp4 gp4Var, wy2 wy2Var) {
-        Object b = ile.b(new ij1(gp4Var, this, null, (byte) 0), wy2Var);
-        return b == sz2.a ? b : gfc.a;
+    public final Object a(fp4 fp4Var, wy2 wy2Var) {
+        Object b = hle.b(new ij1(fp4Var, this, null, (byte) 0), wy2Var);
+        return b == sz2.a ? b : ffc.a;
     }
 
     public final String b() {
@@ -83,50 +83,50 @@ public final class kj1 implements nv4 {
         return getClass().getSimpleName() + '[' + jn2.f(arrayList, ", ", null, null, null, 62) + ']';
     }
 
-    @Override // fp4
-    public final Object k(gp4 gp4Var, wy2 wy2Var) {
+    @Override // ep4
+    public final Object k(fp4 fp4Var, wy2 wy2Var) {
         Object a;
         switch (this.d) {
             case 1:
                 int i = this.b;
                 sz2 sz2Var = sz2.a;
-                gfc gfcVar = gfc.a;
+                ffc ffcVar = ffc.a;
                 if (i == -3) {
                     jz2 context = wy2Var.getContext();
                     Boolean bool = Boolean.FALSE;
                     no2 no2Var = new no2((byte) 2);
                     jz2 jz2Var = this.a;
-                    jz2 plus = !((Boolean) jz2Var.fold(bool, no2Var)).booleanValue() ? context.plus(jz2Var) : pke.a(context, jz2Var, false);
-                    if (pv5.a(plus, context)) {
-                        a = ((fp4) this.e).k(gp4Var, wy2Var);
+                    jz2 plus = !((Boolean) jz2Var.fold(bool, no2Var)).booleanValue() ? context.plus(jz2Var) : oke.a(context, jz2Var, false);
+                    if (ov5.a(plus, context)) {
+                        a = ((ep4) this.e).k(fp4Var, wy2Var);
                         if (a != sz2Var) {
-                            a = gfcVar;
+                            a = ffcVar;
                         }
                         if (a != sz2Var) {
-                            return gfcVar;
+                            return ffcVar;
                         }
                     } else {
                         gl2 gl2Var = gl2.b;
-                        if (pv5.a(plus.get(gl2Var), context.get(gl2Var))) {
+                        if (ov5.a(plus.get(gl2Var), context.get(gl2Var))) {
                             jz2 context2 = wy2Var.getContext();
-                            if (!(gp4Var instanceof qda)) {
-                                gp4Var = new rp4(gp4Var, context2);
+                            if (!(fp4Var instanceof pda)) {
+                                fp4Var = new qp4(fp4Var, context2);
                             }
-                            a = m2e.a(plus, gp4Var, xod.b(plus), new jj1(this, null, (byte) 1), wy2Var);
+                            a = l2e.a(plus, fp4Var, wod.b(plus), new jj1(this, null, (byte) 1), wy2Var);
                             if (a != sz2Var) {
-                                return gfcVar;
+                                return ffcVar;
                             }
                         }
                     }
                     return a;
                 }
-                a = a(gp4Var, wy2Var);
+                a = a(fp4Var, wy2Var);
                 if (a != sz2Var) {
-                    return gfcVar;
+                    return ffcVar;
                 }
                 return a;
             default:
-                return a(gp4Var, wy2Var);
+                return a(fp4Var, wy2Var);
         }
     }
 
@@ -137,7 +137,7 @@ public final class kj1 implements nv4 {
             case 0:
                 return "block[" + ((z93) obj) + "] -> " + b();
             default:
-                return ((fp4) obj) + " -> " + b();
+                return ((ep4) obj) + " -> " + b();
         }
     }
 }

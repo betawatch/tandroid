@@ -8,35 +8,35 @@ import android.view.MotionEvent;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class td2 extends View implements ptb {
-    public final fgc a;
-    public final stb b;
+public final class td2 extends View implements otb {
+    public final egc a;
+    public final rtb b;
     public int c;
     public int d;
     public fd2 e;
     public float f;
     public int h;
 
-    public td2(Context context, stb stbVar) {
+    public td2(Context context, rtb rtbVar) {
         super(context);
-        this.b = stbVar;
-        fgc fgcVar = new fgc();
-        this.a = fgcVar;
-        fgcVar.setCallback(this);
-        fgcVar.n = pf6.M0(2131743468, null);
-        fgcVar.o = pf6.M0(2131743469, null);
-        fgcVar.p = pf6.M0(2131743467, null);
-        fgcVar.j = new ap1(this, (byte) 29);
+        this.b = rtbVar;
+        egc egcVar = new egc();
+        this.a = egcVar;
+        egcVar.setCallback(this);
+        egcVar.n = of6.M0(2131743468, null);
+        egcVar.o = of6.M0(2131743469, null);
+        egcVar.p = of6.M0(2131743467, null);
+        egcVar.j = new ap1(this, (byte) 29);
     }
 
     public final void a(Canvas canvas) {
-        stb stbVar = this.b;
-        if (stbVar != null) {
-            stbVar.c(0.0f, this.f, getMeasuredWidth(), this.h);
+        rtb rtbVar = this.b;
+        if (rtbVar != null) {
+            rtbVar.c(0.0f, this.f, getMeasuredWidth(), this.h);
         } else {
-            xtb.q(0.0f, this.f, getMeasuredWidth(), this.h);
+            wtb.q(0.0f, this.f, getMeasuredWidth(), this.h);
         }
         float M = ol.M(18.0f);
         float M2 = ol.M(6.0f);
@@ -44,13 +44,13 @@ public final class td2 extends View implements ptb {
         float M4 = ol.M(6.0f) + this.d;
         float M5 = ol.M(18.0f);
         float M6 = ol.M(18.0f);
-        Paint e = stbVar != null ? stbVar.e("paintChatActionBackground") : null;
+        Paint e = rtbVar != null ? rtbVar.e("paintChatActionBackground") : null;
         if (e == null) {
-            e = xtb.T0("paintChatActionBackground");
+            e = wtb.T0("paintChatActionBackground");
         }
         canvas.drawRoundRect(M, M2, M3, M4, M5, M6, e);
-        if (stbVar != null ? stbVar.h() : xtb.b1()) {
-            canvas.drawRoundRect(ol.M(18.0f), ol.M(6.0f), ol.M(18.0f) + this.c, ol.M(6.0f) + this.d, ol.M(18.0f), ol.M(18.0f), xtb.h2);
+        if (rtbVar != null ? rtbVar.h() : wtb.b1()) {
+            canvas.drawRoundRect(ol.M(18.0f), ol.M(6.0f), ol.M(18.0f) + this.c, ol.M(6.0f) + this.d, ol.M(18.0f), ol.M(18.0f), wtb.h2);
         }
     }
 
@@ -65,9 +65,9 @@ public final class td2 extends View implements ptb {
         int M2 = ol.M(6.0f);
         int M3 = ol.M(18.0f) + this.c;
         int M4 = ol.M(6.0f) + this.d;
-        fgc fgcVar = this.a;
-        fgcVar.setBounds(M, M2, M3, M4);
-        fgcVar.draw(canvas);
+        egc egcVar = this.a;
+        egcVar.setBounds(M, M2, M3, M4);
+        egcVar.draw(canvas);
     }
 
     @Override // android.view.View
@@ -89,7 +89,7 @@ public final class td2 extends View implements ptb {
         this.e = fd2Var;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         this.a.b();
     }
@@ -99,7 +99,7 @@ public final class td2 extends View implements ptb {
         return super.verifyDrawable(drawable) || drawable == this.a;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 

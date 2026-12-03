@@ -9,11 +9,11 @@ import android.widget.FrameLayout;
 import j$.util.Objects;
 import java.io.File;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fd1 {
     public final ed1 a;
-    public final ldb b;
+    public final kdb b;
     public gd1 c;
     public Runnable d;
     public ad1 e;
@@ -25,7 +25,7 @@ public final class fd1 {
 
     public fd1(File file, ed1 ed1Var) {
         this.a = ed1Var;
-        this.b = new ldb(new tp4(file.getAbsolutePath(), file, (byte) 29), ed1Var.G(), ed1Var.z(), new ss0(this, (byte) 22));
+        this.b = new kdb(new sp4(file.getAbsolutePath(), file, (byte) 29), ed1Var.G(), ed1Var.z(), new ss0(this, (byte) 22));
     }
 
     public static void e(View view, float[] fArr) {
@@ -55,16 +55,16 @@ public final class fd1 {
             ed1 ed1Var = this.a;
             kd1 m = ed1Var.m();
             m.setLoading(true);
-            ldb ldbVar = this.b;
-            Objects.requireNonNull(ldbVar);
-            m.setPendingProvider(new ah0(ldbVar, (byte) 29));
+            kdb kdbVar = this.b;
+            Objects.requireNonNull(kdbVar);
+            m.setPendingProvider(new ah0(kdbVar, (byte) 29));
             ed1Var.H(m);
-            ldbVar.i();
-            ldbVar.n = new cd1(ed1Var, (byte) 0);
+            kdbVar.i();
+            kdbVar.n = new cd1(ed1Var, (byte) 0);
             dd1 dd1Var = new dd1(new TextPaint(m.getEditText().getPaint()), (byte) 0);
             float lineWidth = m.getLineWidth() * 0.96f;
-            ldbVar.u = dd1Var;
-            ldbVar.v = lineWidth;
+            kdbVar.u = dd1Var;
+            kdbVar.v = lineWidth;
             gd1 gd1Var = this.c;
             if (gd1Var != null) {
                 gd1Var.e();
@@ -72,11 +72,11 @@ public final class fd1 {
             }
             Context context = m.getContext();
             FrameLayout k = ed1Var.k();
-            stb l = ed1Var.l();
-            no3 no3Var = ldbVar.f;
+            rtb l = ed1Var.l();
+            no3 no3Var = kdbVar.f;
             gd1 gd1Var2 = new gd1(context, k, l, no3Var == null ? "" : cp3.t(no3Var.t()), new x31(this, m, (byte) 15));
             this.c = gd1Var2;
-            this.b.h(ed1Var.G(), ed1Var.z(), new o17(this, gd1Var2, m, (byte) 14));
+            this.b.h(ed1Var.G(), ed1Var.z(), new n17(this, gd1Var2, m, (byte) 14));
         }
     }
 
@@ -85,7 +85,7 @@ public final class fd1 {
         kd1Var.setPositionProvider(new cd1(ed1Var, (byte) 1));
         kd1Var.setOnEditing(new y0(this, kd1Var, (byte) 12));
         kd1Var.setOnSeek(new jg2(ed1Var, (byte) 13));
-        kd1Var.setRangeProvider(new sfd(this));
+        kd1Var.setRangeProvider(new rfd(this));
     }
 
     public final boolean c() {
@@ -129,14 +129,14 @@ public final class fd1 {
         if (ad1Var2 == null) {
             ad1 ad1Var3 = new ad1(kd1Var.getContext());
             this.e = ad1Var3;
-            ad1Var3.setOnClick(new qic(this) { // from class: bd1
+            ad1Var3.setOnClick(new pic(this) { // from class: bd1
                 public final /* synthetic */ fd1 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // qic
+                @Override // pic
                 public final void a(Object obj) {
                     byte b2 = b;
                     fd1 fd1Var = this.b;
@@ -150,7 +150,7 @@ public final class fd1 {
                                 fd1Var.i = kd1Var2.getMeasuredWidth();
                                 float[] fArr = new float[3];
                                 fd1.g(kd1Var2, fArr);
-                                idb w = kd1Var2.G0 ? kd1Var2.w(intValue) : null;
+                                hdb w = kd1Var2.G0 ? kd1Var2.w(intValue) : null;
                                 if (w != null) {
                                     kd1Var2.E0 = w;
                                     kd1Var2.H0 = true;
@@ -161,14 +161,14 @@ public final class fd1 {
                                     kd1Var2.setText(charSequence2);
                                     kd1Var2.H0 = false;
                                     kd1Var2.getEditText().setSelection(kd1Var2.getEditText().length());
-                                    qic qicVar = kd1Var2.M0;
-                                    if (qicVar != null) {
+                                    pic picVar = kd1Var2.M0;
+                                    if (picVar != null) {
                                         jd1 jd1Var = kd1Var2.O0;
                                         long j = w.a;
                                         if (jd1Var != null) {
-                                            j = Math.max(j, ((fd1) ((sfd) jd1Var).a).a.G());
+                                            j = Math.max(j, ((fd1) ((rfd) jd1Var).a).a.G());
                                         }
-                                        qicVar.a(Long.valueOf(j));
+                                        picVar.a(Long.valueOf(j));
                                     }
                                     ad1 ad1Var4 = fd1Var.e;
                                     float f = fArr[0];
@@ -183,9 +183,9 @@ public final class fd1 {
                                     zc1[] zc1VarArr = ad1Var4.a;
                                     zc1 zc1Var = zc1VarArr[intValue < 0 ? (char) 0 : (char) 1];
                                     for (zc1 zc1Var2 : zc1VarArr) {
-                                        nqb nqbVar = zc1Var2.h;
-                                        zc1Var2.i = nqbVar;
-                                        zc1Var2.k = nqbVar != null;
+                                        mqb mqbVar = zc1Var2.h;
+                                        zc1Var2.i = mqbVar;
+                                        zc1Var2.k = mqbVar != null;
                                         zc1Var2.j = zc1Var2.e.c;
                                     }
                                     ad1Var4.S = zc1Var.g;
@@ -219,14 +219,14 @@ public final class fd1 {
                 }
             });
             final byte b2 = 1;
-            this.e.setOnSwitchProgress(new qic(this) { // from class: bd1
+            this.e.setOnSwitchProgress(new pic(this) { // from class: bd1
                 public final /* synthetic */ fd1 b;
 
                 {
                     this.b = this;
                 }
 
-                @Override // qic
+                @Override // pic
                 public final void a(Object obj) {
                     byte b22 = b2;
                     fd1 fd1Var = this.b;
@@ -240,7 +240,7 @@ public final class fd1 {
                                 fd1Var.i = kd1Var2.getMeasuredWidth();
                                 float[] fArr = new float[3];
                                 fd1.g(kd1Var2, fArr);
-                                idb w = kd1Var2.G0 ? kd1Var2.w(intValue) : null;
+                                hdb w = kd1Var2.G0 ? kd1Var2.w(intValue) : null;
                                 if (w != null) {
                                     kd1Var2.E0 = w;
                                     kd1Var2.H0 = true;
@@ -251,14 +251,14 @@ public final class fd1 {
                                     kd1Var2.setText(charSequence2);
                                     kd1Var2.H0 = false;
                                     kd1Var2.getEditText().setSelection(kd1Var2.getEditText().length());
-                                    qic qicVar = kd1Var2.M0;
-                                    if (qicVar != null) {
+                                    pic picVar = kd1Var2.M0;
+                                    if (picVar != null) {
                                         jd1 jd1Var = kd1Var2.O0;
                                         long j = w.a;
                                         if (jd1Var != null) {
-                                            j = Math.max(j, ((fd1) ((sfd) jd1Var).a).a.G());
+                                            j = Math.max(j, ((fd1) ((rfd) jd1Var).a).a.G());
                                         }
-                                        qicVar.a(Long.valueOf(j));
+                                        picVar.a(Long.valueOf(j));
                                     }
                                     ad1 ad1Var4 = fd1Var.e;
                                     float f = fArr[0];
@@ -273,9 +273,9 @@ public final class fd1 {
                                     zc1[] zc1VarArr = ad1Var4.a;
                                     zc1 zc1Var = zc1VarArr[intValue < 0 ? (char) 0 : (char) 1];
                                     for (zc1 zc1Var2 : zc1VarArr) {
-                                        nqb nqbVar = zc1Var2.h;
-                                        zc1Var2.i = nqbVar;
-                                        zc1Var2.k = nqbVar != null;
+                                        mqb mqbVar = zc1Var2.h;
+                                        zc1Var2.i = mqbVar;
+                                        zc1Var2.k = mqbVar != null;
                                         zc1Var2.j = zc1Var2.e.c;
                                     }
                                     ad1Var4.S = zc1Var.g;
@@ -308,7 +308,7 @@ public final class fd1 {
                     }
                 }
             });
-            this.a.y().addView(this.e, tye.c(-1.0f, -1));
+            this.a.y().addView(this.e, sye.c(-1.0f, -1));
         }
         this.e.setVisibility(0);
         p1Var.run();

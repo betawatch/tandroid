@@ -1,39 +1,29 @@
 // default package
 
-import android.os.Looper;
-import java.util.concurrent.Executor;
-import java.util.concurrent.ExecutorService;
+import android.os.Parcel;
+import android.os.Parcelable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class hi5 implements Executor {
-    public final /* synthetic */ byte a;
-    public final Object b;
+public final class hi5 extends c4 {
+    public static final Parcelable.Creator<hi5> CREATOR = new rrd(3);
+    public final String a;
+    public final byte[] b;
+    public final int c;
 
-    public hi5(Looper looper) {
-        this.a = (byte) 0;
-        this.b = new le9(looper, (byte) 4);
+    public hi5(int i, String str, byte[] bArr) {
+        this.a = str;
+        this.b = bArr;
+        this.c = i;
     }
 
-    @Override // java.util.concurrent.Executor
-    public final void execute(Runnable runnable) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((le9) obj).post(runnable);
-                break;
-            case 1:
-                ((ExecutorService) obj).execute(new zx9(runnable, (byte) 0));
-                break;
-            default:
-                ((le9) obj).post(runnable);
-                break;
-        }
-    }
-
-    public /* synthetic */ hi5(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 2, this.a);
+        v4f.c(parcel, 3, this.b);
+        v4f.q(parcel, 4, 4);
+        parcel.writeInt(this.c);
+        v4f.s(parcel, r);
     }
 }

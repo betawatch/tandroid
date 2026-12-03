@@ -8,9 +8,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.json.TLJsonParser;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class sb implements ric {
+public final /* synthetic */ class sb implements qic {
     public final /* synthetic */ byte a;
 
     public /* synthetic */ sb(byte b) {
@@ -25,7 +25,7 @@ public final /* synthetic */ class sb implements ric {
     
         if (k11.h(r4) != false) goto L46;
      */
-    @Override // ric
+    @Override // qic
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -34,15 +34,15 @@ public final /* synthetic */ class sb implements ric {
             case 0:
                 return String.format(Locale.US, "%.1f%%", Float.valueOf(((Integer) obj).intValue() / 10.0f));
             case 1:
-                return pf6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
+                return of6.G(((Integer) obj).intValue(), "Hours", new Object[0]);
             case 2:
-                return pf6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
+                return of6.G(((Integer) obj).intValue(), "Minutes", new Object[0]);
             case 3:
-                t87 t87Var = (t87) obj;
-                return Boolean.valueOf((t87Var == null || t87Var.R0() == null) ? false : true);
+                s87 s87Var = (s87) obj;
+                return Boolean.valueOf((s87Var == null || s87Var.R0() == null) ? false : true);
             case 4:
-                t87 t87Var2 = (t87) obj;
-                return Boolean.valueOf((t87Var2 == null || t87Var2.M0() == null) ? false : true);
+                s87 s87Var2 = (s87) obj;
+                return Boolean.valueOf((s87Var2 == null || s87Var2.M0() == null) ? false : true);
             case 5:
                 TL_wallet.exportSecretPhrase exportsecretphrase = new TL_wallet.exportSecretPhrase();
                 exportsecretphrase.password = (TLRPC.InputCheckPasswordSRP) obj;
@@ -68,7 +68,7 @@ public final /* synthetic */ class sb implements ric {
                 return Boolean.valueOf(r1);
             case 9:
                 String str2 = (String) obj;
-                j63 j63Var = u49.A0;
+                j63 j63Var = t49.A0;
                 if (!TextUtils.isEmpty(str2)) {
                     if (!str2.startsWith("tg:")) {
                         break;
@@ -79,17 +79,17 @@ public final /* synthetic */ class sb implements ric {
                 return Boolean.valueOf(r1);
             case 10:
                 View view = (View) obj;
-                return Boolean.valueOf(((view instanceof grb) || (view instanceof fia) || (view instanceof ak4) || (view instanceof h95) || (view instanceof cn2) || Objects.equals(view.getTag(), -33024)) ? false : true);
+                return Boolean.valueOf(((view instanceof frb) || (view instanceof eia) || (view instanceof zj4) || (view instanceof g95) || (view instanceof cn2) || Objects.equals(view.getTag(), -33024)) ? false : true);
             case 11:
                 return TLRPC.TL_textWithEntities.TLJsonDeserialize((TLJsonParser) obj);
             case 12:
                 return TLRPC.MessageEntity.TLJsonDeserialize((TLJsonParser) obj);
             case 13:
-                return Boolean.valueOf(lfc.K(((Integer) obj).intValue()));
+                return Boolean.valueOf(kfc.K(((Integer) obj).intValue()));
             case 14:
-                return Boolean.valueOf(ywc.x0(ywc.n1((String) obj)));
+                return Boolean.valueOf(xwc.x0(xwc.n1((String) obj)));
             default:
-                return Boolean.valueOf(s0d.l0((String) obj) != null);
+                return Boolean.valueOf(r0d.l0((String) obj) != null);
         }
     }
 }

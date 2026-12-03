@@ -3,9 +3,9 @@
 import j$.util.Objects;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ja extends spe {
+public final class ja extends rpe {
     public final /* synthetic */ byte a = 0;
     public ArrayList b;
     public ArrayList c;
@@ -15,7 +15,7 @@ public final class ja extends spe {
         this.c = arrayList2;
     }
 
-    @Override // spe
+    @Override // rpe
     public final boolean a(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -30,7 +30,7 @@ public final class ja extends spe {
         }
     }
 
-    @Override // spe
+    @Override // rpe
     public final boolean b(int i, int i2) {
         switch (this.a) {
             case 0:
@@ -41,20 +41,20 @@ public final class ja extends spe {
                 }
                 return false;
             default:
-                i6c i6cVar = (i6c) this.b.get(i);
-                i6c i6cVar2 = (i6c) this.c.get(i2);
-                return i6cVar.a == i6cVar2.a && Objects.equals(i6cVar.b, i6cVar2.b);
+                h6c h6cVar = (h6c) this.b.get(i);
+                h6c h6cVar2 = (h6c) this.c.get(i2);
+                return h6cVar.a == h6cVar2.a && Objects.equals(h6cVar.b, h6cVar2.b);
         }
     }
 
-    @Override // spe
+    @Override // rpe
     public final int c() {
         switch (this.a) {
         }
         return this.c.size();
     }
 
-    @Override // spe
+    @Override // rpe
     public final int d() {
         switch (this.a) {
         }

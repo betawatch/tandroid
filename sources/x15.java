@@ -1,23 +1,28 @@
 // default package
 
-import android.view.View;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class x15 implements Runnable {
+    public int a;
+    public int b;
+    public final /* synthetic */ x3a c;
+    public final /* synthetic */ d25 d;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class x15 implements cd9 {
-    public final /* synthetic */ e25 a;
-
-    public x15(e25 e25Var) {
-        this.a = e25Var;
+    public x15(d25 d25Var, x3a x3aVar) {
+        this.d = d25Var;
+        this.c = x3aVar;
     }
 
-    @Override // cd9
-    public final void b(View view) {
-        this.a.i++;
-    }
-
-    @Override // cd9
-    public final void c() {
-        this.a.i++;
+    @Override // java.lang.Runnable
+    public final void run() {
+        x3a x3aVar = this.c;
+        int scrollX = x3aVar.getScrollX();
+        int scrollY = x3aVar.getScrollY();
+        d25 d25Var = this.d;
+        d25Var.k = (scrollX - this.a) + d25Var.k;
+        d25Var.l = (scrollY - this.b) + d25Var.l;
+        this.a = scrollX;
+        this.b = scrollY;
+        d25Var.g++;
     }
 }

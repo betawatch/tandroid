@@ -1,134 +1,39 @@
 // default package
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.graphics.ColorFilter;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
-import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class zg8 extends AnimatorListenerAdapter {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ PhotoViewer b;
+public final class zg8 extends nn4 {
+    public final /* synthetic */ bo4 e;
+    public final /* synthetic */ PhotoViewer f;
 
-    public /* synthetic */ zg8(PhotoViewer photoViewer, byte b) {
-        this.a = b;
-        this.b = photoViewer;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public zg8(PhotoViewer photoViewer, bo4 bo4Var) {
+        super(false);
+        this.f = photoViewer;
+        this.e = bo4Var;
     }
 
-    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
-    public final void onAnimationEnd(Animator animator) {
-        w22 w22Var;
-        byte b = this.a;
-        PhotoViewer photoViewer = this.b;
-        switch (b) {
-            case 0:
-                photoViewer.o6 = null;
-                kd8 kd8Var = photoViewer.D1;
-                if (kd8Var != null) {
-                    boolean j = kd8Var.b.j();
-                    ImageView imageView = photoViewer.b1;
-                    if (j) {
-                        vub.s(imageView, xtb.qg, photoViewer.w2, PorterDuff.Mode.MULTIPLY);
-                    } else {
-                        imageView.setColorFilter((ColorFilter) null);
-                    }
-                    photoViewer.f6 = 0.0f;
-                    photoViewer.f0.invalidate();
-                    break;
-                }
-                break;
-            case 1:
-                photoViewer.t3 = null;
-                break;
-            case 2:
-                Drawable[] drawableArr = PhotoViewer.e9;
-                photoViewer.q2();
-                break;
-            case 3:
-                photoViewer.M1.q0(false);
-                kh8 kh8Var = photoViewer.M1;
-                kh8Var.o1.setTypeface(ac8.e(kh8Var.J1).j);
-                kh8Var.T0.setVisibility(0);
-                kh8Var.Q0.setVisibility(0);
-                kh8Var.R0.setVisibility(0);
-                p28 p28Var = photoViewer.x4;
-                p28Var.f = true;
-                int childCount = p28Var.getChildCount();
-                for (int i = 0; i < childCount; i++) {
-                    p28Var.getChildAt(i).setVisibility(4);
-                }
-                photoViewer.o6 = null;
-                photoViewer.t4 = (byte) 3;
-                photoViewer.d0().M.b(photoViewer.t4 != 0);
-                n16 n16Var = photoViewer.L1;
-                if (n16Var != null) {
-                    n16Var.b(photoViewer.t4 != 3);
-                }
-                photoViewer.n6 = -1;
-                float z1 = photoViewer.z1(false);
-                photoViewer.Z5 = z1;
-                photoViewer.d6 = z1;
-                photoViewer.b6 = 0.0f;
-                photoViewer.c6 = 0.0f;
-                photoViewer.I2(z1);
-                photoViewer.u2 = true;
-                photoViewer.f0.invalidate();
-                hi8 hi8Var = photoViewer.d;
-                if (hi8Var == null || !hi8Var.P()) {
-                    photoViewer.W0();
-                    break;
-                }
-                break;
-            case 4:
-                AnimatorSet animatorSet = photoViewer.C1;
-                if (animatorSet != null && animatorSet.equals(animator)) {
-                    photoViewer.p1.setVisibility(8);
-                    photoViewer.C1 = null;
-                    break;
-                }
-                break;
-            case 5:
-                ol.d3(new v58(this, (byte) 21));
-                break;
-            case 6:
-                photoViewer.l6 = 1.0f;
-                Runnable runnable = photoViewer.o4;
-                if (runnable != null) {
-                    bw1 bw1Var = photoViewer.k4;
-                    if (bw1Var == null && (w22Var = photoViewer.b2) != null) {
-                        e eVar = w22Var.k1;
-                        if (eVar instanceof bw1) {
-                            bw1Var = (bw1) eVar;
-                        }
-                    }
-                    if (bw1Var != null) {
-                        d78 d78Var = new d78(this, runnable, (byte) 18);
-                        bw1Var.z6(d78Var);
-                        ol.e3(d78Var, 1000L);
-                        break;
-                    } else {
-                        runnable.run();
-                        photoViewer.o4 = null;
-                        break;
-                    }
-                }
-                break;
-            case 7:
-                photoViewer.o6 = null;
-                photoViewer.f0.invalidate();
-                break;
-            case 8:
-                photoViewer.y3[0].setTag(null);
-                break;
-            default:
-                photoViewer.y3[0].setTag(null);
-                break;
-        }
+    @Override // c4a
+    public final CharSequence d() {
+        PhotoViewer photoViewer = this.f;
+        int[] iArr = photoViewer.m3;
+        String str = of6.G(iArr[0], "Minutes", new Object[0]) + ' ' + of6.G(iArr[1], "Seconds", new Object[0]);
+        int[] iArr2 = photoViewer.n3;
+        return of6.a0("AccDescrPlayerDuration", null, 2131754801, str, of6.G(iArr2[0], "Minutes", new Object[0]) + ' ' + of6.G(iArr2[1], "Seconds", new Object[0]));
+    }
+
+    @Override // nn4
+    public final float k() {
+        return this.f.q3.c();
+    }
+
+    @Override // nn4
+    public final void l(float f) {
+        this.e.g(f);
+        PhotoViewer photoViewer = this.f;
+        photoViewer.q3.h(false, f);
+        photoViewer.r3.invalidate();
     }
 }

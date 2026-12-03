@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class mh2 implements kn6, rsa {
+public final /* synthetic */ class mh2 implements jn6, qsa {
     public final /* synthetic */ byte a;
     public final /* synthetic */ nh2 b;
 
@@ -11,13 +11,13 @@ public final /* synthetic */ class mh2 implements kn6, rsa {
         this.b = nh2Var;
     }
 
-    @Override // kn6
-    public final boolean a(ln6 ln6Var, boolean z) {
+    @Override // jn6
+    public final boolean a(kn6 kn6Var, boolean z) {
         rh2 rh2Var = this.b.d;
-        return rh2Var.i0(rh2Var.a.E(((Integer) ln6Var.getTag()).intValue()), !z, ln6Var);
+        return rh2Var.i0(rh2Var.a.E(((Integer) kn6Var.getTag()).intValue()), !z, kn6Var);
     }
 
-    @Override // rsa
+    @Override // qsa
     public final void k(int i) {
         byte b = this.a;
         boolean z = true;
@@ -46,7 +46,7 @@ public final /* synthetic */ class mh2 implements kn6, rsa {
         }
     }
 
-    @Override // rsa
+    @Override // qsa
     public final void p() {
         byte b = this.a;
     }

@@ -1,15 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class rqe {
-    public final Long a;
-    public final jse b;
-    public final Boolean c;
+import android.os.Build;
+import android.widget.EdgeEffect;
 
-    public /* synthetic */ rqe(nyd nydVar) {
-        this.a = (Long) nydVar.b;
-        this.b = (jse) nydVar.c;
-        this.c = (Boolean) nydVar.d;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public abstract class rqe {
+    public static float a(EdgeEffect edgeEffect) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return hv3.b(edgeEffect);
+        }
+        return 0.0f;
+    }
+
+    public static float b(EdgeEffect edgeEffect, float f, float f2) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            return hv3.c(edgeEffect, f, f2);
+        }
+        gv3.a(edgeEffect, f, f2);
+        return f;
     }
 }

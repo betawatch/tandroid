@@ -1,96 +1,101 @@
 // default package
 
-import android.os.SystemClock;
-import java.nio.charset.StandardCharsets;
-import org.json.JSONObject;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class v6d {
-    public static final String[] m = {"t.me", "telegram.me", "telegram.dog"};
-    public final boolean a;
-    public final boolean b;
-    public final boolean c;
-    public int d;
-    public int e;
-    public boolean i;
-    public boolean j;
-    public int l;
-    public long f = -4611686018427387904L;
-    public long g = -4611686018427387904L;
-    public long h = -4611686018427387904L;
-    public final long[] k = new long[10];
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class v6d implements m7d {
+    public final sy2 a;
+    public final String b;
+    public final i7d c;
+    public final rtb d;
+    public final Paint e = new Paint(1);
+    private final Path f = new Path();
+    public n7d h;
+    public int n;
+    public boolean r;
 
-    public v6d(JSONObject jSONObject) {
-        boolean z = false;
-        boolean z2 = (jSONObject == null || (jSONObject != null && jSONObject.optBoolean("preview")) || !jSONObject.optBoolean("canQuery")) ? false : true;
-        this.a = z2;
-        this.b = z2 && jSONObject.optBoolean("backgroundQuery");
-        if (z2 && jSONObject.has("wallet") && !jSONObject.isNull("wallet")) {
-            z = true;
-        }
-        this.c = z;
+    public v6d(sy2 sy2Var, int i, TLRPC.BotInlineResult botInlineResult, rtb rtbVar) {
+        this.a = sy2Var;
+        this.d = rtbVar;
+        String w = b7d.w(i, botInlineResult);
+        this.b = w;
+        this.c = b7d.h(w);
     }
 
-    public final synchronized boolean a(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z) {
-            long[] jArr = this.k;
-            int i = this.l;
-            if (elapsedRealtime - jArr[i] >= 1000) {
-                jArr[i] = elapsedRealtime;
-                this.l = (i + 1) % jArr.length;
-                return true;
-            }
+    public final void a(Canvas canvas, float f, float f2) {
+        int i;
+        i7d i7dVar = this.c;
+        if (i7dVar == null || (i = this.n) <= 0) {
+            return;
         }
-        return false;
+        int min = Math.min(b7d.c(this.b, i7dVar, i), ol.M(320.0f));
+        float M = ol.M(lka.T0);
+        canvas.save();
+        canvas.translate(f, f2);
+        this.f.rewind();
+        RectF rectF = ol.P;
+        rectF.set(0.0f, 0.0f, this.n, min);
+        this.f.addRoundRect(rectF, M, M, Path.Direction.CW);
+        canvas.clipPath(this.f);
+        int v0 = wtb.v0(wtb.rb, this.d) | (-16777216);
+        Paint paint = this.e;
+        paint.setColor(v0);
+        canvas.drawRect(rectF, paint);
+        n7d n7dVar = this.h;
+        if (n7dVar != null && n7dVar.c(canvas, this.n)) {
+            this.a.postInvalidateOnAnimation();
+        }
+        canvas.restore();
     }
 
-    public final boolean b(long j) {
-        return this.e < this.d && j - this.f <= 10000;
+    public final void c(int i) {
+        i7d i7dVar = this.c;
+        if (i7dVar == null || i <= 0) {
+            return;
+        }
+        this.n = i;
+        i7dVar.m(i);
+        if (this.r) {
+            return;
+        }
+        this.r = true;
+        i7dVar.k(u7d.a(this.d, true));
+        n7d n7dVar = this.h;
+        if (n7dVar == null) {
+            n7dVar = new n7d(this, ol.p);
+            this.h = n7dVar;
+        }
+        n7dVar.b(i7dVar);
+        this.h.q(true);
+        b7d.u(i7dVar);
     }
 
-    public final synchronized boolean c(boolean z) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (!z || !b(elapsedRealtime)) {
-            return false;
-        }
-        this.e = this.d;
-        return true;
+    @Override // m7d
+    public final void i() {
+        this.a.invalidate();
     }
 
-    public final synchronized boolean d(String str, boolean z, boolean z2) {
-        if (!this.a || this.i || str == null || str.getBytes(StandardCharsets.UTF_8).length > 64 || (z && !this.c)) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (z2 && b(elapsedRealtime)) {
-            this.e = this.d;
-            this.h = -4611686018427387904L;
-            this.j = true;
-        } else {
-            if (!this.b || z || elapsedRealtime - this.g < 1000) {
-                return false;
-            }
-            this.g = elapsedRealtime;
-        }
-        this.i = true;
-        return true;
+    @Override // m7d
+    public final void k() {
+        sy2 sy2Var = this.a;
+        sy2Var.requestLayout();
+        sy2Var.invalidate();
     }
 
-    public final synchronized boolean e(String str, boolean z) {
-        if (!this.c || this.i || str == null || str.length() > 262144 || !z) {
-            return false;
-        }
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (b(elapsedRealtime)) {
-            this.e = this.d;
-        } else if (elapsedRealtime - this.h > 10000) {
-            return false;
-        }
-        this.h = -4611686018427387904L;
-        this.j = true;
-        this.i = true;
-        return true;
+    @Override // m7d
+    public final void b(boolean z) {
+    }
+
+    @Override // m7d
+    public final void d() {
+    }
+
+    @Override // m7d
+    public final void setCursor(String str) {
     }
 }

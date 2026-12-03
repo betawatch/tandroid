@@ -4,7 +4,7 @@ import android.animation.ValueAnimator;
 import android.view.View;
 import android.view.animation.OvershootInterpolator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class t51 {
     public View a;
@@ -18,17 +18,17 @@ public class t51 {
     public boolean i;
     public float j;
 
-    public t51(b28 b28Var) {
+    public t51(a28 a28Var) {
         this.e = (byte) 0;
         this.h = 1.0f;
-        this.a = b28Var;
+        this.a = a28Var;
         this.b = 1.5f;
         this.c = 1.0f;
         this.d = 2.0f;
     }
 
     public final float a(float f) {
-        return jg4.A(1.0f, this.j, f, 1.0f - f) * this.h;
+        return ig4.A(1.0f, this.j, f, 1.0f - f) * this.h;
     }
 
     public void b() {

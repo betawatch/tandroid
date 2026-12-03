@@ -1,23 +1,19 @@
 // default package
 
-import android.net.Uri;
-import java.util.Collections;
-import java.util.Map;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class vne {
-    public static m93 a(fh9 fh9Var, String str, x79 x79Var, int i) {
-        Map map = Collections.EMPTY_MAP;
-        Uri d = a9f.d(str, x79Var.c);
-        long j = x79Var.a;
-        long j2 = x79Var.b;
-        String a = fh9Var.a();
-        if (a == null) {
-            a = a9f.d(((uh0) fh9Var.b.get(0)).a, x79Var.c).toString();
+public final class vne implements wv7 {
+    public static final vne a = new vne();
+
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str2 = a;
-        w2f.l(d, "The uri must be set.");
-        return new m93(d, 1, null, ye9.h, j, j2, str2, i);
+        throw null;
     }
 }

@@ -1,63 +1,34 @@
 // default package
 
-import j$.util.Objects;
-import org.telegram.messenger.a;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
 public final /* synthetic */ class pv9 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ uv9 b;
+    public final /* synthetic */ int[] b;
+    public final /* synthetic */ Runnable c;
 
-    public /* synthetic */ pv9(uv9 uv9Var, byte b) {
+    public /* synthetic */ pv9(int[] iArr, Runnable runnable, byte b) {
         this.a = b;
-        this.b = uv9Var;
+        this.b = iArr;
+        this.c = runnable;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        uv9 uv9Var = this.b;
+        byte b2 = 1;
+        Runnable runnable = this.c;
+        int[] iArr = this.b;
         switch (b) {
             case 0:
-                uv9Var.Q = null;
-                uv9Var.J();
+                ol.d3(new pv9(iArr, runnable, b2));
                 break;
             default:
-                boolean z = uv9Var.w;
-                if (!z) {
-                    bx9 bx9Var = uv9Var.O;
-                    if (bx9Var == null) {
-                        uv9Var.P = false;
-                        if (!z && bx9Var == null) {
-                            byte b2 = 3;
-                            if (!uv9Var.G) {
-                                uv9Var.G = true;
-                                ol.d3(new vd6(uv9Var, b2));
-                            }
-                            bx9 bx9Var2 = new bx9(uv9Var.e, uv9Var.f, uv9Var.k(), new sv9(uv9Var));
-                            uv9Var.O = bx9Var2;
-                            ax9 ax9Var = uv9Var.U;
-                            tv9 tv9Var = ax9Var != null ? new tv9(uv9Var, ax9Var) : null;
-                            uv9Var.V = tv9Var;
-                            bx9Var2.l(tv9Var, null);
-                            bx9 bx9Var3 = uv9Var.O;
-                            float f = uv9Var.H;
-                            bx9Var3.getClass();
-                            bx9Var3.b.post(new ut(bx9Var3, f, (byte) 5));
-                            uv9Var.O.k(a.o());
-                            bx9 bx9Var4 = uv9Var.O;
-                            bx9Var4.getClass();
-                            bx9Var4.b.post(new rv9(bx9Var4, b2));
-                            break;
-                        }
-                    } else if (uv9Var.P) {
-                        uv9Var.P = false;
-                        v01 v01Var = bx9Var.e;
-                        Objects.requireNonNull(v01Var);
-                        bx9Var.b.post(new e01(v01Var, (byte) 7));
-                        break;
-                    }
+                int i = iArr[0] - 1;
+                iArr[0] = i;
+                if (i == 0 && runnable != null) {
+                    runnable.run();
+                    break;
                 }
                 break;
         }

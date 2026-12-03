@@ -1,33 +1,49 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class ra8 extends peb {
-    public final /* synthetic */ hib I;
-    public final /* synthetic */ ob8 J;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class ra8 implements p99 {
+    public final /* synthetic */ nb8 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ra8(ob8 ob8Var, Context context, ta8 ta8Var, w73 w73Var, hib hibVar) {
-        super(context, ta8Var, w73Var);
-        this.J = ob8Var;
-        this.I = hibVar;
+    public ra8(nb8 nb8Var) {
+        this.a = nb8Var;
     }
 
-    @Override // peb
-    public final void b(boolean z) {
-        jb8 jb8Var = this.J.K1;
-        if (jb8Var != null) {
-            hib hibVar = ((yhb) jb8Var).d;
-            hibVar.i1 = z;
-            hibVar.U();
+    @Override // p99
+    public final void k(View view, ea9 ea9Var, boolean z, boolean z2) {
+        th7 th7Var = new th7(this, ea9Var, view, (byte) 29);
+        if (z) {
+            th7Var.run();
+        } else {
+            this.a.f0(th7Var);
         }
     }
 
-    @Override // peb
-    public final Bitmap getPlayingBitmap() {
-        return this.J.getPlayingBitmap();
+    @Override // p99
+    public final boolean l() {
+        return true;
+    }
+
+    @Override // p99
+    public final boolean m() {
+        ((xhb) this.a.K1).b(false);
+        return false;
+    }
+
+    @Override // p99
+    public final boolean u() {
+        return false;
+    }
+
+    @Override // p99
+    public final void r() {
+    }
+
+    @Override // p99
+    public final void p(Canvas canvas, RectF rectF, float f, float f2, float f3, int i, boolean z) {
     }
 }

@@ -4,11 +4,11 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ab extends Drawable {
     public final /* synthetic */ byte a;
-    public final nqb b;
+    public final mqb b;
     public final /* synthetic */ cb c;
 
     public ab(cb cbVar, String str, byte b) {
@@ -16,11 +16,11 @@ public final class ab extends Drawable {
         switch (b) {
             case 1:
                 this.c = cbVar;
-                this.b = new nqb(str, 14.0f, ol.o());
+                this.b = new mqb(str, 14.0f, ol.o());
                 break;
             default:
                 this.c = cbVar;
-                this.b = new nqb(str, 14.0f, ol.o());
+                this.b = new mqb(str, 14.0f, ol.o());
                 break;
         }
     }
@@ -29,13 +29,13 @@ public final class ab extends Drawable {
     public final void draw(Canvas canvas) {
         byte b = this.a;
         cb cbVar = this.c;
-        nqb nqbVar = this.b;
+        mqb mqbVar = this.b;
         switch (b) {
             case 0:
-                this.b.c(getBounds().centerX() - (nqbVar.c / 2.0f), getBounds().centerY(), 1.0f, cbVar.s, canvas);
+                this.b.c(getBounds().centerX() - (mqbVar.c / 2.0f), getBounds().centerY(), 1.0f, cbVar.s, canvas);
                 break;
             default:
-                this.b.c(getBounds().centerX() - (nqbVar.c / 2.0f), getBounds().centerY(), 1.0f, cbVar.s, canvas);
+                this.b.c(getBounds().centerX() - (mqbVar.c / 2.0f), getBounds().centerY(), 1.0f, cbVar.s, canvas);
                 break;
         }
     }

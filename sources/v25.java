@@ -1,30 +1,9 @@
 // default package
 
-import j$.util.Objects;
+import android.graphics.Canvas;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class v25 {
-    public final boolean a;
-    public final boolean b;
-
-    public v25(boolean z, boolean z2) {
-        this.a = z;
-        this.b = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof v25)) {
-            return false;
-        }
-        v25 v25Var = (v25) obj;
-        return this.a == v25Var.a && this.b == v25Var.b;
-    }
-
-    public final int hashCode() {
-        return Objects.hash(Boolean.valueOf(this.a), Boolean.valueOf(this.b));
-    }
+public interface v25 {
+    void e(float f, float f2, float f3, float f4, Canvas canvas);
 }

@@ -10,32 +10,32 @@ import android.util.Log;
 import com.google.android.gms.tasks.Task;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class k80 {
     public static final long a = SystemClock.elapsedRealtime();
     public static final /* synthetic */ int b = 0;
 
     public static void a(Task task, Activity activity) {
-        osd osdVar = new osd();
-        int incrementAndGet = osd.f.incrementAndGet();
-        osdVar.a = incrementAndGet;
-        osd.e.put(incrementAndGet, osdVar);
-        osd.d.postDelayed(osdVar, 600000L);
-        task.addOnCompleteListener(osdVar);
+        nsd nsdVar = new nsd();
+        int incrementAndGet = nsd.f.incrementAndGet();
+        nsdVar.a = incrementAndGet;
+        nsd.e.put(incrementAndGet, nsdVar);
+        nsd.d.postDelayed(nsdVar, 600000L);
+        task.addOnCompleteListener(nsdVar);
         FragmentTransaction beginTransaction = activity.getFragmentManager().beginTransaction();
-        int i = osdVar.a;
+        int i = nsdVar.a;
         Bundle bundle = new Bundle();
         bundle.putInt("resolveCallId", i);
         bundle.putInt("requestCode", 991);
         bundle.putLong("initializationElapsedRealtime", a);
-        ryd rydVar = new ryd();
-        rydVar.setArguments(bundle);
-        int i2 = osdVar.a;
+        qyd qydVar = new qyd();
+        qydVar.setArguments(bundle);
+        int i2 = nsdVar.a;
         StringBuilder sb = new StringBuilder(58);
         sb.append("com.google.android.gms.wallet.AutoResolveHelper");
         sb.append(i2);
-        beginTransaction.add(rydVar, sb.toString()).commit();
+        beginTransaction.add(qydVar, sb.toString()).commit();
     }
 
     public static void b(Activity activity, int i, int i2, Intent intent) {

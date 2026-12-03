@@ -12,9 +12,9 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b25, gka, pb9 {
+public final /* synthetic */ class wi3 implements ac9, bc9, jj4, md, z15, kw7, a25, fka, ob9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ rl3 b;
 
@@ -23,18 +23,18 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
         this.b = rl3Var;
     }
 
-    @Override // bc9
+    @Override // ac9
     public final void J(View view, float f, float f2) {
         byte b = this.a;
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
         this.b.N3(i);
         return false;
     }
 
-    @Override // pb9
+    @Override // ob9
     public final void e() {
         rl3 rl3Var = this.b;
         rl3Var.R = true;
@@ -53,20 +53,20 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
         }
     }
 
-    @Override // bc9
+    @Override // ac9
     public final boolean f0(View view) {
         byte b = this.a;
         return false;
     }
 
-    @Override // b25
+    @Override // a25
     public final int g() {
-        return this.b.getThemedColor(xtb.d6);
+        return this.b.getThemedColor(wtb.d6);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:36:0x00b7 A[SYNTHETIC] */
     /* JADX WARN: Removed duplicated region for block: B:40:0x009b A[SYNTHETIC] */
-    @Override // bc9
+    @Override // ac9
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -76,22 +76,22 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
         rl3 rl3Var = this.b;
         switch (b) {
             case 0:
-                cec G = rl3Var.D0.m0.G(i);
+                bec G = rl3Var.D0.m0.G(i);
                 Object obj = G != null ? G.H : null;
                 if (!(obj instanceof TLRPC.Chat)) {
-                    if (obj instanceof t87) {
-                        t87 t87Var = (t87) obj;
+                    if (obj instanceof s87) {
+                        s87 s87Var = (s87) obj;
                         Bundle bundle = new Bundle();
-                        long B0 = t87.B0(t87Var.k);
-                        TLRPC.Message message = t87Var.k;
+                        long B0 = s87.B0(s87Var.k);
+                        TLRPC.Message message = s87Var.k;
                         if (B0 >= 0) {
-                            bundle.putLong("user_id", t87.B0(message));
+                            bundle.putLong("user_id", s87.B0(message));
                         } else {
-                            bundle.putLong("chat_id", -t87.B0(message));
+                            bundle.putLong("chat_id", -s87.B0(message));
                         }
-                        bundle.putInt("message_id", t87Var.e1());
+                        bundle.putInt("message_id", s87Var.e1());
                         bw1 bw1Var = new bw1(bundle);
-                        rl3.C3(bw1Var, t87Var);
+                        rl3.C3(bw1Var, s87Var);
                         rl3Var.presentFragment(bw1Var);
                         break;
                     }
@@ -99,17 +99,17 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
                     Bundle bundle2 = new Bundle();
                     bundle2.putLong("chat_id", ((TLRPC.Chat) obj).id);
                     bw1 bw1Var2 = new bw1(bundle2);
-                    u2a u2aVar = rl3Var.D0.m0;
-                    u2aVar.getClass();
+                    t2a t2aVar = rl3Var.D0.m0;
+                    t2aVar.getClass();
                     ArrayList arrayList = new ArrayList();
                     while (true) {
                         i++;
-                        if (i >= u2aVar.E.size()) {
+                        if (i >= t2aVar.E.size()) {
                             bw1Var2.Ub = arrayList;
                             rl3Var.presentFragment(bw1Var2);
                             break;
                         } else {
-                            cec G2 = u2aVar.G(i);
+                            bec G2 = t2aVar.G(i);
                             if (G2 != null) {
                                 Object obj2 = G2.H;
                                 if (obj2 instanceof TLRPC.Chat) {
@@ -132,10 +132,10 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
             default:
                 Object I = rl3Var.D0.e0.I(i);
                 if (!(I instanceof TLRPC.TL_sponsoredPeer)) {
-                    if (view instanceof l09) {
-                        l09 l09Var = (l09) view;
-                        if (l09Var.p0) {
-                            rl3Var.i5(l09Var.getDialogId(), view);
+                    if (view instanceof k09) {
+                        k09 k09Var = (k09) view;
+                        if (k09Var.p0) {
+                            rl3Var.i5(k09Var.getDialogId(), view);
                             break;
                         }
                     }
@@ -145,18 +145,18 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
                         rl3Var.C4(view, i, yk3Var.e0);
                         break;
                     } else {
-                        s1a s1aVar = yk3Var.b0;
+                        r1a r1aVar = yk3Var.b0;
                         rl3Var.D4(view, i, f, yk3Var.e0);
                         break;
                     }
                 } else {
                     TLRPC.TL_sponsoredPeer tL_sponsoredPeer = (TLRPC.TL_sponsoredPeer) I;
                     rl3Var.presentFragment(bw1.ga(uh3.n(tL_sponsoredPeer.peer)));
-                    s2a s2aVar = rl3Var.D0.e0;
-                    s2aVar.getClass();
+                    r2a r2aVar = rl3Var.D0.e0;
+                    r2aVar.getClass();
                     TLRPC.TL_messages_clickSponsoredMessage tL_messages_clickSponsoredMessage = new TLRPC.TL_messages_clickSponsoredMessage();
                     tL_messages_clickSponsoredMessage.random_id = tL_sponsoredPeer.random_id;
-                    ConnectionsManager.getInstance(s2aVar.t0).sendRequest(tL_messages_clickSponsoredMessage, null);
+                    ConnectionsManager.getInstance(r2aVar.t0).sendRequest(tL_messages_clickSponsoredMessage, null);
                     break;
                 }
         }
@@ -196,7 +196,7 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
                         return;
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 9:
@@ -206,25 +206,25 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
                     rl3Var.getParentActivity().startActivity(intent3);
                     break;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
         }
     }
 
-    @Override // a25
+    @Override // z15
     public final void o(int i) {
         this.b.D3(i);
     }
 
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
         rl3 rl3Var = this.b;
-        rl3Var.w.j(e9dVar);
-        fu5 I0 = ol.I0(e9dVar, false);
+        rl3Var.w.j(d9dVar);
+        eu5 I0 = ol.I0(d9dVar, false);
         rl3Var.l4 = I0.b;
         rl3Var.m4 = I0.d;
-        int i = e9dVar.a.f(8).d;
+        int i = d9dVar.a.f(8).d;
         if (rl3Var.n4 != i) {
             rl3Var.n4 = i;
             rl3Var.fragmentView.requestLayout();
@@ -243,9 +243,9 @@ public final /* synthetic */ class wi3 implements bc9, cc9, kj4, md, a25, lw7, b
         }
         jk3 jk3Var = rl3Var.H3;
         if (jk3Var != null) {
-            knc.b(jk3Var, e9dVar);
+            jnc.b(jk3Var, d9dVar);
         }
-        return e9d.b;
+        return d9d.b;
     }
 
     private final void a(View view, float f, float f2) {

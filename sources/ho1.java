@@ -5,7 +5,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ho1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final /* synthetic */ class ho1 implements Runnable {
     @Override // java.lang.Runnable
     public final void run() {
         a8 a8Var;
-        fk5 fk5Var;
+        ek5 ek5Var;
         byte b = this.a;
         byte b2 = 8;
         byte b3 = 4;
@@ -94,10 +94,10 @@ public final /* synthetic */ class ho1 implements Runnable {
                 break;
             case 14:
                 bw1Var.M5(false);
-                dq8 dq8Var = new dq8((e) bw1Var, 24, true);
-                dq8Var.n0 = false;
-                dq8Var.G0 = new lm1(bw1Var, b2);
-                dq8Var.show();
+                cq8 cq8Var = new cq8((e) bw1Var, 24, true);
+                cq8Var.n0 = false;
+                cq8Var.G0 = new lm1(bw1Var, b2);
+                cq8Var.show();
                 break;
             case 15:
                 bw1Var.y6(false, true, 0.0f);
@@ -152,8 +152,8 @@ public final /* synthetic */ class ho1 implements Runnable {
                 break;
             case 25:
                 qs1 qs1Var = bw1Var.g3;
-                if ((qs1Var == null || qs1Var.getVisibility() != 0) && (fk5Var = bw1Var.L1) != null) {
-                    fk5Var.w();
+                if ((qs1Var == null || qs1Var.getVisibility() != 0) && (ek5Var = bw1Var.L1) != null) {
+                    ek5Var.w();
                     break;
                 }
                 break;
@@ -170,14 +170,14 @@ public final /* synthetic */ class ho1 implements Runnable {
                     boolean T = ne2.T(bw1Var.e);
                     pd pdVar2 = alertDialog$Builder.a;
                     if (!T || bw1Var.e.megagroup) {
-                        pdVar2.U = pf6.M0(2131748829, null);
-                        pdVar2.S = pf6.M0(2131748828, null);
+                        pdVar2.U = of6.M0(2131748829, null);
+                        pdVar2.S = of6.M0(2131748828, null);
                     } else {
-                        pdVar2.U = pf6.M0(2131748831, null);
-                        pdVar2.S = pf6.M0(2131748830, null);
+                        pdVar2.U = of6.M0(2131748831, null);
+                        pdVar2.S = of6.M0(2131748830, null);
                     }
-                    alertDialog$Builder.j(pf6.M0(2131748827, null), new vp1(bw1Var, b4));
-                    alertDialog$Builder.g(pf6.M0(2131752562, null), new vp1(bw1Var, b3));
+                    alertDialog$Builder.j(of6.M0(2131748827, null), new vp1(bw1Var, b4));
+                    alertDialog$Builder.g(of6.M0(2131752562, null), new vp1(bw1Var, b3));
                     bw1Var.showDialog(pdVar2);
                     break;
                 }

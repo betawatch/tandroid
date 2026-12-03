@@ -14,14 +14,14 @@ import java.util.ArrayList;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class m72 {
     public TextPaint B;
     public TextPaint C;
     public final /* synthetic */ n72 O;
     public n72 a;
-    public ls6 b;
+    public ks6 b;
     public ImageReceiver c;
     public ImageReceiver d;
     public boolean e;
@@ -29,7 +29,7 @@ public final class m72 {
     public float m;
     public float n;
     public float o;
-    public eva s;
+    public dva s;
     public Bitmap v;
     public RectF f = null;
     public final RectF g = new RectF();
@@ -110,7 +110,7 @@ public final class m72 {
         String str5;
         char c3;
         char c4;
-        eva evaVar;
+        dva dvaVar;
         RectF rectF;
         float c5 = c();
         if (this.g == null || this.c == null) {
@@ -125,7 +125,7 @@ public final class m72 {
             return false;
         }
         RectF b = b();
-        float M3 = ol.M(mka.T0 - 1);
+        float M3 = ol.M(lka.T0 - 1);
         RectF rectF2 = this.q;
         float f10 = rectF2.left;
         float f11 = rectF2.top;
@@ -153,13 +153,13 @@ public final class m72 {
         this.c.i0(b.left, b.top, b.width(), b.height());
         this.c.setAlpha(S1);
         this.c.h(canvas, null);
-        ls6 ls6Var = this.b;
+        ks6 ks6Var = this.b;
         float[] fArr = this.u;
-        if (ls6Var == null) {
+        if (ks6Var == null) {
             f = S13;
             o72Var = o72Var2;
             c = 3;
-        } else if (!ls6Var.M || ls6Var.R) {
+        } else if (!ks6Var.M || ks6Var.R) {
             f = S13;
             o72Var = o72Var2;
             c = 3;
@@ -195,17 +195,17 @@ public final class m72 {
                     this.d.i0(b.left, b.top, b.width(), b.height());
                     this.d.setAlpha(S1);
                     this.d.h(canvas, null);
-                    evaVar = this.s;
-                    if (evaVar == null) {
-                        evaVar = eva.e(o72Var2);
-                        this.s = evaVar;
+                    dvaVar = this.s;
+                    if (dvaVar == null) {
+                        dvaVar = dva.e(o72Var2);
+                        this.s = dvaVar;
                     }
                     int width = o72Var2.getWidth();
                     int height = o72Var2.getHeight();
                     o72Var = o72Var2;
                     c = 3;
                     c2 = c3;
-                    evaVar.c(canvas, o72Var, width, height, 1.0f, false);
+                    dvaVar.c(canvas, o72Var, width, height, 1.0f, false);
                     canvas.restore();
                     o72Var.invalidate();
                     o72Var.invalidate();
@@ -262,21 +262,21 @@ public final class m72 {
                                     z3 = z2;
                                 }
                                 TextPaint textPaint2 = this.B;
-                                int i7 = xtb.V9;
+                                int i7 = wtb.V9;
                                 f6 = M2;
-                                textPaint2.setColor(xtb.v0(i7, p72Var.c));
+                                textPaint2.setColor(wtb.v0(i7, p72Var.c));
                                 int length = str2.length();
                                 float f18 = (length == 0 || length == 1 || length == 2) ? 14.0f : length != 3 ? 8.0f : 10.0f;
                                 this.B.setTextSize(ol.M(f18));
                                 float f19 = i5 / 2.0f;
                                 f7 = f4;
-                                int v0 = xtb.v0(xtb.W9, p72Var.c);
+                                int v0 = wtb.v0(wtb.W9, p72Var.c);
                                 Paint paint = this.z;
                                 paint.setColor(v0);
                                 float f20 = (int) f19;
                                 float f21 = M4;
                                 canvas2.drawCircle(f20, f20, f21, paint);
-                                int S0 = ol.S0(1.0f, 1.0f, -1, xtb.v0(i7, p72Var.c));
+                                int S0 = ol.S0(1.0f, 1.0f, -1, wtb.v0(i7, p72Var.c));
                                 Paint paint2 = this.A;
                                 paint2.setColor(S0);
                                 paint2.setStyle(Paint.Style.STROKE);
@@ -336,7 +336,7 @@ public final class m72 {
                                     Canvas canvas3 = new Canvas(this.G);
                                     RectF rectF3 = ol.P;
                                     rectF3.set(0.0f, 0.0f, intrinsicWidth, max);
-                                    canvas3.drawRoundRect(rectF3, ol.M(4.0f), ol.M(4.0f), xtb.i2);
+                                    canvas3.drawRoundRect(rectF3, ol.M(4.0f), ol.M(4.0f), wtb.i2);
                                     int M9 = ol.M(5.0f);
                                     int intrinsicHeight = (int) ((max - drawable.getIntrinsicHeight()) / 2.0f);
                                     drawable.setBounds(M9, intrinsicHeight, drawable.getIntrinsicWidth() + M9, drawable.getIntrinsicHeight() + intrinsicHeight);
@@ -372,7 +372,7 @@ public final class m72 {
                         this.t.addRoundRect(b, fArr, Path.Direction.CW);
                         canvas.clipPath(this.t);
                         f3 = 255.0f;
-                        float z4 = ny6.z(Math.min(16L, SystemClock.elapsedRealtime() - this.h), 250.0f, this.w, 1.0f);
+                        float z4 = my6.z(Math.min(16L, SystemClock.elapsedRealtime() - this.h), 250.0f, this.w, 1.0f);
                         this.w = z4;
                         Paint paint4 = this.x;
                         paint4.setAlpha((int) ((1.0f - z4) * 255.0f));
@@ -449,15 +449,15 @@ public final class m72 {
             this.d.i0(b.left, b.top, b.width(), b.height());
             this.d.setAlpha(S1);
             this.d.h(canvas, null);
-            evaVar = this.s;
-            if (evaVar == null) {
+            dvaVar = this.s;
+            if (dvaVar == null) {
             }
             int width3 = o72Var2.getWidth();
             int height2 = o72Var2.getHeight();
             o72Var = o72Var2;
             c = 3;
             c2 = c3;
-            evaVar.c(canvas, o72Var, width3, height2, 1.0f, false);
+            dvaVar.c(canvas, o72Var, width3, height2, 1.0f, false);
             canvas.restore();
             o72Var.invalidate();
             o72Var.invalidate();
@@ -567,7 +567,7 @@ public final class m72 {
         RectF e = e(c());
         float f2 = 1.0f - S1;
         float f3 = S1 + 1.0f;
-        e.set(ny6.d(e.width(), f2, 2.0f, e.left), ((e.height() * f2) / 2.0f) + e.top, ny6.d(e.width(), f3, 2.0f, e.left), ((e.height() * f3) / 2.0f) + e.top);
+        e.set(my6.d(e.width(), f2, 2.0f, e.left), ((e.height() * f2) / 2.0f) + e.top, my6.d(e.width(), f3, 2.0f, e.left), ((e.height() * f3) / 2.0f) + e.top);
         return e;
     }
 
@@ -583,9 +583,9 @@ public final class m72 {
         return m72Var;
     }
 
-    public final void d(j72 j72Var, l87 l87Var, boolean z) {
+    public final void d(j72 j72Var, k87 k87Var, boolean z) {
         RectF rectF = this.g;
-        if (j72Var == null || l87Var == null) {
+        if (j72Var == null || k87Var == null) {
             if (!z) {
                 this.j = 0.0f;
                 this.k = 0.0f;
@@ -601,7 +601,7 @@ public final class m72 {
             this.h = elapsedRealtime;
             return;
         }
-        this.i = l87Var.l;
+        this.i = k87Var.l;
         RectF rectF3 = this.q;
         if (z) {
             float c = c();
@@ -616,18 +616,18 @@ public final class m72 {
             this.j = ol.S1(this.j, this.k, c);
             this.h = SystemClock.elapsedRealtime();
         }
-        float f = l87Var.o;
+        float f = k87Var.o;
         float f2 = j72Var.b;
         float f3 = f / f2;
-        float f4 = l87Var.n;
+        float f4 = k87Var.n;
         float f5 = j72Var.a;
         float f6 = f4 / f5;
-        float f7 = l87Var.e / f2;
-        float f8 = l87Var.f / f5;
+        float f7 = k87Var.e / f2;
+        float f8 = k87Var.f / f5;
         this.k = 1.0f;
         rectF.set(f3, f6, f7 + f3, f8 + f6);
         float M = ol.M(2.0f);
-        float M2 = ol.M(mka.T0 - 1);
+        float M2 = ol.M(lka.T0 - 1);
         int i = this.i;
         float f9 = (i & 5) == 5 ? M2 : M;
         float f10 = (i & 6) == 6 ? M2 : M;
@@ -689,11 +689,11 @@ public final class m72 {
         return rectF2;
     }
 
-    public final void f(ls6 ls6Var) {
+    public final void f(ks6 ks6Var) {
         o72 o72Var = this.O.z;
-        this.b = ls6Var;
-        if (ls6Var.b) {
-            this.r = ol.h0(ls6Var.E, false, false);
+        this.b = ks6Var;
+        if (ks6Var.b) {
+            this.r = ol.h0(ks6Var.E, false, false);
         } else {
             this.r = null;
         }
@@ -702,30 +702,30 @@ public final class m72 {
             this.c = new ImageReceiver(o72Var);
             this.d = new ImageReceiver(o72Var);
             imageReceiver = this.c;
-            imageReceiver.h1 = new f11((Object) this, (Object) ls6Var, (byte) 27);
+            imageReceiver.h1 = new f11((Object) this, (Object) ks6Var, (byte) 27);
         }
         ImageReceiver imageReceiver2 = imageReceiver;
-        int i = ls6Var.C;
-        String str = ls6Var.c;
+        int i = ks6Var.C;
+        String str = ks6Var.c;
         if (str != null) {
-            imageReceiver2.Z(dr5.g(str), null, null, null, xtb.R4, 0L, null, null, 0);
+            imageReceiver2.Z(cr5.g(str), null, null, null, wtb.R4, 0L, null, null, 0);
             return;
         }
-        if (ls6Var.I == null) {
-            imageReceiver2.g0(xtb.R4);
+        if (ks6Var.I == null) {
+            imageReceiver2.g0(wtb.R4);
             return;
         }
-        if (ls6Var.b) {
-            StringBuilder m = dn9.m(i, "vthumb://", ":");
-            m.append(ls6Var.I);
-            imageReceiver2.Z(dr5.g(m.toString()), null, null, null, xtb.R4, 0L, null, null, 0);
+        if (ks6Var.b) {
+            StringBuilder m = cn9.m(i, "vthumb://", ":");
+            m.append(ks6Var.I);
+            imageReceiver2.Z(cr5.g(m.toString()), null, null, null, wtb.R4, 0L, null, null, 0);
             this.c.u0 = true;
             return;
         }
-        imageReceiver2.o0(ls6Var.J, 0, true);
+        imageReceiver2.o0(ks6Var.J, 0, true);
         ImageReceiver imageReceiver3 = this.c;
-        StringBuilder m2 = dn9.m(i, "thumb://", ":");
-        m2.append(ls6Var.I);
-        imageReceiver3.Z(dr5.g(m2.toString()), null, null, null, xtb.R4, 0L, null, null, 0);
+        StringBuilder m2 = cn9.m(i, "thumb://", ":");
+        m2.append(ks6Var.I);
+        imageReceiver3.Z(cr5.g(m2.toString()), null, null, null, wtb.R4, 0L, null, null, 0);
     }
 }

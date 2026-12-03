@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class da3 extends ulb implements av4 {
+public final class da3 extends tlb implements zu4 {
     public final /* synthetic */ byte a;
     public byte b;
     public final /* synthetic */ na3 c;
@@ -26,15 +26,15 @@ public final class da3 extends ulb implements av4 {
         }
     }
 
-    @Override // av4
+    @Override // zu4
     public final Object invoke(Object obj, Object obj2) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         rz2 rz2Var = (rz2) obj;
         wy2 wy2Var = (wy2) obj2;
         switch (b) {
         }
-        return ((da3) create(rz2Var, wy2Var)).invokeSuspend(gfcVar);
+        return ((da3) create(rz2Var, wy2Var)).invokeSuspend(ffcVar);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:16:0x0043, code lost:
@@ -72,62 +72,62 @@ public final class da3 extends ulb implements av4 {
         switch (b) {
             case 0:
                 byte b2 = this.b;
-                gfc gfcVar = gfc.a;
+                ffc ffcVar = ffc.a;
                 if (b2 == 0) {
-                    k4f.b(obj);
-                    hea heaVar = na3Var.i;
+                    j4f.b(obj);
+                    gea geaVar = na3Var.i;
                     this.b = (byte) 1;
-                    Object h = ((lr2) heaVar.b).h(this);
+                    Object h = ((lr2) geaVar.b).h(this);
                     if (h != sz2Var) {
-                        h = gfcVar;
+                        h = ffcVar;
                         break;
                     }
                 } else {
                     if (b2 != 1) {
                         if (b2 == 2) {
-                            k4f.b(obj);
-                            return gfcVar;
+                            j4f.b(obj);
+                            return ffcVar;
                         }
-                        knb.g("call to 'resume' before 'invoke' with coroutine");
+                        jnb.g("call to 'resume' before 'invoke' with coroutine");
                         return null;
                     }
-                    k4f.b(obj);
+                    j4f.b(obj);
                 }
-                fp4 d = na3Var.c().d();
-                boolean z = d instanceof nv4;
+                ep4 d = na3Var.c().d();
+                boolean z = d instanceof mv4;
                 v11 v11Var = v11.b;
-                fp4 D = z ? ((nv4) d).D(0, v11Var) : new kj1(d, x44.a, 0, v11Var, (byte) 1);
+                ep4 D = z ? ((mv4) d).D(0, v11Var) : new kj1(d, x44.a, 0, v11Var, (byte) 1);
                 y93 y93Var = new y93(na3Var, (byte) 1);
                 this.b = (byte) 2;
                 break;
             default:
-                ls9 ls9Var = na3Var.h;
+                ks9 ks9Var = na3Var.h;
                 byte b3 = this.b;
                 try {
                     if (b3 == 0) {
-                        k4f.b(obj);
-                        if (!(ls9Var.s() instanceof nk4)) {
+                        j4f.b(obj);
+                        if (!(ks9Var.s() instanceof mk4)) {
                             this.b = (byte) 1;
                             break;
                         } else {
-                            return ls9Var.s();
+                            return ks9Var.s();
                         }
                     } else {
                         if (b3 != 1) {
                             if (b3 == 2) {
-                                k4f.b(obj);
-                                return (a6b) obj;
+                                j4f.b(obj);
+                                return (z5b) obj;
                             }
-                            knb.g("call to 'resume' before 'invoke' with coroutine");
+                            jnb.g("call to 'resume' before 'invoke' with coroutine");
                             return null;
                         }
-                        k4f.b(obj);
+                        j4f.b(obj);
                     }
                     this.b = (byte) 2;
                     obj = na3Var.g(false, this);
                     break;
                 } catch (Throwable th) {
-                    return new ja9(-1, th);
+                    return new ia9(-1, th);
                 }
         }
     }

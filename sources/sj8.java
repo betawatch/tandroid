@@ -1,495 +1,85 @@
 // default package
 
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.app.Activity;
-import android.content.Intent;
-import android.content.SharedPreferences;
-import android.graphics.Bitmap;
-import android.graphics.Point;
-import android.graphics.PorterDuff;
-import android.graphics.RectF;
-import android.graphics.drawable.BitmapDrawable;
-import android.util.Property;
-import android.view.ScaleGestureDetector;
-import android.view.View;
-import android.view.ViewConfiguration;
-import android.widget.ImageView;
-import j$.util.Objects;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
-import org.telegram.ui.ActionBar.a;
-import org.telegram.ui.LaunchActivity;
+import android.graphics.SurfaceTexture;
+import android.view.TextureView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class sj8 {
-    public final oj8 a;
-    public final ee3 b;
-    public byte c = 0;
-    public byte d = 0;
-    public qo4 e;
-    public boolean f;
-    public boolean g;
-    public boolean h;
+public final class sj8 extends TextureView implements TextureView.SurfaceTextureListener {
+    public SurfaceTexture a;
+    public TextureView.SurfaceTextureListener b;
+    public Runnable c;
+    public long d;
 
-    public sj8(ee3 ee3Var, oj8 oj8Var) {
-        this.b = ee3Var;
-        this.a = oj8Var;
+    public sj8(Activity activity) {
+        super(activity);
+        setOpaque(false);
+        super.setSurfaceTextureListener(this);
     }
 
-    public final void a(qic qicVar) {
-        qo4 qo4Var;
-        if (this.c != 1 || (qo4Var = this.e) == null) {
-            return;
-        }
-        this.e = null;
-        this.c = (byte) 0;
-        qo4Var.N = true;
-        qo4Var.d();
-        ol.e3(new ji4(qo4Var, qicVar, (byte) 7), 100L);
-        this.b.d();
-    }
-
-    public final void b() {
-        c(true, false);
-    }
-
-    public final void c(boolean z, boolean z2) {
-        byte b = this.c;
-        if (b == 3) {
-            return;
-        }
-        this.c = (byte) 3;
-        this.f = z2;
-        qo4 qo4Var = this.e;
-        ee3 ee3Var = this.b;
-        oj8 oj8Var = this.a;
-        if (qo4Var == null) {
-            oj8Var.e0();
-            ee3Var.g(this, b);
-            return;
-        }
-        this.e = null;
-        boolean z3 = z && b == 1;
-        Objects.requireNonNull(oj8Var);
-        v58 v58Var = new v58(oj8Var, (byte) 29);
-        if (!qo4Var.N) {
-            qo4Var.N = true;
-            qo4Var.d();
-            nva nvaVar = qo4Var.G;
-            if (nvaVar != null) {
-                nvaVar.d();
-                qo4Var.H.d();
-            }
-            if (z3 && qo4Var.h) {
-                AnimatorSet animatorSet = new AnimatorSet();
-                animatorSet.setDuration(250L);
-                animatorSet.setInterpolator(j63.f);
-                animatorSet.playTogether(ObjectAnimator.ofFloat(qo4Var.j, (Property<po4, Float>) View.ALPHA, 0.0f), ObjectAnimator.ofFloat(qo4Var.j, (Property<po4, Float>) View.SCALE_X, 0.1f), ObjectAnimator.ofFloat(qo4Var.j, (Property<po4, Float>) View.SCALE_Y, 0.1f));
-                animatorSet.addListener(new v5(qo4Var, v58Var, (byte) 21));
-                animatorSet.start();
-            } else {
-                qo4Var.f(v58Var);
+    @Override // android.view.TextureView, android.view.View
+    public final void onAttachedToWindow() {
+        if (this.a != null) {
+            SurfaceTexture surfaceTexture = getSurfaceTexture();
+            SurfaceTexture surfaceTexture2 = this.a;
+            if (surfaceTexture != surfaceTexture2) {
+                setSurfaceTexture(surfaceTexture2);
             }
         }
-        ee3Var.g(this, b);
+        super.onAttachedToWindow();
     }
 
-    public final Bitmap d() {
-        Bitmap bitmap;
-        qo4 qo4Var = this.e;
-        if (qo4Var == null) {
-            return null;
-        }
-        try {
-            ImageView imageView = qo4Var.n;
-            if (imageView != null && imageView.getVisibility() == 0 && (qo4Var.n.getDrawable() instanceof BitmapDrawable) && (bitmap = ((BitmapDrawable) qo4Var.n.getDrawable()).getBitmap()) != null && !bitmap.isRecycled()) {
-                return bitmap.copy(bitmap.getConfig() != null ? bitmap.getConfig() : Bitmap.Config.ARGB_8888, false);
-            }
-            tj8 tj8Var = qo4Var.l;
-            if (tj8Var == null || !tj8Var.isAvailable()) {
-                return null;
-            }
-            return qo4Var.l.getBitmap();
-        } catch (Throwable th) {
-            ve4.g(th, true);
-            return null;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int i, int i2) {
+        this.a = surfaceTexture;
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureAvailable(surfaceTexture, i, i2);
         }
     }
 
-    public final void e() {
-        qo4 qo4Var = this.e;
-        if (qo4Var != null) {
-            qo4Var.l();
-        }
-        this.b.d();
-    }
-
-    public final boolean f() {
-        return this.c != 3;
-    }
-
-    public final boolean g() {
-        if (this.e == null) {
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+        if (surfaceTexture == this.a) {
+            post(new c78(this, surfaceTexture, (byte) 19));
             return false;
         }
-        byte b = this.c;
-        return b == 1 || (b == 2 && this.d == 1);
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        return surfaceTextureListener == null || surfaceTextureListener.onSurfaceTextureDestroyed(surfaceTexture);
     }
 
-    public final void h() {
-        byte b = this.c;
-        if (b == 3) {
-            return;
-        }
-        if (b != 0) {
-            b();
-        } else {
-            this.c = (byte) 3;
-            this.b.g(this, 0);
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int i, int i2) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureSizeChanged(surfaceTexture, i, i2);
         }
     }
 
-    public final tj8 i(Activity activity, Bitmap bitmap, boolean z) {
-        ee3 ee3Var;
-        float f;
-        int i;
-        byte b;
-        if (this.c != 0) {
-            h7d.g(this.c, "startFloating in state ");
-            return null;
+    @Override // android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        TextureView.SurfaceTextureListener surfaceTextureListener = this.b;
+        if (surfaceTextureListener != null) {
+            surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
         }
-        ee3 ee3Var2 = this.b;
-        ArrayList arrayList = (ArrayList) ee3Var2.c;
-        final byte b2 = 1;
-        for (int size = arrayList.size() - 1; size >= 0; size--) {
-            sj8 sj8Var = (sj8) arrayList.get(size);
-            if (sj8Var != this && sj8Var.g() && sj8Var.a.P() == this.a.P()) {
-                sj8Var.b();
+        if (this.c != null) {
+            if (this.d == 0 || surfaceTexture.getTimestamp() != this.d) {
+                Runnable runnable = this.c;
+                this.c = null;
+                runnable.run();
             }
         }
-        final qo4 qo4Var = new qo4(this, activity);
-        this.e = qo4Var;
-        RectF rectF = new RectF();
-        oj8 oj8Var = qo4Var.b;
-        boolean z2 = qo4Var.d;
-        if (z2) {
-            float M = ol.M(126.0f);
-            SharedPreferences sharedPreferences = (SharedPreferences) zo3.F(true).b;
-            float f2 = sharedPreferences.getFloat("x", -1.0f);
-            float f3 = sharedPreferences.getFloat("y", -1.0f);
-            float p = f2 != -1.0f ? qo4.p(f2, M) : (ol.q.x - M) - qo4.n();
-            float e = (f3 != -1.0f ? qo4.e(f3, M) : qo4.e(qo4.n() + a.getCurrentActionBarHeight(), M)) + ol.m;
-            rectF.set(p, e, p + M, M + e);
-            qo4Var.D = 1.0f;
-            qo4Var.C = 1.0f;
-        } else {
-            qo4.k(rectF, oj8Var.S(), oj8Var.o0());
-            qo4Var.C = ((SharedPreferences) zo3.F(z2).b).getFloat("scale_factor", 1.0f);
-            Point point = ol.q;
-            qo4Var.D = (Math.min(point.x, point.y) - (qo4.n() * 2.0f)) / qo4Var.i();
-        }
-        qo4Var.A = (int) rectF.width();
-        qo4Var.B = (int) rectF.height();
-        qo4Var.E = rectF.left;
-        qo4Var.F = rectF.top - ol.m;
-        int S = oj8Var.S();
-        int o0 = oj8Var.o0();
-        float f4 = ((S <= 0 || o0 <= 0) ? 0.5625f : ((float) o0) / ((float) S)) < 1.0f ? 0.6f : 0.45f;
-        tkc tkcVar = qo4Var.I;
-        tkcVar.q = f4;
-        tkcVar.a();
-        nva nvaVar = new nva(qo4Var, qo4.W);
-        ova ovaVar = new ova();
-        ovaVar.a(0.75f);
-        ovaVar.b(650.0f);
-        nvaVar.m = ovaVar;
-        final byte b3 = 0;
-        nvaVar.a(new ru3() { // from class: ho4
-            @Override // ru3
-            public final void a(nva nvaVar2, boolean z3, float f5, float f6) {
-                byte b4 = b3;
-                qo4 qo4Var2 = qo4Var;
-                switch (b4) {
-                    case 0:
-                        ((SharedPreferences) zo3.F(qo4Var2.d).b).edit().putFloat("x", f5).apply();
-                        qo4Var2.a.b.d();
-                        break;
-                    default:
-                        ((SharedPreferences) zo3.F(qo4Var2.d).b).edit().putFloat("y", f5).apply();
-                        qo4Var2.a.b.d();
-                        break;
-                }
-            }
-        });
-        qo4Var.G = nvaVar;
-        nva nvaVar2 = new nva(qo4Var, qo4.X);
-        ova ovaVar2 = new ova();
-        ovaVar2.a(0.75f);
-        ovaVar2.b(650.0f);
-        nvaVar2.m = ovaVar2;
-        nvaVar2.a(new ru3() { // from class: ho4
-            @Override // ru3
-            public final void a(nva nvaVar22, boolean z3, float f5, float f6) {
-                byte b4 = b2;
-                qo4 qo4Var2 = qo4Var;
-                switch (b4) {
-                    case 0:
-                        ((SharedPreferences) zo3.F(qo4Var2.d).b).edit().putFloat("x", f5).apply();
-                        qo4Var2.a.b.d();
-                        break;
-                    default:
-                        ((SharedPreferences) zo3.F(qo4Var2.d).b).edit().putFloat("y", f5).apply();
-                        qo4Var2.a.b.d();
-                        break;
-                }
-            }
-        });
-        qo4Var.H = nvaVar2;
-        Activity activity2 = qo4Var.c;
-        int scaledTouchSlop = ViewConfiguration.get(activity2).getScaledTouchSlop();
-        ScaleGestureDetector scaleGestureDetector = new ScaleGestureDetector(activity2, new l53(qo4Var, b2));
-        qo4Var.s = scaleGestureDetector;
-        scaleGestureDetector.setQuickScaleEnabled(false);
-        qo4Var.s.setStylusScaleEnabled(false);
-        qo4Var.t = new co4(activity2, new mo4(qo4Var, scaledTouchSlop));
-        qo4Var.k = new io4(qo4Var, activity2, b2);
-        po4 po4Var = new po4(qo4Var, activity2);
-        qo4Var.j = po4Var;
-        po4Var.addView(qo4Var.k, tye.c(-1.0f, -1));
-        io4 io4Var = qo4Var.k;
-        if (z2) {
-            io4Var.setOutlineProvider(aoc.a);
-        } else {
-            float M2 = ol.M(10.0f);
-            fj fjVar = aoc.a;
-            io4Var.setOutlineProvider(new ync(0, M2));
-            vub.h(xtb.Xg, null, qo4Var.k);
-        }
-        qo4Var.k.setClipToOutline(true);
-        ImageView imageView = new ImageView(activity2);
-        qo4Var.n = imageView;
-        imageView.setScaleType(ImageView.ScaleType.FIT_XY);
-        qo4Var.n.setVisibility(8);
-        qo4Var.k.addView(qo4Var.n, tye.c(-1.0f, -1));
-        byte b4 = 2;
-        if (z2) {
-            no4 no4Var = new no4(qo4Var, activity2);
-            qo4Var.r = no4Var;
-            qo4Var.k.addView(no4Var, tye.c(-1.0f, -1));
-            ee3Var = ee3Var2;
-            f = -1.0f;
-            i = -1;
-        } else {
-            tkcVar.n = new gj4(qo4Var, b2);
-            qo4Var.o = new io4(qo4Var, activity2, b3);
-            io4 io4Var2 = qo4Var.o;
-            Objects.requireNonNull(io4Var2);
-            qo4Var.J = new n4a(new vl4(io4Var2, b4), true);
-            qo4Var.o.setWillNotDraw(false);
-            qo4Var.o.setAlpha(0.0f);
-            View view = new View(activity2);
-            view.setBackgroundColor(1275068416);
-            qo4Var.o.addView(view, tye.c(-1.0f, -1));
-            int M3 = ol.M(8.0f);
-            ImageView imageView2 = new ImageView(activity2);
-            imageView2.setImageResource(R.drawable.pip_video_close);
-            int i2 = xtb.Yg;
-            PorterDuff.Mode mode = PorterDuff.Mode.MULTIPLY;
-            vub.s(imageView2, i2, null, mode);
-            int i3 = xtb.i6;
-            ee3Var = ee3Var2;
-            eg0 f0 = xtb.f0(xtb.w0(null, i3, false), 1, -1);
-            rub M4 = vub.M(i3);
-            imageView2.setBackground(f0);
-            vub.j(imageView2, f0, null, M4, null);
-            imageView2.setPadding(M3, M3, M3, M3);
-            imageView2.setOnClickListener(new View.OnClickListener() { // from class: fo4
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view2) {
-                    LaunchActivity launchActivity;
-                    byte b5 = b3;
-                    qo4 qo4Var2 = qo4Var;
-                    switch (b5) {
-                        case 0:
-                            qo4Var2.a.c(true, true);
-                            break;
-                        case 1:
-                            sj8 sj8Var2 = qo4Var2.a;
-                            if (sj8Var2.c == 1) {
-                                ee3 ee3Var3 = sj8Var2.b;
-                                rj8 rj8Var = new rj8(sj8Var2, (byte) 0);
-                                if (ee3Var3.b && (launchActivity = (LaunchActivity) ee3Var3.f) != null && !ol.G1(launchActivity)) {
-                                    rj8Var.run();
-                                    break;
-                                } else {
-                                    ((ArrayList) ee3Var3.d).add(rj8Var);
-                                    if (((LaunchActivity) ee3Var3.f) != null && !ee3Var3.a) {
-                                        try {
-                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) ee3Var3.f).getClass());
-                                            intent.addFlags(TLObject.FLAG_28);
-                                            org.telegram.messenger.a.b.startActivity(intent);
-                                            break;
-                                        } catch (Exception e2) {
-                                            ve4.g(e2, true);
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        default:
-                            qo4Var2.r();
-                            break;
-                    }
-                }
-            });
-            qo4Var.o.addView(imageView2, tye.d(38, 38.0f, 5, 0.0f, 4.0f, 4.0f, 0.0f));
-            ImageView imageView3 = new ImageView(activity2);
-            imageView3.setImageResource(R.drawable.pip_video_expand);
-            vub.s(imageView3, i2, null, mode);
-            final byte b5 = 1;
-            eg0 f02 = xtb.f0(xtb.w0(null, i3, false), 1, -1);
-            rub M5 = vub.M(i3);
-            imageView3.setBackground(f02);
-            vub.j(imageView3, f02, null, M5, null);
-            imageView3.setPadding(M3, M3, M3, M3);
-            imageView3.setOnClickListener(new View.OnClickListener() { // from class: fo4
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view2) {
-                    LaunchActivity launchActivity;
-                    byte b52 = b5;
-                    qo4 qo4Var2 = qo4Var;
-                    switch (b52) {
-                        case 0:
-                            qo4Var2.a.c(true, true);
-                            break;
-                        case 1:
-                            sj8 sj8Var2 = qo4Var2.a;
-                            if (sj8Var2.c == 1) {
-                                ee3 ee3Var3 = sj8Var2.b;
-                                rj8 rj8Var = new rj8(sj8Var2, (byte) 0);
-                                if (ee3Var3.b && (launchActivity = (LaunchActivity) ee3Var3.f) != null && !ol.G1(launchActivity)) {
-                                    rj8Var.run();
-                                    break;
-                                } else {
-                                    ((ArrayList) ee3Var3.d).add(rj8Var);
-                                    if (((LaunchActivity) ee3Var3.f) != null && !ee3Var3.a) {
-                                        try {
-                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) ee3Var3.f).getClass());
-                                            intent.addFlags(TLObject.FLAG_28);
-                                            org.telegram.messenger.a.b.startActivity(intent);
-                                            break;
-                                        } catch (Exception e2) {
-                                            ve4.g(e2, true);
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        default:
-                            qo4Var2.r();
-                            break;
-                    }
-                }
-            });
-            qo4Var.o.addView(imageView3, tye.d(38, 38.0f, 5, 0.0f, 4.0f, 48.0f, 0.0f));
-            ImageView imageView4 = new ImageView(activity2);
-            qo4Var.p = imageView4;
-            vub.s(imageView4, i2, null, mode);
-            vub.R(qo4Var.p, xtb.f0(xtb.w0(null, i3, false), 1, -1), null, vub.M(i3), null);
-            final byte b6 = 2;
-            qo4Var.p.setOnClickListener(new View.OnClickListener() { // from class: fo4
-                @Override // android.view.View.OnClickListener
-                public final void onClick(View view2) {
-                    LaunchActivity launchActivity;
-                    byte b52 = b6;
-                    qo4 qo4Var2 = qo4Var;
-                    switch (b52) {
-                        case 0:
-                            qo4Var2.a.c(true, true);
-                            break;
-                        case 1:
-                            sj8 sj8Var2 = qo4Var2.a;
-                            if (sj8Var2.c == 1) {
-                                ee3 ee3Var3 = sj8Var2.b;
-                                rj8 rj8Var = new rj8(sj8Var2, (byte) 0);
-                                if (ee3Var3.b && (launchActivity = (LaunchActivity) ee3Var3.f) != null && !ol.G1(launchActivity)) {
-                                    rj8Var.run();
-                                    break;
-                                } else {
-                                    ((ArrayList) ee3Var3.d).add(rj8Var);
-                                    if (((LaunchActivity) ee3Var3.f) != null && !ee3Var3.a) {
-                                        try {
-                                            Intent intent = new Intent(org.telegram.messenger.a.b, ((LaunchActivity) ee3Var3.f).getClass());
-                                            intent.addFlags(TLObject.FLAG_28);
-                                            org.telegram.messenger.a.b.startActivity(intent);
-                                            break;
-                                        } catch (Exception e2) {
-                                            ve4.g(e2, true);
-                                            return;
-                                        }
-                                    }
-                                }
-                            }
-                            break;
-                        default:
-                            qo4Var2.r();
-                            break;
-                    }
-                }
-            });
-            qo4Var.p.setVisibility(oj8Var.B0() ? 0 : 8);
-            qo4Var.o.addView(qo4Var.p, tye.e(38, 38, 17));
-            oo4 oo4Var = new oo4(qo4Var, activity2);
-            qo4Var.q = oo4Var;
-            oo4Var.setVisibility(oj8Var.B0() ? 0 : 8);
-            f = -1.0f;
-            i = -1;
-            qo4Var.o.addView(qo4Var.q, tye.c(-1.0f, -1));
-            qo4Var.k.addView(qo4Var.o, tye.c(-1.0f, -1));
-        }
-        View M6 = oj8Var.M();
-        qo4Var.m = M6;
-        if (M6 != null) {
-            ol.C2(M6);
-            qo4Var.k.addView(qo4Var.m, 0, tye.c(f, i));
-        } else {
-            tj8 tj8Var = new tj8(activity2);
-            qo4Var.l = tj8Var;
-            if (z2) {
-                tj8Var.setScaleX(1.0166667f);
-                qo4Var.l.setScaleY(1.0166667f);
-            }
-            qo4Var.k.addView(qo4Var.l, 0, tye.c(-1.0f, -1));
-        }
-        byte b7 = 3;
-        if (bitmap != null && qo4Var.l != null) {
-            qo4Var.n.setImageBitmap(bitmap);
-            qo4Var.n.setVisibility(0);
-            qo4Var.l.setFirstFrameCallback(new go4(qo4Var, b7));
-        }
-        qo4Var.a();
-        if (z) {
-            qo4Var.j.setAlpha(0.0f);
-            qo4Var.j.setScaleX(0.1f);
-            qo4Var.j.setScaleY(0.1f);
-            AnimatorSet animatorSet = new AnimatorSet();
-            animatorSet.setDuration(250L);
-            animatorSet.setInterpolator(j63.f);
-            b = 1;
-            animatorSet.playTogether(ObjectAnimator.ofFloat(qo4Var.j, (Property<po4, Float>) View.ALPHA, 1.0f), ObjectAnimator.ofFloat(qo4Var.j, (Property<po4, Float>) View.SCALE_X, 1.0f), ObjectAnimator.ofFloat(qo4Var.j, (Property<po4, Float>) View.SCALE_Y, 1.0f));
-            animatorSet.start();
-        } else {
-            b = 1;
-        }
-        qo4Var.l();
-        tj8 tj8Var2 = qo4Var.l;
-        this.c = b;
-        ee3Var.d();
-        return tj8Var2;
+    }
+
+    public void setFirstFrameCallback(Runnable runnable) {
+        this.c = runnable;
+        SurfaceTexture surfaceTexture = this.a;
+        this.d = surfaceTexture != null ? surfaceTexture.getTimestamp() : 0L;
+    }
+
+    @Override // android.view.TextureView
+    public void setSurfaceTextureListener(TextureView.SurfaceTextureListener surfaceTextureListener) {
+        this.b = surfaceTextureListener;
     }
 }

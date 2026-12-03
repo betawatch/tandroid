@@ -4,7 +4,7 @@ import android.text.SpannableStringBuilder;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pj1 implements Runnable {
     public final /* synthetic */ byte a;
@@ -25,19 +25,19 @@ public final /* synthetic */ class pj1 implements Runnable {
         jk1 jk1Var = this.b;
         switch (b) {
             case 0:
-                k11.u(jk1Var.getContext(), pf6.M0(i, null));
+                k11.u(jk1Var.getContext(), of6.M0(i, null));
                 break;
             case 1:
                 pj1 pj1Var = jk1Var.f1;
                 vt0 vt0Var = jk1Var.O0;
                 t31.e();
-                if (jk1Var.D0.amount < zg7.s1(i).l4.z2.f()) {
+                if (jk1Var.D0.amount < yg7.s1(i).l4.A2.f()) {
                     jk1Var.M0 = true;
                     f = jk1Var.D0.amount;
                     jk1Var.N0 = f;
                 } else {
                     jk1Var.M0 = false;
-                    f = zg7.s1(i).l4.z2.f();
+                    f = yg7.s1(i).l4.A2.f();
                     jk1Var.N0 = f;
                 }
                 jk1Var.L0 = true;
@@ -54,10 +54,10 @@ public final /* synthetic */ class pj1 implements Runnable {
                 yj1Var.setEnabled(jk1Var.N0 > 0 || jk1Var.B0 > currentTime);
                 if (currentTime >= jk1Var.B0) {
                     yj1Var.g(null, true);
-                    yj1Var.i(f5b.Z0(false, jk1Var.M0 ? pf6.M0(2131748111, null) : pf6.H(' ', "MonetizationStarsWithdraw", (int) jk1Var.N0), jk1Var.H0), true, true);
+                    yj1Var.i(e5b.Z0(false, jk1Var.M0 ? of6.M0(2131748111, null) : of6.H(' ', "MonetizationStarsWithdraw", (int) jk1Var.N0), jk1Var.H0), true, true);
                     break;
                 } else {
-                    yj1Var.i(pf6.M0(2131748110, null), true, true);
+                    yj1Var.i(of6.M0(2131748110, null), true, true);
                     if (jk1Var.e1 == null) {
                         jk1Var.e1 = new SpannableStringBuilder("l");
                         mo2 mo2Var = new mo2(R.drawable.mini_switch_lock, 0);
@@ -71,7 +71,7 @@ public final /* synthetic */ class pj1 implements Runnable {
                     if (t31Var != null) {
                         x21 x21Var = t31Var.e;
                         if ((x21Var instanceof a31) && x21Var.isAttachedToWindow()) {
-                            dn9.r(null, null, 2131752925, new Object[]{yt0.x0(jk1Var.B0 - currentTime)}, ((a31) jk1Var.P0.e).b);
+                            cn9.r(null, null, 2131752925, new Object[]{yt0.x0(jk1Var.B0 - currentTime)}, ((a31) jk1Var.P0.e).b);
                         }
                     }
                     ol.r(pj1Var2);

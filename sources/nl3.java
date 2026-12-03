@@ -23,9 +23,9 @@ import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class nl3 extends pm0 implements dcb {
+public final class nl3 extends pm0 implements ccb {
     public static final /* synthetic */ int C3 = 0;
     public int A3;
     public final /* synthetic */ rl3 B3;
@@ -44,7 +44,7 @@ public final class nl3 extends pm0 implements dcb {
     public float w3;
     public float x3;
     public boolean y3;
-    public ihc z3;
+    public hhc z3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public nl3(rl3 rl3Var, Context context, ql3 ql3Var) {
@@ -58,7 +58,7 @@ public final class nl3 extends pm0 implements dcb {
         this.i3 = ol.M(200.0f);
     }
 
-    @Override // mc9
+    @Override // lc9
     public final boolean D1() {
         return true;
     }
@@ -122,7 +122,7 @@ public final class nl3 extends pm0 implements dcb {
                     if (ql3Var.s == 0 && ql3Var.w == 2 && rl3Var.y3()) {
                         z2 = true;
                     }
-                    int M = ol.M(mka.k1 ? 76.0f : 70.0f);
+                    int M = ol.M(lka.k1 ? 76.0f : 70.0f);
                     int paddingTop = ((getPaddingTop() + top) - (G * M)) - G;
                     if (z2) {
                         paddingTop += M;
@@ -131,7 +131,7 @@ public final class nl3 extends pm0 implements dcb {
                     if (paddingTop > paddingTop2) {
                         top = (top + paddingTop2) - paddingTop;
                     }
-                    ((v86) hk3Var.getLayoutManager()).g1(G, top);
+                    ((u86) hk3Var.getLayoutManager()).g1(G, top);
                 }
             }
             int G2 = ((cm3) getAdapter()).G(mh3Var.getDialogId());
@@ -140,24 +140,24 @@ public final class nl3 extends pm0 implements dcb {
                 top2 -= (int) rl3Var.O;
             }
             if (G2 >= 0) {
-                ((v86) getLayoutManager()).g1(G2, top2);
+                ((u86) getLayoutManager()).g1(G2, top2);
             }
         }
     }
 
-    @Override // mc9
+    @Override // lc9
     public final boolean J0(View view) {
-        return !(view instanceof gj5) || view.isClickable();
+        return !(view instanceof fj5) || view.isClickable();
     }
 
     public final void J1(boolean z, mh3 mh3Var) {
-        mka.l1 = !mka.l1;
-        SharedPreferences.Editor edit = zg7.e1().edit();
-        edit.putBoolean("archiveHidden", mka.l1);
+        lka.l1 = !lka.l1;
+        SharedPreferences.Editor edit = yg7.e1().edit();
+        edit.putBoolean("archiveHidden", lka.l1);
         edit.apply();
         rl3 rl3Var = this.B3;
         UndoView w3 = rl3Var.w3();
-        if (!mka.l1) {
+        if (!lka.l1) {
             w3.l(0L, 7, null, null);
             K1();
             if (!z || mh3Var == null) {
@@ -186,7 +186,7 @@ public final class nl3 extends pm0 implements dcb {
     }
 
     public final void K1() {
-        byte b = mka.l1 ? (byte) 2 : (byte) 0;
+        byte b = lka.l1 ? (byte) 2 : (byte) 0;
         ql3 ql3Var = this.n3;
         ql3Var.w = b;
         vj3 vj3Var = ql3Var.n;
@@ -203,7 +203,7 @@ public final class nl3 extends pm0 implements dcb {
         view.setAlpha(1.0f);
     }
 
-    @Override // dcb
+    @Override // ccb
     public final void b(int[] iArr) {
         int paddingTop = (int) (getPaddingTop() + this.B3.O);
         iArr[0] = paddingTop;
@@ -214,7 +214,7 @@ public final class nl3 extends pm0 implements dcb {
     /* JADX WARN: Removed duplicated region for block: B:111:0x0304  */
     /* JADX WARN: Removed duplicated region for block: B:63:0x01c4  */
     /* JADX WARN: Removed duplicated region for block: B:79:0x01c6  */
-    @Override // pm0, mc9, android.view.ViewGroup, android.view.View
+    @Override // pm0, lc9, android.view.ViewGroup, android.view.View
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -222,7 +222,7 @@ public final class nl3 extends pm0 implements dcb {
         Paint paint;
         float f;
         int i;
-        qz7 qz7Var;
+        pz7 pz7Var;
         Paint paint2;
         LongSparseArray longSparseArray;
         float f2;
@@ -249,19 +249,19 @@ public final class nl3 extends pm0 implements dcb {
         Canvas canvas2 = canvas;
         canvas2.save();
         float f9 = this.p3;
-        stb stbVar = this.o2;
+        rtb rtbVar = this.o2;
         Paint paint4 = this.q3;
         if (f9 > 0.0f) {
-            canvas2.clipRect(0, 0, ol.V1(this.p3, getMeasuredWidth(), ol.M(bs9.getRightPaddingSize())), getMeasuredHeight());
-            paint4.setColor(xtb.v0(xtb.s9, stbVar));
+            canvas2.clipRect(0, 0, ol.V1(this.p3, getMeasuredWidth(), ol.M(as9.getRightPaddingSize())), getMeasuredHeight());
+            paint4.setColor(wtb.v0(wtb.s9, rtbVar));
             paint4.setAlpha((int) (paint4.getAlpha() * this.p3));
-            canvas2.drawRect(0.0f, 0.0f, ol.M(bs9.getRightPaddingSize()), getMeasuredHeight(), paint4);
+            canvas2.drawRect(0.0f, 0.0f, ol.M(as9.getRightPaddingSize()), getMeasuredHeight(), paint4);
             paint = paint4;
-            int alpha = xtb.j0.getAlpha();
-            xtb.j0.setAlpha((int) (this.p3 * alpha));
+            int alpha = wtb.j0.getAlpha();
+            wtb.j0.setAlpha((int) (this.p3 * alpha));
             canvas2 = canvas;
-            canvas2.drawRect(ol.M(bs9.getRightPaddingSize()), 0.0f, ol.M(bs9.getRightPaddingSize()) - 1, getMeasuredHeight(), xtb.j0);
-            xtb.j0.setAlpha(alpha);
+            canvas2.drawRect(ol.M(as9.getRightPaddingSize()), 0.0f, ol.M(as9.getRightPaddingSize()) - 1, getMeasuredHeight(), wtb.j0);
+            wtb.j0.setAlpha(alpha);
         } else {
             paint = paint4;
         }
@@ -432,7 +432,7 @@ public final class nl3 extends pm0 implements dcb {
                             paint3 = new Paint(1);
                             this.u3 = paint3;
                         }
-                        paint3.setColor(xtb.v0(xtb.Fi, stbVar));
+                        paint3.setColor(wtb.v0(wtb.Fi, rtbVar));
                         canvas2.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), this.u3);
                         canvas2.restore();
                         f = -2.1474836E9f;
@@ -453,7 +453,7 @@ public final class nl3 extends pm0 implements dcb {
             paint3 = this.u3;
             if (paint3 == null) {
             }
-            paint3.setColor(xtb.v0(xtb.Fi, stbVar));
+            paint3.setColor(wtb.v0(wtb.Fi, rtbVar));
             canvas2.drawRoundRect(rectF2, ol.M(4.0f), ol.M(4.0f), this.u3);
             canvas2.restore();
             f = -2.1474836E9f;
@@ -511,7 +511,7 @@ public final class nl3 extends pm0 implements dcb {
             super.dispatchDraw(canvas);
         }
         if (getItemAnimator() != null && getItemAnimator().k()) {
-            paint.setColor(xtb.v0(xtb.d6, stbVar));
+            paint.setColor(wtb.v0(wtb.d6, rtbVar));
             int i14 = 0;
             while (i14 < getChildCount()) {
                 View childAt3 = getChildAt(i14);
@@ -541,23 +541,23 @@ public final class nl3 extends pm0 implements dcb {
             invalidate();
         }
         mh3 mh3Var6 = rl3Var.Y0;
-        if (mh3Var6 != null && (qz7Var = rl3Var.X0) != null) {
-            qz7Var.a(canvas2, (rl3Var.Y0.getMeasuredHeight() / 2) + mh3Var6.getTop());
+        if (mh3Var6 != null && (pz7Var = rl3Var.X0) != null) {
+            pz7Var.a(canvas2, (rl3Var.Y0.getMeasuredHeight() / 2) + mh3Var6.getTop());
         }
-        ihc ihcVar = this.z3;
-        if (ihcVar == null) {
+        hhc hhcVar = this.z3;
+        if (hhcVar == null) {
             i = ((e) rl3Var).currentAccount;
-            ihc[] ihcVarArr = ihc.f;
-            if (ihcVarArr[i] == null) {
-                ihcVarArr[i] = new ihc(i);
+            hhc[] hhcVarArr = hhc.f;
+            if (hhcVarArr[i] == null) {
+                hhcVarArr[i] = new hhc(i);
             }
-            ihcVar = ihcVarArr[i];
-            this.z3 = ihcVar;
+            hhcVar = hhcVarArr[i];
+            this.z3 = hhcVar;
         }
-        ihcVar.a(this);
+        hhcVar.a(this);
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
         if (motionEvent.getAction() != 0 || motionEvent.getY() >= getPaddingTop() + this.B3.O) {
             return super.dispatchTouchEvent(motionEvent);
@@ -565,7 +565,7 @@ public final class nl3 extends pm0 implements dcb {
         return false;
     }
 
-    @Override // pm0, mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // pm0, lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
         if (getItemAnimator() != null && getItemAnimator().k() && (view instanceof mh3) && ((mh3) view).r) {
             return true;
@@ -594,7 +594,7 @@ public final class nl3 extends pm0 implements dcb {
         super.onDraw(canvas);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         a aVar;
         if (this.W1) {
@@ -611,7 +611,7 @@ public final class nl3 extends pm0 implements dcb {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         super.onLayout(z, i, i2, i3, i4);
         this.o3 = getPaddingTop();
@@ -619,7 +619,7 @@ public final class nl3 extends pm0 implements dcb {
         this.n3.getClass();
     }
 
-    @Override // pm0, mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // pm0, lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         a aVar;
         ql3[] ql3VarArr;
@@ -628,7 +628,7 @@ public final class nl3 extends pm0 implements dcb {
         int K0 = ql3Var.c.K0();
         rl3 rl3Var = this.B3;
         if (K0 != -1 && ql3Var.e.E == 0 && ql3Var.c.y < 0 && ql3Var.a.getScrollState() != 1) {
-            pd9 L = ql3Var.a.L(K0);
+            od9 L = ql3Var.a.L(K0);
             if (L == null) {
                 L = ql3Var.a.M(K0, false);
             }
@@ -676,11 +676,11 @@ public final class nl3 extends pm0 implements dcb {
             setTopGlowOffset(M2);
             setPadding(0, M2, 0, F2);
             boolean z = rl3Var.L;
-            ln4 ln4Var = ql3Var.x;
+            kn4 kn4Var = ql3Var.x;
             if (z) {
-                ln4Var.setPaddingTop(M2 - ol.M(81.0f));
+                kn4Var.setPaddingTop(M2 - ol.M(81.0f));
             } else {
-                ln4Var.setPaddingTop(M2);
+                kn4Var.setPaddingTop(M2);
             }
             for (int i5 = 0; i5 < getChildCount(); i5++) {
                 if (getChildAt(i5) instanceof bm3) {
@@ -692,7 +692,7 @@ public final class nl3 extends pm0 implements dcb {
         if (this.l3 && rl3Var.getMessagesController().R1) {
             if (ql3Var.s == 0 && rl3Var.y3()) {
                 this.m3 = true;
-                ((v86) getLayoutManager()).g1(1, (int) rl3Var.O);
+                ((u86) getLayoutManager()).g1(1, (int) rl3Var.O);
                 this.m3 = false;
             }
             this.l3 = false;
@@ -704,9 +704,9 @@ public final class nl3 extends pm0 implements dcb {
         animatorSet.isRunning();
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
-        pd9 pd9Var;
+        od9 od9Var;
         int i;
         int i2;
         int i3;
@@ -722,13 +722,13 @@ public final class nl3 extends pm0 implements dcb {
                 }
                 ql3 ql3Var = this.n3;
                 if (action == 1 || action == 3) {
-                    iy5 iy5Var = ql3Var.e;
-                    if (iy5Var.E != 0) {
+                    hy5 hy5Var = ql3Var.e;
+                    if (hy5Var.E != 0) {
                         pl3 pl3Var = ql3Var.f;
                         if (pl3Var.f) {
                             pl3Var.g = true;
-                            if (iy5Var.i(null, 4) != 0 && (pd9Var = ql3Var.f.e) != null) {
-                                View view = pd9Var.a;
+                            if (hy5Var.i(null, 4) != 0 && (od9Var = ql3Var.f.e) != null) {
+                                View view = od9Var.a;
                                 if (view instanceof mh3) {
                                     mh3 mh3Var = (mh3) view;
                                     long dialogId = mh3Var.getDialogId();
@@ -740,40 +740,40 @@ public final class nl3 extends pm0 implements dcb {
                                             if (ne2.Y(rl3Var.getMessagesController().M0(Long.valueOf(-dialogId)))) {
                                                 ArrayList arrayList = new ArrayList();
                                                 arrayList.add(Long.valueOf(dialogId));
-                                                rl3Var.K4(arrayList, es7.v1, true, false, null);
+                                                rl3Var.K4(arrayList, ds7.v1, true, false, null);
                                             } else {
                                                 i = ((e) rl3Var).currentAccount;
-                                                if (mka.m(i) == 1) {
+                                                if (lka.m(i) == 1) {
                                                     ArrayList arrayList2 = new ArrayList();
                                                     arrayList2.add(Long.valueOf(dialogId));
                                                     rl3Var.P2 = (dialog.unread_count > 0 || dialog.unread_mark) ? 1 : 0;
                                                     rl3Var.K4(arrayList2, 101, true, false, null);
                                                 } else {
                                                     i2 = ((e) rl3Var).currentAccount;
-                                                    if (mka.m(i2) != 3) {
+                                                    if (lka.m(i2) != 3) {
                                                         i3 = ((e) rl3Var).currentAccount;
-                                                        if (mka.m(i3) == 0) {
+                                                        if (lka.m(i3) == 0) {
                                                             ArrayList arrayList3 = new ArrayList();
                                                             arrayList3.add(Long.valueOf(dialogId));
                                                             rl3Var.Q2 = !rl3Var.H3(dialog) ? 1 : 0;
                                                             rl3Var.K4(arrayList3, 100, true, false, null);
                                                         } else {
                                                             i4 = ((e) rl3Var).currentAccount;
-                                                            if (mka.m(i4) == 4) {
+                                                            if (lka.m(i4) == 4) {
                                                                 ArrayList arrayList4 = new ArrayList();
                                                                 arrayList4.add(Long.valueOf(dialogId));
-                                                                rl3Var.K4(arrayList4, es7.m1, true, false, null);
+                                                                rl3Var.K4(arrayList4, ds7.m1, true, false, null);
                                                             }
                                                         }
                                                     } else if (rl3Var.getMessagesController().p2(dialogId, 0L, null)) {
                                                         ArrayList arrayList5 = new ArrayList();
                                                         arrayList5.add(Long.valueOf(dialogId));
                                                         i5 = ((e) rl3Var).currentAccount;
-                                                        rl3Var.R2 = !zg7.s1(i5).p2(dialogId, 0L, null) ? 1 : 0;
+                                                        rl3Var.R2 = !yg7.s1(i5).p2(dialogId, 0L, null) ? 1 : 0;
                                                         rl3Var.S2 = rl3Var.R2 > 0 ? 0 : 1;
-                                                        rl3Var.K4(arrayList5, es7.o1, true, false, null);
+                                                        rl3Var.K4(arrayList5, ds7.o1, true, false, null);
                                                     } else {
-                                                        fu7.n(ygc.t0).T(dialogId, 3, 0L);
+                                                        eu7.n(xgc.t0).T(dialogId, 3, 0L);
                                                         if (b41.a(rl3Var)) {
                                                             b41.z(rl3Var, 3, 0, null).j();
                                                         }
@@ -788,11 +788,11 @@ public final class nl3 extends pm0 implements dcb {
                     }
                 }
                 boolean onTouchEvent = super.onTouchEvent(motionEvent);
-                if (ql3Var.s == 0 && ((action == 1 || action == 3) && ql3Var.w == 2 && rl3Var.y3() && ((v86) getLayoutManager()).K0() == 0)) {
+                if (ql3Var.s == 0 && ((action == 1 || action == 3) && ql3Var.w == 2 && rl3Var.y3() && ((u86) getLayoutManager()).K0() == 0)) {
                     int paddingTop = getPaddingTop();
                     mh3 n3 = rl3.n3(ql3Var);
                     if (n3 != null) {
-                        int M = (int) (ol.M(mka.k1 ? 76.0f : 70.0f) * 0.85f);
+                        int M = (int) (ol.M(lka.k1 ? 76.0f : 70.0f) * 0.85f);
                         int measuredHeight = n3.getMeasuredHeight() + (n3.getTop() - paddingTop);
                         long currentTimeMillis = System.currentTimeMillis() - rl3Var.f3;
                         if (measuredHeight < M || currentTimeMillis < 200) {
@@ -820,7 +820,7 @@ public final class nl3 extends pm0 implements dcb {
                                 n3.j0();
                                 ql3Var.w = (byte) 1;
                                 if (ol.B1()) {
-                                    ol.h2(pf6.M0(2131754919, null));
+                                    ol.h2(of6.M0(2131754919, null));
                                 }
                             }
                             i6 = 2;
@@ -831,7 +831,7 @@ public final class nl3 extends pm0 implements dcb {
                             fArr[1] = 0.0f;
                             ValueAnimator ofFloat = ValueAnimator.ofFloat(fArr);
                             ofFloat.addUpdateListener(new gt1(this, (byte) 20));
-                            ofFloat.setDuration(Math.max(100L, (long) dn9.x(getViewOffset(), ol.M(72.0f), 120.0f, 350.0f)));
+                            ofFloat.setDuration(Math.max(100L, (long) cn9.x(getViewOffset(), ol.M(72.0f), 120.0f, 350.0f)));
                             ofFloat.setInterpolator(j63.h);
                             setScrollEnabled(false);
                             ofFloat.addListener(new ei2(this, (byte) 12));
@@ -853,7 +853,7 @@ public final class nl3 extends pm0 implements dcb {
         view.setAlpha(1.0f);
     }
 
-    @Override // pm0, mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // pm0, lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.m3) {
             return;
@@ -861,9 +861,9 @@ public final class nl3 extends pm0 implements dcb {
         super.requestLayout();
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView
-    public void setAdapter(sc9 sc9Var) {
-        super.setAdapter(sc9Var);
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView
+    public void setAdapter(rc9 rc9Var) {
+        super.setAdapter(rc9Var);
         this.l3 = true;
     }
 

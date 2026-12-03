@@ -13,7 +13,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.NativeByteBuffer;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class vl implements Runnable {
     public final /* synthetic */ byte a;
@@ -43,7 +43,7 @@ public final /* synthetic */ class vl implements Runnable {
         switch (b) {
             case 0:
                 int i = zlVar.e;
-                pj7 a0 = pj7.a0(i);
+                oj7 a0 = oj7.a0(i);
                 SQLiteDatabase sQLiteDatabase = a0.b;
                 if (sQLiteDatabase != null) {
                     try {
@@ -61,7 +61,7 @@ public final /* synthetic */ class vl implements Runnable {
                                     hashSet.remove(Long.valueOf(TLdeserialize.id));
                                 }
                             } catch (Exception e) {
-                                ve4.g(e, true);
+                                ue4.g(e, true);
                             }
                             if (byteBufferValue != null) {
                                 byteBufferValue.reuse();
@@ -76,7 +76,7 @@ public final /* synthetic */ class vl implements Runnable {
                                 ConnectionsManager.getInstance(i).sendRequest(tL_messages_getCustomEmojiDocuments, new xl(zlVar, arrayList3, objArr2 == true ? 1 : 0));
                             }
                         } else {
-                            es7.f(i).d(new wl(zlVar, arrayList2, hashSet, objArr == true ? 1 : 0));
+                            ds7.f(i).d(new wl(zlVar, arrayList2, hashSet, objArr == true ? 1 : 0));
                         }
                         queryFinalized.dispose();
                         break;
@@ -88,7 +88,7 @@ public final /* synthetic */ class vl implements Runnable {
                 break;
             default:
                 try {
-                    SQLitePreparedStatement executeFast = pj7.a0(zlVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
+                    SQLitePreparedStatement executeFast = oj7.a0(zlVar.e).b.executeFast("REPLACE INTO animated_emoji VALUES(?, ?)");
                     for (int i2 = 0; i2 < arrayList.size(); i2++) {
                         if (arrayList.get(i2) instanceof TLRPC.Document) {
                             TLRPC.Document document = (TLRPC.Document) arrayList.get(i2);
@@ -120,7 +120,7 @@ public final /* synthetic */ class vl implements Runnable {
                     executeFast.dispose();
                     break;
                 } catch (SQLiteException e5) {
-                    ve4.g(e5, true);
+                    ue4.g(e5, true);
                 }
         }
     }

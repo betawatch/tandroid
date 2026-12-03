@@ -9,22 +9,22 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class d52 extends k22 {
     public final r44 J;
-    public final mc9 K;
-    public final v86 L;
+    public final lc9 K;
+    public final u86 L;
     public final HorizontalScrollView M;
     public final boolean N;
 
-    public d52(w22 w22Var, Context context, stb stbVar, boolean z) {
-        super(w22Var, stbVar, context);
+    public d52(w22 w22Var, Context context, rtb rtbVar, boolean z) {
+        super(w22Var, rtbVar, context);
         this.N = z;
         this.n = true;
         e eVar = w22Var.k1;
         boolean z2 = !z;
-        r44 r44Var = new r44(eVar, z2, z, false, getContext(), true, null, null, false, stbVar, false, true);
+        r44 r44Var = new r44(eVar, z2, z, false, getContext(), true, null, null, false, rtbVar, false, true);
         this.J = r44Var;
         r44Var.x0 = false;
         r44Var.I(z2, z, false, false);
@@ -39,13 +39,13 @@ public final class d52 extends k22 {
             imageView.setVisibility(8);
         }
         r44Var.S2 = true;
-        addView(r44Var, tye.c(-1.0f, -1));
+        addView(r44Var, sye.c(-1.0f, -1));
         HorizontalScrollView w = r44Var.w(z2 ? 1 : 0);
         this.M = w;
-        mc9 v = r44Var.v(z2 ? 1 : 0);
+        lc9 v = r44Var.v(z2 ? 1 : 0);
         this.K = v;
         v.j(new y(this, (byte) 21));
-        this.L = (v86) v.getLayoutManager();
+        this.L = (u86) v.getLayoutManager();
         a(v);
         w.setTranslationY(Math.max(0, getCurrentItemTop()));
     }
@@ -60,9 +60,9 @@ public final class d52 extends k22 {
             M = 0;
         }
         int M2 = ol.M(36.0f) + M;
-        mc9 mc9Var = this.K;
-        if (mc9Var.getPaddingTop() != M2) {
-            mc9Var.setPadding(ol.M(6.0f), M2, ol.M(6.0f), ol.M(48.0f));
+        lc9 lc9Var = this.K;
+        if (lc9Var.getPaddingTop() != M2) {
+            lc9Var.setPadding(ol.M(6.0f), M2, ol.M(6.0f), ol.M(48.0f));
         }
     }
 
@@ -72,7 +72,7 @@ public final class d52 extends k22 {
             this.d.h2.getTitleTextView().setBuildFullLayout(true);
         } catch (Exception unused) {
         }
-        setHeaderTitle(pf6.M0(this.N ? 2131745367 : 2131745373, null));
+        setHeaderTitle(of6.M0(this.N ? 2131745367 : 2131745373, null));
         this.L.g1(0, 0);
     }
 
@@ -83,19 +83,19 @@ public final class d52 extends k22 {
 
     @Override // k22
     public int getCurrentItemTop() {
-        mc9 mc9Var = this.K;
-        if (mc9Var.getChildCount() <= 0) {
-            mc9Var.setTopGlowOffset(mc9Var.getPaddingTop());
+        lc9 lc9Var = this.K;
+        if (lc9Var.getChildCount() <= 0) {
+            lc9Var.setTopGlowOffset(lc9Var.getPaddingTop());
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
-        View childAt = mc9Var.getChildAt(0);
-        wb9 wb9Var = (wb9) mc9Var.H(childAt);
+        View childAt = lc9Var.getChildAt(0);
+        vb9 vb9Var = (vb9) lc9Var.H(childAt);
         int top = childAt.getTop() - ol.M(36.0f);
         int M = ol.M(7.0f);
-        if (top < ol.M(7.0f) || wb9Var == null || wb9Var.b() != 0) {
+        if (top < ol.M(7.0f) || vb9Var == null || vb9Var.b() != 0) {
             top = M;
         }
-        mc9Var.setTopGlowOffset(top);
+        lc9Var.setTopGlowOffset(top);
         return top;
     }
 

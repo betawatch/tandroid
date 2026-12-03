@@ -1,55 +1,31 @@
 // default package
 
-import java.util.ArrayList;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class lq5 implements Runnable {
-    public final /* synthetic */ byte a = 0;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ boolean d;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class lq5 {
+    public final /* synthetic */ int a;
+    public final /* synthetic */ br5 b;
 
-    public /* synthetic */ lq5(int i, String str, boolean z) {
-        this.c = i;
-        this.b = str;
-        this.d = z;
+    public lq5(br5 br5Var, int i) {
+        this.b = br5Var;
+        this.a = i;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        boolean z = this.d;
-        int i = this.c;
-        String str = this.b;
-        switch (b) {
-            case 0:
-                es7.f(i).k(es7.V1, str, Boolean.valueOf(z));
-                break;
-            default:
-                y6d y6dVar = (y6d) c7d.a.get(str);
-                if (y6dVar != null && y6dVar.v != null) {
-                    if (!c7d.g.contains(y6dVar)) {
-                        y6dVar.M = i;
-                        y6dVar.N = z;
-                        ArrayList arrayList = c7d.f;
-                        arrayList.remove(y6dVar);
-                        arrayList.add(y6dVar);
-                        c7d.o();
-                        break;
-                    } else {
-                        y6dVar.M = i;
-                        y6dVar.v.m(i);
-                        break;
-                    }
+    public final void a(fg4 fg4Var, final String str, final long j, final long j2, final boolean z) {
+        this.b.u.put(str, new long[]{j, j2});
+        long elapsedRealtime = SystemClock.elapsedRealtime();
+        long j3 = fg4Var.S;
+        if (j3 == 0 || j3 < elapsedRealtime - 100 || j == j2) {
+            fg4Var.S = elapsedRealtime;
+            final int i = this.a;
+            ol.d3(new Runnable() { // from class: jq5
+                @Override // java.lang.Runnable
+                public final void run() {
+                    ds7.f(i).k(ds7.W1, str, Long.valueOf(j), Long.valueOf(j2), Boolean.valueOf(z));
                 }
-                break;
+            });
         }
-    }
-
-    public /* synthetic */ lq5(String str, int i, boolean z) {
-        this.b = str;
-        this.c = i;
-        this.d = z;
     }
 }

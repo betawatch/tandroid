@@ -1,132 +1,107 @@
 // default package
 
-import android.text.TextUtils;
 import java.util.ArrayList;
-import java.util.List;
 import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class lbb extends qbb {
-    public final String C;
-    public final String D;
-    public final TL_stories.MediaArea E;
-    public final ArrayList F;
-    public boolean G;
-    public String H;
-    public int I;
-    public int J;
+public final class lbb {
+    public final int a;
+    public final long b;
+    public final boolean c;
+    public boolean d;
+    public boolean e;
+    public boolean f;
+    public final ArrayList g = new ArrayList();
+    public final ArrayList h = new ArrayList();
+    public boolean i;
+    public final /* synthetic */ wbb j;
 
-    public lbb(int i, String str, String str2) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = str2;
-        this.D = str;
-        this.E = null;
+    public lbb(int i, long j, wbb wbbVar) {
+        this.j = wbbVar;
+        this.a = i;
+        this.b = j;
+        this.c = j == xgc.h(i).e();
+        d();
     }
 
-    @Override // qbb
-    public final t87 f(int i) {
-        if (i < 0) {
-            return null;
-        }
-        ArrayList arrayList = this.i;
-        if (i < arrayList.size()) {
-            return (t87) arrayList.get(i);
-        }
-        return null;
+    public final boolean a() {
+        return (this.c || this.j.h(this.b)) && this.f && this.h.size() < yg7.s1(this.a).l4.B.f();
     }
 
-    @Override // qbb
-    public final int g() {
-        return this.J;
-    }
-
-    @Override // qbb
-    public final ArrayList h() {
-        return this.F;
-    }
-
-    @Override // qbb
-    public final int i() {
-        return this.i.size();
-    }
-
-    @Override // qbb
-    public final boolean k() {
-        return this.G;
-    }
-
-    @Override // qbb
-    public final boolean l() {
-        return false;
-    }
-
-    @Override // qbb
-    public final boolean q(int i, List list, boolean z) {
-        if (this.G || this.H == null) {
-            return false;
-        }
-        TL_stories.TL_stories_searchPosts tL_stories_searchPosts = new TL_stories.TL_stories_searchPosts();
-        tL_stories_searchPosts.offset = this.H;
-        tL_stories_searchPosts.limit = i;
-        String str = this.C;
-        if (str != null) {
-            tL_stories_searchPosts.flags |= 1;
-            tL_stories_searchPosts.hashtag = str;
-        }
-        TL_stories.MediaArea mediaArea = this.E;
-        if (mediaArea != null) {
-            tL_stories_searchPosts.flags |= 2;
-            tL_stories_searchPosts.area = mediaArea;
-        }
-        this.G = true;
-        String str2 = this.D;
-        boolean isEmpty = TextUtils.isEmpty(str2);
-        TLObject tLObject = null;
-        int i2 = this.c;
-        if (!isEmpty) {
-            TLObject c2 = zg7.s1(i2).c2(str2);
-            if (c2 == null) {
-                zg7.s1(i2).a2().a(str2, null, new o42(this, z, i, list));
-                return true;
+    public final qbb b(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 >= arrayList.size()) {
+                return null;
             }
-            tLObject = c2;
+            qbb qbbVar = (qbb) arrayList.get(i2);
+            if (i == qbbVar.a) {
+                return qbbVar;
+            }
+            i2++;
         }
-        if (tLObject != null) {
-            tL_stories_searchPosts.flags |= 4;
-            tL_stories_searchPosts.peer = zg7.k1(tLObject);
+    }
+
+    public final int c(int i) {
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.h;
+            if (i2 >= arrayList.size()) {
+                return -1;
+            }
+            if (i == ((qbb) arrayList.get(i2)).a) {
+                return i2;
+            }
+            i2++;
         }
-        this.I = ConnectionsManager.getInstance(i2).sendRequest(tL_stories_searchPosts, new iv9(this, (byte) 10));
-        return true;
     }
 
-    @Override // qbb
-    public final boolean r(int i) {
-        return false;
+    public final void d() {
+        if (this.e || this.f) {
+            return;
+        }
+        byte b = 1;
+        this.e = true;
+        boolean z = this.d;
+        long j = this.b;
+        int i = this.a;
+        if (z) {
+            TL_stories.TL_getAlbums tL_getAlbums = new TL_stories.TL_getAlbums();
+            tL_getAlbums.peer = yg7.s1(i).j1(j);
+            ConnectionsManager.getInstance(i).sendRequest(tL_getAlbums, new hv9(this, (byte) 11));
+        } else {
+            oj7 a0 = oj7.a0(i);
+            a0.a.c(new yt6((Object) a0, j, (Object) new cv8(this, b), (byte) 15));
+        }
     }
 
-    public lbb(int i, TL_stories.MediaArea mediaArea) {
-        super(i, 0L, 3, -1, null);
-        this.F = new ArrayList();
-        this.H = "";
-        this.C = null;
-        this.D = null;
-        this.E = mediaArea;
+    public final void e() {
+        TL_stories.TL_reorderAlbums tL_reorderAlbums = new TL_stories.TL_reorderAlbums();
+        int i = this.a;
+        tL_reorderAlbums.peer = yg7.s1(i).j1(this.b);
+        tL_reorderAlbums.order = new ArrayList<>();
+        ArrayList arrayList = this.h;
+        int size = arrayList.size();
+        int i2 = 0;
+        while (i2 < size) {
+            Object obj = arrayList.get(i2);
+            i2++;
+            tL_reorderAlbums.order.add(Integer.valueOf(((qbb) obj).a));
+        }
+        ConnectionsManager.getInstance(i).sendRequest(tL_reorderAlbums, null);
     }
 
-    @Override // qbb
-    public final void j() {
-    }
-
-    @Override // qbb
-    public final void s() {
-    }
-
-    @Override // qbb
-    public final void x() {
+    public final void f(boolean z) {
+        int i = this.a;
+        oj7 a0 = oj7.a0(i);
+        uq3 uq3Var = a0.a;
+        long j = this.b;
+        uq3Var.c(new wi7(a0, j, this.h, (byte) 3));
+        if (z) {
+            ds7.f(i).k(ds7.k3, Long.valueOf(j), this);
+        }
     }
 }

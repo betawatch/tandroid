@@ -9,7 +9,7 @@ import java.util.List;
 import org.telegram.tgnet.tl.TL_phone;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class b23 implements Comparator {
     public final /* synthetic */ byte a;
@@ -22,8 +22,8 @@ public final /* synthetic */ class b23 implements Comparator {
     public final int compare(Object obj, Object obj2) {
         long[] jArr;
         long[] jArr2;
-        cz7 cz7Var;
-        cz7 a;
+        bz7 bz7Var;
+        bz7 a;
         int i;
         int i2;
         switch (this.a) {
@@ -122,16 +122,16 @@ public final /* synthetic */ class b23 implements Comparator {
                 int i7 = kf3Var.s;
                 if (z5 && kf3Var.n) {
                     a = lf3.l;
-                    cz7Var = a;
+                    bz7Var = a;
                 } else {
-                    cz7 cz7Var2 = lf3.l;
-                    cz7Var = cz7Var2;
-                    a = cz7Var2.a();
+                    bz7 bz7Var2 = lf3.l;
+                    bz7Var = bz7Var2;
+                    a = bz7Var2.a();
                 }
                 boolean z6 = kf3Var.f.F;
                 fr2 fr2Var = fr2.a;
                 if (z6) {
-                    fr2Var = fr2Var.b(Integer.valueOf(i7), Integer.valueOf(kf3Var2.s), cz7Var.a());
+                    fr2Var = fr2Var.b(Integer.valueOf(i7), Integer.valueOf(kf3Var2.s), bz7Var.a());
                 }
                 fr2 b4 = fr2Var.c(kf3Var.P, kf3Var2.P).b(Integer.valueOf(kf3Var.w), Integer.valueOf(kf3Var2.w), a);
                 if (kf3Var.L && kf3Var.N) {
@@ -143,8 +143,8 @@ public final /* synthetic */ class b23 implements Comparator {
                 i2 = ((mi3) obj).b;
                 break;
             case 12:
-                long j3 = ygc.h(((Integer) obj).intValue()).Z;
-                long j4 = ygc.h(((Integer) obj2).intValue()).Z;
+                long j3 = xgc.h(((Integer) obj).intValue()).Z;
+                long j4 = xgc.h(((Integer) obj2).intValue()).Z;
                 if (j3 <= j4) {
                     return j3 < j4 ? -1 : 0;
                 }
@@ -169,16 +169,16 @@ public final /* synthetic */ class b23 implements Comparator {
                 }
                 return num3.intValue() >= r5.intValue() ? 0 : 1;
             case 15:
-                fa9 fa9Var = (fa9) obj2;
-                String str = ((fa9) obj).f;
+                ea9 ea9Var = (ea9) obj2;
+                String str = ((ea9) obj).f;
                 int i10 = (str == null || !str.equals("❤")) ? 0 : -1;
-                String str2 = fa9Var.f;
+                String str2 = ea9Var.f;
                 return i10 - ((str2 == null || !str2.equals("❤")) ? 0 : -1);
             case 16:
                 return Float.compare(((float[]) obj)[0], ((float[]) obj2)[0]);
             case 17:
-                long j5 = ((yd4) obj).a;
-                long j6 = ((yd4) obj2).a;
+                long j5 = ((xd4) obj).a;
+                long j6 = ((xd4) obj2).a;
                 if (j5 <= j6) {
                     return j5 < j6 ? -1 : 0;
                 }
@@ -186,7 +186,7 @@ public final /* synthetic */ class b23 implements Comparator {
             case 18:
                 return ((MenuItem) obj).getOrder() - ((MenuItem) obj2).getOrder();
             case 19:
-                List list3 = ep4.r;
+                List list3 = dp4.r;
                 return (list3.contains(Integer.valueOf(((MenuItem) obj).getItemId())) ? 1 : 0) - (list3.contains(Integer.valueOf(((MenuItem) obj2).getItemId())) ? 1 : 0);
             case 20:
                 byte[] bArr = (byte[]) obj;
@@ -203,15 +203,15 @@ public final /* synthetic */ class b23 implements Comparator {
                 }
                 return 0;
             case 21:
-                return ew4.a((ew4) obj, (ew4) obj2);
+                return dw4.a((dw4) obj, (dw4) obj2);
             case 22:
-                return Long.compare(((ew4) obj).b(), ((ew4) obj2).b());
+                return Long.compare(((dw4) obj).b(), ((dw4) obj2).b());
             case 23:
-                return Integer.compare(((l65) obj2).b, ((l65) obj).b);
+                return Integer.compare(((k65) obj2).b, ((k65) obj).b);
             case 24:
                 return Integer.compare(((TL_wallet.walletTransaction) obj2).date, ((TL_wallet.walletTransaction) obj).date);
             case 25:
-                return ((sk5) obj).a.compareTo(((sk5) obj2).a);
+                return ((rk5) obj).a.compareTo(((rk5) obj2).a);
             case 26:
                 int i12 = ((fx2) obj).l;
                 int i13 = ((fx2) obj2).l;
@@ -221,8 +221,8 @@ public final /* synthetic */ class b23 implements Comparator {
                 return i12 >= i13 ? 0 : 1;
             case 27:
             default:
-                i = ((od6) obj2).c;
-                i2 = ((od6) obj).c;
+                i = ((nd6) obj2).c;
+                i2 = ((nd6) obj).c;
                 break;
             case 28:
                 return (int) (((TL_phone.groupCallDonor) obj2).stars - ((TL_phone.groupCallDonor) obj).stars);
@@ -230,7 +230,7 @@ public final /* synthetic */ class b23 implements Comparator {
         return i - i2;
     }
 
-    public /* synthetic */ b23(pd6 pd6Var, byte b) {
+    public /* synthetic */ b23(od6 od6Var, byte b) {
         this.a = b;
     }
 }

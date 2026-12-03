@@ -6,7 +6,7 @@ import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.a;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kt implements Runnable {
     public final /* synthetic */ byte a;
@@ -27,8 +27,8 @@ public final /* synthetic */ class kt implements Runnable {
                 float currentProgress = 0.7f - oVar.i0.e0.getCurrentProgress();
                 if (currentProgress > 0.0f) {
                     float f = currentProgress < 0.25f ? 0.01f : 0.02f;
-                    l86 l86Var = oVar.i0.e0;
-                    l86Var.a(true, l86Var.getCurrentProgress() + f);
+                    k86 k86Var = oVar.i0.e0;
+                    k86Var.a(true, k86Var.getCurrentProgress() + f);
                     ol.e3(oVar.k0, 100L);
                     break;
                 }
@@ -65,7 +65,7 @@ public final /* synthetic */ class kt implements Runnable {
                 if (S != null) {
                     yg0 yg0Var = new yg0();
                     yg0Var.a = true;
-                    S.showAsSheet(new a4d(new gt(oVar, (byte) 3)), yg0Var);
+                    S.showAsSheet(new z3d(new gt(oVar, (byte) 3)), yg0Var);
                     break;
                 }
                 break;
@@ -88,7 +88,7 @@ public final /* synthetic */ class kt implements Runnable {
                         break;
                     }
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
                 break;

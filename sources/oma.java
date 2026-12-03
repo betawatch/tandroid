@@ -1,60 +1,34 @@
 // default package
 
-import android.view.ViewGroup;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class oma extends kp {
-    public final /* synthetic */ byte c;
-    public final /* synthetic */ Object d;
-    public final /* synthetic */ ViewGroup e;
+public final class oma implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ nna b;
+    public final /* synthetic */ toa c;
 
-    public /* synthetic */ oma(ViewGroup viewGroup, Object obj, byte b) {
-        this.c = b;
-        this.e = viewGroup;
-        this.d = obj;
+    public /* synthetic */ oma(toa toaVar, nna nnaVar, byte b) {
+        this.a = b;
+        this.c = toaVar;
+        this.b = nnaVar;
     }
 
-    @Override // kp
-    public final int i(int i) {
-        int i2;
-        int i3;
-        byte b = this.c;
-        ViewGroup viewGroup = this.e;
-        Object obj = this.d;
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        nna nnaVar = this.b;
+        toa toaVar = this.c;
         switch (b) {
             case 0:
-                ona onaVar = (ona) obj;
-                sc9 adapter = onaVar.n.getAdapter();
-                uoa uoaVar = (uoa) viewGroup;
-                ooa ooaVar = uoaVar.L;
-                if (adapter == ooaVar) {
-                    if (ooaVar.d(i) == 2) {
-                        return onaVar.r.J;
-                    }
-                    return 1;
-                }
-                if (uoaVar.y1(adapter) == -1) {
-                    return 1;
-                }
-                ((roa) adapter).getClass();
-                return 1;
-            case 1:
-                ofc ofcVar = (ofc) obj;
-                lfc lfcVar = ((qfc) viewGroup).g3;
-                if (lfcVar == null) {
-                    return ofcVar.J;
-                }
-                cec G = lfcVar.G(i);
-                return (G == null || (i2 = G.v) == -1) ? ofcVar.J : i2;
+                toaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nnaVar.h.invalidate();
+                break;
             default:
-                ofc ofcVar2 = (ofc) obj;
-                lfc lfcVar2 = ((qfc) viewGroup).g3;
-                if (lfcVar2 == null) {
-                    return ofcVar2.J;
-                }
-                cec G2 = lfcVar2.G(i);
-                return (G2 == null || (i3 = G2.v) == -1) ? ofcVar2.J : i3;
+                toaVar.q1 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                nnaVar.h.invalidate();
+                break;
         }
     }
 }

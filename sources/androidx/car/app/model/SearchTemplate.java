@@ -2,15 +2,15 @@ package androidx.car.app.model;
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class SearchTemplate implements iqb {
+public final class SearchTemplate implements hqb {
     private final ActionStrip mActionStrip;
     private final Action mHeaderAction;
     private final String mInitialSearchText;
     private final boolean mIsLoading;
     private final ItemList mItemList;
-    private final d1a mSearchCallbackDelegate;
+    private final c1a mSearchCallbackDelegate;
     private final String mSearchHint;
     private final boolean mShowKeyboardByDefault;
 
@@ -52,10 +52,10 @@ public final class SearchTemplate implements iqb {
         return this.mItemList;
     }
 
-    public d1a getSearchCallbackDelegate() {
-        d1a d1aVar = this.mSearchCallbackDelegate;
-        Objects.requireNonNull(d1aVar);
-        return d1aVar;
+    public c1a getSearchCallbackDelegate() {
+        c1a c1aVar = this.mSearchCallbackDelegate;
+        Objects.requireNonNull(c1aVar);
+        return c1aVar;
     }
 
     public String getSearchHint() {
@@ -78,7 +78,7 @@ public final class SearchTemplate implements iqb {
         return "SearchTemplate";
     }
 
-    public SearchTemplate(b2a b2aVar) {
+    public SearchTemplate(a2a a2aVar) {
         throw null;
     }
 }

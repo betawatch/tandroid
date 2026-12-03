@@ -1,36 +1,79 @@
 // default package
 
-import java.util.ArrayList;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class ha6 {
-    public StringBuilder d;
-    public String e;
-    public String f;
-    public char g;
-    public StringBuilder h;
-    public int a = 1;
-    public final StringBuilder b = new StringBuilder();
-    public final ArrayList c = new ArrayList();
-    public boolean i = false;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public abstract class ha6 extends tra {
+    public final ja6 N0;
+    public final Paint O0;
+    public na6 P0;
 
-    public final void a() {
-        if (this.i) {
-            String a = w64.a(this.f);
-            StringBuilder sb = this.h;
-            String a2 = sb != null ? w64.a(sb.toString()) : null;
-            String str = this.e;
-            ga6 ga6Var = new ga6();
-            ga6Var.g = str;
-            ga6Var.h = a;
-            ga6Var.i = a2;
-            this.c.add(ga6Var);
-            this.d = null;
-            this.i = false;
-            this.e = null;
-            this.f = null;
-            this.h = null;
+    public ha6(Context context) {
+        super(context);
+        this.N0 = new ja6(this);
+        this.O0 = new Paint(1);
+    }
+
+    private int getLinkColor() {
+        return lo2.o(getTextColor(), (int) (Color.alpha(getTextColor()) * 0.1175f));
+    }
+
+    @Override // tra, android.view.View
+    public void onDraw(Canvas canvas) {
+        if (isClickable()) {
+            RectF rectF = ol.P;
+            rectF.set(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight());
+            int linkColor = getLinkColor();
+            Paint paint = this.O0;
+            paint.setColor(linkColor);
+            canvas.drawRoundRect(rectF, ol.M(4.0f), ol.M(4.0f), paint);
         }
+        super.onDraw(canvas);
+        if (isClickable() && this.N0.g(canvas)) {
+            invalidate();
+        }
+    }
+
+    @Override // tra, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        if (!isClickable()) {
+            return super.onTouchEvent(motionEvent);
+        }
+        ja6 ja6Var = this.N0;
+        if (ja6Var != null) {
+            if (motionEvent.getAction() == 0) {
+                na6 na6Var = new na6(null, null, motionEvent.getX(), motionEvent.getY(), 0);
+                na6Var.d(getLinkColor());
+                this.P0 = na6Var;
+                ja6Var.a(na6Var, null);
+                ca6 b = this.P0.b();
+                b.e(null, 0, 0.0f, 0.0f);
+                b.addRect(0.0f, 0.0f, getPaddingRight() + getTextWidth() + getPaddingLeft(), getHeight(), Path.Direction.CW);
+                ol.e3(new w96(this, na6Var, (byte) 2), ViewConfiguration.getLongPressTimeout());
+                return true;
+            }
+            if (motionEvent.getAction() == 1) {
+                ja6Var.e(true);
+                if (this.P0 != null) {
+                    performClick();
+                }
+                this.P0 = null;
+                return true;
+            }
+            if (motionEvent.getAction() == 3) {
+                ja6Var.e(true);
+                this.P0 = null;
+                return true;
+            }
+        }
+        return this.P0 != null || super.onTouchEvent(motionEvent);
     }
 }

@@ -10,7 +10,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Dictation.DictationAsr;
 import org.telegram.ui.Dictation.DictationLid;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class jp3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -29,7 +29,7 @@ public final /* synthetic */ class jp3 implements Runnable {
         switch (b) {
             case 0:
                 ExecutorService executorService = DictationLid.a;
-                SharedPreferences e1 = zg7.e1();
+                SharedPreferences e1 = yg7.e1();
                 boolean z = true;
                 long[] jArr = {0};
                 try {
@@ -42,10 +42,10 @@ public final /* synthetic */ class jp3 implements Runnable {
                     }
                     TLRPC.TL_transcriptionModel f = qp3.f(qp3.a(), "tinylid");
                     if (f == null && !file.exists()) {
-                        ve4.b("Dictation: tinylid: not on the server");
+                        ue4.b("Dictation: tinylid: not on the server");
                     }
                     if (qp3.i(f, file)) {
-                        ve4.b("Dictation: tinylid: a newer model on the server, updating");
+                        ue4.b("Dictation: tinylid: a newer model on the server, updating");
                     }
                     c = qp3.c(f, file, true, new dv2(jArr, (byte) 27));
                     if (c >= 0) {
@@ -63,7 +63,7 @@ public final /* synthetic */ class jp3 implements Runnable {
                     } catch (Throwable th2) {
                         th = th2;
                         try {
-                            ve4.e("Dictation: tinylid: download failed", th);
+                            ue4.e("Dictation: tinylid: download failed", th);
                             break;
                         } finally {
                             if (!z) {

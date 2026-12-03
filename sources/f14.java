@@ -5,9 +5,9 @@ import android.util.Pair;
 import org.telegram.tgnet.ResultCallback;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class f14 implements qic {
+public final /* synthetic */ class f14 implements pic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ long b;
     public final /* synthetic */ Object c;
@@ -18,7 +18,7 @@ public final /* synthetic */ class f14 implements qic {
         this.b = j;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
         int i;
         long j;
@@ -28,27 +28,27 @@ public final /* synthetic */ class f14 implements qic {
         switch (b) {
             case 0:
                 ResultCallback resultCallback = (ResultCallback) obj2;
-                m1d m1dVar = (m1d) obj;
+                l1d l1dVar = (l1d) obj;
                 if (resultCallback != null) {
-                    resultCallback.onComplete(new Pair(Long.valueOf(j2), m1dVar));
+                    resultCallback.onComplete(new Pair(Long.valueOf(j2), l1dVar));
                     break;
                 }
                 break;
             case 1:
-                n8b n8bVar = (n8b) obj2;
+                m8b m8bVar = (m8b) obj2;
                 TLRPC.TL_messages_emojiGroups tL_messages_emojiGroups = (TLRPC.TL_messages_emojiGroups) obj;
                 if (tL_messages_emojiGroups != null) {
-                    es7.f(ygc.t0).d(new zt6((Object) n8bVar, (Object) tL_messages_emojiGroups, this.b, (byte) 29));
+                    ds7.f(xgc.t0).d(new yt6((Object) m8bVar, (Object) tL_messages_emojiGroups, this.b, (byte) 29));
                     break;
                 }
                 break;
             case 2:
-                nfb nfbVar = (nfb) obj2;
+                mfb mfbVar = (mfb) obj2;
                 TLRPC.TL_channels_channelParticipants tL_channels_channelParticipants = (TLRPC.TL_channels_channelParticipants) obj;
-                pd pdVar = nfbVar.H;
+                pd pdVar = mfbVar.H;
                 if (pdVar != null) {
                     pdVar.b(350L);
-                    nfbVar.H = null;
+                    mfbVar.H = null;
                 }
                 if (tL_channels_channelParticipants != null && !tL_channels_channelParticipants.participants.isEmpty()) {
                     TLRPC.TL_chatParticipants tL_chatParticipants = new TLRPC.TL_chatParticipants();
@@ -65,12 +65,12 @@ public final /* synthetic */ class f14 implements qic {
                         tL_chatParticipant.user_id = j;
                         tL_chatParticipants.participants.add(tL_chatParticipant);
                     }
-                    nfbVar.e(j2, tL_chatParticipants);
+                    mfbVar.e(j2, tL_chatParticipants);
                     break;
                 }
                 break;
             default:
-                ol.e3(new jmc((wtc) obj2, (String) obj, (byte) 11), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
+                ol.e3(new imc((vtc) obj2, (String) obj, (byte) 11), Math.max(0L, (j2 + 1200) - SystemClock.uptimeMillis()));
                 break;
         }
     }

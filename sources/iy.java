@@ -1,8 +1,8 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class iy implements x19 {
+public final class iy implements w19 {
     public final byte a;
 
     /* JADX WARN: Multi-variable type inference failed */
@@ -12,7 +12,7 @@ public final class iy implements x19 {
 
     @Override // java.lang.annotation.Annotation
     public final Class annotationType() {
-        return x19.class;
+        return w19.class;
     }
 
     @Override // java.lang.annotation.Annotation
@@ -20,30 +20,30 @@ public final class iy implements x19 {
         if (this == obj) {
             return true;
         }
-        if (!(obj instanceof x19)) {
+        if (!(obj instanceof w19)) {
             return false;
         }
-        x19 x19Var = (x19) obj;
-        return this.a == x19Var.tag() && w19.a.equals(x19Var.intEncoding());
+        w19 w19Var = (w19) obj;
+        return this.a == w19Var.tag() && v19.a.equals(w19Var.intEncoding());
     }
 
     @Override // java.lang.annotation.Annotation
     public final int hashCode() {
-        return (this.a ^ 14552422) + (w19.a.hashCode() ^ 2041407134);
+        return (this.a ^ 14552422) + (v19.a.hashCode() ^ 2041407134);
     }
 
-    @Override // x19
-    public final w19 intEncoding() {
-        return w19.a;
+    @Override // w19
+    public final v19 intEncoding() {
+        return v19.a;
     }
 
-    @Override // x19
+    @Override // w19
     public final int tag() {
         return this.a;
     }
 
     @Override // java.lang.annotation.Annotation
     public final String toString() {
-        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + w19.a + ')';
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + v19.a + ')';
     }
 }

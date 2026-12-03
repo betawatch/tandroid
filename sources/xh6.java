@@ -1,87 +1,11 @@
 // default package
 
-import sun.misc.Unsafe;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class xh6 {
-    public static final /* synthetic */ long a = qx.a.objectFieldOffset(xh6.class.getDeclaredField("_cur$volatile"));
-    private volatile /* synthetic */ Object _cur$volatile = new zh6(8, false);
+public final class xh6 {
+    public final int a;
 
-    public final boolean a(Runnable runnable) {
-        xh6 xh6Var;
-        while (true) {
-            Unsafe unsafe = qx.a;
-            long j = a;
-            zh6 zh6Var = (zh6) unsafe.getObjectVolatile(this, j);
-            int a2 = zh6Var.a(runnable);
-            if (a2 == 0) {
-                return true;
-            }
-            if (a2 == 1) {
-                zh6 c = zh6Var.c();
-                while (true) {
-                    Unsafe unsafe2 = qx.a;
-                    xh6Var = this;
-                    if (!unsafe2.compareAndSwapObject(xh6Var, a, zh6Var, c) && unsafe2.getObjectVolatile(xh6Var, j) == zh6Var) {
-                        this = xh6Var;
-                    }
-                }
-            } else {
-                if (a2 == 2) {
-                    return false;
-                }
-                xh6Var = this;
-            }
-            this = xh6Var;
-        }
-    }
-
-    public final void b() {
-        xh6 xh6Var;
-        while (true) {
-            Unsafe unsafe = qx.a;
-            long j = a;
-            zh6 zh6Var = (zh6) unsafe.getObjectVolatile(this, j);
-            if (zh6Var.b()) {
-                return;
-            }
-            zh6 c = zh6Var.c();
-            while (true) {
-                xh6Var = this;
-                if (!qx.a.compareAndSwapObject(xh6Var, a, zh6Var, c) && qx.a.getObjectVolatile(xh6Var, j) == zh6Var) {
-                    this = xh6Var;
-                }
-            }
-            this = xh6Var;
-        }
-    }
-
-    public final int c() {
-        zh6 zh6Var = (zh6) qx.a.getObjectVolatile(this, a);
-        zh6Var.getClass();
-        long longVolatile = qx.a.getLongVolatile(zh6Var, zh6.g);
-        return (((int) ((longVolatile & 1152921503533105152L) >> 30)) - ((int) (1073741823 & longVolatile))) & 1073741823;
-    }
-
-    public final Object d() {
-        xh6 xh6Var;
-        while (true) {
-            Unsafe unsafe = qx.a;
-            long j = a;
-            zh6 zh6Var = (zh6) unsafe.getObjectVolatile(this, j);
-            Object d = zh6Var.d();
-            if (d != zh6.e) {
-                return d;
-            }
-            zh6 c = zh6Var.c();
-            while (true) {
-                xh6Var = this;
-                if (!qx.a.compareAndSwapObject(xh6Var, a, zh6Var, c) && qx.a.getObjectVolatile(xh6Var, j) == zh6Var) {
-                    this = xh6Var;
-                }
-            }
-            this = xh6Var;
-        }
+    public xh6(int i) {
+        this.a = i;
     }
 }

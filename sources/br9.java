@@ -1,122 +1,62 @@
 // default package
 
-import android.text.Editable;
+import android.graphics.Rect;
+import android.text.Layout;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class br9 implements ml9 {
-    public final /* synthetic */ kr9 a;
-    public final /* synthetic */ hr9 b;
+public final class br9 implements isb {
+    public final /* synthetic */ Layout a;
+    public final /* synthetic */ int b;
+    public final /* synthetic */ int c;
+    public final /* synthetic */ gr9 d;
 
-    public br9(hr9 hr9Var, kr9 kr9Var) {
-        this.b = hr9Var;
-        this.a = kr9Var;
+    public br9(gr9 gr9Var, Layout layout, int i, int i2) {
+        this.d = gr9Var;
+        this.a = layout;
+        this.b = i;
+        this.c = i2;
     }
 
-    @Override // ml9
-    public final boolean F(nl9 nl9Var) {
-        return false;
+    @Override // isb
+    public final Layout a() {
+        return this.a;
     }
 
-    @Override // ml9
-    public final void M(CharSequence charSequence) {
-        gn9 gn9Var = this.b.F;
-        if (gn9Var == null || charSequence == null || charSequence.length() <= 0) {
-            return;
+    @Override // isb
+    public final Rect c() {
+        return null;
+    }
+
+    @Override // isb
+    public final CharSequence getPrefix() {
+        return null;
+    }
+
+    @Override // isb
+    public final int getRow() {
+        return 0;
+    }
+
+    @Override // isb
+    public final CharSequence getText() {
+        TL_iv.RichText richText;
+        jl0 jl0Var = this.d.a;
+        if (jl0Var == null) {
+            return "";
         }
-        gn9Var.a.B4(charSequence.toString());
+        TL_iv.PageBlock pageBlock = jl0Var.b;
+        return (!(pageBlock instanceof TL_iv.pageBlockTable) || (richText = ((TL_iv.pageBlockTable) pageBlock).title) == null) ? "" : vr9.r(richText, null, true);
     }
 
-    @Override // ml9
-    public final void O(Editable editable) {
-        TL_iv.pageTableCell pagetablecell = this.a.b;
-        if (pagetablecell != null) {
-            xob.d(pagetablecell, editable);
-        }
-        hr9 hr9Var = this.b;
-        hr9Var.w.requestLayout();
-        gn9 gn9Var = hr9Var.F;
-        if (gn9Var == null || hr9Var.a == null) {
-            return;
-        }
-        gn9Var.a();
+    @Override // isb
+    public final int getX() {
+        return this.b;
     }
 
-    @Override // ml9
-    public final boolean S(boolean z) {
-        return this.b.u(this.a, z);
-    }
-
-    @Override // ml9
-    public final void e(nl9 nl9Var) {
-        gn9 gn9Var = this.b.F;
-        if (gn9Var != null) {
-            yn9 yn9Var = gn9Var.a;
-            yn9Var.p4(nl9Var);
-            yn9Var.p3.g(nl9Var, true);
-        }
-    }
-
-    @Override // ml9
-    public final boolean h() {
-        hr9 hr9Var = this.b;
-        gn9 gn9Var = hr9Var.F;
-        if (gn9Var == null || hr9Var.a == null) {
-            return false;
-        }
-        return gn9Var.a.c5();
-    }
-
-    @Override // ml9
-    public final void p(int i, int i2) {
-        lm9 lm9Var;
-        hr9 hr9Var = this.b;
-        gn9 gn9Var = hr9Var.F;
-        if (gn9Var == null || hr9Var.a == null || (lm9Var = gn9Var.a.R3) == null) {
-            return;
-        }
-        lm9Var.f(i, i2);
-    }
-
-    @Override // ml9
-    public final void s(final nl9 nl9Var, final int i, final int i2) {
-        gn9 gn9Var;
-        final zrb textSelectionHelper;
-        final int l;
-        hr9 hr9Var = this.b;
-        if (hr9Var.H || i == i2 || (gn9Var = hr9Var.F) == null || (textSelectionHelper = gn9Var.a.getTextSelectionHelper()) == null) {
-            return;
-        }
-        if (!(textSelectionHelper.w() && textSelectionHelper.W == hr9Var) && (l = hr9Var.l(this.a.b)) >= 0) {
-            hr9Var.post(new Runnable() { // from class: ar9
-                @Override // java.lang.Runnable
-                public final void run() {
-                    hr9 hr9Var2 = br9.this.b;
-                    nl9 nl9Var2 = nl9Var;
-                    int length = nl9Var2.length();
-                    int i3 = i2;
-                    if (length < i3 || nl9Var2.getSelectionStart() == nl9Var2.getSelectionEnd() || !textSelectionHelper.i0(hr9Var2, l, i, i3)) {
-                        return;
-                    }
-                    hr9Var2.H = true;
-                    nl9Var2.setSelection(i3);
-                    hr9Var2.H = false;
-                }
-            });
-        }
-    }
-
-    @Override // ml9
-    public final boolean z(nl9 nl9Var) {
-        return false;
-    }
-
-    @Override // ml9
-    public final void G() {
-    }
-
-    @Override // ml9
-    public final void P(nl9 nl9Var) {
+    @Override // isb
+    public final int getY() {
+        return this.c;
     }
 }

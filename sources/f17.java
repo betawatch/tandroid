@@ -1,29 +1,14 @@
 // default package
 
-import android.media.session.MediaSessionManager;
-import android.text.TextUtils;
+import android.content.Context;
+import android.media.session.MediaSession;
+import android.os.Bundle;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class f17 extends b17 {
-    @Override // b17
-    public final p27 c() {
-        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
-        p27 p27Var = new p27();
-        String packageName = currentControllerInfo.getPackageName();
-        if (packageName == null) {
-            h7d.j("package shouldn't be null");
-            return null;
-        }
-        if (TextUtils.isEmpty(packageName)) {
-            of6.i("packageName should be nonempty");
-            return null;
-        }
-        p27Var.a = new s27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
-        return p27Var;
-    }
-
-    @Override // b17
-    public final void e(p27 p27Var) {
+public class f17 extends d17 {
+    @Override // c17
+    public MediaSession a(Context context, String str, Bundle bundle) {
+        return wl1.f(context, str, bundle);
     }
 }

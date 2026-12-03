@@ -19,13 +19,13 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.Components.UndoView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class p72 extends k22 {
     public static final HashMap k0 = new HashMap();
-    public stb J;
+    public rtb J;
     public ru K;
-    public v86 L;
+    public u86 L;
     public o72 M;
     public UndoView N;
     public TextView O;
@@ -101,7 +101,7 @@ public final class p72 extends k22 {
 
     @Override // k22
     public final void A() {
-        ls6 ls6Var;
+        ks6 ks6Var;
         this.V = null;
         UndoView undoView = this.N;
         if (undoView != null) {
@@ -120,8 +120,8 @@ public final class p72 extends k22 {
                 Object obj2 = arrayList2.get(i2);
                 i2++;
                 m72 m72Var = (m72) obj2;
-                if (m72Var.e && (ls6Var = m72Var.b) != null) {
-                    ls6Var.R = false;
+                if (m72Var.e && (ks6Var = m72Var.b) != null) {
+                    ks6Var.R = false;
                 }
             }
         }
@@ -281,7 +281,7 @@ public final class p72 extends k22 {
         ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout = w22Var.p1;
         if (chatAttachAlertPhotoLayout != null) {
             chatAttachAlertPhotoLayout.r1.setIcon(R.drawable.msg_view_file);
-            w22Var.p1.r1.setText(pf6.M0(2131753942, null));
+            w22Var.p1.r1.setText(of6.M0(2131753942, null));
             w22Var.p1.r1.setRightIcon(R.drawable.msg_arrowright);
         }
     }
@@ -326,10 +326,10 @@ public final class p72 extends k22 {
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
         View childAt = ruVar.getChildAt(0);
-        wb9 wb9Var = (wb9) ruVar.H(childAt);
+        vb9 vb9Var = (vb9) ruVar.H(childAt);
         int top = childAt.getTop();
         int M = ol.M(8.0f);
-        if (top < ol.M(8.0f) || wb9Var == null || wb9Var.b() != 0) {
+        if (top < ol.M(8.0f) || vb9Var == null || vb9Var.b() != 0) {
             top = M;
         }
         ruVar.setTopGlowOffset(top);

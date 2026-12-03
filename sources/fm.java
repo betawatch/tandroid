@@ -9,7 +9,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fm {
     public static int m;
@@ -27,7 +27,7 @@ public final class fm {
     public long l;
 
     public static fm a(dm dmVar, boolean z, boolean z2) {
-        int i = ygc.t0;
+        int i = xgc.t0;
         fm fmVar = new fm();
         fmVar.b = new Rect();
         fmVar.c = new ArrayList();
@@ -38,7 +38,7 @@ public final class fm {
         fmVar.h = i;
         fmVar.i = z2;
         fmVar.e = System.currentTimeMillis();
-        if (z2 && gc6.e(4112)) {
+        if (z2 && fc6.e(4112)) {
             ImageReceiver imageReceiver = new ImageReceiver(null);
             fmVar.j = imageReceiver;
             if (z) {
@@ -78,7 +78,7 @@ public final class fm {
                 arrayList.add(emVar2);
             }
         }
-        if (imageReceiver != null && this.i && (imageReceiver.y() == null || !imageReceiver.y().v())) {
+        if (imageReceiver != null && this.i && (imageReceiver.y() == null || !imageReceiver.y().w())) {
             if (z) {
                 canvas.save();
                 canvas.translate(rect.width() / 3.0f, 0.0f);
@@ -118,7 +118,7 @@ public final class fm {
                     dmVar.setAlpha((int) (Utilities.i(emVar3.h / 0.2f, 1.0f, 0.0f) * f * 255.0f));
                     dmVar.setBounds((int) (S1 - f3), (int) (S12 - f3), (int) (S1 + f3), (int) (S12 + f3));
                     dmVar.draw(canvas);
-                    dmVar.setAlpha(es7.d4);
+                    dmVar.setAlpha(ds7.d4);
                     canvas.restore();
                     if (((em) arrayList.get(i2)).h < 1.0f) {
                         arrayList.remove(i2);
@@ -136,7 +136,7 @@ public final class fm {
             dmVar.setAlpha((int) (Utilities.i(emVar3.h / 0.2f, 1.0f, 0.0f) * f * 255.0f));
             dmVar.setBounds((int) (S1 - f32), (int) (S12 - f32), (int) (S1 + f32), (int) (S12 + f32));
             dmVar.draw(canvas);
-            dmVar.setAlpha(es7.d4);
+            dmVar.setAlpha(ds7.d4);
             canvas.restore();
             if (((em) arrayList.get(i2)).h < 1.0f) {
             }
@@ -189,8 +189,8 @@ public final class fm {
         imageReceiver.I();
         TLRPC.Document document2 = dmVar.e;
         TLRPC.TL_messages_stickerSet tL_messages_stickerSet = null;
-        String V = t87.V(document2, null, null);
-        if (V == null || (tL_availableReaction = (TLRPC.TL_availableReaction) hw6.d0(i).r.get(V)) == null || (document = tL_availableReaction.around_animation) == null) {
+        String V = s87.V(document2, null, null);
+        if (V == null || (tL_availableReaction = (TLRPC.TL_availableReaction) gw6.d0(i).r.get(V)) == null || (document = tL_availableReaction.around_animation) == null) {
             z = true;
             z2 = false;
         } else {
@@ -198,14 +198,14 @@ public final class fm {
                 StringBuilder sb = new StringBuilder();
                 int i2 = m;
                 m = i2 + 1;
-                imageReceiver.w1 = dn9.l(sb, i2, " ");
+                imageReceiver.w1 = cn9.l(sb, i2, " ");
                 int f = wx3.f();
                 TLRPC.Document document3 = tL_availableReaction.around_animation;
                 z = true;
-                imageReceiver.d0(dr5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
+                imageReceiver.d0(cr5.b(tL_availableReaction.around_animation), f + "_" + f + "_pcache_compress", null, null, document3, 0);
             } else {
-                dr5 b = dr5.b(document);
-                String a = ba9.a();
+                cr5 b = cr5.b(document);
+                String a = aa9.a();
                 TLRPC.Document document4 = tL_availableReaction.around_animation;
                 z = true;
                 imageReceiver.d0(b, a, null, null, document4, 0);
@@ -213,9 +213,9 @@ public final class fm {
             z2 = z;
         }
         if (!z2) {
-            String str = ygc.h(i).e0;
-            if (str != null && (tL_messages_stickerSet = hw6.d0(i).q0(str)) == null) {
-                tL_messages_stickerSet = hw6.d0(i).o0(str);
+            String str = xgc.h(i).e0;
+            if (str != null && (tL_messages_stickerSet = gw6.d0(i).q0(str)) == null) {
+                tL_messages_stickerSet = gw6.d0(i).o0(str);
             }
             if (tL_messages_stickerSet != null) {
                 int i3 = this.k;
@@ -227,21 +227,21 @@ public final class fm {
                     StringBuilder sb2 = new StringBuilder();
                     int i4 = m;
                     m = i4 + 1;
-                    imageReceiver.w1 = dn9.l(sb2, i4, " ");
+                    imageReceiver.w1 = cn9.l(sb2, i4, " ");
                     int f2 = wx3.f();
-                    imageReceiver.d0(dr5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                    imageReceiver.d0(cr5.b(tL_messages_stickerSet.documents.get(this.k)), f2 + "_" + f2 + "_pcache_compress", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
                 } else {
-                    imageReceiver.d0(dr5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
+                    imageReceiver.d0(cr5.b(tL_messages_stickerSet.documents.get(i3)), "60_60", null, null, tL_messages_stickerSet.documents.get(this.k), 0);
                 }
                 z2 = z;
             }
         }
         if (!z2) {
-            imageReceiver.g0(new l79(R.raw.custom_emoji_reaction, ol.M(60.0f), ol.M(60.0f), false, null));
+            imageReceiver.g0(new k79(R.raw.custom_emoji_reaction, ol.M(60.0f), ol.M(60.0f), false, null));
             return;
         }
         if (imageReceiver.y() != null) {
-            imageReceiver.y().I(0, false, z);
+            imageReceiver.y().J(0, false, z);
         }
         imageReceiver.M(0);
     }

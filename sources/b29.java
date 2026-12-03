@@ -1,43 +1,102 @@
 // default package
 
-import java.io.ByteArrayOutputStream;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class b29 implements p54 {
-    public final HashMap a;
-    public final HashMap b;
+public final class b29 implements zic {
+    public final /* synthetic */ byte a;
+    public boolean b = false;
+    public boolean c = false;
+    public kd4 d;
+    public final xv7 e;
 
-    public b29() {
-        this.a = new HashMap();
-        this.b = new HashMap();
+    public /* synthetic */ b29(xv7 xv7Var, byte b) {
+        this.a = b;
+        this.e = xv7Var;
     }
 
-    @Override // p54
-    public final /* bridge */ /* synthetic */ p54 a(Class cls, xv7 xv7Var) {
-        this.a.put(cls, xv7Var);
-        this.b.remove(cls);
-        return this;
-    }
-
-    public final void b(Object obj, ByteArrayOutputStream byteArrayOutputStream) {
-        HashMap hashMap = this.b;
-        HashMap hashMap2 = this.a;
-        a29 a29Var = new a29(byteArrayOutputStream, hashMap2, hashMap);
-        if (obj == null) {
-            return;
+    @Override // zic
+    public final zic b(String str) {
+        byte b = this.a;
+        xv7 xv7Var = this.e;
+        switch (b) {
+            case 0:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((z19) xv7Var).i(this.d, str, this.c);
+                return this;
+            case 1:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((ijd) xv7Var).c(this.d, str, this.c);
+                return this;
+            case 2:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((yjd) xv7Var).c(this.d, str, this.c);
+                return this;
+            case 3:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((ytd) xv7Var).c(this.d, str, this.c);
+                return this;
+            default:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((cwd) xv7Var).c(this.d, str, this.c);
+                return this;
         }
-        xv7 xv7Var = (xv7) hashMap2.get(obj.getClass());
-        if (xv7Var != null) {
-            xv7Var.a(obj, a29Var);
-            return;
-        }
-        throw new r54("No encoder for " + obj.getClass());
     }
 
-    public b29(HashMap hashMap, HashMap hashMap2) {
-        this.a = hashMap;
-        this.b = hashMap2;
+    @Override // zic
+    public final zic c(boolean z) {
+        byte b = this.a;
+        xv7 xv7Var = this.e;
+        switch (b) {
+            case 0:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((z19) xv7Var).c(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 1:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((ijd) xv7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 2:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((yjd) xv7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            case 3:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((ytd) xv7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+            default:
+                if (this.b) {
+                    throw new r54("Cannot encode a second value in the ValueEncoderContext");
+                }
+                this.b = true;
+                ((cwd) xv7Var).h(this.d, z ? 1 : 0, this.c);
+                return this;
+        }
     }
 }

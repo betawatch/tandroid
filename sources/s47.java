@@ -1,49 +1,30 @@
 // default package
 
-import android.util.LongSparseArray;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_update;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class s47 extends og0 {
-    public static final s47[] b = new s47[4];
-    public final LongSparseArray a;
+public final /* synthetic */ class s47 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b57 b;
 
-    public s47(int i) {
-        super(i);
-        this.a = new LongSparseArray();
+    public /* synthetic */ s47(b57 b57Var, byte b) {
+        this.a = b;
+        this.b = b57Var;
     }
 
-    public static s47 a(int i) {
-        s47 s47Var;
-        s47[] s47VarArr = b;
-        s47 s47Var2 = s47VarArr[i];
-        if (s47Var2 != null) {
-            return s47Var2;
-        }
-        synchronized (s47.class) {
-            s47Var = s47VarArr[i];
-            if (s47Var == null) {
-                s47Var = new s47(i);
-                s47VarArr[i] = s47Var;
-            }
-        }
-        return s47Var;
-    }
-
-    public final void b(TL_update.TL_updatePendingJoinRequests tL_updatePendingJoinRequests) {
-        long j = -t87.B1(tL_updatePendingJoinRequests.peer);
-        this.a.put(j, null);
-        TLRPC.ChatFull N0 = getMessagesController().N0(j);
-        if (N0 != null) {
-            N0.requests_pending = tL_updatePendingJoinRequests.requests_pending;
-            N0.recent_requesters = tL_updatePendingJoinRequests.recent_requesters;
-            N0.flags |= 131072;
-            getMessagesStorage().P1(N0, false);
-            es7 notificationCenter = getNotificationCenter();
-            Boolean bool = Boolean.FALSE;
-            notificationCenter.k(es7.T, N0, 0, bool, bool);
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        b57 b57Var = this.b;
+        switch (b) {
+            case 0:
+                b57Var.e();
+                break;
+            case 1:
+                b57.k(b57Var.q, true, true);
+                break;
+            default:
+                b57Var.e();
+                break;
         }
     }
 }

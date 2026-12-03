@@ -1,31 +1,13 @@
 // default package
 
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class jm9 {
-    public final long a;
-    public final byte[] b;
-    public final int c;
-    public final int d;
-    public final boolean e;
-    public final boolean f;
-    public final boolean g;
-    public final n47 h;
-    public final ArrayList i;
-    public final ArrayList j;
+    public final im9[] a;
+    public final hm9 b;
 
-    public jm9(long j, byte[] bArr, int i, int i2, boolean z, boolean z2, boolean z3, n47 n47Var, ArrayList arrayList, ArrayList arrayList2) {
-        this.a = j;
-        this.b = bArr;
-        this.c = i;
-        this.d = i2;
-        this.e = z;
-        this.f = z2;
-        this.g = z3;
-        this.h = n47Var;
-        this.i = arrayList;
-        this.j = arrayList2;
+    public jm9(im9[] im9VarArr, hm9 hm9Var) {
+        this.a = im9VarArr;
+        this.b = hm9Var;
     }
 }

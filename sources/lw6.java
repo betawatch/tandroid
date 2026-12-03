@@ -1,13 +1,22 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class lw6 {
-    public final byte[] a;
-    public final je6 b;
+import android.net.Uri;
+import java.io.IOException;
+import java.util.Map;
 
-    public lw6(em4 em4Var) {
-        this.a = (byte[]) em4Var.b;
-        this.b = (je6) em4Var.c;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class lw6 extends IOException {
+    public final m93 a;
+    public final Uri b;
+    public final Map c;
+    public final long d;
+
+    public lw6(m93 m93Var, Uri uri, Map map, long j, Exception exc) {
+        super(exc);
+        this.a = m93Var;
+        this.b = uri;
+        this.c = map;
+        this.d = j;
     }
 }

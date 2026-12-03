@@ -1,85 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class zia extends mc9 {
-    public final /* synthetic */ byte f3;
-    public final /* synthetic */ zja g3;
+public final class zia extends kp {
+    public final /* synthetic */ byte c;
+    public final /* synthetic */ yja d;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zia(zja zjaVar, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
-        this.f3 = b;
-        this.g3 = zjaVar;
+    public /* synthetic */ zia(yja yjaVar, byte b) {
+        this.c = b;
+        this.d = yjaVar;
     }
 
-    @Override // mc9
-    public final boolean I0(float f) {
-        byte b = this.f3;
-        float f2 = 58.0f;
-        zja zjaVar = this.g3;
+    @Override // kp
+    public final int i(int i) {
+        byte b = this.c;
+        yja yjaVar = this.d;
         switch (b) {
             case 0:
-                if (zjaVar.Y1 && zjaVar.f2[1] != null) {
-                    f2 = 111.0f;
+                if (i == 0) {
+                    return yjaVar.y1.J;
                 }
-                if (f >= ol.M(f2) + zjaVar.x2.b) {
-                    break;
-                }
-                break;
+                return 1;
+            case 1:
+                vja vjaVar = yjaVar.D1;
+                return (i == vjaVar.x || i == vjaVar.y || i == vjaVar.E || i == vjaVar.G || vjaVar.d(i) == 0) ? 4 : 1;
             default:
-                if (zjaVar.Y1 && zjaVar.f2[1] != null) {
-                    f2 = 111.0f;
+                if (i == 0) {
+                    return yjaVar.z1.J;
                 }
-                if (f >= ol.M(f2) + zjaVar.x2.b) {
-                    break;
-                }
-                break;
-        }
-        return true;
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        byte b = this.f3;
-        float f = 58.0f;
-        zja zjaVar = this.g3;
-        switch (b) {
-            case 0:
-                mc9 mc9Var = zjaVar.v1;
-                if (mc9Var.getVisibility() != 8) {
-                    canvas.save();
-                    int i = zjaVar.g2;
-                    if (zjaVar.Y1 && zjaVar.f2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, ol.M(f) + i, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (mc9Var.getVisibility() != 8) {
-                    canvas.restore();
-                    break;
-                }
-                break;
-            default:
-                mc9 mc9Var2 = zjaVar.v1;
-                if (mc9Var2.getVisibility() != 8) {
-                    canvas.save();
-                    int i2 = zjaVar.g2;
-                    if (zjaVar.Y1 && zjaVar.f2[1] != null) {
-                        f = 111.0f;
-                    }
-                    canvas.clipRect(0, ol.M(f) + i2, getWidth(), getHeight());
-                }
-                super.draw(canvas);
-                if (mc9Var2.getVisibility() != 8) {
-                    canvas.restore();
-                    break;
-                }
-                break;
+                return 1;
         }
     }
 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class fj2 implements n63 {
     public final /* synthetic */ byte a;
@@ -50,7 +50,7 @@ public final class fj2 implements n63 {
                 return (j3 == -9223372036854775807L || j3 <= j || j3 >= j2) ? j2 : j3;
             }
         }
-        long j4 = ((o63) ywe.b(arrayList)).d;
+        long j4 = ((o63) xwe.b(arrayList)).d;
         if (j4 == -9223372036854775807L || j >= j4) {
             return Long.MIN_VALUE;
         }
@@ -66,7 +66,7 @@ public final class fj2 implements n63 {
         boolean z;
         int size;
         long j2 = o63Var.b;
-        w2f.f(j2 != -9223372036854775807L);
+        v2f.f(j2 != -9223372036854775807L);
         if (j2 <= j) {
             long j3 = o63Var.d;
             if (j3 == -9223372036854775807L || j < j3) {
@@ -94,19 +94,19 @@ public final class fj2 implements n63 {
     }
 
     @Override // n63
-    public final js5 c(long j) {
+    public final is5 c(long j) {
         int f = f(j);
         if (f == 0) {
-            hs5 hs5Var = js5.b;
-            return te9.e;
+            gs5 gs5Var = is5.b;
+            return se9.e;
         }
         o63 o63Var = (o63) this.b.get(f - 1);
         long j2 = o63Var.d;
         if (j2 == -9223372036854775807L || j < j2) {
             return o63Var.a;
         }
-        hs5 hs5Var2 = js5.b;
-        return te9.e;
+        gs5 gs5Var2 = is5.b;
+        return se9.e;
     }
 
     @Override // n63
@@ -121,14 +121,14 @@ public final class fj2 implements n63 {
                     Object obj = arrayList.get(i);
                     i++;
                     if (obj != null) {
-                        rkc.c();
+                        qkc.c();
                         return;
                     }
                     try {
                         throw null;
                         break;
                     } catch (Exception e) {
-                        qo7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
+                        po7.d.log(Level.WARNING, "could not delete file ", (Throwable) e);
                     }
                 }
                 arrayList.clear();
@@ -156,7 +156,7 @@ public final class fj2 implements n63 {
                 return (j3 == -9223372036854775807L || j3 > j) ? o63Var.b : j3;
             }
         }
-        o63 o63Var2 = (o63) ywe.b(arrayList);
+        o63 o63Var2 = (o63) xwe.b(arrayList);
         long j4 = o63Var2.d;
         return (j4 == -9223372036854775807L || j < j4) ? o63Var2.b : j4;
     }

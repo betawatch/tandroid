@@ -3,7 +3,7 @@
 import android.graphics.SurfaceTexture;
 import android.view.TextureView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class b62 implements TextureView.SurfaceTextureListener {
     public final TextureView.SurfaceTextureListener a;
@@ -43,7 +43,7 @@ public final class b62 implements TextureView.SurfaceTextureListener {
             surfaceTextureListener.onSurfaceTextureUpdated(surfaceTexture);
         }
         c62 c62Var = this.b;
-        if (c62Var.S && e25.f().a) {
+        if (c62Var.S && d25.f().a) {
             c62Var.d.e.g();
         }
     }

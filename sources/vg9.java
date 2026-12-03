@@ -1,34 +1,26 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final /* synthetic */ class vg9 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ xg9 b;
+import android.content.Context;
+import android.text.Editable;
+import android.text.TextUtils;
 
-    public /* synthetic */ vg9(xg9 xg9Var, byte b) {
-        this.a = b;
-        this.b = xg9Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class vg9 extends bw3 {
+    public final /* synthetic */ wg9 F;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public vg9(wg9 wg9Var, Context context, rtb rtbVar) {
+        super(context, "", true, false, 1024, rtbVar);
+        this.F = wg9Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        xg9 xg9Var = this.b;
-        switch (b) {
-            case 0:
-                int i = xg9Var.a;
-                yg9 yg9Var = xg9Var.w;
-                if (i != 0) {
-                    yg9Var.onBackPressed();
-                    break;
-                } else {
-                    yg9Var.dismiss();
-                    break;
-                }
-            default:
-                ol.F3(xg9Var.n.d);
-                break;
+    @Override // bw3
+    public final void b(Editable editable) {
+        wg9 wg9Var = this.F;
+        a61 a61Var = wg9Var.s;
+        if (a61Var != null) {
+            a61Var.setEnabled(wg9Var.d.optional || !TextUtils.isEmpty(wg9Var.n.getText()));
         }
     }
 }

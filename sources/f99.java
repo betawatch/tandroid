@@ -1,58 +1,24 @@
 // default package
 
-import android.graphics.Rect;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class f99 extends zc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ r99 b;
+public final class f99 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ float a;
+    public final /* synthetic */ q99 b;
 
-    public /* synthetic */ f99(r99 r99Var, byte b) {
-        this.a = b;
-        this.b = r99Var;
+    public f99(q99 q99Var, float f) {
+        this.b = q99Var;
+        this.a = f;
     }
 
-    @Override // zc9
-    public final void d(Rect rect, View view, RecyclerView recyclerView, md9 md9Var) {
-        byte b = this.a;
-        r99 r99Var = this.b;
-        switch (b) {
-            case 0:
-                super.d(rect, view, recyclerView, md9Var);
-                if (!r99Var.n()) {
-                    int S = RecyclerView.S(view);
-                    if (S == 0) {
-                        rect.left = ol.M(6.0f);
-                    }
-                    rect.right = ol.M(4.0f);
-                    if (S == r99Var.b0.b() - 1) {
-                        if ((!r99Var.V.isEmpty() && !zg7.s1(r99Var.K).L3()) || r99Var.n()) {
-                            rect.right = ol.M(2.0f);
-                            break;
-                        } else {
-                            rect.right = ol.M(6.0f);
-                            break;
-                        }
-                    }
-                } else {
-                    rect.left = 0;
-                    rect.right = 0;
-                    break;
-                }
-                break;
-            default:
-                int S2 = RecyclerView.S(view);
-                if (S2 == 0) {
-                    rect.left = ol.M(8.0f);
-                }
-                if (S2 == r99Var.b0.b() - 1) {
-                    rect.right = ol.M(8.0f);
-                    break;
-                }
-                break;
-        }
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+        q99 q99Var = this.b;
+        q99Var.p0 = floatValue;
+        q99Var.o0 = (1.0f - floatValue) * this.a;
+        q99Var.invalidate();
     }
 }

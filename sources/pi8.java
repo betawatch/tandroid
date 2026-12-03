@@ -1,26 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.ui.Components.RadialProgressView;
+import org.telegram.ui.PhotoViewer;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pi8 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ti8 b;
+    public final /* synthetic */ ri8 b;
 
-    public /* synthetic */ pi8(ti8 ti8Var, byte b) {
+    public /* synthetic */ pi8(ri8 ri8Var, byte b) {
         this.a = b;
-        this.b = ti8Var;
+        this.b = ri8Var;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        ti8 ti8Var = this.b;
+        ri8 ri8Var = this.b;
         switch (b) {
             case 0:
-                ti8Var.d();
+                ph8 ph8Var = ri8Var.a;
+                RadialProgressView radialProgressView = ph8Var.n;
+                a8 a8Var = ph8Var.r;
+                radialProgressView.setVisibility(4);
+                if (ph8Var.G) {
+                    ph8Var.G = false;
+                    ph8Var.setPlaybackSpeed(ph8Var.F);
+                }
+                a8Var.setEnabled(true);
+                a8Var.setAlpha(1.0f);
+                PhotoViewer photoViewer = ph8Var.b;
+                if (photoViewer != null) {
+                    photoViewer.s();
+                    break;
+                }
                 break;
             default:
-                ti8Var.f();
+                ri8Var.a.h.setVisibility(4);
                 break;
         }
     }

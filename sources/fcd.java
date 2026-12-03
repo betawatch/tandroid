@@ -2,32 +2,15 @@
 
 import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fcd extends bcd {
-    public final /* synthetic */ TaskCompletionSource h;
-    public final /* synthetic */ bcd n;
-    public final /* synthetic */ qad r;
+public final class fcd extends lad {
+    public final /* synthetic */ TaskCompletionSource b;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public fcd(qad qadVar, TaskCompletionSource taskCompletionSource, TaskCompletionSource taskCompletionSource2, bcd bcdVar) {
-        super(taskCompletionSource);
-        this.h = taskCompletionSource2;
-        this.n = bcdVar;
-        this.r = qadVar;
-    }
-
-    @Override // bcd
-    public final void b() {
-        synchronized (this.r.f) {
-            qad qadVar = this.r;
-            TaskCompletionSource taskCompletionSource = this.h;
-            qadVar.e.add(taskCompletionSource);
-            taskCompletionSource.getTask().addOnCompleteListener(new jpb(qadVar, taskCompletionSource, false, (byte) 6));
-            if (this.r.l.getAndIncrement() > 0) {
-                this.r.b.b("Already connected to the service.", new Object[0]);
-            }
-            qad.b(this.r, this.n);
-        }
+    public fcd(TaskCompletionSource taskCompletionSource) {
+        super((byte) 0, false);
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.firebase.pnv.internal.IFpnvCallbacks");
     }
 }

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class z92 implements Runnable {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final /* synthetic */ class z92 implements Runnable {
             case 3:
                 if (ha2Var.Q && !ha2Var.P) {
                     ha2Var.P = true;
-                    es7.e().k(99, 512);
+                    ds7.e().k(99, 512);
                     ha2Var.c.setVisibility(0);
                     ha2Var.c.setLayerType(2, null);
                     ha2Var.j0(ha2Var.R.e);
@@ -40,7 +40,7 @@ public final /* synthetic */ class z92 implements Runnable {
                 k11.u(ha2Var.getParentActivity(), "https://t.me/stickers");
                 break;
             case 5:
-                k11.u(ha2Var.getParentActivity(), pf6.M0(2131752373, null));
+                k11.u(ha2Var.getParentActivity(), of6.M0(2131752373, null));
                 break;
             default:
                 ha2Var.e0(false);

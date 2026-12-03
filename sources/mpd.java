@@ -1,14 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract class mpd {
-    public static final bb4 a;
-    public static final bb4[] b;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        bb4 bb4Var = new bb4("moduleinstall", 7L);
-        a = bb4Var;
-        b = new bb4[]{bb4Var};
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class mpd extends gmd {
+    public final transient pid h;
+    public final transient Object[] n;
+    public final transient boolean r;
+
+    public mpd(pid pidVar, Object[] objArr) {
+        super((byte) 0);
+        this.h = pidVar;
+        this.n = objArr;
+        this.r = true;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.h.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // ikd
+    public final int h(Object[] objArr) {
+        lld lldVar = this.f;
+        if (lldVar == null) {
+            lldVar = new hpd(this);
+            this.f = lldVar;
+        }
+        return lldVar.h(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        lld lldVar = this.f;
+        if (lldVar == null) {
+            lldVar = new hpd(this);
+            this.f = lldVar;
+        }
+        return lldVar.listIterator(0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.r ? 1 : 0;
     }
 }

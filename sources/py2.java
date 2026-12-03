@@ -2,9 +2,9 @@
 
 import java.util.concurrent.CopyOnWriteArraySet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class py2 implements abe {
+public final class py2 implements zae {
     public final /* synthetic */ byte a;
     public Object b;
     public volatile Object c;
@@ -17,24 +17,24 @@ public final class py2 implements abe {
     public final String toString() {
         switch (this.a) {
             case 2:
-                Object obj = (abe) this.c;
+                Object obj = (zae) this.c;
                 if (obj == gl2.f) {
-                    obj = jg4.y("<supplier that returned ", String.valueOf(this.b), ">");
+                    obj = ig4.y("<supplier that returned ", String.valueOf(this.b), ">");
                 }
-                return jg4.y("Suppliers.memoize(", String.valueOf(obj), ")");
+                return ig4.y("Suppliers.memoize(", String.valueOf(obj), ")");
             default:
                 return super.toString();
         }
     }
 
-    @Override // abe
+    @Override // zae
     public final Object zza() {
-        abe abeVar = (abe) this.c;
+        zae zaeVar = (zae) this.c;
         gl2 gl2Var = gl2.f;
-        if (abeVar != gl2Var) {
+        if (zaeVar != gl2Var) {
             synchronized (this) {
-                if (((abe) this.c) != gl2Var) {
-                    Object zza = ((abe) this.c).zza();
+                if (((zae) this.c) != gl2Var) {
+                    Object zza = ((zae) this.c).zza();
                     this.b = zza;
                     this.c = gl2Var;
                     return zza;

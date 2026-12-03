@@ -1,30 +1,59 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class btf extends oif {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class btf {
+    public final /* synthetic */ me1 a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public btf(int i, Object[] objArr) {
-        super((byte) 2);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public btf(me1 me1Var) {
+        this.a = me1Var;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        edf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    public final void a() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((btf) it.next()).a();
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    public final void b(int i) {
+        me1 me1Var = this.a;
+        me1.g(me1Var, i);
+        me1Var.d(i);
+        Iterator it = new HashSet(me1Var.d).iterator();
+        while (it.hasNext()) {
+            ((btf) it.next()).b(i);
+        }
+    }
+
+    public final void c() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((btf) it.next()).c();
+        }
+    }
+
+    public final void d() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((btf) it.next()).d();
+        }
+    }
+
+    public final void e() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((btf) it.next()).e();
+        }
+    }
+
+    public final void f() {
+        Iterator it = new HashSet(this.a.d).iterator();
+        while (it.hasNext()) {
+            ((btf) it.next()).f();
+        }
     }
 }

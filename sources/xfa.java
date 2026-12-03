@@ -2,37 +2,66 @@
 
 import android.media.session.MediaSession;
 import android.os.Bundle;
+import android.text.TextUtils;
+import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class xfa {
-    public static final String b;
-    public static final String c;
-    public final yfa a;
+    public static final String f;
+    public static final String g;
+    public static final String h;
+    public static final String i;
+    public static final String j;
+    public static final String k;
+    public static final String l;
+    public static final String m;
+    public static final String n;
+    public static final String o;
+    public final int a;
+    public final String b;
+    public final o37 c;
+    public final Bundle d;
+    public final MediaSession.Token e;
 
     static {
-        dx6.a("media3.session");
-        String str = hic.a;
-        b = "0";
-        c = "1";
+        String str = gic.a;
+        f = "0";
+        g = "1";
+        h = "2";
+        i = "3";
+        j = "4";
+        k = "5";
+        l = "6";
+        m = "7";
+        n = "8";
+        o = "9";
     }
 
-    public xfa(int i, String str, p37 p37Var, Bundle bundle, MediaSession.Token token) {
-        this.a = new yfa(i, str, p37Var, bundle, token);
+    public xfa(int i2, String str, o37 o37Var, Bundle bundle, MediaSession.Token token) {
+        str.getClass();
+        this.a = i2;
+        this.b = str;
+        this.c = o37Var;
+        this.d = bundle;
+        this.e = token;
     }
 
     public final boolean equals(Object obj) {
         if (obj instanceof xfa) {
-            return this.a.equals(((xfa) obj).a);
+            xfa xfaVar = (xfa) obj;
+            if (this.a == xfaVar.a && TextUtils.equals(this.b, xfaVar.b) && this.c == xfaVar.c && Objects.equals(this.e, xfaVar.e)) {
+                return true;
+            }
         }
         return false;
     }
 
     public final int hashCode() {
-        return this.a.hashCode();
+        return Objects.hash(Integer.valueOf(this.a), 0, 1011001300, 10, this.b, "", null, this.c, this.e, null);
     }
 
     public final String toString() {
-        return this.a.toString();
+        return "SessionToken {pkg=" + this.b + " type=0 libraryVersion=1011001300 interfaceVersion=10 service= IMediaSession=" + this.c + " extras=" + this.d + "}";
     }
 }

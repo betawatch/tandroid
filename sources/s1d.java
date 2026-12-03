@@ -1,132 +1,111 @@
 // default package
 
 import android.graphics.Bitmap;
-import android.text.TextUtils;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.util.regex.Pattern;
+import android.graphics.Color;
+import android.graphics.Matrix;
+import android.graphics.RectF;
 import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract class s1d {
-    public static final Pattern a = Pattern.compile("^(.+_\\d+_.+_v\\d+(_debug)?\\.jpg|-?\\d+_-?\\d+\\.jpg|wallpaper_thumb_-?\\d+\\.png)$");
-    public static final Object b = new Object();
-    public static volatile File c;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final class s1d {
+    public float f;
+    public float g;
+    public Bitmap h;
+    public boolean i;
+    public int j;
+    public Bitmap k;
+    public int l;
+    public float m;
+    public int a = ds7.d4;
+    public final RectF b = new RectF();
+    public final Matrix c = new Matrix();
+    public final Matrix d = new Matrix();
+    public float e = 1.0f;
+    public final a2d n = new a2d((byte) 1);
+    public final b2d o = new b2d();
+    public final a2d p = new a2d((byte) 0);
+    public final ipb q = new ipb((byte) 4);
 
-    /* JADX WARN: Code restructure failed: missing block: B:19:0x005c, code lost:
-    
-        if (r1 == false) goto L36;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean a(File file, File file2) {
-        boolean z = false;
-        if (file == null) {
-            return false;
-        }
-        if (file.equals(file2)) {
-            return true;
-        }
-        synchronized (b) {
-            File file3 = new File(file2.getParentFile(), file2.getName() + ".tmp");
-            try {
-                FileInputStream fileInputStream = new FileInputStream(file);
-                try {
-                    FileOutputStream fileOutputStream = new FileOutputStream(file3);
-                    try {
-                        fileOutputStream.getChannel().transferFrom(fileInputStream.getChannel(), 0L, fileInputStream.getChannel().size());
-                        fileOutputStream.getFD().sync();
-                        fileOutputStream.close();
-                        fileInputStream.close();
-                        z = file3.renameTo(file2);
-                    } finally {
-                    }
-                } finally {
-                }
-            } finally {
-                try {
-                    return z;
-                } finally {
-                }
+    public final Bitmap a() {
+        Bitmap bitmap = this.h;
+        float f = this.m;
+        a2d a2dVar = this.p;
+        cjc cjcVar = a2dVar.a;
+        int round = Math.round(65535.0f * f);
+        if (a2dVar.c == null || cjcVar.c(bitmap) || round != a2dVar.b) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = a2dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || a2dVar.c.getHeight() != height) {
+                Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+                a2dVar.c = createBitmap;
+                createBitmap.setHasAlpha(false);
             }
+            Utilities.applyMultiply(bitmap, a2dVar.c, f);
+            cjcVar.f(bitmap);
+            a2dVar.b = round;
         }
-        return z;
+        return a2dVar.c;
     }
 
-    public static File b(String str) {
-        File file = c;
-        if (file == null) {
-            file = new File(a.h(), "wallpaper");
-            file.mkdirs();
-            c = file;
-        }
-        if (str == null) {
-            return new File(file, ".none");
-        }
-        File file2 = new File(file, str);
-        if (file2.exists()) {
-            return file2;
-        }
-        synchronized (b) {
-            File file3 = new File(a.h(), str);
-            return (!file3.isFile() || file2.exists() || file3.renameTo(file2)) ? file2 : file3;
-        }
+    public final int b() {
+        int i = this.j;
+        float f = this.m;
+        return Color.rgb((int) Math.floor((Color.red(i) * f) + 0.5f), (int) Math.floor((Color.green(i) * f) + 0.5f), (int) Math.floor((Color.blue(i) * f) + 0.5f));
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:20:0x004a, code lost:
-    
-        if (r0 == false) goto L28;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public static boolean c(Bitmap bitmap, Bitmap.CompressFormat compressFormat, File file) {
-        boolean z = false;
-        if (bitmap == null) {
-            return false;
-        }
-        synchronized (b) {
-            File file2 = new File(file.getParentFile(), file.getName() + ".tmp");
-            try {
-                FileOutputStream fileOutputStream = new FileOutputStream(file2);
-                try {
-                    if (!bitmap.compress(compressFormat, 87, fileOutputStream)) {
-                        fileOutputStream.close();
-                        return false;
-                    }
-                    fileOutputStream.flush();
-                    fileOutputStream.getFD().sync();
-                    fileOutputStream.close();
-                    z = file2.renameTo(file);
-                } finally {
-                }
-            } finally {
-                try {
-                    return z;
-                } finally {
-                }
+    public final Bitmap c() {
+        Bitmap bitmap = this.k;
+        ipb ipbVar = this.q;
+        cjc cjcVar = (cjc) ipbVar.b;
+        if (((Bitmap) ipbVar.c) == null || cjcVar.c(bitmap)) {
+            int width = bitmap.getWidth();
+            int height = bitmap.getHeight();
+            Bitmap bitmap2 = (Bitmap) ipbVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != width || ((Bitmap) ipbVar.c).getHeight() != height) {
+                ipbVar.c = Bitmap.createBitmap(width, height, Bitmap.Config.ALPHA_8);
             }
+            Utilities.applyAlphaInvert(bitmap, (Bitmap) ipbVar.c, ds7.d4);
+            cjcVar.f(bitmap);
         }
+        return (Bitmap) ipbVar.c;
     }
 
-    public static File d(String str) {
-        String str2;
-        if (TextUtils.isEmpty(str)) {
-            str2 = null;
-        } else {
-            str2 = Utilities.a(str) + ".wp";
+    public final Bitmap d() {
+        Bitmap bitmap = this.h;
+        int i = this.l;
+        a2d a2dVar = this.n;
+        cjc cjcVar = a2dVar.a;
+        if (a2dVar.c == null || cjcVar.c(bitmap) || i != a2dVar.b) {
+            Bitmap bitmap2 = a2dVar.c;
+            if (bitmap2 == null || bitmap2.getWidth() != bitmap.getWidth() || a2dVar.c.getHeight() != bitmap.getHeight()) {
+                a2dVar.c = Bitmap.createBitmap(bitmap.getWidth(), bitmap.getHeight(), Bitmap.Config.ARGB_8888);
+            }
+            Utilities.applySoftLight(bitmap, a2dVar.c, i);
+            cjcVar.f(bitmap);
+            a2dVar.b = i;
         }
-        return b(str2);
+        return a2dVar.c;
     }
 
-    public static File e(String str) {
-        if (TextUtils.isEmpty(str)) {
-            str = null;
+    public final int e() {
+        int i = this.j;
+        int i2 = this.l;
+        b2d b2dVar = this.o;
+        if (!b2dVar.f || i != b2dVar.c || i2 != b2dVar.d) {
+            if (b2dVar.a == null) {
+                Bitmap.Config config = Bitmap.Config.ARGB_8888;
+                b2dVar.a = Bitmap.createBitmap(1, 1, config);
+                b2dVar.b = Bitmap.createBitmap(1, 1, config);
+            }
+            b2dVar.a.setPixel(0, 0, i);
+            Utilities.applySoftLight(b2dVar.a, b2dVar.b, i2);
+            b2dVar.e = b2dVar.b.getPixel(0, 0) | (-16777216);
+            b2dVar.c = i;
+            b2dVar.d = i2;
+            b2dVar.f = true;
         }
-        return b(str);
+        return b2dVar.e;
     }
 }

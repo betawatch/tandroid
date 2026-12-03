@@ -1,52 +1,43 @@
 // default package
 
-import android.content.Context;
-import android.util.SparseArray;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class li5 extends uoa {
-    public final /* synthetic */ oi5 x2;
+public final class li5 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ ni5 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public li5(oi5 oi5Var, Context context, moa moaVar, oi5 oi5Var2, ki5 ki5Var, stb stbVar) {
-        super(context, 0L, moaVar, 0, null, null, null, 8, 0, oi5Var2, ki5Var, 0, stbVar, null);
-        this.x2 = oi5Var;
+    public /* synthetic */ li5(ni5 ni5Var, byte b) {
+        this.a = b;
+        this.b = ni5Var;
     }
 
-    @Override // uoa
-    public final int getInitialTab() {
-        return 8;
-    }
-
-    @Override // uoa
-    public final String getStoriesHashtag() {
-        return this.x2.b;
-    }
-
-    @Override // uoa
-    public final String getStoriesHashtagUsername() {
-        return this.x2.c;
-    }
-
-    @Override // uoa
-    public final boolean q0() {
-        return true;
-    }
-
-    @Override // uoa
-    public final void J0(SparseArray sparseArray) {
-    }
-
-    @Override // uoa
-    public final void R0(boolean z) {
-    }
-
-    @Override // uoa
-    public final void T0(float f) {
-    }
-
-    @Override // uoa
-    public final void l1(boolean z) {
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        iw1 iw1Var;
+        ru ruVar;
+        byte b = this.a;
+        ni5 ni5Var = this.b;
+        switch (b) {
+            case 0:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ni5Var.x = floatValue;
+                ni5Var.e.setTranslationY(floatValue * ol.M(48.0f));
+                ni5Var.e.setPadding(0, 0, 0, (int) (ni5Var.x * ol.M(48.0f)));
+                break;
+            default:
+                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                ni5Var.F = floatValue2;
+                ni5Var.n.setScaleX(ol.S1(0.95f, 1.0f, floatValue2));
+                ni5Var.n.setScaleY(ol.S1(0.95f, 1.0f, ni5Var.F));
+                js1 js1Var = ni5Var.f;
+                if (js1Var != null && (iw1Var = js1Var.a) != null && (ruVar = iw1Var.a4) != null) {
+                    ruVar.setScaleX(ol.S1(1.0f, 0.95f, ni5Var.F));
+                    ni5Var.f.a.a4.setScaleY(ol.S1(1.0f, 0.95f, ni5Var.F));
+                }
+                ni5Var.h.setAlpha(ni5Var.F);
+                break;
+        }
     }
 }

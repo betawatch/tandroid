@@ -1,49 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class nef extends dqf {
-    private static final nef zzb;
-    private int zzd;
-    private int zze;
-    private boolean zzf;
-    private int zzg;
-    private boolean zzh;
-    private lqf zzi;
-    private lqf zzj;
-    private String zzk;
-
-    static {
-        nef nefVar = new nef();
-        zzb = nefVar;
-        dqf.e(nef.class, nefVar);
+public abstract class nef {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = sef.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    nf6.i(cn9.k(i2, "negative size: "));
+                    return;
+                }
+                a = sef.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
+        }
     }
 
-    public nef() {
-        zrf zrfVar = zrf.d;
-        this.zzi = zrfVar;
-        this.zzj = zrfVar;
-        this.zzk = "";
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : sef.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
     }
 
-    @Override // dqf
-    public final Object h(int i, dqf dqfVar) {
-        int i2 = i - 1;
-        if (i2 == 0) {
-            return (byte) 1;
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return sef.a("%s (%s) must not be negative", str, Integer.valueOf(i));
         }
-        if (i2 == 2) {
-            return new asf(zzb, "\u0001\u0007\u0000\u0001\u0001\t\u0007\u0000\u0002\u0000\u0001᠌\u0000\u0002ဇ\u0001\u0003᠌\u0002\u0004ဇ\u0003\u0007\u001b\b\u001b\tဈ\u0004", new Object[]{"zzd", "zze", xk7.h, "zzf", "zzg", gl2.r, "zzh", "zzi", gkf.class, "zzj", gkf.class, "zzk"});
+        if (i2 >= 0) {
+            return sef.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
         }
-        if (i2 == 3) {
-            return new nef();
-        }
-        if (i2 == 4) {
-            return new dke(zzb);
-        }
-        if (i2 != 5) {
-            return null;
-        }
-        return zzb;
+        nf6.i(cn9.k(i2, "negative size: "));
+        return null;
     }
 }

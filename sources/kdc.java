@@ -1,84 +1,128 @@
 // default package
 
-import android.app.Dialog;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.text.method.TransformationMethod;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kdc implements Runnable {
+public final class kdc implements TextWatcher {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ pdc b;
-    public final /* synthetic */ TLRPC.TL_error c;
+    public final /* synthetic */ odc b;
 
-    public /* synthetic */ kdc(pdc pdcVar, TLRPC.TL_error tL_error, byte b) {
+    public /* synthetic */ kdc(odc odcVar, byte b) {
         this.a = b;
-        this.b = pdcVar;
-        this.c = tL_error;
+        this.b = odcVar;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.text.TextWatcher
+    public final void afterTextChanged(Editable editable) {
+        k79 k79Var;
         byte b = this.a;
-        TLRPC.TL_error tL_error = this.c;
-        pdc pdcVar = this.b;
+        odc odcVar = this.b;
         switch (b) {
             case 0:
-                pdcVar.B0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                        pdcVar.L0(pf6.M0(2131743572, null), tL_error.text);
-                        break;
-                    } else {
-                        int intValue = Utilities.z(tL_error.text).intValue();
-                        pdcVar.L0(pf6.M0(2131743572, null), pf6.a0("FloodWaitTime", null, 2131750638, intValue < 60 ? pf6.G(intValue, "Seconds", new Object[0]) : pf6.G(intValue / 60, "Minutes", new Object[0])));
-                        break;
-                    }
-                } else {
-                    pdcVar.getMessagesController().u4(0L, "VALIDATE_PASSWORD");
-                    AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(pdcVar.getParentActivity());
-                    alertDialog$Builder.j(pf6.M0(2131747545, null), new gdc(pdcVar, (byte) 3));
-                    String M0 = pf6.M0(2131747150, null);
-                    pd pdVar = alertDialog$Builder.a;
-                    pdVar.U = M0;
-                    pdVar.S = pf6.M0(2131743572, null);
-                    Dialog showDialog = pdcVar.showDialog(pdVar);
-                    if (showDialog != null) {
-                        showDialog.setCanceledOnTouchOutside(false);
-                        showDialog.setCancelable(false);
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                pdcVar.B0();
-                if (tL_error != null) {
-                    if (!tL_error.text.startsWith("CODE_INVALID")) {
-                        if (!tL_error.text.startsWith("FLOOD_WAIT")) {
-                            pdcVar.L0(pf6.M0(R.string.AppName, null), tL_error.text);
-                            break;
+                if (!odcVar.N) {
+                    byte b2 = odcVar.P;
+                    if (b2 != 0) {
+                        if (b2 != 1) {
+                            if (b2 == 8 && editable.length() > 0) {
+                                odcVar.M0(true);
+                                break;
+                            }
                         } else {
-                            int intValue2 = Utilities.z(tL_error.text).intValue();
-                            pdcVar.L0(pf6.M0(R.string.AppName, null), pf6.a0("FloodWaitTime", null, 2131750638, intValue2 < 60 ? pf6.G(intValue2, "Seconds", new Object[0]) : pf6.G(intValue2 / 60, "Minutes", new Object[0])));
-                            break;
+                            try {
+                                odcVar.g0[6].L((int) ((Math.min(1.0f, odcVar.n.getLayout().getLineWidth(0) / odcVar.n.getWidth()) * 142.0f) + 18.0f));
+                                odcVar.a.d();
+                                break;
+                            } catch (Exception e) {
+                                ue4.g(e, true);
+                                return;
+                            }
                         }
                     } else {
-                        pdcVar.D0();
-                        break;
+                        k79 animatedDrawable = odcVar.a.getAnimatedDrawable();
+                        if (odcVar.n.length() <= 0) {
+                            if (animatedDrawable != odcVar.g0[3] || odcVar.n.getTransformationMethod() != null) {
+                                k79[] k79VarArr = odcVar.g0;
+                                if (animatedDrawable != k79VarArr[5]) {
+                                    k79VarArr[2].L(-1);
+                                    k79 k79Var2 = odcVar.g0[2];
+                                    if (animatedDrawable != k79Var2) {
+                                        odcVar.a.setAnimation(k79Var2);
+                                        odcVar.g0[2].J(49, false, false);
+                                    }
+                                    odcVar.a.d();
+                                    break;
+                                }
+                            }
+                            odcVar.a.setAnimation(odcVar.g0[4]);
+                            odcVar.g0[4].P(false, 0.0f);
+                            odcVar.a.d();
+                            break;
+                        } else {
+                            TransformationMethod transformationMethod = odcVar.n.getTransformationMethod();
+                            k79[] k79VarArr2 = odcVar.g0;
+                            if (transformationMethod != null) {
+                                if (animatedDrawable != k79VarArr2[3]) {
+                                    k79 k79Var3 = k79VarArr2[2];
+                                    if (animatedDrawable == k79Var3) {
+                                        if (k79Var3.b0 < 49) {
+                                            k79Var3.L(49);
+                                            break;
+                                        }
+                                    } else {
+                                        odcVar.a.setAnimation(k79Var3);
+                                        odcVar.g0[2].L(49);
+                                        odcVar.g0[2].P(false, 0.0f);
+                                        odcVar.a.d();
+                                        break;
+                                    }
+                                }
+                            } else if (animatedDrawable != k79VarArr2[3] && animatedDrawable != (k79Var = k79VarArr2[5])) {
+                                odcVar.a.setAnimation(k79Var);
+                                odcVar.g0[5].P(false, 0.0f);
+                                odcVar.a.d();
+                                break;
+                            }
+                        }
                     }
-                } else if (pdcVar.getParentActivity() != null) {
-                    pdcVar.l0(new fdc(pdcVar, (byte) 5));
-                    break;
                 }
                 break;
-            case 2:
-                pdcVar.w0(tL_error);
-                break;
             default:
-                pdcVar.r0(tL_error);
+                if (odcVar.G) {
+                    if (odcVar.F.getVisibility() != 0 && !TextUtils.isEmpty(editable)) {
+                        ol.U3(odcVar.F, true, 0.1f, true, true);
+                        break;
+                    } else if (odcVar.F.getVisibility() != 8 && TextUtils.isEmpty(editable)) {
+                        ol.U3(odcVar.F, false, 0.1f, true, true);
+                        break;
+                    }
+                }
                 break;
         }
+    }
+
+    @Override // android.text.TextWatcher
+    public final void beforeTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    @Override // android.text.TextWatcher
+    public final void onTextChanged(CharSequence charSequence, int i, int i2, int i3) {
+        byte b = this.a;
+    }
+
+    private final void a(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void b(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void c(int i, int i2, int i3, CharSequence charSequence) {
+    }
+
+    private final void d(int i, int i2, int i3, CharSequence charSequence) {
     }
 }

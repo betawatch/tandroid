@@ -9,31 +9,31 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class x92 extends fg0 implements ptb {
+public final class x92 extends fg0 implements otb {
     public int E;
     public final ImageView s;
     public w92 w;
     public TLRPC.Chat x;
     public boolean y;
 
-    public x92(Context context, stb stbVar) {
-        super(context, stbVar);
+    public x92(Context context, rtb rtbVar) {
+        super(context, rtbVar);
         this.d.setTypeface(ol.o());
         ImageView imageView = new ImageView(context);
         this.s = imageView;
         imageView.setFocusable(false);
         imageView.setScaleType(ImageView.ScaleType.CENTER);
-        int w0 = xtb.w0(null, xtb.Mi, false);
+        int w0 = wtb.w0(null, wtb.Mi, false);
         this.E = w0;
-        imageView.setBackground(xtb.f0(w0, 1, -1));
+        imageView.setBackground(wtb.f0(w0, 1, -1));
         imageView.setImageResource(R.drawable.poll_remove);
-        vub.s(imageView, xtb.m6, null, PorterDuff.Mode.MULTIPLY);
-        imageView.setContentDescription(pf6.M0(2131751555, null));
-        boolean z = pf6.a0;
-        addView(imageView, tye.d(48, 50.0f, (z ? 3 : 5) | 17, z ? 3.0f : 0.0f, 0.0f, z ? 0.0f : 3.0f, 0.0f));
-        this.d.setPadding(ol.M(pf6.a0 ? 24.0f : 0.0f), 0, ol.M(pf6.a0 ? 0.0f : 24.0f), 0);
+        uub.s(imageView, wtb.m6, null, PorterDuff.Mode.MULTIPLY);
+        imageView.setContentDescription(of6.M0(2131751555, null));
+        boolean z = of6.a0;
+        addView(imageView, sye.d(48, 50.0f, (z ? 3 : 5) | 17, z ? 3.0f : 0.0f, 0.0f, z ? 0.0f : 3.0f, 0.0f));
+        this.d.setPadding(ol.M(of6.a0 ? 24.0f : 0.0f), 0, ol.M(of6.a0 ? 0.0f : 24.0f), 0);
     }
 
     public final void f(TLRPC.Chat chat, int i, boolean z, int i2) {
@@ -52,15 +52,15 @@ public final class x92 extends fg0 implements ptb {
         boolean V = ne2.V(chat);
         if (z) {
             if (i2 >= 1) {
-                M0 = pf6.G(i2, V ? "Subscribers" : "Members", new Object[0]);
+                M0 = of6.G(i2, V ? "Subscribers" : "Members", new Object[0]);
             } else {
-                M0 = pf6.M0(V ? 2131751347 : 2131754872, null);
+                M0 = of6.M0(V ? 2131751347 : 2131754872, null);
             }
             setSubtitle(M0);
         } else {
-            setSubtitle(pf6.G(i, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
+            setSubtitle(of6.G(i, V ? "BoostingChannelWillReceiveBoost" : "BoostingGroupWillReceiveBoost", new Object[0]));
         }
-        vub.W(this.e, xtb.r5, this.a);
+        uub.W(this.e, wtb.r5, this.a);
         setDivider(true);
         ImageView imageView = this.s;
         if (z) {
@@ -85,23 +85,23 @@ public final class x92 extends fg0 implements ptb {
         this.w = w92Var;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         try {
-            int w0 = xtb.w0(null, xtb.Mi, false);
+            int w0 = wtb.w0(null, wtb.Mi, false);
             ImageView imageView = this.s;
             if (imageView == null || w0 == this.E) {
                 return;
             }
             this.E = w0;
-            xtb.F1(imageView.getBackground(), w0, true);
+            wtb.F1(imageView.getBackground(), w0, true);
             imageView.invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

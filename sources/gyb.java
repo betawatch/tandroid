@@ -1,200 +1,213 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.Rect;
-import android.media.MediaMetadataRetriever;
+import android.graphics.RectF;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class gyb {
-    public long a;
-    public volatile long b;
-    public int c;
-    public volatile int f;
-    public volatile int g;
-    public final boolean h;
-    public boolean i;
-    public long j;
-    private Path m;
-    public final /* synthetic */ iyb n;
-    public final ArrayList d = new ArrayList();
-    public boolean k = false;
-    public final Paint l = new Paint(3);
-    public MediaMetadataRetriever e = new MediaMetadataRetriever();
+public class gyb extends Path {
+    public final int a = ol.M(10.0f);
+    public final float[] b;
+    public ArrayList c;
+    public ArrayList d;
+    public float e;
+    public float f;
+    public float g;
+    public float h;
+    public float i;
+    public float j;
+    public float k;
 
-    public gyb(iyb iybVar, boolean z, final String str, final int i, final int i2, final Long l, final long j, final long j2, final long j3, final Runnable runnable) {
-        this.n = iybVar;
-        this.h = z;
-        Utilities.i.c(new Runnable() { // from class: eyb
-            /* JADX WARN: Removed duplicated region for block: B:25:0x0087  */
-            /* JADX WARN: Removed duplicated region for block: B:36:0x00e3  */
-            @Override // java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-            */
-            public final void run() {
-                int i3;
-                int i4;
-                int i5;
-                gyb gybVar = gyb.this;
-                String str2 = str;
-                Long l2 = l;
-                long j4 = j2;
-                long j5 = j3;
-                int i6 = i2;
-                long j6 = j;
-                int i7 = i;
-                Runnable runnable2 = runnable;
-                long maxScrollDuration = gybVar.n.getMaxScrollDuration();
-                try {
-                    gybVar.e.setDataSource(str2);
-                    String extractMetadata = gybVar.e.extractMetadata(9);
-                    if (extractMetadata != null) {
-                        maxScrollDuration = Long.parseLong(extractMetadata);
-                        gybVar.a = maxScrollDuration;
-                    }
-                    String extractMetadata2 = gybVar.e.extractMetadata(18);
-                    i5 = extractMetadata2 != null ? Integer.parseInt(extractMetadata2) : 0;
-                    try {
-                        String extractMetadata3 = gybVar.e.extractMetadata(19);
-                        r16 = extractMetadata3 != null ? Integer.parseInt(extractMetadata3) : 0;
-                        String extractMetadata4 = gybVar.e.extractMetadata(24);
-                        if (extractMetadata4 != null) {
-                            int parseInt = Integer.parseInt(extractMetadata4);
-                            if (parseInt == 90 || parseInt == 270) {
-                                int i8 = r16;
-                                r16 = i5;
-                                i5 = i8;
-                            }
-                        }
-                        i4 = r16;
-                    } catch (Exception e) {
-                        e = e;
-                        int i9 = r16;
-                        r16 = i5;
-                        i3 = i9;
-                        gybVar.e = null;
-                        ve4.g(e, true);
-                        i4 = i3;
-                        i5 = r16;
-                        if (l2 != null) {
-                        }
-                        if (j4 != -1) {
-                            maxScrollDuration = j5 - j4;
-                        }
-                        float i10 = Utilities.i((i5 != 0 || i4 == 0) ? 1.0f : i5 / i4, 1.3333334f, 0.5625f);
-                        gybVar.g = Math.max(1, i6);
-                        gybVar.f = Math.max(1, (int) Math.ceil(i6 * i10));
-                        int ceil = (int) Math.ceil(((Math.max(maxScrollDuration, j6) / j6) * i7) / gybVar.f);
-                        gybVar.c = ceil;
-                        gybVar.b = (long) (maxScrollDuration / ceil);
-                        gybVar.j = -gybVar.b;
-                        if (j4 != -1) {
-                        }
-                        gybVar.b();
-                        ol.d3(runnable2);
-                    }
-                } catch (Exception e2) {
-                    e = e2;
-                    i3 = 0;
-                }
-                if (l2 != null) {
-                    maxScrollDuration = l2.longValue();
-                    gybVar.a = maxScrollDuration;
-                }
-                if (j4 != -1 && j5 != -1) {
-                    maxScrollDuration = j5 - j4;
-                }
-                float i102 = Utilities.i((i5 != 0 || i4 == 0) ? 1.0f : i5 / i4, 1.3333334f, 0.5625f);
-                gybVar.g = Math.max(1, i6);
-                gybVar.f = Math.max(1, (int) Math.ceil(i6 * i102));
-                int ceil2 = (int) Math.ceil(((Math.max(maxScrollDuration, j6) / j6) * i7) / gybVar.f);
-                gybVar.c = ceil2;
-                gybVar.b = (long) (maxScrollDuration / ceil2);
-                gybVar.j = -gybVar.b;
-                if (j4 != -1) {
-                    gybVar.j = j4 - gybVar.b;
-                }
-                gybVar.b();
-                ol.d3(runnable2);
-            }
-        });
+    public gyb() {
+        this.b = new float[]{r2, r2, r2, r2, 0.0f, 0.0f, 0.0f, 0.0f};
+        float M = ol.M(2.0f);
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public final void a() {
-        this.i = true;
+    public static int c(ArrayList arrayList) {
+        if (arrayList == null) {
+            return 0;
+        }
         int i = 0;
-        Utilities.i.a(new dyb(this, 0 == true ? 1 : 0));
-        ArrayList arrayList = this.d;
-        int size = arrayList.size();
-        while (i < size) {
-            Object obj = arrayList.get(i);
-            i++;
-            Bitmap bitmap = ((fyb) obj).a;
-            if (bitmap != null) {
-                bitmap.recycle();
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            if (arrayList.get(i2) != null) {
+                i += ((zxb) arrayList.get(i2)).e;
             }
         }
-        this.d.clear();
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever != null) {
-            try {
-                mediaMetadataRetriever.release();
-            } catch (Exception e) {
-                this.e = null;
-                ve4.g(e, true);
-            }
-        }
+        return i;
     }
 
-    public final void b() {
-        if (this.k || this.e == null || this.d.size() >= this.c) {
+    public final void a(float f, float f2, float f3, float f4, float f5, float f6, ArrayList arrayList) {
+        float f7;
+        float f8 = f;
+        float f9 = f3;
+        if (arrayList == null || arrayList.isEmpty()) {
+            rewind();
             return;
         }
-        this.k = true;
-        this.j += this.b;
-        byte b = 0;
-        Utilities.i.a(new dyb(this, b));
-        Utilities.i.c(new dyb(this, b));
-    }
-
-    public final void c() {
-        MediaMetadataRetriever mediaMetadataRetriever = this.e;
-        if (mediaMetadataRetriever == null) {
-            return;
-        }
-        Bitmap bitmap = null;
-        try {
-            bitmap = mediaMetadataRetriever.getFrameAtTime(this.j * 1000, 2);
-            if (bitmap != null) {
-                Bitmap createBitmap = Bitmap.createBitmap(this.f, this.g, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(createBitmap);
-                float max = Math.max(this.f / bitmap.getWidth(), this.g / bitmap.getHeight());
-                Rect rect = new Rect(0, 0, bitmap.getWidth(), bitmap.getHeight());
-                Rect rect2 = new Rect((int) ((createBitmap.getWidth() - (bitmap.getWidth() * max)) / 2.0f), (int) ((createBitmap.getHeight() - (bitmap.getHeight() * max)) / 2.0f), (int) (((bitmap.getWidth() * max) + createBitmap.getWidth()) / 2.0f), (int) (((bitmap.getHeight() * max) + createBitmap.getHeight()) / 2.0f));
-                if (this.h) {
-                    Path path = this.m;
-                    if (path == null) {
-                        path = new Path();
-                        this.m = path;
+        float f10 = 0.0f;
+        if (Math.abs(this.e - f4) <= 1.0f && Math.abs(this.f - f5) <= 0.01f && Math.abs(this.g - 0.0f) <= 0.1f && Math.abs(this.h - f6) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f2) <= 1.0f && Math.abs(this.k - f9) <= 1.0f) {
+            ArrayList arrayList2 = this.c;
+            if (arrayList2 != null && arrayList2.size() == arrayList.size()) {
+                for (int i = 0; i < arrayList2.size(); i++) {
+                    if (((Integer) arrayList2.get(i)).intValue() == (arrayList.get(i) == null ? 0 : ((zxb) arrayList.get(i)).b)) {
                     }
-                    path.rewind();
-                    this.m.addCircle(this.f / 2.0f, this.g / 2.0f, Math.min(this.f, this.g) / 2.0f, Path.Direction.CW);
-                    canvas.clipPath(this.m);
                 }
-                canvas.drawBitmap(bitmap, rect, rect2, this.l);
-                bitmap.recycle();
-                bitmap = createBitmap;
             }
-        } catch (Exception e) {
-            ve4.g(e, true);
+            ArrayList arrayList3 = this.d;
+            if (arrayList3 == null || arrayList3.size() != arrayList.size()) {
+                return;
+            }
+            for (int i2 = 0; i2 < arrayList3.size(); i2++) {
+                if (((Float) arrayList3.get(i2)).floatValue() != (arrayList.get(i2) == null ? 0.0f : ((zxb) arrayList.get(i2)).a.e(false, ((zxb) arrayList.get(i2)).c))) {
+                    return;
+                }
+            }
         }
-        ol.d3(new ieb((Object) this, (Object) bitmap, (byte) 17));
+        ArrayList arrayList4 = this.c;
+        if (arrayList4 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        int i3 = 0;
+        while (i3 < arrayList.size()) {
+            i3 = ig4.g(arrayList.get(i3) == null ? 0 : ((zxb) arrayList.get(i3)).b, i3, 1, this.c);
+        }
+        ArrayList arrayList5 = this.d;
+        if (arrayList5 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList5.clear();
+        }
+        for (int i4 = 0; i4 < arrayList.size(); i4++) {
+            this.d.add(Float.valueOf(arrayList.get(i4) == null ? 0.0f : ((zxb) arrayList.get(i4)).a.e(false, ((zxb) arrayList.get(i4)).c)));
+        }
+        this.i = f8;
+        this.j = f2;
+        this.k = f9;
+        this.g = 0.0f;
+        this.f = f5;
+        this.e = f4;
+        this.h = f6;
+        ArrayList arrayList6 = this.d;
+        rewind();
+        float round = Math.round(ol.O(3.3333f));
+        int i5 = 0;
+        for (int i6 = 0; i6 < arrayList.size(); i6++) {
+            if (arrayList.get(i6) != null) {
+                i5 = Math.max(i5, ((zxb) arrayList.get(i6)).b);
+            }
+        }
+        int max = Math.max(0, (int) (((f2 - this.a) - f8) / round));
+        int min = Math.min(i5 - 1, (int) Math.ceil(((f9 + r13) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + ol.M(2.0f);
+            float f12 = f10;
+            int i7 = 0;
+            for (int i8 = 0; i8 < arrayList.size(); i8++) {
+                short s = (arrayList.get(i8) == null || max >= ((zxb) arrayList.get(i8)).b) ? (short) 0 : ((zxb) arrayList.get(i8)).d[max];
+                if (f11 < ((Float) arrayList6.get(i8)).floatValue() && max + 1 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = (short) ((((Float) arrayList6.get(i8)).floatValue() - f11) * s);
+                } else if (f11 > ((Float) arrayList6.get(i8)).floatValue()) {
+                    s = 0;
+                }
+                i7 += s;
+            }
+            float f13 = f5 <= f12 ? f12 : (i7 / f5) * f4 * 0.6f;
+            if (M < f2 || M > f9) {
+                f13 *= f12;
+                if (f13 <= f12) {
+                    f7 = f12;
+                    max++;
+                    f8 = f;
+                    f9 = f3;
+                    f10 = f7;
+                }
+            }
+            f7 = f12;
+            float max2 = Math.max(f13, ol.S1(ol.O(0.66f), ol.O(1.5f), f7));
+            RectF rectF = ol.P;
+            rectF.set(M, ol.S1(f6 - max2, wt2.B(f4, max2, 2.0f, f6), f7), ol.O(1.66f) + M, ol.S1(f6, ig4.x(f4, max2, 2.0f, f6), f7));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f3;
+            f10 = f7;
+        }
+    }
+
+    public final void b(float f, float f2, float f3, float f4, long j, float f5, float f6, float f7, zxb zxbVar) {
+        ArrayList arrayList;
+        float f8 = f;
+        float f9 = f2;
+        float f10 = f3;
+        if (zxbVar == null) {
+            rewind();
+            return;
+        }
+        int i = zxbVar.b;
+        tm tmVar = zxbVar.a;
+        float e = tmVar.e(false, zxbVar.c);
+        if (0 == j && Math.abs(this.e - f5) <= 1.0f && Math.abs(this.f - f6) <= 0.01f && Math.abs(this.g - f4) <= 0.1f && Math.abs(this.h - f7) <= 1.0f && Math.abs(this.i - f8) <= 1.0f && Math.abs(this.j - f9) <= 1.0f && Math.abs(this.k - f10) <= 1.0f && (arrayList = this.c) != null && arrayList.size() == 1) {
+            ArrayList arrayList2 = this.d;
+            if (Math.abs(((arrayList2 == null || arrayList2.isEmpty()) ? 0.0f : ((Float) this.d.get(0)).floatValue()) - e) <= 0.01f) {
+                return;
+            }
+        }
+        ArrayList arrayList3 = this.c;
+        if (arrayList3 == null) {
+            this.c = new ArrayList();
+        } else {
+            arrayList3.clear();
+        }
+        this.c.add(Integer.valueOf(i));
+        ArrayList arrayList4 = this.d;
+        if (arrayList4 == null) {
+            this.d = new ArrayList();
+        } else {
+            arrayList4.clear();
+        }
+        this.d.add(Float.valueOf(e));
+        this.i = f8;
+        this.j = f9;
+        this.k = f10;
+        this.g = f4;
+        this.f = f6;
+        this.e = f5;
+        this.h = f7;
+        float e2 = tmVar.e(false, zxbVar.c);
+        rewind();
+        float round = Math.round(ol.O(3.3333f));
+        int max = Math.max(0, (int) (((f9 - this.a) - f8) / round));
+        int min = Math.min(i - 1, (int) Math.ceil(((r13 + f10) - f8) / round));
+        while (max <= min) {
+            float f11 = max;
+            float M = (f11 * round) + f8 + ol.M(2.0f);
+            float f12 = f6 <= 0.0f ? 0.0f : (zxbVar.d[max] / f6) * f5 * 0.6f;
+            if (f11 < e2 && max + 1 > e2) {
+                f12 *= e2 - f11;
+            } else if (f11 > e2) {
+                f12 = 0.0f;
+            }
+            if (M < f9 || M > f10) {
+                f12 *= f4;
+                if (f12 <= 0.0f) {
+                    max++;
+                    f8 = f;
+                    f9 = f2;
+                    f10 = f3;
+                }
+            }
+            float max2 = Math.max(f12, ol.S1(ol.O(0.66f), ol.O(1.5f), f4));
+            RectF rectF = ol.P;
+            rectF.set(M, ol.S1(f7 - max2, wt2.B(f5, max2, 2.0f, f7), f4), ol.O(1.66f) + M, ol.S1(f7, ig4.x(f5, max2, 2.0f, f7), f4));
+            addRoundRect(rectF, this.b, Path.Direction.CW);
+            max++;
+            f8 = f;
+            f9 = f2;
+            f10 = f3;
+        }
     }
 }

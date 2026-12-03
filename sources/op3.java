@@ -4,9 +4,9 @@ import android.os.SystemClock;
 import java.io.File;
 import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class op3 implements as7 {
+public final class op3 implements zr7 {
     public final /* synthetic */ String a;
     public final /* synthetic */ long[] b;
     public final /* synthetic */ pp3 c;
@@ -23,7 +23,7 @@ public final class op3 implements as7 {
         this.f = countDownLatch;
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         File file;
         if (objArr.length != 0) {
@@ -31,11 +31,11 @@ public final class op3 implements as7 {
             String str = this.a;
             if (str.equals(obj)) {
                 this.b[0] = SystemClock.elapsedRealtime();
-                if (i == es7.X1) {
+                if (i == ds7.X1) {
                     this.c.a(((Long) objArr[1]).longValue(), ((Long) objArr[2]).longValue());
                     return;
                 }
-                if (i == es7.Y1) {
+                if (i == ds7.Y1) {
                     if (objArr.length > 1) {
                         Object obj2 = objArr[1];
                         if (obj2 instanceof File) {
@@ -46,14 +46,14 @@ public final class op3 implements as7 {
                     file = this.e;
                     this.d[0] = file;
                 } else {
-                    if (i != es7.Z1) {
+                    if (i != ds7.Z1) {
                         return;
                     }
-                    StringBuilder p = op8.p("Dictation: speech models: ", str, " download failed (");
+                    StringBuilder p = np8.p("Dictation: speech models: ", str, " download failed (");
                     p.append(objArr.length > 1 ? objArr[1] : "");
                     p.append(")");
-                    ve4.b(p.toString());
-                    zg7.e1().edit().remove("speech_models_checked").apply();
+                    ue4.b(p.toString());
+                    yg7.e1().edit().remove("speech_models_checked").apply();
                 }
                 this.f.countDown();
             }

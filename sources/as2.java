@@ -7,9 +7,9 @@ import android.view.inputmethod.InputMethodManager;
 import android.window.OnBackInvokedDispatcher;
 import java.lang.reflect.Field;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class as2 implements c76 {
+public final class as2 implements b76 {
     public static byte c = 0;
     public static Field d;
     public static Field e;
@@ -22,11 +22,11 @@ public final class as2 implements c76 {
         this.b = fs2Var;
     }
 
-    @Override // c76
-    public final void b(f76 f76Var, v66 v66Var) {
+    @Override // b76
+    public final void b(e76 e76Var, u66 u66Var) {
         switch (this.a) {
             case 0:
-                if (v66Var == v66.ON_STOP) {
+                if (u66Var == u66.ON_STOP) {
                     Window window = this.b.getWindow();
                     View peekDecorView = window != null ? window.peekDecorView() : null;
                     if (peekDecorView != null) {
@@ -37,7 +37,7 @@ public final class as2 implements c76 {
                 }
                 return;
             case 1:
-                if (v66Var == v66.ON_DESTROY) {
+                if (u66Var == u66.ON_DESTROY) {
                     this.b.b.c = null;
                     if (!this.b.isChangingConfigurations()) {
                         this.b.f().a();
@@ -57,24 +57,24 @@ public final class as2 implements c76 {
                         fs2Var2.f = cs2Var.a;
                     }
                     if (fs2Var2.f == null) {
-                        fs2Var2.f = new tnc();
+                        fs2Var2.f = new snc();
                     }
                 }
                 fs2Var2.d.b(this);
                 return;
             case 3:
-                if (v66Var != v66.ON_CREATE || Build.VERSION.SDK_INT < 33) {
+                if (u66Var != u66.ON_CREATE || Build.VERSION.SDK_INT < 33) {
                     return;
                 }
-                tw7 tw7Var = this.b.n;
-                OnBackInvokedDispatcher a = bs2.a((fs2) f76Var);
-                tw7Var.getClass();
+                sw7 sw7Var = this.b.n;
+                OnBackInvokedDispatcher a = bs2.a((fs2) e76Var);
+                sw7Var.getClass();
                 a.getClass();
-                tw7Var.e = a;
-                tw7Var.b(tw7Var.g);
+                sw7Var.e = a;
+                sw7Var.b(sw7Var.g);
                 return;
             default:
-                if (v66Var == v66.ON_DESTROY) {
+                if (u66Var == u66.ON_DESTROY) {
                     if (c == 0) {
                         try {
                             c = (byte) 2;

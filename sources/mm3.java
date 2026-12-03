@@ -8,7 +8,7 @@ import android.widget.TextView;
 import android.widget.ViewSwitcher;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class mm3 implements ViewSwitcher.ViewFactory {
     public final /* synthetic */ byte a;
@@ -27,7 +27,7 @@ public final /* synthetic */ class mm3 implements ViewSwitcher.ViewFactory {
         switch (b) {
             case 0:
                 TextView textView = new TextView((Context) obj);
-                vub.X(textView, xtb.g9, null);
+                uub.X(textView, wtb.g9, null);
                 textView.setTextSize(1, 14.0f);
                 textView.setGravity(17);
                 textView.setLineSpacing(ol.M(2.0f), 1.0f);
@@ -36,16 +36,16 @@ public final /* synthetic */ class mm3 implements ViewSwitcher.ViewFactory {
                 TextView textView2 = new TextView((Context) obj);
                 textView2.setPadding(ol.M(16.0f), ol.M(12.0f), ol.M(16.0f), ol.M(12.0f));
                 textView2.setTextSize(1, 16.0f);
-                vub.X(textView2, xtb.G6, null);
-                vub.D(textView2, xtb.H6, null);
+                uub.X(textView2, wtb.G6, null);
+                uub.D(textView2, wtb.H6, null);
                 textView2.setMaxLines(1);
                 textView2.setSingleLine(true);
                 textView2.setEllipsize(TextUtils.TruncateAt.END);
-                textView2.setGravity((pf6.a0 ? 5 : 3) | 1);
+                textView2.setGravity((of6.a0 ? 5 : 3) | 1);
                 return textView2;
             case 2:
                 TextView textView3 = new TextView((Context) obj);
-                vub.X(textView3, xtb.D6, null);
+                uub.X(textView3, wtb.D6, null);
                 textView3.setGravity(1);
                 textView3.setLineSpacing(ol.M(2.0f), 1.0f);
                 textView3.setTextSize(1, 15.0f);
@@ -53,7 +53,7 @@ public final /* synthetic */ class mm3 implements ViewSwitcher.ViewFactory {
             default:
                 PhotoViewer photoViewer = (PhotoViewer) obj;
                 Drawable[] drawableArr = PhotoViewer.e9;
-                return new yh8(photoViewer.F, photoViewer.U1, photoViewer.R, new hf8(photoViewer, (byte) 0), new kl6(photoViewer, b2));
+                return new xh8(photoViewer.F, photoViewer.U1, photoViewer.R, new gf8(photoViewer, (byte) 0), new jl6(photoViewer, b2));
         }
     }
 }

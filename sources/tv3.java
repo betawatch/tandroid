@@ -8,7 +8,7 @@ import android.view.View;
 import java.lang.reflect.Field;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class tv3 extends ActionMode.Callback2 {
     public final /* synthetic */ byte a;
@@ -92,26 +92,26 @@ public final class tv3 extends ActionMode.Callback2 {
                     break;
                 }
             default:
-                lsb lsbVar = (lsb) this.c;
-                if (lsbVar.w()) {
-                    lsbVar.N();
-                    int[] k = lsbVar.k();
+                ksb ksbVar = (ksb) this.c;
+                if (ksbVar.w()) {
+                    ksbVar.N();
+                    int[] k = ksbVar.k();
                     int i2 = 1;
-                    if (lsbVar.W != null) {
-                        int i3 = -lsbVar.l();
-                        int[] A = lsbVar.A(lsbVar.u);
-                        i = A[0] + lsbVar.a;
-                        int M = ((i3 / 2) + ((A[1] + lsbVar.b) + k[1])) - ol.M(4.0f);
+                    if (ksbVar.W != null) {
+                        int i3 = -ksbVar.l();
+                        int[] A = ksbVar.A(ksbVar.u);
+                        i = A[0] + ksbVar.a;
+                        int M = ((i3 / 2) + ((A[1] + ksbVar.b) + k[1])) - ol.M(4.0f);
                         if (M >= 1) {
                             i2 = M;
                         }
                     } else {
                         i = 0;
                     }
-                    int width = lsbVar.F.getWidth();
-                    lsbVar.M();
-                    if (lsbVar.W != null) {
-                        width = lsbVar.A(lsbVar.v)[0] + lsbVar.a;
+                    int width = ksbVar.F.getWidth();
+                    ksbVar.M();
+                    if (ksbVar.W != null) {
+                        width = ksbVar.A(ksbVar.v)[0] + ksbVar.a;
                     }
                     rect.set(Math.min(i, width), i2, Math.max(i, width), i2 + 1);
                     break;

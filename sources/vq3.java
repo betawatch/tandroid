@@ -7,7 +7,7 @@ import android.os.Process;
 import android.os.SystemClock;
 import java.util.concurrent.CountDownLatch;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class vq3 extends Thread {
     private static final int THREAD_PRIORITY_DEFAULT = -1000;
@@ -34,7 +34,7 @@ public class vq3 extends Thread {
             this.syncLatch.await();
             this.handler.removeCallbacks(runnable);
         } catch (Exception e) {
-            ve4.g(e, false);
+            ue4.g(e, false);
         }
     }
 
@@ -45,7 +45,7 @@ public class vq3 extends Thread {
                 this.handler.removeCallbacks(runnable);
             }
         } catch (Exception e) {
-            ve4.g(e, false);
+            ue4.g(e, false);
         }
     }
 
@@ -54,7 +54,7 @@ public class vq3 extends Thread {
             this.syncLatch.await();
             this.handler.removeCallbacksAndMessages(null);
         } catch (Exception e) {
-            ve4.g(e, false);
+            ue4.g(e, false);
         }
     }
 
@@ -74,7 +74,7 @@ public class vq3 extends Thread {
         try {
             this.syncLatch.await();
         } catch (Exception e) {
-            ve4.g(e, false);
+            ue4.g(e, false);
         }
         Handler handler = this.handler;
         return j <= 0 ? handler.post(runnable) : handler.postDelayed(runnable, j);
@@ -84,7 +84,7 @@ public class vq3 extends Thread {
         try {
             this.syncLatch.await();
         } catch (Exception e) {
-            ve4.g(e, false);
+            ue4.g(e, false);
         }
         return this.handler.postAtFrontOfQueue(runnable);
     }

@@ -1,63 +1,27 @@
 // default package
 
-import android.os.ParcelFileDescriptor;
-import androidx.datastore.core.NativeSharedCounter;
-import java.io.File;
-import java.io.IOException;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zm7 extends x26 implements ku4 {
-    public final /* synthetic */ byte b;
-    public final /* synthetic */ cn7 c;
+public final class zm7 extends xy2 {
+    public Object a;
+    public Object b;
+    public Object c;
+    public /* synthetic */ Object d;
+    public final /* synthetic */ bn7 e;
+    public int f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ zm7(cn7 cn7Var, byte b) {
-        super(0);
-        this.b = b;
-        this.c = cn7Var;
+    public zm7(bn7 bn7Var, wy2 wy2Var) {
+        super(wy2Var);
+        this.e = bn7Var;
     }
 
-    @Override // ku4
-    public final Object invoke() {
-        ParcelFileDescriptor parcelFileDescriptor;
-        byte b = this.b;
-        cn7 cn7Var = this.c;
-        switch (b) {
-            case 0:
-                System.loadLibrary("datastore_shared_counter");
-                File file = new File(cn7Var.b.getAbsolutePath() + cn7Var.e);
-                cn7.f(file);
-                try {
-                    parcelFileDescriptor = ParcelFileDescriptor.open(file, 939524096);
-                    try {
-                        int fd = parcelFileDescriptor.getFd();
-                        NativeSharedCounter nativeSharedCounter = nka.b;
-                        if (nativeSharedCounter.nativeTruncateFile(fd) != 0) {
-                            throw new IOException("Failed to truncate counter file");
-                        }
-                        long nativeCreateSharedCounter = nativeSharedCounter.nativeCreateSharedCounter(fd);
-                        if (nativeCreateSharedCounter < 0) {
-                            throw new IOException("Failed to mmap counter file");
-                        }
-                        nka nkaVar = new nka(nativeCreateSharedCounter);
-                        parcelFileDescriptor.close();
-                        return nkaVar;
-                    } catch (Throwable th) {
-                        th = th;
-                        if (parcelFileDescriptor != null) {
-                            parcelFileDescriptor.close();
-                        }
-                        throw th;
-                    }
-                } catch (Throwable th2) {
-                    th = th2;
-                    parcelFileDescriptor = null;
-                }
-            default:
-                File file2 = new File(cn7Var.b.getAbsolutePath() + cn7Var.d);
-                cn7.f(file2);
-                return file2;
-        }
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        this.d = obj;
+        this.f |= TLObject.FLAG_31;
+        return this.e.c(null, this);
     }
 }

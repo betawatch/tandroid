@@ -1,138 +1,321 @@
 // default package
 
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
-import android.graphics.Matrix;
-import android.graphics.Shader;
-import android.os.SystemClock;
+import android.graphics.Paint;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.os.Build;
+import android.view.MotionEvent;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.TextView;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLObject;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.BubbleActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class gp6 extends TextView {
-    public final Matrix a;
-    public LinearGradient b;
-    public int c;
-    public boolean d;
-    public boolean e;
-    public float f;
-    public long h;
-    public final qc6 n;
-    public boolean r;
-    public int s;
+public abstract class gp6 extends FrameLayout {
+    public boolean E;
+    public float F;
+    public float G;
+    public boolean H;
+    public float I;
+    public final ArrayList J;
+    public final Rect K;
+    public final int a;
+    public final afc b;
+    public final vq3 c;
+    public final cs6 d;
+    public final yf9 e;
+    public final Bitmap f;
+    public final int h;
+    public final boolean n;
+    public final FrameLayout r;
+    public final TextView s;
+    public final TextView w;
+    public final e28 x;
+    public fsa y;
 
-    public gp6(Context context) {
+    public gp6(Context context, int i, Bitmap bitmap, Bitmap bitmap2, int i2, cs6 cs6Var) {
         super(context);
-        this.a = new Matrix();
-        this.n = new qc6(this, (byte) 16);
+        ih8 ih8Var = (ih8) this;
+        fj4 fj4Var = new fj4(ih8Var, (byte) 14);
+        this.J = new ArrayList();
+        this.K = new Rect();
+        this.a = i;
+        this.n = context instanceof BubbleActivity;
+        afc afcVar = new afc();
+        this.b = afcVar;
+        afcVar.a = new qaf((byte) 21);
+        vq3 vq3Var = new vq3("MaskPaint", true);
+        this.c = vq3Var;
+        this.d = cs6Var;
+        this.f = bitmap;
+        this.h = i2;
+        l28 l28Var = new l28(getPaintingSize(), bitmap2, i2, null);
+        l28Var.G = true;
+        yf9 yf9Var = new yf9(context, l28Var, bitmap, null, null);
+        this.e = yf9Var;
+        yf9Var.setAlpha(0.0f);
+        yf9Var.setDelegate(new zo3(ih8Var, (byte) 16));
+        yf9Var.setUndoStore(afcVar);
+        yf9Var.setQueue(vq3Var);
+        yf9Var.setVisibility(4);
+        yf9Var.setBrush(new r11());
+        yf9Var.setBrushSize(fj4Var.get());
+        yf9Var.setColor(-65536);
+        addView(yf9Var, sye.e(-1, -1, 51));
+        e28 e28Var = new e28(context);
+        this.x = e28Var;
+        e28Var.b(0.05f, 1.0f);
+        e28Var.setBrushWeight(fj4Var.get());
+        e28Var.setRenderView(yf9Var);
+        e28Var.setValueOverride(fj4Var);
+        e28Var.setTranslationX(-ol.M(18.0f));
+        e28Var.setAlpha(0.0f);
+        addView(e28Var, sye.c(-1.0f, -1));
+        FrameLayout frameLayout = new FrameLayout(context);
+        this.r = frameLayout;
+        frameLayout.setAlpha(0.0f);
+        frameLayout.setVisibility(8);
+        addView(frameLayout, sye.e(-1, 44, 80));
+        TextView textView = new TextView(context);
+        this.s = textView;
+        textView.setTextSize(1, 15.0f);
+        textView.setTypeface(ol.o());
+        textView.setBackground(wtb.f0(wtb.p1(0.15f, -1), 3, -1));
+        textView.setPadding(ol.M(28.0f), 0, ol.M(28.0f), 0);
+        textView.setText(of6.M0(2131752562, null).toUpperCase());
+        textView.setTextColor(-1);
+        textView.setGravity(17);
+        TextView l = np8.l(frameLayout, textView, sye.d(-2, 44.0f, 3, -8.0f, 0.0f, 0.0f, 0.0f), context);
+        this.w = l;
+        wt2.t(l, 1, 15.0f);
+        int i3 = wtb.qg;
+        eg0 f0 = wtb.f0(wtb.p1(0.15f, wtb.w0(null, i3, false)), 3, -1);
+        qub K = uub.K(0.15f, i3);
+        l.setBackground(f0);
+        uub.j(l, f0, null, K, null);
+        l.setPadding(ol.M(28.0f), 0, ol.M(28.0f), 0);
+        l.setText(of6.M0(2131745661, null).toUpperCase());
+        uub.X(l, i3, null);
+        l.setGravity(17);
+        frameLayout.addView(l, sye.d(-2, 44.0f, 5, 0.0f, 0.0f, -8.0f, 0.0f));
     }
 
-    public final void a() {
-        float min = Math.min(ol.M(10.0f) / this.c, 0.49f);
-        int currentTextColor = getCurrentTextColor();
-        int i = 1048575 & currentTextColor;
-        this.b = new LinearGradient(0.0f, 0.0f, this.c, 0.0f, new int[]{i, currentTextColor, currentTextColor, i}, new float[]{0.0f, min, 1.0f - min, 1.0f}, Shader.TileMode.CLAMP);
-        if (this.d) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
+    private fsa getPaintingSize() {
+        fsa fsaVar = this.y;
+        if (fsaVar != null) {
+            return fsaVar;
         }
-        this.b.setLocalMatrix(this.a);
+        Bitmap bitmap = this.f;
+        fsa fsaVar2 = new fsa(bitmap.getWidth(), bitmap.getHeight());
+        fsaVar2.a = 1280.0f;
+        float floor = (float) Math.floor((1280.0f * r0) / r1);
+        fsaVar2.b = floor;
+        if (floor > 1280.0f) {
+            fsaVar2.b = 1280.0f;
+            fsaVar2.a = (float) Math.floor((1280.0f * r1) / r0);
+        }
+        this.y = fsaVar2;
+        return fsaVar2;
+    }
+
+    public final void a(MotionEvent motionEvent) {
+        float x = motionEvent.getX();
+        yf9 yf9Var = this.e;
+        float translationX = ((x - yf9Var.getTranslationX()) - (getMeasuredWidth() / 2.0f)) / yf9Var.getScaleX();
+        float y = ((motionEvent.getY() - yf9Var.getTranslationY()) - (getMeasuredHeight() / 2.0f)) / yf9Var.getScaleY();
+        double d = translationX;
+        double radians = (float) Math.toRadians(-yf9Var.getRotation());
+        double d2 = y;
+        float measuredWidth = (yf9Var.getMeasuredWidth() / 2.0f) + ((float) ((Math.cos(radians) * d) - (Math.sin(radians) * d2)));
+        float measuredHeight = (yf9Var.getMeasuredHeight() / 2.0f) + ((float) np8.d(radians, d2, Math.sin(radians) * d));
+        MotionEvent obtain = MotionEvent.obtain(motionEvent);
+        obtain.setLocation(measuredWidth, measuredHeight);
+        yf9Var.e(obtain);
+        obtain.recycle();
+    }
+
+    public final void b(float f, float f2, float f3, float f4, float f5, float f6) {
+        float f7;
+        float f8;
+        this.F = f2;
+        float f9 = 0.0f + f3;
+        this.G = f9;
+        yf9 yf9Var = this.e;
+        cs6 cs6Var = this.d;
+        if (cs6Var != null) {
+            float f10 = cs6Var.c * 1.0f;
+            int measuredWidth = yf9Var.getMeasuredWidth();
+            int measuredHeight = yf9Var.getMeasuredHeight();
+            if (measuredWidth == 0 || measuredHeight == 0) {
+                return;
+            }
+            int i = cs6Var.k;
+            if (i == 90 || i == 270) {
+                measuredHeight = measuredWidth;
+                measuredWidth = measuredHeight;
+            }
+            float max = Math.max(f5 / ((int) (cs6Var.e * r5)), f6 / ((int) (cs6Var.f * r6)));
+            f7 = f10 * max;
+            float C = ttb.C(cs6Var.a, measuredWidth, f, max);
+            float f11 = cs6Var.c;
+            f2 += C * f11;
+            f9 += cs6Var.b * measuredHeight * f * max * f11;
+            f8 = cs6Var.d + i + f4;
+        } else {
+            f7 = this.I * 1.0f;
+            f8 = f4;
+        }
+        float f12 = f * f7;
+        float f13 = Float.isNaN(f12) ? 1.0f : f12;
+        yf9Var.setScaleX(f13);
+        yf9Var.setScaleY(f13);
+        yf9Var.setTranslationX(f2);
+        yf9Var.setTranslationY(f9);
+        yf9Var.setRotation(f8);
+        yf9Var.invalidate();
         invalidate();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onDraw(Canvas canvas) {
-        boolean z;
-        int measuredWidth = getMeasuredWidth();
-        int M = ol.M(40.0f);
-        float f = this.f;
-        float f2 = measuredWidth;
-        float a = f < f2 ? zze.a(f / ol.M(10.0f), 0.0f, 1.0f) : 0.0f;
-        Matrix matrix = this.a;
-        matrix.reset();
-        float M2 = ol.M(10.0f);
-        float f3 = this.c;
-        matrix.postScale(jg4.A(1.0f, a, M2 / f3, 1.0f), 1.0f, f3, 0.0f);
-        matrix.postScale(1.0f - (this.s / this.c), 1.0f, 0.0f, 0.0f);
-        matrix.postTranslate(this.f, 0.0f);
-        this.b.setLocalMatrix(matrix);
-        canvas.save();
-        canvas.translate(-this.f, 0.0f);
-        super.onDraw(canvas);
-        canvas.restore();
-        if (measuredWidth > 0) {
-            float f4 = this.f;
-            if (f4 > 0.0f && f4 + getWidth() > f2 && this.d && this.e) {
-                float f5 = -this.f;
-                float f6 = M;
-                matrix.postTranslate(f5 - ((f5 + f2) + f6), 0.0f);
-                this.b.setLocalMatrix(matrix);
-                canvas.save();
-                canvas.translate((-this.f) + f2 + f6, 0.0f);
-                super.onDraw(canvas);
-                canvas.restore();
+    @Override // android.view.ViewGroup
+    public final boolean drawChild(Canvas canvas, View view, long j) {
+        cs6 cs6Var;
+        if (view == this.e && (cs6Var = this.d) != null) {
+            canvas.save();
+            r1 = this.n ? 0 : ol.m;
+            int currentActionBarHeight = a.getCurrentActionBarHeight() + r1;
+            int measuredWidth = view.getMeasuredWidth();
+            int measuredHeight = view.getMeasuredHeight();
+            int i = cs6Var.k;
+            if (i == 90 || i == 270) {
+                measuredHeight = measuredWidth;
+                measuredWidth = measuredHeight;
             }
+            int scaleX = (int) ((view.getScaleX() * (measuredWidth * cs6Var.e)) / cs6Var.c);
+            int scaleY = (int) ((view.getScaleY() * (measuredHeight * cs6Var.f)) / cs6Var.c);
+            float ceil = ((float) Math.ceil((getMeasuredWidth() - scaleX) / 2.0f)) + this.F;
+            float additionalBottom = (((getAdditionalBottom() + ((getMeasuredHeight() - currentActionBarHeight) - ol.M(48.0f))) - scaleY) / 2.0f) + ol.M(8.0f) + r1 + this.G;
+            canvas.clipRect(Math.max(0.0f, ceil), Math.max(0.0f, additionalBottom), Math.min(ceil + scaleX, getMeasuredWidth()), Math.min(getMeasuredHeight(), additionalBottom + scaleY));
+            r1 = 1;
         }
-        boolean z2 = ((double) this.f) < 1.0E-4d;
-        long uptimeMillis = SystemClock.uptimeMillis();
-        long j = this.h;
-        long min = (j == 0 || z2) ? 16L : Math.min(uptimeMillis - j, 120L);
-        this.h = uptimeMillis;
-        boolean z3 = this.d;
-        qc6 qc6Var = this.n;
-        if ((z3 && this.e) || !z2) {
-            float B = z00.B(min, 1000.0f, ol.M(60.0f), this.f);
-            this.f = B;
-            if (B > measuredWidth + M) {
-                ol.r(qc6Var);
-                this.r = false;
-                this.e = false;
-                this.f = 0.0f;
-            }
-            invalidate();
+        boolean drawChild = super.drawChild(canvas, view, j);
+        if (r1 != 0) {
+            canvas.restore();
         }
-        if (!this.d || this.e || (z = this.r) || z) {
+        return drawChild;
+    }
+
+    public int getAdditionalBottom() {
+        return 0;
+    }
+
+    public int getAdditionalTop() {
+        return 0;
+    }
+
+    public Bitmap getBitmap() {
+        Bitmap c = this.e.c(false, false);
+        int i = this.h;
+        if (i == 0) {
+            return c;
+        }
+        int width = c.getWidth();
+        int height = c.getHeight();
+        if ((i / 90) % 2 != 0) {
+            width = c.getHeight();
+            height = c.getWidth();
+        }
+        Bitmap createBitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(createBitmap);
+        canvas.translate(width / 2.0f, height / 2.0f);
+        canvas.rotate(-i);
+        RectF rectF = ol.P;
+        rectF.set((-c.getWidth()) / 2.0f, (-c.getHeight()) / 2.0f, c.getWidth() / 2.0f, c.getHeight() / 2.0f);
+        canvas.drawBitmap(c, (Rect) null, rectF, new Paint(3));
+        c.recycle();
+        return createBitmap;
+    }
+
+    public yf9 getRenderView() {
+        return this.e;
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
+        super.onLayout(z, i, i2, i3, i4);
+        int i5 = i3 - i;
+        int i6 = i4 - i2;
+        if (!this.n) {
+            Typeface typeface = ol.a;
+        }
+        yf9 yf9Var = this.e;
+        int ceil = (int) Math.ceil((i5 - yf9Var.getMeasuredWidth()) / 2.0f);
+        int measuredHeight = (i6 - yf9Var.getMeasuredHeight()) / 2;
+        yf9Var.layout(ceil, measuredHeight, yf9Var.getMeasuredWidth() + ceil, yf9Var.getMeasuredHeight() + measuredHeight);
+        FrameLayout frameLayout = this.r;
+        frameLayout.layout(0, i6 - frameLayout.getMeasuredHeight(), frameLayout.getMeasuredWidth(), i6);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        float f;
+        float f2;
+        this.H = true;
+        int size = View.MeasureSpec.getSize(i);
+        int size2 = View.MeasureSpec.getSize(i2);
+        setMeasuredDimension(size, size2);
+        int i3 = ol.q.y;
+        Bitmap bitmap = this.f;
+        if (bitmap != null) {
+            f2 = bitmap.getWidth();
+            f = bitmap.getHeight();
+        } else {
+            f = size2;
+            f2 = size;
+        }
+        float f3 = size;
+        float floor = (float) Math.floor((f3 * f) / f2);
+        float f4 = i3;
+        if (floor > f4) {
+            f3 = (float) Math.floor((f2 * f4) / f);
+            floor = f4;
+        }
+        this.e.measure(View.MeasureSpec.makeMeasureSpec((int) f3, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec((int) floor, TLObject.FLAG_30));
+        this.I = 1.0f;
+        measureChild(this.x, i, i2);
+        measureChild(this.r, i, i2);
+        this.H = false;
+        if (Build.VERSION.SDK_INT >= 29) {
+            ArrayList arrayList = this.J;
+            arrayList.clear();
+            Rect rect = this.K;
+            arrayList.add(rect);
+            int measuredHeight = (int) (getMeasuredHeight() * 0.3f);
+            rect.set(0, (getMeasuredHeight() - measuredHeight) / 2, ol.M(20.0f), (getMeasuredHeight() + measuredHeight) / 2);
+            setSystemGestureExclusionRects(arrayList);
+        }
+    }
+
+    @Override // android.view.View, android.view.ViewParent
+    public final void requestLayout() {
+        if (this.H) {
             return;
         }
-        this.r = true;
-        ol.e3(qc6Var, 1500L);
+        super.requestLayout();
     }
 
-    @Override // android.widget.TextView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(0, i2);
-        this.c = View.MeasureSpec.getSize(i);
-        this.d = getMeasuredWidth() > this.c - this.s;
-        a();
-    }
-
-    public void setCustomPaddingRight(int i) {
-        this.s = i;
-        boolean z = getMeasuredWidth() > this.c - this.s;
-        this.d = z;
-        if (z) {
-            getPaint().setShader(this.b);
-        } else {
-            getPaint().setShader(null);
+    public void setEraser(boolean z) {
+        if (this.E == z) {
+            return;
         }
-        invalidate();
-    }
-
-    @Override // android.widget.TextView
-    public final void setText(CharSequence charSequence, TextView.BufferType bufferType) {
-        super.setText(charSequence, bufferType);
-        ol.r(this.n);
-        this.r = false;
-        this.e = false;
-        this.f = 0.0f;
-    }
-
-    @Override // android.widget.TextView
-    public void setTextColor(int i) {
-        super.setTextColor(i);
-        a();
+        this.E = z;
+        this.e.setBrush(z ? new p11() : new r11());
     }
 }

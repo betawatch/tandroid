@@ -1,61 +1,29 @@
 // default package
 
-import android.content.Context;
-import android.media.session.MediaSession;
-import android.os.Bundle;
-import android.os.RemoteCallbackList;
-import java.util.ArrayList;
+import android.media.session.MediaSessionManager;
+import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class d17 {
-    public final MediaSession a;
-    public final c17 b;
-    public final m17 c;
-    public final Bundle e;
-    public yk8 g;
-    public ArrayList h;
-    public mx6 i;
-    public byte j;
-    public int k;
-    public a17 l;
-    public o27 m;
-    public final Object d = new Object();
-    public final RemoteCallbackList f = new RemoteCallbackList();
-
-    public d17(Context context, String str, Bundle bundle) {
-        MediaSession a = a(context, str, bundle);
-        this.a = a;
-        c17 c17Var = new c17(this);
-        this.b = c17Var;
-        this.c = new m17(a.getSessionToken(), c17Var);
-        this.e = bundle;
-        a.setFlags(3);
-    }
-
-    public MediaSession a(Context context, String str, Bundle bundle) {
-        return new MediaSession(context, str);
-    }
-
-    public final a17 b() {
-        a17 a17Var;
-        synchronized (this.d) {
-            a17Var = this.l;
+public class d17 extends c17 {
+    @Override // c17
+    public final n27 c() {
+        MediaSessionManager.RemoteUserInfo currentControllerInfo = this.a.getCurrentControllerInfo();
+        n27 n27Var = new n27();
+        String packageName = currentControllerInfo.getPackageName();
+        if (packageName == null) {
+            g7d.j("package shouldn't be null");
+            return null;
         }
-        return a17Var;
+        if (TextUtils.isEmpty(packageName)) {
+            nf6.i("packageName should be nonempty");
+            return null;
+        }
+        n27Var.a = new p27(currentControllerInfo.getPackageName(), currentControllerInfo.getPid(), currentControllerInfo.getUid());
+        return n27Var;
     }
 
-    public o27 c() {
-        o27 o27Var;
-        synchronized (this.d) {
-            o27Var = this.m;
-        }
-        return o27Var;
-    }
-
-    public void d(o27 o27Var) {
-        synchronized (this.d) {
-            this.m = o27Var;
-        }
+    @Override // c17
+    public final void d(n27 n27Var) {
     }
 }

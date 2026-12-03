@@ -1,127 +1,143 @@
 // default package
 
-import java.util.Arrays;
+import android.content.Context;
+import android.opengl.GLES20;
+import android.opengl.GLES30;
+import android.util.AtomicFile;
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class lpe extends are {
-    public final yle a;
-
-    public lpe(yle yleVar) {
-        this.a = yleVar;
-    }
-
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        are areVar = (are) obj;
-        int zza = areVar.zza();
-        int c = are.c((byte) 64);
-        if (c != zza) {
-            return c - areVar.zza();
-        }
-        yle yleVar = ((lpe) areVar).a;
-        yle yleVar2 = this.a;
-        byte[] bArr = yleVar2.b;
-        int length = bArr.length;
-        byte[] bArr2 = yleVar.b;
-        if (length != bArr2.length) {
-            return bArr.length - bArr2.length;
-        }
-        return zje.a.compare(yleVar2.p(), yleVar.p());
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null || lpe.class != obj.getClass()) {
-            return false;
-        }
-        return this.a.equals(((lpe) obj).a);
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Integer.valueOf(are.c((byte) 64)), this.a});
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public final String toString() {
-        xhe xheVar;
+public abstract class lpe {
+    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(2:5|(9:7|8|(2:11|9)|12|13|(1:15)|16|17|(2:21|22)))|(4:(4:69|70|(1:72)|40)|31|32|(4:(1:35)|(1:37)|(1:39)|40)(2:42|43))|26|27|28|29|(1:(1:49))) */
+    /* JADX WARN: Code restructure failed: missing block: B:60:0x0122, code lost:
+    
+        r0 = e;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:61:0x0123, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:62:0x011f, code lost:
+    
+        r0 = th;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:63:0x0120, code lost:
+    
+        r1 = 0;
+     */
+    /* JADX WARN: Removed duplicated region for block: B:53:0x0134  */
+    /* JADX WARN: Removed duplicated region for block: B:55:0x0139  */
+    /* JADX WARN: Removed duplicated region for block: B:57:? A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static int a(Context context, String str, String str2) {
+        Throwable th;
         int i;
-        boolean z;
-        die dieVar = uie.d;
-        uie uieVar = dieVar.c;
-        if (uieVar == null) {
-            xhe xheVar2 = dieVar.a;
-            char[] cArr = xheVar2.b;
-            int i2 = 0;
-            while (true) {
-                if (i2 >= cArr.length) {
-                    xheVar = xheVar2;
-                    break;
+        RuntimeException runtimeException;
+        Throwable th2;
+        int a;
+        int glCreateProgram = GLES20.glCreateProgram();
+        String glGetString = GLES20.glGetString(7938);
+        int i2 = 0;
+        AtomicFile atomicFile = null;
+        if (glGetString != null && glGetString.startsWith("OpenGL ES 3.")) {
+            int[] iArr = new int[1];
+            GLES20.glGetIntegerv(34814, iArr, 0);
+            if (iArr[0] != 0) {
+                try {
+                    MessageDigest messageDigest = MessageDigest.getInstance("SHA-256");
+                    String[] strArr = {"gl-program-v1", "diamond", str, str2, "position", "normal", GLES20.glGetString(7936), GLES20.glGetString(7937), GLES20.glGetString(7938), GLES20.glGetString(35724)};
+                    for (int i3 = 0; i3 < 10; i3++) {
+                        messageDigest.update(strArr[i3].getBytes(StandardCharsets.UTF_8));
+                        messageDigest.update((byte) 0);
+                    }
+                    StringBuilder sb = new StringBuilder();
+                    for (byte b : messageDigest.digest()) {
+                        sb.append(Character.forDigit((b >> 4) & 15, 16));
+                        sb.append(Character.forDigit(b & 15, 16));
+                    }
+                    File file = new File(context.getCodeCacheDir(), "gl-programs");
+                    if (file.isDirectory() || file.mkdirs()) {
+                        atomicFile = new AtomicFile(new File(file, ((Object) sb) + ".bin"));
+                    }
+                } catch (Exception unused) {
                 }
-                char c = cArr[i2];
-                if (c < 'a' || c > 'z') {
-                    i2++;
-                } else {
-                    int i3 = 0;
-                    while (true) {
-                        if (i3 >= cArr.length) {
-                            z = false;
-                            break;
-                        }
-                        char c2 = cArr[i3];
-                        if (c2 >= 'A' && c2 <= 'Z') {
-                            z = true;
-                            break;
-                        }
-                        i3++;
+            }
+        }
+        try {
+            if (atomicFile != null) {
+                try {
+                    if (!hue.b(glCreateProgram, atomicFile)) {
+                        GLES30.glProgramParameteri(glCreateProgram, 33367, 1);
                     }
-                    if (z) {
-                        knb.g("Cannot call upperCase() on a mixed-case alphabet");
-                        return null;
-                    }
-                    char[] cArr2 = new char[cArr.length];
-                    for (int i4 = 0; i4 < cArr.length; i4++) {
-                        char c3 = cArr[i4];
-                        if (c3 >= 97 && c3 <= 122) {
-                            c3 ^= 32;
+                    return glCreateProgram;
+                } catch (RuntimeException e) {
+                    runtimeException = e;
+                    i = 0;
+                    try {
+                        GLES20.glDeleteProgram(glCreateProgram);
+                        throw runtimeException;
+                    } catch (Throwable th3) {
+                        th2 = th3;
+                        th = th2;
+                        if (i2 != 0) {
+                            GLES20.glDeleteShader(i2);
                         }
-                        cArr2[i4] = (char) c3;
-                    }
-                    xheVar = new xhe(xheVar2.a.concat(".upperCase()"), cArr2);
-                    byte[] bArr = xheVar.g;
-                    if (xheVar2.h && !xheVar.h) {
-                        byte[] copyOf = Arrays.copyOf(bArr, bArr.length);
-                        for (i = 65; i <= 90; i++) {
-                            int i5 = i | 32;
-                            byte b = bArr[i];
-                            byte b2 = bArr[i5];
-                            if (b == -1) {
-                                copyOf[i] = b2;
-                            } else {
-                                char c4 = (char) i;
-                                char c5 = (char) i5;
-                                if (b2 != -1) {
-                                    knb.g(acf.a("Can't ignoreCase() since '%s' and '%s' encode different values", Character.valueOf(c4), Character.valueOf(c5)));
-                                    return null;
-                                }
-                                copyOf[i5] = b;
-                            }
+                        if (i == 0) {
+                            throw th;
                         }
-                        xheVar = new xhe(xheVar.a.concat(".ignoreCase()"), xheVar.b, copyOf, true);
+                        GLES20.glDeleteShader(i);
+                        throw th;
+                    }
+                } catch (Throwable th4) {
+                    th = th4;
+                    i = 0;
+                    if (i2 != 0) {
+                    }
+                    if (i == 0) {
                     }
                 }
             }
-            uieVar = xheVar == xheVar2 ? dieVar : new die(xheVar);
-            dieVar.c = uieVar;
+            GLES20.glAttachShader(glCreateProgram, a);
+            GLES20.glAttachShader(glCreateProgram, i);
+            GLES20.glBindAttribLocation(glCreateProgram, 0, "position");
+            GLES20.glBindAttribLocation(glCreateProgram, 1, "normal");
+            GLES20.glLinkProgram(glCreateProgram);
+            int[] iArr2 = new int[1];
+            GLES20.glGetProgramiv(glCreateProgram, 35714, iArr2, 0);
+            if (iArr2[0] == 0) {
+                throw new IllegalStateException(GLES20.glGetProgramInfoLog(glCreateProgram));
+            }
+            if (atomicFile != null) {
+                hue.c(glCreateProgram, atomicFile);
+            }
+            if (a != 0) {
+                GLES20.glDeleteShader(a);
+            }
+            if (i != 0) {
+                GLES20.glDeleteShader(i);
+            }
+            return glCreateProgram;
+        } catch (RuntimeException e2) {
+            e = e2;
+            i2 = a;
+            runtimeException = e;
+            GLES20.glDeleteProgram(glCreateProgram);
+            throw runtimeException;
+        } catch (Throwable th5) {
+            th2 = th5;
+            i2 = a;
+            th = th2;
+            if (i2 != 0) {
+            }
+            if (i == 0) {
+            }
         }
-        byte[] p = this.a.p();
-        return jg4.y("h'", uieVar.c(p.length, p), "'");
-    }
-
-    @Override // are
-    public final int zza() {
-        return are.c((byte) 64);
+        a = hue.a(35633, str);
+        i = hue.a(35632, str2);
     }
 }

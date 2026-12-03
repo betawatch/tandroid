@@ -3,7 +3,7 @@
 import org.telegram.ui.ActionBar.ActionBarLayout;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class da2 extends hb {
     public final /* synthetic */ eu x;
@@ -19,7 +19,7 @@ public final class da2 extends hb {
         boolean z;
         boolean z2;
         ha2 ha2Var = (ha2) this.x.c;
-        ro5 parentLayout = ha2Var.getParentLayout();
+        qo5 parentLayout = ha2Var.getParentLayout();
         z = ((e) ha2Var).inPreviewMode;
         if (z || ol.P1()) {
             return false;
@@ -40,6 +40,6 @@ public final class da2 extends hb {
     public final void g(boolean z) {
         ha2 ha2Var = (ha2) this.x.c;
         ha2Var.w.setVisibility(0);
-        ha2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new xgc((byte) 10, this, z)).start();
+        ha2Var.w.animate().alpha(!z ? 1.0f : 0.0f).withEndAction(new wgc((byte) 10, this, z)).start();
     }
 }

@@ -1,74 +1,47 @@
 // default package
 
-import android.os.Build;
-import android.view.WindowInsets;
 import android.view.WindowInsetsAnimation;
-import android.view.WindowInsetsAnimation$Callback;
-import j$.util.DesugarCollections;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class m8d extends WindowInsetsAnimation$Callback {
-    public final c8d a;
-    public List b;
-    public ArrayList c;
-    public final HashMap d;
+public final class m8d extends n8d {
+    public final WindowInsetsAnimation e;
 
-    public m8d(c8d c8dVar) {
-        super(0);
-        this.d = new HashMap();
-        this.a = c8dVar;
+    public m8d(WindowInsetsAnimation windowInsetsAnimation) {
+        super(0, null, 0L);
+        this.e = windowInsetsAnimation;
     }
 
-    public final p8d a(WindowInsetsAnimation windowInsetsAnimation) {
-        HashMap hashMap = this.d;
-        p8d p8dVar = (p8d) hashMap.get(windowInsetsAnimation);
-        if (p8dVar == null) {
-            p8dVar = new p8d(0, null, 0L);
-            if (Build.VERSION.SDK_INT >= 30) {
-                p8dVar.a = new n8d(windowInsetsAnimation);
-            }
-            hashMap.put(windowInsetsAnimation, p8dVar);
-        }
-        return p8dVar;
+    public static eu5 e(WindowInsetsAnimation.Bounds bounds) {
+        return eu5.c(bounds.getUpperBound());
     }
 
-    public final void onEnd(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.b(a(windowInsetsAnimation));
-        this.d.remove(windowInsetsAnimation);
+    public static eu5 f(WindowInsetsAnimation.Bounds bounds) {
+        return eu5.c(bounds.getLowerBound());
     }
 
-    public final void onPrepare(WindowInsetsAnimation windowInsetsAnimation) {
-        this.a.c(a(windowInsetsAnimation));
+    public static void g(FrameLayout frameLayout, b8d b8dVar) {
+        frameLayout.setWindowInsetsAnimationCallback(new l8d(b8dVar));
     }
 
-    public final WindowInsets onProgress(WindowInsets windowInsets, List list) {
-        ArrayList arrayList = this.c;
-        if (arrayList == null) {
-            ArrayList arrayList2 = new ArrayList(list.size());
-            this.c = arrayList2;
-            this.b = DesugarCollections.unmodifiableList(arrayList2);
-        } else {
-            arrayList.clear();
-        }
-        for (int size = list.size() - 1; size >= 0; size--) {
-            WindowInsetsAnimation windowInsetsAnimation = (WindowInsetsAnimation) list.get(size);
-            p8d a = a(windowInsetsAnimation);
-            a.a.d(windowInsetsAnimation.getFraction());
-            this.c.add(a);
-        }
-        e9d h = e9d.h(null, windowInsets);
-        this.a.d(h, this.b);
-        return h.g();
+    @Override // n8d
+    public final long a() {
+        return this.e.getDurationMillis();
     }
 
-    public final WindowInsetsAnimation.Bounds onStart(WindowInsetsAnimation windowInsetsAnimation, WindowInsetsAnimation.Bounds bounds) {
-        jpb e = this.a.e(a(windowInsetsAnimation), new jpb(bounds));
-        e.getClass();
-        te3.d();
-        return te3.a(((fu5) e.b).d(), ((fu5) e.c).d());
+    @Override // n8d
+    public final float b() {
+        return this.e.getInterpolatedFraction();
+    }
+
+    @Override // n8d
+    public final int c() {
+        return this.e.getTypeMask();
+    }
+
+    @Override // n8d
+    public final void d(float f) {
+        this.e.setFraction(f);
     }
 }

@@ -1,38 +1,31 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class dtc implements ValueAnimator.AnimatorUpdateListener {
+public final class dtc extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ gtc b;
+    public final /* synthetic */ ftc b;
 
-    public /* synthetic */ dtc(gtc gtcVar, byte b) {
+    public /* synthetic */ dtc(ftc ftcVar, byte b) {
         this.a = b;
-        this.b = gtcVar;
+        this.b = ftcVar;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        gtc gtcVar = this.b;
+        ftc ftcVar = this.b;
         switch (b) {
             case 0:
-                gtcVar.H = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                gtcVar.invalidate();
-                break;
-            case 1:
-                gtcVar.x = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gtcVar.invalidate();
-                break;
-            case 2:
-                gtcVar.s = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gtcVar.invalidate();
+                ftcVar.r = 0;
+                ftcVar.invalidate();
                 break;
             default:
-                gtcVar.r = ((Integer) valueAnimator.getAnimatedValue()).intValue();
-                gtcVar.invalidate();
+                ftcVar.s = 0;
+                ftcVar.invalidate();
                 break;
         }
     }

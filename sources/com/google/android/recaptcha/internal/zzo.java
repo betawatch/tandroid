@@ -1,8 +1,8 @@
 package com.google.android.recaptcha.internal;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzo extends ulb implements av4 {
+final class zzo extends tlb implements zu4 {
     int zza;
     final /* synthetic */ zzq zzb;
     final /* synthetic */ long zzc;
@@ -24,24 +24,24 @@ final class zzo extends ulb implements av4 {
         return zzoVar;
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzo) create((zzgr) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzo) create((zzgr) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     @Override // ng0
     public final Object invokeSuspend(Object obj) {
         int i = this.zza;
-        k4f.b(obj);
+        j4f.b(obj);
         if (i == 0) {
             zzn zznVar = new zzn(this.zzb, (zzgr) this.zze, this.zzc, this.zzd, null);
             this.zza = 1;
-            Object b = ile.b(zznVar, this);
+            Object b = hle.b(zznVar, this);
             sz2 sz2Var = sz2.a;
             if (b == sz2Var) {
                 return sz2Var;
             }
         }
-        return gfc.a;
+        return ffc.a;
     }
 }

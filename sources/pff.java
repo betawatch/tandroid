@@ -1,12 +1,63 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class pff {
-    public static boolean a(Object obj, Object obj2) {
-        if (obj != obj2) {
-            return obj != null && obj.equals(obj2);
+public final class pff extends cqf {
+    private static final pff zzb;
+    private int zzd;
+    private int zze;
+    private int zzf;
+    private int zzg;
+    private boolean zzh;
+
+    static {
+        pff pffVar = new pff();
+        zzb = pffVar;
+        cqf.e(pff.class, pffVar);
+    }
+
+    public static nff l() {
+        return (nff) zzb.j();
+    }
+
+    public static /* synthetic */ void m(pff pffVar, int i) {
+        pffVar.zzd |= 2;
+        pffVar.zzf = i;
+    }
+
+    public static /* synthetic */ void n(pff pffVar, int i) {
+        pffVar.zzd |= 4;
+        pffVar.zzg = i;
+    }
+
+    public static /* synthetic */ void o(pff pffVar, boolean z) {
+        pffVar.zzd |= 8;
+        pffVar.zzh = z;
+    }
+
+    public static /* synthetic */ void p(pff pffVar, int i) {
+        pffVar.zze = i - 1;
+        pffVar.zzd |= 1;
+    }
+
+    @Override // cqf
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
-        return true;
+        if (i2 == 2) {
+            return new zrf(zzb, "\u0001\u0004\u0000\u0001\u0001\u0004\u0004\u0000\u0000\u0000\u0001᠌\u0000\u0002င\u0001\u0003င\u0002\u0004ဇ\u0003", new Object[]{"zzd", "zze", gl2.x, "zzf", "zzg", "zzh"});
+        }
+        if (i2 == 3) {
+            return new pff();
+        }
+        if (i2 == 4) {
+            return new nff(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

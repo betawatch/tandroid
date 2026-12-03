@@ -1,30 +1,36 @@
 // default package
 
-import android.animation.ValueAnimator;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cq7 implements ValueAnimator.AnimatorUpdateListener {
+public final /* synthetic */ class cq7 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ xq7 b;
+    public final /* synthetic */ wq7 b;
 
-    public /* synthetic */ cq7(xq7 xq7Var, byte b) {
+    public /* synthetic */ cq7(wq7 wq7Var, byte b) {
         this.a = b;
-        this.b = xq7Var;
+        this.b = wq7Var;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
         byte b = this.a;
-        xq7 xq7Var = this.b;
+        wq7 wq7Var = this.b;
         switch (b) {
             case 0:
-                xq7Var.F = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                xq7Var.x1();
+                ol.d3(new rp7(wq7Var, tLObject, (byte) 3));
                 break;
             default:
-                xq7Var.Q0();
-                break;
+                if (!(tLObject instanceof TLRPC.Updates)) {
+                    wq7Var.getClass();
+                    break;
+                } else {
+                    wq7Var.getMessagesController().X3((TLRPC.Updates) tLObject, false);
+                    break;
+                }
         }
     }
 }

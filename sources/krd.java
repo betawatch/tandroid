@@ -1,30 +1,49 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class krd extends znd {
-    public final transient Object[] h;
-    public final transient boolean n;
-    public final transient boolean r;
+public final class krd implements ptd {
+    public final short a;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public krd(int i, Object[] objArr) {
-        super((byte) 1);
-        this.h = objArr;
-        this.n = i;
-        this.r = true;
+    public krd(int i) {
+        this.a = i;
     }
 
-    @Override // java.util.List
-    public final Object get(int i) {
-        agf.a(i, this.r ? 1 : 0);
-        Object obj = this.h[(i << 1) + (this.n ? 1 : 0)];
-        obj.getClass();
-        return obj;
+    @Override // java.lang.annotation.Annotation
+    public final Class annotationType() {
+        return ptd.class;
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.r ? 1 : 0;
+    @Override // java.lang.annotation.Annotation
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof ptd)) {
+            return false;
+        }
+        ptd ptdVar = (ptd) obj;
+        return this.a == ptdVar.zza() && jtd.a.equals(ptdVar.zzb());
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final int hashCode() {
+        return (this.a ^ 14552422) + (jtd.a.hashCode() ^ 2041407134);
+    }
+
+    @Override // java.lang.annotation.Annotation
+    public final String toString() {
+        return "@com.google.firebase.encoders.proto.Protobuf(tag=" + ((int) this.a) + "intEncoding=" + jtd.a + ')';
+    }
+
+    @Override // ptd
+    public final int zza() {
+        return this.a;
+    }
+
+    @Override // ptd
+    public final jtd zzb() {
+        return jtd.a;
     }
 }

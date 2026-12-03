@@ -23,7 +23,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.web.BotWebViewContainer$BotWebViewProxy;
 import org.telegram.ui.web.BotWebViewContainer$WebViewProxy;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class rv0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -77,7 +77,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                     }
                     return;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 1:
@@ -175,7 +175,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                                     ConnectionsManager.getInstance(ow0Var2.N).sendRequest(tL_messages_requestUrlAuth, new yu0((Object) ow0Var2, (Object) tL_messages_requestUrlAuth, (Object) optString, (Object) originHost, (byte) 1), 2);
                                     return;
                                 } catch (Exception e2) {
-                                    ve4.g(e2, true);
+                                    ue4.g(e2, true);
                                     return;
                                 }
                             }
@@ -260,7 +260,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                     return;
                 } else if (tLObject instanceof TLRPC.TL_boolFalse) {
                     e51Var.f.b(false);
-                    utb.x(null, 2131743520, b41.b0(e51Var), null);
+                    ttb.x(null, 2131743520, b41.b0(e51Var), null);
                     return;
                 } else {
                     if (e51Var.F != null) {
@@ -274,12 +274,12 @@ public final /* synthetic */ class rv0 implements Runnable {
                 TL_account.TL_businessChatLink tL_businessChatLink = (TL_account.TL_businessChatLink) obj;
                 ArrayList arrayList2 = p51Var.b;
                 if (!(((TLObject) obj2) instanceof TLRPC.TL_boolTrue)) {
-                    ve4.g(new RuntimeException("Unexpected response from server!"), true);
+                    ue4.g(new RuntimeException("Unexpected response from server!"), true);
                     return;
                 }
                 if (arrayList2.contains(tL_businessChatLink)) {
                     arrayList2.remove(tL_businessChatLink);
-                    es7.f(p51Var.a).k(es7.J1, new Object[0]);
+                    ds7.f(p51Var.a).k(ds7.J1, new Object[0]);
                 }
                 p51Var.f();
                 return;
@@ -302,7 +302,7 @@ public final /* synthetic */ class rv0 implements Runnable {
             case 10:
                 z71 z71Var = (z71) obj3;
                 Pair pair = (Pair) obj2;
-                qic qicVar = (qic) obj;
+                pic picVar = (pic) obj;
                 HashMap hashMap = z71Var.c;
                 if (hashMap == null) {
                     hashMap = new HashMap();
@@ -314,7 +314,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                     arrayList4 = new ArrayList();
                     hashMap2.put(pair, arrayList4);
                 }
-                arrayList4.add(qicVar);
+                arrayList4.add(picVar);
                 return;
             case 11:
                 u81 u81Var = (u81) obj3;
@@ -338,7 +338,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                                     e = e3;
                                     str = str2;
                                     mediaMetadataRetriever = mediaMetadataRetriever2;
-                                    ve4.g(e, true);
+                                    ue4.g(e, true);
                                     if (mediaMetadataRetriever != null) {
                                         try {
                                             mediaMetadataRetriever.release();
@@ -346,7 +346,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                                         }
                                     }
                                     str2 = str;
-                                    ol.d3(new pe7((Object) u81Var, (Object) a81Var, (Object) tL_documentAttributeAudio, (Object) str2, (Object) str7, (byte) 11));
+                                    ol.d3(new oe7((Object) u81Var, (Object) a81Var, (Object) tL_documentAttributeAudio, (Object) str2, (Object) str7, (byte) 11));
                                     return;
                                 }
                             } catch (Throwable th) {
@@ -371,7 +371,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                     e = e5;
                     str = "";
                 }
-                ol.d3(new pe7((Object) u81Var, (Object) a81Var, (Object) tL_documentAttributeAudio, (Object) str2, (Object) str7, (byte) 11));
+                ol.d3(new oe7((Object) u81Var, (Object) a81Var, (Object) tL_documentAttributeAudio, (Object) str2, (Object) str7, (byte) 11));
                 return;
             case 12:
                 ((e91) obj3).b.y.finishFragment();
@@ -382,7 +382,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                 return;
             case 14:
                 ol.g(((String[]) obj3)[0]);
-                new b41(((ky0) obj2).E, (stb) obj).i(pf6.M0(2131748664, null)).j();
+                new b41(((ky0) obj2).E, (rtb) obj).i(of6.M0(2131748664, null)).j();
                 return;
             case 15:
                 ((wf1) obj3).i0((pd) obj2, (TLRPC.User) obj);
@@ -393,26 +393,26 @@ public final /* synthetic */ class rv0 implements Runnable {
             case 17:
                 TL_payments.connectedBotStarRef connectedbotstarref = (TL_payments.connectedBotStarRef) obj2;
                 ol.g(connectedbotstarref.url);
-                b41.b0((oh1) obj3).I(R.raw.copy, pf6.M0(2131754318, null), ol.T2(pf6.a0(null, null, 2131754319, cc.J0(connectedbotstarref.commission_permille), mhc.r((TLRPC.User) obj)))).j();
+                b41.b0((oh1) obj3).I(R.raw.copy, of6.M0(2131754318, null), ol.T2(of6.a0(null, null, 2131754319, cc.J0(connectedbotstarref.commission_permille), lhc.r((TLRPC.User) obj)))).j();
                 return;
             case 18:
                 ((oh1) obj3).F0((TLObject) obj2, (pd) obj);
                 return;
             case 19:
                 TLObject tLObject2 = (TLObject) obj2;
-                wtb wtbVar = (wtb) obj;
+                vtb vtbVar = (vtb) obj;
                 HashMap hashMap3 = ((vi1) obj3).x;
                 if (!(tLObject2 instanceof TLRPC.TL_wallPaper)) {
-                    wtbVar.f = true;
+                    vtbVar.f = true;
                     return;
                 }
                 TLRPC.WallPaper wallPaper = (TLRPC.WallPaper) tLObject2;
-                String s = qe4.s(null, wallPaper.document);
+                String s = pe4.s(null, wallPaper.document);
                 if (hashMap3.containsKey(s)) {
                     return;
                 }
-                hashMap3.put(s, wtbVar);
-                qe4.H(wtbVar.F).Z(wallPaper.document, wallPaper, 1, 1);
+                hashMap3.put(s, vtbVar);
+                pe4.H(vtbVar.F).Z(wallPaper.document, wallPaper, 1, 1);
                 return;
             case 20:
                 hj1 hj1Var = (hj1) obj3;
@@ -421,12 +421,12 @@ public final /* synthetic */ class rv0 implements Runnable {
                     hj1Var.e0 = (TLRPC.TL_chatInviteExported) ((TLRPC.TL_messages_exportedChatInvites) tLObject3).invites.get(0);
                 }
                 hj1Var.d0 = false;
-                g96 g96Var = hj1Var.R;
+                f96 f96Var = hj1Var.R;
                 TLRPC.TL_chatInviteExported tL_chatInviteExported = hj1Var.e0;
-                g96Var.setLink(tL_chatInviteExported != null ? tL_chatInviteExported.link : null);
+                f96Var.setLink(tL_chatInviteExported != null ? tL_chatInviteExported.link : null);
                 return;
             case 21:
-                ((p7b) obj3).showDialog(jk1.J((stb) obj, (Activity) obj2, false));
+                ((o7b) obj3).showDialog(jk1.J((rtb) obj, (Activity) obj2, false));
                 return;
             case 22:
                 jk1 jk1Var = (jk1) obj3;
@@ -439,7 +439,7 @@ public final /* synthetic */ class rv0 implements Runnable {
                 return;
             case 23:
                 em1 em1Var = (em1) obj3;
-                ywc.L0(em1Var.getContext(), em1Var.I, (TL_wallet.walletTransaction) obj2, null, null, null, (xl1) obj, em1Var.h1);
+                xwc.L0(em1Var.getContext(), em1Var.I, (TL_wallet.walletTransaction) obj2, null, null, null, (xl1) obj, em1Var.h1);
                 return;
             case 24:
                 em1 em1Var2 = (em1) obj3;
@@ -449,16 +449,16 @@ public final /* synthetic */ class rv0 implements Runnable {
                 ((bw1) obj3).R9((TLRPC.User) obj2, (TLRPC.EmojiStatus) obj);
                 return;
             case 26:
-                t87 t87Var = (t87) obj2;
+                s87 s87Var = (s87) obj2;
                 CharacterStyle characterStyle = (CharacterStyle) obj;
                 t02 t02Var = ((bw1) obj3).c4;
                 if (t02Var != null) {
-                    if (characterStyle instanceof jec) {
+                    if (characterStyle instanceof iec) {
                         url = "@";
-                    } else if ((characterStyle instanceof URLSpan) && !(characterStyle instanceof gr4)) {
+                    } else if ((characterStyle instanceof URLSpan) && !(characterStyle instanceof fr4)) {
                         url = ((URLSpan) characterStyle).getURL();
                     }
-                    t02Var.b(t87Var, url);
+                    t02Var.b(s87Var, url);
                     return;
                 }
                 return;

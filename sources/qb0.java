@@ -3,33 +3,33 @@
 import android.util.Base64;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class qb0 {
     public final String a;
     public final byte[] b;
-    public final wr8 c;
+    public final vr8 c;
 
-    public qb0(String str, byte[] bArr, wr8 wr8Var) {
+    public qb0(String str, byte[] bArr, vr8 vr8Var) {
         this.a = str;
         this.b = bArr;
-        this.c = wr8Var;
+        this.c = vr8Var;
     }
 
-    public static o17 a() {
-        o17 o17Var = new o17((byte) 8);
-        o17Var.d = wr8.a;
-        return o17Var;
+    public static n17 a() {
+        n17 n17Var = new n17((byte) 8);
+        n17Var.d = vr8.a;
+        return n17Var;
     }
 
-    public final qb0 b(wr8 wr8Var) {
-        o17 a = a();
+    public final qb0 b(vr8 vr8Var) {
+        n17 a = a();
         a.o0(this.a);
-        if (wr8Var == null) {
-            h7d.j("Null priority");
+        if (vr8Var == null) {
+            g7d.j("Null priority");
             return null;
         }
-        a.d = wr8Var;
+        a.d = vr8Var;
         a.c = this.b;
         return a.v();
     }

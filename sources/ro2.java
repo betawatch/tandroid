@@ -5,7 +5,7 @@ import j$.util.Objects;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ro2 {
     public static final String h;
@@ -15,16 +15,16 @@ public final class ro2 {
     public static final String l;
     public static final String m;
     public static final String n;
-    public final uea a;
+    public final tea a;
     public final int b;
     public final int c;
     public final Bundle d;
-    public final fs5 e;
+    public final es5 e;
     public final boolean f;
     public final Object g;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         h = "0";
         i = "1";
         j = "2";
@@ -34,13 +34,13 @@ public final class ro2 {
         n = "9";
     }
 
-    public ro2(uea ueaVar, int i2, int i3, Bundle bundle, boolean z, fs5 fs5Var, Object obj) {
-        this.a = ueaVar;
+    public ro2(tea teaVar, int i2, int i3, Bundle bundle, boolean z, es5 es5Var, Object obj) {
+        this.a = teaVar;
         this.b = i2;
         this.c = i3;
         this.d = new Bundle(bundle);
         this.f = z;
-        this.e = fs5Var;
+        this.e = es5Var;
         this.g = obj;
     }
 
@@ -53,14 +53,14 @@ public final class ro2 {
         return false;
     }
 
-    public static ro2 c(uea ueaVar) {
-        String str = ueaVar.b;
-        Bundle bundle = ueaVar.c;
+    public static ro2 c(tea teaVar) {
+        String str = teaVar.b;
+        Bundle bundle = teaVar.c;
         if (str.startsWith("androidx.media3.session.PLAYER_COMMAND_")) {
             int parseInt = Integer.parseInt(str.substring(39));
             Object g = g(h(parseInt), bundle);
             qo2 qo2Var = new qo2();
-            w2f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", ((uea) qo2Var.d) == null);
+            v2f.e("sessionCommand is already set. Only one of sessionCommand and playerCommand should be set.", ((tea) qo2Var.d) == null);
             qo2Var.a = parseInt;
             qo2Var.g = k(h(parseInt), g);
             return qo2Var.a();
@@ -68,29 +68,29 @@ public final class ro2 {
         int parseInt2 = Integer.parseInt(str.substring(40));
         Object g2 = g(parseInt2 == 40010 ? 5 : 0, bundle);
         qo2 qo2Var2 = new qo2();
-        uea ueaVar2 = new uea(parseInt2);
-        w2f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", qo2Var2.a == -1);
-        qo2Var2.d = ueaVar2;
-        qo2Var2.g = k(ueaVar2.a == 40010 ? 5 : 0, g2);
+        tea teaVar2 = new tea(parseInt2);
+        v2f.e("playerCommands is already set. Only one of sessionCommand and playerCommand should be set.", qo2Var2.a == -1);
+        qo2Var2.d = teaVar2;
+        qo2Var2.g = k(teaVar2.a == 40010 ? 5 : 0, g2);
         return qo2Var2.a();
     }
 
-    public static te9 f(List list) {
+    public static se9 f(List list) {
         int b;
         if (list.isEmpty()) {
-            hs5 hs5Var = js5.b;
-            return te9.e;
+            gs5 gs5Var = is5.b;
+            return se9.e;
         }
         int i2 = -1;
         int i3 = -1;
         for (int i4 = 0; i4 < list.size(); i4++) {
             ro2 ro2Var = (ro2) list.get(i4);
             boolean z = ro2Var.f;
-            fs5 fs5Var = ro2Var.e;
+            es5 es5Var = ro2Var.e;
             if (z && ro2Var.a()) {
                 int i5 = 0;
                 while (true) {
-                    if (i5 < fs5Var.b && (b = fs5Var.b(i5)) != 6) {
+                    if (i5 < es5Var.b && (b = es5Var.b(i5)) != 6) {
                         if (i2 == -1 && b == 2) {
                             i2 = i4;
                             break;
@@ -104,7 +104,7 @@ public final class ro2 {
                 }
             }
         }
-        gs5 p = js5.p();
+        fs5 p = is5.p();
         if (i2 != -1) {
             p.c(((ro2) list.get(i2)).d(2));
         }
@@ -136,19 +136,19 @@ public final class ro2 {
             case 5:
                 Bundle bundle2 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle2.getClass();
-                return c89.a(bundle2);
+                return b89.a(bundle2);
             case 6:
                 Bundle bundle3 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle3.getClass();
-                return cx6.a(10, bundle3);
+                return bx6.a(10, bundle3);
             case 7:
                 Bundle bundle4 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle4.getClass();
-                return kx6.b(10, bundle4);
+                return jx6.b(10, bundle4);
             case 8:
                 Bundle bundle5 = bundle.getBundle("androidx.media3.session.CUSTOM_COMMAND_PARAMETER");
                 bundle5.getClass();
-                return a8c.b(bundle5);
+                return z7c.b(bundle5);
             default:
                 return null;
         }
@@ -201,31 +201,31 @@ public final class ro2 {
                 if (obj instanceof Integer) {
                     obj = Long.valueOf(((Integer) obj).longValue());
                 }
-                w2f.e("Parameter has incorrect type.", obj instanceof Long);
+                v2f.e("Parameter has incorrect type.", obj instanceof Long);
                 break;
             case 2:
-                w2f.e("Parameter has incorrect type.", obj instanceof Integer);
+                v2f.e("Parameter has incorrect type.", obj instanceof Integer);
                 break;
             case 3:
-                w2f.e("Parameter has incorrect type.", obj instanceof Boolean);
+                v2f.e("Parameter has incorrect type.", obj instanceof Boolean);
                 break;
             case 4:
                 if (obj instanceof Double) {
                     obj = Float.valueOf(((Double) obj).floatValue());
                 }
-                w2f.e("Parameter has incorrect type.", obj instanceof Float);
+                v2f.e("Parameter has incorrect type.", obj instanceof Float);
                 break;
             case 5:
-                w2f.e("Parameter has incorrect type.", obj instanceof c89);
+                v2f.e("Parameter has incorrect type.", obj instanceof b89);
                 break;
             case 6:
-                w2f.e("Parameter has incorrect type.", obj instanceof cx6);
+                v2f.e("Parameter has incorrect type.", obj instanceof bx6);
                 break;
             case 7:
-                w2f.e("Parameter has incorrect type.", obj instanceof kx6);
+                v2f.e("Parameter has incorrect type.", obj instanceof jx6);
                 break;
             case 8:
-                w2f.e("Parameter has incorrect type.", obj instanceof a8c);
+                v2f.e("Parameter has incorrect type.", obj instanceof z7c);
                 break;
         }
         return obj;
@@ -233,9 +233,9 @@ public final class ro2 {
 
     public final boolean a() {
         Object obj = this.g;
-        uea ueaVar = this.a;
-        if (ueaVar != null) {
-            int i2 = ueaVar.a;
+        tea teaVar = this.a;
+        if (teaVar != null) {
+            int i2 = teaVar.a;
             if (i2 != 0) {
                 return i2 == 40010 && obj != null;
             }
@@ -276,60 +276,60 @@ public final class ro2 {
     public final ro2 d(int i2) {
         String str;
         Bundle bundle = this.d;
-        uea ueaVar = this.a;
-        if (ueaVar != null && ueaVar.a == 0) {
-            fs5 fs5Var = new fs5(new int[]{i2}, 1);
-            if (this.e.equals(fs5Var)) {
+        tea teaVar = this.a;
+        if (teaVar != null && teaVar.a == 0) {
+            es5 es5Var = new es5(new int[]{i2}, 1);
+            if (this.e.equals(es5Var)) {
                 return this;
             }
-            return new ro2(this.a, this.b, this.c, new Bundle(bundle), this.f, fs5Var, this.g);
+            return new ro2(this.a, this.b, this.c, new Bundle(bundle), this.f, es5Var, this.g);
         }
         Bundle bundle2 = Bundle.EMPTY;
         if (this.g != null) {
             bundle2 = new Bundle();
             l("androidx.media3.session.CUSTOM_COMMAND_PARAMETER", 10, bundle2);
         }
-        if (ueaVar != null) {
-            str = "androidx.media3.session.SESSION_COMMAND_" + ueaVar.a;
+        if (teaVar != null) {
+            str = "androidx.media3.session.SESSION_COMMAND_" + teaVar.a;
         } else {
             str = "androidx.media3.session.PLAYER_COMMAND_" + this.b;
         }
-        return new ro2(new uea(str, bundle2), -1, this.c, bundle, this.f, new fs5(new int[]{i2}, 1), null);
+        return new ro2(new tea(str, bundle2), -1, this.c, bundle, this.f, new es5(new int[]{i2}, 1), null);
     }
 
-    public final void e(jl8 jl8Var) {
+    public final void e(il8 il8Var) {
         if (this.f) {
             Object obj = this.g;
             int i2 = this.b;
             if (i2 == 19) {
                 if (obj != null) {
-                    jl8Var.j0((kx6) obj);
+                    il8Var.j0((jx6) obj);
                     return;
                 }
                 return;
             }
             if (i2 == 24) {
                 if (obj != null) {
-                    jl8Var.R(((Float) obj).floatValue());
+                    il8Var.R(((Float) obj).floatValue());
                     return;
-                } else if (jl8Var.D() == 0.0f) {
-                    jl8Var.a0();
+                } else if (il8Var.D() == 0.0f) {
+                    il8Var.a0();
                     return;
                 } else {
-                    jl8Var.C0();
+                    il8Var.C0();
                     return;
                 }
             }
             if (i2 == 29) {
                 if (obj != null) {
-                    jl8Var.M((a8c) obj);
+                    il8Var.M((z7c) obj);
                     return;
                 }
                 return;
             }
             if (i2 == 31) {
                 if (obj != null) {
-                    jl8Var.q0((cx6) obj);
+                    il8Var.q0((bx6) obj);
                     return;
                 }
                 return;
@@ -337,68 +337,68 @@ public final class ro2 {
             switch (i2) {
                 case 1:
                     if (obj == null) {
-                        jl8Var.V(!jl8Var.s());
+                        il8Var.V(!il8Var.s());
                         break;
                     } else {
-                        jl8Var.V(((Boolean) obj).booleanValue());
+                        il8Var.V(((Boolean) obj).booleanValue());
                         break;
                     }
                 case 2:
-                    jl8Var.a();
+                    il8Var.a();
                     break;
                 case 3:
-                    jl8Var.stop();
+                    il8Var.stop();
                     break;
                 case 4:
-                    jl8Var.E();
+                    il8Var.E();
                     break;
                 case 5:
                     if (obj != null) {
-                        jl8Var.d(((Long) obj).longValue());
+                        il8Var.d(((Long) obj).longValue());
                         break;
                     }
                     break;
                 case 6:
-                    jl8Var.C();
+                    il8Var.C();
                     break;
                 case 7:
-                    jl8Var.S();
+                    il8Var.S();
                     break;
                 case 8:
-                    jl8Var.d0();
+                    il8Var.d0();
                     break;
                 case 9:
-                    jl8Var.J0();
+                    il8Var.J0();
                     break;
                 case 10:
                     if (obj != null) {
-                        jl8Var.W(((Integer) obj).intValue());
+                        il8Var.W(((Integer) obj).intValue());
                         break;
                     }
                     break;
                 case 11:
-                    jl8Var.L0();
+                    il8Var.L0();
                     break;
                 case 12:
-                    jl8Var.K0();
+                    il8Var.K0();
                     break;
                 case 13:
                     if (obj != null) {
-                        jl8Var.e(((Float) obj).floatValue());
+                        il8Var.e(((Float) obj).floatValue());
                         break;
                     }
                     break;
                 case 14:
                     if (obj == null) {
-                        jl8Var.v(!jl8Var.F0());
+                        il8Var.v(!il8Var.F0());
                         break;
                     } else {
-                        jl8Var.v(((Boolean) obj).booleanValue());
+                        il8Var.v(((Boolean) obj).booleanValue());
                         break;
                     }
                 case 15:
                     if (obj != null) {
-                        jl8Var.n0(((Integer) obj).intValue());
+                        il8Var.n0(((Integer) obj).intValue());
                         break;
                     }
                     break;
@@ -423,9 +423,9 @@ public final class ro2 {
 
     public final Bundle j(int i2) {
         Bundle bundle = new Bundle();
-        uea ueaVar = this.a;
-        if (ueaVar != null) {
-            bundle.putBundle(h, ueaVar.a());
+        tea teaVar = this.a;
+        if (teaVar != null) {
+            bundle.putBundle(h, teaVar.a());
         }
         int i3 = this.b;
         if (i3 != -1) {
@@ -443,9 +443,9 @@ public final class ro2 {
         if (!z) {
             bundle.putBoolean(l, z);
         }
-        fs5 fs5Var = this.e;
-        if (fs5Var.b != 1 || fs5Var.b(0) != 6) {
-            bundle.putIntArray(m, Arrays.copyOfRange(fs5Var.a, 0, fs5Var.b));
+        es5 es5Var = this.e;
+        if (es5Var.b != 1 || es5Var.b(0) != 6) {
+            bundle.putIntArray(m, Arrays.copyOfRange(es5Var.a, 0, es5Var.b));
         }
         if (this.g != null) {
             l(n, i2, bundle);
@@ -454,8 +454,8 @@ public final class ro2 {
     }
 
     public final void l(String str, int i2, Bundle bundle) {
-        uea ueaVar = this.a;
-        int h2 = ueaVar != null ? ueaVar.a == 40010 ? 5 : 0 : h(this.b);
+        tea teaVar = this.a;
+        int h2 = teaVar != null ? teaVar.a == 40010 ? 5 : 0 : h(this.b);
         Object obj = this.g;
         switch (h2) {
             case 1:
@@ -471,16 +471,16 @@ public final class ro2 {
                 bundle.putFloat(str, ((Float) obj).floatValue());
                 break;
             case 5:
-                bundle.putBundle(str, ((c89) obj).c());
+                bundle.putBundle(str, ((b89) obj).c());
                 break;
             case 6:
-                bundle.putBundle(str, ((cx6) obj).b(i2, false));
+                bundle.putBundle(str, ((bx6) obj).b(i2, false));
                 break;
             case 7:
-                bundle.putBundle(str, ((kx6) obj).c(i2));
+                bundle.putBundle(str, ((jx6) obj).c(i2));
                 break;
             case 8:
-                bundle.putBundle(str, ((a8c) obj).c());
+                bundle.putBundle(str, ((z7c) obj).c());
                 break;
         }
     }

@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class kb3 {
     public static final Object[] a = new Object[0];
@@ -95,18 +95,18 @@ public abstract class kb3 {
     }
 
     public static final String d(wy2 wy2Var) {
-        Object rj9Var;
+        Object qj9Var;
         if (wy2Var instanceof zq3) {
             return ((zq3) wy2Var).toString();
         }
         try {
-            rj9Var = wy2Var + '@' + a(wy2Var);
+            qj9Var = wy2Var + '@' + a(wy2Var);
         } catch (Throwable th) {
-            rj9Var = new rj9(th);
+            qj9Var = new qj9(th);
         }
-        if (sj9.a(rj9Var) != null) {
-            rj9Var = wy2Var.getClass().getName() + '@' + a(wy2Var);
+        if (rj9.a(qj9Var) != null) {
+            qj9Var = wy2Var.getClass().getName() + '@' + a(wy2Var);
         }
-        return (String) rj9Var;
+        return (String) qj9Var;
     }
 }

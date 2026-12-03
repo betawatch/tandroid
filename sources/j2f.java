@@ -1,28 +1,19 @@
 // default package
 
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class j2f {
-    public static boolean a(bc8 bc8Var, bc8 bc8Var2) {
-        if (bc8Var == null) {
-            if (bc8Var2 == null) {
-                return true;
-            }
-        } else if (bc8Var2 != null) {
-            String str = bc8Var.d;
-            String str2 = bc8Var2.d;
-            return (str == null && str2 == null) ? Objects.equals(Objects.toString(bc8Var.a), Objects.toString(bc8Var2.a)) && Objects.equals(bc8Var.c, bc8Var2.c) && Boolean.valueOf(bc8Var.e).equals(Boolean.valueOf(bc8Var2.e)) && Boolean.valueOf(bc8Var.f).equals(Boolean.valueOf(bc8Var2.f)) : Objects.equals(str, str2);
-        }
-        return false;
+public final class j2f implements wv7 {
+    public static final j2f a = new j2f();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)));
     }
 
-    public static int b(bc8 bc8Var) {
-        if (bc8Var == null) {
-            return 0;
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        String str = bc8Var.d;
-        return str != null ? str.hashCode() : Objects.hash(bc8Var.a, bc8Var.c, Boolean.valueOf(bc8Var.e), Boolean.valueOf(bc8Var.f));
+        throw null;
     }
 }

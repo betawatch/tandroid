@@ -13,7 +13,7 @@ import androidx.appcompat.widget.ActionBarOverlayLayout;
 import androidx.appcompat.widget.Toolbar;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class pp extends hs2 {
     public np d;
@@ -34,8 +34,8 @@ public abstract class pp extends hs2 {
         } else {
             i2 = i;
         }
-        this.e = new l16() { // from class: op
-            @Override // l16
+        this.e = new k16() { // from class: op
+            @Override // k16
             public final boolean i(KeyEvent keyEvent) {
                 return pp.this.d(keyEvent);
             }
@@ -98,7 +98,7 @@ public abstract class pp extends hs2 {
 
     @Override // android.app.Dialog, android.view.Window.Callback
     public final boolean dispatchKeyEvent(KeyEvent keyEvent) {
-        return rxe.a(this.e, getWindow().getDecorView(), this, keyEvent);
+        return qxe.a(this.e, getWindow().getDecorView(), this, keyEvent);
     }
 
     @Override // android.app.Dialog
@@ -132,13 +132,13 @@ public abstract class pp extends hs2 {
 
     @Override // hs2, android.app.Dialog
     public final void onStop() {
-        dpc dpcVar;
+        cpc cpcVar;
         super.onStop();
-        i8d p = ((np) c()).p();
-        if (p == null || (dpcVar = p.s) == null) {
+        h8d p = ((np) c()).p();
+        if (p == null || (cpcVar = p.s) == null) {
             return;
         }
-        dpcVar.a();
+        cpcVar.a();
     }
 
     @Override // hs2, android.app.Dialog
@@ -163,8 +163,8 @@ public abstract class pp extends hs2 {
             actionBarOverlayLayout.setWindowTitle(string);
             return;
         }
-        i8d i8dVar = npVar.n;
-        if (i8dVar == null) {
+        h8d h8dVar = npVar.n;
+        if (h8dVar == null) {
             TextView textView = npVar.L;
             if (textView != null) {
                 textView.setText(string);
@@ -172,16 +172,16 @@ public abstract class pp extends hs2 {
             }
             return;
         }
-        j3c j3cVar = (j3c) i8dVar.e;
-        if (j3cVar.g) {
+        i3c i3cVar = (i3c) h8dVar.e;
+        if (i3cVar.g) {
             return;
         }
-        Toolbar toolbar = j3cVar.a;
-        j3cVar.h = string;
-        if ((j3cVar.b & 8) != 0) {
+        Toolbar toolbar = i3cVar.a;
+        i3cVar.h = string;
+        if ((i3cVar.b & 8) != 0) {
             toolbar.setTitle(string);
-            if (j3cVar.g) {
-                knc.m(toolbar.getRootView(), string);
+            if (i3cVar.g) {
+                jnc.m(toolbar.getRootView(), string);
             }
         }
     }
@@ -216,18 +216,18 @@ public abstract class pp extends hs2 {
             actionBarOverlayLayout.setWindowTitle(charSequence);
             return;
         }
-        i8d i8dVar = npVar.n;
-        if (i8dVar != null) {
-            j3c j3cVar = (j3c) i8dVar.e;
-            if (j3cVar.g) {
+        h8d h8dVar = npVar.n;
+        if (h8dVar != null) {
+            i3c i3cVar = (i3c) h8dVar.e;
+            if (i3cVar.g) {
                 return;
             }
-            Toolbar toolbar = j3cVar.a;
-            j3cVar.h = charSequence;
-            if ((j3cVar.b & 8) != 0) {
+            Toolbar toolbar = i3cVar.a;
+            i3cVar.h = charSequence;
+            if ((i3cVar.b & 8) != 0) {
                 toolbar.setTitle(charSequence);
-                if (j3cVar.g) {
-                    knc.m(toolbar.getRootView(), charSequence);
+                if (i3cVar.g) {
+                    jnc.m(toolbar.getRootView(), charSequence);
                     return;
                 }
                 return;

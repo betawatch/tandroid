@@ -12,7 +12,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class dz0 {
     public final RectF a = new RectF();
@@ -91,7 +91,7 @@ public final class dz0 {
         Paint paint2 = this.l;
         if (z) {
             paint2.setColor(0);
-            paint2.setShadowLayer(ol.M(30.0f), 0.0f, ol.M(10.0f), xtb.p1(f2 * i * 1.0f, TLObject.FLAG_29));
+            paint2.setShadowLayer(ol.M(30.0f), 0.0f, ol.M(10.0f), wtb.p1(f2 * i * 1.0f, TLObject.FLAG_29));
             canvas.drawRoundRect(rectF, V1, V1, paint2);
             paint.setAlpha((int) (i * 255.0f));
             canvas.drawRoundRect(rectF, V1, V1, paint);
@@ -102,7 +102,7 @@ public final class dz0 {
         this.n.addRoundRect(rectF, V1, V1, Path.Direction.CW);
         canvas.save();
         paint2.setColor(0);
-        paint2.setShadowLayer(ol.M(30.0f), 0.0f, ol.M(10.0f), xtb.p1(i * f2 * 1.0f, TLObject.FLAG_29));
+        paint2.setShadowLayer(ol.M(30.0f), 0.0f, ol.M(10.0f), wtb.p1(i * f2 * 1.0f, TLObject.FLAG_29));
         canvas.drawPath(this.n, paint2);
         canvas.clipPath(this.n);
         float f5 = i * 255.0f * f2;

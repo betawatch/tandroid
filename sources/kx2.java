@@ -2,9 +2,9 @@
 
 import org.telegram.messenger.voip.VoIPPendingCall;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class kx2 implements as7 {
+public final /* synthetic */ class kx2 implements zr7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class kx2 implements as7 {
         this.b = obj;
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object[] objArr) {
         wa waVar;
         byte b = this.a;
@@ -27,9 +27,9 @@ public final /* synthetic */ class kx2 implements as7 {
                 }
                 break;
             case 1:
-                osb osbVar = (osb) obj;
+                nsb nsbVar = (nsb) obj;
                 if (i == 263) {
-                    osbVar.getTextView().invalidate();
+                    nsbVar.getTextView().invalidate();
                     break;
                 }
                 break;
@@ -37,16 +37,16 @@ public final /* synthetic */ class kx2 implements as7 {
                 ((cy0) obj).invalidate();
                 break;
             case 3:
-                q59 q59Var = (q59) obj;
-                if (objArr.length > 1 && objArr[1] == q59Var.k2) {
-                    q59Var.y0();
+                p59 p59Var = (p59) obj;
+                if (objArr.length > 1 && objArr[1] == p59Var.k2) {
+                    p59Var.y0();
                     break;
                 }
                 break;
             case 4:
-                bqb bqbVar = (bqb) obj;
+                aqb aqbVar = (aqb) obj;
                 if (i == 257) {
-                    ol.d3(new ocb(bqbVar, (byte) 17));
+                    ol.d3(new ncb(aqbVar, (byte) 17));
                     break;
                 }
                 break;
@@ -54,8 +54,8 @@ public final /* synthetic */ class kx2 implements as7 {
                 ((VoIPPendingCall) obj).lambda$new$0(i, i2, objArr);
                 break;
             default:
-                s0d s0dVar = (s0d) obj;
-                if (!s0dVar.r && (waVar = s0dVar.a) != null) {
+                r0d r0dVar = (r0d) obj;
+                if (!r0dVar.r && (waVar = r0dVar.a) != null) {
                     waVar.g3.O(true);
                     break;
                 }

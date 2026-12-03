@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ql0 extends Drawable {
     public final /* synthetic */ byte a;
@@ -19,7 +19,7 @@ public final class ql0 extends Drawable {
 
     public ql0() {
         this.a = (byte) 1;
-        this.d = es7.d4;
+        this.d = ds7.d4;
         this.b = z00.e(a.b, R.drawable.settings_arrow);
     }
 
@@ -34,14 +34,14 @@ public final class ql0 extends Drawable {
             default:
                 float exactCenterX = getBounds().exactCenterX();
                 float exactCenterY = getBounds().exactCenterY();
-                int w0 = xtb.w0(null, xtb.G6, false);
-                int w02 = xtb.w0(null, xtb.d6, false);
+                int w0 = wtb.w0(null, wtb.G6, false);
+                int w02 = wtb.w0(null, wtb.d6, false);
                 if (this.c != w02) {
                     this.c = w02;
                     drawable.setColorFilter(new PorterDuffColorFilter(w02, PorterDuff.Mode.SRC_IN));
                 }
-                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(7.6666665f), xtb.l0(lo2.o(w02, this.d)));
-                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(6.6666665f), xtb.l0(lo2.o(w0, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(7.6666665f), wtb.l0(lo2.o(w02, this.d)));
+                canvas.drawCircle(exactCenterX, exactCenterY, ol.M(6.6666665f), wtb.l0(lo2.o(w0, this.d)));
                 ct3.d(drawable, exactCenterX, exactCenterY, 17);
                 canvas.translate(0.0f, ol.M(0.66f));
                 canvas.save();

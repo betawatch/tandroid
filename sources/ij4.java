@@ -1,89 +1,36 @@
 // default package
 
-import android.text.TextUtils;
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ij4 extends fd9 {
-    public final /* synthetic */ uj4 a;
+public final class ij4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a = 0;
+    public final /* synthetic */ z42 b;
 
-    public ij4(uj4 uj4Var) {
-        this.a = uj4Var;
+    public ij4(z42 z42Var) {
+        this.b = z42Var;
     }
 
-    @Override // fd9
-    public final void a(RecyclerView recyclerView, int i) {
-        if (i == 1) {
-            ol.u1(this.a.L.getCurrentFocus());
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        z42 z42Var = this.b;
+        switch (b) {
+            case 0:
+                ((tj4) z42Var.d).m0.e();
+                break;
+            default:
+                kn4 kn4Var = z42Var.b;
+                kn4Var.setAlpha(1.0f);
+                zc9.w0(kn4Var);
+                ((tj4) z42Var.d).b.removeView(kn4Var);
+                break;
         }
     }
 
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        uj4 uj4Var = this.a;
-        lj4 lj4Var = uj4Var.n0;
-        v86 v86Var = uj4Var.k0;
-        cn0 cn0Var = uj4Var.a;
-        xx3 xx3Var = uj4Var.o0;
-        if (recyclerView.getAdapter() == null || uj4Var.d == null) {
-            return;
-        }
-        int K0 = v86Var.K0();
-        int M0 = v86Var.M0();
-        int abs = Math.abs(M0 - K0) + 1;
-        int b = recyclerView.getAdapter().b();
-        if (!uj4Var.N && abs > 0 && M0 >= b - 10 && !uj4Var.O) {
-            ol.d3(new xx3(this, (byte) 26));
-        }
-        if (uj4Var.d != uj4Var.V) {
-            View pinnedHeader = uj4Var.b.getPinnedHeader();
-            if (pinnedHeader instanceof h95) {
-                h95 h95Var = (h95) pinnedHeader;
-                CharSequence text = h95Var.getText();
-                if (!TextUtils.isEmpty(text) && h95Var.getAlpha() > 0.0f) {
-                    String charSequence = text.toString();
-                    if (!TextUtils.equals(lj4Var.c, charSequence)) {
-                        lj4Var.c = charSequence;
-                        lj4Var.a.t(charSequence, true, true);
-                    }
-                    if (i2 != 0) {
-                        ol.r(xx3Var);
-                        ol.e3(xx3Var, 1650L);
-                        cn0Var.a(true, true);
-                        return;
-                    }
-                    return;
-                }
-            }
-            ol.r(xx3Var);
-            cn0Var.a(false, true);
-            return;
-        }
-        if (i2 != 0 && !uj4Var.f.isEmpty() && TextUtils.isEmpty(uj4Var.R)) {
-            ol.r(xx3Var);
-            ol.e3(xx3Var, 1650L);
-            cn0Var.a(true, true);
-        }
-        pd9 L = recyclerView.L(K0);
-        if (L == null || L.f != 0) {
-            return;
-        }
-        View view = L.a;
-        if (view instanceof zoa) {
-            zoa zoaVar = (zoa) view;
-            t87 t87Var = zoaVar.e <= 0 ? null : zoaVar.b[0];
-            if (t87Var != null) {
-                int i3 = t87Var.k.date;
-                lj4Var.getClass();
-                String u = pf6.u(i3, false);
-                if (TextUtils.equals(lj4Var.c, u)) {
-                    return;
-                }
-                lj4Var.c = u;
-                lj4Var.a.t(u, true, true);
-            }
-        }
+    public ij4(z42 z42Var, zc9 zc9Var) {
+        this.b = z42Var;
     }
 }

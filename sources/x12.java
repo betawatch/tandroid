@@ -6,7 +6,7 @@ import android.text.TextWatcher;
 import android.text.style.ImageSpan;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class x12 implements TextWatcher {
     public boolean a;
@@ -24,7 +24,7 @@ public final class x12 implements TextWatcher {
         boolean z;
         int i;
         w22 w22Var = this.d;
-        stb stbVar = w22Var.a;
+        rtb rtbVar = w22Var.a;
         un unVar = w22Var.A0;
         w12 w12Var = w22Var.Y1;
         int i2 = w22Var.N2;
@@ -57,7 +57,7 @@ public final class x12 implements TextWatcher {
                 i = -9999;
             }
             long j = i;
-            unVar2.c(pf6.E(j, ','), unVar2.getVisibility() == 0, true);
+            unVar2.c(of6.E(j, ','), unVar2.getVisibility() == 0, true);
             if (unVar2.getVisibility() != 0) {
                 unVar2.setVisibility(0);
                 unVar2.setAlpha(0.0f);
@@ -67,20 +67,20 @@ public final class x12 implements TextWatcher {
             unVar2.animate().setListener(null).cancel();
             unVar2.animate().alpha(1.0f).scaleX(1.0f).scaleY(1.0f).setDuration(100L).start();
             if (i < 0) {
-                vub.U(unVar2, xtb.p7, stbVar);
+                uub.U(unVar2, wtb.p7, rtbVar);
                 z = false;
             } else {
-                vub.U(unVar2, xtb.y6, stbVar);
+                uub.U(unVar2, wtb.y6, rtbVar);
                 z = true;
             }
-            unVar.c(pf6.E(j, ','), false, true);
+            unVar.c(of6.E(j, ','), false, true);
             unVar.setAlpha(1.0f);
         }
         if (w22Var.d2 != z) {
             w22Var.d2 = z;
             w22Var.R1.invalidate();
         }
-        if (!w22Var.i3 && !zg7.s1(i2).L3() && !ygc.h(i2).p() && w22Var.M0 > zg7.s1(i2).l4.p1.f() && w22Var.M0 < zg7.s1(i2).l4.q1.f()) {
+        if (!w22Var.i3 && !yg7.s1(i2).L3() && !xgc.h(i2).p() && w22Var.M0 > yg7.s1(i2).l4.q1.f() && w22Var.M0 < yg7.s1(i2).l4.r1.f()) {
             w22Var.i3 = true;
             w22Var.b1(this.c);
         }

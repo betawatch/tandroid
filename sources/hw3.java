@@ -4,7 +4,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class hw3 extends r44 {
     public int V2;
@@ -13,8 +13,8 @@ public final class hw3 extends r44 {
     public final /* synthetic */ nw3 Y2;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public hw3(nw3 nw3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, stb stbVar, boolean z4) {
-        super(eVar, z, false, false, context, z2, null, null, z3, stbVar, false, z4);
+    public hw3(nw3 nw3Var, e eVar, boolean z, Context context, boolean z2, boolean z3, rtb rtbVar, boolean z4) {
+        super(eVar, z, false, false, context, z2, null, null, z3, rtbVar, false, z4);
         this.Y2 = nw3Var;
     }
 
@@ -40,7 +40,7 @@ public final class hw3 extends r44 {
             }
             if (this.X2 && (i5 = this.V2) > 0 && i6 > 0 && i6 != i5) {
                 setTranslationY(i6 - i5);
-                op8.t(animate().translationY(0.0f), hb.w, 250L);
+                np8.t(animate().translationY(0.0f), hb.w, 250L);
                 this.X2 = false;
             }
             this.W2 = nw3Var.y;

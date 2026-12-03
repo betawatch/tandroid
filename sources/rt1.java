@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class rt1 implements lu1 {
     public final /* synthetic */ bw1 a;
@@ -22,11 +22,11 @@ public final class rt1 implements lu1 {
         int i;
         bw1 bw1Var = this.b;
         if (!z) {
-            t87 t87Var = (t87) bw1Var.X4.get(Integer.valueOf(bw1Var.Z4));
-            if (t87Var == null) {
-                t87Var = (t87) bw1Var.G6[0].get(bw1Var.Z4);
+            s87 s87Var = (s87) bw1Var.X4.get(Integer.valueOf(bw1Var.Z4));
+            if (s87Var == null) {
+                s87Var = (s87) bw1Var.G6[0].get(bw1Var.Z4);
             }
-            bw1Var.Jc(t87Var);
+            bw1Var.Jc(s87Var);
             return;
         }
         ArrayList arrayList = new ArrayList(bw1Var.V4);
@@ -34,7 +34,7 @@ public final class rt1 implements lu1 {
         t31 t31Var = null;
         if (z2) {
             i = ((e) bw1Var).currentAccount;
-            SharedPreferences sharedPreferences = zg7.s1(i).X3;
+            SharedPreferences sharedPreferences = yg7.s1(i).X3;
             if (bw1Var.V4.isEmpty()) {
                 sharedPreferences.edit().remove("pin_" + bw1Var.l6).commit();
             } else {
@@ -42,7 +42,7 @@ public final class rt1 implements lu1 {
             }
             bw1Var.gd(0, true);
         } else {
-            bw1Var.getNotificationCenter().k(es7.t0, Long.valueOf(bw1Var.l6), arrayList, Boolean.FALSE, null, null, 0, 0, Boolean.TRUE);
+            bw1Var.getNotificationCenter().k(ds7.t0, Long.valueOf(bw1Var.l6), arrayList, Boolean.FALSE, null, null, 0, 0, Boolean.TRUE);
         }
         t31 t31Var2 = bw1Var.P3;
         if (t31Var2 != null) {
@@ -58,7 +58,7 @@ public final class rt1 implements lu1 {
             bw1Var2 = bw1Var;
         }
         ArrayList arrayList3 = new ArrayList(bw1Var2.V4);
-        waa waaVar = new waa(this, z2, arrayList, arrayList2, b7, i2);
+        vaa vaaVar = new vaa(this, z2, arrayList, arrayList2, b7, i2);
         qt1 qt1Var = new qt1(this, z2, arrayList3, i2);
         zv1 zv1Var = bw1Var.Da;
         if (bw1Var.getParentActivity() == null) {
@@ -67,17 +67,17 @@ public final class rt1 implements lu1 {
             if (z2) {
                 q31 q31Var = new q31(bw1Var.getParentActivity(), zv1Var);
                 q31Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
-                q31Var.b.setText(pf6.M0(2131746938, null));
-                q31Var.c.setText(pf6.M0(2131746937, null));
+                q31Var.b.setText(of6.M0(2131746938, null));
+                q31Var.c.setText(of6.M0(2131746937, null));
                 o21Var = q31Var;
             } else {
                 a31 a31Var = new a31(bw1Var.getParentActivity(), zv1Var);
                 a31Var.g(R.raw.ic_unpin, 28, 28, "Pin", "Line");
-                a31Var.b.setText(pf6.G(b7, "MessagesUnpinned", new Object[0]));
+                a31Var.b.setText(of6.G(b7, "MessagesUnpinned", new Object[0]));
                 o21Var = a31Var;
             }
             r31 r31Var = new r31(zv1Var, bw1Var.getParentActivity(), true);
-            r31Var.b = waaVar;
+            r31Var.b = vaaVar;
             r31Var.c = qt1Var;
             o21Var.setButton(r31Var);
             t31Var = t31.g(bw1Var, o21Var, 5000);

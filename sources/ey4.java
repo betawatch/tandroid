@@ -1,9 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.content.Context;
+import android.os.CancellationSignal;
+import android.os.Handler;
+import android.os.Looper;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ey4 extends hy4 {
-    public ey4(CharSequence charSequence) {
-        super(charSequence, "android.credentials.GetCredentialException.TYPE_USER_CANCELED");
+public final class ey4 extends o43 {
+    public final Context e;
+    public e43 f;
+    public Executor g;
+    public CancellationSignal h;
+    public final n33 i;
+
+    public ey4(Context context) {
+        context.getClass();
+        this.e = context;
+        this.i = new n33(this, new Handler(Looper.getMainLooper()), (byte) 4);
     }
 }

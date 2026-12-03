@@ -4,25 +4,25 @@ import android.app.Activity;
 import java.lang.ref.WeakReference;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class mv0 implements as7, bs7 {
+public final class mv0 implements zr7, as7 {
     public final /* synthetic */ byte a;
     public final Object b;
     public final Object c;
 
-    public mv0(es7 es7Var, as7 as7Var) {
+    public mv0(ds7 ds7Var, zr7 zr7Var) {
         this.a = (byte) 2;
-        this.b = new hea(es7Var, this);
-        this.c = new WeakReference(as7Var);
-    }
-
-    @Override // bs7
-    public final void a() {
-        ((hea) this.b).a();
+        this.b = new gea(ds7Var, this);
+        this.c = new WeakReference(zr7Var);
     }
 
     @Override // as7
+    public final void a() {
+        ((gea) this.b).a();
+    }
+
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
         byte b = this.a;
         Object obj = this.b;
@@ -33,7 +33,7 @@ public final class mv0 implements as7, bs7 {
                     int intValue = ((Integer) objArr[0]).intValue();
                     int[] iArr = (int[]) objArr[2];
                     if (intValue == 5000) {
-                        es7.e().n(this, es7.g5);
+                        ds7.e().n(this, ds7.g5);
                         ow0 ow0Var = (ow0) obj2;
                         if (iArr[0] != 0) {
                             ow0Var.u((mw0) obj, "scan_qr_popup_closed", new JSONObject());
@@ -41,7 +41,7 @@ public final class mv0 implements as7, bs7 {
                         } else {
                             Activity activity = ow0Var.a0;
                             if (activity != null) {
-                                ow0Var.h0 = lb1.j0(activity, 3, new if9(ow0Var, (byte) 11));
+                                ow0Var.h0 = lb1.j0(activity, 3, new hf9(ow0Var, (byte) 11));
                                 break;
                             }
                         }
@@ -51,27 +51,27 @@ public final class mv0 implements as7, bs7 {
             case 1:
                 if (i == 278) {
                     ((pd) obj).dismiss();
-                    es7.e().n(this, i);
-                    ol.e3(new rc5(this, (byte) 19), 100L);
+                    ds7.e().n(this, i);
+                    ol.e3(new qc5(this, (byte) 19), 100L);
                     break;
                 }
                 break;
             default:
-                as7 as7Var = (as7) ((WeakReference) obj2).get();
-                if (as7Var == null) {
-                    ve4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
+                zr7 zr7Var = (zr7) ((WeakReference) obj2).get();
+                if (zr7Var == null) {
+                    ue4.d("MEMORY_LEAK observer " + i + " with destroyed WeakReference");
                     a();
                     break;
                 } else {
-                    as7Var.didReceivedNotification(i, i2, objArr);
+                    zr7Var.didReceivedNotification(i, i2, objArr);
                     break;
                 }
         }
     }
 
-    public /* synthetic */ mv0(as7 as7Var, Object obj, byte b) {
+    public /* synthetic */ mv0(zr7 zr7Var, Object obj, byte b) {
         this.a = b;
-        this.c = as7Var;
+        this.c = zr7Var;
         this.b = obj;
     }
 }

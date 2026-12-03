@@ -2,7 +2,7 @@
 
 import org.telegram.ui.DataSettingsActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a93 implements Runnable {
     public final /* synthetic */ byte a;
@@ -36,7 +36,7 @@ public final /* synthetic */ class a93 implements Runnable {
                 DataSettingsActivity dataSettingsActivity2 = this.b;
                 a93 a93Var = new a93(dataSettingsActivity2, b2);
                 ol.e3(a93Var, 100L);
-                x71.d0(new oac((Object) dataSettingsActivity2, (Object) a93Var, System.currentTimeMillis(), (byte) 1));
+                x71.d0(new nac((Object) dataSettingsActivity2, (Object) a93Var, System.currentTimeMillis(), (byte) 1));
                 break;
         }
     }

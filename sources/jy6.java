@@ -1,108 +1,121 @@
 // default package
 
-import android.content.Context;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
-import android.net.Uri;
-import android.text.TextUtils;
-import android.util.Log;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ImageView;
-import android.widget.ProgressBar;
-import android.widget.TextView;
-import java.io.IOException;
-import java.util.ArrayList;
-import org.telegram.messenger.beta.R;
+import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.gms.common.api.Scope;
+import j$.util.Objects;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.util.Comparator;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jy6 extends ArrayAdapter implements AdapterView.OnItemClickListener {
-    public final LayoutInflater a;
-    public final Drawable b;
-    public final Drawable c;
-    public final Drawable d;
-    public final Drawable e;
+public final class jy6 implements Comparator {
+    public static final jy6 b = new jy6(0);
+    public static final jy6 c = new jy6(1);
+    public static final jy6 d = new jy6(2);
+    public static final /* synthetic */ jy6 e = new jy6(3);
+    public static final /* synthetic */ jy6 f = new jy6(12);
+    public static final /* synthetic */ jy6 h = new jy6(13);
+    public final /* synthetic */ byte a;
 
-    public jy6(Context context, ArrayList arrayList) {
-        super(context, 0, arrayList);
-        this.a = LayoutInflater.from(context);
-        TypedArray obtainStyledAttributes = getContext().obtainStyledAttributes(new int[]{R.attr.mediaRouteDefaultIconDrawable, R.attr.mediaRouteTvIconDrawable, R.attr.mediaRouteSpeakerIconDrawable, R.attr.mediaRouteSpeakerGroupIconDrawable});
-        this.b = wxd.a(context, obtainStyledAttributes.getResourceId(0, 0));
-        this.c = wxd.a(context, obtainStyledAttributes.getResourceId(1, 0));
-        this.d = wxd.a(context, obtainStyledAttributes.getResourceId(2, 0));
-        this.e = wxd.a(context, obtainStyledAttributes.getResourceId(3, 0));
-        obtainStyledAttributes.recycle();
+    public /* synthetic */ jy6(byte b2) {
+        this.a = b2;
     }
 
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean areAllItemsEnabled() {
-        return false;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:25:0x0079, code lost:
+    /* JADX WARN: Code restructure failed: missing block: B:44:0x00c6, code lost:
     
-        if (r0 != null) goto L31;
+        if (r5 == null) goto L47;
      */
-    @Override // android.widget.ArrayAdapter, android.widget.Adapter
+    /* JADX WARN: Code restructure failed: missing block: B:46:?, code lost:
+    
+        return -1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:48:?, code lost:
+    
+        return 1;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:51:0x00cf, code lost:
+    
+        if (r5 != false) goto L46;
+     */
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // java.util.Comparator
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final View getView(int i, View view, ViewGroup viewGroup) {
-        Drawable createFromStream;
-        if (view == null) {
-            view = this.a.inflate(R.layout.mr_chooser_list_item, viewGroup, false);
-        }
-        g07 g07Var = (g07) getItem(i);
-        TextView textView = (TextView) view.findViewById(R.id.mr_chooser_route_name);
-        TextView textView2 = (TextView) view.findViewById(R.id.mr_chooser_route_desc);
-        textView.setText(g07Var.d);
-        String str = g07Var.e;
-        int i2 = g07Var.i;
-        if ((i2 == 2 || i2 == 1) && !TextUtils.isEmpty(str)) {
-            textView.setGravity(80);
-            textView2.setVisibility(0);
-            textView2.setText(str);
-        } else {
-            textView.setGravity(16);
-            textView2.setVisibility(8);
-            textView2.setText("");
-        }
-        view.setEnabled(g07Var.g);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        if (imageView != null) {
-            Uri uri = g07Var.f;
-            if (uri != null) {
-                try {
-                    createFromStream = Drawable.createFromStream(getContext().getContentResolver().openInputStream(uri), null);
-                } catch (IOException e) {
-                    Log.w("MediaRouteChooserDialog", "Failed to load " + uri, e);
+    public final int compare(Object obj, Object obj2) {
+        switch (this.a) {
+            case 0:
+                return ((f07) obj).d.compareToIgnoreCase(((f07) obj2).d);
+            case 1:
+                return ((f07) obj).d.compareToIgnoreCase(((f07) obj2).d);
+            case 2:
+                return ((f07) obj).d.compareToIgnoreCase(((f07) obj2).d);
+            case 3:
+                ((dfd) obj2).getClass();
+                ((dfd) obj).getClass();
+                return 0;
+            case 4:
+                return ((qn2) obj2).b() - ((qn2) obj).b();
+            case 5:
+                mq3 mq3Var = (mq3) obj;
+                mq3 mq3Var2 = (mq3) obj2;
+                int i = mq3Var.a - mq3Var2.a;
+                return i == 0 ? mq3Var.b - mq3Var2.b : i;
+            case 6:
+                Runnable runnable = (Runnable) obj;
+                Runnable runnable2 = (Runnable) obj2;
+                return (runnable2 instanceof yq3 ? ((yq3) runnable2).a : 1) - (runnable instanceof yq3 ? ((yq3) runnable).a : 1);
+            case 7:
+                jx4 jx4Var = (jx4) obj;
+                jx4 jx4Var2 = (jx4) obj2;
+                RecyclerView recyclerView = jx4Var.d;
+                if ((recyclerView == null) == (jx4Var2.d == null)) {
+                    boolean z = jx4Var.a;
+                    if (z == jx4Var2.a) {
+                        int i2 = jx4Var2.b - jx4Var.b;
+                        if (i2 == 0 && (i2 = jx4Var.c - jx4Var2.c) == 0) {
+                            return 0;
+                        }
+                        return i2;
+                    }
                 }
-            }
-            int i3 = g07Var.n;
-            createFromStream = i3 != 1 ? i3 != 2 ? g07Var.e() ? this.e : this.b : this.d : this.c;
-            imageView.setImageDrawable(createFromStream);
+                break;
+            case 8:
+                return ((y5b) obj).d - ((y5b) obj2).d;
+            case 9:
+                InetAddress inetAddress = (InetAddress) obj;
+                if (inetAddress.getClass() != ((InetAddress) obj2).getClass()) {
+                    return inetAddress instanceof Inet6Address ? -1 : 1;
+                }
+                return 0;
+            case 10:
+                return ((boc) obj).b - ((boc) obj2).b;
+            case 11:
+                coc cocVar = (coc) ((View) obj).getLayoutParams();
+                coc cocVar2 = (coc) ((View) obj2).getLayoutParams();
+                boolean z2 = cocVar.a;
+                return z2 != cocVar2.a ? z2 ? 1 : -1 : cocVar.e - cocVar2.e;
+            case 12:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            case 13:
+                ab4 ab4Var = (ab4) obj2;
+                ab4 ab4Var2 = (ab4) obj;
+                return !ab4Var2.a.equals(ab4Var.a) ? ab4Var2.a.compareTo(ab4Var.a) : Long.compare(ab4Var2.b(), ab4Var.b());
+            case 14:
+                return ((Scope) obj).b.compareTo(((Scope) obj2).b);
+            default:
+                Map.Entry entry = (Map.Entry) obj;
+                Map.Entry entry2 = (Map.Entry) obj2;
+                Objects.requireNonNull(entry);
+                Objects.requireNonNull(entry2);
+                Comparable comparable = (Comparable) entry.getKey();
+                Comparable comparable2 = (Comparable) entry2.getKey();
+                comparable.getClass();
+                comparable2.getClass();
+                return comparable.compareTo(comparable2);
         }
-        return view;
-    }
-
-    @Override // android.widget.BaseAdapter, android.widget.ListAdapter
-    public final boolean isEnabled(int i) {
-        return ((g07) getItem(i)).g;
-    }
-
-    @Override // android.widget.AdapterView.OnItemClickListener
-    public final void onItemClick(AdapterView adapterView, View view, int i, long j) {
-        g07 g07Var = (g07) getItem(i);
-        ImageView imageView = (ImageView) view.findViewById(R.id.mr_chooser_route_icon);
-        ProgressBar progressBar = (ProgressBar) view.findViewById(R.id.mr_chooser_route_progress_bar);
-        if (imageView != null && progressBar != null) {
-            imageView.setVisibility(8);
-            progressBar.setVisibility(0);
-        }
-        g07Var.l();
     }
 }

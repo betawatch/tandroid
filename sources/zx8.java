@@ -1,178 +1,111 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
+import android.os.Build;
+import android.view.View;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class zx8 implements w25, hm0, f25 {
-    public final yx8 a;
-    public final Paint b = new Paint(1);
-    public final Paint c = new Paint();
-    public RadialGradient d;
-    public int e;
-    public float f;
-    public final /* synthetic */ ay8 h;
+public final class zx8 {
+    public static final float[] m = new ColorMatrix().getArray();
+    public static final float[] n;
+    public static final lpf o;
+    public final r15 a;
+    public final q15 b;
+    public final im0 c;
+    public final im0 d;
+    public final im0 e;
+    public final y25 f;
+    public final ae9 g;
+    public final ae9 h;
+    public int i;
+    public boolean j;
+    public float k;
+    public float l;
 
-    public zx8(ay8 ay8Var, yx8 yx8Var) {
-        this.h = ay8Var;
-        this.a = yx8Var;
+    static {
+        ColorMatrix colorMatrix = new ColorMatrix();
+        ol.i(colorMatrix, 0.65f);
+        ol.m2(colorMatrix, 0.5f);
+        n = colorMatrix.getArray();
+        o = new lpf((byte) 23);
     }
 
-    @Override // f25
-    public final int a() {
-        return j().a();
-    }
-
-    @Override // hm0
-    public final gm0 b() {
-        return new gm0(this, this, this);
-    }
-
-    @Override // f25
-    public final void d(float f, float f2, int i, Canvas canvas, RectF rectF) {
-        float f3;
-        int i2;
-        Canvas canvas2;
-        RectF rectF2;
-        ay8 ay8Var = this.h;
-        yx8 yx8Var = this.a;
-        float f4 = yx8Var != null ? ay8Var.l : 0.0f;
-        if (f4 < 1.0f) {
-            r15 r15Var = ay8Var.b;
-            if (r15Var == null) {
-                r15Var = null;
-            }
-            r15Var.d(f, f2, i, canvas, rectF);
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
-            float f5 = 1.0f - ay8Var.k;
-            if (f5 > 0.0f) {
-                canvas2.save();
-                float f6 = 1.0f / i2;
-                canvas2.scale(f6, f6);
-                f3 = f;
-                canvas2.translate(-f3, -f2);
-                i(canvas2, rectF2.left, rectF2.top, rectF2.right, rectF2.bottom, f5, i2 << 1);
-                canvas2.restore();
-            } else {
-                f3 = f;
-            }
+    public zx8(d25 d25Var, ch0 ch0Var) {
+        ae9 ae9Var = new ae9(0, false);
+        this.g = ae9Var;
+        ae9 ae9Var2 = new ae9(0, false);
+        this.h = ae9Var2;
+        if (Build.VERSION.SDK_INT >= 31) {
+            ch0Var.l = true;
+            r15 r15Var = ch0Var.g;
+            this.a = r15Var;
+            this.b = r15Var != null ? r15Var.d(4) : null;
         } else {
-            f3 = f;
-            i2 = i;
-            canvas2 = canvas;
-            rectF2 = rectF;
+            this.a = null;
+            this.b = null;
         }
-        if (f4 > 0.0f) {
-            if (f4 < 1.0f) {
-                canvas2.saveLayerAlpha(null, (int) (f4 * 255.0f));
-            }
-            (op8.A(yx8Var) ? yx8Var : null).d(f3, f2, i2, canvas2, rectF2);
-            if (f4 < 1.0f) {
-                canvas.restore();
-            }
+        yx8 yx8Var = new yx8(this, null);
+        yx8 yx8Var2 = new yx8(this, new xx8(ch0Var.c));
+        im0 im0Var = new im0(yx8Var, yx8Var, yx8Var);
+        im0Var.j = d25Var;
+        im0Var.g = ae9Var;
+        im0Var.f = ae9Var2;
+        this.c = im0Var;
+        im0 im0Var2 = new im0(yx8Var2, yx8Var2, yx8Var2);
+        im0Var2.j = d25Var;
+        im0Var2.g = ae9Var;
+        im0Var2.f = ae9Var2;
+        this.d = im0Var2;
+        im0Var2.k = true;
+        y25 y25Var = new y25(yx8Var2, new xx8(ch0Var.f));
+        this.f = y25Var;
+        im0 im0Var3 = new im0(y25Var, y25Var, y25Var);
+        im0Var3.j = d25Var;
+        im0Var3.g = ae9Var;
+        im0Var3.f = ae9Var2;
+        this.e = im0Var3;
+        im0Var3.k = true;
+    }
+
+    public final void a() {
+        Iterator it = this.h.iterator();
+        while (it.hasNext()) {
+            ((gm0) it.next()).updateColors();
+        }
+        Iterator it2 = this.g.iterator();
+        while (it2.hasNext()) {
+            ((View) it2.next()).invalidate();
         }
     }
 
-    @Override // w25
-    public final void e(float f, float f2, float f3, float f4, Canvas canvas) {
-        yx8 yx8Var = this.a;
-        ay8 ay8Var = this.h;
-        float f5 = yx8Var != null ? ay8Var.l : 0.0f;
-        if (f5 < 1.0f) {
-            if (ay8Var.b == null || !canvas.isHardwareAccelerated()) {
-                float f6 = ay8Var.k;
-                if (f6 > 0.0f) {
-                    int p1 = xtb.p1(f6 * 0.5f, -16777216);
-                    Paint paint = this.c;
-                    paint.setColor(p1);
-                    canvas.drawRect(f, f2, f3, f4, paint);
+    public final void b(float f) {
+        r15 r15Var;
+        ColorMatrixColorFilter colorMatrixColorFilter;
+        if (this.k != f) {
+            this.k = f;
+            if (Build.VERSION.SDK_INT >= 31 && (r15Var = this.a) != null) {
+                if (f > 0.0f) {
+                    float[] fArr = m;
+                    int length = fArr.length;
+                    float[] fArr2 = new float[length];
+                    for (int i = 0; i < length; i++) {
+                        fArr2[i] = ol.S1(fArr[i], n[i], f);
+                    }
+                    colorMatrixColorFilter = new ColorMatrixColorFilter(fArr2);
+                } else {
+                    colorMatrixColorFilter = null;
                 }
-            } else {
-                ay8Var.b.e(f, f2, f3, f4, canvas);
+                if (r15Var.k != colorMatrixColorFilter) {
+                    r15Var.k = colorMatrixColorFilter;
+                    for (int i2 = 0; i2 < r15Var.b; i2++) {
+                        ((p15) r15Var.a.get(i2)).c(colorMatrixColorFilter);
+                    }
+                }
             }
-            float f7 = 1.0f - ay8Var.k;
-            if (f7 > 0.0f) {
-                i(canvas, f, f2, f3, f4, f7, 0.0f);
-            }
+            a();
         }
-        if (f5 > 0.0f) {
-            if (f5 < 1.0f) {
-                canvas.saveLayerAlpha(f, f2, f3, f4, (int) (f5 * 255.0f));
-            }
-            this.a.e(f, f2, f3, f4, canvas);
-            if (f5 < 1.0f) {
-                canvas.restore();
-            }
-        }
-    }
-
-    @Override // f25
-    public final int f() {
-        return j().f();
-    }
-
-    @Override // f25
-    public final int g() {
-        return j().g();
-    }
-
-    @Override // f25
-    public final boolean h() {
-        r15 r15Var = this.h.b;
-        if (r15Var == null) {
-            r15Var = null;
-        }
-        yx8 yx8Var = this.a;
-        yx8 yx8Var2 = op8.A(yx8Var) ? yx8Var : null;
-        if (r15Var == null || r15Var.f() <= 1) {
-            return false;
-        }
-        return yx8Var == null || (yx8Var2 != null && yx8Var2.h());
-    }
-
-    public final void i(Canvas canvas, float f, float f2, float f3, float f4, float f5, float f6) {
-        ay8 ay8Var = this.h;
-        boolean z = ay8Var.j;
-        Paint paint = this.b;
-        if (!z) {
-            paint.setShader(null);
-            paint.setColor(xtb.p1(f5, ay8Var.i));
-            canvas.drawRect(f - f6, f2 - f6, f3 + f6, f4 + f6, paint);
-            return;
-        }
-        float f7 = f3 - f;
-        float max = Math.max(1.0f, 0.65f * f7);
-        if (this.d == null || this.e != ay8Var.i || this.f != max) {
-            this.e = ay8Var.i;
-            this.f = max;
-            this.d = new RadialGradient(0.0f, 0.0f, max, xtb.p1(0.8f, ay8Var.i), ay8Var.i, Shader.TileMode.CLAMP);
-        }
-        canvas.save();
-        canvas.translate((f + f3) / 2.0f, (f2 + f4) / 2.0f);
-        paint.setShader(this.d);
-        paint.setColor(-16777216);
-        paint.setAlpha((int) (255.0f * f5));
-        canvas.drawRect(((f - f3) / 2.0f) - f6, ((f2 - f4) / 2.0f) - f6, (f7 / 2.0f) + f6, cq1.z(f4, f2, 2.0f, f6), paint);
-        canvas.restore();
-    }
-
-    public final f25 j() {
-        r15 r15Var = this.h.b;
-        if (r15Var == null) {
-            r15Var = null;
-        }
-        yx8 yx8Var = this.a;
-        yx8 yx8Var2 = op8.A(yx8Var) ? yx8Var : null;
-        return (yx8Var2 == null || r15Var.f() < yx8Var2.f()) ? r15Var : yx8Var2;
-    }
-
-    @Override // hm0
-    public final void c(gm0 gm0Var) {
     }
 }

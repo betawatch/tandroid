@@ -11,9 +11,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_iv;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class xw implements ei8 {
+public final class xw implements di8 {
     public final TLRPC.WebPage a;
     public final List b;
     public final /* synthetic */ o c;
@@ -24,12 +24,12 @@ public final class xw implements ei8 {
         this.b = list;
     }
 
-    @Override // ei8
+    @Override // di8
     public final boolean a(int i) {
         return i < this.b.size() && i >= 0 && ox.g(this.a, get(i));
     }
 
-    @Override // ei8
+    @Override // di8
     public final File b(int i) {
         TLRPC.Document a;
         TLRPC.PhotoSize x;
@@ -39,7 +39,7 @@ public final class xw implements ei8 {
             TLRPC.WebPage webPage = this.a;
             if (z) {
                 TLRPC.Photo e = ox.e(webPage, ((TL_iv.pageBlockPhoto) pageBlock).photo_id);
-                if (e != null && (x = qe4.x(e.sizes, ol.Z0(false), false, null, false)) != null) {
+                if (e != null && (x = pe4.x(e.sizes, ol.Z0(false), false, null, false)) != null) {
                     return ox.c(x);
                 }
             } else if ((pageBlock instanceof TL_iv.pageBlockVideo) && (a = ox.a(webPage, ((TL_iv.pageBlockVideo) pageBlock).video_id)) != null) {
@@ -49,16 +49,16 @@ public final class xw implements ei8 {
         return null;
     }
 
-    @Override // ei8
+    @Override // di8
     public final String c(int i) {
         TLObject d = d(i);
         if (d instanceof TLRPC.Photo) {
-            d = qe4.x(((TLRPC.Photo) d).sizes, ol.Z0(false), false, null, false);
+            d = pe4.x(((TLRPC.Photo) d).sizes, ol.Z0(false), false, null, false);
         }
-        return qe4.s(null, d);
+        return pe4.s(null, d);
     }
 
-    @Override // ei8
+    @Override // di8
     public final TLObject d(int i) {
         if (i < this.b.size() && i >= 0) {
             TL_iv.PageBlock pageBlock = get(i);
@@ -74,7 +74,7 @@ public final class xw implements ei8 {
         return null;
     }
 
-    @Override // ei8
+    @Override // di8
     public final boolean e(int i) {
         if (i < this.b.size() && i >= 0 && !ox.g(this.a, get(i))) {
             px pxVar = this.c.v0[0].c;
@@ -87,11 +87,11 @@ public final class xw implements ei8 {
         return false;
     }
 
-    @Override // ei8
+    @Override // di8
     public final TLRPC.PhotoSize f(TLObject tLObject, int[] iArr) {
         TLRPC.PhotoSize x;
         if (!(tLObject instanceof TLRPC.Photo)) {
-            if (!(tLObject instanceof TLRPC.Document) || (x = qe4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
+            if (!(tLObject instanceof TLRPC.Document) || (x = pe4.x(((TLRPC.Document) tLObject).thumbs, 90, false, null, false)) == null) {
                 return null;
             }
             int i = x.size;
@@ -101,7 +101,7 @@ public final class xw implements ei8 {
             }
             return x;
         }
-        TLRPC.PhotoSize x2 = qe4.x(((TLRPC.Photo) tLObject).sizes, ol.Z0(false), false, null, false);
+        TLRPC.PhotoSize x2 = pe4.x(((TLRPC.Photo) tLObject).sizes, ol.Z0(false), false, null, false);
         if (x2 == null) {
             iArr[0] = -1;
             return null;
@@ -114,22 +114,22 @@ public final class xw implements ei8 {
         return x2;
     }
 
-    @Override // ei8
+    @Override // di8
     public final Object g() {
         return this.a;
     }
 
-    @Override // ei8
+    @Override // di8
     public final TL_iv.PageBlock get(int i) {
         return (TL_iv.PageBlock) this.b.get(i);
     }
 
-    @Override // ei8
+    @Override // di8
     public final List getAll() {
         return this.b;
     }
 
-    @Override // ei8
+    @Override // di8
     public final void h(TL_iv.PageBlock pageBlock) {
         o oVar = this.c;
         int childCount = oVar.v0[0].b.getChildCount();
@@ -149,7 +149,7 @@ public final class xw implements ei8 {
     /* JADX WARN: Multi-variable type inference failed */
     /* JADX WARN: Removed duplicated region for block: B:20:0x0088 A[RETURN] */
     /* JADX WARN: Removed duplicated region for block: B:7:0x002b  */
-    @Override // ei8
+    @Override // di8
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
@@ -173,11 +173,11 @@ public final class xw implements ei8 {
                     return z;
                 }
                 Spannable spannable = (Spannable) z;
-                nrb[] nrbVarArr = (nrb[]) spannable.getSpans(0, z.length(), nrb.class);
+                mrb[] mrbVarArr = (mrb[]) spannable.getSpans(0, z.length(), mrb.class);
                 SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(z.toString());
-                if (nrbVarArr != null && nrbVarArr.length > 0) {
-                    for (int i2 = 0; i2 < nrbVarArr.length; i2++) {
-                        spannableStringBuilder2.setSpan(new ww(this, nrbVarArr[i2].b, (byte) 1), spannable.getSpanStart(nrbVarArr[i2]), spannable.getSpanEnd(nrbVarArr[i2]), 33);
+                if (mrbVarArr != null && mrbVarArr.length > 0) {
+                    for (int i2 = 0; i2 < mrbVarArr.length; i2++) {
+                        spannableStringBuilder2.setSpan(new ww(this, mrbVarArr[i2].b, (byte) 1), spannable.getSpanStart(mrbVarArr[i2]), spannable.getSpanEnd(mrbVarArr[i2]), 33);
                     }
                 }
                 return spannableStringBuilder2;
@@ -188,7 +188,7 @@ public final class xw implements ei8 {
         }
     }
 
-    @Override // ei8
+    @Override // di8
     public final int j() {
         return this.b.size();
     }

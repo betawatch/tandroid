@@ -4,7 +4,7 @@ import android.text.TextUtils;
 import j$.util.Objects;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class cf3 extends jf3 implements Comparable {
     public final boolean E;
@@ -41,8 +41,8 @@ public final class cf3 extends jf3 implements Comparable {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public cf3(int i, r7c r7cVar, int i2, gf3 gf3Var, int i3, boolean z, af3 af3Var, int i4) {
-        super(i, r7cVar, i2);
+    public cf3(int i, q7c q7cVar, int i2, gf3 gf3Var, int i3, boolean z, af3 af3Var, int i4) {
+        super(i, q7cVar, i2);
         int i5;
         int i6;
         boolean z2;
@@ -50,31 +50,31 @@ public final class cf3 extends jf3 implements Comparable {
         int i7;
         int i8;
         int i9;
-        dr4 dr4Var;
+        cr4 cr4Var;
         boolean z3;
         gf3 gf3Var2;
         boolean z4;
-        y7c y7cVar;
+        x7c x7cVar;
         boolean z5;
         this.n = gf3Var;
         boolean z6 = gf3Var.z0;
-        te9 te9Var = gf3Var.v;
-        te9 te9Var2 = gf3Var.q;
+        se9 se9Var = gf3Var.v;
+        se9 se9Var2 = gf3Var.q;
         int i10 = z6 ? 24 : 16;
         byte b = 0;
         this.E = false;
         this.h = lf3.h(this.d.d);
-        this.r = ny6.c(i3, false);
+        this.r = my6.c(i3, false);
         int i11 = 0;
         while (true) {
-            int i12 = te9Var2.d;
+            int i12 = se9Var2.d;
             i5 = ConnectionsManager.DEFAULT_DATACENTER_ID;
             if (i11 >= i12) {
                 i6 = 0;
                 i11 = Integer.MAX_VALUE;
                 break;
             } else {
-                i6 = lf3.g(this.d, (String) te9Var2.get(i11), false);
+                i6 = lf3.g(this.d, (String) se9Var2.get(i11), false);
                 if (i6 > 0) {
                     break;
                 } else {
@@ -88,11 +88,11 @@ public final class cf3 extends jf3 implements Comparable {
         int i14 = gf3Var.s;
         this.x = (i13 == 0 || i13 != i14) ? Integer.bitCount(i13 & i14) : Integer.MAX_VALUE;
         this.y = lf3.f(this.d, gf3Var.r);
-        dr4 dr4Var2 = this.d;
-        int i15 = dr4Var2.f;
+        cr4 cr4Var2 = this.d;
+        int i15 = cr4Var2.f;
         this.F = i15 == 0 || (i15 & 1) != 0;
-        this.I = (dr4Var2.e & 1) != 0;
-        String str = dr4Var2.t;
+        this.I = (cr4Var2.e & 1) != 0;
+        String str = cr4Var2.t;
         if (str != null) {
             switch (str.hashCode()) {
                 case -2123537834:
@@ -128,13 +128,13 @@ public final class cf3 extends jf3 implements Comparable {
                     break;
             }
             this.P = z2;
-            int i16 = dr4Var2.N;
+            int i16 = cr4Var2.N;
             this.J = i16;
-            this.K = dr4Var2.P;
-            int i17 = dr4Var2.k;
+            this.K = cr4Var2.P;
+            int i17 = cr4Var2.k;
             this.L = i17;
-            this.f = (i17 != -1 || i17 <= gf3Var.u) && (i16 == -1 || i16 <= gf3Var.t) && af3Var.apply(dr4Var2);
-            I = hic.I();
+            this.f = (i17 != -1 || i17 <= gf3Var.u) && (i16 == -1 || i16 <= gf3Var.t) && af3Var.apply(cr4Var2);
+            I = gic.I();
             i7 = 0;
             while (true) {
                 if (i7 >= I.length) {
@@ -151,9 +151,9 @@ public final class cf3 extends jf3 implements Comparable {
             this.H = i8;
             i9 = 0;
             while (true) {
-                if (i9 < te9Var.d) {
+                if (i9 < se9Var.d) {
                     String str2 = this.d.t;
-                    if (str2 == null || !str2.equals(te9Var.get(i9))) {
+                    if (str2 == null || !str2.equals(se9Var.get(i9))) {
                         i9++;
                     } else {
                         i5 = i9;
@@ -163,25 +163,25 @@ public final class cf3 extends jf3 implements Comparable {
             this.M = i5;
             this.N = (i3 & 384) != 128;
             this.O = (i3 & 64) != 64;
-            dr4Var = this.d;
+            cr4Var = this.d;
             z3 = this.f;
             gf3Var2 = this.n;
             z4 = gf3Var2.B0;
-            y7cVar = gf3Var2.w;
-            if (ny6.c(i3, z4) && ((z3 || gf3Var2.y0) && (y7cVar.a != 2 || lf3.j(gf3Var2, i3, dr4Var)))) {
-                b = (ny6.c(i3, false) || !z3 || dr4Var.k == -1 || gf3Var2.G || gf3Var2.F || (!gf3Var2.C0 && z) || y7cVar.a == 2 || (i3 & i10) == 0) ? (byte) 1 : (byte) 2;
+            x7cVar = gf3Var2.w;
+            if (my6.c(i3, z4) && ((z3 || gf3Var2.y0) && (x7cVar.a != 2 || lf3.j(gf3Var2, i3, cr4Var)))) {
+                b = (my6.c(i3, false) || !z3 || cr4Var.k == -1 || gf3Var2.G || gf3Var2.F || (!gf3Var2.C0 && z) || x7cVar.a == 2 || (i3 & i10) == 0) ? (byte) 1 : (byte) 2;
             }
             this.e = b;
         }
         z2 = false;
         this.P = z2;
-        int i162 = dr4Var2.N;
+        int i162 = cr4Var2.N;
         this.J = i162;
-        this.K = dr4Var2.P;
-        int i172 = dr4Var2.k;
+        this.K = cr4Var2.P;
+        int i172 = cr4Var2.k;
         this.L = i172;
-        this.f = (i172 != -1 || i172 <= gf3Var.u) && (i162 == -1 || i162 <= gf3Var.t) && af3Var.apply(dr4Var2);
-        I = hic.I();
+        this.f = (i172 != -1 || i172 <= gf3Var.u) && (i162 == -1 || i162 <= gf3Var.t) && af3Var.apply(cr4Var2);
+        I = gic.I();
         i7 = 0;
         while (true) {
             if (i7 >= I.length) {
@@ -192,20 +192,20 @@ public final class cf3 extends jf3 implements Comparable {
         this.H = i8;
         i9 = 0;
         while (true) {
-            if (i9 < te9Var.d) {
+            if (i9 < se9Var.d) {
             }
             i9++;
         }
         this.M = i5;
         this.N = (i3 & 384) != 128;
         this.O = (i3 & 64) != 64;
-        dr4Var = this.d;
+        cr4Var = this.d;
         z3 = this.f;
         gf3Var2 = this.n;
         z4 = gf3Var2.B0;
-        y7cVar = gf3Var2.w;
-        if (ny6.c(i3, z4)) {
-            if (ny6.c(i3, false)) {
+        x7cVar = gf3Var2.w;
+        if (my6.c(i3, z4)) {
+            if (my6.c(i3, false)) {
             }
         }
         this.e = b;
@@ -221,42 +221,42 @@ public final class cf3 extends jf3 implements Comparable {
         int i;
         String str;
         cf3 cf3Var = (cf3) jf3Var;
-        dr4 dr4Var = cf3Var.d;
+        cr4 cr4Var = cf3Var.d;
         this.n.getClass();
-        dr4 dr4Var2 = this.d;
-        int i2 = dr4Var2.N;
-        if (i2 == -1 || i2 != dr4Var.N) {
+        cr4 cr4Var2 = this.d;
+        int i2 = cr4Var2.N;
+        if (i2 == -1 || i2 != cr4Var.N) {
             return false;
         }
-        return (this.E || ((str = dr4Var2.t) != null && TextUtils.equals(str, dr4Var.t))) && (i = dr4Var2.P) != -1 && i == dr4Var.P && this.N == cf3Var.N && this.O == cf3Var.O;
+        return (this.E || ((str = cr4Var2.t) != null && TextUtils.equals(str, cr4Var.t))) && (i = cr4Var2.P) != -1 && i == cr4Var.P && this.N == cf3Var.N && this.O == cf3Var.O;
     }
 
     @Override // java.lang.Comparable
     /* renamed from: c, reason: merged with bridge method [inline-methods] */
     public final int compareTo(cf3 cf3Var) {
-        cz7 cz7Var;
-        cz7 a;
+        bz7 bz7Var;
+        bz7 a;
         boolean z = this.r;
         boolean z2 = this.f;
         if (z2 && z) {
             a = lf3.l;
-            cz7Var = a;
+            bz7Var = a;
         } else {
-            cz7 cz7Var2 = lf3.l;
-            cz7Var = cz7Var2;
-            a = cz7Var2.a();
+            bz7 bz7Var2 = lf3.l;
+            bz7Var = bz7Var2;
+            a = bz7Var2.a();
         }
         boolean z3 = cf3Var.r;
         int i = cf3Var.L;
         fr2 c = fr2.a.c(z, z3);
         Integer valueOf = Integer.valueOf(this.w);
         Integer valueOf2 = Integer.valueOf(cf3Var.w);
-        so7 so7Var = so7.c;
-        fr2 b = c.b(valueOf, valueOf2, so7Var).a(this.s, cf3Var.s).a(this.x, cf3Var.x).b(Integer.valueOf(this.y), Integer.valueOf(cf3Var.y), so7Var).c(this.I, cf3Var.I).c(this.F, cf3Var.F).b(Integer.valueOf(this.G), Integer.valueOf(cf3Var.G), so7Var).a(this.H, cf3Var.H).c(z2, cf3Var.f).b(Integer.valueOf(this.M), Integer.valueOf(cf3Var.M), so7Var);
+        ro7 ro7Var = ro7.c;
+        fr2 b = c.b(valueOf, valueOf2, ro7Var).a(this.s, cf3Var.s).a(this.x, cf3Var.x).b(Integer.valueOf(this.y), Integer.valueOf(cf3Var.y), ro7Var).c(this.I, cf3Var.I).c(this.F, cf3Var.F).b(Integer.valueOf(this.G), Integer.valueOf(cf3Var.G), ro7Var).a(this.H, cf3Var.H).c(z2, cf3Var.f).b(Integer.valueOf(this.M), Integer.valueOf(cf3Var.M), ro7Var);
         boolean z4 = this.n.F;
         int i2 = this.L;
         if (z4) {
-            b = b.b(Integer.valueOf(i2), Integer.valueOf(i), cz7Var.a());
+            b = b.b(Integer.valueOf(i2), Integer.valueOf(i), bz7Var.a());
         }
         fr2 b2 = b.c(this.N, cf3Var.N).c(this.O, cf3Var.O).c(this.P, cf3Var.P).b(Integer.valueOf(this.J), Integer.valueOf(cf3Var.J), a).b(Integer.valueOf(this.K), Integer.valueOf(cf3Var.K), a);
         if (Objects.equals(this.h, cf3Var.h)) {

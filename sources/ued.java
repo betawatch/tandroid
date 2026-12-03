@@ -1,72 +1,24 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-import android.os.Parcel;
-import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+import j$.util.Objects;
+import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ued extends c4 {
-    public static final Parcelable.Creator<ued> CREATOR = new kcd((byte) 15);
-    public final int a;
-    public final IBinder b;
-    public final ru2 c;
-    public final boolean d;
-    public final boolean e;
+public final class ued implements qb8 {
+    public final /* synthetic */ BasePendingResult a;
+    public final /* synthetic */ pib b;
 
-    public ued(int i, IBinder iBinder, ru2 ru2Var, boolean z, boolean z2) {
-        this.a = i;
-        this.b = iBinder;
-        this.c = ru2Var;
-        this.d = z;
-        this.e = z2;
+    public ued(pib pibVar, BasePendingResult basePendingResult) {
+        this.a = basePendingResult;
+        Objects.requireNonNull(pibVar);
+        this.b = pibVar;
     }
 
-    public final boolean equals(Object obj) {
-        Object spfVar;
-        if (obj == null) {
-            return false;
-        }
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof ued)) {
-            return false;
-        }
-        ued uedVar = (ued) obj;
-        if (!this.c.equals(uedVar.c)) {
-            return false;
-        }
-        Object obj2 = null;
-        IBinder iBinder = this.b;
-        if (iBinder == null) {
-            spfVar = null;
-        } else {
-            int i = f5.b;
-            IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            spfVar = queryLocalInterface instanceof rm5 ? (rm5) queryLocalInterface : new spf(iBinder, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        IBinder iBinder2 = uedVar.b;
-        if (iBinder2 != null) {
-            int i2 = f5.b;
-            IInterface queryLocalInterface2 = iBinder2.queryLocalInterface("com.google.android.gms.common.internal.IAccountAccessor");
-            obj2 = queryLocalInterface2 instanceof rm5 ? (rm5) queryLocalInterface2 : new spf(iBinder2, "com.google.android.gms.common.internal.IAccountAccessor", (byte) 4);
-        }
-        return q1f.a(spfVar, obj2);
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 1, 4);
-        parcel.writeInt(this.a);
-        w4f.f(parcel, 2, this.b);
-        w4f.k(parcel, 3, this.c, i);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.e ? 1 : 0);
-        w4f.s(parcel, r);
+    @Override // qb8
+    public final void a(Status status) {
+        ((Map) this.b.b).remove(this.a);
     }
 }

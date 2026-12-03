@@ -1,65 +1,110 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jm6 extends c4 {
-    public static final Parcelable.Creator<jm6> CREATOR = new lbf((byte) 20);
-    public ArrayList E;
-    public String F;
-    public String G;
-    public ArrayList H;
-    public boolean I;
-    public ArrayList J;
-    public ArrayList K;
-    public ArrayList L;
-    public hm6 M;
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public String h;
-    public String n;
-    public String r;
-    public String s;
-    public int w;
-    public ArrayList x;
-    public mxb y;
+public class jm6 {
+    public final byte a;
+    public final fj4 b;
+    public final wk7 c;
+    public int d;
+    public int e;
+    public int f;
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 2, this.a);
-        w4f.l(parcel, 3, this.b);
-        w4f.l(parcel, 4, this.c);
-        w4f.l(parcel, 5, this.d);
-        w4f.l(parcel, 6, this.e);
-        w4f.l(parcel, 7, this.f);
-        w4f.l(parcel, 8, this.h);
-        w4f.l(parcel, 9, this.n);
-        w4f.l(parcel, 10, this.r);
-        w4f.l(parcel, 11, this.s);
-        int i2 = this.w;
-        w4f.q(parcel, 12, 4);
-        parcel.writeInt(i2);
-        w4f.p(parcel, 13, this.x);
-        w4f.k(parcel, 14, this.y, i);
-        w4f.p(parcel, 15, this.E);
-        w4f.l(parcel, 16, this.F);
-        w4f.l(parcel, 17, this.G);
-        w4f.p(parcel, 18, this.H);
-        boolean z = this.I;
-        w4f.q(parcel, 19, 4);
-        parcel.writeInt(z ? 1 : 0);
-        w4f.p(parcel, 20, this.J);
-        w4f.p(parcel, 21, this.K);
-        w4f.p(parcel, 22, this.L);
-        w4f.k(parcel, 23, this.M, i);
-        w4f.s(parcel, r);
+    /* JADX WARN: Multi-variable type inference failed */
+    public jm6(int i) {
+        this.a = i;
+        if (i <= 0) {
+            nf6.i("maxSize <= 0");
+            throw null;
+        }
+        this.b = new fj4((byte) 13);
+        this.c = new wk7((byte) 21);
+    }
+
+    public final Object a(Object obj) {
+        synchronized (this.c) {
+            Object obj2 = ((LinkedHashMap) this.b.b).get(obj);
+            if (obj2 != null) {
+                this.e++;
+                return obj2;
+            }
+            this.f++;
+            return null;
+        }
+    }
+
+    public final Object b(Object obj, Object obj2) {
+        Object put;
+        synchronized (this.c) {
+            this.d++;
+            put = ((LinkedHashMap) this.b.b).put(obj, obj2);
+            if (put != null) {
+                this.d--;
+            }
+        }
+        c(this.a);
+        return put;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:12:0x0083, code lost:
+    
+        throw new java.lang.IllegalStateException("LruCache.sizeOf() is reporting inconsistent results!");
+     */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final void c(int i) {
+        while (true) {
+            synchronized (this.c) {
+                if (this.d < 0 || (((LinkedHashMap) this.b.b).isEmpty() && this.d != 0)) {
+                    break;
+                }
+                if (this.d <= i || ((LinkedHashMap) this.b.b).isEmpty()) {
+                    break;
+                }
+                Set entrySet = ((LinkedHashMap) this.b.b).entrySet();
+                entrySet.getClass();
+                Object obj = null;
+                if (entrySet instanceof List) {
+                    List list = (List) entrySet;
+                    if (!list.isEmpty()) {
+                        obj = list.get(0);
+                    }
+                } else {
+                    Iterator it = entrySet.iterator();
+                    if (it.hasNext()) {
+                        obj = it.next();
+                    }
+                }
+                Map.Entry entry = (Map.Entry) obj;
+                if (entry == null) {
+                    return;
+                }
+                Object key = entry.getKey();
+                Object value = entry.getValue();
+                fj4 fj4Var = this.b;
+                key.getClass();
+                ((LinkedHashMap) fj4Var.b).remove(key);
+                int i2 = this.d;
+                value.getClass();
+                this.d = i2 - 1;
+            }
+        }
+    }
+
+    public final String toString() {
+        String str;
+        synchronized (this.c) {
+            int i = this.e;
+            int i2 = this.f + i;
+            str = "LruCache[maxSize=" + ((int) this.a) + ",hits=" + this.e + ",misses=" + this.f + ",hitRate=" + (i2 != 0 ? (i * 100) / i2 : 0) + "%]";
+        }
+        return str;
     }
 }

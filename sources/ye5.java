@@ -1,45 +1,27 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ye5 extends FrameLayout {
-    public final /* synthetic */ ac5 a;
+public final class ye5 implements doc {
+    public final /* synthetic */ zb5 a;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ye5(ac5 ac5Var, Context context) {
-        super(context);
-        this.a = ac5Var;
+    public ye5(zb5 zb5Var) {
+        this.a = zb5Var;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        super.onLayout(z, i, i2, i3, i4);
-        this.a.y0();
+    @Override // doc
+    public final void b(float f, int i, int i2) {
+        zb5 zb5Var = this.a;
+        zb5Var.m1 = i;
+        zb5Var.l1 = f;
+        zb5Var.y0();
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        boolean z = View.MeasureSpec.getSize(i) > View.MeasureSpec.getSize(i2);
-        ac5 ac5Var = this.a;
-        ViewGroup.MarginLayoutParams marginLayoutParams = (ViewGroup.MarginLayoutParams) ac5Var.i1.getLayoutParams();
-        if (z) {
-            int M = ol.M(80.0f);
-            marginLayoutParams.leftMargin = M;
-            marginLayoutParams.rightMargin = M;
-        } else {
-            int M2 = ol.M(16.0f);
-            marginLayoutParams.leftMargin = M2;
-            marginLayoutParams.rightMargin = M2;
-        }
-        int D = op8.D(200.0f, View.MeasureSpec.getSize(i), 2);
-        ac5Var.h1.setPadding(D, 0, D, 0);
-        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(370.0f), TLObject.FLAG_30));
-        measureChildWithMargins(ac5Var.j1, 0, 0, View.MeasureSpec.makeMeasureSpec(ol.M(64.0f), TLObject.FLAG_30), 0);
+    @Override // doc
+    public final void a(int i) {
+    }
+
+    @Override // doc
+    public final void c(int i) {
     }
 }

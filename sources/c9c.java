@@ -1,21 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class c9c extends yd3 {
-    public final /* synthetic */ p9c F;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class c9c implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ iic b;
+    public final /* synthetic */ String c;
 
-    public c9c(p9c p9cVar) {
-        this.F = p9cVar;
+    public /* synthetic */ c9c(iic iicVar, String str, byte b) {
+        this.a = b;
+        this.b = iicVar;
+        this.c = str;
     }
 
-    @Override // yd3
-    public final void O() {
-        this.F.b.invalidate();
-    }
-
-    @Override // yd3
-    public final void P(pd9 pd9Var) {
-        this.F.b.invalidate();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        String str = this.c;
+        iic iicVar = this.b;
+        switch (b) {
+            case 0:
+                iicVar.a(str, Boolean.FALSE);
+                break;
+            case 1:
+                iicVar.a(null, str);
+                break;
+            case 2:
+                iicVar.a(null, str);
+                break;
+            default:
+                iicVar.a(null, str);
+                break;
+        }
     }
 }

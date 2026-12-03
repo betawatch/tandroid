@@ -1,42 +1,53 @@
 // default package
 
-import android.content.Context;
-import android.widget.FrameLayout;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class gfb extends pfb {
-    public final /* synthetic */ nfb N;
+public final class gfb extends yd3 {
+    public final /* synthetic */ mfb F;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gfb(nfb nfbVar, Context context, stb stbVar, dfb dfbVar) {
-        super(context, stbVar, dfbVar);
-        this.N = nfbVar;
+    public gfb(mfb mfbVar) {
+        this.F = mfbVar;
     }
 
-    @Override // pfb
-    public final void setContainerHeight(float f) {
-        super.setContainerHeight(f);
-        nfb nfbVar = this.N;
-        h95 h95Var = nfbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = nfbVar.e;
-        h95Var.setTranslationY((Math.min(ol.M(150.0f), this.K) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+    @Override // yd3
+    public final void M() {
+        mfb mfbVar = this.F;
+        rfb rfbVar = mfbVar.a0;
+        int i = rfb.T1;
+        rfbVar.b.invalidate();
+        mfbVar.e.invalidate();
     }
 
-    @Override // android.view.View
-    public final void setTranslationY(float f) {
-        super.setTranslationY(f);
-        nfb nfbVar = this.N;
-        h95 h95Var = nfbVar.E;
-        float y = getY();
-        FrameLayout frameLayout = nfbVar.e;
-        h95Var.setTranslationY((Math.min(ol.M(150.0f), this.K) + (y - (frameLayout == null ? 0 : frameLayout.getPaddingTop()))) - 1.0f);
-        if (frameLayout != null) {
-            frameLayout.invalidate();
-        }
+    @Override // yd3
+    public final void O() {
+        mfb mfbVar = this.F;
+        rfb rfbVar = mfbVar.a0;
+        int i = rfb.T1;
+        rfbVar.b.invalidate();
+        mfbVar.e.invalidate();
+    }
+
+    @Override // yd3
+    public final void P(od9 od9Var) {
+        mfb mfbVar = this.F;
+        rfb rfbVar = mfbVar.a0;
+        int i = rfb.T1;
+        rfbVar.b.invalidate();
+        mfbVar.e.invalidate();
+        mfbVar.f.invalidate();
+    }
+
+    @Override // yd3
+    public final void Q() {
+        mfb mfbVar = this.F;
+        rfb rfbVar = mfbVar.a0;
+        int i = rfb.T1;
+        rfbVar.b.invalidate();
+        mfbVar.e.invalidate();
+    }
+
+    @Override // rra
+    public final boolean t(od9 od9Var) {
+        return true;
     }
 }

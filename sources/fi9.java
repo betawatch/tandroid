@@ -2,27 +2,40 @@
 
 import android.content.Context;
 import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class fi9 extends bec {
-    static {
-        bec.h(new fi9());
+public final class fi9 extends LinearLayout {
+    public final TextView a;
+
+    public fi9(Context context, rtb rtbVar) {
+        super(context);
+        setOrientation(1);
+        af0 af0Var = new af0(context);
+        af0Var.setImageDrawable(new k79(R.raw.utyan_empty, ol.M(130.0f), ol.M(130.0f)));
+        addView(af0Var, sye.t(64, 64, 17, 0, 32, 0, 0));
+        TextView textView = new TextView(context);
+        this.a = textView;
+        uub.X(textView, wtb.A6, rtbVar);
+        textView.setTextSize(1, 14.0f);
+        textView.setGravity(17);
+        addView(textView, sye.t(-1, -2, 7, 12, 12, 12, 24));
     }
 
-    public static cec i(String str) {
-        cec L = cec.L(fi9.class);
-        L.m = str;
-        return L;
+    @Override // android.widget.LinearLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = ol.M(250.0f);
+        }
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ((gi9) view).set(cecVar.m);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new gi9(context, stbVar);
+    public void set(CharSequence charSequence) {
+        this.a.setText(charSequence);
     }
 }

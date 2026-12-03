@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class rr3 implements e29 {
+public final class rr3 implements d29 {
     public static final Object c = new Object();
-    public volatile e29 a;
+    public volatile d29 a;
     public volatile Object b;
 
-    public static e29 a(e29 e29Var) {
-        if (e29Var instanceof rr3) {
-            return e29Var;
+    public static d29 a(d29 d29Var) {
+        if (d29Var instanceof rr3) {
+            return d29Var;
         }
         rr3 rr3Var = new rr3();
         rr3Var.b = c;
-        rr3Var.a = e29Var;
+        rr3Var.a = d29Var;
         return rr3Var;
     }
 
-    @Override // e29
+    @Override // d29
     public final Object get() {
         Object obj;
         Object obj2 = this.b;

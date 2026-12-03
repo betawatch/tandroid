@@ -1,38 +1,38 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class m84 implements zb6, l37 {
+public final /* synthetic */ class m84 implements yb6, k37 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ m84(int i, il8 il8Var, il8 il8Var2) {
+    public /* synthetic */ m84(int i, hl8 hl8Var, hl8 hl8Var2) {
         this.a = i;
-        this.b = il8Var;
-        this.c = il8Var2;
+        this.b = hl8Var;
+        this.c = hl8Var2;
     }
 
-    @Override // l37
-    public final void a(u07 u07Var, int i) {
-        ((p37) this.b).S(u07Var, i, this.a, (m37) this.c);
+    @Override // k37
+    public final void a(t07 t07Var, int i) {
+        ((o37) this.b).S(t07Var, i, this.a, (l37) this.c);
     }
 
-    @Override // zb6
+    @Override // yb6
     public final void invoke(Object obj) {
-        il8 il8Var = (il8) this.b;
-        il8 il8Var2 = (il8) this.c;
-        hl8 hl8Var = (hl8) obj;
+        hl8 hl8Var = (hl8) this.b;
+        hl8 hl8Var2 = (hl8) this.c;
+        gl8 gl8Var = (gl8) obj;
         byte b = this.a;
-        hl8Var.e(b);
-        hl8Var.A(b, il8Var, il8Var2);
+        gl8Var.e(b);
+        gl8Var.A(b, hl8Var, hl8Var2);
     }
 
     /* JADX WARN: Multi-variable type inference failed */
-    public /* synthetic */ m84(p37 p37Var, int i, m37 m37Var) {
-        this.b = p37Var;
+    public /* synthetic */ m84(o37 o37Var, int i, l37 l37Var) {
+        this.b = o37Var;
         this.a = i;
-        this.c = m37Var;
+        this.c = l37Var;
     }
 }

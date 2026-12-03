@@ -1,72 +1,41 @@
 // default package
 
-import android.content.Context;
-import android.os.SystemClock;
-import com.google.android.gms.tasks.Task;
-import java.util.ArrayList;
-import java.util.HashMap;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class aqf {
-    public static fpd k;
-    public static final xpd l;
-    public final String a;
-    public final String b;
-    public final vpf c;
-    public final apa d;
-    public final Task e;
-    public final Task f;
-    public final String g;
-    public final int h;
-    public final HashMap i = new HashMap();
-    public final HashMap j = new HashMap();
+public final class aqf implements krf {
+    public static final aqf b = new aqf(0);
+    public final /* synthetic */ byte a;
 
-    static {
-        Object[] objArr = {"optional-module-barcode", "com.google.android.gms.vision.barcode"};
-        objArr[0].getClass();
-        objArr[1].getClass();
-        l = new xpd(objArr);
+    public /* synthetic */ aqf(byte b2) {
+        this.a = b2;
     }
 
-    public aqf(Context context, apa apaVar, vpf vpfVar) {
-        this.a = context.getPackageName();
-        this.b = xo2.a(context);
-        this.d = apaVar;
-        this.c = vpfVar;
-        kqf.T();
-        this.g = "subject-segmentation";
-        if9.I0();
-        this.e = if9.O0(new yk7(this, (byte) 9));
-        if9.I0();
-        apaVar.getClass();
-        this.f = if9.O0(new r8f(apaVar, (byte) 4));
-        xpd xpdVar = l;
-        this.h = xpdVar.containsKey("subject-segmentation") ? xu3.d(context, (String) xpdVar.get("subject-segmentation"), false) : -1;
-    }
-
-    public static long a(ArrayList arrayList, double d) {
-        return ((Long) arrayList.get(Math.max(((int) Math.ceil((d / 100.0d) * arrayList.size())) - 1, 0))).longValue();
-    }
-
-    public final void b(ypf ypfVar, ygf ygfVar) {
-        long elapsedRealtime = SystemClock.elapsedRealtime();
-        if (d(ygfVar, elapsedRealtime)) {
-            this.i.put(ygfVar, Long.valueOf(elapsedRealtime));
-            utb.c(1, new de1(this, ypfVar.zza(), ygfVar, c(), (byte) 5));
+    @Override // krf
+    public final zrf zzb(Class cls) {
+        switch (this.a) {
+            case 0:
+                if (!cqf.class.isAssignableFrom(cls)) {
+                    nf6.i("Unsupported message type: ".concat(cls.getName()));
+                    return null;
+                }
+                try {
+                    return (zrf) cqf.k(cls.asSubclass(cqf.class)).h(3, null);
+                } catch (Exception e) {
+                    qkc.f("Unable to get message info for ".concat(cls.getName()), e);
+                    return null;
+                }
+            default:
+                throw new IllegalStateException("This should never be called.");
         }
     }
 
-    public final String c() {
-        Task task = this.e;
-        if (task.isSuccessful()) {
-            return (String) task.getResult();
+    @Override // krf
+    public final boolean zzc(Class cls) {
+        switch (this.a) {
+            case 0:
+                return cqf.class.isAssignableFrom(cls);
+            default:
+                return false;
         }
-        return s66.c.a(this.g);
-    }
-
-    public final boolean d(ygf ygfVar, long j) {
-        HashMap hashMap = this.i;
-        return hashMap.get(ygfVar) == null || j - ((Long) hashMap.get(ygfVar)).longValue() > 30000;
     }
 }

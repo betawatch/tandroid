@@ -7,7 +7,7 @@ import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.Components.Crop.CropAreaView;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class iz1 implements ValueAnimator.AnimatorUpdateListener {
     public final /* synthetic */ byte a;
@@ -38,9 +38,9 @@ public final /* synthetic */ class iz1 implements ValueAnimator.AnimatorUpdateLi
                 break;
             case 1:
                 float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                qv4 qv4Var = ((wn3) obj).a;
-                qv4Var.d = f2 * floatValue2;
-                qv4Var.i = f * floatValue2;
+                pv4 pv4Var = ((wn3) obj).a;
+                pv4Var.d = f2 * floatValue2;
+                pv4Var.i = f * floatValue2;
                 break;
             case 2:
                 a14 a14Var = (a14) obj;
@@ -50,11 +50,11 @@ public final /* synthetic */ class iz1 implements ValueAnimator.AnimatorUpdateLi
                 a14Var.b.invalidate();
                 break;
             case 3:
-                ua4 ua4Var = (ua4) obj;
-                if (ua4Var.h) {
+                ta4 ta4Var = (ta4) obj;
+                if (ta4Var.h) {
                     DecelerateInterpolator decelerateInterpolator = ho.a;
                     float animatedFraction = valueAnimator.getAnimatedFraction();
-                    ua4Var.d((f * animatedFraction) + f2, animatedFraction);
+                    ta4Var.d((f * animatedFraction) + f2, animatedFraction);
                     break;
                 }
                 break;
@@ -73,34 +73,34 @@ public final /* synthetic */ class iz1 implements ValueAnimator.AnimatorUpdateLi
                 photoViewer.D1.c.b(ol.S1(f, 0.0f, ((Float) valueAnimator.getAnimatedValue()).floatValue()));
                 break;
             case 5:
-                kqc kqcVar = (kqc) obj;
-                kqcVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                jqc jqcVar = (jqc) obj;
+                jqcVar.E = ((Float) valueAnimator.getAnimatedValue()).floatValue();
                 float M = f2 + ol.M(28.0f);
                 float M2 = f + ol.M(52.0f);
-                float f5 = kqcVar.E;
-                kqcVar.H = M - (M * f5);
-                kqcVar.I = M2 - (f5 * M2);
-                kqcVar.invalidate();
+                float f5 = jqcVar.E;
+                jqcVar.H = M - (M * f5);
+                jqcVar.I = M2 - (f5 * M2);
+                jqcVar.invalidate();
                 break;
             case 6:
-                ohb ohbVar = (ohb) obj;
+                nhb nhbVar = (nhb) obj;
                 float floatValue5 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                ohbVar.r.setTranslationY(f2 * floatValue5);
-                ohbVar.r.b(f * floatValue5);
+                nhbVar.r.setTranslationY(f2 * floatValue5);
+                nhbVar.r.b(f * floatValue5);
                 break;
             case 7:
-                dvc dvcVar = (dvc) obj;
+                cvc cvcVar = (cvc) obj;
                 float floatValue6 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                dvcVar.A = (f2 * floatValue6) + dvcVar.g();
-                dvcVar.B = (f * floatValue6) + (dvcVar.k.F * 0.14f);
-                dvcVar.D = floatValue6 > 0.0f;
-                dvcVar.a.invalidate();
+                cvcVar.A = (f2 * floatValue6) + cvcVar.g();
+                cvcVar.B = (f * floatValue6) + (cvcVar.k.F * 0.14f);
+                cvcVar.D = floatValue6 > 0.0f;
+                cvcVar.a.invalidate();
                 break;
             default:
-                fxc fxcVar = (fxc) obj;
+                exc excVar = (exc) obj;
                 float floatValue7 = 1.0f - ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                fxcVar.O = f2 * floatValue7;
-                fxcVar.P = f * floatValue7;
+                excVar.O = f2 * floatValue7;
+                excVar.P = f * floatValue7;
                 break;
         }
     }

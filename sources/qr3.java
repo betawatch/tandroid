@@ -1,23 +1,23 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class qr3 implements d29 {
+public final class qr3 implements c29 {
     public static final Object c = new Object();
-    public volatile d29 a;
+    public volatile c29 a;
     public volatile Object b;
 
-    public static d29 a(d29 d29Var) {
-        if (d29Var instanceof qr3) {
-            return d29Var;
+    public static c29 a(c29 c29Var) {
+        if (c29Var instanceof qr3) {
+            return c29Var;
         }
         qr3 qr3Var = new qr3();
         qr3Var.b = c;
-        qr3Var.a = d29Var;
+        qr3Var.a = c29Var;
         return qr3Var;
     }
 
-    @Override // e29
+    @Override // d29
     public final Object get() {
         Object obj;
         Object obj2 = this.b;

@@ -1,28 +1,92 @@
 // default package
 
-import android.text.Editable;
-import android.text.TextWatcher;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.OvershootInterpolator;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public interface ukb {
-    boolean a();
+public final class ukb extends View {
+    public static final /* synthetic */ int h = 0;
+    public String a;
+    public Drawable b;
+    public boolean c;
+    public int d;
+    public final tm e;
+    public final /* synthetic */ vkb f;
 
-    void d(TextWatcher textWatcher);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public ukb(vkb vkbVar, Context context) {
+        super(context);
+        this.f = vkbVar;
+        this.d = 0;
+        this.e = new tm(350L, this, new OvershootInterpolator(5.0f));
+    }
 
-    EditTextBoldCursor getEditField();
+    @Override // android.view.View
+    public final void dispatchDraw(Canvas canvas) {
+        float e = ((1.0f - this.e.e(false, isPressed() ? 1.0f : 0.0f)) * 0.2f) + 0.8f;
+        if (this.b != null) {
+            int width = getWidth() / 2;
+            int paddingTop = (getPaddingTop() + (getHeight() - getPaddingBottom())) / 2;
+            this.b.setBounds(getPaddingLeft(), getPaddingTop(), getWidth() - getPaddingRight(), getHeight() - getPaddingBottom());
+            canvas.scale(e, e, width, paddingTop);
+            Drawable drawable = this.b;
+            if (drawable instanceof dm) {
+                ((dm) drawable).p(System.currentTimeMillis());
+            }
+            this.b.draw(canvas);
+        }
+    }
 
-    float getEditFieldBottomOffset();
+    @Override // android.view.View
+    public final void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof dm) {
+            ((dm) drawable).b(this);
+        }
+        this.c = true;
+    }
 
-    Editable getEditText();
+    @Override // android.view.View
+    public final void onDetachedFromWindow() {
+        super.onDetachedFromWindow();
+        Drawable drawable = this.b;
+        if (drawable instanceof dm) {
+            ((dm) drawable).o(this);
+        }
+        this.c = false;
+    }
 
-    CharSequence getFieldText();
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setPadding(ol.M(3.0f), ol.M((this.d == 0 ? 0.0f : 6.66f) + 3.0f), ol.M(3.0f), ol.M((this.d != 0 ? 0.0f : 6.66f) + 3.0f));
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(44.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(52.0f), TLObject.FLAG_30));
+    }
 
-    e getParentFragment();
+    public void setDirection(int i) {
+        this.d = i;
+        invalidate();
+    }
 
-    int getVisibility();
+    public void setImageDrawable(Drawable drawable) {
+        Drawable drawable2 = this.b;
+        if (drawable2 instanceof dm) {
+            ((dm) drawable2).o(this);
+        }
+        this.b = drawable;
+        if ((drawable instanceof dm) && this.c) {
+            ((dm) drawable).b(this);
+        }
+    }
 
-    void setFieldText(CharSequence charSequence);
+    @Override // android.view.View
+    public void setPressed(boolean z) {
+        super.setPressed(z);
+        invalidate();
+    }
 }

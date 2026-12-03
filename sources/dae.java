@@ -1,67 +1,124 @@
 // default package
 
-import android.os.Bundle;
+import android.app.PendingIntent;
+import android.os.BadParcelableException;
+import android.os.Binder;
 import android.os.IBinder;
 import android.os.IInterface;
-import android.os.RemoteException;
-import android.util.Log;
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.google.android.gms.common.api.Status;
+import com.google.android.gms.tasks.TaskCompletionSource;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dae extends xfd {
-    public final IBinder g;
-    public final /* synthetic */ fh0 h;
+public final class dae extends Binder implements IInterface {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ TaskCompletionSource b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dae(fh0 fh0Var, int i, IBinder iBinder, Bundle bundle) {
-        super(fh0Var, i, bundle);
-        this.h = fh0Var;
-        this.g = iBinder;
+    public dae(TaskCompletionSource taskCompletionSource, byte b) {
+        this.a = b;
+        switch (b) {
+            case 2:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.auth.api.phone.internal.ISmsRetrieverResultCallback");
+                break;
+            default:
+                this.b = taskCompletionSource;
+                attachInterface(this, "com.google.android.gms.fido.fido2.internal.regular.IFido2AppCallbacks");
+                break;
+        }
     }
 
-    @Override // xfd
-    public final boolean a() {
-        IBinder iBinder = this.g;
-        try {
-            v2f.h(iBinder);
-            String interfaceDescriptor = iBinder.getInterfaceDescriptor();
-            fh0 fh0Var = this.h;
-            String l = fh0Var.l();
-            gw8 gw8Var = fh0Var.t;
-            if (!l.equals(interfaceDescriptor)) {
-                String l2 = fh0Var.l();
-                StringBuilder sb = new StringBuilder(l2.length() + 34 + String.valueOf(interfaceDescriptor).length());
-                sb.append("service descriptor mismatch: ");
-                sb.append(l2);
-                sb.append(" vs. ");
-                sb.append(interfaceDescriptor);
-                Log.w("GmsClient", sb.toString());
-                return false;
-            }
-            IInterface b = fh0Var.b(iBinder);
-            if (b == null || !(fh0Var.y(2, 4, b) || fh0Var.y(3, 4, b))) {
-                return false;
-            }
-            fh0Var.z = null;
-            Bundle g = fh0Var.g();
-            if (gw8Var == null) {
+    @Override // android.os.IInterface
+    public final IBinder asBinder() {
+        byte b = this.a;
+        return this;
+    }
+
+    /* JADX WARN: Code restructure failed: missing block: B:23:0x0051, code lost:
+    
+        if (super.onTransact(r7, r8, r9, r10) != false) goto L23;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:43:0x00b9, code lost:
+    
+        if (super.onTransact(r7, r8, r9, r10) != false) goto L42;
+     */
+    /* JADX WARN: Code restructure failed: missing block: B:5:0x0013, code lost:
+    
+        if (super.onTransact(r7, r8, r9, r10) != false) goto L7;
+     */
+    @Override // android.os.Binder
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public final boolean onTransact(int i, Parcel parcel, Parcel parcel2, int i2) {
+        switch (this.a) {
+            case 0:
+                if (i > 16777215) {
+                    break;
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                }
+                if (i != 1) {
+                    return false;
+                }
+                Parcelable.Creator<Status> creator = Status.CREATOR;
+                int i3 = wrd.a;
+                Status createFromParcel = parcel.readInt() == 0 ? null : creator.createFromParcel(parcel);
+                PendingIntent pendingIntent = (PendingIntent) (parcel.readInt() != 0 ? (Parcelable) PendingIntent.CREATOR.createFromParcel(parcel) : null);
+                int dataAvail = parcel.dataAvail();
+                if (dataAvail > 0) {
+                    throw new BadParcelableException(cn9.k(dataAvail, "Parcel data not fully consumed, unread size: "));
+                }
+                p6f.a(createFromParcel, pendingIntent, this.b);
                 return true;
-            }
-            ((u35) gw8Var.b).onConnected(g);
-            return true;
-        } catch (RemoteException unused) {
-            Log.w("GmsClient", "service probably died");
-            return false;
+            case 1:
+                if (i > 16777215) {
+                    break;
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                }
+                if (i != 1) {
+                    return false;
+                }
+                Parcelable.Creator<Status> creator2 = Status.CREATOR;
+                int i4 = urd.a;
+                Status createFromParcel2 = parcel.readInt() == 0 ? null : creator2.createFromParcel(parcel);
+                String readString = parcel.readString();
+                int dataAvail2 = parcel.dataAvail();
+                if (dataAvail2 <= 0) {
+                    p6f.a(createFromParcel2, readString, this.b);
+                    return true;
+                }
+                StringBuilder sb = new StringBuilder(String.valueOf(dataAvail2).length() + 45);
+                sb.append("Parcel data not fully consumed, unread size: ");
+                sb.append(dataAvail2);
+                throw new BadParcelableException(sb.toString());
+            default:
+                if (i > 16777215) {
+                    break;
+                } else {
+                    parcel.enforceInterface(getInterfaceDescriptor());
+                }
+                if (i != 1) {
+                    return false;
+                }
+                Parcelable.Creator<Status> creator3 = Status.CREATOR;
+                int i5 = ssd.a;
+                Status createFromParcel3 = parcel.readInt() == 0 ? null : creator3.createFromParcel(parcel);
+                int dataAvail3 = parcel.dataAvail();
+                if (dataAvail3 > 0) {
+                    throw new BadParcelableException(cn9.k(dataAvail3, "Parcel data not fully consumed, unread size: "));
+                }
+                p6f.a(createFromParcel3, null, this.b);
+                return true;
         }
     }
 
-    @Override // xfd
-    public final void b(ru2 ru2Var) {
-        fh0 fh0Var = this.h;
-        v59 v59Var = fh0Var.u;
-        if (v59Var != null) {
-            ((v35) v59Var.b).onConnectionFailed(ru2Var);
-        }
-        fh0Var.s(ru2Var);
+    public dae(id4 id4Var, TaskCompletionSource taskCompletionSource) {
+        this.a = (byte) 1;
+        this.b = taskCompletionSource;
+        attachInterface(this, "com.google.android.gms.cloudmessaging.internal.IRegisterCallback");
     }
 }

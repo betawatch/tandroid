@@ -5,7 +5,7 @@ import android.animation.AnimatorListenerAdapter;
 import android.view.View;
 import android.view.ViewPropertyAnimator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vd3 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
@@ -39,7 +39,7 @@ public final class vd3 extends AnimatorListenerAdapter {
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                pd9 pd9Var = wd3Var.a;
+                od9 od9Var = wd3Var.a;
                 yd3Var.O();
                 yd3Var.d(wd3Var.a);
                 yd3Var.B.remove(wd3Var.a);
@@ -54,7 +54,7 @@ public final class vd3 extends AnimatorListenerAdapter {
                 }
                 view.setTranslationX(0.0f);
                 view.setTranslationY(0.0f);
-                pd9 pd9Var2 = wd3Var.b;
+                od9 od9Var2 = wd3Var.b;
                 yd3Var.O();
                 yd3Var.d(wd3Var.b);
                 yd3Var.B.remove(wd3Var.b);
@@ -67,10 +67,10 @@ public final class vd3 extends AnimatorListenerAdapter {
     public final void onAnimationStart(Animator animator) {
         switch (this.a) {
             case 0:
-                pd9 pd9Var = this.b.a;
+                od9 od9Var = this.b.a;
                 break;
             default:
-                pd9 pd9Var2 = this.b.b;
+                od9 od9Var2 = this.b.b;
                 break;
         }
     }

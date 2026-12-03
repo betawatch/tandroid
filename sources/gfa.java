@@ -1,45 +1,14 @@
 // default package
 
-import android.os.Bundle;
-import j$.util.Objects;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class gfa {
-    public static final String d;
-    public static final String e;
-    public static final String f;
-    public final int a;
-    public final String b;
-    public final Bundle c;
+    public final mfa a;
+    public final es b;
 
-    static {
-        String str = hic.a;
-        d = "0";
-        e = "1";
-        f = "2";
-    }
-
-    public gfa(String str, int i, Bundle bundle) {
-        boolean z = true;
-        if (i >= 0 && i != 1) {
-            z = false;
-        }
-        w2f.f(z);
-        this.a = i;
-        this.b = str;
-        this.c = bundle;
-    }
-
-    public final Bundle a() {
-        Bundle bundle = new Bundle();
-        bundle.putInt(d, this.a);
-        bundle.putString(e, this.b);
-        Bundle bundle2 = this.c;
-        if (!bundle2.isEmpty()) {
-            bundle.putBundle(f, bundle2);
-        }
-        return bundle;
+    public gfa(mfa mfaVar, es esVar) {
+        this.a = mfaVar;
+        this.b = esVar;
     }
 
     public final boolean equals(Object obj) {
@@ -50,14 +19,14 @@ public final class gfa {
             return false;
         }
         gfa gfaVar = (gfa) obj;
-        return this.a == gfaVar.a && Objects.equals(this.b, gfaVar.b);
+        return this.a.equals(gfaVar.a) && this.b.equals(gfaVar.b);
     }
 
     public final int hashCode() {
-        return Objects.hash(Integer.valueOf(this.a), this.b);
+        return this.b.hashCode() + ((this.a.hashCode() + (k74.b.hashCode() * 31)) * 31);
     }
 
-    public gfa(int i) {
-        this("no error message provided", i, Bundle.EMPTY);
+    public final String toString() {
+        return "SessionEvent(eventType=" + k74.b + ", sessionData=" + this.a + ", applicationInfo=" + this.b + ')';
     }
 }

@@ -1,42 +1,51 @@
 // default package
 
-import android.animation.ValueAnimator;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class mi5 implements ValueAnimator.AnimatorUpdateListener {
+public final class mi5 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ oi5 b;
+    public final /* synthetic */ boolean b;
+    public final /* synthetic */ ni5 c;
 
-    public /* synthetic */ mi5(oi5 oi5Var, byte b) {
+    public /* synthetic */ mi5(ni5 ni5Var, boolean z, byte b) {
         this.a = b;
-        this.b = oi5Var;
+        this.c = ni5Var;
+        this.b = z;
     }
 
-    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
-    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        float f;
         iw1 iw1Var;
         ru ruVar;
         byte b = this.a;
-        oi5 oi5Var = this.b;
+        boolean z = this.b;
+        ni5 ni5Var = this.c;
         switch (b) {
             case 0:
-                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oi5Var.x = floatValue;
-                oi5Var.e.setTranslationY(floatValue * ol.M(48.0f));
-                oi5Var.e.setPadding(0, 0, 0, (int) (oi5Var.x * ol.M(48.0f)));
+                f = z ? 1.0f : 0.0f;
+                ni5Var.x = f;
+                ni5Var.e.setTranslationY(f * ol.M(48.0f));
+                ni5Var.e.setPadding(0, 0, 0, (int) (ni5Var.x * ol.M(48.0f)));
                 break;
             default:
-                float floatValue2 = ((Float) valueAnimator.getAnimatedValue()).floatValue();
-                oi5Var.F = floatValue2;
-                oi5Var.n.setScaleX(ol.S1(0.95f, 1.0f, floatValue2));
-                oi5Var.n.setScaleY(ol.S1(0.95f, 1.0f, oi5Var.F));
-                js1 js1Var = oi5Var.f;
+                f = z ? 1.0f : 0.0f;
+                ni5Var.F = f;
+                ni5Var.n.setScaleX(ol.S1(0.95f, 1.0f, f));
+                ni5Var.n.setScaleY(ol.S1(0.95f, 1.0f, ni5Var.F));
+                js1 js1Var = ni5Var.f;
                 if (js1Var != null && (iw1Var = js1Var.a) != null && (ruVar = iw1Var.a4) != null) {
-                    ruVar.setScaleX(ol.S1(1.0f, 0.95f, oi5Var.F));
-                    oi5Var.f.a.a4.setScaleY(ol.S1(1.0f, 0.95f, oi5Var.F));
+                    ruVar.setScaleX(ol.S1(1.0f, 0.95f, ni5Var.F));
+                    ni5Var.f.a.a4.setScaleY(ol.S1(1.0f, 0.95f, ni5Var.F));
                 }
-                oi5Var.h.setAlpha(oi5Var.F);
+                ni5Var.h.setAlpha(ni5Var.F);
+                if (!z) {
+                    ni5Var.h.setVisibility(8);
+                    break;
+                }
                 break;
         }
     }

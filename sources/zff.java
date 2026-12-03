@@ -1,27 +1,38 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zff implements gff {
-    public final f66 a;
-    public final qef b;
-
-    public zff(Context context, qef qefVar) {
-        this.b = qefVar;
-        o61 o61Var = o61.e;
-        gbc.b(context);
-        ebc c = gbc.a().c(o61Var);
-        if (o61.d.contains(new q54("json"))) {
-            new f66(new s9f(c, (byte) 4));
+public abstract class zff {
+    public static void a(int i, int i2) {
+        String a;
+        if (i < 0 || i >= i2) {
+            if (i < 0) {
+                a = tgf.a("%s (%s) must not be negative", "index", Integer.valueOf(i));
+            } else {
+                if (i2 < 0) {
+                    nf6.i(cn9.k(i2, "negative size: "));
+                    return;
+                }
+                a = tgf.a("%s (%s) must be less than size (%s)", "index", Integer.valueOf(i), Integer.valueOf(i2));
+            }
+            throw new IndexOutOfBoundsException(a);
         }
-        this.a = new f66(new s9f(c, (byte) 5));
     }
 
-    @Override // gff
-    public final void a(dy dyVar) {
-        this.b.getClass();
-        ((fbc) this.a.get()).a(dyVar.b ? ma0.a(dyVar.k()) : new ma0(null, dyVar.k(), wr8.b, null), new knb((byte) 20));
+    public static void b(int i, int i2, int i3) {
+        if (i < 0 || i2 < i || i2 > i3) {
+            throw new IndexOutOfBoundsException((i < 0 || i > i3) ? c(i, i3, "start index") : (i2 < 0 || i2 > i3) ? c(i2, i3, "end index") : tgf.a("end index (%s) must not be less than start index (%s)", Integer.valueOf(i2), Integer.valueOf(i)));
+        }
+    }
+
+    public static String c(int i, int i2, String str) {
+        if (i < 0) {
+            return tgf.a("%s (%s) must not be negative", str, Integer.valueOf(i));
+        }
+        if (i2 >= 0) {
+            return tgf.a("%s (%s) must not be greater than size (%s)", str, Integer.valueOf(i), Integer.valueOf(i2));
+        }
+        nf6.i(cn9.k(i2, "negative size: "));
+        return null;
     }
 }

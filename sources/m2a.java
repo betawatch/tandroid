@@ -1,57 +1,26 @@
 // default package
 
 import android.app.Activity;
+import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class m2a extends t8b {
-    public final /* synthetic */ byte L;
-    public final /* synthetic */ yk3 M;
+public final class m2a extends jm3 {
+    public final /* synthetic */ yk3 l0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ m2a(yk3 yk3Var, Activity activity, ln4 ln4Var, byte b) {
-        super(activity, ln4Var, 1, null);
-        this.L = b;
-        this.M = yk3Var;
+    public m2a(yk3 yk3Var, lc9 lc9Var, Activity activity, int i, int i2) {
+        super(lc9Var, activity, i, i2, false, null);
+        this.l0 = yk3Var;
     }
 
-    @Override // t8b, android.view.View
-    public final void setVisibility(int i) {
-        byte b = this.L;
-        yk3 yk3Var = this.M;
-        switch (b) {
-            case 0:
-                if (yk3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 1:
-                if (yk3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            case 2:
-                if (yk3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-            default:
-                if (yk3Var.P0.getTag() == null) {
-                    super.setVisibility(i);
-                    break;
-                } else {
-                    super.setVisibility(8);
-                    break;
-                }
-        }
+    @Override // kfc
+    public final void O(boolean z) {
+        ArrayList arrayList;
+        super.O(z);
+        l2a l2aVar = this.l0.o0;
+        l2aVar.e(this.c0 || this.d0 || (arrayList = this.W) == null || !arrayList.isEmpty(), z);
+        l2aVar.d.setText(of6.M0(2131747885, null));
+        l2aVar.e.setVisibility(8);
     }
 }

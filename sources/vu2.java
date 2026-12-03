@@ -4,7 +4,7 @@ import j$.util.concurrent.ConcurrentHashMap;
 import org.telegram.messenger.MediaController;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class vu2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -40,7 +40,7 @@ public final /* synthetic */ class vu2 implements Runnable {
                 break;
             case 5:
                 ConcurrentHashMap concurrentHashMap = MediaController.W1;
-                es7.f(i2).k(es7.m2, Integer.valueOf(i));
+                ds7.f(i2).k(ds7.m2, Integer.valueOf(i));
                 break;
             default:
                 ConnectionsManager.getInstance(i2).cancelRequest(i, true);

@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class z82 implements Runnable {
     public final /* synthetic */ byte a;
@@ -19,9 +19,9 @@ public final /* synthetic */ class z82 implements Runnable {
             case 0:
                 j92 j92Var2 = this.b;
                 j92Var2.W(true, 2147483646, 0, 0L, false);
-                ta7 ta7Var = j92Var2.l0;
-                if (ta7Var != null) {
-                    ta7Var.f(false);
+                sa7 sa7Var = j92Var2.l0;
+                if (sa7Var != null) {
+                    sa7Var.f(false);
                     j92Var2.l0 = null;
                     break;
                 }
@@ -29,16 +29,16 @@ public final /* synthetic */ class z82 implements Runnable {
             case 1:
                 j92 j92Var3 = this.b;
                 j92Var3.W(false, 0, 0, 0L, false);
-                ta7 ta7Var2 = j92Var3.l0;
-                if (ta7Var2 != null) {
-                    ta7Var2.f(true);
+                sa7 sa7Var2 = j92Var3.l0;
+                if (sa7Var2 != null) {
+                    sa7Var2.f(true);
                     j92Var3.l0 = null;
                     break;
                 }
                 break;
             case 2:
-                if (!ygc.h(j92Var.J).p()) {
-                    new dq8(j92Var.d.k1, j92Var.getContext(), j92Var.J, 43, true).show();
+                if (!xgc.h(j92Var.J).p()) {
+                    new cq8(j92Var.d.k1, j92Var.getContext(), j92Var.J, 43, true).show();
                     break;
                 }
                 break;
@@ -49,9 +49,9 @@ public final /* synthetic */ class z82 implements Runnable {
                 }
                 break;
             case 4:
-                do9 do9Var = j92Var.L;
-                if (do9Var != null) {
-                    do9Var.setSendEnabled(j92Var.K.P3());
+                co9 co9Var = j92Var.L;
+                if (co9Var != null) {
+                    co9Var.setSendEnabled(j92Var.K.P3());
                     break;
                 }
                 break;

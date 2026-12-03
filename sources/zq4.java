@@ -1,22 +1,34 @@
 // default package
 
-import android.net.Uri;
+import android.text.TextPaint;
+import android.text.style.CharacterStyle;
+import android.text.style.UpdateAppearance;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class zq4 {
-    public final Uri a;
-    public final int b;
-    public final int c;
-    public final boolean d;
-    public final int e;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public class zq4 extends CharacterStyle implements UpdateAppearance {
+    public int a;
+    public int b;
+    public float c;
+    public final rtb d;
 
-    public zq4(Uri uri, int i, int i2, boolean z, int i3) {
-        uri.getClass();
-        this.a = uri;
+    public zq4(int i, rtb rtbVar) {
+        this.c = 1.0f;
         this.b = i;
-        this.c = i2;
-        this.d = z;
-        this.e = i3;
+        this.d = rtbVar;
+    }
+
+    @Override // android.text.style.CharacterStyle
+    public void updateDrawState(TextPaint textPaint) {
+        this.a = wtb.p1(this.c, wtb.v0(this.b, this.d));
+        int color = textPaint.getColor();
+        int i = this.a;
+        if (color != i) {
+            textPaint.setColor(i);
+        }
+    }
+
+    public zq4(int i) {
+        this(i, null);
     }
 }

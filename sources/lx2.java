@@ -18,7 +18,7 @@ import org.telegram.messenger.a;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
     public ArrayList a;
@@ -27,7 +27,7 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
     public k5 d;
     public Paint e;
     public RectF f;
-    public am6 g;
+    public zl6 g;
     public boolean h;
 
     @Override // android.widget.RemoteViewsService.RemoteViewsFactory
@@ -103,12 +103,12 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
         String str4 = null;
         if (this.h) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.widget_deleted);
-            remoteViews.setTextViewText(R.id.widget_deleted_text, pf6.M0(2131742418, null));
+            remoteViews.setTextViewText(R.id.widget_deleted_text, of6.M0(2131742418, null));
             return remoteViews;
         }
         if (i >= getCount() - 1) {
             RemoteViews remoteViews2 = new RemoteViews(context.getPackageName(), R.layout.widget_edititem);
-            remoteViews2.setTextViewText(R.id.widget_edititem_text, pf6.M0(2131743895, null));
+            remoteViews2.setTextViewText(R.id.widget_edititem_text, of6.M0(2131743895, null));
             Bundle bundle = new Bundle();
             bundle.putInt("appWidgetId", this.c);
             bundle.putInt("appWidgetType", 1);
@@ -131,9 +131,9 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
                 remoteViews3.setViewVisibility(i7 == 0 ? R.id.contacts_widget_item1 : R.id.contacts_widget_item2, i6);
                 Long l = (Long) arrayList.get(i8);
                 if (uh3.D(l.longValue())) {
-                    TLRPC.User X1 = zg7.s1(k5Var.a).X1(l);
-                    String M0 = mhc.D(X1) ? pf6.M0(2131745616, str4) : mhc.B(X1) ? pf6.M0(2131745980, str4) : mhc.z(X1) ? pf6.M0(2131749074, str4) : mhc.k(X1, true);
-                    if (mhc.B(X1) || mhc.D(X1) || X1 == null || (userProfilePhoto = X1.photo) == null || (fileLocation2 = userProfilePhoto.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
+                    TLRPC.User X1 = yg7.s1(k5Var.a).X1(l);
+                    String M0 = lhc.D(X1) ? of6.M0(2131745616, str4) : lhc.B(X1) ? of6.M0(2131745980, str4) : lhc.z(X1) ? of6.M0(2131749074, str4) : lhc.k(X1, true);
+                    if (lhc.B(X1) || lhc.D(X1) || X1 == null || (userProfilePhoto = X1.photo) == null || (fileLocation2 = userProfilePhoto.photo_small) == null || fileLocation2.volume_id == 0 || fileLocation2.local_id == 0) {
                         String str5 = str4;
                         str2 = M0;
                         r12 = str5;
@@ -146,7 +146,7 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
                         r0 = X1;
                     }
                 } else {
-                    TLRPC.Chat M02 = zg7.s1(k5Var.a).M0(Long.valueOf(-l.longValue()));
+                    TLRPC.Chat M02 = yg7.s1(k5Var.a).M0(Long.valueOf(-l.longValue()));
                     if (M02 != null) {
                         str = M02.title;
                         TLRPC.ChatPhoto chatPhoto = M02.photo;
@@ -168,13 +168,13 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
                 remoteViews3.setTextViewText(i7 == 0 ? R.id.contacts_widget_item_text1 : R.id.contacts_widget_item_text2, str2);
                 if (r14 != 0) {
                     try {
-                        qe4.H(ygc.t0);
-                        r13 = BitmapFactory.decodeFile(qe4.L(r14, str4, true, true).toString());
+                        pe4.H(xgc.t0);
+                        r13 = BitmapFactory.decodeFile(pe4.L(r14, str4, true, true).toString());
                     } catch (Throwable th) {
                         th = th;
                         str3 = str4;
                         i2 = i6;
-                        ve4.g(th, true);
+                        ue4.g(th, true);
                         dialog = (TLRPC.Dialog) this.g.f(l.longValue());
                         i3 = R.id.contacts_widget_item_badge_bg2;
                         if (dialog != null) {
@@ -205,13 +205,13 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
                     if (r13 == 0) {
                         if (r0 != 0) {
                             oc0Var = new oc0(i6, r0);
-                            if (mhc.B(r0)) {
+                            if (lhc.B(r0)) {
                                 oc0Var.f(12);
-                            } else if (mhc.D(r0)) {
+                            } else if (lhc.D(r0)) {
                                 oc0Var.f(1);
                             }
                         } else {
-                            ?? oc0Var2 = new oc0((stb) null);
+                            ?? oc0Var2 = new oc0((rtb) null);
                             int i9 = k5Var.a;
                             oc0Var2.p(r12);
                             oc0Var = oc0Var2;
@@ -238,7 +238,7 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
                         } catch (Throwable th2) {
                             th = th2;
                             str3 = null;
-                            ve4.g(th, true);
+                            ue4.g(th, true);
                             dialog = (TLRPC.Dialog) this.g.f(l.longValue());
                             i3 = R.id.contacts_widget_item_badge_bg2;
                             if (dialog != null) {
@@ -269,7 +269,7 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
                     remoteViews3.setImageViewBitmap(i7 == 0 ? R.id.contacts_widget_item_avatar1 : R.id.contacts_widget_item_avatar2, createBitmap);
                 } catch (Throwable th4) {
                     th = th4;
-                    ve4.g(th, true);
+                    ue4.g(th, true);
                     dialog = (TLRPC.Dialog) this.g.f(l.longValue());
                     i3 = R.id.contacts_widget_item_badge_bg2;
                     if (dialog != null) {
@@ -354,22 +354,22 @@ public final class lx2 implements RemoteViewsService.RemoteViewsFactory {
         k5 k5Var = this.d;
         if (k5Var != null) {
             int i = k5Var.a;
-            if (ygc.h(i).o()) {
+            if (xgc.h(i).o()) {
                 ArrayList arrayList2 = new ArrayList();
                 ArrayList arrayList3 = new ArrayList();
-                am6 am6Var = new am6();
-                pj7 a0 = pj7.a0(i);
+                zl6 zl6Var = new zl6();
+                oj7 a0 = oj7.a0(i);
                 int i2 = this.c;
-                am6 am6Var2 = this.g;
+                zl6 zl6Var2 = this.g;
                 CountDownLatch countDownLatch = new CountDownLatch(1);
-                a0.a.c(new wi7(a0, i2, arrayList, 1, am6Var2, am6Var, arrayList3, arrayList2, countDownLatch));
+                a0.a.c(new vi7(a0, i2, arrayList, 1, zl6Var2, zl6Var, arrayList3, arrayList2, countDownLatch));
                 try {
                     countDownLatch.await();
                 } catch (Exception e) {
                     a0.p(e, true);
                 }
-                zg7.s1(i).i4(arrayList2, true);
-                zg7.s1(i).b4(arrayList3, true);
+                yg7.s1(i).i4(arrayList2, true);
+                yg7.s1(i).b4(arrayList3, true);
             }
         }
     }

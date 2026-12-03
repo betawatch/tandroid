@@ -3,9 +3,9 @@
 import android.content.Context;
 import android.view.MotionEvent;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class u14 extends mc9 {
+public final class u14 extends lc9 {
     public boolean f3;
     public boolean g3;
     public final /* synthetic */ r44 h3;
@@ -16,14 +16,14 @@ public final class u14 extends mc9 {
         this.h3 = r44Var;
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         oy2 e = oy2.e();
         r44 r44Var = this.h3;
         return super.onInterceptTouchEvent(motionEvent) || e.h(motionEvent, r44Var.i0, r44Var.h2, this.o2);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         r44 r44Var = this.h3;
         if (r44Var.r0 && r44Var.o0.H > 1) {
@@ -38,7 +38,7 @@ public final class u14 extends mc9 {
         r44Var.k(true);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final void onMeasure(int i, int i2) {
         super.onMeasure(i, i2);
         if (this.g3) {
@@ -48,7 +48,7 @@ public final class u14 extends mc9 {
         this.g3 = true;
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         if (this.f3) {
             return;

@@ -4,26 +4,26 @@ import android.content.Context;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_payments;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ch1 implements qic {
+public final /* synthetic */ class ch1 implements pic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Context c;
     public final /* synthetic */ int d;
     public final /* synthetic */ long e;
-    public final /* synthetic */ stb f;
+    public final /* synthetic */ rtb f;
 
-    public /* synthetic */ ch1(Object obj, Context context, int i, long j, stb stbVar, byte b) {
+    public /* synthetic */ ch1(Object obj, Context context, int i, long j, rtb rtbVar, byte b) {
         this.a = b;
         this.b = obj;
         this.c = context;
         this.d = i;
         this.e = j;
-        this.f = stbVar;
+        this.f = rtbVar;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
         byte b = this.a;
         Object obj2 = this.b;
@@ -35,7 +35,7 @@ public final /* synthetic */ class ch1 implements qic {
                 final Context context = this.c;
                 final int i = this.d;
                 final long j = this.e;
-                final stb stbVar = this.f;
+                final rtb rtbVar = this.f;
                 ol.d3(new Runnable() { // from class: dh1
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -46,14 +46,14 @@ public final /* synthetic */ class ch1 implements qic {
                             case 0:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     ky0Var2.dismiss();
-                                    oh1.J0(context, i, userFull2.starref_program, j, stbVar, true);
+                                    oh1.J0(context, i, userFull2.starref_program, j, rtbVar, true);
                                     break;
                                 }
                                 break;
                             default:
                                 if (userFull2 != null && userFull2.starref_program != null) {
                                     ky0Var2.dismiss();
-                                    oh1.J0(context, i, userFull2.starref_program, j, stbVar, true);
+                                    oh1.J0(context, i, userFull2.starref_program, j, rtbVar, true);
                                     break;
                                 }
                                 break;
@@ -68,7 +68,7 @@ public final /* synthetic */ class ch1 implements qic {
                 final Context context2 = this.c;
                 final int i2 = this.d;
                 final long j2 = this.e;
-                final stb stbVar2 = this.f;
+                final rtb rtbVar2 = this.f;
                 ol.d3(new Runnable() { // from class: dh1
                     @Override // java.lang.Runnable
                     public final void run() {
@@ -79,14 +79,14 @@ public final /* synthetic */ class ch1 implements qic {
                             case 0:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     ky0Var22.dismiss();
-                                    oh1.J0(context2, i2, userFull22.starref_program, j2, stbVar2, true);
+                                    oh1.J0(context2, i2, userFull22.starref_program, j2, rtbVar2, true);
                                     break;
                                 }
                                 break;
                             default:
                                 if (userFull22 != null && userFull22.starref_program != null) {
                                     ky0Var22.dismiss();
-                                    oh1.J0(context2, i2, userFull22.starref_program, j2, stbVar2, true);
+                                    oh1.J0(context2, i2, userFull22.starref_program, j2, rtbVar2, true);
                                     break;
                                 }
                                 break;

@@ -1,101 +1,44 @@
 // default package
 
+import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class y2c implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ z2c b;
-    public final /* synthetic */ String c;
-    public final /* synthetic */ int d;
+public final class y2c extends kc9 {
+    public final ArrayList c = new ArrayList();
+    public final ArrayList d = new ArrayList();
+    public x2c e;
+    public int f;
+    public final /* synthetic */ z2c h;
 
-    public /* synthetic */ y2c(z2c z2cVar, String str, int i, byte b) {
-        this.a = b;
-        this.b = z2cVar;
-        this.c = str;
-        this.d = i;
+    public y2c(z2c z2cVar) {
+        this.h = z2cVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Removed duplicated region for block: B:37:0x0097 A[SYNTHETIC] */
-    /* JADX WARN: Removed duplicated region for block: B:41:0x00a6 A[SYNTHETIC] */
-    @Override // java.lang.Runnable
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void run() {
-        switch (this.a) {
-            case 0:
-                z2c z2cVar = this.b;
-                String str = this.c;
-                int i = this.d;
-                z2cVar.getClass();
-                Utilities.g.c(new y2c(z2cVar, str, i, (byte) 1));
-                break;
-            default:
-                z2c z2cVar2 = this.b;
-                String str2 = this.c;
-                int i2 = this.d;
-                a3c a3cVar = z2cVar2.h;
-                ArrayList arrayList = a3cVar.f;
-                String lowerCase = str2.trim().toLowerCase();
-                String str3 = null;
-                if (lowerCase.length() == 0) {
-                    ol.d3(new tka((Object) z2cVar2, i2, (Object) str3, (Object) str3, (byte) 13));
-                    break;
-                } else {
-                    boolean z = false;
-                    String S0 = pf6.D0().S0(lowerCase, true, false);
-                    if (!lowerCase.equals(S0) && S0.length() != 0) {
-                        str3 = S0;
-                    }
-                    int i3 = (str3 != null ? 1 : 0) + 1;
-                    String[] strArr = new String[i3];
-                    strArr[0] = lowerCase;
-                    if (str3 != null) {
-                        strArr[1] = str3;
-                    }
-                    ArrayList arrayList2 = new ArrayList();
-                    ArrayList arrayList3 = new ArrayList();
-                    int i4 = 0;
-                    while (i4 < arrayList.size()) {
-                        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i4);
-                        int i5 = z ? 1 : 0;
-                        int i6 = i5;
-                        boolean z2 = z;
-                        while (true) {
-                            if (i5 >= 2) {
-                                break;
-                            }
-                            String K = i5 == 0 ? chat.title : ne2.K(chat, z2);
-                            if (K != null) {
-                                String lowerCase2 = K.toLowerCase();
-                                for (int i7 = z2; i7 < i3; i7++) {
-                                    String str4 = strArr[i7];
-                                    if (lowerCase2.startsWith(str4) || dn9.t(" ", str4, lowerCase2)) {
-                                        i6 = 1;
-                                        if (i6 == 0) {
-                                            arrayList2.add(chat);
-                                            arrayList3.add((String) a3cVar.h.get(i4));
-                                        }
-                                    }
-                                }
-                                if (i6 == 0) {
-                                }
-                            }
-                            i5++;
-                            z2 = 0;
-                        }
-                        i4++;
-                        z = false;
-                    }
-                    ol.d3(new tka((Object) z2cVar2, i2, (Object) arrayList2, (Object) arrayList3, (byte) 13));
-                    break;
-                }
-                break;
-        }
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        return true;
+    }
+
+    @Override // rc9
+    public final int b() {
+        return this.c.size();
+    }
+
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
+        ArrayList arrayList = this.c;
+        TLRPC.Chat chat = (TLRPC.Chat) arrayList.get(i);
+        String str = (String) this.d.get(i);
+        ug5 ug5Var = (ug5) od9Var.a;
+        ug5Var.e(chat, chat.title, str, i != arrayList.size() - 1);
+        ug5Var.c(this.h.x.contains(Long.valueOf(chat.id)), false);
+    }
+
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
+        return new vb9(new ug5(viewGroup.getContext(), 1, 0, false));
     }
 }

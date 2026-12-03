@@ -12,7 +12,7 @@ import org.telegram.ui.FiltersSetupActivity;
 import org.telegram.ui.PrivacyControlActivity;
 import org.telegram.ui.UserInfoActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class pi3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -42,7 +42,7 @@ public final /* synthetic */ class pi3 implements Runnable {
                 break;
             case 1:
                 rl3 rl3Var = this.b;
-                SharedPreferences e1 = zg7.e1();
+                SharedPreferences e1 = yg7.e1();
                 long j = e1.getLong("cache_hint_period", 604800000L);
                 if (j <= 604800000) {
                     j = 2592000000L;
@@ -103,10 +103,10 @@ public final /* synthetic */ class pi3 implements Runnable {
                 rl3Var6.presentFragment(new np2(bundle));
                 break;
             case 9:
-                this.b.presentFragment(new ywc());
+                this.b.presentFragment(new xwc());
                 break;
             case 10:
-                this.b.presentFragment(new gha(null));
+                this.b.presentFragment(new fha(null));
                 break;
             case 11:
                 rl3 rl3Var7 = this.b;
@@ -137,48 +137,48 @@ public final /* synthetic */ class pi3 implements Runnable {
                     SharedPreferences sharedPreferences = a.b.getSharedPreferences("themeconfig", 0);
                     String str = "Blue";
                     String string = sharedPreferences.getString("lastDayTheme", "Blue");
-                    if (xtb.O0(string) == null || xtb.O0(string).o()) {
+                    if (wtb.O0(string) == null || wtb.O0(string).o()) {
                         string = "Blue";
                     }
                     String str2 = "Dark Blue";
                     String string2 = sharedPreferences.getString("lastDarkTheme", "Dark Blue");
-                    if (xtb.O0(string2) == null || !xtb.O0(string2).o()) {
+                    if (wtb.O0(string2) == null || !wtb.O0(string2).o()) {
                         string2 = "Dark Blue";
                     }
-                    wtb wtbVar = xtb.I;
+                    vtb vtbVar = wtb.I;
                     if (!string.equals(string2)) {
                         str2 = string2;
-                    } else if (wtbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
+                    } else if (vtbVar.o() || string.equals("Dark Blue") || string.equals("Night")) {
                         str2 = string2;
-                        boolean equals = str.equals(wtbVar.k());
-                        wtb O0 = !equals ? xtb.O0(str2) : xtb.O0(str);
+                        boolean equals = str.equals(vtbVar.k());
+                        vtb O0 = !equals ? wtb.O0(str2) : wtb.O0(str);
                         r7Var = rl3Var9.l0;
                         if (r7Var != null) {
                             int[] iArr = {(rl3Var9.l0.getIconView().getMeasuredWidth() / 2) + r3, (rl3Var9.l0.getIconView().getMeasuredHeight() / 2) + r3};
                             r7Var.getLocationInWindow(iArr);
                             int i4 = iArr[0];
                             int i5 = iArr[1];
-                            es7.e().k(es7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), null, null, null, Boolean.TRUE);
+                            ds7.e().k(ds7.w4, O0, Boolean.FALSE, iArr, -1, Boolean.valueOf(equals), null, null, null, Boolean.TRUE);
                         }
                         b41 b0 = b41.b0(rl3Var9);
                         aj3 aj3Var = new aj3(rl3Var9, b);
-                        i = xtb.o;
+                        i = wtb.o;
                         if (i == 0) {
                             if (b0 != null) {
                                 try {
-                                    b0.J(R.raw.auto_night_off, i == 3 ? pf6.M0(2131753770, "AutoNightSystemModeOff") : pf6.M0(2131753775, "AutoNightModeOff"), pf6.M0(2131745210, "Settings"), 5000, false, aj3Var).j();
+                                    b0.J(R.raw.auto_night_off, i == 3 ? of6.M0(2131753770, "AutoNightSystemModeOff") : of6.M0(2131753775, "AutoNightModeOff"), of6.M0(2131745210, "Settings"), 5000, false, aj3Var).j();
                                 } catch (Exception e) {
-                                    ve4.g(e, true);
+                                    ue4.g(e, true);
                                 }
                             }
-                            xtb.o = 0;
-                            xtb.u1();
-                            xtb.A();
+                            wtb.o = 0;
+                            wtb.u1();
+                            wtb.A();
                             break;
                         }
                     }
                     str = string;
-                    boolean equals2 = str.equals(wtbVar.k());
+                    boolean equals2 = str.equals(vtbVar.k());
                     if (!equals2) {
                     }
                     r7Var = rl3Var9.l0;
@@ -186,7 +186,7 @@ public final /* synthetic */ class pi3 implements Runnable {
                     }
                     b41 b02 = b41.b0(rl3Var9);
                     aj3 aj3Var2 = new aj3(rl3Var9, b);
-                    i = xtb.o;
+                    i = wtb.o;
                     if (i == 0) {
                     }
                 }
@@ -198,7 +198,7 @@ public final /* synthetic */ class pi3 implements Runnable {
                 this.b.presentFragment(new ia1(null));
                 break;
             case 18:
-                this.b.presentFragment(new mg5(new Bundle()));
+                this.b.presentFragment(new lg5(new Bundle()));
                 break;
             case 19:
                 this.b.a4();
@@ -216,7 +216,7 @@ public final /* synthetic */ class pi3 implements Runnable {
                 if (rl3Var10.E2 != null && !arrayList.isEmpty()) {
                     ArrayList arrayList2 = new ArrayList();
                     while (i2 < arrayList.size()) {
-                        arrayList2.add(oj7.a(((Long) arrayList.get(i2)).longValue(), 0L));
+                        arrayList2.add(nj7.a(((Long) arrayList.get(i2)).longValue(), 0L));
                         i2++;
                     }
                     rl3Var10.E2.r(rl3Var10, arrayList2, rl3Var10.D1.getFieldText(), false, rl3Var10.L2, rl3Var10.M2, rl3Var10.N2, null);
@@ -231,7 +231,7 @@ public final /* synthetic */ class pi3 implements Runnable {
                 if (rl3Var11.E2 != null && !arrayList3.isEmpty()) {
                     ArrayList arrayList4 = new ArrayList();
                     while (i2 < arrayList3.size()) {
-                        arrayList4.add(oj7.a(((Long) arrayList3.get(i2)).longValue(), 0L));
+                        arrayList4.add(nj7.a(((Long) arrayList3.get(i2)).longValue(), 0L));
                         i2++;
                     }
                     rl3Var11.E2.r(rl3Var11, arrayList4, rl3Var11.D1.getFieldText(), false, rl3Var11.L2, rl3Var11.M2, rl3Var11.N2, null);
@@ -254,12 +254,12 @@ public final /* synthetic */ class pi3 implements Runnable {
                 break;
             case 28:
                 rl3 rl3Var13 = this.b;
-                pj7 messagesStorage = rl3Var13.getMessagesStorage();
-                messagesStorage.a.c(new lh7(messagesStorage, (byte) 21));
-                Toast.makeText(rl3Var13.getParentActivity(), pf6.M0(2131751608, null), 0).show();
+                oj7 messagesStorage = rl3Var13.getMessagesStorage();
+                messagesStorage.a.c(new kh7(messagesStorage, (byte) 21));
+                Toast.makeText(rl3Var13.getParentActivity(), of6.M0(2131751608, null), 0).show();
                 break;
             default:
-                zg7 messagesController = this.b.getMessagesController();
+                yg7 messagesController = this.b.getMessagesController();
                 messagesController.u1.b();
                 messagesController.v1.b();
                 break;

@@ -1,73 +1,91 @@
 // default package
 
-import android.view.ViewGroup;
+import android.content.Context;
 import java.util.ArrayList;
+import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class nj4 extends lc9 {
-    public final /* synthetic */ uj4 c;
+public final class nj4 extends jka {
+    public final /* synthetic */ byte m0;
+    public final /* synthetic */ kc9 n0;
 
-    public nj4(uj4 uj4Var) {
-        this.c = uj4Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public nj4(oj4 oj4Var, Context context) {
+        super(1, null, context);
+        this.m0 = (byte) 0;
+        this.n0 = oj4Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return true;
-    }
-
-    @Override // sc9
-    public final int b() {
-        uj4 uj4Var = this.c;
-        ArrayList arrayList = uj4Var.f;
-        if (arrayList.isEmpty()) {
-            return 0;
+    @Override // jka
+    public final boolean d(s87 s87Var) {
+        long playlistTopicId;
+        long playlistTopicId2;
+        byte b = this.m0;
+        kc9 kc9Var = this.n0;
+        switch (b) {
+            case 0:
+                tj4 tj4Var = ((oj4) kc9Var).w;
+                if (s87.Q4(s87Var.k) || s87Var.g4()) {
+                    boolean U = MediaController.y().U(s87Var);
+                    MediaController.y().t0(U ? tj4Var.f : null, false);
+                    return U;
+                }
+                if (!s87Var.I3()) {
+                    return false;
+                }
+                String str = tj4Var.R;
+                long j = tj4Var.F;
+                long j2 = tj4Var.I;
+                ls6 ls6Var = new ls6(str, j, j2, j2, tj4Var.E);
+                ls6Var.g = tj4Var.O;
+                ls6Var.h = tj4Var.w;
+                ls6Var.f = tj4Var.P;
+                ls6Var.i = tj4Var.K;
+                return MediaController.y().p0(tj4Var.f, s87Var, 0L, true, ls6Var, 0L);
+            case 1:
+                pna pnaVar = (pna) kc9Var;
+                if (s87.Q4(s87Var.k) || s87Var.g4()) {
+                    boolean U2 = MediaController.y().U(s87Var);
+                    MediaController.y().t0(U2 ? pnaVar.d : null, false);
+                    if (s87Var.g4()) {
+                        MediaController.y().l0(false);
+                    }
+                    return U2;
+                }
+                if (!s87Var.I3()) {
+                    return false;
+                }
+                MediaController y = MediaController.y();
+                ArrayList arrayList = pnaVar.d;
+                toa toaVar = pnaVar.w;
+                long j3 = toaVar.f1;
+                playlistTopicId = toaVar.getPlaylistTopicId();
+                return y.p0(arrayList, s87Var, j3, true, null, playlistTopicId);
+            default:
+                goa goaVar = (goa) kc9Var;
+                byte b2 = goaVar.d;
+                toa toaVar2 = goaVar.f;
+                if (s87.Q4(s87Var.k) || s87Var.g4()) {
+                    boolean U3 = MediaController.y().U(s87Var);
+                    MediaController.y().t0(U3 ? toaVar2.w1[b2].a : null, false);
+                    return U3;
+                }
+                if (!s87Var.I3()) {
+                    return false;
+                }
+                MediaController y2 = MediaController.y();
+                ArrayList arrayList2 = toaVar2.w1[b2].a;
+                long j4 = toaVar2.f1;
+                playlistTopicId2 = toaVar2.getPlaylistTopicId();
+                return y2.p0(arrayList2, s87Var, j4, true, null, playlistTopicId2);
         }
-        return arrayList.size() + (!uj4Var.O ? 1 : 0);
     }
 
-    @Override // sc9
-    public final int d(int i) {
-        return i >= this.c.f.size() ? 3 : 0;
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        if (pd9Var.f == 0) {
-            mh3 mh3Var = (mh3) pd9Var.a;
-            uj4 uj4Var = this.c;
-            t87 t87Var = (t87) uj4Var.f.get(i);
-            mh3Var.P = uj4Var.q0;
-            mh3Var.f0(t87.B0(t87Var.k), t87Var, t87Var.k.date, false, false);
-            mh3Var.t2 = i != b() - 1;
-            mh3Var.getViewTreeObserver().addOnPreDrawListener(new a52(this, mh3Var, t87Var, mh3Var.getMessage() != null && mh3Var.getMessage().e1() == t87Var.e1(), (byte) 1));
-        }
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    /* JADX WARN: Type inference failed for: r2v2 */
-    /* JADX WARN: Type inference failed for: r2v3, types: [android.view.View] */
-    /* JADX WARN: Type inference failed for: r2v5, types: [h95] */
-    /* JADX WARN: Type inference failed for: r4v4, types: [ln4] */
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        kn3 kn3Var;
-        ?? r2;
-        if (i == 0) {
-            kn3Var = new kn3((byte) 1, viewGroup.getContext(), true);
-        } else {
-            if (i != 3) {
-                r2 = new h95(viewGroup.getContext(), null);
-                r2.setText(pf6.M0(2131745471, null));
-                return ny6.h(r2, r2, -1, -2);
-            }
-            ?? ln4Var = new ln4(viewGroup.getContext(), null);
-            ln4Var.setIsSingleCell(true);
-            ln4Var.setViewType(1);
-            kn3Var = ln4Var;
-        }
-        r2 = kn3Var;
-        return ny6.h(r2, r2, -1, -2);
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ nj4(kc9 kc9Var, Context context, rtb rtbVar, byte b) {
+        super(0, rtbVar, context);
+        this.m0 = b;
+        this.n0 = kc9Var;
     }
 }

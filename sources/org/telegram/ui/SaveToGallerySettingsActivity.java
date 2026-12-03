@@ -10,21 +10,21 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import org.scilab.forge.jlatexmath.TeXSymbolParser;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
     public int a;
     public int addExceptionRow;
     public long b;
-    public sy9 c;
+    public ry9 c;
     public boolean d;
     public int deleteAllExceptionsRow;
     public int e;
     public int f;
     public int h;
     public int maxVideoSizeRow;
-    public py9 n;
-    public mc9 r;
+    public oy9 n;
+    public lc9 r;
     public final ArrayList s;
     public LongSparseArray w;
 
@@ -34,23 +34,23 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
         this.w = new LongSparseArray();
     }
 
-    public final void b0(uqb uqbVar, int i) {
-        for (int i2 = 0; i2 < uqbVar.getChildCount(); i2++) {
-            View childAt = uqbVar.getChildAt(i2);
-            if ((childAt instanceof o79) && childAt.getBackground() != null) {
+    public final void b0(tqb tqbVar, int i) {
+        for (int i2 = 0; i2 < tqbVar.getChildCount(); i2++) {
+            View childAt = tqbVar.getChildAt(i2);
+            if ((childAt instanceof n79) && childAt.getBackground() != null) {
                 Drawable background = childAt.getBackground();
-                rub M = vub.M(i);
-                stb resourceProvider = getResourceProvider();
+                qub M = uub.M(i);
+                rtb resourceProvider = getResourceProvider();
                 childAt.setBackground(background);
-                vub.j(childAt, background, M, null, resourceProvider);
+                uub.j(childAt, background, M, null, resourceProvider);
                 return;
             }
         }
     }
 
-    public final ty9 c0() {
-        sy9 sy9Var = this.c;
-        return sy9Var != null ? sy9Var : a5f.a(this.a);
+    public final sy9 c0() {
+        ry9 ry9Var = this.c;
+        return ry9Var != null ? ry9Var : z4f.a(this.a);
     }
 
     @Override // org.telegram.ui.ActionBar.e
@@ -60,29 +60,29 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
         this.fragmentView = frameLayout;
         this.simpleActionBar.setBackButtonDrawable(new de0(false));
         byte b = 11;
-        this.simpleActionBar.setActionBarMenuOnItemClick(new bt8(this, b));
+        this.simpleActionBar.setActionBarMenuOnItemClick(new at8(this, b));
         if (this.c != null) {
             boolean z = this.d;
-            bra braVar = this.simpleActionBar;
+            ara araVar = this.simpleActionBar;
             if (z) {
-                braVar.setTitle(pf6.M0(2131747609, null));
+                araVar.setTitle(of6.M0(2131747609, null));
             } else {
-                braVar.setTitle(pf6.M0(2131745642, null));
+                araVar.setTitle(of6.M0(2131745642, null));
             }
         } else {
             int i = this.a;
-            bra braVar2 = this.simpleActionBar;
+            ara araVar2 = this.simpleActionBar;
             if (i == 1) {
-                braVar2.setTitle(pf6.M0(2131745634, null));
+                araVar2.setTitle(of6.M0(2131745634, null));
             } else if (i == 2) {
-                braVar2.setTitle(pf6.M0(2131745641, null));
+                araVar2.setTitle(of6.M0(2131745641, null));
             } else {
-                braVar2.setTitle(pf6.M0(2131745643, null));
+                araVar2.setTitle(of6.M0(2131745643, null));
             }
         }
-        mc9 mc9Var = new mc9(context, null);
-        this.r = mc9Var;
-        mc9Var.y1();
+        lc9 lc9Var = new lc9(context, null);
+        this.r = lc9Var;
+        lc9Var.y1();
         this.r.setSectionsDrawBackground(true);
         yd3 yd3Var = new yd3();
         yd3Var.n(400L);
@@ -90,26 +90,26 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
         yd3Var.C = false;
         yd3Var.m = false;
         this.r.setItemAnimator(yd3Var);
-        this.r.setLayoutManager(new v86());
-        mc9 mc9Var2 = this.r;
-        py9 py9Var = new py9(this);
-        this.n = py9Var;
-        mc9Var2.setAdapter(py9Var);
-        this.r.setOnItemClickListener(new oy9(this));
-        this.r.setOnItemLongClickListener(new oy9(this));
+        this.r.setLayoutManager(new u86());
+        lc9 lc9Var2 = this.r;
+        oy9 oy9Var = new oy9(this);
+        this.n = oy9Var;
+        lc9Var2.setAdapter(oy9Var);
+        this.r.setOnItemClickListener(new ny9(this));
+        this.r.setOnItemLongClickListener(new ny9(this));
         frameLayout.addView(this.r);
         if (this.c != null) {
             FrameLayout frameLayout2 = new FrameLayout(getParentActivity());
-            frameLayout2.setBackground(otb.f(xtb.Fi, 8.0f));
+            frameLayout2.setBackground(ntb.f(wtb.Fi, 8.0f));
             TextView textView = new TextView(getParentActivity());
             textView.setTextSize(1, 14.0f);
-            textView.setText(pf6.M0(this.d ? 2131754425 : 2131745658, null));
+            textView.setText(of6.M0(this.d ? 2131754425 : 2131745658, null));
             textView.setGravity(17);
             textView.setTypeface(ol.o());
-            vub.X(textView, xtb.Ji, null);
-            frameLayout2.addView(textView, tye.e(-2, -2, 17));
-            frameLayout2.setOnClickListener(new xs8(this, b));
-            frameLayout.addView(frameLayout2, tye.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
+            uub.X(textView, wtb.Ji, null);
+            frameLayout2.addView(textView, sye.e(-2, -2, 17));
+            frameLayout2.setOnClickListener(new ws8(this, b));
+            frameLayout.addView(frameLayout2, sye.d(-1, 48.0f, 80, 16.0f, 16.0f, 16.0f, 16.0f));
         }
         e0();
         return this.fragmentView;
@@ -120,12 +120,12 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
             return;
         }
         if (this.c == null) {
-            a5f.f(this.a);
+            z4f.f(this.a);
             return;
         }
         LongSparseArray l = getUserConfig().l(this.a);
-        sy9 sy9Var = this.c;
-        l.put(sy9Var.d, sy9Var);
+        ry9 ry9Var = this.c;
+        l.put(ry9Var.d, ry9Var);
         getUserConfig().z(this.a, l);
     }
 
@@ -145,60 +145,60 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
         }
         arrayList2.clear();
         if (this.c != null) {
-            arrayList2.add(new qy9(9));
-            arrayList2.add(new qy9(3));
+            arrayList2.add(new py9(9));
+            arrayList2.add(new py9(3));
         }
-        arrayList2.add(new qy9(5, pf6.M0(2131745644, null)));
+        arrayList2.add(new py9(5, of6.M0(2131745644, null)));
         this.e = arrayList2.size();
-        arrayList2.add(new qy9(6));
+        arrayList2.add(new py9(6));
         this.f = arrayList2.size();
-        arrayList2.add(new qy9(6));
+        arrayList2.add(new py9(6));
         if (this.c != null) {
-            M0 = pf6.M0(2131745639, null);
+            M0 = of6.M0(2131745639, null);
         } else {
             int i = this.a;
-            M0 = i == 1 ? pf6.M0(2131745637, null) : i == 4 ? pf6.M0(2131745640, null) : i == 2 ? pf6.M0(2131745638, null) : null;
+            M0 = i == 1 ? of6.M0(2131745637, null) : i == 4 ? of6.M0(2131745640, null) : i == 2 ? of6.M0(2131745638, null) : null;
         }
-        arrayList2.add(new qy9(7, M0));
+        arrayList2.add(new py9(7, M0));
         if (c0().b) {
-            arrayList2.add(new qy9(5, pf6.M0(2131748411, null)));
+            arrayList2.add(new py9(5, of6.M0(2131748411, null)));
             this.maxVideoSizeRow = arrayList2.size();
-            arrayList2.add(new qy9(8));
+            arrayList2.add(new py9(8));
             this.h = arrayList2.size();
-            arrayList2.add(new qy9(7));
+            arrayList2.add(new py9(7));
         } else {
             this.h = -1;
         }
         if (this.c == null) {
             this.w = getUserConfig().l(this.a);
             this.addExceptionRow = arrayList2.size();
-            arrayList2.add(new qy9(1));
+            arrayList2.add(new py9(1));
             int i2 = 0;
             boolean z2 = false;
             while (i2 < this.w.size()) {
-                arrayList2.add(new qy9((sy9) this.w.valueAt(i2)));
+                arrayList2.add(new py9((ry9) this.w.valueAt(i2)));
                 i2++;
                 z2 = true;
             }
             if (z2) {
-                arrayList2.add(new qy9(3));
+                arrayList2.add(new py9(3));
                 this.deleteAllExceptionsRow = arrayList2.size();
-                arrayList2.add(new qy9(4));
+                arrayList2.add(new py9(4));
             }
-            arrayList2.add(new qy9(10));
+            arrayList2.add(new py9(10));
         }
-        py9 py9Var = this.n;
-        if (py9Var != null) {
+        oy9 oy9Var = this.n;
+        if (oy9Var != null) {
             if (arrayList != null) {
-                py9Var.E(arrayList, arrayList2);
+                oy9Var.E(arrayList, arrayList2);
             } else {
-                py9Var.f();
+                oy9Var.f();
             }
         }
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.r;
     }
 
@@ -214,17 +214,17 @@ public class SaveToGallerySettingsActivity extends org.telegram.ui.ActionBar.e {
         long j = getArguments().getLong("dialog_id");
         this.b = j;
         if (j != 0) {
-            sy9 sy9Var = (sy9) ygc.h(this.currentAccount).l(this.a).get(this.b);
-            this.c = sy9Var;
-            if (sy9Var == null) {
+            ry9 ry9Var = (ry9) xgc.h(this.currentAccount).l(this.a).get(this.b);
+            this.c = ry9Var;
+            if (ry9Var == null) {
                 this.d = true;
-                this.c = new sy9();
-                uy9 a = a5f.a(this.a);
-                sy9 sy9Var2 = this.c;
-                sy9Var2.a = a.a;
-                sy9Var2.b = a.b;
-                sy9Var2.c = a.c;
-                sy9Var2.d = this.b;
+                this.c = new ry9();
+                ty9 a = z4f.a(this.a);
+                ry9 ry9Var2 = this.c;
+                ry9Var2.a = a.a;
+                ry9Var2.b = a.b;
+                ry9Var2.c = a.c;
+                ry9Var2.d = this.b;
             }
         }
         return super.onFragmentCreate();

@@ -1,14 +1,14 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class el0 extends ym6 {
-    @Override // ym6
-    public final void e(ym6 ym6Var) {
-        if (ym6Var instanceof el0) {
-            this.b = ym6Var;
+public abstract class el0 extends xm6 {
+    @Override // xm6
+    public final void e(xm6 xm6Var) {
+        if (xm6Var instanceof el0) {
+            this.b = xm6Var;
         } else {
-            of6.i("Parent of block must also be block (can not be inline)");
+            nf6.i("Parent of block must also be block (can not be inline)");
         }
     }
 }

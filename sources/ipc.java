@@ -1,71 +1,95 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class ipc {
-    public static final ipc k;
-    public final float a;
-    public final float b;
-    public final float c;
-    public final float d;
-    public final float e;
-    public final float f;
-    public final float[] g;
-    public final float h;
-    public final float i;
-    public final float j;
+import java.util.ArrayList;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.tl.TL_stories;
 
-    static {
-        float c = (float) ((e13.c() * 63.66197723675813d) / 100.0d);
-        float[] fArr = e13.c;
-        float f = fArr[0];
-        float[][] fArr2 = e13.a;
-        float[] fArr3 = fArr2[0];
-        float f2 = fArr3[0] * f;
-        float f3 = fArr[1];
-        float f4 = (fArr3[1] * f3) + f2;
-        float f5 = fArr[2];
-        float f6 = (fArr3[2] * f5) + f4;
-        float[] fArr4 = fArr2[1];
-        float f7 = (fArr4[2] * f5) + (fArr4[1] * f3) + (fArr4[0] * f);
-        float[] fArr5 = fArr2[2];
-        float f8 = (f5 * fArr5[2]) + (f3 * fArr5[1]) + (f * fArr5[0]);
-        float B = utb.B((float) Math.exp(((-c) - 42.0f) / 92.0f), 0.2777778f, 1.0f, 1.0f);
-        double d = B;
-        if (d > 1.0d) {
-            B = 1.0f;
-        } else if (d < 0.0d) {
-            B = 0.0f;
-        }
-        float[] fArr6 = {(((100.0f / f6) * B) + 1.0f) - B, (((100.0f / f7) * B) + 1.0f) - B, (((100.0f / f8) * B) + 1.0f) - B};
-        float f9 = 1.0f / ((5.0f * c) + 1.0f);
-        float C = utb.C(f9, f9, f9, f9);
-        float f10 = 1.0f - C;
-        float cbrt = (0.1f * f10 * f10 * ((float) Math.cbrt(c * 5.0d))) + (C * c);
-        float c2 = e13.c() / fArr[1];
-        double d2 = c2;
-        float sqrt = ((float) Math.sqrt(d2)) + 1.48f;
-        float pow = 0.725f / ((float) Math.pow(d2, 0.2d));
-        float[] fArr7 = {(float) Math.pow(((fArr6[0] * cbrt) * f6) / 100.0d, 0.42d), (float) Math.pow(((fArr6[1] * cbrt) * f7) / 100.0d, 0.42d), (float) Math.pow(((fArr6[2] * cbrt) * f8) / 100.0d, 0.42d)};
-        float f11 = fArr7[0];
-        float f12 = (f11 * 400.0f) / (f11 + 27.13f);
-        float f13 = fArr7[1];
-        float f14 = (f13 * 400.0f) / (f13 + 27.13f);
-        float f15 = fArr7[2];
-        float[] fArr8 = {f12, f14, (400.0f * f15) / (f15 + 27.13f)};
-        k = new ipc(c2, utb.z(fArr8[2], 0.05f, (fArr8[0] * 2.0f) + fArr8[1], pow), pow, pow, 0.69f, 1.0f, fArr6, cbrt, (float) Math.pow(cbrt, 0.25d), sqrt);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public class ipc {
+    public static long g;
+    public final wbb a;
+    public final int b;
+    public final long c;
+    public int d;
+    public boolean e;
+    public final cyb f = new cyb(this, (byte) 26);
+
+    public ipc(int i, long j, wbb wbbVar) {
+        this.b = i;
+        this.a = wbbVar;
+        this.c = j;
     }
 
-    public ipc(float f, float f2, float f3, float f4, float f5, float f6, float[] fArr, float f7, float f8, float f9) {
-        this.f = f;
-        this.a = f2;
-        this.b = f3;
-        this.c = f4;
-        this.d = f5;
-        this.e = f6;
-        this.g = fArr;
-        this.h = f7;
-        this.i = f8;
-        this.j = f9;
+    public void a(ArrayList arrayList) {
+        TL_stories.PeerStories x = this.a.x(this.c);
+        if (x == null || x.stories == null) {
+            return;
+        }
+        int i = 0;
+        while (i < x.stories.size()) {
+            i = ig4.g(x.stories.get(i).id, i, 1, arrayList);
+        }
+    }
+
+    public final void b(boolean z) {
+        if (this.e == z) {
+            return;
+        }
+        if (z) {
+            this.e = true;
+            c();
+        } else {
+            this.e = false;
+            ol.r(this.f);
+            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
+            this.d = 0;
+        }
+    }
+
+    public final void c() {
+        if (this.e) {
+            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
+            if (currentTimeMillis > 0) {
+                cyb cybVar = this.f;
+                ol.r(cybVar);
+                ol.e3(cybVar, currentTimeMillis);
+                return;
+            }
+            if (this.d == 0) {
+                TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
+                a(tL_stories_getStoriesViews.id);
+                if (!tL_stories_getStoriesViews.id.isEmpty()) {
+                    int i = this.b;
+                    tL_stories_getStoriesViews.peer = yg7.s1(i).j1(this.c);
+                    this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new yxa(this, tL_stories_getStoriesViews, (byte) 22));
+                    return;
+                }
+            }
+            this.d = 0;
+            this.e = false;
+        }
+    }
+
+    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
+        byte b = 0;
+        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
+            long j = this.c;
+            wbb wbbVar = this.a;
+            TL_stories.PeerStories x = wbbVar.x(j);
+            if (x != null && !x.stories.isEmpty()) {
+                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
+                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
+                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
+                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
+                        }
+                    }
+                }
+                hcb hcbVar = wbbVar.k;
+                hcbVar.b.a.c(new gcb(hcbVar, x, b));
+                return true;
+            }
+        }
+        return false;
     }
 }

@@ -1,27 +1,10 @@
 // default package
 
-import android.view.View;
+import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class xr7 implements View.OnAttachStateChangeListener {
-    public final /* synthetic */ wr7 a;
-    public final /* synthetic */ int b;
-    public final /* synthetic */ es7 c;
-
-    public xr7(es7 es7Var, wr7 wr7Var, int i) {
-        this.c = es7Var;
-        this.a = wr7Var;
-        this.b = i;
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
-        this.c.a(this.a, this.b);
-    }
-
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.c.n(this.a, this.b);
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class xr7 {
+    public int[] a;
+    public final long b = SystemClock.elapsedRealtime();
 }

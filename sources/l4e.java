@@ -1,19 +1,7 @@
 // default package
 
-import android.os.IBinder;
-import android.os.IInterface;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class l4e implements IInterface {
-    public final IBinder a;
-
-    public l4e(IBinder iBinder) {
-        this.a = iBinder;
-    }
-
-    @Override // android.os.IInterface
-    public final IBinder asBinder() {
-        return this.a;
-    }
+public abstract class l4e {
+    public static final mo a = new mo("AppDataSearch.LIGHTWEIGHT_API", new lv5((byte) 15), new ko());
 }

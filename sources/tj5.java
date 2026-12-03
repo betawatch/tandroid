@@ -1,49 +1,153 @@
 // default package
 
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.text.TextPaint;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.Collections;
+import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
 public final class tj5 {
-    public final TextPaint a;
-    public final float b;
-    public final HashMap c;
-    public final RectF d;
-    public final RectF e;
-    public final Paint f;
-    public final ArrayList g;
-    public final float h;
+    public final List a;
+    public final int b;
+    public final int c;
+    public final int d;
+    public final int e;
+    public final int f;
+    public final int g;
+    public final int h;
+    public final int i;
+    public final int j;
+    public final int k;
+    public final float l;
+    public final int m;
+    public final String n;
+    public final c5d o;
 
-    public tj5() {
-        float f;
-        TextPaint textPaint = new TextPaint(1);
-        this.a = textPaint;
-        this.b = 1.0f;
-        this.c = new HashMap();
-        this.d = new RectF();
-        this.e = new RectF();
-        Paint paint = new Paint();
-        this.f = paint;
-        this.g = new ArrayList();
-        this.h = 1000.0f / ol.r;
-        textPaint.setTypeface(ol.o());
-        textPaint.setColor(-1);
-        int o = mka.o();
-        if (o == 0) {
-            f = 0.25f;
-            this.b = 0.25f;
-        } else if (o != 1) {
-            f = 0.75f;
-            this.b = 0.75f;
-        } else {
-            f = 0.5f;
-            this.b = 0.5f;
+    public tj5(List list, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8, int i9, int i10, float f, int i11, String str, c5d c5dVar) {
+        this.a = list;
+        this.b = i;
+        this.c = i2;
+        this.d = i3;
+        this.e = i4;
+        this.f = i5;
+        this.g = i6;
+        this.h = i7;
+        this.i = i8;
+        this.j = i9;
+        this.k = i10;
+        this.l = f;
+        this.m = i11;
+        this.n = str;
+        this.o = c5dVar;
+    }
+
+    public static tj5 a(c38 c38Var, boolean z, c5d c5dVar) {
+        boolean z2;
+        d40 h;
+        int i;
+        int i2 = 4;
+        try {
+            if (z) {
+                c38Var.O(4);
+            } else {
+                c38Var.O(21);
+            }
+            int A = c38Var.A() & 3;
+            int A2 = c38Var.A();
+            int i3 = c38Var.b;
+            int i4 = 0;
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                z2 = true;
+                if (i5 >= A2) {
+                    break;
+                }
+                c38Var.O(1);
+                int H = c38Var.H();
+                for (int i7 = 0; i7 < H; i7++) {
+                    int H2 = c38Var.H();
+                    i6 += H2 + 4;
+                    c38Var.O(H2);
+                }
+                i5++;
+            }
+            c38Var.N(i3);
+            byte[] bArr = new byte[i6];
+            c5d c5dVar2 = c5dVar;
+            int i8 = -1;
+            int i9 = -1;
+            int i10 = -1;
+            int i11 = -1;
+            int i12 = -1;
+            int i13 = -1;
+            int i14 = -1;
+            int i15 = -1;
+            int i16 = -1;
+            int i17 = -1;
+            float f = 1.0f;
+            String str = null;
+            int i18 = 0;
+            int i19 = 0;
+            while (i18 < A2) {
+                int A3 = c38Var.A() & 63;
+                int H3 = c38Var.H();
+                int i20 = i4;
+                c5d c5dVar3 = c5dVar2;
+                while (i20 < H3) {
+                    boolean z3 = z2;
+                    int H4 = c38Var.H();
+                    int i21 = A;
+                    System.arraycopy(kmd.a, i4, bArr, i19, i2);
+                    int i22 = i19 + 4;
+                    System.arraycopy(c38Var.a, c38Var.b, bArr, i22, H4);
+                    if (A3 == 32 && i20 == 0) {
+                        c5dVar3 = kmd.j(i22, i22 + H4, bArr);
+                    } else {
+                        if (A3 == 33 && i20 == 0) {
+                            eo7 i23 = kmd.i(bArr, i22, i22 + H4, c5dVar3);
+                            i8 = i23.a + 1;
+                            i9 = i23.g;
+                            int i24 = i23.h;
+                            i11 = i23.c + 8;
+                            i12 = i23.d + 8;
+                            int i25 = i23.k;
+                            i10 = i24;
+                            int i26 = i23.l;
+                            int i27 = i23.m;
+                            float f2 = i23.i;
+                            int i28 = i23.j;
+                            bo7 bo7Var = i23.b;
+                            if (bo7Var != null) {
+                                i = i28;
+                                str = im2.a(bo7Var.a, bo7Var.c, bo7Var.d, bo7Var.f, bo7Var.b, bo7Var.e);
+                            } else {
+                                i = i28;
+                            }
+                            i17 = i;
+                            f = f2;
+                            i15 = i27;
+                            i14 = i26;
+                            i13 = i25;
+                        } else if (A3 == 39 && i20 == 0 && (h = kmd.h(i22, i22 + H4, bArr)) != null && c5dVar3 != null) {
+                            i4 = 0;
+                            i16 = h.a == ((ao7) ((is5) c5dVar3.b).get(0)).b ? 4 : 5;
+                        }
+                        i4 = 0;
+                    }
+                    i19 = i22 + H4;
+                    c38Var.O(H4);
+                    i20++;
+                    z2 = z3;
+                    A = i21;
+                    i2 = 4;
+                }
+                i18++;
+                c5dVar2 = c5dVar3;
+                i2 = 4;
+            }
+            return new tj5(i6 == 0 ? Collections.EMPTY_LIST : Collections.singletonList(bArr), A + 1, i8, i9, i10, i11, i12, i13, i14, i15, i16, f, i17, str, c5dVar2);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            throw f38.a("Error parsing".concat(z ? "L-HEVC config" : "HEVC config"), e);
         }
-        textPaint.setTextSize(ol.M(f * 24.0f));
-        paint.setColor(-1);
     }
 }

@@ -1,43 +1,43 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class iz0 extends uc9 {
-    public final /* synthetic */ uc9 a;
+public final class iz0 extends tc9 {
+    public final /* synthetic */ tc9 a;
     public final /* synthetic */ jz0 b;
 
-    public iz0(jz0 jz0Var, uc9 uc9Var) {
+    public iz0(jz0 jz0Var, tc9 tc9Var) {
         this.b = jz0Var;
-        this.a = uc9Var;
+        this.a = tc9Var;
     }
 
-    @Override // uc9
+    @Override // tc9
     public final void a() {
         this.a.a();
     }
 
-    @Override // uc9
+    @Override // tc9
     public final void b(int i, int i2) {
         this.a.b(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
     }
 
-    @Override // uc9
+    @Override // tc9
     public final void c(int i, int i2, Object obj) {
         this.a.c(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2, obj);
     }
 
-    @Override // uc9
+    @Override // tc9
     public final void d(int i, int i2) {
         this.a.d(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
     }
 
-    @Override // uc9
+    @Override // tc9
     public final void e(int i, int i2) {
         int i3 = !((lz0) this.b.f).F1 ? 1 : 0;
         this.a.e(i + i3, i2 + i3);
     }
 
-    @Override // uc9
+    @Override // tc9
     public final void f(int i, int i2) {
         this.a.f(i + (!((lz0) this.b.f).F1 ? 1 : 0), i2);
     }

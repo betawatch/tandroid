@@ -1,213 +1,104 @@
 // default package
 
-import android.os.Build;
-import android.util.Log;
+import java.io.BufferedReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.net.URLConnection;
 import java.util.Map;
-import org.telegram.tgnet.TLObject;
+import javax.net.ssl.HttpsURLConnection;
+import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class kf9 implements nha {
-    public static final int g;
-    public static final ee9 h;
-    public final pxb a;
-    public final ll4 b;
-    public final es c;
-    public final mf9 d;
-    public final kha e;
-    public final zn7 f;
+public final class kf9 extends tlb implements zu4 {
+    public byte a;
+    public final /* synthetic */ lf9 b;
+    public final /* synthetic */ Map c;
+    public final /* synthetic */ jj1 d;
+    public final /* synthetic */ u93 e;
 
-    static {
-        int i = du3.d;
-        g = (int) du3.d(mqe.c(24, hu3.f), hu3.d);
-        h = new ee9("com/google/firebase/sessions//");
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public kf9(lf9 lf9Var, Map map, jj1 jj1Var, u93 u93Var, wy2 wy2Var) {
+        super(2, wy2Var);
+        this.b = lf9Var;
+        this.c = map;
+        this.d = jj1Var;
+        this.e = u93Var;
     }
 
-    public kf9(pxb pxbVar, ll4 ll4Var, es esVar, mf9 mf9Var, kha khaVar) {
-        pxbVar.getClass();
-        ll4Var.getClass();
-        esVar.getClass();
-        mf9Var.getClass();
-        khaVar.getClass();
-        this.a = pxbVar;
-        this.b = ll4Var;
-        this.c = esVar;
-        this.d = mf9Var;
-        this.e = khaVar;
-        this.f = new zn7();
+    @Override // ng0
+    public final wy2 create(Object obj, wy2 wy2Var) {
+        return new kf9(this.b, this.c, this.d, this.e, wy2Var);
     }
 
-    public static String e(String str) {
-        ee9 ee9Var = h;
-        ee9Var.getClass();
-        String replaceAll = ee9Var.a.matcher(str).replaceAll("");
-        replaceAll.getClass();
-        return replaceAll;
+    @Override // zu4
+    public final Object invoke(Object obj, Object obj2) {
+        return ((kf9) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
-    /* JADX WARN: Can't wrap try/catch for region: R(9:0|1|(2:3|(6:5|6|(1:(3:(1:(5:11|12|13|14|15)(2:21|22))(5:23|24|25|26|(3:28|29|30)(4:31|(1:33)|(3:36|14|15)|35))|19|20)(1:39))(2:51|(1:56)(1:55))|40|41|(3:43|44|45)(3:46|(3:48|26|(0)(0))|35)))|58|6|(0)(0)|40|41|(0)(0)) */
-    /* JADX WARN: Code restructure failed: missing block: B:49:0x0144, code lost:
-    
-        r0 = th;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:50:0x0145, code lost:
-    
-        r2 = r1;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:57:0x006d, code lost:
-    
-        if (r1.d(r2) != r11) goto L60;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:28:0x009d A[Catch: all -> 0x0142, TRY_LEAVE, TryCatch #0 {all -> 0x0142, blocks: (B:25:0x0048, B:26:0x0091, B:28:0x009d, B:31:0x00a6), top: B:24:0x0048 }] */
-    /* JADX WARN: Removed duplicated region for block: B:31:0x00a6 A[Catch: all -> 0x0142, TRY_ENTER, TRY_LEAVE, TryCatch #0 {all -> 0x0142, blocks: (B:25:0x0048, B:26:0x0091, B:28:0x009d, B:31:0x00a6), top: B:24:0x0048 }] */
-    /* JADX WARN: Removed duplicated region for block: B:43:0x0075 A[Catch: all -> 0x0144, TRY_LEAVE, TryCatch #1 {all -> 0x0144, blocks: (B:41:0x006f, B:43:0x0075, B:46:0x007e), top: B:40:0x006f }] */
-    /* JADX WARN: Removed duplicated region for block: B:46:0x007e A[Catch: all -> 0x0144, TRY_ENTER, TRY_LEAVE, TryCatch #1 {all -> 0x0144, blocks: (B:41:0x006f, B:43:0x0075, B:46:0x007e), top: B:40:0x006f }] */
-    /* JADX WARN: Removed duplicated region for block: B:51:0x0053  */
-    /* JADX WARN: Removed duplicated region for block: B:8:0x0030  */
-    @Override // nha
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final Object a(wy2 wy2Var) {
-        jf9 jf9Var;
-        int i;
-        kha khaVar;
-        zn7 zn7Var;
-        zn7 zn7Var2;
-        zn7 zn7Var3;
-        String str;
-        if (wy2Var instanceof jf9) {
-            jf9Var = (jf9) wy2Var;
-            int i2 = jf9Var.d;
-            if ((i2 & TLObject.FLAG_31) != 0) {
-                jf9Var.d = i2 - TLObject.FLAG_31;
-                Object obj = jf9Var.b;
-                i = jf9Var.d;
-                khaVar = this.e;
-                gfc gfcVar = gfc.a;
-                wy2 wy2Var2 = null;
-                sz2 sz2Var = sz2.a;
-                if (i != 0) {
-                    k4f.b(obj);
-                    zn7Var = this.f;
-                    if (!zn7Var.c() && !khaVar.b()) {
-                        return gfcVar;
-                    }
-                    jf9Var.a = zn7Var;
-                    jf9Var.d = 1;
-                } else {
-                    if (i != 1) {
-                        if (i == 2) {
-                            zn7Var3 = jf9Var.a;
-                            try {
-                                k4f.b(obj);
-                                str = ((hu5) obj).a;
-                                if (!str.equals("")) {
-                                    Log.w("FirebaseSessions", "Error getting Firebase Installation ID. Skipping this Session Event.");
-                                    zn7Var3.f(null);
-                                    return gfcVar;
-                                }
-                                q28 q28Var = new q28("X-Crashlytics-Installation-ID", str);
-                                q28 q28Var2 = new q28("X-Crashlytics-Device-Model", e(Build.MANUFACTURER + Build.MODEL));
-                                String str2 = Build.VERSION.INCREMENTAL;
-                                str2.getClass();
-                                q28 q28Var3 = new q28("X-Crashlytics-OS-Build-Version", e(str2));
-                                String str3 = Build.VERSION.RELEASE;
-                                str3.getClass();
-                                q28 q28Var4 = new q28("X-Crashlytics-OS-Display-Version", e(str3));
-                                this.c.getClass();
-                                Map c = uo6.c(q28Var, q28Var2, q28Var3, q28Var4, new q28("X-Crashlytics-API-Client-Version", "3.0.8"));
-                                Log.d("FirebaseSessions", "Fetching settings from server.");
-                                mf9 mf9Var = this.d;
-                                jj1 jj1Var = new jj1(this, wy2Var2, (byte) 7);
-                                u93 u93Var = new u93(2, null, (byte) 1);
-                                jf9Var.a = zn7Var3;
-                                jf9Var.d = 3;
-                                Object c2 = k1e.c(mf9Var.b, new lf9(mf9Var, c, jj1Var, u93Var, null), jf9Var);
-                                if (c2 != sz2Var) {
-                                    c2 = gfcVar;
-                                }
-                                if (c2 != sz2Var) {
-                                    zn7Var2 = zn7Var3;
-                                    zn7Var2.f(null);
-                                    return gfcVar;
-                                }
-                                return sz2Var;
-                            } catch (Throwable th) {
-                                th = th;
-                                zn7Var2 = zn7Var3;
-                            }
-                        } else {
-                            if (i != 3) {
-                                knb.g("call to 'resume' before 'invoke' with coroutine");
-                                return null;
-                            }
-                            zn7Var2 = jf9Var.a;
-                            try {
-                                k4f.b(obj);
-                                zn7Var2.f(null);
-                                return gfcVar;
-                            } catch (Throwable th2) {
-                                th = th2;
-                            }
-                        }
-                        zn7Var2.f(null);
-                        throw th;
-                    }
-                    zn7 zn7Var4 = jf9Var.a;
-                    k4f.b(obj);
-                    zn7Var = zn7Var4;
-                }
-                if (khaVar.b()) {
-                    Log.d("FirebaseSessions", "Remote settings cache not expired. Using cached values.");
-                    zn7Var.f(null);
-                    return gfcVar;
-                }
-                kqf kqfVar = hu5.c;
-                ll4 ll4Var = this.b;
-                jf9Var.a = zn7Var;
-                jf9Var.d = 2;
-                Object C = kqfVar.C(ll4Var, jf9Var);
-                if (C != sz2Var) {
-                    zn7Var3 = zn7Var;
-                    obj = C;
-                    str = ((hu5) obj).a;
-                    if (!str.equals("")) {
-                    }
-                }
-                return sz2Var;
+    @Override // ng0
+    public final Object invokeSuspend(Object obj) {
+        byte b = this.a;
+        ffc ffcVar = ffc.a;
+        u93 u93Var = this.e;
+        sz2 sz2Var = sz2.a;
+        try {
+        } catch (Exception e) {
+            String message = e.getMessage();
+            if (message == null) {
+                message = e.toString();
+            }
+            this.a = (byte) 3;
+            u93Var.invoke(message, this);
+            if (ffcVar == sz2Var) {
             }
         }
-        jf9Var = new jf9(this, (xy2) wy2Var);
-        Object obj2 = jf9Var.b;
-        i = jf9Var.d;
-        khaVar = this.e;
-        gfc gfcVar2 = gfc.a;
-        wy2 wy2Var22 = null;
-        sz2 sz2Var2 = sz2.a;
-        if (i != 0) {
+        if (b == 0) {
+            j4f.b(obj);
+            URLConnection openConnection = this.b.a().openConnection();
+            openConnection.getClass();
+            HttpsURLConnection httpsURLConnection = (HttpsURLConnection) openConnection;
+            httpsURLConnection.setRequestMethod("GET");
+            httpsURLConnection.setRequestProperty("Accept", "application/json");
+            for (Map.Entry entry : this.c.entrySet()) {
+                httpsURLConnection.setRequestProperty((String) entry.getKey(), (String) entry.getValue());
+            }
+            int responseCode = httpsURLConnection.getResponseCode();
+            if (responseCode == 200) {
+                InputStream inputStream = httpsURLConnection.getInputStream();
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
+                StringBuilder sb = new StringBuilder();
+                while (true) {
+                    String readLine = bufferedReader.readLine();
+                    if (readLine == null) {
+                        break;
+                    }
+                    sb.append(readLine);
+                }
+                bufferedReader.close();
+                inputStream.close();
+                JSONObject jSONObject = new JSONObject(sb.toString());
+                jj1 jj1Var = this.d;
+                this.a = (byte) 1;
+                if (jj1Var.invoke(jSONObject, this) == sz2Var) {
+                    return sz2Var;
+                }
+            } else {
+                this.a = (byte) 2;
+                u93Var.invoke("Bad response code: " + responseCode, this);
+                if (ffcVar == sz2Var) {
+                    return sz2Var;
+                }
+            }
+        } else if (b == 1 || b == 2) {
+            j4f.b(obj);
+        } else {
+            if (b != 3) {
+                jnb.g("call to 'resume' before 'invoke' with coroutine");
+                return null;
+            }
+            j4f.b(obj);
         }
-        if (khaVar.b()) {
-        }
-    }
-
-    @Override // nha
-    public final Boolean b() {
-        return this.e.a().a;
-    }
-
-    @Override // nha
-    public final du3 c() {
-        Integer num = this.e.a().c;
-        if (num == null) {
-            return null;
-        }
-        int i = du3.d;
-        return new du3(mqe.c(num.intValue(), hu3.d));
-    }
-
-    @Override // nha
-    public final Double d() {
-        return this.e.a().b;
+        return ffcVar;
     }
 }

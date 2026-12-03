@@ -1,57 +1,127 @@
 // default package
 
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class dsf extends bof {
-    public final transient qid h;
-    public final transient Object[] n;
-    public final transient boolean r;
+public final class dsf extends rga {
+    public final /* synthetic */ e3 b;
 
-    public dsf(qid qidVar, Object[] objArr) {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public dsf(e3 e3Var) {
         super((byte) 2);
-        this.h = qidVar;
-        this.n = objArr;
-        this.r = true;
+        this.b = e3Var;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final void clear() {
+        this.b.clear();
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final boolean contains(Object obj) {
-        if (obj instanceof Map.Entry) {
-            Map.Entry entry = (Map.Entry) obj;
-            Object key = entry.getKey();
-            Object value = entry.getValue();
-            if (value != null && value.equals(this.h.get(key))) {
-                return true;
-            }
+        try {
+            return ((br2) this.b.d).entrySet().contains(obj);
+        } catch (ClassCastException | NullPointerException unused) {
+            return false;
         }
-        return false;
     }
 
-    @Override // jkd
-    public final int h(Object[] objArr) {
-        oif oifVar = this.f;
-        if (oifVar == null) {
-            oifVar = new rrf(this);
-            this.f = oifVar;
-        }
-        return oifVar.h(objArr);
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean isEmpty() {
+        return this.b.isEmpty();
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
     public final Iterator iterator() {
-        oif oifVar = this.f;
-        if (oifVar == null) {
-            oifVar = new rrf(this);
-            this.f = oifVar;
+        return new d3(this.b, (char) 0);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean remove(Object obj) {
+        Object obj2;
+        if (!contains(obj)) {
+            return false;
         }
-        return oifVar.listIterator(0);
+        Map.Entry entry = (Map.Entry) obj;
+        entry.getClass();
+        tid tidVar = (tid) this.b.e;
+        Object key = entry.getKey();
+        br2 br2Var = tidVar.c;
+        br2Var.getClass();
+        try {
+            obj2 = br2Var.remove(key);
+        } catch (ClassCastException | NullPointerException unused) {
+            obj2 = null;
+        }
+        Collection collection = (Collection) obj2;
+        if (collection == null) {
+            return true;
+        }
+        int size = collection.size();
+        collection.clear();
+        tidVar.d -= size;
+        return true;
+    }
+
+    @Override // rga, java.util.AbstractSet, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean removeAll(Collection collection) {
+        try {
+            if (collection != null) {
+                return gcf.a(this, collection);
+            }
+            throw null;
+        } catch (UnsupportedOperationException unused) {
+            Iterator it = collection.iterator();
+            boolean z = false;
+            while (it.hasNext()) {
+                z |= remove(it.next());
+            }
+            return z;
+        }
+    }
+
+    @Override // rga, java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean retainAll(Collection collection) {
+        int ceil;
+        try {
+            if (collection != null) {
+                return super.retainAll(collection);
+            }
+            throw null;
+        } catch (UnsupportedOperationException unused) {
+            int size = collection.size();
+            if (size >= 3) {
+                ceil = size < 1073741824 ? (int) Math.ceil(size / 0.75d) : ConnectionsManager.DEFAULT_DATACENTER_ID;
+            } else {
+                if (size < 0) {
+                    nf6.i(cn9.k(size, "expectedSize cannot be negative but was: "));
+                    return false;
+                }
+                ceil = size + 1;
+            }
+            HashSet hashSet = new HashSet(ceil);
+            for (Object obj : collection) {
+                if (contains(obj) && (obj instanceof Map.Entry)) {
+                    hashSet.add(((Map.Entry) obj).getKey());
+                }
+            }
+            tid tidVar = (tid) this.b.e;
+            ngd ngdVar = tidVar.a;
+            if (ngdVar == null) {
+                ngdVar = new ngd(tidVar, tidVar.c);
+                tidVar.a = ngdVar;
+            }
+            return ngdVar.retainAll(hashSet);
+        }
     }
 
     @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
     public final int size() {
-        return this.r ? 1 : 0;
+        return ((br2) this.b.d).size();
     }
 }

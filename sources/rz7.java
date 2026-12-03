@@ -1,195 +1,54 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-import java.util.ArrayList;
-import java.util.WeakHashMap;
+import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class rz7 extends uc9 {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ Object b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class rz7 extends kc9 {
+    public o57 c;
+    public Integer d;
+    public tb e;
+    public boolean f;
+    public int h;
 
-    public /* synthetic */ rz7(Object obj, byte b) {
-        this.a = b;
-        this.b = obj;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        if (od9Var.b() == 0) {
+            return false;
+        }
+        return this.c.D(od9Var);
     }
 
-    @Override // uc9
-    public final void a() {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((sz7) obj).f();
-                break;
-            case 1:
-                mc9 mc9Var = (mc9) obj;
-                mc9Var.O0(true);
-                if (mc9Var.r2) {
-                    mc9Var.r1 = -1;
-                    if (mc9Var.U1 == null) {
-                        mc9Var.F1.setEmpty();
-                    }
-                }
-                mc9Var.invalidate();
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                recyclerView.v0.f = true;
-                boolean z = d21.a;
-                recyclerView.d.h("notifyDataSetChanged()");
-                recyclerView.q0(true);
-                if (!recyclerView.d.g()) {
-                    recyclerView.requestLayout();
-                    break;
-                }
-                break;
+    @Override // rc9
+    public final int b() {
+        o57 o57Var = this.c;
+        int K = o57Var.K();
+        o57Var.N0 = K;
+        return K + 1;
+    }
+
+    @Override // rc9
+    public final int d(int i) {
+        if (i == 0) {
+            return -983904;
+        }
+        return this.c.d(i - 1);
+    }
+
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
+        if (i > 0) {
+            this.c.t(od9Var, i - 1);
         }
     }
 
-    @Override // uc9
-    public final void b(int i, int i2) {
-        switch (this.a) {
-            case 0:
-                ((sz7) this.b).m(i + 1, i2);
-                break;
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
+        if (i != -983904) {
+            return this.c.x(viewGroup, i);
         }
-    }
-
-    @Override // uc9
-    public final void c(int i, int i2, Object obj) {
-        switch (this.a) {
-            case 2:
-                RecyclerView recyclerView = (RecyclerView) this.b;
-                recyclerView.l(null);
-                ia iaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) iaVar.d;
-                if (i2 >= 1) {
-                    boolean z = d21.a;
-                    StringBuilder p = wt2.p("onItemRangeChanged(", i, ", ", i2, ", ");
-                    p.append(obj);
-                    p.append(")");
-                    iaVar.h(p.toString());
-                    arrayList.add(iaVar.i(obj, 4, i, i2));
-                    iaVar.b |= 4;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-            default:
-                super.c(i, i2, obj);
-                break;
-        }
-    }
-
-    @Override // uc9
-    public final void d(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((sz7) obj).p(i + 1, i2);
-                break;
-            case 1:
-                mc9 mc9Var = (mc9) obj;
-                mc9Var.O0(true);
-                View view = mc9Var.q1;
-                if (view != null && view.getAlpha() == 0.0f) {
-                    mc9Var.r1 = -1;
-                    mc9Var.m1();
-                    break;
-                }
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ia iaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) iaVar.d;
-                if (i2 >= 1) {
-                    boolean z = d21.a;
-                    iaVar.h("onItemRangeInserted(" + i + ", " + i2 + ")");
-                    arrayList.add(iaVar.i(null, 1, i, i2));
-                    iaVar.b = iaVar.b | 1;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // uc9
-    public final void e(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((sz7) obj).m(i + 1, i2 + 2);
-                break;
-            case 2:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ia iaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) iaVar.d;
-                if (i != i2) {
-                    boolean z = d21.a;
-                    iaVar.h("onItemRangeMoved(" + i + ", " + i2 + ", 1)");
-                    arrayList.add(iaVar.i(null, 8, i, i2));
-                    iaVar.b = iaVar.b | 8;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // uc9
-    public final void f(int i, int i2) {
-        byte b = this.a;
-        Object obj = this.b;
-        switch (b) {
-            case 0:
-                ((sz7) obj).q(i + 1, i2);
-                break;
-            case 1:
-                ((mc9) obj).O0(true);
-                break;
-            default:
-                RecyclerView recyclerView = (RecyclerView) obj;
-                recyclerView.l(null);
-                ia iaVar = recyclerView.d;
-                ArrayList arrayList = (ArrayList) iaVar.d;
-                if (i2 >= 1) {
-                    boolean z = d21.a;
-                    iaVar.h("onItemRangeRemoved(" + i + ", " + i2 + ")");
-                    arrayList.add(iaVar.i(null, 2, i, i2));
-                    iaVar.b = iaVar.b | 2;
-                    if (arrayList.size() == 1) {
-                        g();
-                        break;
-                    }
-                }
-                break;
-        }
-    }
-
-    public final void g() {
-        int[] iArr = RecyclerView.R0;
-        RecyclerView recyclerView = (RecyclerView) this.b;
-        if (!recyclerView.I || !recyclerView.H) {
-            recyclerView.requestLayout();
-            return;
-        }
-        rc9 rc9Var = recyclerView.n;
-        WeakHashMap weakHashMap = knc.a;
-        recyclerView.postOnAnimation(rc9Var);
+        tb tbVar = new tb((byte) 23, viewGroup.getContext(), this);
+        this.e = tbVar;
+        return new vb9(tbVar);
     }
 }

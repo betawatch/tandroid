@@ -3,7 +3,7 @@ package org.telegram.utils.recorder.audio;
 import java.io.File;
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final /* synthetic */ class b implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -93,7 +93,7 @@ public final /* synthetic */ class b implements Runnable {
                     n30Var.b("RNNoise summary: frames=" + dVar.z + ", averageMs=" + ((dVar.A / dVar.z) / 1000000.0d) + ", maxMs=" + (dVar.B / 1000000.0d));
                 }
                 long j = this.b;
-                StringBuilder o = op8.o(j, "capture stopped: samples=", ", durationMs=");
+                StringBuilder o = np8.o(j, "capture stopped: samples=", ", durationMs=");
                 o.append((1000 * j) / 48000);
                 o.append(", bytes=");
                 o.append(length);
@@ -119,7 +119,7 @@ public final /* synthetic */ class b implements Runnable {
                 } catch (Throwable th3) {
                     e40Var2.h.a("final waveform extraction failed", th3);
                 }
-                e40Var2.i.post(new fe7((Object) e40Var2, (Object) c40Var, this.b, (Object) bArr, (byte) 2));
+                e40Var2.i.post(new ee7((Object) e40Var2, (Object) c40Var, this.b, (Object) bArr, (byte) 2));
                 return;
         }
     }

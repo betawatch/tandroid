@@ -1,115 +1,148 @@
 // default package
 
-import android.text.TextUtils;
-import java.io.File;
-import org.telegram.messenger.Utilities;
-import org.telegram.messenger.a;
-import org.telegram.tgnet.ConnectionsManager;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class mf6 {
-    public String a;
-    public String b;
-    public String c;
-    public String d;
-    public String e;
-    public String f;
-    public boolean g;
-    public int h;
-    public int i;
-    public boolean j;
-    public int k;
+    public final /* synthetic */ byte a;
 
-    public static mf6 a(String str) {
-        mf6 mf6Var = null;
-        if (str != null && str.length() != 0) {
-            String[] split = str.split("\\|");
-            if (split.length >= 4) {
-                mf6Var = new mf6();
-                mf6Var.a = split[0];
-                mf6Var.b = split[1];
-                mf6Var.c = split[2].toLowerCase();
-                mf6Var.d = split[3];
-                if (split.length >= 5) {
-                    mf6Var.h = Utilities.z(split[4]).intValue();
+    public final int a(int i) {
+        switch (this.a) {
+            case 0:
+                int i2 = i % 100;
+                if (i == 0) {
+                    return 1;
                 }
-                mf6Var.e = split.length >= 6 ? split[5] : "";
-                mf6Var.f = split.length >= 7 ? split[6] : mf6Var.c;
-                if (split.length >= 8) {
-                    mf6Var.g = Utilities.z(split[7]).intValue() == 1;
+                if (i == 1) {
+                    return 2;
                 }
-                if (split.length >= 9) {
-                    mf6Var.i = Utilities.z(split[8]).intValue();
+                if (i == 2) {
+                    return 4;
                 }
-                if (split.length >= 10) {
-                    mf6Var.k = Utilities.z(split[9]).intValue();
-                } else {
-                    mf6Var.k = ConnectionsManager.DEFAULT_DATACENTER_ID;
+                if (i2 < 3 || i2 > 10) {
+                    return (i2 < 11 || i2 > 99) ? 0 : 16;
                 }
-                if (!TextUtils.isEmpty(mf6Var.e)) {
-                    mf6Var.e = mf6Var.e.replace("-", "_");
+                return 8;
+            case 1:
+                int i3 = i % 100;
+                int i4 = i % 10;
+                if (i4 == 1 && i3 != 11) {
+                    return 2;
                 }
-            }
+                if (i4 < 2 || i4 > 4 || (i3 >= 12 && i3 <= 14)) {
+                    return (i4 == 0 || (i4 >= 5 && i4 <= 9) || (i3 >= 11 && i3 <= 14)) ? 16 : 0;
+                }
+                return 8;
+            case 2:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                return i == 6 ? 16 : 0;
+            case 3:
+                if (i != 1) {
+                    return (i < 2 || i > 4) ? 0 : 8;
+                }
+                return 2;
+            case 4:
+                return (i < 0 || i >= 2) ? 0 : 2;
+            case 5:
+                if (i != 0) {
+                    return i == 1 ? 2 : 0;
+                }
+                return 1;
+            case 6:
+                if (i != 0) {
+                    return (i % 10 != 1 || i % 100 == 11) ? 0 : 2;
+                }
+                return 1;
+            case 7:
+                int i5 = i % 100;
+                int i6 = i % 10;
+                if (i6 != 1 || (i5 >= 11 && i5 <= 19)) {
+                    return (i6 < 2 || i6 > 9 || (i5 >= 11 && i5 <= 19)) ? 0 : 8;
+                }
+                return 2;
+            case 8:
+                return (i % 10 != 1 || i == 11) ? 0 : 2;
+            case 9:
+                int i7 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 0 || (i7 >= 2 && i7 <= 10)) {
+                    return 8;
+                }
+                return (i7 < 11 || i7 > 19) ? 0 : 16;
+            case 10:
+                return 0;
+            case 11:
+                return i == 1 ? 2 : 0;
+            case 12:
+                int i8 = i % 100;
+                int i9 = i % 10;
+                if (i == 1) {
+                    return 2;
+                }
+                if (i9 < 2 || i9 > 4 || (i8 >= 12 && i8 <= 14)) {
+                    return ((i9 < 0 || i9 > 1) && (i9 < 5 || i9 > 9) && (i8 < 12 || i8 > 14)) ? 0 : 16;
+                }
+                return 8;
+            case 13:
+                int i10 = i % 100;
+                if (i == 1) {
+                    return 2;
+                }
+                return (i == 0 || (i10 >= 1 && i10 <= 19)) ? 8 : 0;
+            case 14:
+                int i11 = i % 100;
+                int i12 = i % 10;
+                if (i12 != 1 || i11 == 11) {
+                    return (i12 < 2 || i12 > 4 || (i11 >= 12 && i11 <= 14)) ? 0 : 8;
+                }
+                return 2;
+            case 15:
+                int i13 = i % 100;
+                if (i13 == 1) {
+                    return 2;
+                }
+                if (i13 == 2) {
+                    return 4;
+                }
+                return (i13 < 3 || i13 > 4) ? 0 : 8;
+            case 16:
+                if (i < 0 || i > 1) {
+                    return (i < 2 || i > 10) ? 0 : 8;
+                }
+                return 2;
+            case 17:
+                if (i != 1) {
+                    return i == 2 ? 4 : 0;
+                }
+                return 2;
+            case 18:
+                if (i == 0) {
+                    return 1;
+                }
+                if (i == 1) {
+                    return 2;
+                }
+                if (i == 2) {
+                    return 4;
+                }
+                if (i == 3) {
+                    return 8;
+                }
+                return i == 6 ? 16 : 0;
+            default:
+                return (i == 0 || i == 1) ? 2 : 0;
         }
-        return mf6Var;
-    }
-
-    public final String b() {
-        if (this.d == null || i() || j()) {
-            boolean j = j();
-            String str = this.c;
-            return j ? z00.i("unofficial_", str) : str;
-        }
-        return "local_" + this.c;
-    }
-
-    public final String c() {
-        return this.c.replace("_", "-");
-    }
-
-    public final File d() {
-        if (j()) {
-            return new File(a.h(), z00.k(new StringBuilder("unofficial_base_"), this.c, ".xml"));
-        }
-        return null;
-    }
-
-    public final File e() {
-        if (i()) {
-            return new File(a.h(), z00.k(new StringBuilder("remote_"), this.c, ".xml"));
-        }
-        if (j()) {
-            return new File(a.h(), z00.k(new StringBuilder("unofficial_"), this.c, ".xml"));
-        }
-        if (TextUtils.isEmpty(this.d)) {
-            return null;
-        }
-        return new File(this.d);
-    }
-
-    public final String f() {
-        String str = this.e;
-        if (str == null) {
-            str = "";
-        }
-        TextUtils.isEmpty(this.f);
-        return this.a + "|" + this.b + "|" + this.c + "|" + this.d + "|" + this.h + "|" + str + "|" + this.f + "|" + (this.g ? 1 : 0) + "|" + this.i + "|" + this.k;
-    }
-
-    public final boolean g() {
-        return (!j() || TextUtils.isEmpty(this.e) || this.e.equals(this.c)) ? false : true;
-    }
-
-    public final boolean h() {
-        return (TextUtils.isEmpty(this.d) || i() || j()) ? false : true;
-    }
-
-    public final boolean i() {
-        return "remote".equals(this.d);
-    }
-
-    public final boolean j() {
-        return "unofficial".equals(this.d);
     }
 }

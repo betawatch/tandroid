@@ -2,60 +2,36 @@
 
 import android.content.Context;
 import android.graphics.PorterDuff;
-import android.text.SpannableStringBuilder;
-import android.text.TextUtils;
 import android.view.View;
-import org.telegram.tgnet.tl.TL_stars;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class mi9 extends bec {
-    public static final /* synthetic */ int b = 0;
+public final class mi9 extends a8 {
+    public final int W;
+    public long a0;
+    public ki9 b0;
 
-    static {
-        bec.h(new mi9());
+    public mi9(int i, rtb rtbVar, Context context) {
+        super(0, rtbVar, context, false, false);
+        this.W = i;
+        setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
+        int i2 = wtb.E8;
+        int i3 = wtb.F8;
+        c(i2, i3);
+        g(wtb.v0(i3, rtbVar), PorterDuff.Mode.SRC_IN);
+        this.c.setTranslationX(ol.M(2.0f));
+        a(2);
+        setBackground(null);
+        this.c.addOnAttachStateChangeListener(new ed(this, (byte) 17));
     }
 
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        ni9 ni9Var = (ni9) view;
-        TL_stars.starGiftAttributePattern stargiftattributepattern = (TL_stars.starGiftAttributePattern) cecVar.H;
-        int i = cecVar.A;
-        String str = (String) cecVar.m;
-        boolean z2 = cecVar.e;
-        stb stbVar = ni9Var.P;
-        o79 o79Var = ni9Var.c;
-        li9 li9Var = ni9Var.b0;
-        if (li9Var == null || ni9Var.a0 != stargiftattributepattern.document.id) {
-            ni9Var.a0 = stargiftattributepattern.document.id;
-            if (li9Var != null) {
-                li9Var.o(o79Var);
-            }
-            li9 li9Var2 = new li9(3, ni9Var.W, stargiftattributepattern.document);
-            ni9Var.b0 = li9Var2;
-            vub.x(ni9Var, li9Var2, xtb.E8, stbVar, PorterDuff.Mode.SRC_IN);
+    @Override // a8, android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        int size = View.MeasureSpec.getSize(i);
+        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
+            size = ol.M(250.0f);
         }
-        if (o79Var.isAttachedToWindow()) {
-            ni9Var.b0.b(o79Var);
-        }
-        CharSequence charSequence = stargiftattributepattern.name;
-        if (!TextUtils.isEmpty(str)) {
-            charSequence = ol.v1(charSequence, str, stbVar);
-        }
-        if (i > 0) {
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder(charSequence);
-            spannableStringBuilder.append((CharSequence) "  ");
-            int length = spannableStringBuilder.length();
-            spannableStringBuilder.append((CharSequence) Integer.toString(i));
-            spannableStringBuilder.setSpan(new zdc(ol.o()), length, spannableStringBuilder.length(), 33);
-            charSequence = spannableStringBuilder;
-        }
-        ni9Var.j(charSequence, 0, ni9Var.b0);
-        ni9Var.setChecked(z2);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new ni9(i, stbVar, context);
+        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
     }
 }

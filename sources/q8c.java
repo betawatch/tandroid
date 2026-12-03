@@ -1,83 +1,58 @@
 // default package
 
+import android.graphics.Canvas;
+import android.graphics.ColorFilter;
+import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
-import android.text.TextUtils;
-import java.util.HashMap;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.ui.ActionBar.e;
-import org.telegram.ui.LaunchActivity;
+import android.text.TextPaint;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class q8c implements ko3 {
-    public final /* synthetic */ Integer a;
-    public final /* synthetic */ t87 b;
-    public final /* synthetic */ int c;
-    public final /* synthetic */ long d;
-    public final /* synthetic */ long e;
+public final class q8c extends Drawable {
+    public final k79 a;
+    public int b;
+    public final TextPaint c;
 
-    public q8c(Integer num, t87 t87Var, int i, long j, long j2) {
-        this.a = num;
-        this.b = t87Var;
-        this.c = i;
-        this.d = j;
-        this.e = j2;
+    public q8c(TextPaint textPaint) {
+        vn vnVar = new vn(this, (byte) 12);
+        this.c = textPaint;
+        float textSize = textPaint.getTextSize() * 0.89f;
+        k79 k79Var = new k79(R.raw.dots_loading, (int) textSize, (int) (textSize * 1.25f));
+        this.a = k79Var;
+        k79Var.setCallback(vnVar);
+        k79Var.G(1);
+        k79Var.I((int) ((SystemClock.elapsedRealtime() / 16.0f) % 60.0f));
+        k79Var.F(true);
+        k79Var.start();
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    @Override // ko3
-    public final void a(String str, int[] iArr, boolean z) {
-        if (z) {
-            HashMap hashMap = s8c.U;
-            Integer num = this.a;
-            hashMap.remove(num);
-            s8c.T.remove(num);
+    @Override // android.graphics.drawable.Drawable
+    public final void draw(Canvas canvas) {
+        int color = this.c.getColor();
+        int i = this.b;
+        k79 k79Var = this.a;
+        if (color != i) {
+            k79Var.a0 = true;
+            k79Var.M(color, "Comp 1");
+            k79Var.j();
+            k79Var.F(true);
+            k79Var.R(0L);
+            this.b = color;
         }
-        t87 t87Var = this.b;
-        if (str == null) {
-            s8c.r(t87Var);
-            return;
-        }
-        TLRPC.Message message = t87Var.k;
-        if (z) {
-            ol.e3(new oe(t87Var, message, str, iArr, this.c, this.d, (byte) 6), Math.max(0L, 350 - (SystemClock.elapsedRealtime() - this.e)));
-            return;
-        }
-        if (TextUtils.isEmpty(str)) {
-            return;
-        }
-        message.voiceTranscription = str;
-        message.voiceTranscriptionWords = iArr;
-        message.voiceTranscriptionLocal = true;
-        message.voiceTranscriptionFinal = false;
-        message.voiceTranscriptionOpen = true;
-        s8c.u(t87Var);
-        es7.f(this.c).k(es7.A1, t87Var, null, null, Boolean.TRUE, Boolean.FALSE);
+        k79Var.draw(canvas);
     }
 
-    public final void b(boolean z, String str, long j, long j2) {
-        gd1 gd1Var;
-        t87 t87Var = this.b;
-        Integer valueOf = Integer.valueOf(s8c.v(t87Var));
-        if (!z) {
-            s8c.q(valueOf);
-            return;
-        }
-        if (s8c.T.containsKey(valueOf)) {
-            s8c.V.put(valueOf, t87Var);
-            gd1 gd1Var2 = s8c.W;
-            if (gd1Var2 == null) {
-                e S = LaunchActivity.S();
-                if (S == null || S.getContext() == null) {
-                    return;
-                }
-                gd1 gd1Var3 = new gd1(S, str, new hya((byte) 9));
-                s8c.W = gd1Var3;
-                gd1Var = gd1Var3;
-            } else {
-                gd1Var = gd1Var2;
-            }
-            gd1Var.h(j, j2, true);
-        }
+    @Override // android.graphics.drawable.Drawable
+    public final int getOpacity() {
+        return -2;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setAlpha(int i) {
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setColorFilter(ColorFilter colorFilter) {
     }
 }

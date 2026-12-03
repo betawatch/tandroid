@@ -1,18 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class sxe implements xv7 {
-    public static final sxe a = new sxe();
+public final class sxe extends kde {
+    private static final sxe zzb;
+    private int zzd;
+    private int zze;
 
     static {
-        utb.y(utb.p(qtd.class, utb.t(utb.p(qtd.class, utb.t(utb.p(qtd.class, new lrd(1)), 2)), 3)));
+        sxe sxeVar = new sxe();
+        zzb = sxeVar;
+        kde.k(sxe.class, sxeVar);
     }
 
-    @Override // o54
-    public final /* synthetic */ void a(Object obj, Object obj2) {
-        if (obj != null) {
-            throw new ClassCastException();
+    @Override // kde
+    public final Object d(int i) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
+        }
+        if (i2 == 2) {
+            return new cme(zzb, "\u0004\u0001\u0000\u0001\u0001\u0001\u0001\u0000\u0000\u0000\u0001᠌\u0000", new Object[]{"zzd", "zze", g2e.g});
+        }
+        if (i2 == 3) {
+            return new sxe();
+        }
+        if (i2 == 4) {
+            return new m0e(zzb);
+        }
+        if (i2 == 5) {
+            return zzb;
         }
         throw null;
     }

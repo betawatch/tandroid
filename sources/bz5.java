@@ -2,26 +2,46 @@
 
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public interface bz5 extends hz2 {
-    mi2 attachChild(pi2 pi2Var);
+public final class bz5 extends CancellationException {
+    public final transient az5 a;
 
-    void cancel(CancellationException cancellationException);
+    public bz5(String str, Throwable th, az5 az5Var) {
+        super(str);
+        this.a = az5Var;
+        if (th != null) {
+            initCause(th);
+        }
+    }
 
-    CancellationException getCancellationException();
+    public final boolean equals(Object obj) {
+        if (obj == this) {
+            return true;
+        }
+        if (!(obj instanceof bz5)) {
+            return false;
+        }
+        bz5 bz5Var = (bz5) obj;
+        return ov5.a(bz5Var.getMessage(), getMessage()) && ov5.a(bz5Var.a, this.a) && ov5.a(bz5Var.getCause(), getCause());
+    }
 
-    sda getChildren();
+    @Override // java.lang.Throwable
+    public final Throwable fillInStackTrace() {
+        setStackTrace(new StackTraceElement[0]);
+        return this;
+    }
 
-    fr3 invokeOnCompletion(mu4 mu4Var);
+    public final int hashCode() {
+        String message = getMessage();
+        message.getClass();
+        int hashCode = (this.a.hashCode() + (message.hashCode() * 31)) * 31;
+        Throwable cause = getCause();
+        return hashCode + (cause != null ? cause.hashCode() : 0);
+    }
 
-    fr3 invokeOnCompletion(boolean z, boolean z2, mu4 mu4Var);
-
-    boolean isActive();
-
-    boolean isCancelled();
-
-    Object join(wy2 wy2Var);
-
-    boolean start();
+    @Override // java.lang.Throwable
+    public final String toString() {
+        return super.toString() + "; job=" + this.a;
+    }
 }

@@ -3,19 +3,19 @@
 import android.view.View;
 import java.io.Serializable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final /* synthetic */ class wp2 implements oic, lw7 {
+public final /* synthetic */ class wp2 implements nic, kw7 {
     public final /* synthetic */ yp2 a;
 
-    @Override // oic
+    @Override // nic
     public final void f(Object obj, Object obj2, Number number, Serializable serializable, Serializable serializable2) {
-        this.a.a0((cec) obj);
+        this.a.a0((bec) obj);
     }
 
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
-        this.a.Z(e9dVar.a.f(519).d);
-        return e9d.b;
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
+        this.a.Z(d9dVar.a.f(519).d);
+        return d9d.b;
     }
 }

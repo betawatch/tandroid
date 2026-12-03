@@ -10,9 +10,9 @@ import android.view.View;
 import java.util.HashSet;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class ul3 extends wm implements ptb {
+public class ul3 extends wm implements otb {
     public FragmentContextView E;
     public boolean F;
     public boolean G;
@@ -41,12 +41,12 @@ public class ul3 extends wm implements ptb {
                 gm0Var.draw(canvas2);
             }
             FragmentContextView fragmentContextView2 = this.E;
-            za6 za6Var = this.c;
+            ya6 ya6Var = this.c;
             View view = null;
             if (fragmentContextView2 != null && ((currentStyle = fragmentContextView2.getCurrentStyle()) == 3 || currentStyle == 1)) {
                 int entriesCount = getEntriesCount();
                 for (int i = 0; i < entriesCount; i++) {
-                    wa6 i2 = za6Var.i(i);
+                    va6 i2 = ya6Var.i(i);
                     float paddingTop = getPaddingTop() + i2.b().top;
                     View view2 = ((vm) i2.a).a;
                     float c = i2.c();
@@ -70,16 +70,16 @@ public class ul3 extends wm implements ptb {
             int entriesCount2 = getEntriesCount();
             int i4 = 0;
             while (i4 < entriesCount2) {
-                wa6 i5 = za6Var.i(i4);
+                va6 i5 = ya6Var.i(i4);
                 float paddingTop2 = getPaddingTop() + i5.b().top;
                 View view4 = ((vm) i5.a).a;
                 float min = Math.min(1.0f, i5.c.a) * i5.c();
                 if (min > 0.0f && view3 != view4) {
-                    int alpha = xtb.j0.getAlpha();
-                    xtb.j0.setAlpha((int) (alpha * min));
+                    int alpha = wtb.j0.getAlpha();
+                    wtb.j0.setAlpha((int) (alpha * min));
                     float f = 1.0f - min;
-                    canvas2.drawLine(getPaddingLeft() + (ol.M(16.0f) * f), paddingTop2, getWidth() - ((ol.M(16.0f) * f) + getPaddingRight()), paddingTop2, xtb.j0);
-                    xtb.j0.setAlpha(alpha);
+                    canvas2.drawLine(getPaddingLeft() + (ol.M(16.0f) * f), paddingTop2, getWidth() - ((ol.M(16.0f) * f) + getPaddingRight()), paddingTop2, wtb.j0);
+                    wtb.j0.setAlpha(alpha);
                 }
                 i4++;
                 canvas2 = canvas;
@@ -159,7 +159,7 @@ public class ul3 extends wm implements ptb {
         this.y = i;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         gm0 gm0Var = this.s;
         if (gm0Var != null) {
@@ -177,7 +177,7 @@ public class ul3 extends wm implements ptb {
         return fragmentContextView != null && fragmentContextView.getCapsuleBlobDrawable() == drawable;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

@@ -1,71 +1,34 @@
 // default package
 
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Path;
-import org.telegram.tgnet.TLObject;
+import android.animation.ValueAnimator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class w08 extends mc9 implements as7 {
-    private Path f3;
-    public lv2 g3;
+public final /* synthetic */ class w08 implements ValueAnimator.AnimatorUpdateListener {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ b28 b;
 
-    public w08(Context context) {
-        super(context, null);
-        this.f3 = new Path();
-        setWillNotDraw(false);
-        setLayoutManager(new v86());
-        setAdapter(new v08());
-        setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
-        setClipToPadding(false);
+    public /* synthetic */ w08(b28 b28Var, byte b) {
+        this.a = b;
+        this.b = b28Var;
     }
 
-    @Override // mc9
-    public final Integer a1(int i) {
-        return 285212671;
-    }
-
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        if (i == es7.F5) {
-            getAdapter().f();
+    @Override // android.animation.ValueAnimator.AnimatorUpdateListener
+    public final void onAnimationUpdate(ValueAnimator valueAnimator) {
+        byte b = this.a;
+        b28 b28Var = this.b;
+        switch (b) {
+            case 0:
+                b28Var.n2.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            case 1:
+                b28Var.n2.setTranslationY(((Float) valueAnimator.getAnimatedValue()).floatValue());
+                break;
+            default:
+                float floatValue = ((Float) valueAnimator.getAnimatedValue()).floatValue();
+                b28Var.V1 = floatValue;
+                b28Var.T1.setTransitionProgress(floatValue);
+                break;
         }
-    }
-
-    @Override // androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void draw(Canvas canvas) {
-        lv2 lv2Var = this.g3;
-        if (lv2Var != null) {
-            lv2Var.accept(this.f3);
-            canvas.save();
-            canvas.clipPath(this.f3);
-        }
-        super.draw(canvas);
-        if (this.g3 != null) {
-            canvas.restore();
-        }
-    }
-
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        es7.e().b(this, es7.F5);
-    }
-
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        es7.e().n(this, es7.F5);
-    }
-
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(i, op8.E(16.0f, ol.M(48.0f) * Math.min(u08.a().size(), 6), TLObject.FLAG_30));
-    }
-
-    public void setMaskProvider(lv2 lv2Var) {
-        this.g3 = lv2Var;
-        invalidate();
     }
 }

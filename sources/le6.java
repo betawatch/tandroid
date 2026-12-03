@@ -1,15 +1,19 @@
 // default package
 
-import java.io.IOException;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public interface le6 {
-    void R0(oe6 oe6Var, long j, long j2, int i);
+public final class le6 {
+    public final byte a;
+    public final long b;
 
-    me6 c2(oe6 oe6Var, long j, long j2, IOException iOException, int i);
+    /* JADX WARN: Multi-variable type inference failed */
+    public le6(int i, long j) {
+        this.a = i;
+        this.b = j;
+    }
 
-    void f0(oe6 oe6Var, long j, long j2);
-
-    void w(oe6 oe6Var, long j, long j2, boolean z);
+    public final boolean a() {
+        byte b = this.a;
+        return b == 0 || b == 1;
+    }
 }

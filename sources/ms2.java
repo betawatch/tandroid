@@ -7,9 +7,9 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ms2 implements f29 {
+public final /* synthetic */ class ms2 implements e29 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -20,7 +20,7 @@ public final /* synthetic */ class ms2 implements f29 {
         this.c = obj2;
     }
 
-    @Override // f29
+    @Override // e29
     public final Object get() {
         ApplicationInfo applicationInfo;
         Bundle bundle;
@@ -32,11 +32,11 @@ public final /* synthetic */ class ms2 implements f29 {
                 vr2 vr2Var = (vr2) obj;
                 return vr2Var.f.X(new rn2(vr2Var, (ns2) obj2));
             case 1:
-                return new oj5((Context) obj2, (String) obj);
+                return new nj5((Context) obj2, (String) obj);
             default:
-                cl4 cl4Var = (cl4) obj2;
+                bl4 bl4Var = (bl4) obj2;
                 Context context = (Context) obj;
-                String d = cl4Var.d();
+                String d = bl4Var.d();
                 p83 p83Var = new p83();
                 int i = Build.VERSION.SDK_INT;
                 if (i >= 24) {

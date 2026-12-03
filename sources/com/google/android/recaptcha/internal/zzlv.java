@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzlv extends ulb implements av4 {
+final class zzlv extends tlb implements zu4 {
     Object zza;
     Object zzb;
     Object zzc;
@@ -25,14 +25,14 @@ final class zzlv extends ulb implements av4 {
         return new zzlv(this.zzf, this.zzg, wy2Var);
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzlv) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzlv) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     /* JADX WARN: Code restructure failed: missing block: B:13:0x00e1, code lost:
     
-        return gfc.a;
+        return ffc.a;
      */
     /* JADX WARN: Code restructure failed: missing block: B:15:0x00cc, code lost:
     
@@ -78,7 +78,7 @@ final class zzlv extends ulb implements av4 {
         int i = this.zze;
         sz2 sz2Var = sz2.a;
         if (i == 0) {
-            k4f.b(obj);
+            j4f.b(obj);
             zzlyVar = this.zzf;
             zzxnVar = zzlyVar.zze;
             if (zzxnVar == null) {
@@ -107,24 +107,24 @@ final class zzlv extends ulb implements av4 {
             zzxnVar3 = (zzxn) this.zzc;
             zzlyVar = (zzly) this.zzb;
             zzlyVar2 = (zzly) this.zza;
-            k4f.b(obj);
+            j4f.b(obj);
         } else if (i != 2) {
-            k4f.b(obj);
+            j4f.b(obj);
             if (i != 3) {
             }
             zzly zzlyVar3 = this.zzf;
-            r0e.a(zzlyVar3.zzz().hashCode());
+            q0e.a(zzlyVar3.zzz().hashCode());
             kr2 zzz = zzlyVar3.zzz();
             this.zze = 4;
         } else {
             zzgrVar = (zzgr) this.zza;
-            k4f.b(obj);
+            j4f.b(obj);
             this.zza = null;
             this.zze = 3;
         }
         zzlyVar2.zzb = zzlyVar.zzB(zzxnVar3, zzdoVar, (WebView) obj);
         zzly zzlyVar4 = this.zzf;
-        r0e.a(zzlyVar4.zzz().hashCode());
+        q0e.a(zzlyVar4.zzz().hashCode());
         zzmfVar = zzlyVar4.zzg;
         zzmfVar.zzd();
         zzmfVar2 = zzlyVar4.zzg;

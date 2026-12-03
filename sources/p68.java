@@ -1,163 +1,116 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
 import android.graphics.Path;
-import java.util.ArrayList;
+import android.util.Log;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
 public final class p68 {
-    private Path a = new Path();
-    public float b = -1.0f;
-    public final ArrayList c = new ArrayList();
+    public char a;
+    public final float[] b;
 
-    public final void a(String str, float f) {
-        try {
-            m68 m68Var = new m68();
-            m68Var.a = new ArrayList();
-            m68Var.b = f * 1.0f;
-            String[] split = str.split(" ");
-            int i = 0;
-            while (i < split.length) {
-                char charAt = split[i].charAt(0);
-                if (charAt == 'C') {
-                    l68 l68Var = new l68();
-                    l68Var.c = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    l68Var.d = (Float.parseFloat(split[i + 2]) - 28.0f) * 0.293f;
-                    l68Var.e = (Float.parseFloat(split[i + 3]) - 26.0f) * 0.293f;
-                    l68Var.f = (Float.parseFloat(split[i + 4]) - 28.0f) * 0.293f;
-                    l68Var.a = (Float.parseFloat(split[i + 5]) - 26.0f) * 0.293f;
-                    i += 6;
-                    l68Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    m68Var.a.add(l68Var);
-                } else if (charAt == 'L') {
-                    n68 n68Var = new n68();
-                    n68Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    n68Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    m68Var.a.add(n68Var);
-                } else if (charAt == 'M') {
-                    o68 o68Var = new o68();
-                    o68Var.a = (Float.parseFloat(split[i + 1]) - 26.0f) * 0.293f;
-                    i += 2;
-                    o68Var.b = (Float.parseFloat(split[i]) - 28.0f) * 0.293f;
-                    m68Var.a.add(o68Var);
-                }
-                i++;
-            }
-            this.c.add(m68Var);
-        } catch (Exception e) {
-            ve4.g(e, true);
+    public p68(p68 p68Var) {
+        this.a = p68Var.a;
+        float[] fArr = p68Var.b;
+        this.b = d2f.b(fArr.length, fArr);
+    }
+
+    public static void a(Path path, float f, float f2, float f3, float f4, float f5, float f6, float f7, boolean z, boolean z2) {
+        double d;
+        double d2;
+        double radians = Math.toRadians(f7);
+        double cos = Math.cos(radians);
+        double sin = Math.sin(radians);
+        double d3 = f;
+        double d4 = f2;
+        double d5 = f5;
+        double d6 = ((d4 * sin) + (d3 * cos)) / d5;
+        double d7 = f6;
+        double d8 = ((d4 * cos) + ((-f) * sin)) / d7;
+        double d9 = f4;
+        double d10 = ((d9 * sin) + (f3 * cos)) / d5;
+        double d11 = ((d9 * cos) + ((-f3) * sin)) / d7;
+        double d12 = d6 - d10;
+        double d13 = d8 - d11;
+        double d14 = (d6 + d10) / 2.0d;
+        double d15 = (d8 + d11) / 2.0d;
+        double d16 = (d13 * d13) + (d12 * d12);
+        if (d16 == 0.0d) {
+            Log.w("PathParser", " Points are coincident");
+            return;
+        }
+        double d17 = (1.0d / d16) - 0.25d;
+        if (d17 < 0.0d) {
+            Log.w("PathParser", "Points are too far apart " + d16);
+            float sqrt = (float) (Math.sqrt(d16) / 1.99999d);
+            a(path, f, f2, f3, f4, f5 * sqrt, sqrt * f6, f7, z, z2);
+            return;
+        }
+        double sqrt2 = Math.sqrt(d17);
+        double d18 = sqrt2 * d12;
+        double d19 = sqrt2 * d13;
+        if (z == z2) {
+            d = d14 - d19;
+            d2 = d15 + d18;
+        } else {
+            d = d14 + d19;
+            d2 = d15 - d18;
+        }
+        double atan2 = Math.atan2(d8 - d2, d6 - d);
+        double atan22 = Math.atan2(d11 - d2, d10 - d) - atan2;
+        if (z2 != (atan22 >= 0.0d)) {
+            atan22 = atan22 > 0.0d ? atan22 - 6.283185307179586d : atan22 + 6.283185307179586d;
+        }
+        double d20 = d * d5;
+        double d21 = d2 * d7;
+        double d22 = (d20 * cos) - (d21 * sin);
+        double d23 = (d21 * cos) + (d20 * sin);
+        int ceil = (int) Math.ceil(Math.abs((atan22 * 4.0d) / 3.141592653589793d));
+        double cos2 = Math.cos(radians);
+        double sin2 = Math.sin(radians);
+        double cos3 = Math.cos(atan2);
+        double sin3 = Math.sin(atan2);
+        double d24 = -d5;
+        double d25 = d24 * cos2;
+        double d26 = d7 * sin2;
+        double d27 = (d25 * sin3) - (d26 * cos3);
+        double d28 = d24 * sin2;
+        double d29 = d7 * cos2;
+        double d30 = atan22 / ceil;
+        double d31 = (cos3 * d29) + (sin3 * d28);
+        double d32 = d3;
+        double d33 = d4;
+        int i = 0;
+        double d34 = atan2;
+        while (i < ceil) {
+            double d35 = d34 + d30;
+            double sin4 = Math.sin(d35);
+            double cos4 = Math.cos(d35);
+            int i2 = ceil;
+            double d36 = (((d5 * cos2) * cos4) + d22) - (d26 * sin4);
+            double d37 = (d29 * sin4) + (d5 * sin2 * cos4) + d23;
+            double d38 = (d25 * sin4) - (d26 * cos4);
+            double d39 = (cos4 * d29) + (sin4 * d28);
+            double d40 = d35 - d34;
+            double tan = Math.tan(d40 / 2.0d);
+            double sqrt3 = ((Math.sqrt(((tan * 3.0d) * tan) + 4.0d) - 1.0d) * Math.sin(d40)) / 3.0d;
+            path.rLineTo(0.0f, 0.0f);
+            path.cubicTo((float) ((d27 * sqrt3) + d32), (float) ((d31 * sqrt3) + d33), (float) (d36 - (sqrt3 * d38)), (float) (d37 - (sqrt3 * d39)), (float) d36, (float) d37);
+            i++;
+            d33 = d37;
+            cos2 = cos2;
+            d28 = d28;
+            d34 = d35;
+            d31 = d39;
+            d32 = d36;
+            ceil = i2;
+            d27 = d38;
+            d30 = d30;
         }
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0026, code lost:
-    
-        if (r10 < r11) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void b(Canvas canvas, Paint paint, float f) {
-        float f2;
-        float f3;
-        if (this.b != f) {
-            this.b = f;
-            ArrayList arrayList = this.c;
-            int size = arrayList.size();
-            m68 m68Var = null;
-            m68 m68Var2 = null;
-            for (int i = 0; i < size; i++) {
-                m68 m68Var3 = (m68) arrayList.get(i);
-                if (m68Var2 != null) {
-                    float f4 = m68Var2.b;
-                    f3 = m68Var3.b;
-                }
-                f3 = m68Var3.b;
-                if (f3 <= f) {
-                    m68Var2 = m68Var3;
-                }
-                if ((m68Var == null || m68Var.b > f3) && f3 >= f) {
-                    m68Var = m68Var3;
-                }
-            }
-            if (m68Var == m68Var2) {
-                m68Var2 = null;
-            }
-            if (m68Var2 != null && m68Var == null) {
-                m68Var = m68Var2;
-                m68Var2 = null;
-            }
-            if (m68Var == null) {
-                return;
-            }
-            ArrayList arrayList2 = m68Var.a;
-            if (m68Var2 != null && m68Var2.a.size() != arrayList2.size()) {
-                return;
-            }
-            this.a.reset();
-            int size2 = arrayList2.size();
-            for (int i2 = 0; i2 < size2; i2++) {
-                Object obj = m68Var2 != null ? m68Var2.a.get(i2) : null;
-                Object obj2 = arrayList2.get(i2);
-                if (obj != null && obj.getClass() != obj2.getClass()) {
-                    return;
-                }
-                if (m68Var2 != null) {
-                    float f5 = m68Var2.b;
-                    f2 = (f - f5) / (m68Var.b - f5);
-                } else {
-                    f2 = 1.0f;
-                }
-                if (obj2 instanceof o68) {
-                    o68 o68Var = (o68) obj2;
-                    o68 o68Var2 = (o68) obj;
-                    Path path = this.a;
-                    if (o68Var2 != null) {
-                        float f6 = o68Var2.a;
-                        float O = ol.O(((o68Var.a - f6) * f2) + f6);
-                        float f7 = o68Var2.b;
-                        path.moveTo(O, ol.O(((o68Var.b - f7) * f2) + f7));
-                    } else {
-                        path.moveTo(ol.O(o68Var.a), ol.O(o68Var.b));
-                    }
-                } else if (obj2 instanceof n68) {
-                    n68 n68Var = (n68) obj2;
-                    n68 n68Var2 = (n68) obj;
-                    Path path2 = this.a;
-                    if (n68Var2 != null) {
-                        float f8 = n68Var2.a;
-                        float O2 = ol.O(((n68Var.a - f8) * f2) + f8);
-                        float f9 = n68Var2.b;
-                        path2.lineTo(O2, ol.O(((n68Var.b - f9) * f2) + f9));
-                    } else {
-                        path2.lineTo(ol.O(n68Var.a), ol.O(n68Var.b));
-                    }
-                } else if (obj2 instanceof l68) {
-                    l68 l68Var = (l68) obj2;
-                    l68 l68Var2 = (l68) obj;
-                    Path path3 = this.a;
-                    if (l68Var2 != null) {
-                        float f10 = l68Var2.c;
-                        float O3 = ol.O(((l68Var.c - f10) * f2) + f10);
-                        float f11 = l68Var2.d;
-                        float O4 = ol.O(((l68Var.d - f11) * f2) + f11);
-                        float f12 = l68Var2.e;
-                        float O5 = ol.O(((l68Var.e - f12) * f2) + f12);
-                        float f13 = l68Var2.f;
-                        float O6 = ol.O(((l68Var.f - f13) * f2) + f13);
-                        float f14 = l68Var2.a;
-                        float O7 = ol.O(((l68Var.a - f14) * f2) + f14);
-                        float f15 = l68Var2.b;
-                        path3.cubicTo(O3, O4, O5, O6, O7, ol.O(((l68Var.b - f15) * f2) + f15));
-                    } else {
-                        path3.cubicTo(ol.O(l68Var.c), ol.O(l68Var.d), ol.O(l68Var.e), ol.O(l68Var.f), ol.O(l68Var.a), ol.O(l68Var.b));
-                    }
-                }
-            }
-            this.a.close();
-        }
-        canvas.drawPath(this.a, paint);
+    public p68(char c, float[] fArr) {
+        this.a = c;
+        this.b = fArr;
     }
 }

@@ -4,7 +4,7 @@ import android.content.Context;
 import android.widget.TextView;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class l22 extends n22 {
     public TLRPC.User b;
@@ -18,35 +18,35 @@ public final class l22 extends n22 {
         setWillNotDraw(false);
         setFocusable(true);
         setFocusableInTouchMode(true);
-        stb stbVar = w22Var.a;
-        e35 e35Var = new e35(context);
-        e35Var.d = stbVar;
-        e35Var.U = true;
-        TextView textView = e35Var.a;
+        rtb rtbVar = w22Var.a;
+        d35 d35Var = new d35(context);
+        d35Var.d = rtbVar;
+        d35Var.U = true;
+        TextView textView = d35Var.a;
         textView.setTextSize(1, 11.0f);
         textView.setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
-        e35Var.b.setVisibility(8);
-        e35Var.b(false);
+        d35Var.b.setVisibility(8);
+        d35Var.b(false);
         af0 af0Var = new af0(context);
-        e35Var.c = af0Var;
-        e35Var.addView(af0Var, tye.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
-        e35Var.x = xtb.v0(xtb.Tl, stbVar);
-        e35Var.s = xtb.v0(xtb.Rl, stbVar);
-        e35Var.w = xtb.v0(xtb.Sl, stbVar);
-        e35Var.a();
-        this.a = e35Var;
-        e35Var.getBackupImageView().a.h1 = new on0((byte) 29);
-        addView(this.a, tye.c(-1.0f, -1));
+        d35Var.c = af0Var;
+        d35Var.addView(af0Var, sye.d(24, 24.0f, 49, 0.0f, 4.0f, 0.0f, 0.0f));
+        d35Var.x = wtb.v0(wtb.Tl, rtbVar);
+        d35Var.s = wtb.v0(wtb.Rl, rtbVar);
+        d35Var.w = wtb.v0(wtb.Sl, rtbVar);
+        d35Var.a();
+        this.a = d35Var;
+        d35Var.getBackupImageView().a.h1 = new on0((byte) 29);
+        addView(this.a, sye.c(-1.0f, -1));
     }
 
     public final void a(boolean z) {
         boolean z2 = this.c != null && (-this.b.id) == this.d.f2;
         this.a.f(z2, z);
-        l79 y = this.a.getBackupImageView().getImageReceiver().y();
+        k79 y = this.a.getBackupImageView().getImageReceiver().y();
         if (!z) {
             if (y != null) {
                 y.stop();
-                y.O(false, 0.0f);
+                y.P(false, 0.0f);
                 return;
             }
             return;
@@ -54,9 +54,9 @@ public final class l22 extends n22 {
         if (!z2 || y == null) {
             return;
         }
-        y.F(0);
-        y.K(-1);
-        y.O(false, 0.0f);
+        y.G(0);
+        y.L(-1);
+        y.P(false, 0.0f);
         y.start();
     }
 

@@ -5,9 +5,9 @@ import android.graphics.RectF;
 import android.view.View;
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class pm0 extends mc9 {
+public abstract class pm0 extends lc9 {
     public int f3;
     public int g3;
     public boolean h3;
@@ -22,7 +22,7 @@ public abstract class pm0 extends mc9 {
         if (getLayoutParams() == null) {
             return;
         }
-        if (!mka.f()) {
+        if (!lka.f()) {
             this.f3 = 0;
             ((ViewGroup.MarginLayoutParams) getLayoutParams()).topMargin = 0;
         } else {
@@ -31,7 +31,7 @@ public abstract class pm0 extends mc9 {
         }
     }
 
-    @Override // mc9, android.view.ViewGroup, android.view.View
+    @Override // lc9, android.view.ViewGroup, android.view.View
     public void dispatchDraw(Canvas canvas) {
         if (this.f3 == 0 || d1()) {
             super.dispatchDraw(canvas);
@@ -41,7 +41,7 @@ public abstract class pm0 extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public boolean drawChild(Canvas canvas, View view, long j) {
         if (view.getY() + view.getMeasuredHeight() >= this.f3 || this.j3 || d1()) {
             return super.drawChild(canvas, view, j);
@@ -49,20 +49,20 @@ public abstract class pm0 extends mc9 {
         return true;
     }
 
-    @Override // mc9, tm5
+    @Override // lc9, sm5
     public final void e(Canvas canvas, RectF rectF) {
         this.j3 = true;
         super.e(canvas, rectF);
         this.j3 = false;
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onAttachedToWindow() {
         super.onAttachedToWindow();
         H1();
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public void onMeasure(int i, int i2) {
         this.h3 = true;
         H1();
@@ -71,7 +71,7 @@ public abstract class pm0 extends mc9 {
         super.onMeasure(i, i2);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public void requestLayout() {
         if (this.h3) {
             return;

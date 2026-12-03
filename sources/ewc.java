@@ -1,48 +1,53 @@
 // default package
 
-import java.util.ArrayList;
+import android.view.View;
 import org.telegram.tgnet.tl.TL_wallet;
-import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class ewc implements as7 {
-    public final /* synthetic */ int a;
+public final class ewc implements View.OnAttachStateChangeListener {
+    public final /* synthetic */ vj5 a;
     public final /* synthetic */ TL_wallet.walletTransaction[] b;
-    public final /* synthetic */ wj5 c;
+    public final /* synthetic */ dwc c;
+    public final /* synthetic */ int d;
+    public final /* synthetic */ iic e;
+    public final /* synthetic */ lp7[] f;
+    public final /* synthetic */ String[] h;
+    public final /* synthetic */ boolean[] n;
 
-    public ewc(int i, TL_wallet.walletTransaction[] wallettransactionArr, wj5 wj5Var) {
-        this.a = i;
+    public ewc(vj5 vj5Var, TL_wallet.walletTransaction[] wallettransactionArr, dwc dwcVar, int i, iic iicVar, lp7[] lp7VarArr, String[] strArr, boolean[] zArr) {
+        this.a = vj5Var;
         this.b = wallettransactionArr;
-        this.c = wj5Var;
+        this.c = dwcVar;
+        this.d = i;
+        this.e = iicVar;
+        this.f = lp7VarArr;
+        this.h = strArr;
+        this.n = zArr;
     }
 
-    @Override // as7
-    public final void didReceivedNotification(int i, int i2, Object... objArr) {
-        TL_wallet.walletTransaction[] wallettransactionArr;
-        TL_wallet.walletTransaction wallettransaction;
-        if (i == es7.c4 || i == es7.d4) {
-            ArrayList arrayList = c.D(this.a).H().c;
-            int size = arrayList.size();
-            int i3 = 0;
-            while (true) {
-                wallettransactionArr = this.b;
-                if (i3 >= size) {
-                    wallettransaction = null;
-                    break;
-                }
-                Object obj = arrayList.get(i3);
-                i3++;
-                wallettransaction = (TL_wallet.walletTransaction) obj;
-                TL_wallet.walletTransaction wallettransaction2 = wallettransactionArr[0];
-                if (wallettransaction == wallettransaction2 || c.z0(wallettransaction2, wallettransaction)) {
-                    break;
-                }
-            }
-            if (wallettransaction != null) {
-                wallettransactionArr[0] = wallettransaction;
-                this.c.a(wallettransaction);
-            }
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewAttachedToWindow(View view) {
+        this.a.a(this.b[0]);
+        dwc dwcVar = this.c;
+        if (dwcVar != null) {
+            int i = this.d;
+            ds7.f(i).b(dwcVar, ds7.c4);
+            ds7.f(i).b(dwcVar, ds7.d4);
+        }
+        iic iicVar = this.e;
+        if (iicVar != null) {
+            this.f[0].n(new tyb((Object) iicVar, (Object) this.h, (Object) this.n, (byte) 27));
+        }
+    }
+
+    @Override // android.view.View.OnAttachStateChangeListener
+    public final void onViewDetachedFromWindow(View view) {
+        dwc dwcVar = this.c;
+        if (dwcVar != null) {
+            int i = this.d;
+            ds7.f(i).n(dwcVar, ds7.c4);
+            ds7.f(i).n(dwcVar, ds7.d4);
         }
     }
 }

@@ -4,16 +4,16 @@ import android.content.Context;
 import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Components.FragmentContextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class y91 extends FragmentContextView {
     public final /* synthetic */ byte X0 = 0;
     public final /* synthetic */ e Y0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y91(r5c r5cVar, Context context, r5c r5cVar2) {
-        super(context, r5cVar2, null, false, null);
-        this.Y0 = r5cVar;
+    public y91(q5c q5cVar, Context context, q5c q5cVar2) {
+        super(context, q5cVar2, null, false, null);
+        this.Y0 = q5cVar;
     }
 
     @Override // org.telegram.ui.Components.FragmentContextView, android.view.View
@@ -26,15 +26,15 @@ public final class y91 extends FragmentContextView {
                 ia1Var.I.j(ia1Var.J, i == 0, true);
                 break;
             default:
-                r5c r5cVar = (r5c) eVar;
-                r5cVar.V0.j(r5cVar.G0, i == 0, true);
+                q5c q5cVar = (q5c) eVar;
+                q5cVar.V0.j(q5cVar.G0, i == 0, true);
                 break;
         }
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public y91(ia1 ia1Var, Context context, ia1 ia1Var2, w91 w91Var, stb stbVar) {
-        super(context, ia1Var2, w91Var, false, stbVar);
+    public y91(ia1 ia1Var, Context context, ia1 ia1Var2, w91 w91Var, rtb rtbVar) {
+        super(context, ia1Var2, w91Var, false, rtbVar);
         this.Y0 = ia1Var;
     }
 }

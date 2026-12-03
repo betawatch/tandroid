@@ -5,9 +5,9 @@ import android.view.KeyEvent;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class aa2 implements qic {
+public final /* synthetic */ class aa2 implements pic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ha2 b;
 
@@ -16,9 +16,9 @@ public final /* synthetic */ class aa2 implements qic {
         this.b = ha2Var;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
-        uqb uqbVar;
+        tqb tqbVar;
         byte b = this.a;
         ha2 ha2Var = this.b;
         switch (b) {
@@ -40,8 +40,8 @@ public final /* synthetic */ class aa2 implements qic {
                             ha2Var.I.remove(Long.valueOf(omVar.documentId));
                             ha2Var.J.remove(Long.valueOf(omVar.documentId));
                             ha2Var.b.A(Long.valueOf(omVar.documentId));
-                            if (omVar.documentId == -1 && (uqbVar = ha2Var.r) != null) {
-                                uqbVar.setChecked(false);
+                            if (omVar.documentId == -1 && (tqbVar = ha2Var.r) != null) {
+                                tqbVar.setChecked(false);
                                 ha2Var.h.setMaxLength(ha2Var.O);
                             }
                             if (bool.booleanValue()) {
@@ -50,7 +50,7 @@ public final /* synthetic */ class aa2 implements qic {
                                 ol.e3(z92Var, 350L);
                                 break;
                             } else {
-                                omVar.setRemoved(new fj7((Object) ha2Var, (Object) omVar, editTextSelectionEnd, (byte) 17));
+                                omVar.setRemoved(new ej7((Object) ha2Var, (Object) omVar, editTextSelectionEnd, (byte) 17));
                                 ha2Var.c0(omVar);
                                 ha2Var.e0(false);
                                 break;

@@ -1,25 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum m1c extends q2c {
+public enum m1c extends p2c {
     public m1c() {
-        super("MarkupDeclarationOpen", 43);
+        super("CommentStart", 44);
     }
 
-    @Override // q2c
-    public final void c(a0c a0cVar, jl1 jl1Var) {
-        if (jl1Var.k("--")) {
-            a0cVar.n.s();
-            a0cVar.c = q2c.i0;
-        } else if (jl1Var.l("DOCTYPE")) {
-            a0cVar.c = q2c.o0;
-        } else if (jl1Var.k("[CDATA[")) {
-            a0cVar.e();
-            a0cVar.c = q2c.E0;
+    @Override // p2c
+    public final void c(zzb zzbVar, jl1 jl1Var) {
+        pzb pzbVar = zzbVar.n;
+        char d = jl1Var.d();
+        o1c o1cVar = p2c.k0;
+        if (d == 0) {
+            zzbVar.m(this);
+            pzbVar.e.append((char) 65533);
+            zzbVar.c = o1cVar;
+            return;
+        }
+        if (d == '-') {
+            zzbVar.c = p2c.j0;
+            return;
+        }
+        k0c k0cVar = p2c.a;
+        if (d == '>') {
+            zzbVar.m(this);
+            zzbVar.i();
+            zzbVar.c = k0cVar;
+        } else if (d != 65535) {
+            pzbVar.e.append(d);
+            zzbVar.c = o1cVar;
         } else {
-            a0cVar.m(this);
-            a0cVar.a(q2c.g0);
+            zzbVar.l(this);
+            zzbVar.i();
+            zzbVar.c = k0cVar;
         }
     }
 }

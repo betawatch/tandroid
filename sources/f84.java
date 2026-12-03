@@ -3,7 +3,7 @@
 import android.os.Bundle;
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class f84 extends Exception {
     public static final String E;
@@ -18,13 +18,13 @@ public final class f84 extends Exception {
     public final byte d;
     public final String e;
     public final int f;
-    public final dr4 h;
+    public final cr4 h;
     public final int n;
-    public final s37 r;
+    public final r37 r;
     public final boolean s;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         w = "0";
         x = "1";
         y = "2";
@@ -37,23 +37,23 @@ public final class f84 extends Exception {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public f84(int i, Throwable th, int i2, String str, int i3, dr4 dr4Var, int i4, s37 s37Var, boolean z) {
-        this(r0, th, i2, i, r5, r6, r7, i4, s37Var, SystemClock.elapsedRealtime(), z);
+    public f84(int i, Throwable th, int i2, String str, int i3, cr4 cr4Var, int i4, r37 r37Var, boolean z) {
+        this(r0, th, i2, i, r5, r6, r7, i4, r37Var, SystemClock.elapsedRealtime(), z);
         String str2;
         int i5;
-        dr4 dr4Var2;
+        cr4 cr4Var2;
         String str3;
         String str4;
         if (i == 0) {
             str2 = str;
             i5 = i3;
-            dr4Var2 = dr4Var;
+            cr4Var2 = cr4Var;
             str3 = "Source error";
         } else if (i != 1) {
             str3 = i != 3 ? "Unexpected runtime error" : "Remote error";
             str2 = str;
             i5 = i3;
-            dr4Var2 = dr4Var;
+            cr4Var2 = cr4Var;
         } else {
             StringBuilder sb = new StringBuilder();
             str2 = str;
@@ -62,10 +62,10 @@ public final class f84 extends Exception {
             i5 = i3;
             sb.append(i5);
             sb.append(", format=");
-            dr4Var2 = dr4Var;
-            sb.append(dr4Var2);
+            cr4Var2 = cr4Var;
+            sb.append(cr4Var2);
             sb.append(", format_supported=");
-            String str5 = hic.a;
+            String str5 = gic.a;
             if (i4 == 0) {
                 str4 = "NO";
             } else if (i4 == 1) {
@@ -76,7 +76,7 @@ public final class f84 extends Exception {
                 str4 = "NO_EXCEEDS_CAPABILITIES";
             } else {
                 if (i4 != 4) {
-                    knb.c();
+                    jnb.c();
                     throw null;
                 }
                 str4 = "YES";
@@ -86,29 +86,29 @@ public final class f84 extends Exception {
         }
     }
 
-    public final f84 a(s37 s37Var) {
+    public final f84 a(r37 r37Var) {
         String message = getMessage();
-        String str = hic.a;
-        return new f84(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, s37Var, this.b, this.s);
+        String str = gic.a;
+        return new f84(message, getCause(), this.a, this.d, this.e, this.f, this.h, this.n, r37Var, this.b, this.s);
     }
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public f84(String str, Throwable th, int i, int i2, String str2, int i3, dr4 dr4Var, int i4, s37 s37Var, long j, boolean z) {
+    public f84(String str, Throwable th, int i, int i2, String str2, int i3, cr4 cr4Var, int i4, r37 r37Var, long j, boolean z) {
         super(str, th);
         Bundle bundle = Bundle.EMPTY;
         Bundle bundle2 = Bundle.EMPTY;
         this.a = i;
         this.c = bundle2;
         this.b = j;
-        w2f.f(!z || i2 == 1);
-        w2f.f(th != null || i2 == 3);
+        v2f.f(!z || i2 == 1);
+        v2f.f(th != null || i2 == 3);
         this.d = i2;
         this.e = str2;
         this.f = i3;
-        this.h = dr4Var;
+        this.h = cr4Var;
         this.n = i4;
-        this.r = s37Var;
+        this.r = r37Var;
         this.s = z;
     }
 

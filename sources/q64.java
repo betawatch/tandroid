@@ -8,7 +8,7 @@ import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.tgnet.tl.TL_ephemeral;
 import org.telegram.tgnet.tl.TL_iv;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class q64 extends og0 {
     public static volatile q64[] a = new q64[4];
@@ -88,7 +88,7 @@ public final class q64 extends og0 {
             tL_messageReplyHeader.flags |= 2;
             tL_message.flags |= 8;
         }
-        t87.B0(tL_message);
+        s87.B0(tL_message);
         return tL_message;
     }
 
@@ -97,7 +97,7 @@ public final class q64 extends og0 {
         tL_ephemeralMessage.out = message.out;
         tL_ephemeralMessage.invert_media = message.invert_media;
         tL_ephemeralMessage.noforwards = message.noforwards;
-        tL_ephemeralMessage.id = t87.S(message.id);
+        tL_ephemeralMessage.id = s87.S(message.id);
         tL_ephemeralMessage.from_id = message.from_id;
         tL_ephemeralMessage.peer_id = message.peer_id;
         tL_ephemeralMessage.receiver_id = message.ephemeralReceiverBotId;
@@ -135,7 +135,7 @@ public final class q64 extends og0 {
         return q64Var;
     }
 
-    public final boolean a(TLObject tLObject, List list, qic qicVar) {
+    public final boolean a(TLObject tLObject, List list, pic picVar) {
         TLRPC.ChatFull N0;
         TLRPC.ChatFull N02;
         if (list == null || list.isEmpty() || (tLObject instanceof TL_ephemeral.TL_sendMessage)) {
@@ -165,16 +165,16 @@ public final class q64 extends og0 {
                 if (z) {
                     TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage = (TLRPC.TL_inputReplyToMessage) inputReplyTo;
                     inputReplyTo2 = inputReplyTo;
-                    if (t87.f3(tL_inputReplyToMessage.reply_to_msg_id)) {
+                    if (s87.f3(tL_inputReplyToMessage.reply_to_msg_id)) {
                         TLRPC.TL_inputReplyToEphemeralMessage tL_inputReplyToEphemeralMessage = new TLRPC.TL_inputReplyToEphemeralMessage();
-                        tL_inputReplyToEphemeralMessage.id = t87.S(tL_inputReplyToMessage.reply_to_msg_id);
+                        tL_inputReplyToEphemeralMessage.id = s87.S(tL_inputReplyToMessage.reply_to_msg_id);
                         inputReplyTo2 = tL_inputReplyToEphemeralMessage;
                     }
                 }
                 tL_sendMessage.reply_to = inputReplyTo2;
                 tL_sendMessage.rich_message = tL_messages_sendMessage.rich_message;
                 tL_sendMessage.invert_media = tL_messages_sendMessage.invert_media;
-                qicVar.a(tL_sendMessage);
+                picVar.a(tL_sendMessage);
                 return false;
             }
             long m = uh3.m(tL_messages_sendMessage.peer);
@@ -182,7 +182,7 @@ public final class q64 extends og0 {
                 long f = f(tL_messages_sendMessage.message, N02.bot_info);
                 if (f != 0) {
                     tL_messages_sendMessage.ephemeralReceiverBotId = f;
-                    return a(tLObject, list, qicVar);
+                    return a(tLObject, list, picVar);
                 }
             }
         }
@@ -210,15 +210,15 @@ public final class q64 extends og0 {
                 if (z2) {
                     TLRPC.TL_inputReplyToMessage tL_inputReplyToMessage2 = (TLRPC.TL_inputReplyToMessage) inputReplyTo3;
                     inputReplyTo4 = inputReplyTo3;
-                    if (t87.f3(tL_inputReplyToMessage2.reply_to_msg_id)) {
+                    if (s87.f3(tL_inputReplyToMessage2.reply_to_msg_id)) {
                         TLRPC.TL_inputReplyToEphemeralMessage tL_inputReplyToEphemeralMessage2 = new TLRPC.TL_inputReplyToEphemeralMessage();
-                        tL_inputReplyToEphemeralMessage2.id = t87.S(tL_inputReplyToMessage2.reply_to_msg_id);
+                        tL_inputReplyToEphemeralMessage2.id = s87.S(tL_inputReplyToMessage2.reply_to_msg_id);
                         inputReplyTo4 = tL_inputReplyToEphemeralMessage2;
                     }
                 }
                 tL_sendMessage2.reply_to = inputReplyTo4;
                 tL_sendMessage2.invert_media = tL_messages_sendMedia.invert_media;
-                qicVar.a(tL_sendMessage2);
+                picVar.a(tL_sendMessage2);
                 return false;
             }
             long m2 = uh3.m(tL_messages_sendMedia.peer);
@@ -226,7 +226,7 @@ public final class q64 extends og0 {
                 long f2 = f(tL_messages_sendMedia.message, N0.bot_info);
                 if (f2 != 0) {
                     tL_messages_sendMedia.ephemeralReceiverBotId = f2;
-                    return a(tLObject, list, qicVar);
+                    return a(tLObject, list, picVar);
                 }
             }
         }
@@ -241,9 +241,9 @@ public final class q64 extends og0 {
         return f(str, N0.bot_info);
     }
 
-    public final long e(String str, am6 am6Var) {
+    public final long e(String str, zl6 zl6Var) {
         String str2;
-        if (str != null && am6Var != null && !am6Var.i() && str.startsWith("/") && str.length() >= 2) {
+        if (str != null && zl6Var != null && !zl6Var.i() && str.startsWith("/") && str.length() >= 2) {
             int indexOf = str.indexOf(32);
             String substring = indexOf != -1 ? str.substring(1, indexOf) : str.substring(1);
             int indexOf2 = substring.indexOf(64);
@@ -258,9 +258,9 @@ public final class q64 extends og0 {
                 return 0L;
             }
             if (str2 != null) {
-                for (int i = 0; i < am6Var.m(); i++) {
-                    TL_bots.BotInfo botInfo = (TL_bots.BotInfo) am6Var.n(i);
-                    if (mhc.t(str2, getMessagesController().X1(Long.valueOf(botInfo.user_id)))) {
+                for (int i = 0; i < zl6Var.m(); i++) {
+                    TL_bots.BotInfo botInfo = (TL_bots.BotInfo) zl6Var.n(i);
+                    if (lhc.t(str2, getMessagesController().X1(Long.valueOf(botInfo.user_id)))) {
                         ArrayList<TLRPC.BotCommand> arrayList = botInfo.commands;
                         int size = arrayList.size();
                         int i2 = 0;
@@ -281,8 +281,8 @@ public final class q64 extends og0 {
             }
             long j = 0;
             boolean z = false;
-            for (int i3 = 0; i3 < am6Var.m(); i3++) {
-                TL_bots.BotInfo botInfo2 = (TL_bots.BotInfo) am6Var.n(i3);
+            for (int i3 = 0; i3 < zl6Var.m(); i3++) {
+                TL_bots.BotInfo botInfo2 = (TL_bots.BotInfo) zl6Var.n(i3);
                 ArrayList<TLRPC.BotCommand> arrayList2 = botInfo2.commands;
                 int size2 = arrayList2.size();
                 int i4 = 0;
@@ -310,15 +310,15 @@ public final class q64 extends og0 {
         if (str == null || arrayList == null || arrayList.isEmpty() || !str.startsWith("/") || str.length() < 2) {
             return 0L;
         }
-        am6 am6Var = new am6(arrayList.size());
+        zl6 zl6Var = new zl6(arrayList.size());
         int size = arrayList.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
             TL_bots.BotInfo botInfo = (TL_bots.BotInfo) obj;
-            am6Var.k(botInfo.user_id, botInfo);
+            zl6Var.k(botInfo.user_id, botInfo);
         }
-        return e(str, am6Var);
+        return e(str, zl6Var);
     }
 }

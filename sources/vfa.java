@@ -1,27 +1,27 @@
 // default package
 
-/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
-/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class vfa {
-    public static final vfa a;
-    public static final vfa b;
-    public static final /* synthetic */ vfa[] c;
+    public final String a;
 
-    static {
-        vfa vfaVar = new vfa("CRASHLYTICS", 0);
-        a = vfaVar;
-        vfa vfaVar2 = new vfa("PERFORMANCE", 1);
-        b = vfaVar2;
-        c = new vfa[]{vfaVar, vfaVar2, new vfa("MATT_SAYS_HI", 2)};
+    public vfa(String str) {
+        str.getClass();
+        this.a = str;
     }
 
-    public static vfa valueOf(String str) {
-        return (vfa) Enum.valueOf(vfa.class, str);
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof vfa) && ov5.a(this.a, ((vfa) obj).a);
     }
 
-    public static vfa[] values() {
-        return (vfa[]) c.clone();
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    public final String toString() {
+        return "SessionDetails(sessionId=" + this.a + ')';
     }
 }

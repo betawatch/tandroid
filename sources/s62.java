@@ -5,20 +5,20 @@ import android.view.MotionEvent;
 import org.telegram.ui.Components.ChatAttachAlertPhotoLayout;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class s62 extends mc9 {
+public final class s62 extends lc9 {
     public final /* synthetic */ byte f3;
     public final /* synthetic */ ChatAttachAlertPhotoLayout g3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ s62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, stb stbVar, byte b) {
-        super(context, stbVar);
+    public /* synthetic */ s62(ChatAttachAlertPhotoLayout chatAttachAlertPhotoLayout, Context context, rtb rtbVar, byte b) {
+        super(context, rtbVar);
         this.f3 = b;
         this.g3 = chatAttachAlertPhotoLayout;
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         switch (this.f3) {
             case 1:
@@ -30,7 +30,7 @@ public final class s62 extends mc9 {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.ViewGroup, android.view.View
     public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
         switch (this.f3) {
             case 1:
@@ -43,7 +43,7 @@ public final class s62 extends mc9 {
         }
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         switch (this.f3) {
             case 1:
@@ -55,7 +55,7 @@ public final class s62 extends mc9 {
         return super.onTouchEvent(motionEvent);
     }
 
-    @Override // mc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
+    @Override // lc9, androidx.recyclerview.widget.RecyclerView, android.view.View, android.view.ViewParent
     public final void requestLayout() {
         switch (this.f3) {
             case 0:

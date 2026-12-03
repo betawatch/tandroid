@@ -1,17 +1,11 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class kdd {
-    public final hk7 a;
-    public final int b;
-    public final long c;
-    public final int d;
+public abstract class kdd extends fed {
+    public abstract ab4[] f(cdd cddVar);
 
-    public kdd(hk7 hk7Var, int i, long j, int i2) {
-        this.a = hk7Var;
-        this.b = i;
-        this.c = j;
-        this.d = i2;
-    }
+    public abstract boolean g(cdd cddVar);
+
+    public abstract int h(cdd cddVar);
 }

@@ -1,68 +1,147 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.Looper;
+import java.util.Map;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class rn7 {
-    public int[] a;
-    public int b;
+public class rn7 {
+    public static final Object k = new Object();
+    public final Object a = new Object();
+    public final xx9 b = new xx9();
+    public int c = 0;
+    public boolean d;
+    public volatile Object e;
+    public volatile Object f;
+    public int g;
+    public boolean h;
+    public boolean i;
+    public final fw3 j;
 
-    public final boolean equals(Object obj) {
-        if (obj instanceof rn7) {
-            rn7 rn7Var = (rn7) obj;
-            int i = rn7Var.b;
-            int i2 = this.b;
-            if (i == i2) {
-                int[] iArr = this.a;
-                int[] iArr2 = rn7Var.a;
-                dv5 a = w3f.a(0, i2);
-                int i3 = a.a;
-                int i4 = a.b;
-                if (i3 > i4) {
-                    return true;
-                }
-                while (iArr[i3] == iArr2[i3]) {
-                    if (i3 == i4) {
-                        return true;
+    public rn7() {
+        Object obj = k;
+        this.f = obj;
+        this.j = new fw3(this, (byte) 23);
+        this.e = obj;
+        this.g = -1;
+    }
+
+    public static void a(String str) {
+        js.a().getClass();
+        if (Looper.getMainLooper().getThread() == Thread.currentThread()) {
+            return;
+        }
+        jnb.g(ig4.y("Cannot invoke ", str, " on a background thread"));
+    }
+
+    public final void b(rd6 rd6Var) {
+        if (rd6Var.b) {
+            if (!rd6Var.e()) {
+                rd6Var.a(false);
+                return;
+            }
+            int i = rd6Var.c;
+            int i2 = this.g;
+            if (i >= i2) {
+                return;
+            }
+            rd6Var.c = i2;
+            rd6Var.a.E0(this.e);
+        }
+    }
+
+    public final void c(rd6 rd6Var) {
+        if (this.h) {
+            this.i = true;
+            return;
+        }
+        this.h = true;
+        do {
+            this.i = false;
+            if (rd6Var != null) {
+                b(rd6Var);
+                rd6Var = null;
+            } else {
+                xx9 xx9Var = this.b;
+                vx9 vx9Var = new vx9(xx9Var);
+                xx9Var.c.put(vx9Var, Boolean.FALSE);
+                while (vx9Var.hasNext()) {
+                    b((rd6) ((Map.Entry) vx9Var.next()).getValue());
+                    if (this.i) {
+                        break;
                     }
-                    i3++;
                 }
-                return false;
             }
-        }
-        return false;
+        } while (this.i);
+        this.h = false;
     }
 
-    public final int hashCode() {
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        for (int i3 = 0; i3 < i; i3++) {
-            i2 += iArr[i3] * 31;
+    public final void d(e76 e76Var, zv7 zv7Var) {
+        Object obj;
+        a("observe");
+        if (e76Var.m().b != v66.a) {
+            qd6 qd6Var = new qd6(this, e76Var, zv7Var);
+            xx9 xx9Var = this.b;
+            ux9 h = xx9Var.h(zv7Var);
+            if (h != null) {
+                obj = h.b;
+            } else {
+                ux9 ux9Var = new ux9(zv7Var, qd6Var);
+                xx9Var.d++;
+                ux9 ux9Var2 = xx9Var.b;
+                if (ux9Var2 == null) {
+                    xx9Var.a = ux9Var;
+                    xx9Var.b = ux9Var;
+                } else {
+                    ux9Var2.c = ux9Var;
+                    ux9Var.d = ux9Var2;
+                    xx9Var.b = ux9Var;
+                }
+                obj = null;
+            }
+            rd6 rd6Var = (rd6) obj;
+            if (rd6Var == null) {
+                e76Var.m().a(qd6Var);
+            } else {
+                if (rd6Var.d(e76Var)) {
+                    return;
+                }
+                nf6.i("Cannot add the same observer with different lifecycles");
+            }
         }
-        return i2;
     }
 
-    public final String toString() {
-        StringBuilder sb = new StringBuilder("[");
-        int[] iArr = this.a;
-        int i = this.b;
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                sb.append((CharSequence) "]");
-                break;
-            }
-            int i3 = iArr[i2];
-            if (i2 == -1) {
-                sb.append((CharSequence) "...");
-                break;
-            }
-            if (i2 != 0) {
-                sb.append((CharSequence) ", ");
-            }
-            sb.append(i3);
-            i2++;
+    public final void g(Object obj) {
+        boolean z;
+        synchronized (this.a) {
+            z = this.f == k;
+            this.f = obj;
         }
-        return sb.toString();
+        if (z) {
+            js.a().b(this.j);
+        }
+    }
+
+    public void h(zv7 zv7Var) {
+        a("removeObserver");
+        rd6 rd6Var = (rd6) this.b.i(zv7Var);
+        if (rd6Var == null) {
+            return;
+        }
+        rd6Var.c();
+        rd6Var.a(false);
+    }
+
+    public final void i(Object obj) {
+        a("setValue");
+        this.g++;
+        this.e = obj;
+        c(null);
+    }
+
+    public void e() {
+    }
+
+    public void f() {
     }
 }

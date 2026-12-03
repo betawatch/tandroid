@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.ActionBar.a;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class bm3 extends FrameLayout {
     public boolean a;
@@ -26,7 +26,7 @@ public final class bm3 extends FrameLayout {
         cm3 cm3Var = this.b;
         int size = cm3Var.N.size();
         int i5 = cm3Var.r;
-        boolean z = i5 == 0 && cm3Var.h == 0 && zg7.s1(cm3Var.G).R.f(2305843009213693953L) != null;
+        boolean z = i5 == 0 && cm3Var.h == 0 && yg7.s1(cm3Var.G).R.f(2305843009213693953L) != null;
         View view = (View) getParent();
         int i6 = view instanceof pm0 ? ((pm0) view).f3 : 0;
         boolean z2 = cm3Var.K;
@@ -54,14 +54,14 @@ public final class bm3 extends FrameLayout {
                     size2 = (ol.q.y - a.getCurrentActionBarHeight()) - ol.m;
                 }
                 int i8 = size2 - i6;
-                int M = ol.M(mka.k1 ? 76.0f : 70.0f);
+                int M = ol.M(lka.k1 ? 76.0f : 70.0f);
                 int i9 = 0;
                 for (int i10 = 0; i10 < size; i10++) {
                     int i11 = ((am3) cm3Var.N.get(i10)).a;
                     ArrayList arrayList = cm3Var.N;
                     if (i11 == 0) {
                         if (((am3) arrayList.get(i10)).f && !z2) {
-                            i9 += ol.M(mka.k1 ? 86.0f : 91.0f);
+                            i9 += ol.M(lka.k1 ? 86.0f : 91.0f);
                         }
                         i9 += M;
                     } else {
@@ -73,7 +73,7 @@ public final class bm3 extends FrameLayout {
                 int i12 = (size - 1) + i9;
                 ArrayList arrayList2 = cm3Var.d;
                 if (arrayList2 != null) {
-                    i12 = dn9.w(52.0f, (cm3Var.d.size() - 1) + (ol.M(58.0f) * arrayList2.size()), i12);
+                    i12 = cn9.w(52.0f, (cm3Var.d.size() - 1) + (ol.M(58.0f) * arrayList2.size()), i12);
                 }
                 int i13 = z ? M + 1 : 0;
                 if (i12 < i8) {

@@ -6,31 +6,31 @@ import android.widget.FrameLayout;
 import java.util.Date;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class db3 extends FrameLayout {
-    public final ura a;
+    public final tra a;
     public long b;
 
-    public db3(Context context, stb stbVar) {
+    public db3(Context context, rtb rtbVar) {
         super(context);
-        ura uraVar = new ura(context);
-        uraVar.setTextSize(16);
-        vub.W(uraVar, xtb.j5, stbVar);
-        uraVar.setGravity(pf6.a0 ? 5 : 3);
-        addView(uraVar);
-        ura uraVar2 = new ura(context);
-        this.a = uraVar2;
-        uraVar2.setTextSize(16);
-        vub.W(uraVar2, xtb.L6, stbVar);
-        uraVar2.setGravity(pf6.a0 ? 3 : 5);
-        addView(uraVar2);
-        uraVar.l(pf6.a0("BoostingDateAndTime", null, 2131753524, new Object[0]), false);
-        boolean z = pf6.a0;
-        uraVar.setLayoutParams(tye.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
-        boolean z2 = pf6.a0;
-        uraVar2.setLayoutParams(tye.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
-        vub.h(xtb.h5, stbVar, this);
+        tra traVar = new tra(context);
+        traVar.setTextSize(16);
+        uub.W(traVar, wtb.j5, rtbVar);
+        traVar.setGravity(of6.a0 ? 5 : 3);
+        addView(traVar);
+        tra traVar2 = new tra(context);
+        this.a = traVar2;
+        traVar2.setTextSize(16);
+        uub.W(traVar2, wtb.L6, rtbVar);
+        traVar2.setGravity(of6.a0 ? 3 : 5);
+        addView(traVar2);
+        traVar.l(of6.a0("BoostingDateAndTime", null, 2131753524, new Object[0]), false);
+        boolean z = of6.a0;
+        traVar.setLayoutParams(sye.d(-1, -2.0f, (z ? 5 : 3) | 16, z ? 0.0f : 21.0f, 0.0f, z ? 21.0f : 0.0f, 0.0f));
+        boolean z2 = of6.a0;
+        traVar2.setLayoutParams(sye.d(-1, -2.0f, (z2 ? 3 : 5) | 16, z2 ? 21.0f : 0.0f, 0.0f, z2 ? 0.0f : 21.0f, 0.0f));
+        uub.h(wtb.h5, rtbVar, this);
     }
 
     public long getSelectedTime() {
@@ -45,6 +45,6 @@ public final class db3 extends FrameLayout {
     public void setDate(long j) {
         this.b = j;
         Date date = new Date(j);
-        this.a.l(pf6.a0("formatDateAtTime", null, 2131742327, pf6.D0().p0().format(date), pf6.D0().o0().format(date)), false);
+        this.a.l(of6.a0("formatDateAtTime", null, 2131742327, of6.D0().p0().format(date), of6.D0().o0().format(date)), false);
     }
 }

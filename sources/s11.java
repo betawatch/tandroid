@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class s11 extends t11 {
     public static final List c = Arrays.asList(new s11(2), new s11(3), new s11(4), new s11(1), new s11(0));
@@ -19,7 +19,7 @@ public final class s11 extends t11 {
         if (i >= 0 && i <= list.size()) {
             return (s11) list.get(i);
         }
-        v95.i("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
+        u95.i("Shape type must be in range from 0 to ", list.size() - 1, ", but got ", i);
         return null;
     }
 
@@ -73,15 +73,15 @@ public final class s11 extends t11 {
     public final String m() {
         switch (this.b) {
             case 0:
-                return pf6.M0(2131747390, null);
+                return of6.M0(2131747390, null);
             case 1:
-                return pf6.M0(2131747388, null);
+                return of6.M0(2131747388, null);
             case 2:
-                return pf6.M0(2131747387, null);
+                return of6.M0(2131747387, null);
             case 3:
-                return pf6.M0(2131747376, null);
+                return of6.M0(2131747376, null);
             default:
-                return pf6.M0(2131747375, null);
+                return of6.M0(2131747375, null);
         }
     }
 

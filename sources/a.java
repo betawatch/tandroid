@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class a implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,29 +20,29 @@ public final /* synthetic */ class a implements Runnable {
             case 0:
                 a1 a1Var = b1Var.q2;
                 if (a1Var == null || a1Var.getSelectedTone() == null) {
-                    fk5 fk5Var = b1Var.u2;
-                    if (fk5Var != null) {
-                        fk5Var.f(true);
+                    ek5 ek5Var = b1Var.u2;
+                    if (ek5Var != null) {
+                        ek5Var.f(true);
                         b1Var.u2 = null;
                     }
-                    fk5 fk5Var2 = new fk5(b1Var.getContext(), 1);
-                    b1Var.u2 = fk5Var2;
-                    fk5Var2.s();
+                    ek5 ek5Var2 = new ek5(b1Var.getContext(), 1);
+                    b1Var.u2 = ek5Var2;
+                    ek5Var2.s();
                     b1Var.u2.setPadding(ol.M(8.0f), 0, ol.M(8.0f), 0);
                     b1Var.u2.r(20.0f);
-                    b1Var.u2.t(ol.M(12.0f), ol.M(4.0f), xtb.p1(0.25f, -16777216));
-                    b1Var.u2.u(pf6.M0(2131754997, null));
-                    if (lo2.h(xtb.v0(xtb.d6, b1Var.H0)) < 0.5d) {
+                    b1Var.u2.t(ol.M(12.0f), ol.M(4.0f), wtb.p1(0.25f, -16777216));
+                    b1Var.u2.u(of6.M0(2131754997, null));
+                    if (lo2.h(wtb.v0(wtb.d6, b1Var.H0)) < 0.5d) {
                         b1Var.u2.i(956301311);
-                        fk5 fk5Var3 = b1Var.u2;
-                        fk5Var3.I.u(-1);
-                        fk5Var3.K.setColor(-1);
-                        b1Var.u2.t(ol.M(12.0f), ol.M(4.0f), xtb.p1(0.12f, -16777216));
+                        ek5 ek5Var3 = b1Var.u2;
+                        ek5Var3.I.u(-1);
+                        ek5Var3.K.setColor(-1);
+                        b1Var.u2.t(ol.M(12.0f), ol.M(4.0f), wtb.p1(0.12f, -16777216));
                     }
                     b1Var.u2.o(0.5f, 0.0f);
-                    fk5 fk5Var4 = b1Var.u2;
-                    fk5Var4.d = 8000L;
-                    b1Var.b.addView(fk5Var4, tye.d(-1, 200.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
+                    ek5 ek5Var4 = b1Var.u2;
+                    ek5Var4.d = 8000L;
+                    b1Var.b.addView(ek5Var4, sye.d(-1, 200.0f, 55, 0.0f, 0.0f, 0.0f, 0.0f));
                     b1Var.u2.w();
                     b1Var.e1(true);
                     b1Var.j1.getViewTreeObserver().addOnPreDrawListener(new z(b1Var, b1Var.u2, b2));

@@ -7,7 +7,7 @@ import android.view.ScaleGestureDetector;
 import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class m53 {
     public final ScaleGestureDetector a;
@@ -37,7 +37,7 @@ public final class m53 {
         float y3;
         z53 z53Var;
         this.a.onTouchEvent(motionEvent);
-        int action = motionEvent.getAction() & es7.d4;
+        int action = motionEvent.getAction() & ds7.d4;
         if (action == 0) {
             this.i = motionEvent.getPointerId(0);
             this.k = SystemClock.elapsedRealtime();

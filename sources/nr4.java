@@ -1,160 +1,171 @@
 // default package
 
-import android.os.SystemClock;
-import android.view.MotionEvent;
-import android.view.View;
-import android.view.ViewConfiguration;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class nr4 implements View.OnTouchListener, View.OnAttachStateChangeListener {
-    public final float a;
-    public final int b;
-    public final int c;
-    public final View d;
-    public mr4 e;
-    public mr4 f;
-    public boolean h;
-    public int n;
-    public final int[] r = new int[2];
+public final class nr4 implements gl8 {
+    public final gl8 a;
 
-    public nr4(View view) {
-        this.d = view;
-        view.setLongClickable(true);
-        view.addOnAttachStateChangeListener(this);
-        this.a = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        int tapTimeout = ViewConfiguration.getTapTimeout();
-        this.b = tapTimeout;
-        this.c = (ViewConfiguration.getLongPressTimeout() + tapTimeout) / 2;
+    public nr4(tl8 tl8Var, gl8 gl8Var) {
+        this.a = gl8Var;
     }
 
-    public final void a() {
-        mr4 mr4Var = this.f;
-        View view = this.d;
-        if (mr4Var != null) {
-            view.removeCallbacks(mr4Var);
-        }
-        mr4 mr4Var2 = this.e;
-        if (mr4Var2 != null) {
-            view.removeCallbacks(mr4Var2);
-        }
+    @Override // gl8
+    public final void A(int i, hl8 hl8Var, hl8 hl8Var2) {
+        this.a.A(i, hl8Var, hl8Var2);
     }
 
-    public abstract fqa b();
-
-    public abstract boolean c();
-
-    public boolean d() {
-        fqa b = b();
-        if (b == null || !b.a()) {
-            return true;
-        }
-        b.dismiss();
-        return true;
+    @Override // gl8
+    public final void B(jx6 jx6Var) {
+        this.a.B(jx6Var);
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:16:0x0057, code lost:
-    
-        if (r14 != false) goto L21;
-     */
-    /* JADX WARN: Code restructure failed: missing block: B:35:0x0076, code lost:
-    
-        if (r4 != 3) goto L53;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:50:0x00f4  */
-    @Override // android.view.View.OnTouchListener
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final boolean onTouch(View view, MotionEvent motionEvent) {
-        boolean z;
-        wt3 e;
-        boolean z2 = this.h;
-        View view2 = this.d;
-        if (z2) {
-            fqa b = b();
-            if (b != null && b.a() && (e = b.e()) != null && e.isShown()) {
-                MotionEvent obtainNoHistory = MotionEvent.obtainNoHistory(motionEvent);
-                int[] iArr = this.r;
-                view2.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(iArr[0], iArr[1]);
-                e.getLocationOnScreen(iArr);
-                obtainNoHistory.offsetLocation(-iArr[0], -iArr[1]);
-                boolean b2 = e.b(this.n, obtainNoHistory);
-                obtainNoHistory.recycle();
-                int actionMasked = motionEvent.getActionMasked();
-                boolean z3 = (actionMasked == 1 || actionMasked == 3) ? false : true;
-                if (b2) {
-                }
-            }
-            if (d()) {
-                z = false;
-            }
-            z = true;
-        } else {
-            if (view2.isEnabled()) {
-                int actionMasked2 = motionEvent.getActionMasked();
-                if (actionMasked2 != 0) {
-                    if (actionMasked2 != 1) {
-                        if (actionMasked2 == 2) {
-                            int findPointerIndex = motionEvent.findPointerIndex(this.n);
-                            if (findPointerIndex >= 0) {
-                                float x = motionEvent.getX(findPointerIndex);
-                                float y = motionEvent.getY(findPointerIndex);
-                                float f = this.a;
-                                float f2 = -f;
-                                if (x < f2 || y < f2 || x >= (view2.getRight() - view2.getLeft()) + f || y >= (view2.getBottom() - view2.getTop()) + f) {
-                                    a();
-                                    view2.getParent().requestDisallowInterceptTouchEvent(true);
-                                    if (c()) {
-                                        z = true;
-                                        if (z) {
-                                            long uptimeMillis = SystemClock.uptimeMillis();
-                                            MotionEvent obtain = MotionEvent.obtain(uptimeMillis, uptimeMillis, 3, 0.0f, 0.0f, 0);
-                                            view2.onTouchEvent(obtain);
-                                            obtain.recycle();
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                    a();
-                } else {
-                    this.n = motionEvent.getPointerId(0);
-                    mr4 mr4Var = this.e;
-                    if (mr4Var == null) {
-                        mr4Var = new mr4(this, (byte) 0);
-                        this.e = mr4Var;
-                    }
-                    view2.postDelayed(mr4Var, this.b);
-                    mr4 mr4Var2 = this.f;
-                    if (mr4Var2 == null) {
-                        mr4Var2 = new mr4(this, (byte) 1);
-                        this.f = mr4Var2;
-                    }
-                    view2.postDelayed(mr4Var2, this.c);
-                }
-            }
-            z = false;
-            if (z) {
-            }
-        }
-        this.h = z;
-        return z || z2;
+    @Override // gl8
+    public final void C(jx6 jx6Var) {
+        this.a.C(jx6Var);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewDetachedFromWindow(View view) {
-        this.h = false;
-        this.n = -1;
-        mr4 mr4Var = this.e;
-        if (mr4Var != null) {
-            this.d.removeCallbacks(mr4Var);
-        }
+    @Override // gl8
+    public final void D(wxb wxbVar, int i) {
+        this.a.D(wxbVar, i);
     }
 
-    @Override // android.view.View.OnAttachStateChangeListener
-    public final void onViewAttachedToWindow(View view) {
+    @Override // gl8
+    public final void E(f84 f84Var) {
+        this.a.E(f84Var);
+    }
+
+    @Override // gl8
+    public final void F(f84 f84Var) {
+        this.a.F(f84Var);
+    }
+
+    @Override // gl8
+    public final void G(se9 se9Var) {
+        this.a.G(se9Var);
+    }
+
+    @Override // gl8
+    public final void H(int i, boolean z) {
+        this.a.H(i, z);
+    }
+
+    @Override // gl8
+    public final void J(tk8 tk8Var) {
+        this.a.J(tk8Var);
+    }
+
+    @Override // gl8
+    public final void K(el8 el8Var) {
+        this.a.K(el8Var);
+    }
+
+    @Override // gl8
+    public final void L(zj7 zj7Var) {
+        this.a.L(zj7Var);
+    }
+
+    @Override // gl8
+    public final void M(int i, int i2) {
+        this.a.M(i, i2);
+    }
+
+    @Override // gl8
+    public final void P(boolean z) {
+        this.a.P(z);
+    }
+
+    @Override // gl8
+    public final void a(hmc hmcVar) {
+        this.a.a(hmcVar);
+    }
+
+    @Override // gl8
+    public final void b(int i) {
+        this.a.b(i);
+    }
+
+    @Override // gl8
+    public final void c(fl8 fl8Var) {
+        this.a.c(fl8Var);
+    }
+
+    @Override // gl8
+    public final void d(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // gl8
+    public final void e(int i) {
+        this.a.e(i);
+    }
+
+    @Override // gl8
+    public final void f(int i) {
+        this.a.f(i);
+    }
+
+    @Override // gl8
+    public final void g(int i) {
+        this.a.g(i);
+    }
+
+    @Override // gl8
+    public final void i(boolean z) {
+        this.a.i(z);
+    }
+
+    @Override // gl8
+    public final void l(n00 n00Var) {
+        this.a.l(n00Var);
+    }
+
+    @Override // gl8
+    public final void m(z7c z7cVar) {
+        this.a.m(z7cVar);
+    }
+
+    @Override // gl8
+    public final void o(boolean z) {
+        this.a.o(z);
+    }
+
+    @Override // gl8
+    public final void onRenderedFirstFrame() {
+        this.a.onRenderedFirstFrame();
+    }
+
+    @Override // gl8
+    public final void p(int i, boolean z) {
+        this.a.p(i, z);
+    }
+
+    @Override // gl8
+    public final void q(float f) {
+        this.a.q(f);
+    }
+
+    @Override // gl8
+    public final void r(int i, bx6 bx6Var) {
+        this.a.r(i, bx6Var);
+    }
+
+    @Override // gl8
+    public final void t(int i) {
+        this.a.t(i);
+    }
+
+    @Override // gl8
+    public final void v(boolean z) {
+        this.a.v(z);
+    }
+
+    @Override // gl8
+    public final void x(m63 m63Var) {
+        this.a.x(m63Var);
+    }
+
+    @Override // gl8
+    public final void z(c8c c8cVar) {
+        this.a.z(c8cVar);
     }
 }

@@ -1,57 +1,13 @@
 // default package
 
-import android.os.AsyncTask;
-import java.util.Locale;
-import org.telegram.ui.p;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class jjb extends AsyncTask {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ zd1 b;
-    public final /* synthetic */ zo3 c;
-    public final /* synthetic */ yc9 d;
+public final class jjb {
+    public final xs9 a;
+    public final mjb b;
 
-    public jjb(yc9 yc9Var, String str, zd1 zd1Var, zo3 zo3Var) {
-        this.d = yc9Var;
-        this.a = str;
-        this.b = zd1Var;
-        this.c = zo3Var;
-    }
-
-    @Override // android.os.AsyncTask
-    public final Object doInBackground(Object[] objArr) {
-        yc9 yc9Var = this.d;
-        try {
-            ys9 c = mjb.c(e6f.a(this.b), new lz7(this.a));
-            Object obj = yc9Var.b;
-            return new kjb(c, null);
-        } catch (njb e) {
-            Object obj2 = yc9Var.b;
-            return new kjb(null, e);
-        }
-    }
-
-    @Override // android.os.AsyncTask
-    public final void onPostExecute(Object obj) {
-        kjb kjbVar = (kjb) obj;
-        Object obj2 = this.d.b;
-        ys9 ys9Var = kjbVar.a;
-        zo3 zo3Var = this.c;
-        if (ys9Var != null) {
-            p pVar = (p) zo3Var.b;
-            if (pVar.R0) {
-                return;
-            }
-            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) ys9Var.c, (String) ys9Var.b);
-            ol.d3(new v58(zo3Var, (byte) 2));
-            return;
-        }
-        njb njbVar = kjbVar.b;
-        if (njbVar != null) {
-            zo3Var.L(njbVar);
-        } else {
-            zo3Var.L(new RuntimeException("Somehow got neither a token response or an error response"));
-        }
+    public jjb(xs9 xs9Var, mjb mjbVar) {
+        this.b = mjbVar;
+        this.a = xs9Var;
     }
 }

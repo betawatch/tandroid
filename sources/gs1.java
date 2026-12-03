@@ -3,7 +3,7 @@
 import android.view.ViewGroup;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gs1 implements my2 {
     public final /* synthetic */ bw1 a;
@@ -33,7 +33,7 @@ public final class gs1 implements my2 {
     }
 
     @Override // my2
-    public final cy5 J(ViewGroup viewGroup) {
+    public final by5 J(ViewGroup viewGroup) {
         return null;
     }
 
@@ -50,12 +50,12 @@ public final class gs1 implements my2 {
                 TLRPC.TL_inputStickerSetID tL_inputStickerSetID = new TLRPC.TL_inputStickerSetID();
                 tL_inputStickerSetID.access_hash = inputStickerSet.access_hash;
                 tL_inputStickerSetID.id = inputStickerSet.id;
-                nab nabVar = new nab(bw1Var.getParentActivity(), bw1Var, tL_inputStickerSetID, null, bw1Var.a0, bw1Var.Da);
+                mab mabVar = new mab(bw1Var.getParentActivity(), bw1Var, tL_inputStickerSetID, null, bw1Var.a0, bw1Var.Da);
                 boolean X7 = bw1Var.X7();
-                nabVar.g0 = X7;
-                nabVar.h = X7;
-                nabVar.Y1 = z;
-                bw1Var.showDialog(nabVar);
+                mabVar.g0 = X7;
+                mabVar.h = X7;
+                mabVar.Y1 = z;
+                bw1Var.showDialog(mabVar);
             }
         }
     }
@@ -141,7 +141,7 @@ public final class gs1 implements my2 {
     }
 
     @Override // my2
-    public final t87 x() {
+    public final s87 x() {
         return null;
     }
 
@@ -159,7 +159,7 @@ public final class gs1 implements my2 {
     }
 
     @Override // my2
-    public final void K(wca wcaVar) {
+    public final void K(vca vcaVar) {
     }
 
     @Override // my2

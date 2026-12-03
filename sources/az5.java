@@ -1,24 +1,27 @@
 // default package
 
-import java.io.Serializable;
+import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public enum az5 {
-    b(Void.class, null),
-    c(Integer.class, 0),
-    d(Long.class, 0L),
-    e(Float.class, Float.valueOf(0.0f)),
-    f(Double.class, Double.valueOf(0.0d)),
-    h(Boolean.class, Boolean.FALSE),
-    n(String.class, ""),
-    r(l61.class, l61.c),
-    s(Integer.class, null),
-    w(Object.class, null);
+public interface az5 extends hz2 {
+    mi2 attachChild(pi2 pi2Var);
 
-    public final Class a;
+    void cancel(CancellationException cancellationException);
 
-    az5(Class cls, Serializable serializable) {
-        this.a = cls;
-    }
+    CancellationException getCancellationException();
+
+    rda getChildren();
+
+    fr3 invokeOnCompletion(lu4 lu4Var);
+
+    fr3 invokeOnCompletion(boolean z, boolean z2, lu4 lu4Var);
+
+    boolean isActive();
+
+    boolean isCancelled();
+
+    Object join(wy2 wy2Var);
+
+    boolean start();
 }

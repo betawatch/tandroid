@@ -1,29 +1,51 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import com.google.android.gms.common.api.Status;
-import java.util.ArrayList;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fgf extends c4 implements tj9 {
-    public static final Parcelable.Creator<fgf> CREATOR = new lbf(12);
-    public Status a;
-    public ArrayList b;
-    public String[] c;
+public final class fgf extends nif {
+    public final transient int h;
+    public final transient int n;
+    public final /* synthetic */ nif r;
 
-    @Override // tj9
-    public final Status a() {
-        return this.a;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public fgf(nif nifVar, int i, int i2) {
+        super((byte) 2);
+        this.r = nifVar;
+        this.h = i;
+        this.n = i2;
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.k(parcel, 1, this.a, i);
-        w4f.p(parcel, 2, this.b);
-        w4f.m(parcel, 3, this.c);
-        w4f.s(parcel, r);
+    @Override // java.util.List
+    public final Object get(int i) {
+        ddf.a(i, this.n);
+        return this.r.get(i + this.h);
+    }
+
+    @Override // ikd
+    public final int i() {
+        return this.r.j() + this.h + this.n;
+    }
+
+    @Override // ikd
+    public final int j() {
+        return this.r.j() + this.h;
+    }
+
+    @Override // ikd
+    public final Object[] k() {
+        return this.r.k();
+    }
+
+    @Override // nif, java.util.List
+    /* renamed from: l */
+    public final nif subList(int i, int i2) {
+        ddf.b(i, i2, this.n);
+        int i3 = this.h;
+        return this.r.subList(i + i3, i2 + i3);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.n;
     }
 }

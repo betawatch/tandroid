@@ -16,7 +16,7 @@ import org.telegram.tgnet.tl.TL_account;
 import org.telegram.tgnet.tl.TL_bots;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class xl implements RequestDelegate {
     public final /* synthetic */ byte a;
@@ -40,48 +40,48 @@ public final /* synthetic */ class xl implements RequestDelegate {
         switch (this.a) {
             case 0:
                 zl zlVar = (zl) this.b;
-                es7.f(zlVar.e).d(new yl(zlVar, (ArrayList) this.c, tLObject, null == true ? 1 : 0));
+                ds7.f(zlVar.e).d(new yl(zlVar, (ArrayList) this.c, tLObject, null == true ? 1 : 0));
                 break;
             case 1:
-                ol.d3(new aw6(this.b, this.c, (Object) tLObject, (byte) 10));
+                ol.d3(new zv6(this.b, this.c, (Object) tLObject, (byte) 10));
                 break;
             case 2:
-                ol.d3(new aw6(tLObject, (zg7) this.b, (c8a) this.c));
+                ol.d3(new zv6(tLObject, (yg7) this.b, (b8a) this.c));
                 break;
             case 3:
-                zg7 zg7Var = (zg7) this.b;
-                u65 u65Var = (u65) this.c;
+                yg7 yg7Var = (yg7) this.b;
+                t65 t65Var = (t65) this.c;
                 if (tLObject instanceof TLRPC.TL_contacts_found) {
                     TLRPC.TL_contacts_found tL_contacts_found = (TLRPC.TL_contacts_found) tLObject;
-                    zg7Var.i4(tL_contacts_found.users, false);
+                    yg7Var.i4(tL_contacts_found.users, false);
                     ArrayList arrayList = new ArrayList();
                     for (int i = 0; i < tL_contacts_found.users.size(); i++) {
                         TLRPC.User user = tL_contacts_found.users.get(i);
-                        if (!user.self && !mhc.z(user) && !mhc.C(user.id)) {
+                        if (!user.self && !lhc.z(user) && !lhc.C(user.id)) {
                             arrayList.add(user);
                         }
                     }
-                    ol.d3(new w30(u65Var, arrayList, b));
+                    ol.d3(new w30(t65Var, arrayList, b));
                     break;
                 }
                 break;
             case 4:
-                ol.d3(new rd7(tLObject, (ArrayList) this.c, (String) this.b, tL_error, (byte) 12));
+                ol.d3(new qd7(tLObject, (ArrayList) this.c, (String) this.b, tL_error, (byte) 12));
                 break;
             case 5:
-                ol.d3(new aw6((byte) 26, this.b, this.c, tLObject));
+                ol.d3(new zv6((byte) 26, this.b, this.c, tLObject));
                 break;
             case 6:
-                ol.d3(new rd7((xt0) this.b, tLObject, (String) this.c, tL_error, (byte) 13));
+                ol.d3(new qd7((xt0) this.b, tLObject, (String) this.c, tL_error, (byte) 13));
                 break;
             case 7:
-                ol.d3(new aw6((byte) 27, this.b, this.c, tLObject));
+                ol.d3(new zv6((byte) 27, this.b, this.c, tLObject));
                 break;
             case 8:
                 ol.d3(new rv0((p51) this.b, tLObject, (TL_account.TL_businessChatLink) this.c, b2));
                 break;
             case 9:
-                ol.d3(new rd7((j91) this.b, tL_error, tLObject, (Calendar) this.c, (byte) 19));
+                ol.d3(new qd7((j91) this.b, tL_error, tLObject, (Calendar) this.c, (byte) 19));
                 break;
             case 10:
                 oh1 oh1Var = (oh1) this.b;
@@ -90,7 +90,7 @@ public final /* synthetic */ class xl implements RequestDelegate {
                 ol.d3(new rv0(oh1Var, tLObject, pdVar, b4));
                 break;
             case 11:
-                ol.d3(new rv0((vi1) this.b, tLObject, (wtb) this.c, (byte) 19));
+                ol.d3(new rv0((vi1) this.b, tLObject, (vtb) this.c, (byte) 19));
                 break;
             case 12:
                 ol.d3(new rv0((jk1) this.b, tLObject, (Activity) this.c, (byte) 22));
@@ -109,7 +109,7 @@ public final /* synthetic */ class xl implements RequestDelegate {
                 ol.d3(new po1((bw1) this.b, tLObject, (TLRPC.User) this.c, null == true ? 1 : 0));
                 break;
             case 15:
-                ol.d3(new cp1((bw1) this.b, tLObject, tL_error, (pj7) this.c, (byte) 0));
+                ol.d3(new cp1((bw1) this.b, tLObject, tL_error, (oj7) this.c, (byte) 0));
                 break;
             case 16:
                 bw1 bw1Var2 = (bw1) this.b;
@@ -125,7 +125,7 @@ public final /* synthetic */ class xl implements RequestDelegate {
                 }
                 break;
             case 17:
-                ol.d3(new po1((eu1) this.b, tLObject, (t87) this.c, (byte) 5));
+                ol.d3(new po1((eu1) this.b, tLObject, (s87) this.c, (byte) 5));
                 break;
             case 18:
                 ol.d3(new fz1((w22) this.b, (l22) this.c, b2));
@@ -153,17 +153,17 @@ public final /* synthetic */ class xl implements RequestDelegate {
                 ol.d3(new cp1(gf2Var, tL_error, tLObject, twoStepVerificationActivity, false, (byte) 9));
                 break;
             case 23:
-                ol.d3(new po1((cg2) this.b, tLObject, (wtb) this.c, (byte) 21));
+                ol.d3(new po1((cg2) this.b, tLObject, (vtb) this.c, (byte) 21));
                 break;
             case 24:
-                ol.d3(new xb2((th2) this.b, (ni7) this.c, (byte) 16));
+                ol.d3(new xb2((th2) this.b, (mi7) this.c, (byte) 16));
                 break;
             case 25:
-                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (jic) this.c, tLObject, tL_error);
+                ConnectionsManager.lambda$sendRequestTyped$3((Executor) this.b, (iic) this.c, tLObject, tL_error);
                 break;
             case 26:
                 ix2 ix2Var = (ix2) this.b;
-                ws8 ws8Var = (ws8) this.c;
+                vs8 vs8Var = (vs8) this.c;
                 if (tL_error == null) {
                     ix2Var.a0.clear();
                     ix2Var.Z.clear();
@@ -174,10 +174,10 @@ public final /* synthetic */ class xl implements RequestDelegate {
                     ix2Var.b = false;
                     ix2Var.r = false;
                     ix2Var.w = "";
-                    ol.d3(new xb2(ix2Var, ws8Var, b3));
+                    ol.d3(new xb2(ix2Var, vs8Var, b3));
                     break;
                 } else {
-                    ol.d3(ws8Var);
+                    ol.d3(vs8Var);
                     break;
                 }
             case 27:
@@ -232,7 +232,7 @@ public final /* synthetic */ class xl implements RequestDelegate {
                 }
                 break;
             default:
-                ol.d3(new dx2((wx3) this.b, tLObject, (t87) this.c, b4));
+                ol.d3(new dx2((wx3) this.b, tLObject, (s87) this.c, b4));
                 break;
         }
     }

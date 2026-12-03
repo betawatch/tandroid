@@ -1,95 +1,56 @@
 // default package
 
-import java.util.ArrayList;
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.tl.TL_stories;
+import java.nio.ByteBuffer;
+import java.nio.channels.WritableByteChannel;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public class jpc {
-    public static long g;
-    public final xbb a;
-    public final int b;
-    public final long c;
-    public int d;
-    public boolean e;
-    public final dyb f = new dyb(this, (byte) 26);
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class jpc extends d4 {
+    public int f;
+    public int h;
+    public String n;
+    public final long[] r;
 
-    public jpc(int i, long j, xbb xbbVar) {
-        this.b = i;
-        this.a = xbbVar;
-        this.c = j;
+    public jpc(String str) {
+        super(str);
+        this.n = "";
+        this.r = new long[3];
     }
 
-    public void a(ArrayList arrayList) {
-        TL_stories.PeerStories x = this.a.x(this.c);
-        if (x == null || x.stories == null) {
-            return;
+    @Override // b2, oz0
+    public final void getBox(WritableByteChannel writableByteChannel) {
+        writableByteChannel.write(d());
+        ByteBuffer allocate = ByteBuffer.allocate(78);
+        allocate.position(6);
+        wwe.d(1, allocate);
+        wwe.d(0, allocate);
+        wwe.d(0, allocate);
+        long[] jArr = this.r;
+        allocate.putInt((int) jArr[0]);
+        allocate.putInt((int) jArr[1]);
+        allocate.putInt((int) jArr[2]);
+        wwe.d(this.f, allocate);
+        wwe.d(this.h, allocate);
+        wwe.b(allocate, 72.0d);
+        wwe.b(allocate, 72.0d);
+        allocate.putInt(0);
+        wwe.d(1, allocate);
+        allocate.put((byte) (e9f.b(this.n) & ds7.d4));
+        allocate.put(e9f.a(this.n));
+        int b = e9f.b(this.n);
+        while (b < 31) {
+            b++;
+            allocate.put((byte) 0);
         }
-        int i = 0;
-        while (i < x.stories.size()) {
-            i = jg4.g(x.stories.get(i).id, i, 1, arrayList);
-        }
+        wwe.d(24, allocate);
+        wwe.d(65535, allocate);
+        writableByteChannel.write((ByteBuffer) allocate.rewind());
+        c(writableByteChannel);
     }
 
-    public final void b(boolean z) {
-        if (this.e == z) {
-            return;
-        }
-        if (z) {
-            this.e = true;
-            c();
-        } else {
-            this.e = false;
-            ol.r(this.f);
-            ConnectionsManager.getInstance(this.b).cancelRequest(this.d, false);
-            this.d = 0;
-        }
-    }
-
-    public final void c() {
-        if (this.e) {
-            long currentTimeMillis = 10000 - (System.currentTimeMillis() - g);
-            if (currentTimeMillis > 0) {
-                dyb dybVar = this.f;
-                ol.r(dybVar);
-                ol.e3(dybVar, currentTimeMillis);
-                return;
-            }
-            if (this.d == 0) {
-                TL_stories.TL_stories_getStoriesViews tL_stories_getStoriesViews = new TL_stories.TL_stories_getStoriesViews();
-                a(tL_stories_getStoriesViews.id);
-                if (!tL_stories_getStoriesViews.id.isEmpty()) {
-                    int i = this.b;
-                    tL_stories_getStoriesViews.peer = zg7.s1(i).j1(this.c);
-                    this.d = ConnectionsManager.getInstance(i).sendRequest(tL_stories_getStoriesViews, new zxa(this, tL_stories_getStoriesViews, (byte) 22));
-                    return;
-                }
-            }
-            this.d = 0;
-            this.e = false;
-        }
-    }
-
-    public boolean d(ArrayList arrayList, TL_stories.TL_stories_storyViews tL_stories_storyViews) {
-        byte b = 0;
-        if (tL_stories_storyViews != null && tL_stories_storyViews.views != null) {
-            long j = this.c;
-            xbb xbbVar = this.a;
-            TL_stories.PeerStories x = xbbVar.x(j);
-            if (x != null && !x.stories.isEmpty()) {
-                for (int i = 0; i < tL_stories_storyViews.views.size(); i++) {
-                    for (int i2 = 0; i2 < x.stories.size(); i2++) {
-                        if (x.stories.get(i2).id == ((Integer) arrayList.get(i)).intValue()) {
-                            x.stories.get(i2).views = tL_stories_storyViews.views.get(i);
-                        }
-                    }
-                }
-                icb icbVar = xbbVar.k;
-                icbVar.b.a.c(new hcb(icbVar, x, b));
-                return true;
-            }
-        }
-        return false;
+    @Override // b2, oz0
+    public final long getSize() {
+        long b = b();
+        return 78 + b + (b + 86 >= 4294967296L ? 16 : 8);
     }
 }

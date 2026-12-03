@@ -7,9 +7,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.WeakHashMap;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class m94 extends if9 {
+public final class m94 extends hf9 {
     public final /* synthetic */ n94 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
@@ -18,12 +18,12 @@ public final class m94 extends if9 {
         this.f = n94Var;
     }
 
-    @Override // if9
+    @Override // hf9
     public final v4 G0(int i) {
         return new v4(AccessibilityNodeInfo.obtain(this.f.j(i).a));
     }
 
-    @Override // if9
+    @Override // hf9
     public final v4 H0(int i) {
         n94 n94Var = this.f;
         int i2 = i == 2 ? n94Var.k : n94Var.l;
@@ -33,14 +33,14 @@ public final class m94 extends if9 {
         return G0(i2);
     }
 
-    @Override // if9
+    @Override // hf9
     public final boolean M0(int i, int i2, Bundle bundle) {
         int i3;
         int i4;
         n94 n94Var = this.f;
         View view = n94Var.i;
         if (i == -1) {
-            WeakHashMap weakHashMap = knc.a;
+            WeakHashMap weakHashMap = jnc.a;
             return view.performAccessibilityAction(i2, bundle);
         }
         if (i2 != 1) {

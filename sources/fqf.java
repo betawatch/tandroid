@@ -1,27 +1,6 @@
 // default package
 
-import android.content.Context;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fqf implements upf {
-    public final f66 a;
-    public final opf b;
-
-    public fqf(Context context, opf opfVar) {
-        this.b = opfVar;
-        o61 o61Var = o61.e;
-        gbc.b(context);
-        ebc c = gbc.a().c(o61Var);
-        if (o61.d.contains(new q54("json"))) {
-            new f66(new s9f(c, (byte) 6));
-        }
-        this.a = new f66(new s9f(c, (byte) 7));
-    }
-
-    @Override // upf
-    public final void a(dy dyVar) {
-        this.b.getClass();
-        ((fbc) this.a.get()).a(dyVar.b ? ma0.a(dyVar.k()) : new ma0(null, dyVar.k(), wr8.b, null), new knb((byte) 20));
-    }
+public interface fqf extends kqf {
 }

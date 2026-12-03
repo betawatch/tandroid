@@ -1,42 +1,13 @@
 // default package
 
-import android.app.Activity;
-import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.AlertDialog$Builder;
+import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class oab extends lc9 {
-    public final Activity c;
-    public final /* synthetic */ pab d;
-
-    public oab(pab pabVar, Activity activity) {
-        this.d = pabVar;
-        this.c = activity;
-    }
-
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        return false;
-    }
-
-    @Override // sc9
-    public final int b() {
-        return this.d.c.size();
-    }
-
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        qs qsVar = (qs) pd9Var.a;
-        ArrayList arrayList = this.d.c;
-        qsVar.b((TLRPC.StickerSetCovered) arrayList.get(i), i != arrayList.size() - 1);
-    }
-
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
-        qs qsVar = new qs(this.c, false);
-        qsVar.setLayoutParams(new bd9(-1, ol.M(82.0f)));
-        return new wb9(qsVar);
-    }
+public final class oab extends AlertDialog$Builder {
+    public ArrayList c;
+    public boolean d;
+    public e e;
 }

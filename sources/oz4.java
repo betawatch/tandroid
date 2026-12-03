@@ -1,20 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.tgnet.TLRPC;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class oz4 extends c02 {
-    @Override // c02
-    public final boolean b() {
-        return false;
-    }
-
-    @Override // c02
-    public final boolean d() {
-        return true;
-    }
-
-    @Override // c02
-    public final boolean j() {
-        return true;
-    }
+public interface oz4 {
+    void b(TLRPC.TL_textWithEntities tL_textWithEntities, boolean z);
 }

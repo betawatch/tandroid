@@ -1,25 +1,35 @@
 // default package
 
-import android.os.Bundle;
-import android.os.Parcel;
-import android.os.Parcelable;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class ws5 extends c4 {
-    public static final Parcelable.Creator<ws5> CREATOR = new e41((byte) 22);
-    public final Bundle a;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class ws5 extends FrameLayout {
+    public View a;
+    public TextView b;
+    public n79 c;
+    public LinearLayout d;
 
-    public ws5(Bundle bundle) {
-        bundle.getClass();
-        this.a = bundle;
+    @Override // android.widget.FrameLayout, android.view.View
+    public final void onMeasure(int i, int i2) {
+        super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(80.0f), TLObject.FLAG_30));
     }
 
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        parcel.getClass();
-        int r = w4f.r(parcel, 20293);
-        w4f.b(parcel, 1, this.a);
-        w4f.s(parcel, r);
+    public void setGravity(int i) {
+        this.b.setGravity(i);
+    }
+
+    public void setText(CharSequence charSequence) {
+        this.b.setText(charSequence);
+    }
+
+    public void setTextColor(int i) {
+        TextView textView = this.b;
+        uub.q(textView);
+        textView.setTextColor(i);
     }
 }

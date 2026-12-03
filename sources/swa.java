@@ -1,95 +1,30 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.Path;
-import android.graphics.drawable.Drawable;
-import android.widget.ImageView;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class swa extends m0b {
-    public final float[] H0;
-    Path I0;
-    public final float[] J0;
-    public final /* synthetic */ ywa K0;
+public final class swa extends kfc {
+    public final /* synthetic */ xwa Q;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public swa(ywa ywaVar, Context context, stb stbVar, foa foaVar, v10 v10Var, v10 v10Var2, v10 v10Var3, v10 v10Var4, v10 v10Var5, v10 v10Var6) {
-        super(context, stbVar, foaVar, v10Var, null, v10Var2, v10Var3, v10Var4, v10Var5, v10Var6);
-        this.K0 = ywaVar;
-        this.H0 = new float[3];
-        this.I0 = new Path();
-        this.J0 = new float[8];
+    public swa(xwa xwaVar, lc9 lc9Var, Context context, int i, qn8 qn8Var, rtb rtbVar) {
+        super(lc9Var, context, i, 0, true, qn8Var, rtbVar);
+        this.Q = xwaVar;
     }
 
-    @Override // m0b
-    public final void d(sza szaVar) {
-        super.d(szaVar);
-        this.K0.X0(true);
-    }
-
-    @Override // m0b, android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        canvas.save();
-        canvas.clipPath(this.I0);
-        super.dispatchDraw(canvas);
-        canvas.restore();
-    }
-
-    @Override // m0b
-    public final int getFinalHeight() {
-        return ol.M(315.0f);
-    }
-
-    @Override // m0b
-    public final float getRealHeight() {
-        return ol.M(315.0f);
-    }
-
-    @Override // m0b
-    public final void k(int i) {
-        ywa ywaVar = this.K0;
-        ImageView imageView = ywaVar.e2;
-        ImageView imageView2 = ywaVar.d2;
-        if (imageView2 != null && xtb.F1(imageView2.getBackground(), i, false)) {
-            imageView2.invalidate();
+    @Override // kfc, rc9
+    public final void t(od9 od9Var, int i) {
+        super.t(od9Var, i);
+        View view = od9Var.a;
+        if (view instanceof vwa) {
+            vwa vwaVar = (vwa) view;
+            twa twaVar = vwaVar.w;
+            boolean V0 = this.Q.V0(twaVar);
+            vwaVar.c.f(V0, false);
+            vwaVar.r.a(V0, false);
+            vwaVar.setOnClickListener(new v29(this, twaVar, (byte) 17));
         }
-        if (imageView != null && xtb.F1(imageView.getBackground(), i, false)) {
-            imageView.invalidate();
-        }
-        for (a91 a91Var : ywaVar.Q1) {
-            Drawable background = a91Var.getBackground();
-            un unVar = (un) a91Var.d;
-            if (xtb.F1(background, i, false)) {
-                a91Var.invalidate();
-            }
-            int f = lo2.f(0.33f, i, -1);
-            float[] fArr = this.H0;
-            Color.colorToHSV(f, fArr);
-            fArr[1] = Math.min(1.0f, fArr[1] * 1.1f);
-            fArr[2] = Math.min(1.0f, fArr[2] * 1.1f);
-            int HSVToColor = Color.HSVToColor(fArr);
-            if (unVar.getSizeableBackground() instanceof d0b) {
-                ((d0b) unVar.getSizeableBackground()).b.setColor(HSVToColor);
-                unVar.invalidate();
-            } else if (xtb.F1(unVar.getSizeableBackground(), HSVToColor, false)) {
-                unVar.invalidate();
-            }
-        }
-    }
-
-    @Override // android.view.View
-    public final void onSizeChanged(int i, int i2, int i3, int i4) {
-        super.onSizeChanged(i, i2, i3, i4);
-        float M = ol.M(12.0f);
-        float[] fArr = this.J0;
-        fArr[3] = M;
-        fArr[2] = M;
-        fArr[1] = M;
-        fArr[0] = M;
-        this.I0.rewind();
-        this.I0.addRoundRect(0.0f, 0.0f, i, i2, this.J0, Path.Direction.CW);
     }
 }

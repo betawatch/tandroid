@@ -1,59 +1,34 @@
 // default package
 
-import androidx.recyclerview.widget.RecyclerView;
-import org.telegram.tgnet.TLRPC;
+import android.graphics.drawable.ShapeDrawable;
+import android.view.View;
+import android.widget.FrameLayout;
+import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class gab extends hy5 {
-    public int f;
-    public final /* synthetic */ nab g;
+public final class gab extends FrameLayout implements otb {
+    public rtb a;
+    public ShapeDrawable b;
+    public View c;
 
-    public gab(nab nabVar) {
-        this.g = nabVar;
-        this.e = (byte) 15;
-        this.f = -1;
-    }
-
-    @Override // fy5
-    public final boolean o(RecyclerView recyclerView, pd9 pd9Var, pd9 pd9Var2) {
-        int i = pd9Var.f;
-        if (i == 3 || i != pd9Var2.f) {
-            return false;
-        }
-        nab nabVar = this.g;
-        if (nabVar.I1 == null) {
-            return false;
-        }
-        int b = pd9Var.b();
-        int b2 = pd9Var2.b();
-        nabVar.I1.documents.add(b2, nabVar.I1.documents.remove(b));
-        nabVar.j1.j(b, b2);
-        this.f = b2;
-        return true;
-    }
-
-    @Override // fy5
-    public final void q(pd9 pd9Var, int i) {
-        nab nabVar = this.g;
-        if (i != 0 || nabVar.l1 == null || this.f <= 0) {
-            if (i == 2) {
-                nabVar.l1 = ((r8b) pd9Var.a).getSticker();
+    @Override // otb
+    public final void updateColors() {
+        try {
+            ShapeDrawable shapeDrawable = this.b;
+            if (shapeDrawable != null) {
+                wtb.A1(wtb.p1(0.12f, wtb.v0(wtb.Ef, this.a)), shapeDrawable);
+                View view = this.c;
+                if (view != null) {
+                    view.invalidate();
+                }
             }
-        } else {
-            TLRPC.TL_stickers_changeStickerPosition tL_stickers_changeStickerPosition = new TLRPC.TL_stickers_changeStickerPosition();
-            tL_stickers_changeStickerPosition.position = this.f;
-            tL_stickers_changeStickerPosition.sticker = hw6.c0(nabVar.l1, "").document;
-            this.f = -1;
-            nabVar.l1 = null;
+        } catch (Exception e) {
+            ue4.g(e, true);
         }
     }
 
-    @Override // fy5
-    public final void r(pd9 pd9Var) {
-    }
-
-    @Override // fy5
-    public final void p(RecyclerView recyclerView, pd9 pd9Var, pd9 pd9Var2, int i, int i2, int i3) {
+    @Override // otb
+    public final void addColorKeys(HashSet hashSet) {
     }
 }

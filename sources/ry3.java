@@ -3,12 +3,12 @@
 import android.content.Context;
 import android.text.TextUtils;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ry3 extends my3 {
     public final hy3 b;
     public final qy3 c;
-    public final m95 d;
+    public final l95 d;
     public final oy3 e;
     public final vy3 f;
     public byte h;
@@ -28,12 +28,12 @@ public final class ry3 extends my3 {
         qy3 qy3Var = new qy3(this);
         this.c = qy3Var;
         hy3Var.setAdapter(qy3Var);
-        m95 m95Var = new m95(this.h);
-        this.d = m95Var;
-        hy3Var.setLayoutManager(m95Var);
+        l95 l95Var = new l95(this.h);
+        this.d = l95Var;
+        hy3Var.setLayoutManager(l95Var);
         hy3Var.setClipToPadding(true);
         hy3Var.setVerticalScrollBarEnabled(false);
-        m95Var.O = new as1(this, (byte) 4);
+        l95Var.O = new as1(this, (byte) 4);
         byte b = 23;
         hy3Var.setOnItemClickListener(new u(this, b));
         hy3Var.setOnScrollListener(new gq2(this, (byte) 8));
@@ -44,15 +44,15 @@ public final class ry3 extends my3 {
         yd3Var.g = (short) 160;
         yd3Var.i = j63.g;
         hy3Var.setItemAnimator(yd3Var);
-        addView(hy3Var, tye.c(-1.0f, -1));
+        addView(hy3Var, sye.c(-1.0f, -1));
         int i = cz3.y1;
         vy3 vy3Var = new vy3(context, cz3Var.H0);
         this.f = vy3Var;
         vy3Var.x = new ba2(this, b);
-        addView(vy3Var, tye.e(-1, -2, 48));
+        addView(vy3Var, sye.e(-1, -2, 48));
         oy3 oy3Var = new oy3(this, context, cz3Var.H0);
         this.e = oy3Var;
-        addView(oy3Var, tye.c(36.0f, -1));
+        addView(oy3Var, sye.c(36.0f, -1));
     }
 
     @Override // my3
@@ -98,7 +98,7 @@ public final class ry3 extends my3 {
             ol.d3(qy3Var.N);
         }
         vy3Var.a(i, cz3Var.p1);
-        hw6.d0(cz3Var.a).D(i == 0 ? 5 : 0);
+        gw6.d0(cz3Var.a).D(i == 0 ? 5 : 0);
     }
 
     @Override // my3

@@ -1,18 +1,18 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class jf3 {
     public final int a;
-    public final r7c b;
+    public final q7c b;
     public final int c;
-    public final dr4 d;
+    public final cr4 d;
 
-    public jf3(int i, r7c r7cVar, int i2) {
+    public jf3(int i, q7c q7cVar, int i2) {
         this.a = i;
-        this.b = r7cVar;
+        this.b = q7cVar;
         this.c = i2;
-        this.d = r7cVar.d[i2];
+        this.d = q7cVar.d[i2];
     }
 
     public abstract int a();

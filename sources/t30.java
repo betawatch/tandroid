@@ -3,7 +3,7 @@
 import java.util.HashMap;
 import org.telegram.utils.recorder.audio.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class t30 implements Runnable {
     public final /* synthetic */ byte a;
@@ -20,7 +20,7 @@ public final /* synthetic */ class t30 implements Runnable {
 
     @Override // java.lang.Runnable
     public final void run() {
-        lfc lfcVar;
+        kfc kfcVar;
         byte b = 1;
         switch (this.a) {
             case 0:
@@ -90,39 +90,39 @@ public final /* synthetic */ class t30 implements Runnable {
                 cp3Var.l(j7, Math.max(120L, this.c - j7));
                 break;
             case 4:
-                zg7 zg7Var = (zg7) this.d;
+                yg7 yg7Var = (yg7) this.d;
                 long j8 = this.b;
                 long j9 = this.c;
-                am6 am6Var = zg7Var.J1;
-                HashMap hashMap = zg7Var.L1;
+                zl6 zl6Var = yg7Var.J1;
+                HashMap hashMap = yg7Var.L1;
                 if (j8 == 0) {
-                    sg7 sg7Var = (sg7) am6Var.f(j9);
-                    if (sg7Var != null) {
-                        zg7Var.P(sg7Var);
-                        zg7Var.I1.remove(sg7Var);
-                        am6Var.l(j9);
+                    rg7 rg7Var = (rg7) zl6Var.f(j9);
+                    if (rg7Var != null) {
+                        yg7Var.P(rg7Var);
+                        yg7Var.I1.remove(rg7Var);
+                        zl6Var.l(j9);
                         break;
                     }
                 } else {
                     String str = j9 + "_" + j8;
-                    sg7 sg7Var2 = (sg7) hashMap.get(str);
-                    if (sg7Var2 != null) {
-                        zg7Var.P(sg7Var2);
-                        zg7Var.K1.remove(sg7Var2);
+                    rg7 rg7Var2 = (rg7) hashMap.get(str);
+                    if (rg7Var2 != null) {
+                        yg7Var.P(rg7Var2);
+                        yg7Var.K1.remove(rg7Var2);
                         hashMap.remove(str);
                         break;
                     }
                 }
                 break;
             default:
-                a4d a4dVar = (a4d) this.d;
+                z3d z3dVar = (z3d) this.d;
                 long j10 = this.b;
                 long j11 = this.c;
-                a4dVar.h = j10;
-                a4dVar.n = j11;
-                wa waVar = a4dVar.a;
-                if (waVar != null && (lfcVar = waVar.g3) != null && waVar.H) {
-                    lfcVar.O(true);
+                z3dVar.h = j10;
+                z3dVar.n = j11;
+                wa waVar = z3dVar.a;
+                if (waVar != null && (kfcVar = waVar.g3) != null && waVar.H) {
+                    kfcVar.O(true);
                     break;
                 }
                 break;

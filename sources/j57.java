@@ -2,62 +2,49 @@
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class j57 implements Comparator {
-    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ zl6 a;
     public final /* synthetic */ ArrayList b;
 
-    public j57(ArrayList arrayList, ArrayList arrayList2) {
-        this.a = arrayList;
-        this.b = arrayList2;
-    }
-
-    public final int a(o57 o57Var) {
-        TLRPC.Document document = o57Var.a;
-        int i = 0;
-        int i2 = 0;
-        while (true) {
-            ArrayList arrayList = this.a;
-            if (i2 >= arrayList.size()) {
-                while (true) {
-                    ArrayList arrayList2 = this.b;
-                    if (i >= Math.min(20, arrayList2.size())) {
-                        return -1;
-                    }
-                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
-                        return (arrayList2.size() - i) + 1000000;
-                    }
-                    i++;
-                }
-            } else {
-                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
-                    return i2 + 2000000;
-                }
-                i2++;
-            }
-        }
+    public j57(zl6 zl6Var, ArrayList arrayList) {
+        this.a = zl6Var;
+        this.b = arrayList;
     }
 
     @Override // java.util.Comparator
     public final int compare(Object obj, Object obj2) {
-        o57 o57Var = (o57) obj;
-        o57 o57Var2 = (o57) obj2;
-        boolean K2 = t87.K2(o57Var.a, true);
-        if (K2 == t87.K2(o57Var2.a, true)) {
-            int a = a(o57Var);
-            int a2 = a(o57Var2);
-            if (a > a2) {
-                return -1;
+        TLObject tLObject = (TLObject) obj;
+        TLObject tLObject2 = (TLObject) obj2;
+        long j = tLObject instanceof TLRPC.User ? ((TLRPC.User) tLObject).id : -((TLRPC.Chat) tLObject).id;
+        long j2 = tLObject2 instanceof TLRPC.User ? ((TLRPC.User) tLObject2).id : -((TLRPC.Chat) tLObject2).id;
+        zl6 zl6Var = this.a;
+        if (zl6Var.h(j) >= 0 && zl6Var.h(j2) >= 0) {
+            return 0;
+        }
+        if (zl6Var.h(j) < 0) {
+            if (zl6Var.h(j2) >= 0) {
+                return 1;
             }
-            if (a >= a2) {
+            Long valueOf = Long.valueOf(j);
+            ArrayList arrayList = this.b;
+            int indexOf = arrayList.indexOf(valueOf);
+            int indexOf2 = arrayList.indexOf(Long.valueOf(j2));
+            if (indexOf == -1) {
+                return indexOf2 != -1 ? 1 : 0;
+            }
+            if (indexOf2 != -1) {
+                if (indexOf >= indexOf2) {
+                    return indexOf == indexOf2 ? 0 : 1;
+                }
+            } else if (indexOf2 != -1) {
                 return 0;
             }
-        } else if (K2) {
-            return -1;
         }
-        return 1;
+        return -1;
     }
 }

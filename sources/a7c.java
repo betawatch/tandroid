@@ -1,32 +1,48 @@
 // default package
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
+import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class a7c extends Drawable {
-    public Paint a;
-    public RectF b;
+    public final Drawable a;
+    public final Paint b = new Paint(1);
+    public final RectF c = new RectF();
+
+    public a7c(Context context) {
+        this.a = z00.e(context, R.drawable.menu_topic_add);
+    }
 
     @Override // android.graphics.drawable.Drawable
     public final void draw(Canvas canvas) {
-        RectF rectF = this.b;
-        rectF.set(getBounds());
-        rectF.inset(ol.M(1.0f), (rectF.height() - ol.M(28.0f)) / 2.0f);
-        canvas.drawRoundRect(rectF, ol.M(14.0f), ol.M(14.0f), this.a);
+        canvas.drawRoundRect(this.c, ol.M(10.0f), ol.M(10.0f), this.b);
+        this.a.draw(canvas);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final int getOpacity() {
-        return -2;
+        return 0;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void onBoundsChange(Rect rect) {
+        super.onBoundsChange(rect);
+        this.c.set(rect);
+        int centerX = rect.centerX() - ol.M(12.0f);
+        int centerY = rect.centerY() - ol.M(12.0f);
+        this.a.setBounds(centerX, centerY, ol.M(24.0f) + centerX, ol.M(24.0f) + centerY);
     }
 
     @Override // android.graphics.drawable.Drawable
     public final void setAlpha(int i) {
+        this.b.setAlpha(i);
         this.a.setAlpha(i);
     }
 

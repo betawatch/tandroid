@@ -6,7 +6,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_bots;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class l23 implements Runnable {
     public final /* synthetic */ int E;
@@ -14,29 +14,29 @@ public final /* synthetic */ class l23 implements Runnable {
     public final /* synthetic */ ky0 G;
     public final /* synthetic */ boolean[] a;
     public final /* synthetic */ int[] b;
-    public final /* synthetic */ et6 c;
+    public final /* synthetic */ dt6 c;
     public final /* synthetic */ String[] d;
     public final /* synthetic */ a61 e;
     public final /* synthetic */ bw3 f;
     public final /* synthetic */ TreeSet h;
     public final /* synthetic */ dx2 n;
-    public final /* synthetic */ grb r;
-    public final /* synthetic */ stb s;
+    public final /* synthetic */ frb r;
+    public final /* synthetic */ rtb s;
     public final /* synthetic */ int[] w;
     public final /* synthetic */ Runnable[] x;
     public final /* synthetic */ int[] y;
 
-    public /* synthetic */ l23(boolean[] zArr, int[] iArr, et6 et6Var, String[] strArr, a61 a61Var, bw3 bw3Var, TreeSet treeSet, dx2 dx2Var, grb grbVar, stb stbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, ge geVar, ky0 ky0Var) {
+    public /* synthetic */ l23(boolean[] zArr, int[] iArr, dt6 dt6Var, String[] strArr, a61 a61Var, bw3 bw3Var, TreeSet treeSet, dx2 dx2Var, frb frbVar, rtb rtbVar, int[] iArr2, Runnable[] runnableArr, int[] iArr3, int i, ge geVar, ky0 ky0Var) {
         this.a = zArr;
         this.b = iArr;
-        this.c = et6Var;
+        this.c = dt6Var;
         this.d = strArr;
         this.e = a61Var;
         this.f = bw3Var;
         this.h = treeSet;
         this.n = dx2Var;
-        this.r = grbVar;
-        this.s = stbVar;
+        this.r = frbVar;
+        this.s = rtbVar;
         this.w = iArr2;
         this.x = runnableArr;
         this.y = iArr3;
@@ -58,7 +58,7 @@ public final /* synthetic */ class l23 implements Runnable {
         a61Var.setLoading(false);
         a61Var.setEnabled(false);
         String charSequence = this.f.getText().toString();
-        StringBuilder r = jg4.r(charSequence);
+        StringBuilder r = ig4.r(charSequence);
         boolean a = p23.a(charSequence, "bot");
         final TreeSet treeSet = this.h;
         r.append((a || p23.c(charSequence, treeSet) != null) ? "" : "bot");
@@ -70,15 +70,15 @@ public final /* synthetic */ class l23 implements Runnable {
             return;
         }
         int length = sb.length();
-        final grb grbVar = this.r;
-        final stb stbVar = this.s;
+        final frb frbVar = this.r;
+        final rtb rtbVar = this.s;
         if (length < 4 || sb.length() > 32) {
-            grbVar.setText(pf6.M0(sb.length() < 4 ? 2131743295 : 2131743296, null));
-            vub.X(grbVar.getTextView(), xtb.q7, stbVar);
+            frbVar.setText(of6.M0(sb.length() < 4 ? 2131743295 : 2131743296, null));
+            uub.X(frbVar.getTextView(), wtb.q7, rtbVar);
             return;
         }
-        grbVar.setText(pf6.M0(2131743307, null));
-        vub.X(grbVar.getTextView(), xtb.B6, stbVar);
+        frbVar.setText(of6.M0(2131743307, null));
+        uub.X(frbVar.getTextView(), wtb.B6, rtbVar);
         final int[] iArr = this.w;
         final int i = iArr[0];
         final Runnable[] runnableArr = this.x;
@@ -111,11 +111,11 @@ public final /* synthetic */ class l23 implements Runnable {
                     final dx2 dx2Var2 = dx2Var;
                     final TreeSet treeSet2 = treeSet;
                     final ge geVar2 = geVar;
-                    final stb stbVar2 = stbVar;
-                    final grb grbVar2 = grbVar;
+                    final rtb rtbVar2 = rtbVar;
+                    final frb frbVar2 = frbVar;
                     final ky0 ky0Var2 = ky0Var;
-                    iArr4[0] = connectionsManager.sendRequestTyped(checkusername, pcVar, new jic() { // from class: j23
-                        @Override // jic
+                    iArr4[0] = connectionsManager.sendRequestTyped(checkusername, pcVar, new iic() { // from class: j23
+                        @Override // iic
                         public final void a(Object obj, Object obj2) {
                             TLRPC.Bool bool = (TLRPC.Bool) obj;
                             TLRPC.TL_error tL_error = (TLRPC.TL_error) obj2;
@@ -137,17 +137,17 @@ public final /* synthetic */ class l23 implements Runnable {
                                 int i6 = i5;
                                 TreeSet treeSet3 = treeSet2;
                                 ge geVar3 = geVar2;
-                                stb stbVar3 = stbVar2;
-                                CharSequence d = p23.d(i6, str2, treeSet3, str3, geVar3, stbVar3);
-                                CharSequence M0 = d != null ? d : pf6.M0(2131751684, null);
-                                grb grbVar3 = grbVar2;
-                                grbVar3.setText(M0);
-                                vub.X(grbVar3.getTextView(), xtb.q7, stbVar3);
+                                rtb rtbVar3 = rtbVar2;
+                                CharSequence d = p23.d(i6, str2, treeSet3, str3, geVar3, rtbVar3);
+                                CharSequence M0 = d != null ? d : of6.M0(2131751684, null);
+                                frb frbVar3 = frbVar2;
+                                frbVar3.setText(M0);
+                                uub.X(frbVar3.getTextView(), wtb.q7, rtbVar3);
                                 if (d != null || tL_error == null) {
                                     return;
                                 }
                                 a61Var3.setEnabled(true);
-                                op8.u(ky0Var2.E, stbVar3, tL_error, false);
+                                np8.u(ky0Var2.E, rtbVar3, tL_error, false);
                             }
                         }
                     });

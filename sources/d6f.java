@@ -1,12 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class d6f {
-    public static String a(String str) {
-        if ("null".equals(str) || "".equals(str)) {
-            return null;
+    public static HashMap a(zd1 zd1Var) {
+        HashMap hashMap = new HashMap();
+        HashMap hashMap2 = new HashMap();
+        hashMap2.put("number", g6f.e((String) zd1Var.a));
+        hashMap2.put("cvc", g6f.e((String) zd1Var.b));
+        hashMap2.put("exp_month", (Integer) zd1Var.m);
+        hashMap2.put("exp_year", (Integer) zd1Var.n);
+        hashMap2.put("name", g6f.e((String) zd1Var.c));
+        hashMap2.put("currency", g6f.e((String) zd1Var.l));
+        hashMap2.put("address_line1", g6f.e((String) zd1Var.d));
+        hashMap2.put("address_line2", g6f.e((String) zd1Var.e));
+        hashMap2.put("address_city", g6f.e((String) zd1Var.f));
+        hashMap2.put("address_zip", g6f.e((String) zd1Var.h));
+        hashMap2.put("address_state", g6f.e((String) zd1Var.g));
+        hashMap2.put("address_country", g6f.e((String) zd1Var.i));
+        Iterator it = new HashSet(hashMap2.keySet()).iterator();
+        while (it.hasNext()) {
+            String str = (String) it.next();
+            if (hashMap2.get(str) == null) {
+                hashMap2.remove(str);
+            }
         }
-        return str;
+        hashMap.put("card", hashMap2);
+        return hashMap;
     }
 }

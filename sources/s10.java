@@ -3,9 +3,9 @@
 import android.view.View;
 import org.telegram.messenger.MediaController;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class s10 implements m7, cc9 {
+public final /* synthetic */ class s10 implements m7, bc9 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ f30 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class s10 implements m7, cc9 {
         this.b = f30Var;
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
         if (!(view instanceof g30)) {
             return false;
@@ -45,27 +45,27 @@ public final /* synthetic */ class s10 implements m7, cc9 {
                 break;
             case 1:
                 if (i == 1 || i == 2) {
-                    boolean z = mka.J0;
-                    if ((z && i == 1) || (mka.I0 && i == 2)) {
+                    boolean z = lka.J0;
+                    if ((z && i == 1) || (lka.I0 && i == 2)) {
                         MediaController.y().m0(0);
                     } else {
                         MediaController.y().m0(i);
                     }
                     f30Var.p1.f();
-                    if (z != mka.J0) {
+                    if (z != lka.J0) {
                         f30Var.n1.G0();
                         f30Var.H0(false);
                     }
                 } else if (i == 4) {
-                    if (mka.N0 == 1) {
-                        mka.D(0);
+                    if (lka.N0 == 1) {
+                        lka.D(0);
                     } else {
-                        mka.D(1);
+                        lka.D(1);
                     }
-                } else if (mka.N0 == 2) {
-                    mka.D(0);
+                } else if (lka.N0 == 2) {
+                    lka.D(0);
                 } else {
-                    mka.D(2);
+                    lka.D(2);
                 }
                 f30Var.S0();
                 break;

@@ -17,20 +17,20 @@ import org.telegram.tgnet.tl.TL_ephemeral;
 import org.telegram.tgnet.tl.TL_forum;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class tq0 extends og0 {
     public static volatile tq0[] f = new tq0[4];
-    public final ls9 a;
-    public final ls9 b;
+    public final ks9 a;
+    public final ks9 b;
     public final Set c;
     public final LongSparseArray d;
     public final SharedPreferences e;
 
     public tq0(int i) {
         super(i);
-        this.a = new ls9((byte) 10);
-        this.b = new ls9((byte) 10);
+        this.a = new ks9((byte) 10);
+        this.b = new ks9((byte) 10);
         this.c = DesugarCollections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap()));
         this.d = new LongSparseArray();
         this.e = a.b.getSharedPreferences("bot_drafts" + i, 0);
@@ -88,13 +88,13 @@ public final class tq0 extends og0 {
         } else {
             inputPeer = null;
             final long m = uh3.m(inputPeer);
-            if (inputPeer != null || m <= 0 || !mhc.x(getMessagesController().X1(Long.valueOf(m)))) {
+            if (inputPeer != null || m <= 0 || !lhc.x(getMessagesController().X1(Long.valueOf(m)))) {
                 return true;
             }
             final long[] jArr = new long[list.size()];
             byte b = 0;
             for (int i = 0; i < list.size(); i++) {
-                jArr[i] = ((t87) list.get(i)).e1();
+                jArr[i] = ((s87) list.get(i)).e1();
             }
             if (z) {
                 j2 = ((TLRPC.TL_messages_sendMessage) tLObject).random_id;
@@ -113,7 +113,7 @@ public final class tq0 extends og0 {
                         while (i2 < size) {
                             Long l = arrayList.get(i2);
                             i2++;
-                            j3 = hw6.r(j3, l.longValue());
+                            j3 = gw6.r(j3, l.longValue());
                             inputPeer = inputPeer;
                         }
                         inputPeer3 = inputPeer;
@@ -129,7 +129,7 @@ public final class tq0 extends og0 {
                             while (i3 < size2) {
                                 TLRPC.TL_inputSingleMedia tL_inputSingleMedia = arrayList2.get(i3);
                                 i3++;
-                                j2 = hw6.r(j2, tL_inputSingleMedia.random_id);
+                                j2 = gw6.r(j2, tL_inputSingleMedia.random_id);
                             }
                         } else {
                             j2 = 0;
@@ -168,16 +168,16 @@ public final class tq0 extends og0 {
                         D = ~j2;
                     } else {
                         getSendMessagesHelper().getClass();
-                        D = dda.D();
+                        D = cda.D();
                     }
                     if (TextUtils.isEmpty(str)) {
-                        str = pf6.M0(2131743621, null);
+                        str = of6.M0(2131743621, null);
                     } else if (str.length() > 16) {
                         str = str.substring(0, 16).concat("...");
                     }
                     final String str2 = str;
-                    ij7 ij7Var = new ij7() { // from class: kq0
-                        @Override // ij7
+                    hj7 hj7Var = new hj7() { // from class: kq0
+                        @Override // hj7
                         public final void a(int i5) {
                             tq0 tq0Var = tq0.this;
                             TLObject tLObject2 = tLObject;
@@ -228,11 +228,11 @@ public final class tq0 extends og0 {
                     LongSparseArray longSparseArray = this.d;
                     List list2 = (List) longSparseArray.get(m2);
                     if (list2 != null) {
-                        list2.add(ij7Var);
+                        list2.add(hj7Var);
                         return false;
                     }
                     ArrayList arrayList4 = new ArrayList(1);
-                    arrayList4.add(ij7Var);
+                    arrayList4.add(hj7Var);
                     longSparseArray.put(m2, arrayList4);
                     TL_forum.TL_messages_createForumTopic tL_messages_createForumTopic = new TL_forum.TL_messages_createForumTopic();
                     tL_messages_createForumTopic.title = TextUtils.isEmpty(str2) ? "#New Chat" : str2;
@@ -240,8 +240,8 @@ public final class tq0 extends og0 {
                     tL_messages_createForumTopic.peer = inputPeer3;
                     tL_messages_createForumTopic.random_id = D;
                     final long j4 = D;
-                    getConnectionsManager().sendRequestTyped(tL_messages_createForumTopic, new pc(b), new jic() { // from class: nq0
-                        @Override // jic
+                    getConnectionsManager().sendRequestTyped(tL_messages_createForumTopic, new pc(b), new iic() { // from class: nq0
+                        @Override // iic
                         public final void a(Object obj, Object obj2) {
                             ArrayList<TLRPC.Update> arrayList5;
                             TLRPC.Updates updates = (TLRPC.Updates) obj;
@@ -270,7 +270,7 @@ public final class tq0 extends og0 {
                                     arrayList5 = arrayList6;
                                     if (update2 instanceof TL_update.TL_updateNewMessage) {
                                         TLRPC.Message message = ((TL_update.TL_updateNewMessage) update2).message;
-                                        if (i6 == 0 && message != null && (message.action instanceof TLRPC.TL_messageActionTopicCreate) && t87.B0(message) == j5) {
+                                        if (i6 == 0 && message != null && (message.action instanceof TLRPC.TL_messageActionTopicCreate) && s87.B0(message) == j5) {
                                             i6 = message.id;
                                         }
                                     }
@@ -308,7 +308,7 @@ public final class tq0 extends og0 {
                             tL_forumTopic.title_missing = true;
                             tq0Var.getMessagesController().h4.q(j5, tL_forumTopic, true);
                             tq0Var.f(i5, j5);
-                            tq0Var.getNotificationCenter().k(es7.M5, new rq0(j5, i5));
+                            tq0Var.getNotificationCenter().k(ds7.M5, new rq0(j5, i5));
                         }
                     });
                     return false;
@@ -348,7 +348,7 @@ public final class tq0 extends og0 {
         if (oq0Var == null) {
             return;
         }
-        getNotificationCenter().k(es7.O5, new pq0(j, oq0Var.b, j3));
+        getNotificationCenter().k(ds7.O5, new pq0(j, oq0Var.b, j3));
     }
 
     public final void f(int i, long j) {
@@ -358,18 +358,18 @@ public final class tq0 extends og0 {
             longSparseArray.remove(j);
             Iterator it = list.iterator();
             while (it.hasNext()) {
-                ((ij7) it.next()).a(i);
+                ((hj7) it.next()).a(i);
             }
         }
     }
 
     public final void g(int i, long j) {
         long j2;
-        ls9 ls9Var;
+        ks9 ks9Var;
         long j3 = i;
-        ls9 ls9Var2 = this.a;
+        ks9 ks9Var2 = this.a;
         long j4 = j;
-        LongSparseArray q = ls9Var2.q(j4, j3);
+        LongSparseArray q = ks9Var2.q(j4, j3);
         if (q != null) {
             int size = q.size();
             int i2 = 0;
@@ -377,19 +377,19 @@ public final class tq0 extends og0 {
                 oq0 oq0Var = (oq0) q.valueAt(i2);
                 if (oq0Var.e) {
                     long j5 = j3;
-                    getNotificationCenter().k(es7.O5, new pq0(j4, oq0Var.b, j5));
-                    ls9Var = ls9Var2;
-                    ls9Var.I(j, j5, oq0Var.a);
+                    getNotificationCenter().k(ds7.O5, new pq0(j4, oq0Var.b, j5));
+                    ks9Var = ks9Var2;
+                    ks9Var.I(j, j5, oq0Var.a);
                     j2 = j5;
                     i2--;
                     size--;
                 } else {
                     j2 = j3;
-                    ls9Var = ls9Var2;
+                    ks9Var = ks9Var2;
                 }
                 i2++;
                 j4 = j;
-                ls9Var2 = ls9Var;
+                ks9Var2 = ks9Var;
                 j3 = j2;
             }
         }

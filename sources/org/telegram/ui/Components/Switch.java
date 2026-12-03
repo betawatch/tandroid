@@ -19,9 +19,9 @@ import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class Switch extends View implements ptb {
+public class Switch extends View implements otb {
     public int E;
     public int F;
     public Drawable G;
@@ -40,7 +40,7 @@ public class Switch extends View implements ptb {
     public float T;
     public Paint U;
     public Paint V;
-    public final stb W;
+    public final rtb W;
     public final cn0 a;
     public int a0;
     public final RectF b;
@@ -56,17 +56,17 @@ public class Switch extends View implements ptb {
     public int x;
     public int y;
 
-    public Switch(Context context, stb stbVar) {
+    public Switch(Context context, rtb rtbVar) {
         super(context);
         this.a = new cn0(0, new ah0(this, (byte) 3), j63.h, 380L, true);
         this.w = 1.0f;
-        this.x = xtb.r7;
-        this.y = xtb.V6;
-        int i = xtb.d6;
+        this.x = wtb.r7;
+        this.y = wtb.V6;
+        int i = wtb.d6;
         this.E = i;
         this.F = i;
         this.K = new int[]{R.attr.state_enabled, R.attr.state_pressed};
-        this.W = stbVar;
+        this.W = rtbVar;
         this.b = new RectF();
         this.n = new Paint(1);
         Paint paint = new Paint(1);
@@ -84,7 +84,7 @@ public class Switch extends View implements ptb {
                 ObjectAnimator ofFloat = ObjectAnimator.ofFloat(this, "progress", z ? 1.0f : 0.0f);
                 this.d = ofFloat;
                 ofFloat.setDuration(200L);
-                this.d.addListener(new imb(this, (byte) 0));
+                this.d.addListener(new hmb(this, (byte) 0));
                 this.d.start();
             } else {
                 ObjectAnimator objectAnimator = this.d;
@@ -101,7 +101,7 @@ public class Switch extends View implements ptb {
                 ObjectAnimator ofFloat2 = ObjectAnimator.ofFloat(this, "iconProgress", i == 0 ? 1.0f : 0.0f);
                 this.e = ofFloat2;
                 ofFloat2.setDuration(200L);
-                this.e.addListener(new imb(this, (byte) 1));
+                this.e.addListener(new hmb(this, (byte) 1));
                 this.e.start();
                 return;
             }
@@ -180,7 +180,7 @@ public class Switch extends View implements ptb {
         Code decompiled incorrectly, please refer to instructions dump.
     */
     public final void onDraw(Canvas canvas) {
-        stb stbVar;
+        rtb rtbVar;
         Paint paint;
         Paint paint2;
         float f;
@@ -208,7 +208,7 @@ public class Switch extends View implements ptb {
             int i5 = 0;
             int i6 = 0;
             while (true) {
-                stbVar = this.W;
+                rtbVar = this.W;
                 paint = this.r;
                 float f7 = 1.0f;
                 paint2 = this.n;
@@ -241,8 +241,8 @@ public class Switch extends View implements ptb {
                         if (i7 != 2) {
                             f7 = this.c;
                         }
-                        int a = a(xtb.v0(this.x, stbVar));
-                        int a2 = a(xtb.v0(this.y, stbVar));
+                        int a = a(wtb.v0(this.x, rtbVar));
+                        int a2 = a(wtb.v0(this.y, rtbVar));
                         if (i6 == 0 && (drawable = this.G) != null) {
                             if (this.H != (this.h ? a2 : a)) {
                                 int i8 = this.h ? a2 : a;
@@ -256,7 +256,7 @@ public class Switch extends View implements ptb {
                         int green2 = Color.green(a2);
                         int blue = Color.blue(a);
                         int blue2 = Color.blue(a2);
-                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & es7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & es7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & es7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & es7.d4);
+                        int alpha = ((((int) (((Color.alpha(a2) - r6) * f7) + Color.alpha(a))) & ds7.d4) << 24) | ((((int) (((red2 - red) * f7) + red)) & ds7.d4) << 16) | ((((int) (((green2 - green) * f7) + green)) & ds7.d4) << 8) | (((int) (((blue2 - blue) * f7) + blue)) & ds7.d4);
                         paint5.setColor(alpha);
                         paint.setColor(alpha);
                         float O = ol.O(f8) + measuredHeight;
@@ -303,8 +303,8 @@ public class Switch extends View implements ptb {
                             f3 = this.c;
                         }
                     }
-                    int v0 = xtb.v0(this.E, stbVar);
-                    int a3 = a(xtb.v0(this.F, stbVar));
+                    int v0 = wtb.v0(this.E, rtbVar);
+                    int a3 = a(wtb.v0(this.F, rtbVar));
                     int red3 = Color.red(v0);
                     int red4 = Color.red(a3);
                     int green3 = Color.green(v0);
@@ -312,7 +312,7 @@ public class Switch extends View implements ptb {
                     int blue3 = Color.blue(v0);
                     int blue4 = Color.blue(a3);
                     float f9 = f3;
-                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(v0))) & es7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & es7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & es7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & es7.d4));
+                    paint6.setColor(((((int) (((Color.alpha(a3) - r7) * f9) + Color.alpha(v0))) & ds7.d4) << 24) | ((((int) (((red4 - red3) * f9) + red3)) & ds7.d4) << 16) | ((((int) (((green4 - green3) * f9) + green3)) & ds7.d4) << 8) | (((int) (((blue4 - blue3) * f9) + blue3)) & ds7.d4));
                     float f10 = M2;
                     float f11 = measuredHeight2;
                     canvas4.drawCircle(f10, f11, ol.M(8.0f), paint6);
@@ -432,8 +432,8 @@ public class Switch extends View implements ptb {
         byte b = this.L;
         if (!z2) {
             if (b != 1) {
-                i = xtb.S6;
-                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(xtb.v0(i, this.W))}));
+                i = wtb.S6;
+                this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(wtb.v0(i, this.W))}));
                 z2 = this.h;
                 this.L = z2 ? (byte) 2 : (byte) 1;
             }
@@ -444,8 +444,8 @@ public class Switch extends View implements ptb {
             invalidate();
         }
         if (b != 2) {
-            i = xtb.T6;
-            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(xtb.v0(i, this.W))}));
+            i = wtb.T6;
+            this.J.setColor(new ColorStateList(new int[][]{StateSet.WILD_CARD}, new int[]{a(wtb.v0(i, this.W))}));
             z2 = this.h;
             this.L = z2 ? (byte) 2 : (byte) 1;
         }
@@ -461,7 +461,7 @@ public class Switch extends View implements ptb {
             Drawable mutate = getResources().getDrawable(i).mutate();
             this.G = mutate;
             if (mutate != null) {
-                int v0 = xtb.v0(this.h ? this.y : this.x, this.W);
+                int v0 = wtb.v0(this.h ? this.y : this.x, this.W);
                 this.H = v0;
                 mutate.setColorFilter(new PorterDuffColorFilter(v0, PorterDuff.Mode.MULTIPLY));
             }
@@ -520,7 +520,7 @@ public class Switch extends View implements ptb {
         invalidate();
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         this.L = (byte) 0;
     }
@@ -538,10 +538,10 @@ public class Switch extends View implements ptb {
         return i;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 
-    public void setOnCheckedChangeListener(jmb jmbVar) {
+    public void setOnCheckedChangeListener(imb imbVar) {
     }
 }

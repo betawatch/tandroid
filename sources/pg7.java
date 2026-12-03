@@ -1,190 +1,373 @@
 // default package
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class pg7 {
-    public boolean b;
-    public int c;
-    public boolean d;
-    public int e;
-    public int f;
-    public int a = 0;
-    public final int[] g = new int[6];
-    public final int[] h = new int[6];
+    public final boolean a;
+    public final int b;
+    public final ArrayList c = new ArrayList();
+    public final zl6 d = new zl6();
 
-    public static pg7 a(TLRPC.EmojiStatus emojiStatus) {
-        if (!(emojiStatus instanceof TLRPC.TL_emojiStatusCollectible)) {
-            return null;
-        }
-        TLRPC.TL_emojiStatusCollectible tL_emojiStatusCollectible = (TLRPC.TL_emojiStatusCollectible) emojiStatus;
-        pg7 pg7Var = new pg7();
-        pg7Var.c = -1;
-        pg7Var.d = true;
-        int i = tL_emojiStatusCollectible.edge_color | (-16777216);
-        int[] iArr = pg7Var.g;
-        iArr[0] = i;
-        int i2 = tL_emojiStatusCollectible.center_color | (-16777216);
-        iArr[1] = i2;
-        iArr[2] = i;
-        iArr[3] = i2;
-        int i3 = tL_emojiStatusCollectible.text_color | (-16777216);
-        iArr[4] = i3;
-        iArr[5] = i3;
-        System.arraycopy(iArr, 0, pg7Var.h, 0, 6);
-        pg7Var.a = tL_emojiStatusCollectible.pattern_color | (-16777216);
-        return pg7Var;
+    /* JADX WARN: Multi-variable type inference failed */
+    public pg7(int i, int i2) {
+        this.a = i;
+        this.b = i2;
     }
 
-    public static pg7 b(TLRPC.TL_help_peerColorOption tL_help_peerColorOption) {
-        if (tL_help_peerColorOption == null) {
-            return null;
-        }
-        pg7 pg7Var = new pg7();
-        pg7Var.c = tL_help_peerColorOption.color_id;
-        pg7Var.d = tL_help_peerColorOption.hidden;
-        int i = tL_help_peerColorOption.flags;
-        if ((i & 8) != 0) {
-            pg7Var.e = tL_help_peerColorOption.channel_min_level;
-        }
-        if ((i & 16) != 0) {
-            pg7Var.f = tL_help_peerColorOption.group_min_level;
-        }
-        System.arraycopy(p(tL_help_peerColorOption.colors), 0, pg7Var.g, 0, 6);
-        System.arraycopy(p(tL_help_peerColorOption.dark_colors), 0, pg7Var.h, 0, 6);
-        return pg7Var;
-    }
-
-    public static int[] p(TLRPC.help_PeerColorSet help_peercolorset) {
-        ArrayList<Integer> arrayList;
-        int[] iArr = new int[6];
-        iArr[0] = 0;
-        iArr[1] = 0;
-        iArr[2] = 0;
-        iArr[3] = 0;
-        iArr[4] = 0;
-        iArr[5] = 0;
-        if (help_peercolorset instanceof TLRPC.TL_help_peerColorSet) {
-            arrayList = ((TLRPC.TL_help_peerColorSet) help_peercolorset).colors;
-        } else if (help_peercolorset instanceof TLRPC.TL_help_peerColorProfileSet) {
-            TLRPC.TL_help_peerColorProfileSet tL_help_peerColorProfileSet = (TLRPC.TL_help_peerColorProfileSet) help_peercolorset;
-            ArrayList<Integer> arrayList2 = tL_help_peerColorProfileSet.palette_colors;
-            ArrayList<Integer> arrayList3 = tL_help_peerColorProfileSet.bg_colors;
-            ArrayList<Integer> arrayList4 = tL_help_peerColorProfileSet.story_colors;
-            ArrayList<Integer> arrayList5 = new ArrayList<>();
-            if (arrayList2 != null) {
-                for (int i = 0; i < Math.min(2, arrayList2.size()); i++) {
-                    arrayList5.add(arrayList2.get(i));
-                }
-            }
-            if (arrayList3 != null) {
-                for (int i2 = 0; i2 < Math.min(2, arrayList3.size()); i2++) {
-                    arrayList5.add(arrayList3.get(i2));
-                }
-            }
-            if (arrayList4 != null) {
-                for (int i3 = 0; i3 < Math.min(2, arrayList4.size()); i3++) {
-                    arrayList5.add(arrayList4.get(i3));
-                }
-            }
-            arrayList = arrayList5;
-        } else {
-            arrayList = null;
-        }
-        if (arrayList != null) {
-            if (arrayList.size() > 0) {
-                Arrays.fill(iArr, arrayList.get(0).intValue() | (-16777216));
-            }
-            for (int i4 = 0; i4 < Math.min(6, arrayList.size()); i4++) {
-                iArr[i4] = arrayList.get(i4).intValue() | (-16777216);
-            }
-        }
-        return iArr;
-    }
-
-    public final int c(boolean z) {
-        return o(z) ? j(z) : h(z);
-    }
-
-    public final int d(boolean z) {
-        if (o(z)) {
-            return (z ? this.h : this.g)[3];
-        }
-        return h(z);
-    }
-
-    public final int e(int i, stb stbVar) {
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:41:0x015e  */
+    /* JADX WARN: Removed duplicated region for block: B:52:0x017c A[SYNTHETIC] */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public static pg7 b(int i, String str) {
         int i2;
-        if (i < 0 || i > 5) {
-            return 0;
+        int i3;
+        int i4;
+        og7 og7Var;
+        int i5;
+        int i6;
+        int i7;
+        int i8;
+        og7 og7Var2;
+        int[] iArr;
+        int indexOf;
+        int i9;
+        int indexOf2;
+        String str2 = str;
+        og7 og7Var3 = null;
+        if (str2 == null) {
+            return null;
         }
-        if (!this.b || (i2 = this.c) < 0 || i2 >= 7) {
-            return (stbVar != null ? stbVar.b() : xtb.I.o() ? this.h : this.g)[i];
+        int i10 = 0;
+        int i11 = 1;
+        if (!str2.startsWith("@") || (indexOf2 = str2.indexOf("^")) < 0) {
+            i2 = 0;
+        } else {
+            i2 = Utilities.z(str2.substring(1, indexOf2)).intValue();
+            str2 = str2.substring(indexOf2 + 1);
         }
-        return xtb.v0(xtb.r8[i2], stbVar);
+        pg7 pg7Var = new pg7(i, i2);
+        String[] split = str2.split(";");
+        int i12 = 0;
+        while (i12 < split.length) {
+            String str3 = split[i12];
+            if (str3 == null || str3.isEmpty() || str3.charAt(i10) != '#') {
+                i3 = i10;
+                i4 = i11;
+            } else {
+                boolean z = (str3.length() <= i11 || str3.charAt(i11) != 'H') ? i10 : i11;
+                int i13 = z != 0 ? 2 : i11;
+                if (str3.length() <= i13 || str3.charAt(i13) != '[' || (indexOf = str3.indexOf(93)) <= i13) {
+                    i6 = i10;
+                    i7 = i6;
+                } else {
+                    String substring = str3.substring(i13 + 1, indexOf);
+                    if (substring.contains(",")) {
+                        String[] split2 = substring.split(",");
+                        i7 = Utilities.z(split2[i10]).intValue();
+                        i9 = Utilities.z(split2[i11]).intValue();
+                    } else {
+                        i7 = Utilities.z(substring).intValue();
+                        i9 = i10;
+                    }
+                    int i14 = indexOf + 1;
+                    i6 = i9;
+                    i13 = i14;
+                }
+                int indexOf3 = str3.indexOf(ds7.G1);
+                if (indexOf3 < 0) {
+                    og7Var = og7Var3;
+                    i3 = i10;
+                    i5 = i11;
+                } else {
+                    try {
+                        og7Var2 = new og7();
+                        i3 = i10;
+                    } catch (Exception e) {
+                        e = e;
+                        i3 = i10;
+                    }
+                    try {
+                        iArr = og7Var2.h;
+                        i8 = i11;
+                    } catch (Exception e2) {
+                        e = e2;
+                        i8 = i11;
+                        boolean z2 = i8;
+                        ue4.g(e, z2);
+                        i4 = z2;
+                        og7Var = null;
+                        i5 = i4;
+                        if (og7Var != null) {
+                        }
+                        i12++;
+                        i11 = i5;
+                        i10 = i3;
+                        og7Var3 = null;
+                    }
+                    try {
+                        int[] iArr2 = og7Var2.g;
+                        og7Var2.c = Utilities.z(str3.substring(i13, indexOf3)).intValue();
+                        og7Var2.d = z;
+                        og7Var2.e = i7;
+                        og7Var2.f = i6;
+                        String[] split3 = str3.substring(indexOf3 + 1, str3.length() - 1).split("@");
+                        String[] split4 = split3[i3].split(",");
+                        int i15 = i3;
+                        while (i15 < 6) {
+                            int i16 = i15 + 1;
+                            iArr2[i15] = split4.length >= i16 ? Utilities.z(split4[i15]).intValue() : iArr2[i3];
+                            i15 = i16;
+                        }
+                        if (split3.length >= 2) {
+                            String[] split5 = split3[i8].split(",");
+                            int i17 = i3;
+                            while (i17 < 6) {
+                                int i18 = i17 + 1;
+                                iArr[i17] = split5.length >= i18 ? Utilities.z(split5[i17]).intValue() : iArr[i3];
+                                i17 = i18;
+                            }
+                        } else {
+                            for (int i19 = i3; i19 < 6; i19++) {
+                                iArr[i19] = iArr2[i19];
+                            }
+                        }
+                        og7Var = og7Var2;
+                        i5 = i8;
+                    } catch (Exception e3) {
+                        e = e3;
+                        boolean z22 = i8;
+                        ue4.g(e, z22);
+                        i4 = z22;
+                        og7Var = null;
+                        i5 = i4;
+                        if (og7Var != null) {
+                        }
+                        i12++;
+                        i11 = i5;
+                        i10 = i3;
+                        og7Var3 = null;
+                    }
+                }
+                if (og7Var != null) {
+                    og7Var.b = (og7Var.c >= 7 || i != 0) ? i3 : i5;
+                    if (!og7Var.d) {
+                        pg7Var.c.add(og7Var);
+                    }
+                    pg7Var.d.k(og7Var.c, og7Var);
+                }
+                i12++;
+                i11 = i5;
+                i10 = i3;
+                og7Var3 = null;
+            }
+            og7Var = null;
+            i5 = i4;
+            if (og7Var != null) {
+            }
+            i12++;
+            i11 = i5;
+            i10 = i3;
+            og7Var3 = null;
+        }
+        return pg7Var;
+    }
+
+    public static pg7 c(int i, TLRPC.TL_help_peerColors tL_help_peerColors) {
+        try {
+            pg7 pg7Var = new pg7(i, tL_help_peerColors.hash);
+            for (int i2 = 0; i2 < tL_help_peerColors.colors.size(); i2++) {
+                og7 b = og7.b(tL_help_peerColors.colors.get(i2));
+                if (b != null) {
+                    b.b = b.c < 7 && i == 0;
+                    if (!b.d) {
+                        pg7Var.c.add(b);
+                    }
+                    pg7Var.d.k(b.c, b);
+                }
+            }
+            return pg7Var;
+        } catch (Exception e) {
+            ue4.g(e, true);
+            return null;
+        }
+    }
+
+    public final int a(int i, boolean z) {
+        int i2 = 0;
+        int i3 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                return i3;
+            }
+            og7 og7Var = (og7) arrayList.get(i2);
+            if (!og7Var.d && i >= og7Var.l(z)) {
+                i3++;
+            }
+            i2++;
+        }
+    }
+
+    public final og7 d(int i) {
+        return (og7) this.d.f(i);
+    }
+
+    public final int e(boolean z) {
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i >= arrayList.size()) {
+                return i2;
+            }
+            og7 og7Var = (og7) arrayList.get(i);
+            if (!og7Var.d) {
+                i2 = Math.max(i2, og7Var.l(z));
+            }
+            i++;
+        }
     }
 
     public final int f() {
-        return (xtb.I.o() ? this.h : this.g)[0];
-    }
-
-    public final int g() {
-        return (xtb.I.o() ? this.h : this.g)[1];
-    }
-
-    public final int h(boolean z) {
-        return (z ? this.h : this.g)[1];
-    }
-
-    public final int i() {
-        return (xtb.I.o() ? this.h : this.g)[2];
-    }
-
-    public final int j(boolean z) {
-        return (z ? this.h : this.g)[2];
-    }
-
-    public final int k() {
-        return (xtb.I.o() ? this.h : this.g)[4];
-    }
-
-    public final int l(boolean z) {
-        return z ? this.f : this.e;
-    }
-
-    public final int m(boolean z) {
-        if (o(z)) {
-            return (z ? this.h : this.g)[4];
-        }
-        return j(z);
-    }
-
-    public final int n(boolean z) {
-        boolean o = o(z);
-        int[] iArr = this.g;
-        int[] iArr2 = this.h;
-        if (o) {
-            if (z) {
-                iArr = iArr2;
+        int i = 0;
+        int e = e(false);
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i >= arrayList.size()) {
+                return e;
             }
-            return iArr[5];
+            og7 og7Var = (og7) arrayList.get(i);
+            if (!og7Var.d) {
+                e = Math.min(e, og7Var.e);
+            }
+            i++;
         }
-        if (z) {
-            iArr = iArr2;
-        }
-        return iArr[3];
     }
 
-    public final boolean o(boolean z) {
-        int[] iArr = this.g;
-        int[] iArr2 = this.h;
-        int i = (z ? iArr2 : iArr)[5];
-        if (z) {
-            iArr = iArr2;
+    public final boolean g() {
+        ArrayList arrayList;
+        boolean z = true;
+        int i = 0;
+        boolean z2 = false;
+        while (true) {
+            arrayList = this.c;
+            if (i >= arrayList.size()) {
+                break;
+            }
+            if (((og7) arrayList.get(i)).e > 0) {
+                z = false;
+            }
+            if (((og7) arrayList.get(i)).c < 7) {
+                z2 = true;
+            }
+            i++;
         }
-        return i != iArr[0];
+        boolean z3 = this.a;
+        if (z3 && !z) {
+            int size = arrayList.size();
+            int i2 = 0;
+            while (true) {
+                if (i2 >= size) {
+                    z = true;
+                    break;
+                }
+                Object obj = arrayList.get(i2);
+                i2++;
+                if (((og7) obj).f > 0) {
+                    z = false;
+                    break;
+                }
+            }
+        }
+        return z || !(z3 || z2);
+    }
+
+    public final String toString() {
+        StringBuilder sb = new StringBuilder();
+        int i = this.b;
+        if (i != 0) {
+            sb.append("@");
+            sb.append(i);
+            sb.append("^");
+        }
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.c;
+            if (i2 >= arrayList.size()) {
+                return sb.toString();
+            }
+            og7 og7Var = (og7) arrayList.get(i2);
+            if (i2 > 0) {
+                sb.append(";");
+            }
+            int[] iArr = og7Var.h;
+            int[] iArr2 = og7Var.g;
+            sb.append("#");
+            if (og7Var.d) {
+                sb.append("H");
+            }
+            if (og7Var.e != 0 || og7Var.f != 0) {
+                sb.append("[");
+                sb.append(og7Var.e);
+                sb.append(",");
+                sb.append(og7Var.f);
+                sb.append("]");
+            }
+            sb.append(og7Var.c);
+            sb.append("{");
+            sb.append(iArr2[0]);
+            if (iArr2[1] != iArr2[0]) {
+                sb.append(",");
+                sb.append(iArr2[1]);
+                int i3 = iArr2[2];
+                int i4 = iArr2[0];
+                if (i3 != i4 || iArr2[3] != i4) {
+                    sb.append(",");
+                    sb.append(iArr2[2]);
+                    sb.append(",");
+                    sb.append(iArr2[3]);
+                    int i5 = iArr2[4];
+                    int i6 = iArr2[0];
+                    if (i5 != i6 || iArr2[5] != i6) {
+                        sb.append(",");
+                        sb.append(iArr2[4]);
+                        sb.append(",");
+                        sb.append(iArr2[5]);
+                    }
+                }
+            }
+            if (iArr[0] != iArr2[0] || iArr[1] != iArr2[1] || iArr[2] != iArr2[2]) {
+                sb.append("@");
+                sb.append(iArr[0]);
+                if (iArr[1] != iArr[0]) {
+                    sb.append(",");
+                    sb.append(iArr[1]);
+                    int i7 = iArr[2];
+                    int i8 = iArr[0];
+                    if (i7 != i8 || iArr[3] != i8) {
+                        sb.append(",");
+                        sb.append(iArr[2]);
+                        sb.append(",");
+                        sb.append(iArr[3]);
+                        int i9 = iArr[4];
+                        int i10 = iArr[0];
+                        if (i9 != i10 || iArr[5] != i10) {
+                            sb.append(",");
+                            sb.append(iArr[4]);
+                            sb.append(",");
+                            sb.append(iArr[5]);
+                        }
+                    }
+                }
+            }
+            sb.append("}");
+            i2++;
+        }
     }
 }

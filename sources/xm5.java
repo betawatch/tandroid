@@ -1,34 +1,21 @@
 // default package
 
-import java.io.InputStream;
+import java.nio.charset.Charset;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class xm5 extends e10 {
-    public static String b(int i, int i2, byte[] bArr) {
-        try {
-            String str = new String(bArr, i, i2, "ISO-8859-1");
-            int indexOf = str.indexOf(0);
-            return indexOf < 0 ? str : str.substring(0, indexOf);
-        } catch (Exception unused) {
-            return "";
-        }
-    }
+public enum xm5 {
+    c(Charset.forName("ISO-8859-1"), 1),
+    d(Charset.forName("UTF-16"), 2),
+    e(Charset.forName("UTF-16BE"), 2),
+    f(Charset.forName("UTF-8"), 1);
 
-    public static boolean c(InputStream inputStream) {
-        boolean z;
-        inputStream.mark(3);
-        try {
-            if (inputStream.read() == 84 && inputStream.read() == 65) {
-                if (inputStream.read() == 71) {
-                    z = true;
-                    return z;
-                }
-            }
-            z = false;
-            return z;
-        } finally {
-            inputStream.reset();
-        }
+    public final Charset a;
+    public final byte b;
+
+    /* JADX WARN: Multi-variable type inference failed */
+    xm5(Charset charset, int i) {
+        this.a = charset;
+        this.b = i;
     }
 }

@@ -5,7 +5,7 @@ import android.content.DialogInterface;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class k23 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a = 0;
@@ -16,11 +16,11 @@ public final /* synthetic */ class k23 implements DialogInterface.OnDismissListe
     public final /* synthetic */ Object f;
     public final /* synthetic */ Object h;
 
-    public /* synthetic */ k23(boolean[] zArr, et6 et6Var, boolean[] zArr2, qic qicVar, int[] iArr, int i) {
+    public /* synthetic */ k23(boolean[] zArr, dt6 dt6Var, boolean[] zArr2, pic picVar, int[] iArr, int i) {
         this.b = zArr;
-        this.e = et6Var;
+        this.e = dt6Var;
         this.c = zArr2;
-        this.f = qicVar;
+        this.f = picVar;
         this.h = iArr;
         this.d = i;
     }
@@ -36,13 +36,13 @@ public final /* synthetic */ class k23 implements DialogInterface.OnDismissListe
         boolean[] zArr2 = this.b;
         switch (b) {
             case 0:
-                qic qicVar = (qic) obj2;
+                pic picVar = (pic) obj2;
                 int[] iArr = (int[]) obj;
                 zArr2[0] = true;
-                ((et6) obj3).run();
+                ((dt6) obj3).run();
                 if (!zArr[0]) {
                     zArr[0] = true;
-                    qicVar.a(null);
+                    picVar.a(null);
                 }
                 if (iArr[0] >= 0) {
                     ConnectionsManager.getInstance(i).cancelRequest(iArr[0], true);
@@ -56,7 +56,7 @@ public final /* synthetic */ class k23 implements DialogInterface.OnDismissListe
                 wu0 wu0Var = (wu0) obj;
                 if (!zArr2[0] && !zArr[0]) {
                     zArr[0] = true;
-                    bia.e(context, i, user.id);
+                    aia.e(context, i, user.id);
                     wu0Var.a(Boolean.TRUE, "cancelled");
                     break;
                 }

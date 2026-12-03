@@ -5,7 +5,7 @@ import android.content.IntentSender;
 import android.os.Bundle;
 import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class ProxyBillingActivityV2 extends fs2 {
     public v9 K;
@@ -18,9 +18,9 @@ public class ProxyBillingActivityV2 extends fs2 {
     @Override // fs2, es2, android.app.Activity
     public final void onCreate(Bundle bundle) {
         super.onCreate(bundle);
-        this.K = s(new xed(this, (byte) 4), new t9((byte) 2));
-        this.L = s(new hxd(this), new t9((byte) 2));
-        this.M = s(new yc9(this, (byte) 26), new t9((byte) 2));
+        this.K = s(new wed(this, (byte) 4), new t9((byte) 2));
+        this.L = s(new gxd(this), new t9((byte) 2));
+        this.M = s(new xc9(this, (byte) 26), new t9((byte) 2));
         if (bundle != null) {
             if (bundle.containsKey("alternative_billing_only_dialog_result_receiver")) {
                 this.N = (ResultReceiver) bundle.getParcelable("alternative_billing_only_dialog_result_receiver");
@@ -34,7 +34,7 @@ public class ProxyBillingActivityV2 extends fs2 {
             }
             return;
         }
-        hsd.g("ProxyBillingActivityV2", "Launching Play Store billing dialog");
+        gsd.g("ProxyBillingActivityV2", "Launching Play Store billing dialog");
         if (getIntent().hasExtra("ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT")) {
             PendingIntent pendingIntent = (PendingIntent) getIntent().getParcelableExtra("ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT");
             this.N = (ResultReceiver) getIntent().getParcelableExtra("alternative_billing_only_dialog_result_receiver");
@@ -42,7 +42,7 @@ public class ProxyBillingActivityV2 extends fs2 {
             pendingIntent.getClass();
             IntentSender intentSender = pendingIntent.getIntentSender();
             intentSender.getClass();
-            v9Var.a(new hv5(intentSender, null, 0, 0));
+            v9Var.a(new gv5(intentSender, null, 0, 0));
             return;
         }
         if (getIntent().hasExtra("external_payment_dialog_pending_intent")) {
@@ -52,7 +52,7 @@ public class ProxyBillingActivityV2 extends fs2 {
             pendingIntent2.getClass();
             IntentSender intentSender2 = pendingIntent2.getIntentSender();
             intentSender2.getClass();
-            v9Var2.a(new hv5(intentSender2, null, 0, 0));
+            v9Var2.a(new gv5(intentSender2, null, 0, 0));
             return;
         }
         if (getIntent().hasExtra("external_offer_flow_pending_intent")) {
@@ -62,7 +62,7 @@ public class ProxyBillingActivityV2 extends fs2 {
             pendingIntent3.getClass();
             IntentSender intentSender3 = pendingIntent3.getIntentSender();
             intentSender3.getClass();
-            v9Var3.a(new hv5(intentSender3, null, 0, 0));
+            v9Var3.a(new gv5(intentSender3, null, 0, 0));
         }
     }
 

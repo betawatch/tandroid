@@ -1,16 +1,17 @@
 // default package
 
-import sun.misc.Unsafe;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class pcf {
-    public static /* synthetic */ boolean a(Unsafe unsafe, kvd kvdVar, long j, Object obj, Object obj2) {
-        while (!unsafe.compareAndSwapObject(kvdVar, j, obj, obj2)) {
-            if (unsafe.getObject(kvdVar, j) != obj && unsafe.getObject(kvdVar, j) != obj) {
-                return false;
-            }
+    public static int a(vtd vtdVar) {
+        Iterator it = vtdVar.iterator();
+        int i = 0;
+        while (it.hasNext()) {
+            Object next = it.next();
+            i += next != null ? next.hashCode() : 0;
         }
-        return true;
+        return i;
     }
 }

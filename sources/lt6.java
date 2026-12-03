@@ -1,39 +1,139 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.util.ArrayList;
+import org.telegram.tgnet.RequestDelegate;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.tgnet.Vector;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class lt6 implements Runnable {
+public final /* synthetic */ class lt6 implements RequestDelegate {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ hw6 b;
+    public final /* synthetic */ Object b;
     public final /* synthetic */ long c;
     public final /* synthetic */ long d;
-    public final /* synthetic */ int[] e;
+    public final /* synthetic */ Object e;
 
-    public /* synthetic */ lt6(hw6 hw6Var, long j, long j2, int[] iArr, byte b) {
-        this.a = b;
-        this.b = hw6Var;
+    public /* synthetic */ lt6(gw6 gw6Var, long j, long j2, TLRPC.TL_channels_getMessages tL_channels_getMessages) {
+        this.a = (byte) 1;
+        this.b = gw6Var;
         this.c = j;
         this.d = j2;
-        this.e = iArr;
+        this.e = tL_channels_getMessages;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // org.telegram.tgnet.RequestDelegate
+    public final void run(TLObject tLObject, TLRPC.TL_error tL_error) {
+        long j;
+        long j2;
+        int i;
+        int i2;
         byte b = this.a;
-        int[] iArr = this.e;
-        long j = this.d;
-        long j2 = this.c;
-        hw6 hw6Var = this.b;
+        Object obj = this.e;
+        Object obj2 = this.b;
         switch (b) {
             case 0:
-                hw6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
+                gw6 gw6Var = (gw6) obj2;
+                int[] iArr = (int[]) obj;
+                gw6Var.getClass();
+                for (int i3 = 0; i3 < 9; i3++) {
+                    if (iArr[i3] < 0) {
+                        iArr[i3] = 0;
+                    }
+                }
+                boolean z = tLObject instanceof Vector;
+                long j3 = this.c;
+                long j4 = this.d;
+                if (z) {
+                    Vector vector = (Vector) tLObject;
+                    int size = vector.objects.size();
+                    int i4 = 0;
+                    while (i4 < size) {
+                        TLRPC.TL_messages_searchCounter tL_messages_searchCounter = (TLRPC.TL_messages_searchCounter) vector.objects.get(i4);
+                        TLRPC.MessagesFilter messagesFilter = tL_messages_searchCounter.filter;
+                        if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotoVideo) {
+                            i2 = 0;
+                        } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterDocument) {
+                            i2 = 1;
+                        } else {
+                            if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterRoundVoice) {
+                                i = 2;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterUrl) {
+                                i = 3;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterMusic) {
+                                i = 4;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterGif) {
+                                i = 5;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPhotos) {
+                                i = 6;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterVideo) {
+                                i = 7;
+                            } else if (messagesFilter instanceof TLRPC.TL_inputMessagesFilterPoll) {
+                                i = 8;
+                            } else {
+                                j = j3;
+                                j2 = j4;
+                                i4++;
+                                j3 = j;
+                                j4 = j2;
+                            }
+                            i2 = i;
+                        }
+                        int i5 = tL_messages_searchCounter.count;
+                        iArr[i2] = i5;
+                        long j5 = j3;
+                        long j6 = j4;
+                        gw6Var.L1(i2, i5, j5, j6);
+                        j = j5;
+                        j2 = j6;
+                        i4++;
+                        j3 = j;
+                        j4 = j2;
+                    }
+                }
+                ol.d3(new kt6(gw6Var, j3, j4, iArr, (byte) 2));
                 break;
             case 1:
-                hw6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
+                gw6 gw6Var2 = (gw6) obj2;
+                TLRPC.TL_channels_getMessages tL_channels_getMessages = (TLRPC.TL_channels_getMessages) obj;
+                long j7 = this.d;
+                if (tL_error == null) {
+                    TLRPC.messages_Messages messages_messages = (TLRPC.messages_Messages) tLObject;
+                    gw6.O1(messages_messages.messages);
+                    if (!messages_messages.messages.isEmpty()) {
+                        gw6Var2.getMessagesController().M0(Long.valueOf(this.c));
+                        br5.T(messages_messages.messages);
+                        gw6Var2.m(messages_messages.messages, messages_messages.users, messages_messages.chats, false, false);
+                        gw6Var2.getMessagesStorage().n1(messages_messages.users, messages_messages.chats, true, true);
+                        ArrayList<TLRPC.Message> arrayList = messages_messages.messages;
+                        if (!arrayList.isEmpty()) {
+                            gw6Var2.getMessagesStorage().a.c(new yt6((Object) gw6Var2, (Object) arrayList, j7, (byte) 1));
+                            break;
+                        }
+                    }
+                }
+                gw6Var2.getMessagesStorage().e2(j7, tL_channels_getMessages.id, false, -1, 0, false, null);
+                break;
+            case 2:
+                p0b p0bVar = (p0b) obj2;
+                pic picVar = (pic) obj;
+                if (tLObject instanceof TLRPC.Updates) {
+                    yg7.s1(p0bVar.a).X3((TLRPC.Updates) tLObject, false);
+                }
+                ol.d3(new z65(p0bVar, picVar, tL_error, tLObject, this.c, this.d));
                 break;
             default:
-                hw6Var.getNotificationCenter().k(35, Long.valueOf(j2), Long.valueOf(j), iArr);
+                ol.d3(new py4(obj2, tLObject, (TLObject) obj, this.c, this.d, (byte) 1));
                 break;
         }
+    }
+
+    public /* synthetic */ lt6(Object obj, Object obj2, long j, long j2, byte b) {
+        this.a = b;
+        this.b = obj;
+        this.e = obj2;
+        this.c = j;
+        this.d = j2;
     }
 }

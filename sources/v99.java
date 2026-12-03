@@ -1,80 +1,183 @@
 // default package
 
 import android.content.Context;
-import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.view.View;
 import android.widget.FrameLayout;
-import android.widget.TextView;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class v99 extends FrameLayout {
-    public final bm a;
-    public final /* synthetic */ w99 b;
+public final class v99 extends e implements zr7 {
+    public lc9 a;
+    public r99 b;
+    public boolean c;
+    public int d;
+    public int e;
+    public int f;
+    public gea h;
+    public t99 n;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public v99(w99 w99Var, Context context) {
-        super(context);
-        this.b = w99Var;
-        TextView textView = new TextView(context);
-        textView.setTextSize(1, 16.0f);
-        vub.X(textView, xtb.G6, w99Var.getResourceProvider());
-        textView.setText(pf6.M0(2131751307, null));
-        addView(textView, tye.d(-1, -2.0f, 23, 20.0f, 0.0f, 48.0f, 0.0f));
-        this.a = new bm(ol.M(24.0f), this);
+    public v99() {
+        super(null);
+        this.d = -1;
     }
 
-    public final void a(boolean z) {
-        int i;
-        int i2;
-        w99 w99Var = this.b;
-        i = ((e) w99Var).currentAccount;
-        String S = hw6.d0(i).S();
-        bm bmVar = this.a;
-        if (S != null && S.startsWith("animated_")) {
-            try {
-                bmVar.j(Long.parseLong(S.substring(9)), z);
-                return;
-            } catch (Exception unused) {
+    @Override // org.telegram.ui.ActionBar.e
+    public final View createView(Context context) {
+        setHasOwnBackground(true);
+        this.simpleActionBar.setTitle(of6.M0(2131746101, null));
+        this.simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
+        this.simpleActionBar.setActionBarMenuOnItemClick(new at8(this, (byte) 7));
+        FrameLayout frameLayout = new FrameLayout(context);
+        lc9 lc9Var = new lc9(context, null);
+        this.a = lc9Var;
+        lc9Var.y1();
+        this.a.setSectionsDrawBackground(true);
+        ((yd3) this.a.getItemAnimator()).m = false;
+        this.a.setLayoutManager(new u86());
+        lc9 lc9Var2 = this.a;
+        r99 r99Var = new r99(this, context);
+        this.b = r99Var;
+        lc9Var2.setAdapter(r99Var);
+        this.a.setOnItemClickListener(new c99(this, (byte) 1));
+        frameLayout.addView(this.a, sye.c(-1.0f, -1));
+        this.fragmentView = frameLayout;
+        this.b.f();
+        h0();
+        return frameLayout;
+    }
+
+    @Override // zr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i2 == this.currentAccount) {
+            if (i == ds7.Y4) {
+                this.b.f();
+            } else if (i == ds7.i5) {
+                h0();
+                this.b.f();
             }
         }
-        i2 = ((e) w99Var).currentAccount;
-        TLRPC.TL_availableReaction tL_availableReaction = (TLRPC.TL_availableReaction) hw6.d0(i2).r.get(S);
-        if (tL_availableReaction != null) {
-            bmVar.i(tL_availableReaction.static_icon, z);
+    }
+
+    public final void g0(View view) {
+        int i;
+        int i2;
+        if (view instanceof ub0) {
+            ub0 ub0Var = (ub0) view;
+            if (ub0Var.n && !getUserConfig().p()) {
+                showDialog(new cq8((e) this, 4, true));
+                return;
+            } else {
+                gw6.d0(this.currentAccount).d2(ub0Var.f.reaction);
+                this.a.getAdapter().m(0, this.a.getAdapter().b());
+                return;
+            }
+        }
+        if (view instanceof u99) {
+            u99 u99Var = (u99) view;
+            if (this.n == null) {
+                n6a[] n6aVarArr = new n6a[1];
+                bm bmVar = u99Var.a;
+                if (bmVar != null) {
+                    bmVar.f();
+                    u99Var.b();
+                    Rect rect = ol.Q;
+                    rect.set(bmVar.getBounds());
+                    i2 = (-(u99Var.getHeight() - rect.centerY())) - ol.M(16.0f);
+                    float M = ol.M(324.0f);
+                    i = rect.centerX() - ((ol.q.x - ol.M(12.0f)) - ((int) Math.min(M, r4.x * 0.95f)));
+                } else {
+                    i = 0;
+                    i2 = 0;
+                }
+                s99 s99Var = new s99(this, this, getParentActivity(), Integer.valueOf(i), u99Var, n6aVarArr);
+                String S = getMediaDataController().S();
+                if (S != null && S.startsWith("animated_")) {
+                    try {
+                        s99Var.setSelected(Long.valueOf(Long.parseLong(S.substring(9))));
+                    } catch (Exception unused) {
+                    }
+                }
+                ArrayList arrayList = getMediaDataController().h;
+                ArrayList arrayList2 = new ArrayList(20);
+                for (int i3 = 0; i3 < arrayList.size(); i3++) {
+                    ea9 ea9Var = new ea9();
+                    ea9Var.f = ((TLRPC.TL_availableReaction) arrayList.get(i3)).reaction;
+                    arrayList2.add(ea9Var);
+                }
+                s99Var.setRecentReactions(arrayList2);
+                s99Var.setSaveState(3);
+                s99Var.y(bmVar, u99Var);
+                t99 t99Var = new t99(this, s99Var);
+                this.n = t99Var;
+                n6aVarArr[0] = t99Var;
+                t99Var.showAsDropDown(u99Var, 0, i2, 53);
+                n6aVarArr[0].a();
+            }
         }
     }
 
-    public final void b() {
-        int width = getWidth();
-        bm bmVar = this.a;
-        bmVar.setBounds((width - bmVar.s) - ol.M(21.0f), (getHeight() - bmVar.s) / 2, getWidth() - ol.M(21.0f), (getHeight() + bmVar.s) / 2);
+    @Override // org.telegram.ui.ActionBar.e
+    public final lc9 getListViewForSimpleGlass() {
+        return this.a;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        super.dispatchDraw(canvas);
-        b();
-        this.a.draw(canvas);
+    @Override // org.telegram.ui.ActionBar.e
+    public final ArrayList getThemeDescriptions() {
+        return u5f.a(new r10(this, (byte) 16), wtb.d6, wtb.G6, wtb.z6, wtb.i6, wtb.a7, wtb.B6, wtb.p7, wtb.f6, wtb.g6, wtb.O6, wtb.P6, wtb.Q6, wtb.R6);
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onAttachedToWindow() {
-        super.onAttachedToWindow();
-        this.a.a();
+    public final void h0() {
+        this.f = 2;
+        this.c = true;
+        if (!xgc.h(this.currentAccount).p()) {
+            this.e = -1;
+            this.d = this.f;
+        } else {
+            this.d = -1;
+            int i = this.f;
+            this.f = i + 1;
+            this.e = i;
+        }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onDetachedFromWindow() {
-        super.onDetachedFromWindow();
-        this.a.b();
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean isSupportEdgeToEdge() {
+        return true;
     }
 
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(50.0f), TLObject.FLAG_30));
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean onFragmentCreate() {
+        gea geaVar = this.h;
+        if (geaVar != null) {
+            geaVar.a();
+            this.h = null;
+        }
+        ds7 notificationCenter = getNotificationCenter();
+        notificationCenter.getClass();
+        gea geaVar2 = new gea(notificationCenter, this);
+        geaVar2.b(ds7.Y4);
+        geaVar2.b(ds7.i5);
+        this.h = geaVar2;
+        return super.onFragmentCreate();
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final void onFragmentDestroy() {
+        super.onFragmentDestroy();
+        gea geaVar = this.h;
+        if (geaVar != null) {
+            geaVar.a();
+            this.h = null;
+        }
+    }
+
+    @Override // org.telegram.ui.ActionBar.e
+    public final boolean useSimpleActionBar() {
+        return true;
     }
 }

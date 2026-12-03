@@ -13,21 +13,21 @@ import android.view.MotionEvent;
 import android.view.ViewGroup;
 import org.telegram.ui.Components.EditTextBoldCursor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class em2 extends EditTextBoldCursor {
-    public static final rra e2;
-    public static final rra f2;
-    public static final rra g2;
-    public static final rra h2;
+    public static final qra e2;
+    public static final qra f2;
+    public static final qra g2;
+    public static final qra h2;
     public float N1;
     public float O1;
     public float P1;
     public float Q1;
-    public nva R1;
-    public nva S1;
-    public nva T1;
-    public nva U1;
+    public mva R1;
+    public mva S1;
+    public mva T1;
+    public mva U1;
     public boolean V1;
     public float W1;
     public float X1;
@@ -39,30 +39,30 @@ public abstract class em2 extends EditTextBoldCursor {
     public boolean d2;
 
     static {
-        rra rraVar = new rra(new k32((byte) 17), new k32((byte) 18));
-        rraVar.c = 100.0f;
-        e2 = rraVar;
-        rra rraVar2 = new rra(new k32((byte) 19), new k32((byte) 20));
-        rraVar2.c = 100.0f;
-        f2 = rraVar2;
-        rra rraVar3 = new rra(new k32((byte) 21), new k32((byte) 22));
-        rraVar3.c = 100.0f;
-        g2 = rraVar3;
-        rra rraVar4 = new rra(new k32((byte) 23), new k32((byte) 24));
-        rraVar4.c = 100.0f;
-        h2 = rraVar4;
+        qra qraVar = new qra(new k32((byte) 17), new k32((byte) 18));
+        qraVar.c = 100.0f;
+        e2 = qraVar;
+        qra qraVar2 = new qra(new k32((byte) 19), new k32((byte) 20));
+        qraVar2.c = 100.0f;
+        f2 = qraVar2;
+        qra qraVar3 = new qra(new k32((byte) 21), new k32((byte) 22));
+        qraVar3.c = 100.0f;
+        g2 = qraVar3;
+        qra qraVar4 = new qra(new k32((byte) 23), new k32((byte) 24));
+        qraVar4.c = 100.0f;
+        h2 = qraVar4;
     }
 
-    public static void D(nva nvaVar, float f) {
-        ova ovaVar = nvaVar.m;
-        if (ovaVar == null || f != ((float) ovaVar.i)) {
-            nvaVar.d();
-            ova ovaVar2 = new ova(f);
-            ovaVar2.b(400.0f);
-            ovaVar2.a(1.0f);
-            ovaVar2.i = f;
-            nvaVar.m = ovaVar2;
-            nvaVar.h();
+    public static void D(mva mvaVar, float f) {
+        nva nvaVar = mvaVar.m;
+        if (nvaVar == null || f != ((float) nvaVar.i)) {
+            mvaVar.d();
+            nva nvaVar2 = new nva(f);
+            nvaVar2.b(400.0f);
+            nvaVar2.a(1.0f);
+            nvaVar2.i = f;
+            mvaVar.m = nvaVar2;
+            mvaVar.h();
         }
     }
 
@@ -76,19 +76,19 @@ public abstract class em2 extends EditTextBoldCursor {
 
     public final void E(float f) {
         D(this.T1, f * 100.0f);
-        nva nvaVar = this.U1;
-        nvaVar.d();
+        mva mvaVar = this.U1;
+        mvaVar.d();
         if (f == 0.0f) {
             this.Q1 = 1.0f;
             return;
         }
-        ova j = cq1.j(1.0f, 500.0f, 0.75f);
+        nva j = cq1.j(1.0f, 500.0f, 0.75f);
         j.i = 100.0d;
-        nvaVar.m = j;
-        nvaVar.b = 100.0f;
-        nvaVar.c = true;
-        nvaVar.a = 4000.0f;
-        nvaVar.h();
+        mvaVar.m = j;
+        mvaVar.b = 100.0f;
+        mvaVar.c = true;
+        mvaVar.a = 4000.0f;
+        mvaVar.h();
     }
 
     public final void F() {

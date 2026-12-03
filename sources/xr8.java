@@ -1,40 +1,31 @@
 // default package
 
-import android.util.SparseArray;
-import java.util.HashMap;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes3.dex */
+public final /* synthetic */ class xr8 implements Runnable {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ cs8 b;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract class xr8 {
-    public static final SparseArray a = new SparseArray();
-    public static final HashMap b;
-
-    static {
-        HashMap hashMap = new HashMap();
-        b = hashMap;
-        hashMap.put(wr8.a, 0);
-        hashMap.put(wr8.b, 1);
-        hashMap.put(wr8.c, 2);
-        for (wr8 wr8Var : hashMap.keySet()) {
-            a.append(((Integer) b.get(wr8Var)).intValue(), wr8Var);
-        }
+    public /* synthetic */ xr8(cs8 cs8Var, byte b) {
+        this.a = b;
+        this.b = cs8Var;
     }
 
-    public static int a(wr8 wr8Var) {
-        Integer num = (Integer) b.get(wr8Var);
-        if (num != null) {
-            return num.intValue();
+    @Override // java.lang.Runnable
+    public final void run() {
+        byte b = this.a;
+        cs8 cs8Var = this.b;
+        switch (b) {
+            case 0:
+                tl2 tl2Var = cs8Var.h;
+                if (tl2Var != null) {
+                    tl2Var.close();
+                    break;
+                }
+                break;
+            default:
+                cs8Var.a();
+                break;
         }
-        el4.h(wr8Var, "PriorityMapping is missing known Priority value ");
-        return 0;
-    }
-
-    public static wr8 b(int i) {
-        wr8 wr8Var = (wr8) a.get(i);
-        if (wr8Var != null) {
-            return wr8Var;
-        }
-        of6.i(dn9.k(i, "Unknown Priority for value "));
-        return null;
     }
 }

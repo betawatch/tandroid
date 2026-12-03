@@ -13,17 +13,17 @@ import android.view.MotionEvent;
 import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class l73 extends zv3 implements ptb {
-    public final stb f2;
+public abstract class l73 extends zv3 implements otb {
+    public final rtb f2;
     public final nz3 g2;
     public Runnable h2;
     public int i2;
 
-    public l73(int i, stb stbVar, Context context) {
-        super(context, stbVar);
-        this.f2 = stbVar;
+    public l73(int i, rtb rtbVar, Context context) {
+        super(context, rtbVar);
+        this.f2 = rtbVar;
         this.g2 = new nz3(getContext(), new k73());
         setBackground(null);
         setIncludeFontPadding(true);
@@ -35,14 +35,14 @@ public abstract class l73 extends zv3 implements ptb {
         setTextSize(1, 22.0f);
         setGravity(80);
         setPadding(ol.M(18.0f), ol.M(4.0f), ol.M(18.0f), ol.M(12.0f));
-        vub.X(this, xtb.Le, stbVar);
-        vub.G(this, xtb.Yc, stbVar);
-        vub.C(this, xtb.lg, stbVar);
-        int i2 = xtb.Me;
-        vub.l(this, 34, i2, stbVar);
-        vub.D(this, i2, stbVar);
-        vub.l(this, 30, xtb.Ne, stbVar);
-        vub.l(this, 36, xtb.mg, stbVar);
+        uub.X(this, wtb.Le, rtbVar);
+        uub.G(this, wtb.Yc, rtbVar);
+        uub.C(this, wtb.lg, rtbVar);
+        int i2 = wtb.Me;
+        uub.l(this, 34, i2, rtbVar);
+        uub.D(this, i2, rtbVar);
+        uub.l(this, 30, wtb.Ne, rtbVar);
+        uub.l(this, 36, wtb.mg, rtbVar);
         if (Build.VERSION.SDK_INT >= 28) {
             setFallbackLineSpacing(false);
         }
@@ -58,7 +58,7 @@ public abstract class l73 extends zv3 implements ptb {
         if (((qa[]) spannableStringBuilder.getSpans(0, spannableStringBuilder.length(), qa.class)).length == 0) {
             SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder("x");
             qa qaVar = new qa(this.f2);
-            ValueAnimator ofInt = ValueAnimator.ofInt(qaVar.f, es7.d4);
+            ValueAnimator ofInt = ValueAnimator.ofInt(qaVar.f, ds7.d4);
             ofInt.addUpdateListener(new pa(qaVar, this, (byte) 0));
             ofInt.setDuration(200L);
             ofInt.start();
@@ -115,7 +115,7 @@ public abstract class l73 extends zv3 implements ptb {
     @Override // org.telegram.ui.Components.EditTextBoldCursor
     public final void o(ActionMode actionMode, Menu menu) {
         menu.clear();
-        menu.add(R.id.menu_delete, R.id.menu_delete, 0, pf6.M0(2131751555, null));
+        menu.add(R.id.menu_delete, R.id.menu_delete, 0, of6.M0(2131751555, null));
     }
 
     @Override // dw3, android.widget.TextView
@@ -138,20 +138,20 @@ public abstract class l73 extends zv3 implements ptb {
         this.h2 = runnable;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
-        stb stbVar = this.f2;
+        rtb rtbVar = this.f2;
         try {
-            setHintColor(xtb.v0(xtb.Me, stbVar));
-            setCursorColor(xtb.v0(xtb.Ne, stbVar));
-            setHandlesColor(xtb.v0(xtb.mg, stbVar));
+            setHintColor(wtb.v0(wtb.Me, rtbVar));
+            setCursorColor(wtb.v0(wtb.Ne, rtbVar));
+            setHandlesColor(wtb.v0(wtb.mg, rtbVar));
             invalidate();
         } catch (Exception e) {
-            ve4.g(e, true);
+            ue4.g(e, true);
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 }

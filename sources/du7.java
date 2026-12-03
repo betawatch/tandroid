@@ -1,15 +1,33 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.util.Pair;
+import java.util.HashMap;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class du7 {
     public final long a;
-    public final long b;
-    public final boolean c;
+    public String b;
+    public final HashMap c;
+    public boolean d;
+    public long e;
 
-    public du7(long j, long j2, boolean z) {
+    public du7(String str, long j, int i, long j2, long j3) {
+        HashMap hashMap = new HashMap();
+        this.c = hashMap;
         this.a = j;
-        this.b = j2;
-        this.c = z;
+        this.b = str;
+        hashMap.put(Integer.valueOf(i), new Pair(Long.valueOf(j2), Long.valueOf(j3)));
+        this.e = j2;
+    }
+
+    public final long a() {
+        long j = -1;
+        for (Pair pair : this.c.values()) {
+            if (j == -1 || j > ((Long) pair.first).longValue()) {
+                j = ((Long) pair.first).longValue();
+            }
+        }
+        return j;
     }
 }

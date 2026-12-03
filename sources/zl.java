@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class zl {
     public HashMap a;
@@ -24,7 +24,7 @@ public final class zl {
             return true;
         }
         boolean z = d21.a;
-        ve4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
+        ue4.e("EmojiDocumentFetcher", new IllegalStateException("Wrong thread"));
         return false;
     }
 
@@ -80,7 +80,7 @@ public final class zl {
             if (document == null) {
                 return null;
             }
-            return t87.i1(document);
+            return s87.i1(document);
         }
     }
 

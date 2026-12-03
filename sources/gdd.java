@@ -1,11 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class gdd extends w35 {
-    public final r35 b;
+import android.os.Bundle;
 
-    public gdd(r35 r35Var) {
-        this.b = r35Var;
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public interface gdd {
+    void f(ru2 ru2Var);
+
+    void g1(Bundle bundle);
+
+    void z0(int i);
 }

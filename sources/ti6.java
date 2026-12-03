@@ -1,48 +1,48 @@
 // default package
 
-import org.telegram.ui.Components.EditTextBoldCursor;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class ti6 implements Runnable {
+public final class ti6 extends AnimatorListenerAdapter {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ ek6 b;
+    public final /* synthetic */ rl6 b;
 
-    public /* synthetic */ ti6(ek6 ek6Var, byte b) {
+    public /* synthetic */ ti6(rl6 rl6Var, byte b) {
         this.a = b;
-        this.b = ek6Var;
+        this.b = rl6Var;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
         byte b = this.a;
-        ek6 ek6Var = this.b;
+        rl6 rl6Var = this.b;
         switch (b) {
             case 0:
-                ek6Var.N.m();
-                break;
-            case 1:
-                ek6Var.O = null;
-                ek6Var.P = null;
-                ek6Var.o(true);
-                ek6Var.e.n(null, null, ek6Var.f, null);
-                ej1 ej1Var = ek6Var.n;
-                l79 l79Var = ek6Var.K;
-                ej1Var.setAnimation(l79Var);
-                l79Var.H(0);
-                ek6Var.M = true;
-                break;
-            case 2:
-                ek6Var.M = true;
-                break;
-            default:
-                EditTextBoldCursor editTextBoldCursor = ek6Var.c;
-                if (editTextBoldCursor != null) {
-                    editTextBoldCursor.requestFocus();
-                    editTextBoldCursor.setSelection(editTextBoldCursor.length());
-                    ol.F3(editTextBoldCursor);
+                if (rl6Var.d == animator) {
+                    rl6Var.d = null;
                     break;
                 }
+                break;
+            default:
+                rl6Var.c.setVisibility(8);
+                if (rl6Var.d == animator) {
+                    rl6Var.d = null;
+                    break;
+                }
+                break;
+        }
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        switch (this.a) {
+            case 0:
+                this.b.c.setVisibility(0);
+                break;
+            default:
+                super.onAnimationStart(animator);
                 break;
         }
     }

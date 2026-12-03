@@ -1,19 +1,50 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class h57 extends qp {
-    public final /* synthetic */ p57 g;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+import org.telegram.tgnet.TLRPC;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public h57(p57 p57Var, g57 g57Var) {
-        super(g57Var);
-        this.g = p57Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class h57 implements Runnable {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ String b;
+    public final /* synthetic */ yg7 c;
+    public final /* synthetic */ oj7 d;
+    public final /* synthetic */ o57 e;
+
+    public h57(o57 o57Var, String str, String str2, yg7 yg7Var, oj7 oj7Var) {
+        this.e = o57Var;
+        this.a = str;
+        this.b = str2;
+        this.c = yg7Var;
+        this.d = oj7Var;
     }
 
-    @Override // qp
-    public final void o() {
-        super.o();
-        this.g.A0 = null;
+    @Override // java.lang.Runnable
+    public final void run() {
+        o57 o57Var = this.e;
+        if (o57Var.z0 == this) {
+            o57Var.z0 = null;
+            TLRPC.User user = o57Var.x0;
+            if (user != null || o57Var.w0) {
+                if (o57Var.w0) {
+                    return;
+                }
+                o57Var.T(true, user, this.a, "");
+                return;
+            }
+            String str = this.b;
+            o57Var.r0 = str;
+            yg7 yg7Var = this.c;
+            TLObject c2 = yg7Var.c2(str);
+            if (c2 instanceof TLRPC.User) {
+                o57Var.R((TLRPC.User) c2);
+                return;
+            }
+            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
+            tL_contacts_resolveUsername.username = o57Var.r0;
+            o57Var.u0 = ConnectionsManager.getInstance(o57Var.f).sendRequest(tL_contacts_resolveUsername, new yu0((Object) this, str, (Object) yg7Var, (Object) this.d, (byte) 9));
+        }
     }
 }

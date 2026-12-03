@@ -6,13 +6,13 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.gms.tasks.TaskCompletionSource;
 import java.util.concurrent.CancellationException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zzbv {
     public static final Task zza(final rf3 rf3Var) {
         final TaskCompletionSource taskCompletionSource = new TaskCompletionSource(new CancellationTokenSource().getToken());
-        rf3Var.invokeOnCompletion(new mu4() { // from class: com.google.android.recaptcha.internal.zzbu
-            @Override // mu4
+        rf3Var.invokeOnCompletion(new lu4() { // from class: com.google.android.recaptcha.internal.zzbu
+            @Override // lu4
             public final Object invoke(Object obj) {
                 Throwable th = (Throwable) obj;
                 boolean z = th instanceof CancellationException;
@@ -32,7 +32,7 @@ public final class zzbv {
                         taskCompletionSource2.setException(exc);
                     }
                 }
-                return gfc.a;
+                return ffc.a;
             }
         });
         return taskCompletionSource.getTask();

@@ -1,53 +1,122 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.util.AbstractList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.ListIterator;
-import java.util.RandomAccess;
+import sun.misc.Unsafe;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class msf extends AbstractList implements RandomAccess, arf {
-    public final yqf a;
+public final class msf extends bgc {
+    public final /* synthetic */ byte b;
 
-    public msf(yqf yqfVar) {
-        this.a = yqfVar;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ msf(Unsafe unsafe, byte b) {
+        super(unsafe);
+        this.b = b;
     }
 
-    @Override // arf
-    public final Object b(int i) {
-        return this.a.b.get(i);
+    @Override // bgc
+    public final double k(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Double.longBitsToDouble(unsafe.getLong(obj, j));
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final /* bridge */ /* synthetic */ Object get(int i) {
-        return this.a.get(i);
+    @Override // bgc
+    public final float p(Object obj, long j) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+        }
+        return Float.intBitsToFloat(unsafe.getInt(obj, j));
     }
 
-    @Override // java.util.AbstractList, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.List
-    public final Iterator iterator() {
-        return new pnd(this);
+    @Override // bgc
+    public final void s(Object obj, long j, boolean z) {
+        switch (this.b) {
+            case 0:
+                if (!nsf.g) {
+                    nsf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    nsf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+            default:
+                if (!nsf.g) {
+                    nsf.d(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                } else {
+                    nsf.c(obj, j, z ? (byte) 1 : (byte) 0);
+                    break;
+                }
+        }
     }
 
-    @Override // java.util.AbstractList, java.util.List
-    public final ListIterator listIterator(int i) {
-        return new oae(this, i);
+    @Override // bgc
+    public final void u(Object obj, long j, byte b) {
+        switch (this.b) {
+            case 0:
+                if (!nsf.g) {
+                    nsf.d(obj, j, b);
+                    break;
+                } else {
+                    nsf.c(obj, j, b);
+                    break;
+                }
+            default:
+                if (!nsf.g) {
+                    nsf.d(obj, j, b);
+                    break;
+                } else {
+                    nsf.c(obj, j, b);
+                    break;
+                }
+        }
     }
 
-    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
-    public final int size() {
-        return this.a.b.size();
+    @Override // bgc
+    public final void v(Object obj, long j, double d) {
+        switch (this.b) {
+            case 0:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+            default:
+                this.a.putLong(obj, j, Double.doubleToLongBits(d));
+                break;
+        }
     }
 
-    @Override // arf
-    public final List zzh() {
-        return DesugarCollections.unmodifiableList(this.a.b);
+    @Override // bgc
+    public final void w(Object obj, long j, float f) {
+        byte b = this.b;
+        Unsafe unsafe = this.a;
+        switch (b) {
+            case 0:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+            default:
+                unsafe.putInt(obj, j, Float.floatToIntBits(f));
+                break;
+        }
     }
 
-    @Override // arf
-    public final arf zzd() {
-        return this;
+    @Override // bgc
+    public final boolean x(Object obj, long j) {
+        switch (this.b) {
+            case 0:
+                if (!nsf.g) {
+                    break;
+                } else {
+                    break;
+                }
+            default:
+                if (!nsf.g) {
+                    break;
+                } else {
+                    break;
+                }
+        }
+        return nsf.k(obj, j);
     }
 }

@@ -1,80 +1,30 @@
 // default package
 
-import android.content.Context;
+import java.util.TimerTask;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class tk6 extends vi6 {
-    public final /* synthetic */ byte e;
-    public final /* synthetic */ vsa f;
+public final class tk6 extends TimerTask {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ uk6 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tk6(vk6 vk6Var, Context context, byte b) {
-        super(vk6Var.v0, context);
-        this.e = b;
-        switch (b) {
-            case 1:
-                this.f = vk6Var;
-                super(vk6Var.v0, context);
-                break;
-            default:
-                this.f = vk6Var;
-                break;
-        }
+    public /* synthetic */ tk6(uk6 uk6Var, byte b) {
+        this.a = b;
+        this.b = uk6Var;
     }
 
-    @Override // vi6
-    public final boolean a() {
-        byte b = this.e;
-        vsa vsaVar = this.f;
-        switch (b) {
+    @Override // java.util.TimerTask, java.lang.Runnable
+    public final void run() {
+        switch (this.a) {
             case 0:
-                return ((vk6) vsaVar).l0;
-            case 1:
-                return ((vk6) vsaVar).l0;
-            default:
-                return ((uj6) vsaVar).N;
-        }
-    }
-
-    @Override // vi6
-    public final boolean b() {
-        byte b = this.e;
-        vsa vsaVar = this.f;
-        switch (b) {
-            case 0:
-                if (getVisibility() == 0) {
-                    vk6 vk6Var = (vk6) vsaVar;
-                    if (vk6Var.b0 <= 0 || vk6Var.U == null) {
-                        break;
-                    }
-                }
-                break;
-            case 1:
-                vk6 vk6Var2 = (vk6) vsaVar;
-                if (isClickable() && getVisibility() == 0 && !vk6Var2.g0) {
-                    tk6 tk6Var = vk6Var2.w;
-                    if ((tk6Var == null || tk6Var.getVisibility() == 8) && !vk6Var2.l0) {
-                        break;
-                    }
-                }
+                ol.d3(new pc6(this, (byte) 11));
                 break;
             default:
-                if (getVisibility() == 0) {
-                    uj6 uj6Var = (uj6) vsaVar;
-                    if (uj6Var.Q <= 0 || uj6Var.O == null) {
-                        break;
-                    }
+                if (this.b.U != null) {
+                    ol.d3(new pc6(this, (byte) 12));
+                    break;
                 }
                 break;
         }
-        return true;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public tk6(uj6 uj6Var, Context context) {
-        super(uj6Var.b0, context);
-        this.e = (byte) 2;
-        this.f = uj6Var;
     }
 }

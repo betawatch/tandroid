@@ -9,25 +9,25 @@ import android.util.AttributeSet;
 import android.widget.RadioButton;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class aq extends RadioButton implements yyb {
+public final class aq extends RadioButton implements xyb {
     public final ap a;
-    public final jx4 b;
+    public final ix4 b;
     public final br c;
     public up d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     public aq(Context context, AttributeSet attributeSet) {
         super(context, attributeSet, R.attr.radioButtonStyle);
-        wyb.a(context);
-        zwb.a(getContext(), this);
+        vyb.a(context);
+        ywb.a(getContext(), this);
         ap apVar = new ap(this);
         this.a = apVar;
         apVar.e(attributeSet, R.attr.radioButtonStyle);
-        jx4 jx4Var = new jx4(this);
-        this.b = jx4Var;
-        jx4Var.h(attributeSet, R.attr.radioButtonStyle);
+        ix4 ix4Var = new ix4(this);
+        this.b = ix4Var;
+        ix4Var.h(attributeSet, R.attr.radioButtonStyle);
         br brVar = new br(this);
         this.c = brVar;
         brVar.f(attributeSet, R.attr.radioButtonStyle);
@@ -47,9 +47,9 @@ public final class aq extends RadioButton implements yyb {
     @Override // android.widget.CompoundButton, android.widget.TextView, android.view.View
     public final void drawableStateChanged() {
         super.drawableStateChanged();
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.b();
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.b();
         }
         br brVar = this.c;
         if (brVar != null) {
@@ -68,17 +68,17 @@ public final class aq extends RadioButton implements yyb {
     }
 
     public ColorStateList getSupportBackgroundTintList() {
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            return jx4Var.f();
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            return ix4Var.f();
         }
         return null;
     }
 
     public PorterDuff.Mode getSupportBackgroundTintMode() {
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            return jx4Var.g();
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            return ix4Var.g();
         }
         return null;
     }
@@ -116,18 +116,18 @@ public final class aq extends RadioButton implements yyb {
     @Override // android.view.View
     public void setBackgroundDrawable(Drawable drawable) {
         super.setBackgroundDrawable(drawable);
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.i();
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.i();
         }
     }
 
     @Override // android.view.View
     public void setBackgroundResource(int i) {
         super.setBackgroundResource(i);
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.j(i);
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.j(i);
         }
     }
 
@@ -169,20 +169,20 @@ public final class aq extends RadioButton implements yyb {
 
     @Override // android.widget.TextView
     public void setFilters(InputFilter[] inputFilterArr) {
-        super.setFilters(((xqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
+        super.setFilters(((wqe) getEmojiTextViewHelper().b.a).a(inputFilterArr));
     }
 
     public void setSupportBackgroundTintList(ColorStateList colorStateList) {
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.p(colorStateList);
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.p(colorStateList);
         }
     }
 
     public void setSupportBackgroundTintMode(PorterDuff.Mode mode) {
-        jx4 jx4Var = this.b;
-        if (jx4Var != null) {
-            jx4Var.q(mode);
+        ix4 ix4Var = this.b;
+        if (ix4Var != null) {
+            ix4Var.q(mode);
         }
     }
 
@@ -204,14 +204,14 @@ public final class aq extends RadioButton implements yyb {
         }
     }
 
-    @Override // yyb
+    @Override // xyb
     public void setSupportCompoundDrawablesTintList(ColorStateList colorStateList) {
         br brVar = this.c;
         brVar.l(colorStateList);
         brVar.b();
     }
 
-    @Override // yyb
+    @Override // xyb
     public void setSupportCompoundDrawablesTintMode(PorterDuff.Mode mode) {
         br brVar = this.c;
         brVar.m(mode);
@@ -220,6 +220,6 @@ public final class aq extends RadioButton implements yyb {
 
     @Override // android.widget.CompoundButton
     public void setButtonDrawable(int i) {
-        setButtonDrawable(wxd.a(getContext(), i));
+        setButtonDrawable(vxd.a(getContext(), i));
     }
 }

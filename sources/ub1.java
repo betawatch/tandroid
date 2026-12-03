@@ -1,35 +1,35 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class ub1 implements cv4 {
+public final /* synthetic */ class ub1 implements bv4 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
 
-    public /* synthetic */ ub1(zn7 zn7Var, yn7 yn7Var) {
+    public /* synthetic */ ub1(yn7 yn7Var, xn7 xn7Var) {
         this.a = (byte) 1;
-        this.b = zn7Var;
+        this.b = yn7Var;
     }
 
-    @Override // cv4
+    @Override // bv4
     public final Object a(Object obj, Object obj2, Object obj3) {
         byte b = this.a;
-        gfc gfcVar = gfc.a;
+        ffc ffcVar = ffc.a;
         Object obj4 = this.b;
         switch (b) {
             case 0:
                 ((a2) obj4).invoke((Throwable) obj);
                 break;
             case 1:
-                zn7 zn7Var = (zn7) obj4;
-                zn7.h.set(zn7Var, null);
-                zn7Var.f(null);
+                yn7 yn7Var = (yn7) obj4;
+                yn7.h.set(yn7Var, null);
+                yn7Var.f(null);
                 break;
             default:
-                ((v9a) obj4).b();
+                ((u9a) obj4).b();
                 break;
         }
-        return gfcVar;
+        return ffcVar;
     }
 
     public /* synthetic */ ub1(Object obj, byte b) {

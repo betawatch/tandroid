@@ -2,7 +2,7 @@
 
 import android.content.SharedPreferences;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class m64 {
     public final String a;
@@ -19,7 +19,7 @@ public final class m64 {
         if (!this.c) {
             synchronized (this) {
                 if (!this.c) {
-                    SharedPreferences sharedPreferences = mha.a;
+                    SharedPreferences sharedPreferences = lha.a;
                     String str = this.a;
                     Enum r2 = this.b;
                     String string = sharedPreferences.getString(str, r2.name());
@@ -40,6 +40,6 @@ public final class m64 {
     public final synchronized void b(Enum r3) {
         this.d = r3;
         this.c = true;
-        mha.a.edit().putString(this.a, r3.name()).apply();
+        lha.a.edit().putString(this.a, r3.name()).apply();
     }
 }

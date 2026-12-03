@@ -1,31 +1,24 @@
 // default package
 
-import android.graphics.Canvas;
-import android.view.accessibility.AccessibilityNodeInfo;
+import android.content.Context;
+import org.telegram.ui.ActionBar.a;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class rv8 extends rw8 {
-    @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        ul ulVar;
-        super.dispatchDraw(canvas);
-        dm dmVar = this.e;
-        if (dmVar == null || (ulVar = dmVar.k) == null) {
-            return;
-        }
-        ulVar.w0(false);
+public final class rv8 extends ny8 {
+    public final /* synthetic */ ProfileActivity t1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rv8(ProfileActivity profileActivity, Context context, long j, a aVar, hv8 hv8Var, qv8 qv8Var, jy8 jy8Var, fy8 fy8Var) {
+        super(context, j, aVar, hv8Var, qv8Var, jy8Var, fy8Var);
+        this.t1 = profileActivity;
     }
 
-    @Override // android.view.View
-    public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
-        super.onInitializeAccessibilityNodeInfo(accessibilityNodeInfo);
-        if (!getImageReceiver().E()) {
-            accessibilityNodeInfo.setVisibleToUser(false);
-            return;
-        }
-        accessibilityNodeInfo.setText(pf6.M0(2131754793, null));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(16, pf6.M0(2131747531, null)));
-        accessibilityNodeInfo.addAction(new AccessibilityNodeInfo.AccessibilityAction(32, pf6.M0(2131754813, null)));
+    @Override // ny8
+    public final void setCustomAvatarProgress(float f) {
+        ProfileActivity profileActivity = this.t1;
+        profileActivity.t5 = f;
+        profileActivity.I1();
     }
 }

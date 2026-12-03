@@ -13,7 +13,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fo2 extends View {
     public final Paint a;
@@ -87,9 +87,9 @@ public final class fo2 extends View {
         int width = (getWidth() - getPaddingLeft()) - getPaddingRight();
         int height = (getHeight() - getPaddingTop()) - getPaddingBottom();
         float f = width;
-        float a = zze.a(this.d * f, M2, f - M2) + getPaddingLeft();
+        float a = yze.a(this.d * f, M2, f - M2) + getPaddingLeft();
         float f2 = height;
-        float a2 = zze.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
+        float a2 = yze.a(this.e * f2, M2, f2 - M2) + getPaddingTop();
         Rect rect = ol.Q;
         Drawable drawable = this.f;
         drawable.getPadding(rect);
@@ -99,7 +99,7 @@ public final class fo2 extends View {
         drawable.setBounds(i, i2, (int) (a + M + f3), (int) (a2 + M + f3));
         drawable.draw(canvas);
         canvas.drawCircle(a, a2, M, paint);
-        e08.H1(a, a2, strokeWidth, lo2.o(this.n.l1, es7.d4), canvas);
+        d08.H1(a, a2, strokeWidth, lo2.o(this.n.l1, ds7.d4), canvas);
     }
 
     @Override // android.view.View

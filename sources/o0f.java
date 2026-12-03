@@ -1,61 +1,12 @@
 // default package
 
-import java.nio.ByteBuffer;
-import java.nio.ByteOrder;
-import java.nio.MappedByteBuffer;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class o0f {
-    public static ek7 a(MappedByteBuffer mappedByteBuffer) {
-        long j;
-        ByteBuffer duplicate = mappedByteBuffer.duplicate();
-        duplicate.order(ByteOrder.BIG_ENDIAN);
-        duplicate.position(duplicate.position() + 4);
-        int i = duplicate.getShort() & 65535;
-        if (i > 100) {
-            xt3.e("Cannot read metadata.");
-            return null;
-        }
-        duplicate.position(duplicate.position() + 6);
-        int i2 = 0;
-        while (true) {
-            if (i2 >= i) {
-                j = -1;
-                break;
-            }
-            int i3 = duplicate.getInt();
-            duplicate.position(duplicate.position() + 4);
-            j = duplicate.getInt() & 4294967295L;
-            duplicate.position(duplicate.position() + 4);
-            if (1835365473 == i3) {
-                break;
-            }
-            i2++;
-        }
-        if (j != -1) {
-            duplicate.position(duplicate.position() + ((int) (j - duplicate.position())));
-            duplicate.position(duplicate.position() + 12);
-            long j2 = duplicate.getInt() & 4294967295L;
-            for (int i4 = 0; i4 < j2; i4++) {
-                int i5 = duplicate.getInt();
-                long j3 = duplicate.getInt() & 4294967295L;
-                duplicate.getInt();
-                if (1164798569 == i5 || 1701669481 == i5) {
-                    duplicate.position((int) (j3 + j));
-                    ek7 ek7Var = new ek7();
-                    duplicate.order(ByteOrder.LITTLE_ENDIAN);
-                    int position = duplicate.position() + duplicate.getInt(duplicate.position());
-                    ek7Var.b = duplicate;
-                    ek7Var.a = position;
-                    int i6 = position - duplicate.getInt(position);
-                    ek7Var.c = i6;
-                    ek7Var.d = ek7Var.b.getShort(i6);
-                    return ek7Var;
-                }
-            }
-        }
-        xt3.e("Cannot read metadata.");
-        return null;
-    }
+public final class o0f {
+    public Long a;
+    public Long b;
+    public Long c;
+    public Long d;
+    public Long e;
+    public Long f;
 }

@@ -1,50 +1,63 @@
 // default package
 
-import org.telegram.tgnet.ConnectionsManager;
-import org.telegram.tgnet.TLObject;
+import java.util.ArrayList;
+import java.util.Comparator;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class i57 implements Runnable {
-    public final /* synthetic */ String a;
-    public final /* synthetic */ String b;
-    public final /* synthetic */ zg7 c;
-    public final /* synthetic */ pj7 d;
-    public final /* synthetic */ p57 e;
+public final class i57 implements Comparator {
+    public final /* synthetic */ ArrayList a;
+    public final /* synthetic */ ArrayList b;
 
-    public i57(p57 p57Var, String str, String str2, zg7 zg7Var, pj7 pj7Var) {
-        this.e = p57Var;
-        this.a = str;
-        this.b = str2;
-        this.c = zg7Var;
-        this.d = pj7Var;
+    public i57(ArrayList arrayList, ArrayList arrayList2) {
+        this.a = arrayList;
+        this.b = arrayList2;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        p57 p57Var = this.e;
-        if (p57Var.z0 == this) {
-            p57Var.z0 = null;
-            TLRPC.User user = p57Var.x0;
-            if (user != null || p57Var.w0) {
-                if (p57Var.w0) {
-                    return;
+    public final int a(n57 n57Var) {
+        TLRPC.Document document = n57Var.a;
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            ArrayList arrayList = this.a;
+            if (i2 >= arrayList.size()) {
+                while (true) {
+                    ArrayList arrayList2 = this.b;
+                    if (i >= Math.min(20, arrayList2.size())) {
+                        return -1;
+                    }
+                    if (((TLRPC.Document) arrayList2.get(i)).id == document.id) {
+                        return (arrayList2.size() - i) + 1000000;
+                    }
+                    i++;
                 }
-                p57Var.T(true, user, this.a, "");
-                return;
+            } else {
+                if (((TLRPC.Document) arrayList.get(i2)).id == document.id) {
+                    return i2 + 2000000;
+                }
+                i2++;
             }
-            String str = this.b;
-            p57Var.r0 = str;
-            zg7 zg7Var = this.c;
-            TLObject c2 = zg7Var.c2(str);
-            if (c2 instanceof TLRPC.User) {
-                p57Var.R((TLRPC.User) c2);
-                return;
-            }
-            TLRPC.TL_contacts_resolveUsername tL_contacts_resolveUsername = new TLRPC.TL_contacts_resolveUsername();
-            tL_contacts_resolveUsername.username = p57Var.r0;
-            p57Var.u0 = ConnectionsManager.getInstance(p57Var.f).sendRequest(tL_contacts_resolveUsername, new yu0((Object) this, str, (Object) zg7Var, (Object) this.d, (byte) 9));
         }
+    }
+
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        n57 n57Var = (n57) obj;
+        n57 n57Var2 = (n57) obj2;
+        boolean K2 = s87.K2(n57Var.a, true);
+        if (K2 == s87.K2(n57Var2.a, true)) {
+            int a = a(n57Var);
+            int a2 = a(n57Var2);
+            if (a > a2) {
+                return -1;
+            }
+            if (a >= a2) {
+                return 0;
+            }
+        } else if (K2) {
+            return -1;
+        }
+        return 1;
     }
 }

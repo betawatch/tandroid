@@ -8,7 +8,7 @@ import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_phone;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class qh implements View.OnClickListener {
     public final /* synthetic */ byte a = 0;
@@ -45,7 +45,7 @@ public final /* synthetic */ class qh implements View.OnClickListener {
                         a61Var.setLoading(true);
                         TLRPC.TL_payments_getStarsRevenueAdsAccountUrl tL_payments_getStarsRevenueAdsAccountUrl = new TLRPC.TL_payments_getStarsRevenueAdsAccountUrl();
                         int i2 = this.b;
-                        tL_payments_getStarsRevenueAdsAccountUrl.peer = zg7.s1(i2).j1(this.c);
+                        tL_payments_getStarsRevenueAdsAccountUrl.peer = yg7.s1(i2).j1(this.c);
                         ConnectionsManager.getInstance(i2).sendRequest(tL_payments_getStarsRevenueAdsAccountUrl, new xl(jk1Var, activity, (byte) 12));
                         break;
                     }

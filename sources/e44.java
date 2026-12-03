@@ -2,26 +2,26 @@
 
 import android.content.Context;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class e44 extends n8b {
+public final class e44 extends m8b {
     public final /* synthetic */ byte H3;
     public final /* synthetic */ f44 I3;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
     /* JADX WARN: Multi-variable type inference failed */
-    public e44(f44 f44Var, Context context, int i, stb stbVar, int i2) {
-        super(i, stbVar, context);
+    public e44(f44 f44Var, Context context, int i, rtb rtbVar, int i2) {
+        super(i, rtbVar, context);
         this.I3 = f44Var;
         this.H3 = i2;
     }
 
-    @Override // n8b
+    @Override // m8b
     public final boolean I1() {
-        return gc6.e(8200);
+        return fc6.e(8200);
     }
 
-    @Override // n8b
+    @Override // m8b
     public final void O1(int i) {
         e24 e24Var;
         w24 w24Var;

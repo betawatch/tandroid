@@ -1,19 +1,21 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class x4a extends y4a {
-    public final long d;
-    public final long e;
+public abstract class x4a {
+    public final w79 a;
+    public final long b;
+    public final long c;
 
-    public x4a(x79 x79Var, long j, long j2, long j3, long j4) {
-        super(x79Var, j, j2);
-        this.d = j3;
-        this.e = j4;
+    public x4a(w79 w79Var, long j, long j2) {
+        this.a = w79Var;
+        this.b = j;
+        this.c = j2;
     }
 
-    @Override // y4a
-    public final y4a a() {
-        return new x4a(this.a, this.b, 0L, this.d, this.e);
+    public abstract x4a a();
+
+    public w79 b(eh9 eh9Var) {
+        return this.a;
     }
 }

@@ -8,11 +8,11 @@ import android.widget.FrameLayout;
 import java.util.HashSet;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class bw3 extends FrameLayout implements ptb {
+public class bw3 extends FrameLayout implements otb {
     public boolean E;
-    public final stb a;
+    public final rtb a;
     public int b;
     public boolean c;
     public final aw3 d;
@@ -26,7 +26,7 @@ public class bw3 extends FrameLayout implements ptb {
     public int x;
     public final tn y;
 
-    public bw3(Context context, String str, boolean z, boolean z2, int i, stb stbVar) {
+    public bw3(Context context, String str, boolean z, boolean z2, int i, rtb rtbVar) {
         super(context);
         this.h = -1;
         this.w = new sl(this);
@@ -37,13 +37,13 @@ public class bw3 extends FrameLayout implements ptb {
         tnVar.w(ol.M(15.33f));
         tnVar.b = 5;
         this.e = i;
-        aw3 aw3Var = new aw3(this, context, stbVar, i, stbVar, z2);
+        aw3 aw3Var = new aw3(this, context, rtbVar, i, rtbVar, z2);
         this.d = aw3Var;
         tnVar.setCallback(aw3Var);
         aw3Var.setTextSize(1, 17.0f);
-        vub.D(aw3Var, xtb.H6, stbVar);
-        int i2 = xtb.G6;
-        vub.X(aw3Var, i2, stbVar);
+        uub.D(aw3Var, wtb.H6, rtbVar);
+        int i2 = wtb.G6;
+        uub.X(aw3Var, i2, rtbVar);
         aw3Var.setBackground(null);
         if (z) {
             aw3Var.setMaxLines(5);
@@ -53,19 +53,19 @@ public class bw3 extends FrameLayout implements ptb {
             aw3Var.setSingleLine(true);
         }
         aw3Var.setPadding(ol.M(21.0f), ol.M(15.0f), ol.M((i > 0 ? 42 : 0) + 21), ol.M(15.0f));
-        aw3Var.setGravity((pf6.a0 ? 5 : 3) | 48);
+        aw3Var.setGravity((of6.a0 ? 5 : 3) | 48);
         aw3Var.setInputType((z ? 131072 : 0) | 573441);
         aw3Var.setRawInputType((z ? 131072 : 0) | 573441);
         aw3Var.setHint(str);
-        this.a = stbVar;
-        int v0 = xtb.v0(i2, stbVar);
+        this.a = rtbVar;
+        int v0 = wtb.v0(i2, rtbVar);
         this.b = v0;
         aw3Var.setCursorColor(v0);
         aw3Var.setCursorSize(ol.M(19.0f));
         aw3Var.setCursorWidth(1.5f);
         aw3Var.addTextChangedListener(new ni(this, i, z));
         aw3Var.setOnFocusChangeListener(new pv3(this, b));
-        addView(aw3Var, tye.e(-1, -1, 48));
+        addView(aw3Var, sye.e(-1, -1, 48));
         c();
     }
 
@@ -85,7 +85,7 @@ public class bw3 extends FrameLayout implements ptb {
     public TLRPC.TL_textWithEntities getTextWithEntities() {
         TLRPC.TL_textWithEntities tL_textWithEntities = new TLRPC.TL_textWithEntities();
         CharSequence[] charSequenceArr = {getText()};
-        tL_textWithEntities.entities = hw6.d0(ygc.t0).Y(charSequenceArr, true, true);
+        tL_textWithEntities.entities = gw6.d0(xgc.t0).Y(charSequenceArr, true, true);
         tL_textWithEntities.text = charSequenceArr[0].toString();
         return tL_textWithEntities;
     }
@@ -94,7 +94,7 @@ public class bw3 extends FrameLayout implements ptb {
     public final void onDraw(Canvas canvas) {
         super.onDraw(canvas);
         if (this.E) {
-            canvas.drawLine(pf6.a0 ? 0.0f : ol.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (pf6.a0 ? ol.M(22.0f) : 0), getMeasuredHeight() - 1, xtb.j0);
+            canvas.drawLine(of6.a0 ? 0.0f : ol.M(22.0f), getMeasuredHeight() - 1, getMeasuredWidth() - (of6.a0 ? ol.M(22.0f) : 0), getMeasuredHeight() - 1, wtb.j0);
         }
     }
 
@@ -121,25 +121,25 @@ public class bw3 extends FrameLayout implements ptb {
 
     public void setText(TLRPC.TL_textWithEntities tL_textWithEntities) {
         this.c = true;
-        CharSequence h0 = t87.h0(tL_textWithEntities, false);
+        CharSequence h0 = s87.h0(tL_textWithEntities, false);
         aw3 aw3Var = this.d;
         aw3Var.setText(h0);
         aw3Var.setSelection(aw3Var.getText().length());
         this.c = false;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         aw3 aw3Var = this.d;
         if (aw3Var != null) {
             try {
-                int v0 = xtb.v0(xtb.G6, this.a);
+                int v0 = wtb.v0(wtb.G6, this.a);
                 if (v0 != this.b) {
                     this.b = v0;
                     aw3Var.setCursorColor(v0);
                 }
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
     }
@@ -147,7 +147,7 @@ public class bw3 extends FrameLayout implements ptb {
     public void a(boolean z) {
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 

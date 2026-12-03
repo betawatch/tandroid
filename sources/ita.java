@@ -1,71 +1,62 @@
 // default package
 
+import java.util.Iterator;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ita implements Map.Entry, Comparable {
-    public final Comparable a;
-    public Object b;
-    public final /* synthetic */ hta c;
+public final class ita implements Iterator {
+    public int a = -1;
+    public boolean b;
+    public Iterator c;
+    public final /* synthetic */ gta d;
 
-    public ita(hta htaVar, Comparable comparable, Object obj) {
-        this.c = htaVar;
-        this.a = comparable;
-        this.b = obj;
+    public ita(gta gtaVar) {
+        this.d = gtaVar;
     }
 
-    @Override // java.lang.Comparable
-    public final int compareTo(Object obj) {
-        return this.a.compareTo(((ita) obj).a);
-    }
-
-    @Override // java.util.Map.Entry
-    public final boolean equals(Object obj) {
-        if (obj != this) {
-            if (obj instanceof Map.Entry) {
-                Map.Entry entry = (Map.Entry) obj;
-                Object key = entry.getKey();
-                Comparable comparable = this.a;
-                if (comparable == null ? key == null : comparable.equals(key)) {
-                    Object obj2 = this.b;
-                    Object value = entry.getValue();
-                    if (obj2 == null ? value == null : obj2.equals(value)) {
-                    }
-                }
-            }
-            return false;
+    public final Iterator a() {
+        Iterator it = this.c;
+        if (it != null) {
+            return it;
         }
-        return true;
+        Iterator it2 = this.d.b.entrySet().iterator();
+        this.c = it2;
+        return it2;
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getKey() {
-        return this.a;
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
+        int i = this.a + 1;
+        gta gtaVar = this.d;
+        return i < gtaVar.a.size() || (!gtaVar.b.isEmpty() && a().hasNext());
     }
 
-    @Override // java.util.Map.Entry
-    public final Object getValue() {
-        return this.b;
+    @Override // java.util.Iterator
+    public final Object next() {
+        this.b = true;
+        int i = this.a + 1;
+        this.a = i;
+        gta gtaVar = this.d;
+        return i < gtaVar.a.size() ? (Map.Entry) gtaVar.a.get(this.a) : (Map.Entry) a().next();
     }
 
-    @Override // java.util.Map.Entry
-    public final int hashCode() {
-        Comparable comparable = this.a;
-        int hashCode = comparable == null ? 0 : comparable.hashCode();
-        Object obj = this.b;
-        return hashCode ^ (obj != null ? obj.hashCode() : 0);
-    }
-
-    @Override // java.util.Map.Entry
-    public final Object setValue(Object obj) {
-        this.c.c();
-        Object obj2 = this.b;
-        this.b = obj;
-        return obj2;
-    }
-
-    public final String toString() {
-        return this.a + "=" + this.b;
+    @Override // java.util.Iterator
+    public final void remove() {
+        if (!this.b) {
+            jnb.g("remove() was called before next()");
+            return;
+        }
+        this.b = false;
+        int i = gta.f;
+        gta gtaVar = this.d;
+        gtaVar.c();
+        if (this.a >= gtaVar.a.size()) {
+            a().remove();
+            return;
+        }
+        int i2 = this.a;
+        this.a = i2 - 1;
+        gtaVar.i(i2);
     }
 }

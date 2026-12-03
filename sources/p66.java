@@ -1,152 +1,32 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.ColorFilter;
-import android.graphics.Paint;
-import android.graphics.Rect;
-import android.graphics.RectF;
-import android.graphics.Typeface;
-import android.graphics.drawable.Drawable;
-import android.text.Layout;
-import android.text.StaticLayout;
-import android.text.TextPaint;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.TextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class p66 extends Drawable {
-    public static final Paint k = new Paint();
-    public static TextPaint l;
-    public static TextPaint m;
-    public static TextPaint n;
-    public StaticLayout b;
-    public float c;
-    public float d;
-    public float e;
-    public final boolean g;
-    public final TextPaint h;
-    public final stb j;
-    public final RectF a = new RectF();
-    public final StringBuilder f = new StringBuilder(5);
-    public float i = 1.0f;
+public final class p66 extends FrameLayout {
+    public TextView a;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public p66(int i, stb stbVar) {
-        this.g = i;
-        this.j = stbVar;
-        if (i == 0) {
-            TextPaint textPaint = l;
-            if (textPaint == null) {
-                textPaint = new TextPaint(1);
-                l = textPaint;
-            }
-            textPaint.setTextSize(ol.M(28.0f));
-            k.setColor(xtb.v0(xtb.Ai, stbVar));
-            l.setColor(xtb.v0(xtb.Bi, stbVar));
-            this.h = l;
-            return;
-        }
-        if (i == 1) {
-            TextPaint textPaint2 = m;
-            if (textPaint2 == null) {
-                textPaint2 = new TextPaint(1);
-                m = textPaint2;
-            }
-            textPaint2.setColor(-1);
-            m.setTextSize(ol.M(13.0f));
-            m.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-            this.h = m;
-            return;
-        }
-        TextPaint textPaint3 = n;
-        if (textPaint3 == null) {
-            textPaint3 = new TextPaint(1);
-            n = textPaint3;
-        }
-        textPaint3.setColor(-1);
-        n.setTextSize(xtb.d3.getTextSize() * 0.75f);
-        n.setTypeface(Typeface.create(Typeface.DEFAULT, 1));
-        this.h = n;
+    public void setCellHeight(int i) {
+        setLayoutParams(new ViewGroup.LayoutParams(ol.M(54.0f), i));
     }
 
-    public final void a(String str) {
-        StringBuilder sb = this.f;
-        sb.setLength(0);
-        if (str != null && str.length() > 0) {
-            sb.append(str.substring(0, 1));
-        }
-        if (sb.length() <= 0) {
-            this.b = null;
-            return;
-        }
-        try {
-            StaticLayout staticLayout = new StaticLayout(sb.toString().toUpperCase(), this.h, ol.M(100.0f), Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
-            this.b = staticLayout;
-            if (staticLayout.getLineCount() > 0) {
-                this.e = this.b.getLineLeft(0);
-                this.c = this.b.getLineWidth(0);
-                this.d = this.b.getLineBottom(0);
-            }
-        } catch (Exception e) {
-            ve4.g(e, true);
-        }
+    public void setLetter(String str) {
+        this.a.setText(str.toUpperCase());
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void draw(Canvas canvas) {
-        Rect bounds = getBounds();
-        if (bounds == null) {
-            return;
-        }
-        if (!this.g) {
-            int i = xtb.Ai;
-            stb stbVar = this.j;
-            int v0 = xtb.v0(i, stbVar);
-            Paint paint = k;
-            paint.setColor(v0);
-            this.h.setColor(xtb.v0(xtb.Bi, stbVar));
-            float f = bounds.left;
-            float f2 = bounds.top;
-            float f3 = bounds.right;
-            float f4 = bounds.bottom;
-            RectF rectF = this.a;
-            rectF.set(f, f2, f3, f4);
-            canvas.drawRoundRect(rectF, ol.M(8.0f), ol.M(8.0f), paint);
-        }
-        canvas.save();
-        float f5 = this.i;
-        if (f5 != 1.0f) {
-            canvas.scale(f5, f5, bounds.centerX(), bounds.centerY());
-        }
-        if (this.b != null) {
-            float width = bounds.width();
-            canvas.translate(cq1.z(width, this.c, 2.0f, bounds.left) - this.e, cq1.z(width, this.d, 2.0f, bounds.top));
-            this.b.draw(canvas);
-        }
-        canvas.restore();
+    public void setLetterProgress(float f) {
+        TextView textView = this.a;
+        textView.setAlpha(f);
+        float f2 = (0.4f * f) + 0.6f;
+        textView.setScaleX(f2);
+        textView.setScaleY(f2);
+        textView.setTranslationX((1.0f - f) * (-ol.M(10.0f)));
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicHeight() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getIntrinsicWidth() {
-        return 0;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final int getOpacity() {
-        return -2;
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setAlpha(int i) {
-        this.h.setAlpha(i);
-        k.setAlpha(i);
-    }
-
-    @Override // android.graphics.drawable.Drawable
-    public final void setColorFilter(ColorFilter colorFilter) {
+    public void setLetterTextSize(float f) {
+        this.a.setTextSize(1, f);
     }
 }

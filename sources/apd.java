@@ -1,59 +1,45 @@
 // default package
 
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class apd {
-    public static final Object a = new Object();
-    public static tuc b;
+    public static final byte[] a = {0, 0, 0, 0, 16, 0, Byte.MIN_VALUE, 0, 0, -86, 0, 56, -101, 113};
+    public static final byte[] b = {0, 0, 33, 7, -45, 17, -122, 68, -56, -63, -54, 0, 0, 0};
 
-    public static void a(Context context) {
-        if (b == null) {
-            tuc tucVar = new tuc(context);
-            b = tucVar;
-            synchronized (tucVar.a) {
-                tucVar.g = true;
-            }
+    public static boolean a(bd3 bd3Var) {
+        c38 c38Var = new c38(8);
+        int i = w2d.a(bd3Var, c38Var).a;
+        if (i != 1380533830 && i != 1380333108) {
+            return false;
         }
+        bd3Var.d(c38Var.a, 0, 4, false);
+        c38Var.N(0);
+        int m = c38Var.m();
+        if (m == 1463899717) {
+            return true;
+        }
+        amd.c("WavHeaderReader", "Unsupported form type: " + m);
+        return false;
     }
 
-    public static void b(Intent intent) {
-        synchronized (a) {
-            if (b != null && intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false)) {
-                intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-                b.c();
+    public static w2d b(int i, bd3 bd3Var, c38 c38Var) {
+        w2d a2 = w2d.a(bd3Var, c38Var);
+        while (true) {
+            int i2 = a2.a;
+            if (i2 == i) {
+                return a2;
             }
-        }
-    }
-
-    public static void c(Context context, x9d x9dVar, Intent intent) {
-        synchronized (a) {
-            a(context);
-            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
-            if (!booleanExtra) {
-                b.a();
+            z00.p(i2, "Ignoring unknown WAV chunk: ", "WavHeaderReader");
+            long j = a2.b;
+            long j2 = 8 + j;
+            if (j % 2 != 0) {
+                j2 = 9 + j;
             }
-            x9dVar.b(intent).addOnCompleteListener(new ezb(intent, (byte) 14));
-        }
-    }
-
-    public static ComponentName d(Context context, Intent intent) {
-        synchronized (a) {
-            a(context);
-            boolean booleanExtra = intent.getBooleanExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", false);
-            intent.putExtra("com.google.firebase.iid.WakeLockHolder.wakefulintent", true);
-            ComponentName startService = context.startService(intent);
-            if (startService == null) {
-                return null;
+            if (j2 > 2147483647L) {
+                throw f38.d("Chunk is too large (~2GB+) to skip; id: " + i2);
             }
-            if (!booleanExtra) {
-                b.a();
-            }
-            return startService;
+            bd3Var.l((int) j2, false);
+            a2 = w2d.a(bd3Var, c38Var);
         }
     }
 }

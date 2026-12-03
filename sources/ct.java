@@ -2,24 +2,24 @@
 
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public abstract class ct {
     public static final int a;
 
     static {
-        Object rj9Var;
+        Object qj9Var;
         try {
             String property = System.getProperty("kotlinx.serialization.json.pool.size");
             property.getClass();
-            rj9Var = hjb.b(property);
+            qj9Var = gjb.b(property);
         } catch (Throwable th) {
-            rj9Var = new rj9(th);
+            qj9Var = new qj9(th);
         }
-        if (rj9Var instanceof rj9) {
-            rj9Var = null;
+        if (qj9Var instanceof qj9) {
+            qj9Var = null;
         }
-        Integer num = (Integer) rj9Var;
+        Integer num = (Integer) qj9Var;
         a = num != null ? num.intValue() : TLObject.FLAG_21;
     }
 }

@@ -14,7 +14,7 @@ import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.TLObject;
 import org.telegram.ui.m;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class kw0 extends WebView {
     public static final /* synthetic */ int W = 0;
@@ -33,7 +33,7 @@ public final class kw0 extends WebView {
     public final HashMap Q;
     public ow0 R;
     public boolean S;
-    public gw8 T;
+    public fw8 T;
     public nw0 U;
     public Runnable V;
     public final int a;
@@ -69,40 +69,40 @@ public final class kw0 extends WebView {
         setDownloadListener(new jw0(this));
     }
 
-    public final void a(o4d o4dVar) {
+    public final void a(n4d n4dVar) {
         sv0 sv0Var;
-        if (o4dVar != null) {
+        if (n4dVar != null) {
             ow0 ow0Var = this.R;
             boolean z = false;
             if (ow0Var != null && (sv0Var = ow0Var.c) != null) {
-                int i = o4dVar.e;
+                int i = n4dVar.e;
                 if (i != 0) {
                     sv0Var.o(i, true);
                     this.s = true;
                 }
-                int i2 = o4dVar.f;
+                int i2 = n4dVar.f;
                 if (i2 != 0) {
                     this.R.c.o(i2, false);
                     this.w = true;
                 } else {
                     i2 = -1;
                 }
-                Bitmap bitmap = o4dVar.i;
+                Bitmap bitmap = n4dVar.i;
                 if (bitmap != null) {
                     ow0 ow0Var2 = this.R;
                     this.P = bitmap;
                     ow0Var2.getClass();
                     this.N = true;
                 }
-                if (!TextUtils.isEmpty(o4dVar.d)) {
-                    String str = o4dVar.d;
+                if (!TextUtils.isEmpty(n4dVar.d)) {
+                    String str = n4dVar.d;
                     this.r = str;
                     ow0 ow0Var3 = this.R;
                     this.L = str;
                     ow0Var3.F();
                     z = true;
                 }
-                if (mka.r0) {
+                if (lka.r0) {
                     setBackgroundColor(i2);
                 }
             }
@@ -118,7 +118,7 @@ public final class kw0 extends WebView {
     }
 
     public final void b(String str) {
-        ve4.b("[webview] #" + this.a + " " + str);
+        ue4.b("[webview] #" + this.a + " " + str);
     }
 
     public final void c(String str) {
@@ -131,13 +131,13 @@ public final class kw0 extends WebView {
         super.clearHistory();
     }
 
-    public final void d(String str, o4d o4dVar) {
+    public final void d(String str, n4d n4dVar) {
         ky0 ky0Var = this.G;
         if (ky0Var != null) {
             ky0Var.dismiss();
             this.G = null;
         }
-        a(o4dVar);
+        a(n4dVar);
         this.d = str;
         String X = ow0.X(str);
         b("loadUrl " + X + " with cached meta");
@@ -168,8 +168,8 @@ public final class kw0 extends WebView {
         if (this.c) {
             return;
         }
-        o4d a = o4d.a(this);
-        ka4 c = ka4.c();
+        n4d a = n4d.a(this);
+        ja4 c = ja4.c();
         if (a == null) {
             c.getClass();
         } else {
@@ -187,7 +187,7 @@ public final class kw0 extends WebView {
             return;
         }
         l11Var.d = a;
-        y0e.c(l11Var);
+        x0e.c(l11Var);
     }
 
     public final void f(ow0 ow0Var, nw0 nw0Var) {
@@ -254,7 +254,7 @@ public final class kw0 extends WebView {
     @Override // android.webkit.WebView
     public final void loadData(String str, String str2, String str3) {
         this.d = null;
-        StringBuilder l = utb.l("loadData ", str, " ", str2, " ");
+        StringBuilder l = ttb.l("loadData ", str, " ", str2, " ");
         l.append(str3);
         b(l.toString());
         super.loadData(str, str2, str3);
@@ -263,8 +263,8 @@ public final class kw0 extends WebView {
     @Override // android.webkit.WebView
     public final void loadDataWithBaseURL(String str, String str2, String str3, String str4, String str5) {
         this.d = null;
-        StringBuilder l = utb.l("loadDataWithBaseURL ", str, " ", str2, " ");
-        ny6.u(l, str3, " ", str4, " ");
+        StringBuilder l = ttb.l("loadDataWithBaseURL ", str, " ", str2, " ");
+        my6.u(l, str3, " ", str4, " ");
         l.append(str5);
         b(l.toString());
         super.loadDataWithBaseURL(str, str2, str3, str4, str5);
@@ -278,7 +278,7 @@ public final class kw0 extends WebView {
             this.G = null;
         }
         if (!this.c) {
-            a(ka4.c().b(ol.K0(str, true)));
+            a(ja4.c().b(ol.K0(str, true)));
         }
         this.d = str;
         String X = ow0.X(str);
@@ -345,7 +345,7 @@ public final class kw0 extends WebView {
         if (nw0Var != null) {
             getScrollX();
             getScrollY();
-            ((m) ((ls9) nw0Var).b).M.d0();
+            ((m) ((ks9) nw0Var).b).M.d0();
         }
         getScrollX();
         getScrollY();
@@ -453,7 +453,7 @@ public final class kw0 extends WebView {
             this.G = null;
         }
         if (!this.c) {
-            a(ka4.c().b(ol.K0(str, true)));
+            a(ja4.c().b(ol.K0(str, true)));
         }
         this.d = str;
         String X = ow0.X(str);

@@ -4,18 +4,18 @@ import android.content.Context;
 import android.graphics.Point;
 import android.widget.LinearLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class yi extends LinearLayout {
     public final /* synthetic */ byte a;
     public boolean b;
-    public final /* synthetic */ fv7 c;
+    public final /* synthetic */ ev7 c;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ yi(Context context, fv7 fv7Var, byte b) {
+    public /* synthetic */ yi(Context context, ev7 ev7Var, byte b) {
         super(context);
         this.a = b;
-        this.c = fv7Var;
+        this.c = ev7Var;
         this.b = false;
     }
 
@@ -23,10 +23,10 @@ public final class yi extends LinearLayout {
     public final void onMeasure(int i, int i2) {
         int i3;
         byte b = this.a;
-        fv7 fv7Var = this.c;
+        ev7 ev7Var = this.c;
         switch (b) {
             case 0:
-                xi xiVar = (xi) fv7Var;
+                xi xiVar = (xi) ev7Var;
                 this.b = true;
                 Point point = ol.q;
                 i3 = point.x > point.y ? 3 : 5;
@@ -36,7 +36,7 @@ public final class yi extends LinearLayout {
                 super.onMeasure(i, i2);
                 break;
             default:
-                dj djVar = (dj) fv7Var;
+                dj djVar = (dj) ev7Var;
                 this.b = true;
                 Point point2 = ol.q;
                 i3 = point2.x > point2.y ? 3 : 5;

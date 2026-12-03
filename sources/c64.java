@@ -7,7 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class c64 extends FrameLayout {
     public boolean a;
@@ -24,7 +24,7 @@ public abstract class c64 extends FrameLayout {
 
     @Override // android.view.ViewGroup
     public final boolean drawChild(Canvas canvas, View view, long j) {
-        if (this.a && (view instanceof c99)) {
+        if (this.a && (view instanceof b99)) {
             return true;
         }
         return super.drawChild(canvas, view, j);
@@ -32,7 +32,7 @@ public abstract class c64 extends FrameLayout {
 
     @Override // android.view.ViewGroup
     public final void measureChildWithMargins(View view, int i, int i2, int i3, int i4) {
-        if (!(view instanceof qrb)) {
+        if (!(view instanceof prb)) {
             super.measureChildWithMargins(view, i, i2, i3, i4);
             return;
         }
@@ -68,7 +68,7 @@ public abstract class c64 extends FrameLayout {
         if (!this.f && actionMasked == 2) {
             float x = motionEvent.getX();
             float y = motionEvent.getY();
-            if (this.c || yze.a(x, y, this.d, this.e) > ol.e) {
+            if (this.c || xze.a(x, y, this.d, this.e) > ol.e) {
                 this.c = true;
                 L.n = true;
                 L.e(x - this.d, y - this.e);

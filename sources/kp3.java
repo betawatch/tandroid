@@ -15,7 +15,7 @@ import org.telegram.ui.ActionBar.e;
 import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kp3 implements Runnable {
     public final /* synthetic */ byte a = 0;
@@ -51,7 +51,7 @@ public final /* synthetic */ class kp3 implements Runnable {
         r4 = null;
         r4 = null;
         SQLitePreparedStatement sQLitePreparedStatement = null;
-        fcb a = null;
+        ecb a = null;
         int i = this.b;
         long j = this.c;
         boolean z = this.d;
@@ -86,31 +86,31 @@ public final /* synthetic */ class kp3 implements Runnable {
                         if (Q != null) {
                             if (Q instanceof rl3) {
                                 try {
-                                    a = fcb.a(((rl3) Q).F0.h);
+                                    a = ecb.a(((rl3) Q).F0.h);
                                 } catch (Exception unused) {
                                 }
                             }
-                            fcb fcbVar = a;
+                            ecb ecbVar = a;
                             Q.getOrCreateStoryViewer().z();
                             ArrayList arrayList = new ArrayList();
                             arrayList.add(Long.valueOf(j));
                             if (z) {
                                 Q.getOrCreateStoryViewer().w1 = true;
                             }
-                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, fcbVar, false);
+                            Q.getOrCreateStoryViewer().K(launchActivity, storyItem, arrayList, 0, null, null, ecbVar, false);
                             return;
                         }
                         return;
                     }
                 }
-                b41.Y().Q(R.raw.error, 36, pf6.M0(2131744246, null)).k(false);
+                b41.Y().Q(R.raw.error, 36, of6.M0(2131744246, null)).k(false);
                 return;
             case 2:
-                pj7 pj7Var = (pj7) obj2;
+                oj7 oj7Var = (oj7) obj2;
                 String str2 = (String) obj;
                 if (z) {
                     try {
-                        SQLiteDatabase sQLiteDatabase = pj7Var.b;
+                        SQLiteDatabase sQLiteDatabase = oj7Var.b;
                         StringBuilder sb = new StringBuilder();
                         Locale locale = Locale.US;
                         sb.append("SELECT " + str2 + " FROM dialogs WHERE did = ");
@@ -156,7 +156,7 @@ public final /* synthetic */ class kp3 implements Runnable {
                     }
                 }
                 int i3 = r2 + i;
-                SQLiteDatabase sQLiteDatabase2 = pj7Var.getMessagesStorage().b;
+                SQLiteDatabase sQLiteDatabase2 = oj7Var.getMessagesStorage().b;
                 Locale locale2 = Locale.US;
                 SQLitePreparedStatement executeFast = sQLiteDatabase2.executeFast("UPDATE dialogs SET " + str2 + " = ? WHERE did = ?");
                 try {
@@ -185,21 +185,21 @@ public final /* synthetic */ class kp3 implements Runnable {
                     throw th;
                 }
             default:
-                ((pj7) obj2).E1(this.c, (List) obj, this.d, true, this.b);
+                ((oj7) obj2).E1(this.c, (List) obj, this.d, true, this.b);
                 return;
         }
     }
 
-    public /* synthetic */ kp3(pj7 pj7Var, long j, List list, boolean z, int i) {
-        this.e = pj7Var;
+    public /* synthetic */ kp3(oj7 oj7Var, long j, List list, boolean z, int i) {
+        this.e = oj7Var;
         this.c = j;
         this.f = list;
         this.d = z;
         this.b = i;
     }
 
-    public /* synthetic */ kp3(pj7 pj7Var, boolean z, String str, long j, int i, String str2) {
-        this.e = pj7Var;
+    public /* synthetic */ kp3(oj7 oj7Var, boolean z, String str, long j, int i, String str2) {
+        this.e = oj7Var;
         this.d = z;
         this.f = str;
         this.c = j;

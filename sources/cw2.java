@@ -8,19 +8,19 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class cw2 implements cc9, lw7, md {
+public final /* synthetic */ class cw2 implements bc9, kw7, md {
     public final /* synthetic */ ContactsActivity a;
 
     public /* synthetic */ cw2(ContactsActivity contactsActivity) {
         this.a = contactsActivity;
     }
 
-    @Override // cc9
+    @Override // bc9
     public final boolean c(int i, View view) {
         ContactsActivity contactsActivity = this.a;
-        sc9 adapter = contactsActivity.d.getAdapter();
+        rc9 adapter = contactsActivity.d.getAdapter();
         fw2 fw2Var = contactsActivity.b;
         if (adapter == fw2Var) {
             int S = fw2Var.S(i);
@@ -34,16 +34,16 @@ public final /* synthetic */ class cw2 implements cc9, lw7, md {
             }
         }
         boolean z = contactsActivity.J;
-        if (!z && !contactsActivity.K && (view instanceof vgc)) {
-            contactsActivity.n0((vgc) view);
+        if (!z && !contactsActivity.K && (view instanceof ugc)) {
+            contactsActivity.n0((ugc) view);
             return true;
         }
-        if (z || contactsActivity.K || !(view instanceof l09)) {
+        if (z || contactsActivity.K || !(view instanceof k09)) {
             return false;
         }
-        l09 l09Var = (l09) view;
-        if (l09Var.getUser() != null && l09Var.getUser().contact) {
-            contactsActivity.n0(l09Var);
+        k09 k09Var = (k09) view;
+        if (k09Var.getUser() != null && k09Var.getUser().contact) {
+            contactsActivity.n0(k09Var);
         }
         return true;
     }
@@ -51,10 +51,10 @@ public final /* synthetic */ class cw2 implements cc9, lw7, md {
     @Override // md
     public final void n(pd pdVar, int i) {
         ContactsActivity contactsActivity = this.a;
-        am6 am6Var = contactsActivity.a0;
-        ArrayList arrayList = new ArrayList(am6Var.m());
-        for (int i2 = 0; i2 < am6Var.m(); i2++) {
-            arrayList.add((TLRPC.User) am6Var.f(am6Var.j(i2)));
+        zl6 zl6Var = contactsActivity.a0;
+        ArrayList arrayList = new ArrayList(zl6Var.m());
+        for (int i2 = 0; i2 < zl6Var.m(); i2++) {
+            arrayList.add((TLRPC.User) zl6Var.f(zl6Var.j(i2)));
         }
         ix2 contactsController = contactsActivity.getContactsController();
         Activity parentActivity = contactsActivity.getParentActivity();
@@ -71,13 +71,13 @@ public final /* synthetic */ class cw2 implements cc9, lw7, md {
                 hashMap.put(user, tL_contact);
             }
             contactsController.d(false);
-            es7 notificationCenter = contactsController.getNotificationCenter();
-            int i4 = zg7.s5;
+            ds7 notificationCenter = contactsController.getNotificationCenter();
+            int i4 = yg7.s5;
             notificationCenter.k(2, 1);
-            contactsController.getNotificationCenter().k(es7.N, new Object[0]);
+            contactsController.getNotificationCenter().k(ds7.N, new Object[0]);
             l31 l31Var = new l31(parentActivity, contactsActivity.getResourceProvider());
             l31Var.setTimer();
-            l31Var.b.setText(pf6.G(hashMap.size(), "ContactsDeletedUndo", new Object[0]));
+            l31Var.b.setText(of6.G(hashMap.size(), "ContactsDeletedUndo", new Object[0]));
             r31 r31Var = new r31(contactsActivity.getResourceProvider(), parentActivity, true, true);
             r31Var.b = new xb2(contactsController, hashMap, (byte) 27);
             r31Var.c = new ww2(contactsController, arrayList, (byte) 2);
@@ -87,15 +87,15 @@ public final /* synthetic */ class cw2 implements cc9, lw7, md {
         contactsActivity.i0();
     }
 
-    @Override // lw7
-    public final e9d p0(View view, e9d e9dVar) {
-        fu5 I0 = ol.I0(e9dVar, false);
+    @Override // kw7
+    public final d9d p0(View view, d9d d9dVar) {
+        eu5 I0 = ol.I0(d9dVar, false);
         int i = I0.d;
         ContactsActivity contactsActivity = this.a;
         contactsActivity.l0 = i;
         ch0.i(contactsActivity.d, I0.b, i, a.getCurrentActionBarHeight(), contactsActivity.i0);
         contactsActivity.e0();
         contactsActivity.d0();
-        return e9d.b;
+        return d9d.b;
     }
 }

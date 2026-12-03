@@ -1,23 +1,38 @@
 // default package
 
 import android.content.Context;
-import android.view.MotionEvent;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Paint;
+import android.graphics.Shader;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class mq7 extends oc4 {
-    public final /* synthetic */ int F;
-    public final /* synthetic */ yn0 G;
+public final class mq7 extends View implements zx5 {
+    public final Paint a;
+    public int b;
+    public int c;
+    public final /* synthetic */ wq7 d;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public mq7(yn0 yn0Var, Context context, tq7 tq7Var, stb stbVar, ni7 ni7Var, int i) {
-        super(context, tq7Var, stbVar, ni7Var);
-        this.G = yn0Var;
-        this.F = i;
+    public mq7(wq7 wq7Var, Context context) {
+        super(context);
+        this.d = wq7Var;
+        this.a = new Paint();
     }
 
-    @Override // oc4, android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        return !((xq7) this.G.c).F0(this.F) && super.onInterceptTouchEvent(motionEvent);
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        int themedColor = this.d.getThemedColor(wtb.d6);
+        Paint paint = this.a;
+        if (paint.getShader() == null || this.b != themedColor || this.c != getHeight()) {
+            this.b = themedColor;
+            this.c = getHeight();
+            int alpha = Color.alpha(themedColor);
+            paint.setShader(new LinearGradient(0.0f, z00.d(60.0f, getHeight(), 0), 0.0f, getHeight(), new int[]{lo2.o(themedColor, (alpha * ds7.H3) / ds7.H4), lo2.o(themedColor, (alpha * ds7.F2) / ds7.H4), lo2.o(themedColor, (alpha * 96) / ds7.H4), lo2.o(themedColor, 0)}, (float[]) null, Shader.TileMode.CLAMP));
+        }
+        canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint);
     }
 }

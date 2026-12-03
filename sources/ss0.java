@@ -10,7 +10,7 @@ import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.tl.TL_account;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class ss0 implements Runnable {
     public final /* synthetic */ byte a;
@@ -58,7 +58,7 @@ public final /* synthetic */ class ss0 implements Runnable {
                     ky0Var.E();
                     break;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 7:
@@ -66,7 +66,7 @@ public final /* synthetic */ class ss0 implements Runnable {
                     ((dy0) obj).b.E();
                     break;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
             case 8:
@@ -110,11 +110,11 @@ public final /* synthetic */ class ss0 implements Runnable {
                 ArrayList d1 = ol.d1();
                 File file = (File) d1.get(0);
                 file.getAbsolutePath();
-                if (!TextUtils.isEmpty(mka.d0)) {
+                if (!TextUtils.isEmpty(lka.d0)) {
                     int size = d1.size();
                     for (int i = 0; i < size; i++) {
                         File file2 = (File) d1.get(i);
-                        if (file2.getAbsolutePath().startsWith(mka.d0) && file2.canWrite()) {
+                        if (file2.getAbsolutePath().startsWith(lka.d0) && file2.canWrite()) {
                             file = file2;
                         }
                     }
@@ -124,7 +124,7 @@ public final /* synthetic */ class ss0 implements Runnable {
                     ol.d3(new wq0(statFs.getBlockCountLong(), statFs.getBlockSizeLong(), statFs.getAvailableBlocksLong(), ba2Var));
                     break;
                 } catch (Exception e3) {
-                    ve4.g(e3, true);
+                    ue4.g(e3, true);
                     return;
                 }
             case 15:
@@ -151,7 +151,7 @@ public final /* synthetic */ class ss0 implements Runnable {
                 break;
             case 19:
                 cc1 cc1Var = (cc1) obj;
-                if (gc6.e(512)) {
+                if (fc6.e(512)) {
                     cc1Var.invalidateSelf();
                     break;
                 }
@@ -201,7 +201,7 @@ public final /* synthetic */ class ss0 implements Runnable {
                     og1Var.W = -1;
                 }
                 if (d21.a) {
-                    ve4.b("admin logs chatItemAnimator enable notifications");
+                    ue4.b("admin logs chatItemAnimator enable notifications");
                     break;
                 }
                 break;

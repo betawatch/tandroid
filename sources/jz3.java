@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class jz3 {
     public static final Object i = new Object();
@@ -23,15 +23,15 @@ public final class jz3 {
     public final boolean g;
     public final dd3 h;
 
-    public jz3(pq4 pq4Var) {
+    public jz3(oq4 oq4Var) {
         ReentrantReadWriteLock reentrantReadWriteLock = new ReentrantReadWriteLock();
         this.a = reentrantReadWriteLock;
         this.c = (byte) 3;
-        iz3 iz3Var = pq4Var.a;
+        iz3 iz3Var = oq4Var.a;
         this.f = iz3Var;
-        boolean z = pq4Var.b;
+        boolean z = oq4Var.b;
         this.g = z;
-        this.h = pq4Var.c;
+        this.h = oq4Var.c;
         this.d = new Handler(Looper.getMainLooper());
         this.b = new dt(0);
         ak akVar = new ak(this);
@@ -77,7 +77,7 @@ public final class jz3 {
 
     public final void c() {
         if (!(this.g)) {
-            knb.g("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
+            jnb.g("Set metadataLoadStrategy to LOAD_STRATEGY_MANUAL to execute manual loading");
             return;
         }
         if (b() == 1) {
@@ -123,7 +123,7 @@ public final class jz3 {
      */
     /* JADX WARN: Code restructure failed: missing block: B:109:0x0168, code lost:
     
-        ((cua) r13).b();
+        ((bua) r13).b();
      */
     /* JADX WARN: Code restructure failed: missing block: B:110:0x016e, code lost:
     
@@ -139,62 +139,62 @@ public final class jz3 {
     */
     public final CharSequence e(int i2, int i3, CharSequence charSequence) {
         int i4;
-        ydc[] ydcVarArr;
-        xfc xfcVar = null;
+        xdc[] xdcVarArr;
+        wfc wfcVar = null;
         if (!(b() == 1)) {
-            knb.g("Not initialized yet");
+            jnb.g("Not initialized yet");
             return null;
         }
         if (i2 < 0) {
-            of6.i("start cannot be negative");
+            nf6.i("start cannot be negative");
             return null;
         }
         if (i3 < 0) {
-            of6.i("end cannot be negative");
+            nf6.i("end cannot be negative");
             return null;
         }
         if (!(i2 <= i3)) {
-            of6.i("start should be <= than end");
+            nf6.i("start should be <= than end");
             return null;
         }
         if (charSequence == null) {
             return null;
         }
         if (!(i2 <= charSequence.length())) {
-            of6.i("start should be < than charSequence length");
+            nf6.i("start should be < than charSequence length");
             return null;
         }
         if (!(i3 <= charSequence.length())) {
-            of6.i("end should be < than charSequence length");
+            nf6.i("end should be < than charSequence length");
             return null;
         }
         if (charSequence.length() != 0 && i2 != i3) {
             aj2 aj2Var = (aj2) this.e.a;
             aj2Var.getClass();
-            boolean z = charSequence instanceof cua;
+            boolean z = charSequence instanceof bua;
             if (z) {
-                ((cua) charSequence).a();
+                ((bua) charSequence).a();
             } else {
                 try {
                     if (!(charSequence instanceof Spannable)) {
-                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, ydc.class) <= i3) {
-                            xfcVar = new xfc(charSequence);
+                        if ((charSequence instanceof Spanned) && ((Spanned) charSequence).nextSpanTransition(i2 - 1, i3 + 1, xdc.class) <= i3) {
+                            wfcVar = new wfc(charSequence);
                         }
-                        if (xfcVar != null && (ydcVarArr = (ydc[]) xfcVar.b.getSpans(i2, i3, ydc.class)) != null && ydcVarArr.length > 0) {
-                            for (ydc ydcVar : ydcVarArr) {
-                                int spanStart = xfcVar.b.getSpanStart(ydcVar);
-                                int spanEnd = xfcVar.b.getSpanEnd(ydcVar);
+                        if (wfcVar != null && (xdcVarArr = (xdc[]) wfcVar.b.getSpans(i2, i3, xdc.class)) != null && xdcVarArr.length > 0) {
+                            for (xdc xdcVar : xdcVarArr) {
+                                int spanStart = wfcVar.b.getSpanStart(xdcVar);
+                                int spanEnd = wfcVar.b.getSpanEnd(xdcVar);
                                 if (spanStart != i3) {
-                                    xfcVar.removeSpan(ydcVar);
+                                    wfcVar.removeSpan(xdcVar);
                                 }
                                 i2 = Math.min(spanStart, i2);
                                 i3 = Math.max(spanEnd, i3);
                             }
                         }
                         if (i2 == i3 && i2 < charSequence.length()) {
-                            r04 r04Var = new r04((gk7) ((hea) aj2Var.b).c);
+                            r04 r04Var = new r04((fk7) ((gea) aj2Var.b).c);
                             int codePointAt = Character.codePointAt(charSequence, i2);
-                            xfc xfcVar2 = xfcVar;
+                            wfc wfcVar2 = wfcVar;
                             int i5 = 0;
                             loop1: while (true) {
                                 i4 = i2;
@@ -212,35 +212,35 @@ public final class jz3 {
                                             codePointAt = Character.codePointAt(charSequence, i2);
                                         }
                                     } else if (a == 3) {
-                                        if (!aj2Var.B(charSequence, i4, i2, ((gk7) r04Var.f).b)) {
-                                            if (xfcVar2 == null) {
-                                                xfcVar2 = new xfc((Spannable) new SpannableString(charSequence));
+                                        if (!aj2Var.B(charSequence, i4, i2, ((fk7) r04Var.f).b)) {
+                                            if (wfcVar2 == null) {
+                                                wfcVar2 = new wfc((Spannable) new SpannableString(charSequence));
                                             }
-                                            xfcVar2.setSpan(new ydc(((gk7) r04Var.f).b), i4, i2, 33);
+                                            wfcVar2.setSpan(new xdc(((fk7) r04Var.f).b), i4, i2, 33);
                                             i5++;
                                         }
                                     }
                                 }
                             }
-                            if (r04Var.a == 2 && ((gk7) r04Var.e).b != null && ((r04Var.c > 1 || r04Var.d()) && i5 < Integer.MAX_VALUE && !aj2Var.B(charSequence, i4, i2, ((gk7) r04Var.e).b))) {
-                                if (xfcVar2 == null) {
-                                    xfcVar2 = new xfc(charSequence);
+                            if (r04Var.a == 2 && ((fk7) r04Var.e).b != null && ((r04Var.c > 1 || r04Var.d()) && i5 < Integer.MAX_VALUE && !aj2Var.B(charSequence, i4, i2, ((fk7) r04Var.e).b))) {
+                                if (wfcVar2 == null) {
+                                    wfcVar2 = new wfc(charSequence);
                                 }
-                                xfcVar2.setSpan(new ydc(((gk7) r04Var.e).b), i4, i2, 33);
+                                wfcVar2.setSpan(new xdc(((fk7) r04Var.e).b), i4, i2, 33);
                             }
-                            if (xfcVar2 != null) {
-                                return xfcVar2.b;
+                            if (wfcVar2 != null) {
+                                return wfcVar2.b;
                             }
                         }
                     }
                 } finally {
                     if (z) {
-                        ((cua) charSequence).b();
+                        ((bua) charSequence).b();
                     }
                 }
             }
-            xfcVar = new xfc((Spannable) charSequence);
-            if (xfcVar != null) {
+            wfcVar = new wfc((Spannable) charSequence);
+            if (wfcVar != null) {
                 while (r6 < r5) {
                 }
             }
@@ -251,7 +251,7 @@ public final class jz3 {
     }
 
     public final void f(gz3 gz3Var) {
-        a3f.a(gz3Var, "initCallback cannot be null");
+        z2f.a(gz3Var, "initCallback cannot be null");
         this.a.writeLock().lock();
         try {
             if (this.c == 1 || this.c == 2) {

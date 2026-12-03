@@ -6,7 +6,7 @@ import android.view.ViewTreeObserver;
 import org.telegram.ui.ActionBar.a;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
     public final /* synthetic */ byte a;
@@ -44,7 +44,7 @@ public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
                 if (measuredHeight2 > measuredHeight) {
                     measuredHeight2 = i + measuredHeight;
                 }
-                View view2 = ((pd9) obj).a;
+                View view2 = ((od9) obj).a;
                 if (!(view2 instanceof ld2)) {
                     if (view2 instanceof em1) {
                         aVar = ((e) xg1Var).actionBar;
@@ -79,15 +79,15 @@ public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
                     int currentItemTop = k22Var.getCurrentItemTop();
                     if (currentItemTop == Integer.MAX_VALUE) {
                         z = q52Var.f;
-                    } else if (dn9.f(13.0f, w22Var.q0(), currentItemTop) <= k22Var.getButtonsHideOffset()) {
+                    } else if (cn9.f(13.0f, w22Var.q0(), currentItemTop) <= k22Var.getButtonsHideOffset()) {
                         z = true;
                     }
                     final float f = q52Var.d;
                     final float f2 = z ? 1.0f : 0.0f;
-                    nva nvaVar = new nva(new pn4(0.0f));
-                    nvaVar.b(new su3() { // from class: i12
+                    mva mvaVar = new mva(new on4(0.0f));
+                    mvaVar.b(new su3() { // from class: i12
                         @Override // su3
-                        public final void a(nva nvaVar2, float f3, float f4) {
+                        public final void a(mva mvaVar2, float f3, float f4) {
                             float f5 = f3 / 500.0f;
                             w22 w22Var2 = w22.this;
                             c22 c22Var = w22Var2.j1;
@@ -99,13 +99,13 @@ public final class tg1 implements ViewTreeObserver.OnPreDrawListener {
                             w22Var2.q1(w22Var2.I1, 0);
                         }
                     });
-                    nvaVar.a(new v21(w22Var, sr0Var, b2));
-                    ova ovaVar = new ova(500.0f);
-                    nvaVar.m = ovaVar;
-                    ovaVar.a(1.0f);
-                    nvaVar.m.b(1000.0f);
-                    nvaVar.h();
-                    w22Var.z2 = nvaVar;
+                    mvaVar.a(new v21(w22Var, sr0Var, b2));
+                    nva nvaVar = new nva(500.0f);
+                    mvaVar.m = nvaVar;
+                    nvaVar.a(1.0f);
+                    mvaVar.m.b(1000.0f);
+                    mvaVar.h();
+                    w22Var.z2 = mvaVar;
                     break;
                 }
                 break;

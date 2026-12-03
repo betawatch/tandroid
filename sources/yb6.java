@@ -1,21 +1,7 @@
 // default package
 
-import android.os.Looper;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class yb6 {
-    public final hi5 a;
-    public volatile wb6 b;
-
-    public yb6(Looper looper, Object obj, String str) {
-        this.a = new hi5(looper);
-        v2f.i(obj, "Listener must not be null");
-        v2f.f(str);
-        this.b = new wb6(obj, str);
-    }
-
-    public final void a(xb6 xb6Var) {
-        this.a.execute(new pv4((Object) this, (Object) xb6Var, (byte) 15));
-    }
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public interface yb6 {
+    void invoke(Object obj);
 }

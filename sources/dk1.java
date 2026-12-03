@@ -3,38 +3,38 @@
 import android.app.Activity;
 import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class dk1 extends FrameLayout {
-    public final qfc a;
-    public final stb b;
+    public final pfc a;
+    public final rtb b;
     public final int c;
     public final int d;
     public final ge e;
     public final /* synthetic */ fk1 f;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public dk1(fk1 fk1Var, Activity activity, int i, int i2, int i3, ge geVar, stb stbVar) {
+    public dk1(fk1 fk1Var, Activity activity, int i, int i2, int i3, ge geVar, rtb rtbVar) {
         super(activity);
         this.f = fk1Var;
         this.d = i;
         this.c = i2;
-        this.b = stbVar;
+        this.b = rtbVar;
         this.e = geVar;
-        qfc qfcVar = new qfc(activity, i2, i3, true, new c(this, (byte) 25), new re1((Object) this, (byte) 3), null, stbVar);
-        this.a = qfcVar;
+        pfc pfcVar = new pfc(activity, i2, i3, true, new c(this, (byte) 25), new re1((Object) this, (byte) 3), null, rtbVar);
+        this.a = pfcVar;
         setClipChildren(false);
         setClipToPadding(false);
-        qfcVar.setClipToPadding(false);
-        qfcVar.z1(ol.M(12.0f), ol.M(16.0f), false);
-        qfcVar.g3.r = false;
-        qfcVar.setCaptureSectionsDecoratorAllowed(true);
-        qfcVar.setOverScrollMode(0);
-        addView(qfcVar, tye.c(-1.0f, -1));
-        qfcVar.setOnScrollListener(new ck1(this, geVar, (byte) 0));
-        e25 e25Var = fk1Var.x.d1;
-        if (e25Var != null) {
-            e25Var.b(qfcVar);
+        pfcVar.setClipToPadding(false);
+        pfcVar.z1(ol.M(12.0f), ol.M(16.0f), false);
+        pfcVar.g3.r = false;
+        pfcVar.setCaptureSectionsDecoratorAllowed(true);
+        pfcVar.setOverScrollMode(0);
+        addView(pfcVar, sye.c(-1.0f, -1));
+        pfcVar.setOnScrollListener(new ck1(this, geVar, (byte) 0));
+        d25 d25Var = fk1Var.x.d1;
+        if (d25Var != null) {
+            d25Var.b(pfcVar);
         }
     }
 

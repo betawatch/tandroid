@@ -1,20 +1,18 @@
 // default package
 
-import j$.util.function.Consumer$-CC;
-import java.util.function.Consumer;
-import org.telegram.ui.LaunchActivity;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class t56 implements Consumer {
-    @Override // java.util.function.Consumer
-    /* renamed from: accept */
-    public final void x(Object obj) {
-        ((Boolean) obj).getClass();
-        String str = LaunchActivity.C1;
-    }
+public final class t56 implements View.OnLayoutChangeListener {
+    public boolean a;
 
-    public final /* synthetic */ Consumer andThen(Consumer consumer) {
-        return Consumer$-CC.$default$andThen(this, consumer);
+    @Override // android.view.View.OnLayoutChangeListener
+    public final void onLayoutChange(View view, int i, int i2, int i3, int i4, int i5, int i6, int i7, int i8) {
+        boolean z = i4 - i2 > i3 - i;
+        if (z != this.a) {
+            ol.d3(new go3(this, (byte) 22));
+            this.a = z;
+        }
     }
 }

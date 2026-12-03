@@ -2,7 +2,7 @@
 
 import android.os.Bundle;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class qu2 {
     public static final String f;
@@ -18,7 +18,7 @@ public final class qu2 {
     public final Bundle e;
 
     static {
-        String str = hic.a;
+        String str = gic.a;
         f = "0";
         g = "1";
         h = "2";
@@ -41,7 +41,7 @@ public final class qu2 {
         String string = bundle.getString(g);
         string.getClass();
         String str = h;
-        w2f.f(bundle.containsKey(str));
+        v2f.f(bundle.containsKey(str));
         int i4 = bundle.getInt(str);
         Bundle bundle2 = bundle.getBundle(i);
         int i5 = bundle.getInt(k, 0);

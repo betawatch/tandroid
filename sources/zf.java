@@ -10,7 +10,7 @@ import org.telegram.ui.Components.EditTextBoldCursor;
 import org.telegram.ui.ThemeActivity;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class zf implements md, kv2 {
     public final /* synthetic */ byte a = 3;
@@ -20,10 +20,10 @@ public final /* synthetic */ class zf implements md, kv2 {
     public final /* synthetic */ Object e;
     public final /* synthetic */ Object f;
 
-    public /* synthetic */ zf(wp wpVar, je6 je6Var, gx6 gx6Var, IOException iOException, boolean z) {
+    public /* synthetic */ zf(wp wpVar, ie6 ie6Var, fx6 fx6Var, IOException iOException, boolean z) {
         this.c = wpVar;
-        this.d = je6Var;
-        this.e = gx6Var;
+        this.d = ie6Var;
+        this.e = fx6Var;
         this.f = iOException;
         this.b = z;
     }
@@ -31,7 +31,7 @@ public final /* synthetic */ class zf implements md, kv2 {
     @Override // kv2
     public final void accept(Object obj) {
         wp wpVar = (wp) this.c;
-        ((w37) obj).w(wpVar.b, (s37) wpVar.c, (je6) this.d, (gx6) this.e, (IOException) this.f, this.b);
+        ((v37) obj).w(wpVar.b, (r37) wpVar.c, (ie6) this.d, (fx6) this.e, (IOException) this.f, this.b);
     }
 
     @Override // md
@@ -45,21 +45,21 @@ public final /* synthetic */ class zf implements md, kv2 {
         Object obj4 = this.c;
         switch (b) {
             case 0:
-                fv7 fv7Var = (fv7) obj4;
-                fv7 fv7Var2 = (fv7) obj3;
-                fv7 fv7Var3 = (fv7) obj2;
+                ev7 ev7Var = (ev7) obj4;
+                ev7 ev7Var2 = (ev7) obj3;
+                ev7 ev7Var3 = (ev7) obj2;
                 jf jfVar = (jf) obj;
                 if (z) {
-                    qj.d(fv7Var, fv7Var2, fv7Var3);
+                    qj.d(ev7Var, ev7Var2, ev7Var3);
                 }
-                int value = fv7Var3.getValue();
-                int value2 = fv7Var2.getValue();
-                int value3 = fv7Var.getValue();
-                b68 b68Var = (b68) jfVar.c;
+                int value = ev7Var3.getValue();
+                int value2 = ev7Var2.getValue();
+                int value3 = ev7Var.getValue();
+                a68 a68Var = (a68) jfVar.c;
                 int i3 = jfVar.b;
                 EditTextBoldCursor editTextBoldCursor = (EditTextBoldCursor) jfVar.d;
                 if (i3 == 8) {
-                    int[] iArr = b68Var.y;
+                    int[] iArr = a68Var.y;
                     iArr[0] = value;
                     iArr[1] = value2 + 1;
                     iArr[2] = value3;
@@ -86,7 +86,7 @@ public final /* synthetic */ class zf implements md, kv2 {
             default:
                 bw1 bw1Var2 = (bw1) obj;
                 TwoStepVerificationActivity twoStepVerificationActivity = new TwoStepVerificationActivity();
-                ox1 ox1Var = new ox1(bw1Var2, (t87) obj3, (dda) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
+                ox1 ox1Var = new ox1(bw1Var2, (s87) obj3, (cda) obj4, (TL_keyboard.KeyboardButtonProto) obj2, twoStepVerificationActivity, this.b);
                 twoStepVerificationActivity.a0 = (byte) 0;
                 twoStepVerificationActivity.c0 = ox1Var;
                 bw1Var2.presentFragment(twoStepVerificationActivity);
@@ -102,19 +102,19 @@ public final /* synthetic */ class zf implements md, kv2 {
         this.f = contentsettings;
     }
 
-    public /* synthetic */ zf(dda ddaVar, boolean z, t87 t87Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, bw1 bw1Var) {
-        this.c = ddaVar;
+    public /* synthetic */ zf(cda cdaVar, boolean z, s87 s87Var, TL_keyboard.KeyboardButtonProto keyboardButtonProto, bw1 bw1Var) {
+        this.c = cdaVar;
         this.b = z;
-        this.d = t87Var;
+        this.d = s87Var;
         this.e = keyboardButtonProto;
         this.f = bw1Var;
     }
 
-    public /* synthetic */ zf(boolean z, fv7 fv7Var, fv7 fv7Var2, fv7 fv7Var3, jf jfVar) {
+    public /* synthetic */ zf(boolean z, ev7 ev7Var, ev7 ev7Var2, ev7 ev7Var3, jf jfVar) {
         this.b = z;
-        this.c = fv7Var;
-        this.d = fv7Var2;
-        this.e = fv7Var3;
+        this.c = ev7Var;
+        this.d = ev7Var2;
+        this.e = ev7Var3;
         this.f = jfVar;
     }
 }

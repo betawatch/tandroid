@@ -1,13 +1,91 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class kl8 {
-    public final long a;
-    public final long b;
+import android.os.Handler;
 
-    public kl8(long j, long j2) {
-        this.a = j;
-        this.b = j2;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class kl8 implements u7c {
+    public final hy9 a;
+    public final dm4 b = new dm4((byte) 3, false);
+    public final bk7 c = new bk7();
+    public long d = -9223372036854775807L;
+    public final /* synthetic */ ll8 e;
+
+    public kl8(ll8 ll8Var, n17 n17Var) {
+        this.e = ll8Var;
+        this.a = new hy9(n17Var, null, null);
+    }
+
+    @Override // u7c
+    public final void a(long j, int i, int i2, int i3, t7c t7cVar) {
+        long j2;
+        long j3;
+        this.a.a(j, i, i2, i3, t7cVar);
+        while (this.a.A(false)) {
+            bk7 bk7Var = this.c;
+            bk7Var.clear();
+            if (this.a.F(this.b, bk7Var, 0, false) == -4) {
+                bk7Var.e();
+            } else {
+                bk7Var = null;
+            }
+            if (bk7Var != null) {
+                long j4 = bk7Var.e;
+                zj7 a = this.e.c.a(bk7Var);
+                if (a != null) {
+                    g74 g74Var = (g74) a.a[0];
+                    String str = g74Var.a;
+                    String str2 = g74Var.b;
+                    if ("urn:mpeg:dash:event:2012".equals(str) && ("1".equals(str2) || "2".equals(str2) || "3".equals(str2))) {
+                        try {
+                            j3 = gic.W(gic.r(g74Var.e));
+                        } catch (f38 unused) {
+                            j3 = -9223372036854775807L;
+                        }
+                        if (j3 != -9223372036854775807L) {
+                            jl8 jl8Var = new jl8(j4, j3);
+                            Handler handler = this.e.d;
+                            handler.sendMessage(handler.obtainMessage(1, jl8Var));
+                        }
+                    }
+                }
+            }
+        }
+        hy9 hy9Var = this.a;
+        dy9 dy9Var = hy9Var.a;
+        synchronized (hy9Var) {
+            int i4 = hy9Var.s;
+            j2 = i4 == 0 ? -1L : hy9Var.j(i4);
+        }
+        dy9Var.b(j2);
+    }
+
+    @Override // u7c
+    public final void b(c38 c38Var, int i, int i2) {
+        this.a.b(c38Var, i, 0);
+    }
+
+    @Override // u7c
+    public final int c(y83 y83Var, int i, boolean z) {
+        return this.a.c(y83Var, i, z);
+    }
+
+    @Override // u7c
+    public final void e(int i, c38 c38Var) {
+        b(c38Var, i, 0);
+    }
+
+    @Override // u7c
+    public final int f(y83 y83Var, int i, boolean z) {
+        return c(y83Var, i, z);
+    }
+
+    @Override // u7c
+    public final void g(cr4 cr4Var) {
+        this.a.g(cr4Var);
+    }
+
+    @Override // u7c
+    public final void d(long j) {
     }
 }

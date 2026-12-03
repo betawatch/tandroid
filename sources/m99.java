@@ -1,36 +1,36 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class m99 implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ p99 b;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import org.telegram.messenger.ImageReceiver;
 
-    public /* synthetic */ m99(p99 p99Var, byte b) {
-        this.a = b;
-        this.b = p99Var;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class m99 extends ImageReceiver {
+    public final /* synthetic */ byte K1;
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ m99(View view, byte b) {
+        super(view);
+        this.K1 = b;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        switch (this.a) {
+    @Override // org.telegram.messenger.ImageReceiver
+    public final boolean h0(Drawable drawable, String str, int i, boolean z, int i2) {
+        switch (this.K1) {
             case 0:
-                if (this.b.a.getImageReceiver().y() != null && !this.b.a.getImageReceiver().y().l0 && !this.b.a.getImageReceiver().y().t()) {
-                    this.b.a.getImageReceiver().y().start();
+                if (drawable instanceof k79) {
+                    ((k79) drawable).J(0, false, true);
                 }
-                this.b.F = false;
-                break;
+                return super.h0(drawable, str, i, z, i2);
             default:
-                p99 p99Var = this.b;
-                r99 r99Var = p99Var.Q;
-                try {
-                    p99Var.performHapticFeedback(0);
-                } catch (Exception unused) {
+                boolean h0 = super.h0(drawable, str, i, z, i2);
+                if (h0 && (drawable instanceof k79)) {
+                    k79 k79Var = (k79) drawable;
+                    k79Var.J(0, false, true);
+                    k79Var.stop();
                 }
-                r99Var.n0 = r99Var.U.indexOf(p99Var.e);
-                r99Var.m0 = p99Var.e;
-                r99Var.invalidate();
-                break;
+                return h0;
         }
     }
 }

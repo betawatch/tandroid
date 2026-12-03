@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class eq extends aj2 {
     public boolean E;
@@ -33,10 +33,10 @@ public final class eq extends aj2 {
         super.D(attributeSet, R.attr.seekBarStyle);
         dq dqVar = this.r;
         Context context = dqVar.getContext();
-        int[] iArr = g79.g;
-        ys9 v = ys9.v(context, attributeSet, iArr, R.attr.seekBarStyle);
+        int[] iArr = f79.g;
+        xs9 v = xs9.v(context, attributeSet, iArr, R.attr.seekBarStyle);
         TypedArray typedArray = (TypedArray) v.c;
-        knc.k(dqVar, dqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, R.attr.seekBarStyle);
+        jnc.k(dqVar, dqVar.getContext(), iArr, attributeSet, (TypedArray) v.c, R.attr.seekBarStyle);
         Drawable p = v.p(0);
         if (p != null) {
             dqVar.setThumb(p);

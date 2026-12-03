@@ -1,37 +1,53 @@
 // default package
 
-import android.util.Log;
+import j$.util.Objects;
 
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ajd extends rhd {
-    public final /* synthetic */ byte i;
+public final class ajd extends kid {
+    public static final ajd w = new ajd(0, new Object[0]);
+    public final transient Object[] r;
+    public final transient int s;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ ajd(ys9 ys9Var, String str, Object obj, byte b) {
-        super(ys9Var, str, obj);
-        this.i = b;
+    public ajd(int i, Object[] objArr) {
+        super((byte) 3);
+        this.r = objArr;
+        this.s = i;
     }
 
-    @Override // rhd
-    public final /* synthetic */ Object d(String str) {
-        switch (this.i) {
-            case 0:
-                if (ysf.c.matcher(str).matches()) {
-                    return Boolean.TRUE;
-                }
-                if (ysf.d.matcher(str).matches()) {
-                    return Boolean.FALSE;
-                }
-                String str2 = this.b;
-                StringBuilder sb = new StringBuilder(str.length() + str2.length() + 28);
-                sb.append("Invalid boolean value for ");
-                sb.append(str2);
-                sb.append(": ");
-                sb.append(str);
-                Log.e("PhenotypeFlag", sb.toString());
-                return null;
-            default:
-                return str;
-        }
+    @Override // java.util.List
+    public final Object get(int i) {
+        qff.a(i, this.s);
+        Object obj = this.r[i];
+        Objects.requireNonNull(obj);
+        return obj;
+    }
+
+    @Override // sad
+    public final Object[] r() {
+        return this.r;
+    }
+
+    @Override // sad
+    public final int s() {
+        return 0;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.List
+    public final int size() {
+        return this.s;
+    }
+
+    @Override // sad
+    public final int t() {
+        return this.s;
+    }
+
+    @Override // kid, sad
+    public final int w(Object[] objArr) {
+        Object[] objArr2 = this.r;
+        int i = this.s;
+        System.arraycopy(objArr2, 0, objArr, 0, i);
+        return i;
     }
 }

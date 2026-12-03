@@ -1,27 +1,19 @@
 // default package
 
-import com.google.android.gms.tasks.Task;
-import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicInteger;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class lye {
-    public static f36 a() {
-        e36 e36Var = (e36) pk7.c().a(e36.class);
-        mhe mheVar = e36Var.b;
-        mheVar.getClass();
-        c9f c9fVar = e36Var.a;
-        f36 f36Var = new f36(mheVar, c9fVar, (Executor) e36Var.c.a.get());
-        hea heaVar = new hea();
-        heaVar.c = f36Var.f;
-        nyd nydVar = new nyd((byte) 7);
-        nydVar.c = f36.e();
-        heaVar.d = new pze(nydVar);
-        dy dyVar = new dy(heaVar, 1);
-        Task task = c9fVar.e;
-        utb.c(1, new de1(c9fVar, dyVar, rse.c, task.isSuccessful() ? (String) task.getResult() : s66.c.a(c9fVar.g), (byte) 3));
-        ((AtomicInteger) ((mhe) f36Var.d.get()).b).incrementAndGet();
-        return f36Var;
+public final class lye implements wv7 {
+    public static final lye a = new lye();
+
+    static {
+        ttb.y(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, ttb.t(ttb.p(ptd.class, new krd(1)), 2)), 3)), 4)));
+    }
+
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
+        }
+        throw null;
     }
 }

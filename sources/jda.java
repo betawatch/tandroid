@@ -1,27 +1,42 @@
 // default package
 
+import android.content.Context;
+import android.view.MotionEvent;
 import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
+import android.widget.FrameLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jda extends fd9 {
-    public final /* synthetic */ ky1 a;
+public final class jda extends FrameLayout {
+    public final /* synthetic */ mda a;
 
-    public jda(ky1 ky1Var) {
-        this.a = ky1Var;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public jda(mda mdaVar, Context context) {
+        super(context);
+        this.a = mdaVar;
     }
 
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        ky1 ky1Var = this.a;
-        View view = ky1Var.u;
-        boolean z = ky1Var.w.H0() != 0;
-        Boolean bool = ky1Var.x;
-        if (bool == null || z != bool.booleanValue()) {
-            view.animate().cancel();
-            view.animate().alpha(z ? 1.0f : 0.0f).setDuration(150L).start();
-            ky1Var.x = Boolean.valueOf(z);
+    @Override // android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        mda mdaVar = this.a;
+        View contentView = mdaVar.getContentView();
+        int[] iArr = new int[2];
+        contentView.getLocationInWindow(iArr);
+        iArr[0] = iArr[0] + mdaVar.E;
+        iArr[1] = iArr[1] + mdaVar.F;
+        getLocationInWindow(new int[2]);
+        if (motionEvent.getAction() != 0 || motionEvent.getX() > iArr[0]) {
+            if (motionEvent.getX() < contentView.getWidth() + iArr[0] && motionEvent.getY() > iArr[1]) {
+                if (motionEvent.getY() < contentView.getHeight() + iArr[1]) {
+                    motionEvent.offsetLocation(r2[0] - iArr[0], (ol.m + r2[1]) - iArr[1]);
+                    return contentView.dispatchTouchEvent(motionEvent);
+                }
+            }
         }
+        if (!mdaVar.A && !mdaVar.D) {
+            mdaVar.D = true;
+            mdaVar.l(new mva[0]);
+        }
+        return true;
     }
 }

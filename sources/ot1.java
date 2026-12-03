@@ -6,9 +6,9 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ot1 extends ura {
+public final class ot1 extends tra {
     public final /* synthetic */ byte N0;
     public final Object O0;
 
@@ -19,14 +19,14 @@ public final class ot1 extends ura {
         this.O0 = atomicReference;
     }
 
-    @Override // ura
+    @Override // tra
     public final boolean k(CharSequence charSequence) {
-        ura uraVar;
+        tra traVar;
         switch (this.N0) {
             case 1:
                 AtomicReference atomicReference = (AtomicReference) this.O0;
-                if (atomicReference != null && (uraVar = (ura) atomicReference.get()) != null) {
-                    uraVar.k(charSequence);
+                if (atomicReference != null && (traVar = (tra) atomicReference.get()) != null) {
+                    traVar.k(charSequence);
                 }
                 return l(charSequence, false);
             default:
@@ -34,12 +34,12 @@ public final class ot1 extends ura {
         }
     }
 
-    @Override // ura, android.view.View
+    @Override // tra, android.view.View
     public final void onAttachedToWindow() {
         switch (this.N0) {
             case 2:
                 super.onAttachedToWindow();
-                ((f98) this.O0).s.a();
+                ((e98) this.O0).s.a();
                 break;
             default:
                 super.onAttachedToWindow();
@@ -47,12 +47,12 @@ public final class ot1 extends ura {
         }
     }
 
-    @Override // ura, android.view.View
+    @Override // tra, android.view.View
     public final void onDetachedFromWindow() {
         switch (this.N0) {
             case 2:
                 super.onDetachedFromWindow();
-                ((f98) this.O0).s.b();
+                ((e98) this.O0).s.b();
                 break;
             default:
                 super.onDetachedFromWindow();
@@ -60,7 +60,7 @@ public final class ot1 extends ura {
         }
     }
 
-    @Override // ura, android.view.View
+    @Override // tra, android.view.View
     public final void onDraw(Canvas canvas) {
         switch (this.N0) {
             case 3:
@@ -77,7 +77,7 @@ public final class ot1 extends ura {
         }
     }
 
-    @Override // ura, android.view.View
+    @Override // tra, android.view.View
     public final void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfo accessibilityNodeInfo) {
         switch (this.N0) {
             case 3:
@@ -109,13 +109,13 @@ public final class ot1 extends ura {
         }
     }
 
-    @Override // ura
+    @Override // tra
     public final void setTextColor(int i) {
         switch (this.N0) {
             case 3:
                 ProfileActivity profileActivity = (ProfileActivity) this.O0;
                 profileActivity.J5 = i;
-                super.setTextColor(lo2.f(profileActivity.G5, i, xtb.v0(xtb.G6, profileActivity.A0)));
+                super.setTextColor(lo2.f(profileActivity.G5, i, wtb.v0(wtb.G6, profileActivity.A0)));
                 break;
             default:
                 super.setTextColor(i);
@@ -125,7 +125,7 @@ public final class ot1 extends ura {
 
     @Override // android.view.View
     public final void setTranslationY(float f) {
-        ura uraVar;
+        tra traVar;
         byte b = this.N0;
         Object obj = this.O0;
         switch (b) {
@@ -144,8 +144,8 @@ public final class ot1 extends ura {
                 break;
             case 1:
                 AtomicReference atomicReference = (AtomicReference) obj;
-                if (atomicReference != null && (uraVar = (ura) atomicReference.get()) != null) {
-                    uraVar.setTranslationY(f);
+                if (atomicReference != null && (traVar = (tra) atomicReference.get()) != null) {
+                    traVar.setTranslationY(f);
                 }
                 super.setTranslationY(f);
                 break;

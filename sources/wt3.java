@@ -15,7 +15,7 @@ import java.lang.reflect.InvocationTargetException;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class wt3 extends ListView {
     public final Rect a;
@@ -28,7 +28,7 @@ public class wt3 extends ListView {
     public boolean n;
     public final boolean r;
     public boolean s;
-    public ub6 w;
+    public tb6 w;
     public p1 x;
 
     public wt3(Context context, boolean z) {
@@ -114,19 +114,19 @@ public class wt3 extends ListView {
                             childAt2.setPressed(false);
                         }
                     }
-                    ub6 ub6Var = this.w;
+                    tb6 tb6Var = this.w;
                     if (!z) {
-                        if (ub6Var == null) {
-                            ub6Var = new ub6(this);
-                            this.w = ub6Var;
+                        if (tb6Var == null) {
+                            tb6Var = new tb6(this);
+                            this.w = tb6Var;
                         }
-                        ub6Var.F = true;
-                        ub6Var.onTouch(this, motionEvent);
-                    } else if (ub6Var != null) {
-                        if (ub6Var.F) {
-                            ub6Var.d();
+                        tb6Var.F = true;
+                        tb6Var.onTouch(this, motionEvent);
+                    } else if (tb6Var != null) {
+                        if (tb6Var.F) {
+                            tb6Var.d();
                         }
-                        ub6Var.F = false;
+                        tb6Var.F = false;
                     }
                     return z;
                 }
@@ -140,7 +140,7 @@ public class wt3 extends ListView {
                 childAt2 = getChildAt(this.f - getFirstVisiblePosition());
                 if (childAt2 != null) {
                 }
-                ub6 ub6Var2 = this.w;
+                tb6 tb6Var2 = this.w;
                 if (!z) {
                 }
                 return z;
@@ -246,7 +246,7 @@ public class wt3 extends ListView {
             childAt2 = getChildAt(this.f - getFirstVisiblePosition());
             if (childAt2 != null) {
             }
-            ub6 ub6Var22 = this.w;
+            tb6 tb6Var22 = this.w;
             if (!z) {
             }
             return z;
@@ -261,7 +261,7 @@ public class wt3 extends ListView {
         childAt2 = getChildAt(this.f - getFirstVisiblePosition());
         if (childAt2 != null) {
         }
-        ub6 ub6Var222 = this.w;
+        tb6 tb6Var222 = this.w;
         if (!z) {
         }
         return z;

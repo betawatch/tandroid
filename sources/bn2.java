@@ -27,9 +27,9 @@ import org.telegram.messenger.Utilities;
 import org.telegram.messenger.camera.CameraView;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public abstract class bn2 extends FrameLayout implements by5 {
+public abstract class bn2 extends FrameLayout implements ay5 {
     public final int E;
     public final LinearGradient F;
     public final Matrix G;
@@ -53,7 +53,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
     public float a0;
     public final w73 b;
     public float b0;
-    public final x39 c;
+    public final w39 c;
     public float c0;
     public CameraView d;
     public float d0;
@@ -77,8 +77,8 @@ public abstract class bn2 extends FrameLayout implements by5 {
     public an2 r;
     public boolean r0;
     public an2 s;
-    public iyb s0;
-    public tr8 t0;
+    public hyb s0;
+    public sr8 t0;
     public boolean u0;
     public long v0;
     public final Paint w;
@@ -89,7 +89,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
 
     public bn2(Activity activity, qm0 qm0Var, FrameLayout frameLayout, w73 w73Var) {
         super(activity);
-        this.c = new x39(new xm2(this, (byte) 1));
+        this.c = new w39(new xm2(this, (byte) 1));
         this.f = new rm2(".");
         ArrayList arrayList = new ArrayList();
         this.h = arrayList;
@@ -151,7 +151,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
         drawable.setBounds(0, 0, intrinsicWidth, intrinsicHeight);
         drawable.draw(canvas);
         if (f > 0.0f) {
-            canvas.drawColor(xtb.p1(drawable.getAlpha() * f, -16777216));
+            canvas.drawColor(wtb.p1(drawable.getAlpha() * f, -16777216));
         }
         canvas.restore();
     }
@@ -314,8 +314,8 @@ public abstract class bn2 extends FrameLayout implements by5 {
             float f6 = tmVar.c;
             rm2 rm2Var = this.f;
             if (f6 == rm2Var.c && tmVarArr[0].c == rm2Var.d[0]) {
-                x39 x39Var = this.c;
-                if (!x39Var.b && x39Var.d.c <= 0.0f) {
+                w39 w39Var = this.c;
+                if (!w39Var.b && w39Var.d.c <= 0.0f) {
                     setCameraNeedsBlur(false);
                     h(canvas);
                     return;
@@ -483,7 +483,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
                 matrix.postRotate(-25.0f);
                 this.F.setLocalMatrix(matrix);
                 Paint paint = this.w;
-                paint.setAlpha(es7.d4);
+                paint.setAlpha(ds7.d4);
                 this.x.rewind();
                 qm2 qm2Var5 = an2Var4.h;
                 float M = (qm2Var5.b == 0 && qm2Var5.c == 0) ? ol.M(8.0f) : 0.0f;
@@ -582,11 +582,11 @@ public abstract class bn2 extends FrameLayout implements by5 {
                 ol.e3(xm2Var2, ViewConfiguration.getLongPressTimeout());
             }
         } else if (motionEvent.getAction() == 2) {
-            if (yze.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > ol.e * 1.2f && (xm2Var = this.j0) != null) {
+            if (xze.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > ol.e * 1.2f && (xm2Var = this.j0) != null) {
                 ol.r(xm2Var);
                 this.j0 = null;
             }
-            if (!this.f0 && getFilledProgress() >= 1.0f && this.h0 != null && an2Var != null && yze.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > ol.e * 1.2f) {
+            if (!this.f0 && getFilledProgress() >= 1.0f && this.h0 != null && an2Var != null && xze.a(motionEvent.getX(), motionEvent.getY(), this.W, this.a0) > ol.e * 1.2f) {
                 this.f0 = z;
                 this.i0 = this.h0;
                 this.d0 = 0.0f;
@@ -677,7 +677,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
         return super.drawChild(canvas, view, j);
     }
 
-    @Override // by5
+    @Override // ay5
     public final void e(RectF rectF) {
         an2 an2Var = this.k0;
         if (an2Var == null) {
@@ -693,7 +693,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
         rectF.set((getMeasuredWidth() / e) * i, (getMeasuredHeight() / f) * i2, (getMeasuredWidth() / e) * (i + 1), (getMeasuredHeight() / f) * (i2 + 1));
     }
 
-    @Override // by5
+    @Override // ay5
     public final void f(Canvas canvas, float f) {
         an2 an2Var = this.k0;
         if (an2Var != null) {
@@ -714,7 +714,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
     }
 
     public final void g(float f, Canvas canvas, RectF rectF, View view) {
-        x39 x39Var;
+        w39 w39Var;
         Bitmap bitmap;
         if (view != null) {
             float max = Math.max(rectF.width() / view.getWidth(), rectF.height() / view.getHeight());
@@ -733,13 +733,13 @@ public abstract class bn2 extends FrameLayout implements by5 {
                 view.draw(canvas);
             }
             if (f > 0.0f) {
-                canvas.drawColor(xtb.p1(view.getAlpha() * f, -16777216));
+                canvas.drawColor(wtb.p1(view.getAlpha() * f, -16777216));
             }
             canvas.restore();
-            if (view != this.d || (x39Var = this.c) == null) {
+            if (view != this.d || (w39Var = this.c) == null) {
                 return;
             }
-            x39Var.a(canvas, rectF);
+            w39Var.a(canvas, rectF);
         }
     }
 
@@ -757,17 +757,17 @@ public abstract class bn2 extends FrameLayout implements by5 {
         return this.P;
     }
 
-    public ArrayList<wdb> getContent() {
-        ArrayList<wdb> arrayList = new ArrayList<>();
+    public ArrayList<vdb> getContent() {
+        ArrayList<vdb> arrayList = new ArrayList<>();
         ArrayList arrayList2 = this.h;
         int size = arrayList2.size();
         int i = 0;
         while (i < size) {
             Object obj = arrayList2.get(i);
             i++;
-            wdb wdbVar = ((an2) obj).n;
-            if (wdbVar != null) {
-                arrayList.add(wdbVar);
+            vdb vdbVar = ((an2) obj).n;
+            if (vdbVar != null) {
+                arrayList.add(vdbVar);
             }
         }
         return arrayList;
@@ -779,11 +779,11 @@ public abstract class bn2 extends FrameLayout implements by5 {
 
     public long getDuration() {
         an2 mainPart;
-        wdb wdbVar;
-        if (!this.o0 || (mainPart = getMainPart()) == null || (wdbVar = mainPart.n) == null) {
+        vdb vdbVar;
+        if (!this.o0 || (mainPart = getMainPart()) == null || (vdbVar = mainPart.n) == null) {
             return 1L;
         }
-        return Math.max(Math.min((long) ((wdbVar.W - wdbVar.V) * wdbVar.h0), 59500L), 1L);
+        return Math.max(Math.min((long) ((vdbVar.W - vdbVar.V) * vdbVar.h0), 59500L), 1L);
     }
 
     public int getFilledCount() {
@@ -822,9 +822,9 @@ public abstract class bn2 extends FrameLayout implements by5 {
             Object obj = arrayList.get(i);
             i++;
             an2 an2Var2 = (an2) obj;
-            wdb wdbVar = an2Var2.n;
-            if (wdbVar != null && wdbVar.K) {
-                long j2 = wdbVar.h0;
+            vdb vdbVar = an2Var2.n;
+            if (vdbVar != null && vdbVar.K) {
+                long j2 = vdbVar.h0;
                 zm2 zm2Var = an2Var2.d;
                 if (zm2Var != null && zm2Var.getDuration() > 0) {
                     j2 = an2Var2.d.getDuration();
@@ -850,7 +850,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
             if (i >= arrayList2.size()) {
                 return arrayList;
             }
-            i = jg4.g(((an2) arrayList2.get(i)).a, i, 1, arrayList);
+            i = ig4.g(((an2) arrayList2.get(i)).a, i, 1, arrayList);
         }
     }
 
@@ -877,8 +877,8 @@ public abstract class bn2 extends FrameLayout implements by5 {
         getPosition();
         an2 mainPart = getMainPart();
         if (mainPart != null) {
-            wdb wdbVar = mainPart.n;
-            j = wdbVar.X + ((long) (wdbVar.V * wdbVar.h0));
+            vdb vdbVar = mainPart.n;
+            j = vdbVar.X + ((long) (vdbVar.V * vdbVar.h0));
         }
         return getPosition() + j;
     }
@@ -957,8 +957,8 @@ public abstract class bn2 extends FrameLayout implements by5 {
         rectF.offset(0.0f, rectF.height());
     }
 
-    public final boolean l(wdb wdbVar) {
-        if (wdbVar.K) {
+    public final boolean l(vdb vdbVar) {
+        if (vdbVar.K) {
             ArrayList arrayList = this.h;
             int size = arrayList.size();
             int i = 0;
@@ -968,16 +968,16 @@ public abstract class bn2 extends FrameLayout implements by5 {
                 }
                 Object obj = arrayList.get(i);
                 i++;
-                wdb wdbVar2 = ((an2) obj).n;
-                if (wdbVar2 != null && wdbVar2.K && wdbVar2.P > 0.0f) {
-                    wdbVar.P = 0.0f;
+                vdb vdbVar2 = ((an2) obj).n;
+                if (vdbVar2 != null && vdbVar2.K && vdbVar2.P > 0.0f) {
+                    vdbVar.P = 0.0f;
                     break;
                 }
             }
         }
         an2 an2Var = this.r;
         if (an2Var != null) {
-            an2Var.a(wdbVar);
+            an2Var.a(vdbVar);
         }
         q();
         requestLayout();
@@ -1000,19 +1000,19 @@ public abstract class bn2 extends FrameLayout implements by5 {
         }
     }
 
-    public final void n(wdb wdbVar) {
-        if (wdbVar == null || wdbVar.T == null) {
+    public final void n(vdb vdbVar) {
+        if (vdbVar == null || vdbVar.T == null) {
             b();
             return;
         }
-        o(wdbVar.S);
+        o(vdbVar.S);
         int i = 0;
         while (true) {
             ArrayList arrayList = this.h;
             if (i >= arrayList.size()) {
                 return;
             }
-            ((an2) arrayList.get(i)).a((wdb) wdbVar.T.get(i));
+            ((an2) arrayList.get(i)).a((vdb) vdbVar.T.get(i));
             i++;
         }
     }
@@ -1092,7 +1092,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
     @Override // android.widget.FrameLayout, android.view.View
     public final void onMeasure(int i, int i2) {
         an2 an2Var;
-        wdb wdbVar;
+        vdb vdbVar;
         int i3;
         int i4;
         int size = View.MeasureSpec.getSize(i);
@@ -1117,10 +1117,10 @@ public abstract class bn2 extends FrameLayout implements by5 {
                         i6++;
                     }
                 }
-                if (an2Var == null || (wdbVar = an2Var.n) == null || (i3 = wdbVar.k0) <= 0 || (i4 = wdbVar.l0) <= 0) {
+                if (an2Var == null || (vdbVar = an2Var.n) == null || (i3 = vdbVar.k0) <= 0 || (i4 = vdbVar.l0) <= 0) {
                     childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(size2, TLObject.FLAG_30));
                 } else {
-                    if (wdbVar.Q % 90 == 1) {
+                    if (vdbVar.Q % 90 == 1) {
                         i4 = i3;
                         i3 = i4;
                     }
@@ -1201,7 +1201,7 @@ public abstract class bn2 extends FrameLayout implements by5 {
         }
         this.d = cameraView;
         if (cameraView != null) {
-            addView(cameraView, tye.e(-1, -1, es7.D1));
+            addView(cameraView, sye.e(-1, -1, ds7.D1));
         }
         CameraView cameraView3 = this.d;
         if (cameraView3 != null) {
@@ -1290,20 +1290,20 @@ public abstract class bn2 extends FrameLayout implements by5 {
         }
     }
 
-    public void setPreviewView(tr8 tr8Var) {
-        this.t0 = tr8Var;
+    public void setPreviewView(sr8 sr8Var) {
+        this.t0 = sr8Var;
     }
 
     public void setResetState(Runnable runnable) {
         this.n0 = runnable;
     }
 
-    @Override // by5
+    @Override // ay5
     public /* bridge */ /* synthetic */ void setScrimHidden(boolean z) {
-        jg4.a(this, z);
+        ig4.a(this, z);
     }
 
-    public void setTimelineView(iyb iybVar) {
-        this.s0 = iybVar;
+    public void setTimelineView(hyb hybVar) {
+        this.s0 = hybVar;
     }
 }

@@ -2,9 +2,9 @@ package com.google.android.recaptcha.internal;
 
 import android.webkit.WebView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzli extends ulb implements av4 {
+final class zzli extends tlb implements zu4 {
     Object zza;
     int zzb;
     final /* synthetic */ zzly zzc;
@@ -22,9 +22,9 @@ final class zzli extends ulb implements av4 {
         return new zzli(this.zzc, this.zzd, wy2Var);
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzli) create((zzgr) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzli) create((zzgr) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     @Override // ng0
@@ -33,9 +33,9 @@ final class zzli extends ulb implements av4 {
         try {
             if (this.zzb != 0) {
                 zza = (String) this.zza;
-                k4f.b(obj);
+                j4f.b(obj);
             } else {
-                k4f.b(obj);
+                j4f.b(obj);
                 zzly zzlyVar = this.zzc;
                 zza = zzly.zzm(zzlyVar).zza();
                 this.zza = zza;
@@ -47,7 +47,7 @@ final class zzli extends ulb implements av4 {
                 }
             }
             ((WebView) obj).loadDataWithBaseURL(zza, this.zzd, "text/html", "utf-8", null);
-            return gfc.a;
+            return ffc.a;
         } catch (Exception e) {
             zzcg zzcgVar = new zzcg(zzce.zzb, zzcd.zzU, e.getMessage(), null, 8, null);
             ((lr2) this.zzc.zzz()).P(zzcgVar);

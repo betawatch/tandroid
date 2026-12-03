@@ -8,9 +8,9 @@ import android.view.VelocityTracker;
 import android.view.ViewConfiguration;
 import org.telegram.ui.Components.ChatActivityEnterView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public class z24 extends h0a {
+public class z24 extends g0a {
     public float A0;
     public boolean B0;
     public boolean C0;
@@ -23,14 +23,14 @@ public class z24 extends h0a {
     public float z0;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public z24(r44 r44Var, Context context, stb stbVar) {
-        super(stbVar, context, r44Var.j2);
+    public z24(r44 r44Var, Context context, rtb rtbVar) {
+        super(rtbVar, context, r44Var.j2);
         this.E0 = r44Var;
         this.y0 = true;
         this.v0 = ViewConfiguration.get(context).getScaledTouchSlop();
     }
 
-    @Override // h0a, android.widget.HorizontalScrollView, android.view.ViewGroup
+    @Override // g0a, android.widget.HorizontalScrollView, android.view.ViewGroup
     public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
         if (this.s != null) {
             return super.onInterceptTouchEvent(motionEvent);
@@ -48,7 +48,7 @@ public class z24 extends h0a {
             if (r44Var.P0 != null && Math.abs(motionEvent.getRawY() - this.A0) >= this.v0) {
                 this.B0 = true;
                 this.A0 = motionEvent.getRawY();
-                ((djc) r44Var.P0).d();
+                ((cjc) r44Var.P0).d();
                 if (this.w0) {
                     r44Var.h.i();
                     this.w0 = false;
@@ -59,7 +59,7 @@ public class z24 extends h0a {
         return super.onInterceptTouchEvent(motionEvent);
     }
 
-    @Override // h0a, android.widget.HorizontalScrollView, android.view.View
+    @Override // g0a, android.widget.HorizontalScrollView, android.view.View
     public final boolean onTouchEvent(MotionEvent motionEvent) {
         r44 r44Var = this.E0;
         fw3 fw3Var = r44Var.g2;
@@ -90,7 +90,7 @@ public class z24 extends h0a {
             } else if (Math.abs(motionEvent.getRawY() - this.A0) >= f) {
                 this.B0 = true;
                 this.A0 = motionEvent.getRawY();
-                ((djc) r44Var.P0).d();
+                ((cjc) r44Var.P0).d();
                 if (this.w0) {
                     g24Var.i();
                     this.w0 = false;
@@ -156,25 +156,25 @@ public class z24 extends h0a {
             int action = motionEvent.getAction();
             y24 y24Var = r44Var.P0;
             if (action == 1) {
-                djc djcVar = (djc) y24Var;
-                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) djcVar.c;
-                if (djcVar.a()) {
+                cjc cjcVar = (cjc) y24Var;
+                ChatActivityEnterView chatActivityEnterView = (ChatActivityEnterView) cjcVar.c;
+                if (cjcVar.a()) {
                     chatActivityEnterView.t4 = false;
-                    if ((!djcVar.a || yVelocity < ol.M(200.0f)) && (djcVar.a || yVelocity > ol.M(-200.0f))) {
-                        boolean z = djcVar.a;
+                    if ((!cjcVar.a || yVelocity < ol.M(200.0f)) && (cjcVar.a || yVelocity > ol.M(-200.0f))) {
+                        boolean z = cjcVar.a;
                         float f2 = chatActivityEnterView.r4;
                         if (!z ? f2 < 0.4f : f2 > 0.6f) {
                             chatActivityEnterView.a2(z, true, true, true);
                         }
                     }
-                    chatActivityEnterView.a2(!djcVar.a, true, true, true);
+                    chatActivityEnterView.a2(!cjcVar.a, true, true, true);
                 }
             } else {
-                djc djcVar2 = (djc) y24Var;
-                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) djcVar2.c;
+                cjc cjcVar2 = (cjc) y24Var;
+                ChatActivityEnterView chatActivityEnterView2 = (ChatActivityEnterView) cjcVar2.c;
                 if (chatActivityEnterView2.m4) {
                     chatActivityEnterView2.t4 = false;
-                    chatActivityEnterView2.a2(djcVar2.a, true, false, true);
+                    chatActivityEnterView2.a2(cjcVar2.a, true, false, true);
                 }
             }
             this.y0 = true;
@@ -183,11 +183,11 @@ public class z24 extends h0a {
         } else {
             y24 y24Var2 = r44Var.P0;
             int round = Math.round(motionEvent.getRawY() - this.A0);
-            djc djcVar3 = (djc) y24Var2;
-            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) djcVar3.c;
-            if (djcVar3.a()) {
+            cjc cjcVar3 = (cjc) y24Var2;
+            ChatActivityEnterView chatActivityEnterView3 = (ChatActivityEnterView) cjcVar3.c;
+            if (cjcVar3.a()) {
                 Point point = ol.q;
-                int max = Math.max(Math.min(round + djcVar3.b, 0), -(chatActivityEnterView3.s4 - (point.x > point.y ? chatActivityEnterView3.n3 : chatActivityEnterView3.m3)));
+                int max = Math.max(Math.min(round + cjcVar3.b, 0), -(chatActivityEnterView3.s4 - (point.x > point.y ? chatActivityEnterView3.n3 : chatActivityEnterView3.m3)));
                 if (chatActivityEnterView3.J7 == null) {
                     float f3 = max;
                     chatActivityEnterView3.V0.setTranslationY(f3);

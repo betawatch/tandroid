@@ -3,9 +3,9 @@
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.TwoStepVerificationActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class xe2 implements md, lg7, jj7 {
+public final /* synthetic */ class xe2 implements md, kg7, ij7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ gf2 b;
 
@@ -14,7 +14,7 @@ public final /* synthetic */ class xe2 implements md, lg7, jj7 {
         this.b = gf2Var;
     }
 
-    @Override // lg7
+    @Override // kg7
     public final boolean b(TLRPC.TL_error tL_error) {
         byte b = this.a;
         gf2 gf2Var = this.b;
@@ -54,7 +54,7 @@ public final /* synthetic */ class xe2 implements md, lg7, jj7 {
             case 3:
             default:
                 gf2Var.getClass();
-                gf2Var.presentFragment(new pdc(6, null));
+                gf2Var.presentFragment(new odc(6, null));
                 break;
             case 4:
                 gf2Var.finishFragment();
@@ -70,7 +70,7 @@ public final /* synthetic */ class xe2 implements md, lg7, jj7 {
         }
     }
 
-    @Override // jj7
+    @Override // ij7
     public final void run(long j) {
         this.b.m0(j);
     }

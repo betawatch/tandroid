@@ -1,88 +1,41 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class g6f implements f8f {
-    public final yoe a;
-    public final vaf b;
-    public final ewe c;
-
-    public g6f(vaf vafVar, ewe eweVar, yoe yoeVar) {
-        this.b = vafVar;
-        eweVar.getClass();
-        this.c = eweVar;
-        this.a = yoeVar;
-    }
-
-    @Override // f8f
-    public final boolean a(Object obj) {
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
-    }
-
-    @Override // f8f
-    public final void b(Object obj) {
-        this.b.getClass();
-        ((vye) obj).zzb.e = false;
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
-    }
-
-    @Override // f8f
-    public final void c(Object obj, byte[] bArr, int i, int i2, emd emdVar) {
-        vye vyeVar = (vye) obj;
-        if (vyeVar.zzb == zaf.f) {
-            vyeVar.zzb = zaf.b();
+public abstract class g6f {
+    public static String a(String str) {
+        if (d(str)) {
+            return null;
         }
-        obj.getClass();
-        throw new ClassCastException();
+        return "American Express".equalsIgnoreCase(str) ? "American Express" : "MasterCard".equalsIgnoreCase(str) ? "MasterCard" : "Diners Club".equalsIgnoreCase(str) ? "Diners Club" : "Discover".equalsIgnoreCase(str) ? "Discover" : "JCB".equalsIgnoreCase(str) ? "JCB" : "Visa".equalsIgnoreCase(str) ? "Visa" : "Unknown";
     }
 
-    @Override // f8f
-    public final void d(Object obj, yc9 yc9Var) {
-        this.c.getClass();
-        wt2.u(obj);
-        throw null;
-    }
-
-    @Override // f8f
-    public final void e(vye vyeVar, vye vyeVar2) {
-        o8f.h(this.b, vyeVar, vyeVar2);
-    }
-
-    @Override // f8f
-    public final boolean f(vye vyeVar, vye vyeVar2) {
-        this.b.getClass();
-        return vyeVar.zzb.equals(vyeVar2.zzb);
-    }
-
-    @Override // f8f
-    public final int g(vye vyeVar) {
-        this.b.getClass();
-        return vyeVar.zzb.hashCode();
-    }
-
-    @Override // f8f
-    public final Object zza() {
-        return ((rye) ((vye) this.a).d(5)).e();
-    }
-
-    @Override // f8f
-    public final int zzb(Object obj) {
-        this.b.getClass();
-        zaf zafVar = ((vye) obj).zzb;
-        int i = zafVar.d;
-        if (i != -1) {
-            return i;
+    public static String b(String str) {
+        if (d(str)) {
+            return null;
         }
-        int i2 = 0;
-        for (int i3 = 0; i3 < zafVar.a; i3++) {
-            int i4 = zafVar.b[i3] >>> 3;
-            i2 += tue.i(3, (aue) zafVar.c[i3]) + tue.s(2, i4) + (tue.t(8) << 1);
+        return "credit".equalsIgnoreCase(str) ? "credit" : "debit".equalsIgnoreCase(str) ? "debit" : "prepaid".equalsIgnoreCase(str) ? "prepaid" : "unknown";
+    }
+
+    public static boolean c(String str, String... strArr) {
+        if (str != null) {
+            for (String str2 : strArr) {
+                if (str.startsWith(str2)) {
+                    return true;
+                }
+            }
         }
-        zafVar.d = i2;
-        return i2;
+        return false;
+    }
+
+    public static boolean d(String str) {
+        return str == null || str.trim().length() == 0;
+    }
+
+    public static String e(String str) {
+        if (d(str)) {
+            return null;
+        }
+        return str;
     }
 }

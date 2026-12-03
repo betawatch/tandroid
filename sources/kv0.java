@@ -4,7 +4,7 @@ import android.content.DialogInterface;
 import java.util.Arrays;
 import org.telegram.tgnet.tl.TL_wallet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class kv0 implements DialogInterface.OnDismissListener {
     public final /* synthetic */ byte a;
@@ -54,7 +54,7 @@ public final /* synthetic */ class kv0 implements DialogInterface.OnDismissListe
                     ky0Var.dismiss();
                     ky0VarArr[0] = null;
                 }
-                sv7.a = null;
+                rv7.a = null;
                 ky0 ky0Var2 = ky0VarArr2[0];
                 if (ky0Var2 != null) {
                     ky0Var2.dismiss();
@@ -63,26 +63,26 @@ public final /* synthetic */ class kv0 implements DialogInterface.OnDismissListe
                 }
                 break;
             case 2:
-                qic qicVar = (qic) obj3;
+                pic picVar = (pic) obj3;
                 boolean[] zArr2 = (boolean[]) obj2;
-                jic jicVar = (jic) obj;
-                if (qicVar != null && !zArr[0]) {
-                    qicVar.a(Boolean.FALSE);
+                iic iicVar = (iic) obj;
+                if (picVar != null && !zArr[0]) {
+                    picVar.a(Boolean.FALSE);
                     if (!zArr2[0]) {
-                        jicVar.a("cancelled", 0L);
+                        iicVar.a("cancelled", 0L);
                         zArr2[0] = true;
                         break;
                     }
                 }
                 break;
             default:
-                qic qicVar2 = (qic) obj3;
+                pic picVar2 = (pic) obj3;
                 boolean[] zArr3 = (boolean[]) obj2;
-                qic qicVar3 = (qic) obj;
-                if (qicVar2 != null && !zArr[0]) {
-                    qicVar2.a(Boolean.FALSE);
-                    if (!zArr3[0] && qicVar3 != null) {
-                        qicVar3.a("cancelled");
+                pic picVar3 = (pic) obj;
+                if (picVar2 != null && !zArr[0]) {
+                    picVar2.a(Boolean.FALSE);
+                    if (!zArr3[0] && picVar3 != null) {
+                        picVar3.a("cancelled");
                         zArr3[0] = true;
                         break;
                     }
@@ -91,9 +91,9 @@ public final /* synthetic */ class kv0 implements DialogInterface.OnDismissListe
         }
     }
 
-    public /* synthetic */ kv0(c3b c3bVar, qic qicVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
+    public /* synthetic */ kv0(b3b b3bVar, pic picVar, boolean[] zArr, boolean[] zArr2, Object obj, byte b) {
         this.a = b;
-        this.c = qicVar;
+        this.c = picVar;
         this.b = zArr;
         this.d = zArr2;
         this.e = obj;

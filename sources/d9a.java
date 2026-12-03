@@ -1,30 +1,38 @@
 // default package
 
-import org.telegram.tgnet.tl.TL_stories;
+import android.content.Context;
+import android.view.View;
+import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class d9a {
-    public final byte a;
-    public final TL_stories.StoryView b;
-    public final TL_stories.StoryReaction c;
+public final class d9a extends View {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ f9a b;
 
-    public d9a(TL_stories.StoryView storyView) {
-        this.a = (byte) 1;
-        this.b = storyView;
-        this.c = null;
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public /* synthetic */ d9a(f9a f9aVar, Context context, byte b) {
+        super(context);
+        this.a = b;
+        this.b = f9aVar;
     }
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public d9a(int i) {
-        this.a = i;
-        this.b = null;
-        this.c = null;
-    }
-
-    public d9a(TL_stories.StoryReaction storyReaction) {
-        this.a = (byte) 1;
-        this.b = null;
-        this.c = storyReaction;
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        byte b = this.a;
+        f9a f9aVar = this.b;
+        switch (b) {
+            case 0:
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(ol.M(f9aVar.d.e), TLObject.FLAG_30));
+                break;
+            default:
+                j9a j9aVar = f9aVar.d;
+                int i3 = j9aVar.y.J;
+                if (i3 >= j9aVar.r.getPaddingTop() && !j9aVar.S) {
+                    i3 = 0;
+                }
+                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(i3, TLObject.FLAG_30));
+                break;
+        }
     }
 }

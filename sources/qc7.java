@@ -1,45 +1,39 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import org.telegram.tgnet.tl.TL_account;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class qc7 implements Runnable {
     public final /* synthetic */ byte a;
-    public final /* synthetic */ zg7 b;
-    public final /* synthetic */ o64 c;
+    public final /* synthetic */ yg7 b;
+    public final /* synthetic */ TL_account.TL_webBrowserSettings c;
 
-    public /* synthetic */ qc7(zg7 zg7Var, o64 o64Var, byte b) {
+    public /* synthetic */ qc7(yg7 yg7Var, TL_account.TL_webBrowserSettings tL_webBrowserSettings, byte b) {
         this.a = b;
-        this.b = zg7Var;
-        this.c = o64Var;
+        this.b = yg7Var;
+        this.c = tL_webBrowserSettings;
     }
 
     @Override // java.lang.Runnable
     public final void run() {
         byte b = this.a;
-        o64 o64Var = this.c;
-        zg7 zg7Var = this.b;
+        TL_account.TL_webBrowserSettings tL_webBrowserSettings = this.c;
+        yg7 yg7Var = this.b;
         switch (b) {
             case 0:
-                am6 am6Var = o64Var.c;
-                int m = am6Var.m();
-                for (int i = 0; i < m; i++) {
-                    zg7Var.getNotificationCenter().k(50, Long.valueOf(am6Var.j(i)), am6Var.n(i), Boolean.FALSE);
+                nc7 nc7Var = yg7Var.n5;
+                if (tL_webBrowserSettings != null) {
+                    yg7Var.o5 = tL_webBrowserSettings;
+                    yg7Var.getNotificationCenter().k(ds7.U5, new Object[0]);
                 }
-                break;
-            case 1:
-                am6 am6Var2 = o64Var.c;
-                int m2 = am6Var2.m();
-                for (int i2 = 0; i2 < m2; i2++) {
-                    zg7Var.getNotificationCenter().k(50, Long.valueOf(am6Var2.j(i2)), am6Var2.n(i2), Boolean.FALSE);
-                }
+                ol.r(nc7Var);
+                ol.e3(nc7Var, 3600010L);
                 break;
             default:
-                am6 am6Var3 = o64Var.c;
-                if (!am6Var3.i()) {
-                    int m3 = am6Var3.m();
-                    for (int i3 = 0; i3 < m3; i3++) {
-                        zg7Var.getNotificationCenter().k(1, Long.valueOf(am6Var3.j(i3)), am6Var3.n(i3), Boolean.FALSE, 0);
-                    }
+                if (tL_webBrowserSettings != null) {
+                    yg7Var.o5 = tL_webBrowserSettings;
+                    yg7Var.getNotificationCenter().k(ds7.U5, new Object[0]);
                     break;
                 }
                 break;

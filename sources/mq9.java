@@ -1,167 +1,48 @@
 // default package
 
-import android.graphics.Point;
-import android.graphics.Rect;
-import java.io.File;
-import org.telegram.messenger.ImageReceiver;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_iv;
+import android.animation.ValueAnimator;
+import android.graphics.Canvas;
+import android.graphics.Path;
+import android.graphics.Region;
+import android.view.View;
+import org.telegram.messenger.Utilities;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class mq9 extends zp9 {
-    public final TL_iv.pageBlockVideo t0;
-    public final TLRPC.Document u0;
-    public final TLRPC.PhotoSize v0;
-    public final TLRPC.TL_photoStrippedSize w0;
-    public final boolean x0;
-    public final boolean y0;
+public final class mq9 {
+    public float a;
+    public boolean b;
+    public float c;
+    public float d;
+    public float e;
+    public ValueAnimator f;
+    private final Path g = new Path();
 
-    public mq9(rq9 rq9Var, Rect rect, int i, TL_iv.pageBlockVideo pageblockvideo, boolean z) {
-        super(rq9Var, rect, i, z);
-        int i2;
-        int i3;
-        int i4;
-        this.t0 = pageblockvideo;
-        TLRPC.Document s = rq9Var.s(pageblockvideo.video_id);
-        this.u0 = s;
-        boolean J4 = t87.J4(s);
-        this.y0 = J4;
-        int i5 = 0;
-        this.x0 = J4 || t87.s3(s, false);
-        int i6 = 100;
-        if (s != null) {
-            this.v0 = qe4.x(s.thumbs, es7.q5, false, null, true);
-            this.w0 = qe4.S(s.thumbs);
-            while (true) {
-                if (i5 >= this.u0.attributes.size()) {
-                    i2 = 100;
-                    i3 = 100;
-                    break;
-                }
-                TLRPC.DocumentAttribute documentAttribute = this.u0.attributes.get(i5);
-                if (documentAttribute instanceof TLRPC.TL_documentAttributeVideo) {
-                    i3 = documentAttribute.w;
-                    i2 = documentAttribute.h;
-                    break;
-                }
-                i5++;
-            }
-            if (i3 <= 0 || i2 <= 0) {
-                TLRPC.PhotoSize photoSize = this.v0;
-                if (photoSize != null) {
-                    int i7 = photoSize.w;
-                    i6 = photoSize.h;
-                    i4 = i7;
-                } else {
-                    i4 = 100;
-                }
-                int i8 = i6;
-                i6 = i4;
-                i2 = i8;
-            } else {
-                i6 = i3;
-            }
-        } else {
-            this.v0 = null;
-            this.w0 = null;
-            i2 = 100;
+    public final void a(Canvas canvas) {
+        if (this.a > 0.0f) {
+            this.g.rewind();
+            this.g.addCircle(this.c, this.d, this.e * this.a, Path.Direction.CW);
+            canvas.clipPath(this.g, Region.Op.DIFFERENCE);
         }
-        int i9 = this.c;
-        int max = (int) ((i9 / Math.max(1, i6)) * i2);
-        Point point = ol.q;
-        int max2 = (int) (Math.max(point.x, point.y) * 0.55f);
-        if (max > max2) {
-            i9 = (int) ((max2 / Math.max(1, i2)) * i6);
-            max = max2;
-        }
-        this.e0 = i9;
-        this.f0 = max;
-        n0();
     }
 
-    @Override // zp9
-    public final boolean j0() {
-        if (this.y0) {
-            boolean z = mka.a;
-            return gc6.e(1024);
-        }
-        boolean z2 = mka.a;
-        return gc6.e(2048);
+    public final boolean b() {
+        return this.b && this.a >= 1.0f;
     }
 
-    @Override // zp9
-    public final void k0(boolean z) {
-        TLRPC.Document document = this.u0;
-        if (document == null) {
+    public final void c(View view, float f, float f2, float f3, float f4) {
+        if (this.b || this.f != null) {
             return;
         }
-        TLRPC.TL_photoStrippedSize tL_photoStrippedSize = this.w0;
-        dr5 c = tL_photoStrippedSize != null ? dr5.c(tL_photoStrippedSize, document) : null;
-        TLRPC.PhotoSize photoSize = this.v0;
-        dr5 c2 = photoSize != null ? dr5.c(photoSize, document) : null;
-        ImageReceiver imageReceiver = this.a0;
-        rq9 rq9Var = this.a;
-        if (!z || !this.x0 || (!j0() && !this.o0)) {
-            imageReceiver.Y(null, null, c2, null, c, "b1", null, document.size, "mp4", rq9Var.b, 1);
-            return;
-        }
-        imageReceiver.u0 = true;
-        imageReceiver.M(1);
-        imageReceiver.Y(dr5.b(document), "g", c2, null, c, "b1", null, document.size, "mp4", rq9Var.b, 1);
-    }
-
-    @Override // zp9
-    public final boolean l0() {
-        TLRPC.Document document = this.u0;
-        if (document == null) {
-            return false;
-        }
-        if (this.x0) {
-            return j0() && ms3.q(this.a.a).c(4, document.size);
-        }
-        return true;
-    }
-
-    @Override // zp9
-    public final boolean m0() {
-        TLRPC.Document document = this.u0;
-        if (document != null) {
-            rq9 rq9Var = this.a;
-            qe4.H(rq9Var.a);
-            File J = qe4.J(document);
-            qe4.H(rq9Var.a);
-            File L = qe4.L(document, null, true, true);
-            if ((J == null || !J.exists()) && (L == null || !L.exists())) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    @Override // zp9
-    public final TL_iv.PageBlock o0() {
-        return this.t0;
-    }
-
-    @Override // zp9
-    public final String p0() {
-        return qe4.s(null, this.u0);
-    }
-
-    @Override // zp9
-    public final boolean q0() {
-        return this.x0;
-    }
-
-    @Override // zp9
-    public final boolean r0() {
-        return this.y0;
-    }
-
-    @Override // zp9
-    public final boolean s0() {
-        TL_iv.pageBlockVideo pageblockvideo = this.t0;
-        return pageblockvideo != null && pageblockvideo.spoiler;
+        this.c = f;
+        this.d = f2;
+        this.e = (float) Math.sqrt((f4 * f4) + (f3 * f3));
+        ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
+        this.f = ofFloat;
+        ofFloat.setDuration((long) Utilities.i(this.e * 0.3f, 550.0f, 250.0f));
+        this.f.setInterpolator(j63.j);
+        this.f.addUpdateListener(new sk(this, view, (byte) 27));
+        this.f.addListener(new zi8((Object) this, (Object) view, (byte) 10));
+        this.f.start();
     }
 }

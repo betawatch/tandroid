@@ -1,48 +1,19 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class pke {
-    public static final jz2 a(jz2 jz2Var, jz2 jz2Var2, boolean z) {
-        Boolean bool = Boolean.FALSE;
-        boolean booleanValue = ((Boolean) jz2Var.fold(bool, new no2((byte) 2))).booleanValue();
-        boolean booleanValue2 = ((Boolean) jz2Var2.fold(bool, new no2((byte) 2))).booleanValue();
-        if (!booleanValue && !booleanValue2) {
-            return jz2Var.plus(jz2Var2);
-        }
-        no2 no2Var = new no2((byte) 3);
-        x44 x44Var = x44.a;
-        jz2 jz2Var3 = (jz2) jz2Var.fold(x44Var, no2Var);
-        Object obj = jz2Var2;
-        if (booleanValue2) {
-            obj = jz2Var2.fold(x44Var, new no2((byte) 4));
-        }
-        return jz2Var3.plus((jz2) obj);
+public final class pke implements wv7 {
+    public static final pke a = new pke();
+
+    static {
+        ttb.y(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, ttb.r(ttb.n(qid.class, new nhd(1)), 2)), 3)), 4)), 5)), 6)), 7)));
     }
 
-    public static final jz2 b(rz2 rz2Var, jz2 jz2Var) {
-        jz2 a = a(rz2Var.c(), jz2Var, true);
-        pe3 pe3Var = cr3.a;
-        return (a == pe3Var || a.get(gl2.b) != null) ? a : a.plus(pe3Var);
-    }
-
-    public static final yec c(wy2 wy2Var, jz2 jz2Var, Object obj) {
-        yec yecVar = null;
-        if ((wy2Var instanceof tz2) && jz2Var.get(zec.a) != null) {
-            tz2 tz2Var = (tz2) wy2Var;
-            while (true) {
-                if ((tz2Var instanceof ar3) || (tz2Var = tz2Var.getCallerFrame()) == null) {
-                    break;
-                }
-                if (tz2Var instanceof yec) {
-                    yecVar = (yec) tz2Var;
-                    break;
-                }
-            }
-            if (yecVar != null) {
-                yecVar.T(jz2Var, obj);
-            }
+    @Override // o54
+    public final /* synthetic */ void a(Object obj, Object obj2) {
+        if (obj != null) {
+            throw new ClassCastException();
         }
-        return yecVar;
+        throw null;
     }
 }

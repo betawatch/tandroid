@@ -4,7 +4,7 @@ import android.graphics.Rect;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class qq1 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
@@ -12,16 +12,16 @@ public final class qq1 implements View.OnTouchListener {
     public final /* synthetic */ Rect c;
     public final /* synthetic */ Object d;
 
-    public qq1(ed5 ed5Var, Rect rect) {
+    public qq1(dd5 dd5Var, Rect rect) {
         this.a = (byte) 1;
-        this.d = ed5Var;
+        this.d = dd5Var;
         this.c = rect;
         this.b = new int[2];
     }
 
     @Override // android.view.View.OnTouchListener
     public final boolean onTouch(View view, MotionEvent motionEvent) {
-        hc5 hc5Var;
+        gc5 gc5Var;
         byte b = this.a;
         Object obj = this.d;
         int[] iArr = this.b;
@@ -49,21 +49,21 @@ public final class qq1 implements View.OnTouchListener {
                 }
                 break;
             default:
-                ed5 ed5Var = (ed5) obj;
+                dd5 dd5Var = (dd5) obj;
                 if (motionEvent.getActionMasked() != 0) {
-                    if (motionEvent.getActionMasked() == 4 && (hc5Var = ed5Var.Q4) != null && hc5Var.isShowing()) {
-                        ed5Var.Q4.dismiss();
+                    if (motionEvent.getActionMasked() == 4 && (gc5Var = dd5Var.Q4) != null && gc5Var.isShowing()) {
+                        dd5Var.Q4.dismiss();
                         break;
                     }
                 } else {
-                    hc5 hc5Var2 = ed5Var.Q4;
-                    if (hc5Var2 != null && hc5Var2.isShowing()) {
-                        View contentView2 = ed5Var.Q4.getContentView();
+                    gc5 gc5Var2 = dd5Var.Q4;
+                    if (gc5Var2 != null && gc5Var2.isShowing()) {
+                        View contentView2 = dd5Var.Q4.getContentView();
                         contentView2.getLocationInWindow(iArr);
                         int i2 = iArr[0];
                         rect.set(i2, iArr[1], contentView2.getMeasuredWidth() + i2, contentView2.getMeasuredHeight() + iArr[1]);
                         if (!rect.contains((int) motionEvent.getX(), (int) motionEvent.getY())) {
-                            ed5Var.Q4.dismiss();
+                            dd5Var.Q4.dismiss();
                             break;
                         }
                     }

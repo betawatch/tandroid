@@ -4,70 +4,64 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class hy8 implements eoc {
-    public final /* synthetic */ oy8 a;
+public final class hy8 implements doc {
+    public final /* synthetic */ rv8 a;
 
-    public hy8(oy8 oy8Var) {
-        this.a = oy8Var;
+    public hy8(rv8 rv8Var) {
+        this.a = rv8Var;
     }
 
-    @Override // eoc
+    @Override // doc
     public final void a(int i) {
-        oy8 oy8Var = this.a;
-        int i2 = oy8Var.p1;
+        rv8 rv8Var = this.a;
+        int i2 = rv8Var.p1;
         boolean z = i >= i2;
         if (i != i2) {
-            oy8Var.p1 = i;
+            rv8Var.p1 = i;
         }
-        ig7 ig7Var = oy8Var.T0;
-        if (ig7Var != null) {
-            ny8 ny8Var = oy8Var.E0;
-            ig7Var.b(i - (ny8Var != null ? ny8Var.j() : 0), z);
+        hg7 hg7Var = rv8Var.T0;
+        if (hg7Var != null) {
+            my8 my8Var = rv8Var.E0;
+            hg7Var.b(i - (my8Var != null ? my8Var.j() : 0), z);
         }
     }
 
-    @Override // eoc
+    @Override // doc
     public final void b(float f, int i, int i2) {
-        dr5 dr5Var;
-        oy8 oy8Var = this.a;
-        oy8Var.B(f, i);
+        cr5 cr5Var;
+        rv8 rv8Var = this.a;
+        rv8Var.B(f, i);
         if (i2 == 0) {
-            int k = oy8Var.E0.k(i);
-            if (oy8Var.j1) {
-                k--;
-            }
-            oy8Var.getCurrentItemView();
-            int childCount = oy8Var.getChildCount();
+            int k = rv8Var.E0.k(i);
+            rv8Var.getCurrentItemView();
+            int childCount = rv8Var.getChildCount();
             for (int i3 = 0; i3 < childCount; i3++) {
-                View childAt = oy8Var.getChildAt(i3);
+                View childAt = rv8Var.getChildAt(i3);
                 if (childAt instanceof af0) {
-                    ny8 ny8Var = oy8Var.E0;
-                    int k2 = ny8Var.k(ny8Var.d.indexOf(childAt));
-                    if (oy8Var.j1) {
-                        k2--;
-                    }
+                    my8 my8Var = rv8Var.E0;
+                    int k2 = my8Var.k(my8Var.d.indexOf(childAt));
                     ImageReceiver imageReceiver = ((af0) childAt).getImageReceiver();
                     boolean z = imageReceiver.u0;
-                    if (k2 >= 0 && k2 < oy8Var.X0.size()) {
+                    if (k2 >= 0 && k2 < rv8Var.X0.size()) {
                         if (k2 == k) {
                             if (!z) {
                                 imageReceiver.u0 = true;
                                 imageReceiver.w0(false);
                             }
-                            dr5 dr5Var2 = (dr5) oy8Var.X0.get(k2);
-                            if (dr5Var2 != null) {
-                                qe4 H = qe4.H(oy8Var.M0);
-                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = dr5Var2.f;
+                            cr5 cr5Var2 = (cr5) rv8Var.X0.get(k2);
+                            if (cr5Var2 != null) {
+                                pe4 H = pe4.H(rv8Var.M0);
+                                TLRPC.TL_fileLocationToBeDeprecated tL_fileLocationToBeDeprecated = cr5Var2.f;
                                 if (tL_fileLocationToBeDeprecated != null) {
-                                    qe4.K.c(new c24(H, tL_fileLocationToBeDeprecated, (byte) 17));
+                                    pe4.K.c(new c24(H, tL_fileLocationToBeDeprecated, (byte) 17));
                                 }
                             }
                         } else if (z) {
                             sm m = imageReceiver.m();
-                            if (m != null && (dr5Var = (dr5) oy8Var.X0.get(k2)) != null) {
-                                m.y(dr5Var.j, false, true);
+                            if (m != null && (cr5Var = (cr5) rv8Var.X0.get(k2)) != null) {
+                                m.y(cr5Var.j, false, true);
                             }
                             imageReceiver.u0 = false;
                             imageReceiver.x0();
@@ -78,7 +72,7 @@ public final class hy8 implements eoc {
         }
     }
 
-    @Override // eoc
+    @Override // doc
     public final void c(int i) {
     }
 }

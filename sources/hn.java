@@ -9,7 +9,7 @@ import android.graphics.drawable.Drawable;
 import android.util.SparseArray;
 import android.util.StateSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class hn extends Drawable.ConstantState {
     public boolean A;
@@ -20,8 +20,8 @@ public final class hn extends Drawable.ConstantState {
     public boolean F;
     public boolean G;
     public int[][] H;
-    public am6 I;
-    public dua J;
+    public zl6 I;
+    public cua J;
     public final kn a;
     public Resources b;
     public int c;
@@ -60,7 +60,7 @@ public final class hn extends Drawable.ConstantState {
         int i = hnVar != null ? hnVar.c : 0;
         int i2 = kn.K;
         i = resources != null ? resources.getDisplayMetrics().densityDpi : i;
-        i = i == 0 ? es7.p2 : i;
+        i = i == 0 ? ds7.p2 : i;
         this.c = i;
         if (hnVar != null) {
             this.d = hnVar.d;
@@ -131,8 +131,8 @@ public final class hn extends Drawable.ConstantState {
             this.J = hnVar.J;
         } else {
             this.H = new int[this.g.length][];
-            this.I = new am6();
-            this.J = new dua();
+            this.I = new zl6();
+            this.J = new cua();
         }
     }
 
@@ -261,11 +261,11 @@ public final class hn extends Drawable.ConstantState {
         if (i < 0) {
             return 0;
         }
-        dua duaVar = this.J;
+        cua cuaVar = this.J;
         int i2 = 0;
-        duaVar.getClass();
-        int a = qs3.a(duaVar.c, i, duaVar.a);
-        if (a >= 0 && (r3 = duaVar.b[a]) != rod.a) {
+        cuaVar.getClass();
+        int a = qs3.a(cuaVar.c, i, cuaVar.a);
+        if (a >= 0 && (r3 = cuaVar.b[a]) != qod.a) {
             i2 = r3;
         }
         return i2.intValue();

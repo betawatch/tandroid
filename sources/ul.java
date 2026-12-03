@@ -6,7 +6,7 @@ import android.view.View;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.ui.PhotoViewer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ul extends ImageReceiver {
     public final /* synthetic */ byte K1;
@@ -46,15 +46,15 @@ public final class ul extends ImageReceiver {
                 return super.h0(drawable, str, i, z, i2);
             case 4:
                 if (drawable != null && i != 1) {
-                    op8.t(((ug6) ((jc0) obj).I).h.animate().alpha(1.0f).translationY(0.0f), j63.k, 250L);
+                    np8.t(((tg6) ((jc0) obj).I).h.animate().alpha(1.0f).translationY(0.0f), j63.k, 250L);
                 }
                 return super.h0(drawable, str, i, z, i2);
             case 5:
-                ob8 ob8Var = (ob8) obj;
+                nb8 nb8Var = (nb8) obj;
                 boolean h03 = super.h0(drawable, str, i, z, i2);
-                if (i == 1 && (runnable = ob8Var.c1) != null) {
+                if (i == 1 && (runnable = nb8Var.c1) != null) {
                     runnable.run();
-                    ob8Var.c1 = null;
+                    nb8Var.c1 = null;
                 }
                 return h03;
             case 6:
@@ -82,9 +82,9 @@ public final class ul extends ImageReceiver {
                 break;
             case 7:
                 super.invalidate();
-                ezc ezcVar = ((dzc) obj).d0;
-                int i = ezc.J1;
-                ezcVar.h0();
+                dzc dzcVar = ((czc) obj).d0;
+                int i = dzc.J1;
+                dzcVar.h0();
                 break;
             default:
                 super.invalidate();
@@ -94,7 +94,7 @@ public final class ul extends ImageReceiver {
 
     @Override // org.telegram.messenger.ImageReceiver
     public final void s0(int[] iArr) {
-        sm8 sm8Var;
+        rm8 rm8Var;
         switch (this.K1) {
             case 3:
                 super.s0(iArr);
@@ -106,8 +106,8 @@ public final class ul extends ImageReceiver {
                 iArr2[3] = M;
                 iArr2[2] = M;
                 rd2 rd2Var = ld2Var.x2;
-                if (rd2Var != null && (sm8Var = rd2Var.m) != null) {
-                    sm8Var.b.s0(iArr2);
+                if (rd2Var != null && (rm8Var = rd2Var.m) != null) {
+                    rm8Var.b.s0(iArr2);
                     break;
                 }
                 break;

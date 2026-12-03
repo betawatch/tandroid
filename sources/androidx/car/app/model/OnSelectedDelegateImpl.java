@@ -5,17 +5,17 @@ import androidx.car.app.IOnDoneCallback;
 import androidx.car.app.model.IOnSelectedListener;
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public class OnSelectedDelegateImpl implements fx7 {
+public class OnSelectedDelegateImpl implements ex7 {
     private final IOnSelectedListener mStub;
 
     /* JADX INFO: Access modifiers changed from: private */
-    /* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+    /* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
     static class OnSelectedListenerStub extends IOnSelectedListener.Stub {
-        private final qx5 mListener;
+        private final px5 mListener;
 
-        public OnSelectedListenerStub(qx5 qx5Var) {
+        public OnSelectedListenerStub(px5 px5Var) {
         }
 
         /* JADX INFO: Access modifiers changed from: private */
@@ -29,21 +29,21 @@ public class OnSelectedDelegateImpl implements fx7 {
         }
     }
 
-    private OnSelectedDelegateImpl(qx5 qx5Var) {
-        this.mStub = new OnSelectedListenerStub(qx5Var);
+    private OnSelectedDelegateImpl(px5 px5Var) {
+        this.mStub = new OnSelectedListenerStub(px5Var);
     }
 
-    public static fx7 create(qx5 qx5Var) {
-        return new OnSelectedDelegateImpl(qx5Var);
+    public static ex7 create(px5 px5Var) {
+        return new OnSelectedDelegateImpl(px5Var);
     }
 
-    public void sendSelected(int i, ax7 ax7Var) {
+    public void sendSelected(int i, zw7 zw7Var) {
         try {
             IOnSelectedListener iOnSelectedListener = this.mStub;
             Objects.requireNonNull(iOnSelectedListener);
             iOnSelectedListener.onSelected(i, androidx.car.app.utils.e.a());
         } catch (RemoteException e) {
-            knb.h(e);
+            jnb.h(e);
         }
     }
 

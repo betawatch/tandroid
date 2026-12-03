@@ -2,32 +2,26 @@
 
 import android.os.Parcel;
 import android.os.Parcelable;
-import java.util.ArrayList;
 import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class h39 extends c4 {
-    public static final Parcelable.Creator<h39> CREATOR;
-    public final l39 a;
-    public final yle b;
-    public final ArrayList c;
+    public static final Parcelable.Creator<h39> CREATOR = new dgd((byte) 28);
+    public final k39 a;
+    public final r61 b;
 
-    static {
-        wtd.y(2, jvd.a, jvd.b);
-        CREATOR = new egd((byte) 27);
-    }
-
-    public h39(String str, byte[] bArr, ArrayList arrayList) {
-        yle yleVar = yle.c;
-        yle o = yle.o(bArr.length, bArr);
-        v2f.h(str);
+    public h39(String str, int i) {
+        u2f.h(str);
         try {
-            this.a = l39.a(str);
-            this.b = o;
-            this.c = arrayList;
-        } catch (k39 e) {
-            throw new IllegalArgumentException(e);
+            this.a = k39.a(str);
+            try {
+                this.b = r61.a(i);
+            } catch (q61 e) {
+                throw new IllegalArgumentException(e);
+            }
+        } catch (j39 e2) {
+            throw new IllegalArgumentException(e2);
         }
     }
 
@@ -36,31 +30,23 @@ public final class h39 extends c4 {
             return false;
         }
         h39 h39Var = (h39) obj;
-        ArrayList arrayList = h39Var.c;
-        if (!this.a.equals(h39Var.a) || !q1f.a(this.b, h39Var.b)) {
-            return false;
-        }
-        ArrayList arrayList2 = this.c;
-        return arrayList2 == null ? arrayList == null : arrayList != null && arrayList2.containsAll(arrayList) && arrayList.containsAll(arrayList2);
+        return this.a.equals(h39Var.a) && this.b.equals(h39Var.b);
     }
 
     public final int hashCode() {
-        return Arrays.hashCode(new Object[]{this.a, this.b, this.c});
+        return Arrays.hashCode(new Object[]{this.a, this.b});
     }
 
     public final String toString() {
-        String valueOf = String.valueOf(this.a);
-        String b = lzd.b(this.b.p());
-        return z00.k(utb.l("PublicKeyCredentialDescriptor{\n type=", valueOf, ", \n id=", b, ", \n transports="), String.valueOf(this.c), "}");
+        return z00.j("PublicKeyCredentialParameters{\n type=", String.valueOf(this.a), ", \n algorithm=", String.valueOf(this.b), "\n }");
     }
 
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
+        int r = v4f.r(parcel, 20293);
         this.a.getClass();
-        w4f.l(parcel, 2, "public-key");
-        w4f.c(parcel, 3, this.b.p());
-        w4f.p(parcel, 4, this.c);
-        w4f.s(parcel, r);
+        v4f.l(parcel, 2, "public-key");
+        v4f.i(parcel, 3, Integer.valueOf(this.b.a.a()));
+        v4f.s(parcel, r);
     }
 }

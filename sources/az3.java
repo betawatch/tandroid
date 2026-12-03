@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class az3 extends View {
     public final Paint a;
@@ -42,12 +42,12 @@ public final class az3 extends View {
         boolean z = false;
         setPadding(0, 0, 0, 0);
         if (cz3Var.z0(4)) {
-            xy3 xy3Var = new xy3(this, 4, R.drawable.msg_limit_links, pf6.M0(2131744082, null));
+            xy3 xy3Var = new xy3(this, 4, R.drawable.msg_limit_links, of6.M0(2131744082, null));
             int i = cz3.y1;
-            if (!ygc.h(cz3Var.a).p()) {
+            if (!xgc.h(cz3Var.a).p()) {
                 Drawable mutate = getContext().getResources().getDrawable(R.drawable.msg_mini_lock3).mutate();
                 xy3Var.j = mutate;
-                mutate.setColorFilter(new PorterDuffColorFilter(xtb.p1(0.6f, -1), PorterDuff.Mode.SRC_IN));
+                mutate.setColorFilter(new PorterDuffColorFilter(wtb.p1(0.6f, -1), PorterDuff.Mode.SRC_IN));
                 Paint paint2 = new Paint(1);
                 xy3Var.n = paint2;
                 paint2.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
@@ -55,25 +55,25 @@ public final class az3 extends View {
             arrayList.add(xy3Var);
         }
         if (cz3Var.z0(0)) {
-            arrayList.add(new xy3(this, 0, R.drawable.map_pin3, pf6.M0(2131744081, null)));
+            arrayList.add(new xy3(this, 0, R.drawable.map_pin3, of6.M0(2131744081, null)));
         }
         if (cz3Var.z0(5)) {
-            j3d j3dVar = k3d.b;
+            i3d i3dVar = j3d.b;
             xy3[] xy3VarArr = {null};
             StringBuilder sb = new StringBuilder();
-            sb.append(j3dVar == null ? "🌤" : j3dVar.c);
+            sb.append(i3dVar == null ? "🌤" : i3dVar.c);
             sb.append(" ");
-            sb.append(j3dVar == null ? k3d.a() ? "24°C" : "72°F" : j3dVar.a());
+            sb.append(i3dVar == null ? j3d.a() ? "24°C" : "72°F" : i3dVar.a());
             CharSequence m = sx3.m(sb.toString(), textPaint.getFontMetricsInt(), false, null, 0);
             CharSequence charSequence = m;
-            if (zg7.s1(cz3Var.a).l4.E2.f) {
+            if (yg7.s1(cz3Var.a).l4.F2.f) {
                 charSequence = m;
                 charSequence = m;
-                if (i2f.d("android.permission.ACCESS_COARSE_LOCATION") && j3dVar == null) {
+                if (h2f.d("android.permission.ACCESS_COARSE_LOCATION") && i3dVar == null) {
                     SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder("___");
-                    spannableStringBuilder.setSpan(new ye6(ol.M(68.0f), this), 0, spannableStringBuilder.length(), 33);
+                    spannableStringBuilder.setSpan(new xe6(ol.M(68.0f), this), 0, spannableStringBuilder.length(), 33);
                     xy3VarArr[0] = new xy3(this, spannableStringBuilder);
-                    i2f.c(R.raw.permission_request_location, 2131747016, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new sa((byte) 10, new sa((byte) 9, new ty1((Object) this, (Object) xy3VarArr, (byte) 15), z), z));
+                    h2f.c(R.raw.permission_request_location, 2131747016, new String[]{"android.permission.ACCESS_COARSE_LOCATION", "android.permission.ACCESS_FINE_LOCATION"}, new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, new sa((byte) 10, new sa((byte) 9, new ty1((Object) this, (Object) xy3VarArr, (byte) 15), z), z));
                     charSequence = spannableStringBuilder;
                 }
             }
@@ -81,13 +81,13 @@ public final class az3 extends View {
             arrayList.add(xy3Var2 == null ? new xy3(this, charSequence) : xy3Var2);
         }
         if (cz3Var.z0(6)) {
-            arrayList.add(new xy3(this, 6, R.drawable.filled_widget_captions, pf6.M0(2131744083, null)));
+            arrayList.add(new xy3(this, 6, R.drawable.filled_widget_captions, of6.M0(2131744083, null)));
         }
         if (cz3Var.z0(1)) {
-            arrayList.add(new xy3(this, 1, R.drawable.filled_widget_music, pf6.M0(2131744084, null)));
+            arrayList.add(new xy3(this, 1, R.drawable.filled_widget_music, of6.M0(2131744084, null)));
         }
         if (cz3Var.z0(2)) {
-            arrayList.add(new xy3(this, 2, R.drawable.filled_premium_camera, pf6.M0(2131744080, null)));
+            arrayList.add(new xy3(this, 2, R.drawable.filled_premium_camera, of6.M0(2131744080, null)));
         }
         if (cz3Var.z0(3)) {
             arrayList.add(new zy3(this));
@@ -108,7 +108,7 @@ public final class az3 extends View {
                 fArr[i2] = 0.0f;
                 i2++;
             } catch (Exception e) {
-                ve4.g(e, true);
+                ue4.g(e, true);
             }
         }
         int size = arrayList.size();
@@ -131,7 +131,7 @@ public final class az3 extends View {
             Object obj2 = arrayList.get(i);
             i++;
             wy3 wy3Var2 = (wy3) obj2;
-            wy3Var2.a(canvas, cq1.z((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), this.d[wy3Var2.e - 1], 2.0f, getPaddingLeft()) + wy3Var2.d, dn9.y(48.0f, wy3Var2.e - 1, ol.M(12.0f)));
+            wy3Var2.a(canvas, cq1.z((getMeasuredWidth() - getPaddingLeft()) - getPaddingRight(), this.d[wy3Var2.e - 1], 2.0f, getPaddingLeft()) + wy3Var2.d, cn9.y(48.0f, wy3Var2.e - 1, ol.M(12.0f)));
         }
     }
 
@@ -206,7 +206,7 @@ public final class az3 extends View {
             float[] fArr3 = this.d;
             fArr3[i6] = fArr3[i6] + wy3Var2.b;
         }
-        setMeasuredDimension(size, dn9.y(12.0f, i4 - 1, dn9.y(36.0f, i4, ol.M(24.0f))));
+        setMeasuredDimension(size, cn9.y(12.0f, i4 - 1, cn9.y(36.0f, i4, ol.M(24.0f))));
     }
 
     @Override // android.view.View

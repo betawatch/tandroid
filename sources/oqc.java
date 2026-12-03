@@ -1,54 +1,56 @@
 // default package
 
-import android.content.Intent;
-import org.telegram.messenger.voip.VoIPService;
+import android.app.Activity;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class oqc implements n4 {
-    public final /* synthetic */ qqc a;
+public final class oqc extends View {
+    public final Paint a;
+    public final fd0 b;
+    public mqb c;
 
-    public oqc(qqc qqcVar) {
-        this.a = qqcVar;
+    public oqc(Activity activity) {
+        super(activity);
+        Paint paint = new Paint(1);
+        this.a = paint;
+        paint.setColor(-14538189);
+        fd0 fd0Var = new fd0(this, false);
+        this.b = fd0Var;
+        fd0Var.p = ol.M(100.0f);
+        fd0Var.o = ol.M(30.0f);
+        fd0Var.x = false;
+        fd0Var.s = ol.M(24.0f);
+        fd0Var.h(ol.M(18.0f));
+        fd0Var.t = 0.58f;
     }
 
-    public final void a() {
-        qqc qqcVar = this.a;
-        byte b = 1;
-        if (qqcVar.p0 != 17) {
-            if (qqcVar.b.checkSelfPermission("android.permission.RECORD_AUDIO") != 0) {
-                qqcVar.b.requestPermissions(new String[]{"android.permission.RECORD_AUDIO"}, 101);
-                return;
-            } else {
-                if (VoIPService.getSharedState() != null) {
-                    qqcVar.i(new iqc(this, b));
-                    return;
-                }
-                return;
-            }
+    @Override // android.view.View
+    public final void onDraw(Canvas canvas) {
+        if (this.c == null) {
+            return;
         }
-        Intent intent = new Intent(qqcVar.b, (Class<?>) VoIPService.class);
-        intent.putExtra("user_id", qqcVar.d.id);
-        intent.putExtra("is_outgoing", true);
-        intent.putExtra("start_incall_activity", false);
-        intent.putExtra("video_call", qqcVar.U0);
-        intent.putExtra("can_video_call", qqcVar.U0);
-        intent.putExtra("account", qqcVar.a);
-        try {
-            qqcVar.b.startService(intent);
-        } catch (Throwable th) {
-            ve4.g(th, true);
-        }
+        float M = ol.M(4.0f);
+        fd0 fd0Var = this.b;
+        float c = fd0Var.c() + M + ol.M(7.0f) + this.c.c + ol.M(13.0f);
+        float M2 = ol.M(30.0f);
+        RectF rectF = ol.P;
+        rectF.set((getWidth() - c) / 2.0f, 0.0f, (getWidth() + c) / 2.0f, getHeight());
+        float f = M2 / 2.0f;
+        canvas.drawRoundRect(rectF, f, f, this.a);
+        canvas.save();
+        canvas.translate(rectF.left + ol.M(4.0f), 0.0f);
+        fd0Var.g(canvas);
+        canvas.translate(fd0Var.A + ol.M(7.0f), 0.0f);
+        this.c.c(0.0f, f, 1.0f, -1, canvas);
+        canvas.restore();
     }
 
-    public final void b() {
-        qqc qqcVar = this.a;
-        if (qqcVar.p0 == 17) {
-            qqcVar.u0.b();
-        } else if (VoIPService.getSharedState() != null) {
-            VoIPService.getSharedState().declineIncomingCall();
-        } else {
-            qqcVar.u0.b();
-        }
+    @Override // android.view.View
+    public final void onMeasure(int i, int i2) {
+        setMeasuredDimension(View.MeasureSpec.getSize(i), ol.M(30.0f));
     }
 }

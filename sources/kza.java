@@ -2,48 +2,126 @@
 
 import android.content.Context;
 import android.graphics.Canvas;
+import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.RadialGradient;
+import android.graphics.Shader;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class kza extends View {
     public final Paint a;
-    public final tm b;
-    public final tm c;
-    public float d;
-    public float e;
+    public final Paint b;
+    public final Paint c;
+    public final RadialGradient[] d;
+    public final Matrix e;
+    public final tm f;
+    public final RadialGradient h;
+    private final Path n;
+    public int r;
+    public int s;
 
     public kza(Context context) {
         super(context);
+        this.a = new Paint(1);
+        this.b = new Paint(1);
         Paint paint = new Paint(1);
-        this.a = paint;
-        foa foaVar = new foa(this, (byte) 11);
-        j63 j63Var = j63.h;
-        this.b = new tm(foaVar, 420L, j63Var, 0);
-        this.c = new tm(new foa(this, (byte) 11), 420L, j63Var, 0);
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        paint.setStrokeJoin(Paint.Join.ROUND);
+        this.c = paint;
+        this.d = new RadialGradient[2];
+        this.e = new Matrix();
+        this.f = new tm(1.0f, this, 0L, 420L, j63.h);
+        this.h = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{0, -1, -1, 0}, new float[]{0.15f, 0.35f, 0.65f, 0.88f}, Shader.TileMode.CLAMP);
+        this.n = new Path();
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+    }
+
+    public final void a(int i, int i2) {
+        if (this.r == i && this.s == i2) {
+            return;
+        }
+        RadialGradient[] radialGradientArr = this.d;
+        radialGradientArr[0] = radialGradientArr[1];
+        this.r = i;
+        this.s = i2;
+        radialGradientArr[1] = new RadialGradient(0.0f, 0.0f, 100.0f, new int[]{i, i2}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP);
+        this.f.e(true, 0.0f);
+        invalidate();
     }
 
     @Override // android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        float e = this.b.e(false, this.d);
-        float d = this.c.d(this.d > 0.0f);
+    public final void onDraw(Canvas canvas) {
+        float f;
+        float f2 = 1.0f;
+        float e = this.f.e(false, 1.0f);
+        float currentTimeMillis = ((System.currentTimeMillis() % 15000) / 15000.0f) * 360.0f;
+        if (getAlpha() > 0.0f) {
+            invalidate();
+        }
+        Paint.Style style = Paint.Style.STROKE;
+        Paint paint = this.b;
+        paint.setStyle(style);
+        paint.setStrokeWidth(ol.M(2.0f));
+        this.n.rewind();
         float width = getWidth() / 2.0f;
         float height = getHeight() / 2.0f;
-        float f = this.e;
-        RectF rectF = ol.P;
-        rectF.set(width - f, height - f, width + f, height + f);
-        int p1 = xtb.p1(0.25f, -1);
-        Paint paint = this.a;
-        paint.setColor(p1);
-        canvas.drawArc(rectF, 135.0f, 270.0f, false, paint);
-        if (d > 0.0f) {
-            paint.setColor(xtb.p1(d, -1));
-            canvas.drawArc(rectF, 135.0f, e * 270.0f, false, paint);
+        float min = Math.min(getWidth(), getHeight()) / 2.0f;
+        for (int i = 0; i < 6; i++) {
+            float i2 = wt2.i(i, 60.0f, 12.5f, currentTimeMillis);
+            this.n.moveTo(width, height);
+            double d = ((i2 - 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d)) * min) + width, (((float) Math.sin(d)) * min) + height);
+            double d2 = ((i2 + 12.5f) / 180.0f) * 3.141592653589793d;
+            this.n.lineTo((((float) Math.cos(d2)) * min) + width, (((float) Math.sin(d2)) * min) + height);
+            this.n.lineTo(width, height);
+        }
+        canvas.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ds7.d4, 31);
+        int i3 = 0;
+        while (true) {
+            RadialGradient[] radialGradientArr = this.d;
+            int length = radialGradientArr.length;
+            Matrix matrix = this.e;
+            if (i3 >= length) {
+                matrix.reset();
+                float f3 = min / 100.0f;
+                matrix.postScale(f3, f3);
+                matrix.postTranslate(width, height);
+                RadialGradient radialGradient = this.h;
+                radialGradient.setLocalMatrix(matrix);
+                Paint paint2 = this.c;
+                paint2.setShader(radialGradient);
+                canvas.drawRect(0.0f, 0.0f, getWidth(), getHeight(), paint2);
+                canvas.restore();
+                return;
+            }
+            if (radialGradientArr[i3] == null) {
+                f = e;
+            } else {
+                f = e;
+                float pow = (float) Math.pow(f2 - Math.abs(i3 - e), 0.5d);
+                if (pow > 0.0f) {
+                    matrix.reset();
+                    float f4 = min / 100.0f;
+                    matrix.postScale(f4, f4);
+                    matrix.postTranslate(width, height);
+                    radialGradientArr[i3].setLocalMatrix(matrix);
+                    RadialGradient radialGradient2 = radialGradientArr[i3];
+                    Paint paint3 = this.a;
+                    paint3.setShader(radialGradient2);
+                    float f5 = pow * 255.0f;
+                    paint3.setAlpha((int) (0.3f * f5));
+                    paint.setShader(radialGradientArr[i3]);
+                    paint.setAlpha((int) f5);
+                    canvas.drawPath(this.n, paint3);
+                    canvas.drawPath(this.n, paint);
+                }
+            }
+            i3++;
+            e = f;
+            f2 = 1.0f;
         }
     }
 }

@@ -1,41 +1,10 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
-import org.telegram.messenger.beta.R;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class lz8 extends bec {
-    public static final /* synthetic */ int b = 0;
-
-    static {
-        bec.h(new lz8());
-    }
-
-    @Override // bec
-    public final void b(View view, cec cecVar, boolean z, lfc lfcVar, qfc qfcVar) {
-        na6 na6Var = (na6) view;
-        na6Var.setGravity(cecVar.A);
-        Object obj = cecVar.I;
-        if (obj instanceof Integer) {
-            int intValue = ((Integer) obj).intValue();
-            Object obj2 = cecVar.H;
-            vub.X(na6Var, intValue, obj2 instanceof stb ? (stb) obj2 : null);
-        } else {
-            uub uubVar = vub.a;
-            na6Var.setTag(R.id.theme_bind, null);
-            na6Var.setTextColor((int) cecVar.C);
-        }
-        na6Var.setTextSize(1, cecVar.B);
-        na6Var.setTypeface(cecVar.r ? ol.o() : null);
-        int i = cecVar.i;
-        na6Var.setPadding(i, 0, i, cecVar.k);
-        na6Var.setText(cecVar.m);
-    }
-
-    @Override // bec
-    public final View d(Context context, mc9 mc9Var, int i, stb stbVar) {
-        return new z21(context, null, (byte) 7);
+public final class lz8 extends pfc {
+    @Override // lc9
+    public final Integer a1(int i) {
+        return 0;
     }
 }

@@ -3,198 +3,174 @@
 import android.content.Context;
 import android.content.res.Resources;
 import android.graphics.Typeface;
-import android.os.Build;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.Trace;
+import android.os.ParcelFileDescriptor;
+import android.system.ErrnoException;
+import android.system.Os;
+import android.system.OsConstants;
 import android.util.Log;
-import j$.util.DesugarCollections;
-import j$.util.Objects;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ThreadPoolExecutor;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.lang.reflect.Array;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class sdc {
-    public static final p8f a;
-    public static final km6 b;
+public class sdc extends o8f {
+    public static Class a = null;
+    public static Constructor b = null;
+    public static Method c = null;
+    public static Method d = null;
+    public static boolean e = false;
 
-    static {
-        d8f.a("TypefaceCompat static init");
-        int i = Build.VERSION.SDK_INT;
-        if (i >= 29) {
-            a = new xdc();
-        } else if (i >= 28) {
-            a = new wdc();
-        } else if (i >= 26) {
-            a = new vdc();
-        } else {
-            if (i >= 24) {
-                if (udc.c == null) {
-                    Log.w("TypefaceCompatApi24Impl", "Unable to collect necessary private methods.Fallback to legacy implementation.");
-                } else {
-                    a = new udc();
-                }
-            }
-            a = new tdc();
+    public static boolean f(Object obj, String str, int i, boolean z) {
+        g();
+        try {
+            return ((Boolean) c.invoke(obj, str, Integer.valueOf(i), Boolean.valueOf(z))).booleanValue();
+        } catch (IllegalAccessException | InvocationTargetException e2) {
+            jnb.h(e2);
+            return false;
         }
-        b = new km6(16);
-        Trace.endSection();
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0028, code lost:
-    
-        if (r1.equals(r5) == false) goto L13;
-     */
-    /* JADX WARN: Multi-variable type inference failed */
+    public static void g() {
+        Method method;
+        Class<?> cls;
+        Method method2;
+        if (e) {
+            return;
+        }
+        e = true;
+        Constructor<?> constructor = null;
+        try {
+            cls = Class.forName("android.graphics.FontFamily");
+            Constructor<?> constructor2 = cls.getConstructor(null);
+            method2 = cls.getMethod("addFontWeightStyle", String.class, Integer.TYPE, Boolean.TYPE);
+            method = Typeface.class.getMethod("createFromFamiliesWithDefault", Array.newInstance(cls, 1).getClass());
+            constructor = constructor2;
+        } catch (ClassNotFoundException | NoSuchMethodException e2) {
+            Log.e("TypefaceCompatApi21Impl", e2.getClass().getName(), e2);
+            method = null;
+            cls = null;
+            method2 = null;
+        }
+        b = constructor;
+        a = cls;
+        c = method2;
+        d = method;
+    }
+
+    @Override // o8f
+    public Typeface a(Context context, uq4 uq4Var, Resources resources, int i) {
+        g();
+        try {
+            Object newInstance = b.newInstance(null);
+            for (vq4 vq4Var : uq4Var.a) {
+                File c2 = r8f.c(context);
+                if (c2 == null) {
+                    return null;
+                }
+                try {
+                    if (r8f.a(c2, resources, vq4Var.f) && f(newInstance, c2.getPath(), vq4Var.b, vq4Var.c)) {
+                        c2.delete();
+                    }
+                } catch (RuntimeException unused) {
+                } catch (Throwable th) {
+                    c2.delete();
+                    throw th;
+                }
+                c2.delete();
+                return null;
+            }
+            g();
+            try {
+                Object newInstance2 = Array.newInstance((Class<?>) a, 1);
+                Array.set(newInstance2, 0, newInstance);
+                return (Typeface) d.invoke(null, newInstance2);
+            } catch (IllegalAccessException | InvocationTargetException e2) {
+                jnb.h(e2);
+                return null;
+            }
+        } catch (IllegalAccessException | InstantiationException | InvocationTargetException e3) {
+            jnb.h(e3);
+            return null;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:30:0x0065 A[EXC_TOP_SPLITTER, SYNTHETIC] */
+    @Override // o8f
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public static Typeface a(Context context, uq4 uq4Var, Resources resources, int i, String str, int i2, int i3, uq uqVar) {
-        Typeface a2;
-        Typeface typeface;
-        List unmodifiableList;
-        Typeface typeface2;
-        byte b2 = 22;
-        if (uq4Var instanceof xq4) {
-            xq4 xq4Var = (xq4) uq4Var;
-            String str2 = xq4Var.e;
-            a2 = null;
-            boolean z = false;
-            Object[] objArr = 0;
-            if (str2 != null && !str2.isEmpty()) {
-                typeface = Typeface.create(str2, 0);
-                Typeface create = Typeface.create(Typeface.DEFAULT, 0);
-                if (typeface != null) {
-                }
-            }
-            typeface = null;
-            if (typeface != null) {
-                new Handler(Looper.getMainLooper()).post(new s49(uqVar, typeface, b2));
-                return typeface;
-            }
-            byte b3 = 1;
-            Object[] objArr2 = xq4Var.d == 0;
-            int i4 = xq4Var.c;
-            Handler handler = new Handler(Looper.getMainLooper());
-            yt8 yt8Var = new yt8((byte) 25);
-            yt8Var.b = uqVar;
-            nq4 nq4Var = xq4Var.b;
-            nq4 nq4Var2 = xq4Var.a;
-            if (nq4Var != null) {
-                Object[] objArr3 = {nq4Var2, nq4Var};
-                ArrayList arrayList = new ArrayList(2);
-                for (int i5 = 0; i5 < 2; i5++) {
-                    Object obj = objArr3[i5];
-                    Objects.requireNonNull(obj);
-                    arrayList.add(obj);
-                }
-                unmodifiableList = DesugarCollections.unmodifiableList(arrayList);
-            } else {
-                Object[] objArr4 = {nq4Var2};
-                ArrayList arrayList2 = new ArrayList(1);
-                Object obj2 = objArr4[0];
-                Objects.requireNonNull(obj2);
-                arrayList2.add(obj2);
-                unmodifiableList = DesugarCollections.unmodifiableList(arrayList2);
-            }
-            byte b4 = 3;
-            xj0 xj0Var = new xj0(handler, (byte) 3);
-            n17 n17Var = new n17(yt8Var, xj0Var, z, (byte) 12);
-            if (objArr2 != true) {
-                String a3 = tq4.a(i3, unmodifiableList);
-                typeface2 = (Typeface) tq4.a.a(a3);
-                if (typeface2 != null) {
-                    xj0Var.execute(new dxd(yt8Var, typeface2, b4));
-                } else {
-                    rq4 rq4Var = new rq4((Object) n17Var, (byte) (objArr == true ? 1 : 0));
-                    synchronized (tq4.c) {
-                        lra lraVar = tq4.d;
-                        ArrayList arrayList3 = (ArrayList) lraVar.get(a3);
-                        if (arrayList3 != null) {
-                            arrayList3.add(rq4Var);
-                        } else {
-                            ArrayList arrayList4 = new ArrayList();
-                            arrayList4.add(rq4Var);
-                            lraVar.put(a3, arrayList4);
-                            qq4 qq4Var = new qq4(a3, context, unmodifiableList, i3, (byte) 1);
-                            ThreadPoolExecutor threadPoolExecutor = tq4.b;
-                            rq4 rq4Var2 = new rq4(a3, b3);
-                            Handler handler2 = Looper.myLooper() == null ? new Handler(Looper.getMainLooper()) : new Handler();
-                            wz1 wz1Var = new wz1();
-                            wz1Var.b = qq4Var;
-                            wz1Var.c = rq4Var2;
-                            wz1Var.d = handler2;
-                            threadPoolExecutor.execute(wz1Var);
-                        }
-                    }
-                }
-            } else {
-                if (unmodifiableList.size() > 1) {
-                    of6.i("Fallbacks with blocking fetches are not supported for performance reasons");
-                    return null;
-                }
-                nq4 nq4Var3 = (nq4) unmodifiableList.get(0);
-                km6 km6Var = tq4.a;
-                ArrayList arrayList5 = new ArrayList(1);
-                Object obj3 = new Object[]{nq4Var3}[0];
-                Objects.requireNonNull(obj3);
-                arrayList5.add(obj3);
-                String a4 = tq4.a(i3, DesugarCollections.unmodifiableList(arrayList5));
-                typeface2 = (Typeface) tq4.a.a(a4);
-                if (typeface2 != null) {
-                    xj0Var.execute(new dxd(yt8Var, typeface2, b4));
-                } else if (i4 == -1) {
-                    Object[] objArr5 = {nq4Var3};
-                    ArrayList arrayList6 = new ArrayList(1);
-                    Object obj4 = objArr5[0];
-                    Objects.requireNonNull(obj4);
-                    arrayList6.add(obj4);
-                    sq4 b5 = tq4.b(a4, context, DesugarCollections.unmodifiableList(arrayList6), i3);
-                    n17Var.N(b5);
-                    a2 = b5.a;
-                } else {
+    public Typeface b(Context context, yq4[] yq4VarArr, int i) {
+        File file;
+        File c2;
+        Typeface createFromFile;
+        String readlink;
+        if (yq4VarArr.length >= 1) {
+            try {
+                ParcelFileDescriptor openFileDescriptor = context.getContentResolver().openFileDescriptor(o8f.e(yq4VarArr, i).a, "r", null);
+                if (openFileDescriptor != null) {
                     try {
                         try {
-                            try {
-                                try {
-                                    sq4 sq4Var = (sq4) tq4.b.submit(new qq4(a4, context, nq4Var3, i3, (byte) 0)).get(i4, TimeUnit.MILLISECONDS);
-                                    n17Var.N(sq4Var);
-                                    a2 = sq4Var.a;
-                                } catch (ExecutionException e) {
-                                    throw new RuntimeException(e);
-                                }
-                            } catch (TimeoutException unused) {
-                                throw new InterruptedException("timeout");
-                            }
-                        } catch (InterruptedException e2) {
-                            throw e2;
+                            readlink = Os.readlink("/proc/self/fd/" + openFileDescriptor.getFd());
+                        } finally {
                         }
-                    } catch (InterruptedException unused2) {
-                        ((xj0) n17Var.c).execute(new ew((yt8) n17Var.b, -3));
+                    } catch (ErrnoException unused) {
                     }
+                    try {
+                        if (OsConstants.S_ISREG(Os.stat(readlink).st_mode)) {
+                            file = new File(readlink);
+                            if (file == null && file.canRead()) {
+                                Typeface createFromFile2 = Typeface.createFromFile(file);
+                                openFileDescriptor.close();
+                                return createFromFile2;
+                            }
+                            FileInputStream fileInputStream = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                            c2 = r8f.c(context);
+                            if (c2 != null) {
+                                try {
+                                } catch (RuntimeException unused2) {
+                                } catch (Throwable th) {
+                                    c2.delete();
+                                    throw th;
+                                }
+                                if (r8f.b(c2, fileInputStream)) {
+                                    createFromFile = Typeface.createFromFile(c2.getPath());
+                                    c2.delete();
+                                    fileInputStream.close();
+                                    openFileDescriptor.close();
+                                    return createFromFile;
+                                }
+                                c2.delete();
+                            }
+                            createFromFile = null;
+                            fileInputStream.close();
+                            openFileDescriptor.close();
+                            return createFromFile;
+                        }
+                        c2 = r8f.c(context);
+                        if (c2 != null) {
+                        }
+                        createFromFile = null;
+                        fileInputStream.close();
+                        openFileDescriptor.close();
+                        return createFromFile;
+                    } finally {
+                    }
+                    file = null;
+                    if (file == null) {
+                    }
+                    FileInputStream fileInputStream2 = new FileInputStream(openFileDescriptor.getFileDescriptor());
+                } else if (openFileDescriptor != null) {
+                    openFileDescriptor.close();
+                    return null;
                 }
-            }
-            a2 = typeface2;
-        } else {
-            a2 = a.a(context, (vq4) uq4Var, resources, i3);
-            if (a2 != null) {
-                new Handler(Looper.getMainLooper()).post(new s49(uqVar, a2, b2));
-            } else {
-                uqVar.e();
+            } catch (IOException unused3) {
             }
         }
-        if (a2 != null) {
-            b.b(b(resources, i, str, i2, i3), a2);
-        }
-        return a2;
-    }
-
-    public static String b(Resources resources, int i, String str, int i2, int i3) {
-        return resources.getResourcePackageName(i) + '-' + str + '-' + i2 + '-' + i + '-' + i3;
+        return null;
     }
 }

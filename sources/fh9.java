@@ -1,38 +1,20 @@
 // default package
 
-import j$.util.DesugarCollections;
-import java.math.RoundingMode;
-import java.util.ArrayList;
-import java.util.List;
+import android.os.Process;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class fh9 {
-    public final dr4 a;
-    public final js5 b;
-    public final long c;
-    public final List d;
-    public final x79 e;
+public final class fh9 extends Thread {
+    public final byte a;
 
-    public fh9(dr4 dr4Var, js5 js5Var, y4a y4aVar, ArrayList arrayList, ArrayList arrayList2, ArrayList arrayList3) {
-        w2f.f(!js5Var.isEmpty());
-        this.a = dr4Var;
-        this.b = js5.q(js5Var);
-        this.d = DesugarCollections.unmodifiableList(arrayList);
-        this.e = y4aVar.b(this);
-        long j = y4aVar.c;
-        long j2 = y4aVar.b;
-        String str = hic.a;
-        this.c = hic.b0(j, 1000000L, j2, RoundingMode.DOWN);
+    public fh9(Runnable runnable) {
+        super(runnable, "fonts-androidx");
+        this.a = (byte) 10;
     }
 
-    public String a() {
-        return null;
-    }
-
-    public abstract i83 b();
-
-    public x79 c() {
-        return null;
+    @Override // java.lang.Thread, java.lang.Runnable
+    public final void run() {
+        Process.setThreadPriority(this.a);
+        super.run();
     }
 }

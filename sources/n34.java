@@ -4,7 +4,7 @@ import android.os.Handler;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class n34 implements View.OnTouchListener {
     public final /* synthetic */ byte a;
@@ -57,18 +57,18 @@ public final class n34 implements View.OnTouchListener {
                 }
                 break;
             default:
-                qb6 qb6Var = (qb6) obj;
-                ob6 ob6Var = qb6Var.H;
-                Handler handler = qb6Var.L;
-                zp zpVar = qb6Var.P;
+                pb6 pb6Var = (pb6) obj;
+                nb6 nb6Var = pb6Var.H;
+                Handler handler = pb6Var.L;
+                zp zpVar = pb6Var.P;
                 int action = motionEvent.getAction();
                 int x = (int) motionEvent.getX();
                 int y = (int) motionEvent.getY();
                 if (action == 0 && zpVar != null && zpVar.isShowing() && x >= 0 && x < zpVar.getWidth() && y >= 0 && y < zpVar.getHeight()) {
-                    handler.postDelayed(ob6Var, 250L);
+                    handler.postDelayed(nb6Var, 250L);
                     break;
                 } else if (action == 1) {
-                    handler.removeCallbacks(ob6Var);
+                    handler.removeCallbacks(nb6Var);
                     break;
                 }
                 break;

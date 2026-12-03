@@ -8,37 +8,37 @@ import java.util.ArrayList;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ri2 extends nfc {
-    public final chc e;
+public final class ri2 extends mfc {
+    public final bhc e;
     public final long f;
-    public final ahc h;
+    public final zgc h;
     public String n;
-    public ira r;
+    public hra r;
     public boolean s = false;
 
-    public ri2(chc chcVar, long j, ahc ahcVar) {
-        this.e = chcVar;
+    public ri2(bhc bhcVar, long j, zgc zgcVar) {
+        this.e = bhcVar;
         this.f = j;
-        this.h = ahcVar;
+        this.h = zgcVar;
         qi2 qi2Var = new qi2(this, (byte) 0);
-        if (chcVar.b) {
+        if (bhcVar.b) {
             qi2Var.run();
         } else {
-            chcVar.e.add(qi2Var);
+            bhcVar.e.add(qi2Var);
         }
     }
 
-    @Override // nfc
-    public final void Z(ArrayList arrayList, lfc lfcVar) {
+    @Override // mfc
+    public final void Z(ArrayList arrayList, kfc kfcVar) {
         boolean isEmpty = TextUtils.isEmpty(this.n);
         long j = this.f;
         if (isEmpty && j != 0) {
-            cec c = cec.c(1, R.drawable.msg_archive_hide, pf6.M0(2131751192, null));
+            bec c = bec.c(1, R.drawable.msg_archive_hide, of6.M0(2131751192, null));
             c.s = true;
             arrayList.add(c);
-            arrayList.add(cec.D(null));
+            arrayList.add(bec.D(null));
         }
         if (TextUtils.isEmpty(this.n)) {
             cq1.o(2131751191, null, arrayList);
@@ -58,73 +58,73 @@ public final class ri2 extends nfc {
                     String J3 = ol.J3(lowerCase);
                     String lowerCase2 = chat.title.toLowerCase();
                     String J32 = ol.J3(lowerCase2);
-                    if (!lowerCase2.startsWith(lowerCase) && !dn9.t(" ", lowerCase, lowerCase2) && !J32.startsWith(J3) && !J32.contains(" ".concat(J3))) {
+                    if (!lowerCase2.startsWith(lowerCase) && !cn9.t(" ", lowerCase, lowerCase2) && !J32.startsWith(J3) && !J32.contains(" ".concat(J3))) {
                     }
                 }
                 long j2 = chat.id;
-                cec cecVar = new cec(11);
-                cecVar.x = true;
-                cecVar.y = -j2;
-                cecVar.M(j == j2);
-                arrayList.add(cecVar);
+                bec becVar = new bec(11);
+                becVar.x = true;
+                becVar.y = -j2;
+                becVar.M(j == j2);
+                arrayList.add(becVar);
             }
         }
         if (TextUtils.isEmpty(this.n) && i == 0) {
-            cec c2 = cec.c(2, R.drawable.msg_channel_create, pf6.M0(2131751189, null));
+            bec c2 = bec.c(2, R.drawable.msg_channel_create, of6.M0(2131751189, null));
             c2.r = true;
             arrayList.add(c2);
         }
-        arrayList.add(cec.D(null));
-        ira iraVar = this.r;
-        if (iraVar != null) {
-            iraVar.setVisibility(i > 5 ? 0 : 8);
+        arrayList.add(bec.D(null));
+        hra hraVar = this.r;
+        if (hraVar != null) {
+            hraVar.setVisibility(i > 5 ? 0 : 8);
         }
     }
 
-    @Override // nfc
+    @Override // mfc
     public final CharSequence a0() {
-        return pf6.M0(2131751188, null);
+        return of6.M0(2131751188, null);
     }
 
-    @Override // nfc
-    public final void b0(cec cecVar, View view) {
-        int i = cecVar.d;
-        ahc ahcVar = this.h;
+    @Override // mfc
+    public final void b0(bec becVar, View view) {
+        int i = becVar.d;
+        zgc zgcVar = this.h;
         if (i == 1) {
-            ahcVar.a(null);
+            zgcVar.a(null);
             finishFragment();
             return;
         }
         if (i != 2) {
-            if (cecVar.a == 12) {
+            if (becVar.a == 12) {
                 finishFragment();
-                ahcVar.a(getMessagesController().M0(Long.valueOf(-cecVar.y)));
+                zgcVar.a(getMessagesController().M0(Long.valueOf(-becVar.y)));
                 return;
             }
             return;
         }
         this.s = true;
-        SharedPreferences e1 = zg7.e1();
+        SharedPreferences e1 = yg7.e1();
         boolean z = d21.a;
         presentFragment(new u8(0));
         e1.edit().putBoolean("channel_intro", true).apply();
     }
 
-    @Override // nfc
-    public final boolean c0(cec cecVar, View view) {
+    @Override // mfc
+    public final boolean c0(bec becVar, View view) {
         return false;
     }
 
-    @Override // nfc, org.telegram.ui.ActionBar.e
+    @Override // mfc, org.telegram.ui.ActionBar.e
     public final View createView(Context context) {
-        hra E = this.simpleActionBar.E();
+        gra E = this.simpleActionBar.E();
         getResourceProvider();
-        ira a = E.a(0, R.drawable.outline_header_search);
+        hra a = E.a(0, R.drawable.outline_header_search);
         a.N();
         a.E0 = new o20(this, (byte) 6);
         this.r = a;
-        a.setSearchFieldHint(pf6.M0(2131745551, null));
-        this.r.setContentDescription(pf6.M0(2131745551, null));
+        a.setSearchFieldHint(of6.M0(2131745551, null));
+        this.r.setContentDescription(of6.M0(2131745551, null));
         this.r.setVisibility(8);
         setHasOwnBackground(true);
         super.createView(context);
@@ -134,7 +134,7 @@ public final class ri2 extends nfc {
     }
 
     @Override // org.telegram.ui.ActionBar.e
-    public final mc9 getListViewForSimpleGlass() {
+    public final lc9 getListViewForSimpleGlass() {
         return this.a;
     }
 
@@ -147,9 +147,9 @@ public final class ri2 extends nfc {
     public final void onResume() {
         super.onResume();
         if (this.s) {
-            chc chcVar = this.e;
-            chcVar.b = false;
-            chcVar.e.add(new qi2(this, (byte) 1));
+            bhc bhcVar = this.e;
+            bhcVar.b = false;
+            bhcVar.e.add(new qi2(this, (byte) 1));
             this.s = false;
         }
     }

@@ -4,7 +4,7 @@ import android.view.ViewPropertyAnimator;
 import java.util.ArrayList;
 import org.telegram.ui.ContactsActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class aw2 implements Runnable {
     public final /* synthetic */ byte a;
@@ -24,15 +24,15 @@ public final /* synthetic */ class aw2 implements Runnable {
                 contactsActivity.f0 = null;
                 break;
             default:
-                ua4 ua4Var = contactsActivity.a;
-                ua4Var.c(contactsActivity.r ? 0.0f : 1.0f);
+                ta4 ta4Var = contactsActivity.a;
+                ta4Var.c(contactsActivity.r ? 0.0f : 1.0f);
                 fw2 fw2Var = contactsActivity.b;
-                float f = ua4Var.f;
+                float f = ta4Var.f;
                 ArrayList arrayList = fw2Var.O;
                 fw2Var.M = f;
                 byte b2 = 0;
                 for (int i = 0; i < arrayList.size(); i++) {
-                    ((q66) arrayList.get(i)).setLetterProgress(f);
+                    ((p66) arrayList.get(i)).setLetterProgress(f);
                 }
                 contactsActivity.b.Y(contactsActivity.r ? 1 : 2, false);
                 contactsActivity.d.z0(0);
@@ -40,8 +40,8 @@ public final /* synthetic */ class aw2 implements Runnable {
                 contactsActivity.f0 = withEndAction;
                 withEndAction.start();
                 if (contactsActivity.r) {
-                    ua4Var.e = (byte) 80;
-                    ua4Var.a(1.0f);
+                    ta4Var.e = (byte) 80;
+                    ta4Var.a(1.0f);
                     break;
                 }
                 break;

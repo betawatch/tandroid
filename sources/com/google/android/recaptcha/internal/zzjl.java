@@ -2,7 +2,7 @@ package com.google.android.recaptcha.internal;
 
 import java.util.Collection;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class zzjl implements zzjt {
     public static final zzjl zza = new zzjl();
@@ -15,7 +15,7 @@ public final class zzjl implements zzjt {
         String f;
         String str;
         if (zzztVarArr.length != 1) {
-            h7d.e(4, 3, null);
+            g7d.e(4, 3, null);
             return;
         }
         int i2 = 0;
@@ -24,7 +24,7 @@ public final class zzjl implements zzjt {
             zza2 = null;
         }
         if (zza2 == null) {
-            h7d.e(4, 5, null);
+            g7d.e(4, 5, null);
             return;
         }
         if (zza2 instanceof int[]) {
@@ -121,7 +121,7 @@ public final class zzjl implements zzjt {
                 f = et.f((Object[]) zza2);
             } else {
                 if (!(zza2 instanceof Collection)) {
-                    h7d.e(4, 5, null);
+                    g7d.e(4, 5, null);
                     return;
                 }
                 f = jn2.f((Iterable) zza2, ",", "[", "]", null, 56);

@@ -2,14 +2,14 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class jt2 {
-    public final rmb a;
+    public final qmb a;
     public boolean b;
 
     public jt2() {
-        this(rmb.a);
+        this(qmb.a);
     }
 
     public final synchronized void a() {
@@ -75,7 +75,7 @@ public final class jt2 {
         return true;
     }
 
-    public jt2(rmb rmbVar) {
-        this.a = rmbVar;
+    public jt2(qmb qmbVar) {
+        this.a = qmbVar;
     }
 }

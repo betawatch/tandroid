@@ -6,20 +6,20 @@ import android.widget.LinearLayout;
 import org.telegram.messenger.beta.R;
 import org.telegram.ui.ActionBar.ActionBarPopupWindow$ActionBarPopupWindowLayout;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class si2 {
     public final ActionBarPopupWindow$ActionBarPopupWindowLayout a;
     public final LinearLayout b;
-    public final gf8 c;
+    public final ff8 c;
 
-    public si2(ContextThemeWrapper contextThemeWrapper, mo8 mo8Var, gf8 gf8Var) {
-        this.c = gf8Var;
+    public si2(ContextThemeWrapper contextThemeWrapper, lo8 lo8Var, ff8 ff8Var) {
+        this.c = ff8Var;
         ActionBarPopupWindow$ActionBarPopupWindowLayout actionBarPopupWindow$ActionBarPopupWindowLayout = new ActionBarPopupWindow$ActionBarPopupWindowLayout(0, 0, null, contextThemeWrapper);
         this.a = actionBarPopupWindow$ActionBarPopupWindowLayout;
         actionBarPopupWindow$ActionBarPopupWindowLayout.setFitItems(true);
-        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, pf6.M0(2131753741, null), false, null);
-        c.setOnClickListener(new u70(mo8Var, (byte) 2));
+        a8 c = r7.c(false, false, actionBarPopupWindow$ActionBarPopupWindowLayout, R.drawable.msg_arrow_back, of6.M0(2131753741, null), false, null);
+        c.setOnClickListener(new u70(lo8Var, (byte) 2));
         c.d(-328966, -328966);
         c.setSelectorColor(268435455);
         View b6Var = new b6(contextThemeWrapper, (byte) 7);
@@ -27,7 +27,7 @@ public final class si2 {
         b6Var.setBackgroundColor(-15198184);
         actionBarPopupWindow$ActionBarPopupWindowLayout.addView(b6Var);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) b6Var.getLayoutParams();
-        if (pf6.a0) {
+        if (of6.a0) {
             layoutParams.gravity = 5;
         }
         layoutParams.width = -1;

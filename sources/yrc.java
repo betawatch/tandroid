@@ -1,35 +1,30 @@
 // default package
 
-import java.util.HashSet;
 import org.telegram.messenger.voip.VoIPService;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class yrc implements Runnable {
+public final /* synthetic */ class yrc implements iic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ VoIPService b;
-    public final /* synthetic */ HashSet c;
-    public final /* synthetic */ String d;
 
-    public /* synthetic */ yrc(VoIPService voIPService, HashSet hashSet, String str, byte b) {
+    public /* synthetic */ yrc(VoIPService voIPService, byte b) {
         this.a = b;
         this.b = voIPService;
-        this.c = hashSet;
-        this.d = str;
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
+    @Override // iic
+    public final void a(Object obj, Object obj2) {
         byte b = this.a;
-        String str = this.d;
-        HashSet hashSet = this.c;
         VoIPService voIPService = this.b;
+        Boolean bool = (Boolean) obj;
+        Boolean bool2 = (Boolean) obj2;
         switch (b) {
             case 0:
-                voIPService.lambda$startConferenceGroupCall$53(hashSet, str);
+                voIPService.lambda$switchToSpeaker$88(bool, bool2);
                 break;
             default:
-                voIPService.lambda$startConferenceGroupCall$45(hashSet, str);
+                voIPService.lambda$toggleSpeakerphoneOrShowRouteSheet$92(bool, bool2);
                 break;
         }
     }

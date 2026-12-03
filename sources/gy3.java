@@ -8,7 +8,7 @@ import org.telegram.messenger.ImageReceiver;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class gy3 extends View {
     public po2 a;
@@ -18,15 +18,15 @@ public final class gy3 extends View {
     public final hy3 e;
     public ImageReceiver f;
     public long h;
-    public final fr5[] n;
+    public final er5[] n;
     public ImageReceiver r;
     public final t51 s;
     public boolean w;
 
     public gy3(Context context, hy3 hy3Var) {
         super(context);
-        this.c = ygc.t0;
-        this.n = new fr5[2];
+        this.c = xgc.t0;
+        this.n = new er5[2];
         this.s = new t51(this);
         setPadding(ol.M(2.0f), ol.M(2.0f), ol.M(2.0f), ol.M(2.0f));
         this.e = hy3Var;
@@ -47,7 +47,7 @@ public final class gy3 extends View {
             this.b = true;
             this.h = document.id;
             int i = cz3.y1;
-            dm l = dm.l(this.c, gc6.e(z ? 1 : 16388) ? 3 : 13, document);
+            dm l = dm.l(this.c, fc6.e(z ? 1 : 16388) ? 3 : 13, document);
             this.d = l;
             if (this.w) {
                 l.b(this);
@@ -166,12 +166,12 @@ public final class gy3 extends View {
                 }
             }
             this.f.p0(!this.b ? this : this.e);
-            TLRPC.PhotoSize x = qe4.x(document.thumbs, 90, false, null, false);
+            TLRPC.PhotoSize x = pe4.x(document.thumbs, 90, false, null, false);
             String str = "video/webm".equals(document.mime_type) ? "80_80_g" : "80_80";
-            if (!gc6.e(1)) {
+            if (!fc6.e(1)) {
                 str = str.concat("_firstframe");
             }
-            this.f.Z(dr5.b(document), str, dr5.c(x, document), "80_80", null, 0L, null, document, 0);
+            this.f.Z(cr5.b(document), str, cr5.c(x, document), "80_80", null, 0L, null, document, 0);
         }
     }
 }

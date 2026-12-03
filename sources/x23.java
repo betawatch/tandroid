@@ -5,7 +5,7 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.os.ResultReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class x23 extends c4 {
     public static final Parcelable.Creator<x23> CREATOR = new e41((byte) 11);
@@ -31,13 +31,13 @@ public final class x23 extends c4 {
     @Override // android.os.Parcelable
     public final void writeToParcel(Parcel parcel, int i) {
         parcel.getClass();
-        int r = w4f.r(parcel, 20293);
-        w4f.l(parcel, 1, this.a);
-        w4f.b(parcel, 2, this.b);
-        w4f.b(parcel, 3, this.c);
-        w4f.l(parcel, 4, this.d);
-        w4f.l(parcel, 5, this.e);
-        w4f.k(parcel, 6, this.f, i);
-        w4f.s(parcel, r);
+        int r = v4f.r(parcel, 20293);
+        v4f.l(parcel, 1, this.a);
+        v4f.b(parcel, 2, this.b);
+        v4f.b(parcel, 3, this.c);
+        v4f.l(parcel, 4, this.d);
+        v4f.l(parcel, 5, this.e);
+        v4f.k(parcel, 6, this.f, i);
+        v4f.s(parcel, r);
     }
 }

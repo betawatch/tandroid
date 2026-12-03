@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.ListIterator;
 import java.util.NoSuchElementException;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class se3 {
     public final ViewGroup a;
@@ -25,7 +25,7 @@ public final class se3 {
     }
 
     public final void a(ArrayList arrayList, boolean z) {
-        if (ct4.K(2)) {
+        if (bt4.K(2)) {
             Log.v("FragmentManager", "Collecting Effects");
         }
         Iterator it = arrayList.iterator();
@@ -36,7 +36,7 @@ public final class se3 {
         if (listIterator.hasPrevious()) {
             throw null;
         }
-        if (ct4.K(2)) {
+        if (bt4.K(2)) {
             Log.v("FragmentManager", "Executing operations from null to null");
         }
         if (arrayList.isEmpty()) {
@@ -59,31 +59,31 @@ public final class se3 {
             while (i < size) {
                 Object obj = arrayList.get(i);
                 i++;
-                iua iuaVar = (iua) obj;
+                hua huaVar = (hua) obj;
                 if (!this.b.isEmpty()) {
                     throw null;
                 }
-                iuaVar.getClass();
+                huaVar.getClass();
             }
             int size2 = arrayList.size();
             int i2 = 0;
             while (i2 < size2) {
                 Object obj2 = arrayList.get(i2);
                 i2++;
-                iua iuaVar2 = (iua) obj2;
+                hua huaVar2 = (hua) obj2;
                 if (this.d) {
-                    if (ct4.K(2)) {
-                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + iuaVar2);
+                    if (bt4.K(2)) {
+                        Log.v("FragmentManager", "SpecialEffectsController: Completing non-seekable operation " + huaVar2);
                     }
-                    iuaVar2.b();
+                    huaVar2.b();
                     throw null;
                 }
-                if (ct4.K(2)) {
-                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + iuaVar2);
+                if (bt4.K(2)) {
+                    Log.v("FragmentManager", "SpecialEffectsController: Cancelling operation " + huaVar2);
                 }
-                iuaVar2.a(this.a);
+                huaVar2.a(this.a);
                 this.d = false;
-                this.c.add(iuaVar2);
+                this.c.add(huaVar2);
             }
             if (this.b.isEmpty()) {
                 return;
@@ -95,7 +95,7 @@ public final class se3 {
             }
             this.b.clear();
             this.c.addAll(arrayList2);
-            if (ct4.K(2)) {
+            if (bt4.K(2)) {
                 Log.v("FragmentManager", "SpecialEffectsController: Executing pending operations");
             }
             a(arrayList2, this.e);
@@ -106,7 +106,7 @@ public final class se3 {
     public final void c() {
         String str;
         String str2;
-        if (ct4.K(2)) {
+        if (bt4.K(2)) {
             Log.v("FragmentManager", "SpecialEffectsController: Forcing all operations to complete");
         }
         boolean isAttachedToWindow = this.a.isAttachedToWindow();
@@ -120,23 +120,23 @@ public final class se3 {
             while (i2 < size) {
                 Object obj = arrayList.get(i2);
                 i2++;
-                ((iua) obj).getClass();
+                ((hua) obj).getClass();
             }
             int size2 = arrayList.size();
             int i3 = 0;
             while (i3 < size2) {
                 Object obj2 = arrayList.get(i3);
                 i3++;
-                iua iuaVar = (iua) obj2;
-                if (ct4.K(2)) {
+                hua huaVar = (hua) obj2;
+                if (bt4.K(2)) {
                     if (isAttachedToWindow) {
                         str2 = "";
                     } else {
                         str2 = "Container " + this.a + " is not attached to window. ";
                     }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + iuaVar);
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str2 + "Cancelling running operation " + huaVar);
                 }
-                iuaVar.a(this.a);
+                huaVar.a(this.a);
             }
             ArrayList arrayList2 = new ArrayList(this.b);
             int size3 = arrayList2.size();
@@ -144,22 +144,22 @@ public final class se3 {
             while (i4 < size3) {
                 Object obj3 = arrayList2.get(i4);
                 i4++;
-                ((iua) obj3).getClass();
+                ((hua) obj3).getClass();
             }
             int size4 = arrayList2.size();
             while (i < size4) {
                 Object obj4 = arrayList2.get(i);
                 i++;
-                iua iuaVar2 = (iua) obj4;
-                if (ct4.K(2)) {
+                hua huaVar2 = (hua) obj4;
+                if (bt4.K(2)) {
                     if (isAttachedToWindow) {
                         str = "";
                     } else {
                         str = "Container " + this.a + " is not attached to window. ";
                     }
-                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + iuaVar2);
+                    Log.v("FragmentManager", "SpecialEffectsController: " + str + "Cancelling pending operation " + huaVar2);
                 }
-                iuaVar2.a(this.a);
+                huaVar2.a(this.a);
             }
         }
     }
@@ -174,20 +174,20 @@ public final class se3 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((iua) obj).getClass();
+            ((hua) obj).getClass();
             pn2.d(null, arrayList2);
         }
         List k = jn2.k(jn2.m(arrayList2));
         int size2 = k.size();
         for (int i2 = 0; i2 < size2; i2++) {
-            hua huaVar = (hua) k.get(i2);
-            huaVar.getClass();
+            gua guaVar = (gua) k.get(i2);
+            guaVar.getClass();
             ViewGroup viewGroup = this.a;
             viewGroup.getClass();
-            if (!huaVar.a) {
-                huaVar.c(viewGroup);
+            if (!guaVar.a) {
+                guaVar.c(viewGroup);
             }
-            huaVar.a = true;
+            guaVar.a = true;
         }
     }
 
@@ -198,7 +198,7 @@ public final class se3 {
         while (i < size) {
             Object obj = arrayList.get(i);
             i++;
-            ((iua) obj).getClass();
+            ((hua) obj).getClass();
         }
     }
 }

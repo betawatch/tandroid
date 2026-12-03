@@ -1,18 +1,16 @@
 // default package
 
-import dalvik.system.PathClassLoader;
+import android.os.IBinder;
+import android.os.IInterface;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class zyd extends PathClassLoader {
-    @Override // java.lang.ClassLoader
-    public final Class loadClass(String str, boolean z) {
-        if (!str.startsWith("java.") && !str.startsWith("android.")) {
-            try {
-                return findClass(str);
-            } catch (ClassNotFoundException unused) {
-            }
+public abstract class zyd extends omd implements j4e {
+    public static j4e asInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
         }
-        return super.loadClass(str, z);
+        IInterface queryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.flags.IFlagProvider");
+        return queryLocalInterface instanceof j4e ? (j4e) queryLocalInterface : new rsd(iBinder);
     }
 }

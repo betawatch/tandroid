@@ -7,7 +7,7 @@ import android.graphics.RectF;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class s12 extends FrameLayout {
     private final Path a;
@@ -41,7 +41,7 @@ public final class s12 extends FrameLayout {
         this.a.addRoundRect(rectF, M, M, Path.Direction.CW);
         canvas.save();
         canvas.clipPath(this.a);
-        canvas.saveLayerAlpha(rectF, es7.d4, 31);
+        canvas.saveLayerAlpha(rectF, ds7.d4, 31);
         super.dispatchDraw(canvas);
         rectF.set(getPaddingLeft(), f, getWidth() - getPaddingRight(), ol.M(6.0f) + M2);
         no3 no3Var = this.b;

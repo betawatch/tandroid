@@ -9,9 +9,9 @@ import android.graphics.Shader;
 import android.view.View;
 import java.util.HashSet;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class k02 extends View implements ptb {
+public final class k02 extends View implements otb {
     public LinearGradient E;
     public int F;
     public int G;
@@ -22,13 +22,13 @@ public final class k02 extends View implements ptb {
     public om0 b;
     public int c;
     public int d;
-    public y25 e;
+    public x25 e;
     public int f;
     public int h;
     public final Paint n;
     public LinearGradient r;
     public LinearGradient s;
-    public stb w;
+    public rtb w;
     public final Paint x;
     public LinearGradient y;
 
@@ -45,7 +45,7 @@ public final class k02 extends View implements ptb {
         this.r = null;
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
         hashSet.add(Integer.valueOf(this.f));
     }
@@ -75,9 +75,9 @@ public final class k02 extends View implements ptb {
         Canvas canvas2;
         Paint paint;
         super.onDraw(canvas);
-        if (xtb.g1(this.w)) {
-            int w0 = xtb.w0(null, xtb.Ca, false);
-            int w02 = xtb.w0(null, xtb.Da, false);
+        if (wtb.g1(this.w)) {
+            int w0 = wtb.w0(null, wtb.Ca, false);
+            int w02 = wtb.w0(null, wtb.Da, false);
             int measuredHeight = getMeasuredHeight();
             if (this.y == null || this.G != w0 || this.F != w02 || this.H != this.c || this.I != this.d || this.J != measuredHeight) {
                 this.G = w0;
@@ -99,7 +99,7 @@ public final class k02 extends View implements ptb {
             }
             if (this.d > 0) {
                 paint2.setShader(this.E);
-                paint2.setAlpha(es7.d4);
+                paint2.setAlpha(ds7.d4);
                 canvas2 = canvas;
                 canvas2.drawRect(0.0f, measuredHeight - this.d, getMeasuredWidth(), measuredHeight, paint2);
             } else {
@@ -133,7 +133,7 @@ public final class k02 extends View implements ptb {
                     this.s = linearGradient2;
                 }
                 paint.setShader(linearGradient2);
-                paint.setAlpha(es7.d4);
+                paint.setAlpha(ds7.d4);
                 canvas.drawRect(0.0f, getMeasuredHeight() - this.d, getMeasuredWidth(), getMeasuredHeight(), paint);
             }
         }
@@ -191,8 +191,8 @@ public final class k02 extends View implements ptb {
         }
     }
 
-    public void setResourcesProvider(stb stbVar) {
-        this.w = stbVar;
+    public void setResourcesProvider(rtb rtbVar) {
+        this.w = rtbVar;
     }
 
     public void setup(im0 im0Var) {
@@ -202,22 +202,22 @@ public final class k02 extends View implements ptb {
     public void setupColorKey(int i) {
         this.f = i;
         if (this.e == null) {
-            y25 y25Var = new y25();
-            this.e = y25Var;
-            y25Var.a(xtb.w0(null, i, false));
-            y25 y25Var2 = this.e;
-            setup(new im0(y25Var2, y25Var2, y25Var2));
+            x25 x25Var = new x25();
+            this.e = x25Var;
+            x25Var.a(wtb.w0(null, i, false));
+            x25 x25Var2 = this.e;
+            setup(new im0(x25Var2, x25Var2, x25Var2));
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
         int i;
-        y25 y25Var = this.e;
-        if (y25Var == null || (i = this.f) == -1) {
+        x25 x25Var = this.e;
+        if (x25Var == null || (i = this.f) == -1) {
             return;
         }
-        y25Var.a(xtb.w0(null, i, false));
+        x25Var.a(wtb.w0(null, i, false));
         invalidate();
     }
 }

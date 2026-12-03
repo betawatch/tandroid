@@ -4,23 +4,23 @@ import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class ck2 {
     public static final ck2 c = new ck2();
     public final HashMap a = new HashMap();
     public final HashMap b = new HashMap();
 
-    public static void b(HashMap hashMap, bk2 bk2Var, v66 v66Var, Class cls) {
-        v66 v66Var2 = (v66) hashMap.get(bk2Var);
-        if (v66Var2 == null) {
-            hashMap.put(bk2Var, v66Var);
+    public static void b(HashMap hashMap, bk2 bk2Var, u66 u66Var, Class cls) {
+        u66 u66Var2 = (u66) hashMap.get(bk2Var);
+        if (u66Var2 == null) {
+            hashMap.put(bk2Var, u66Var);
             return;
         }
-        if (v66Var == v66Var2) {
+        if (u66Var == u66Var2) {
             return;
         }
-        throw new IllegalArgumentException("Method " + bk2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + v66Var2 + ", new value " + v66Var);
+        throw new IllegalArgumentException("Method " + bk2Var.b.getName() + " in " + cls.getName() + " already declared with different @OnLifecycleEvent value: previous value " + u66Var2 + ", new value " + u66Var);
     }
 
     public final ak2 a(Class cls, Method[] methodArr) {
@@ -41,7 +41,7 @@ public final class ck2 {
                 ak2Var2 = a(cls2, null);
             }
             for (Map.Entry entry : ak2Var2.b.entrySet()) {
-                b(hashMap, (bk2) entry.getKey(), (v66) entry.getValue(), cls);
+                b(hashMap, (bk2) entry.getKey(), (u66) entry.getValue(), cls);
             }
         }
         if (methodArr == null) {
@@ -53,32 +53,32 @@ public final class ck2 {
         }
         boolean z = false;
         for (Method method : methodArr) {
-            cx7 cx7Var = (cx7) method.getAnnotation(cx7.class);
-            if (cx7Var != null) {
+            bx7 bx7Var = (bx7) method.getAnnotation(bx7.class);
+            if (bx7Var != null) {
                 Class<?>[] parameterTypes = method.getParameterTypes();
                 if (parameterTypes.length <= 0) {
                     i = 0;
                 } else {
-                    if (!f76.class.isAssignableFrom(parameterTypes[0])) {
-                        of6.i("invalid parameter type. Must be one and instanceof LifecycleOwner");
+                    if (!e76.class.isAssignableFrom(parameterTypes[0])) {
+                        nf6.i("invalid parameter type. Must be one and instanceof LifecycleOwner");
                         return null;
                     }
                     i = 1;
                 }
-                v66 value = cx7Var.value();
+                u66 value = bx7Var.value();
                 if (parameterTypes.length > 1) {
-                    if (!v66.class.isAssignableFrom(parameterTypes[1])) {
-                        of6.i("invalid parameter type. second arg must be an event");
+                    if (!u66.class.isAssignableFrom(parameterTypes[1])) {
+                        nf6.i("invalid parameter type. second arg must be an event");
                         return null;
                     }
-                    if (value != v66.ON_ANY) {
-                        of6.i("Second arg is supported only for ON_ANY value");
+                    if (value != u66.ON_ANY) {
+                        nf6.i("Second arg is supported only for ON_ANY value");
                         return null;
                     }
                     i = 2;
                 }
                 if (parameterTypes.length > 2) {
-                    of6.i("cannot have more than 2 params");
+                    nf6.i("cannot have more than 2 params");
                     return null;
                 }
                 b(hashMap, new bk2(i, method), value, cls);

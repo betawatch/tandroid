@@ -1,42 +1,40 @@
 // default package
 
-import android.content.Context;
-import android.view.View;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ti4 extends w86 {
-    public final /* synthetic */ eh2 r;
+public final class ti4 extends AnimatorListenerAdapter {
+    public final /* synthetic */ byte a;
+    public final /* synthetic */ zi4 b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public ti4(eh2 eh2Var, Context context) {
-        super(context);
-        this.r = eh2Var;
+    public /* synthetic */ ti4(zi4 zi4Var, byte b) {
+        this.a = b;
+        this.b = zi4Var;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:10:0x0032, code lost:
-    
-        if ((ol.M(21.0f) + r6.getRight()) > ((aj4) r5.r.J).getMeasuredWidth()) goto L12;
-     */
-    @Override // w86, ld9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, kd9 kd9Var) {
-        int j = j(o(), view);
-        if (j > 0 || (j == 0 && view.getLeft() - ol.M(21.0f) < 0)) {
-            j += ol.M(60.0f);
-        } else {
-            if (j >= 0) {
-                if (j == 0) {
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        byte b = this.a;
+        zi4 zi4Var = this.b;
+        switch (b) {
+            case 0:
+                if (zi4Var.D0 == animator) {
+                    zi4Var.D0 = null;
+                    break;
                 }
-            }
-            j -= ol.M(60.0f);
-        }
-        int k = k(p(), view);
-        int max = Math.max(es7.J2, m((int) Math.sqrt((k * k) + (j * j))));
-        if (max > 0) {
-            kd9Var.b(-j, -k, max, this.j);
+                break;
+            default:
+                zi4Var.W = zi4Var.e0;
+                zi4Var.d0 = zi4Var.h0;
+                zi4Var.a0 = zi4Var.f0;
+                zi4Var.b0 = zi4Var.g0;
+                zi4Var.e0 = -1;
+                zi4Var.f0 = -1;
+                zi4Var.g0 = -1;
+                zi4Var.h0 = -1;
+                break;
         }
     }
 }

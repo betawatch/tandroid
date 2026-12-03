@@ -5,9 +5,9 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.AlertDialog$Builder;
 import org.telegram.ui.ActionBar.e;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class fb2 extends k06 {
+public final class fb2 extends j06 {
     public final /* synthetic */ Context x;
     public final /* synthetic */ jb2 y;
 
@@ -18,11 +18,11 @@ public final class fb2 extends k06 {
         this.x = context2;
     }
 
-    @Override // k06
-    public final boolean a(final boolean z, i06 i06Var) {
+    @Override // j06
+    public final boolean a(final boolean z, h06 h06Var) {
         TLRPC.ChatFull chatFull;
         int i;
-        stb stbVar;
+        rtb rtbVar;
         jb2 jb2Var = this.y;
         final byte b = 1;
         if (!jb2Var.W || (chatFull = jb2Var.Z) == null || (i = chatFull.invitesCount) == 0) {
@@ -30,14 +30,14 @@ public final class fb2 extends k06 {
         }
         String str = jb2Var.b0 ? z ? "ApproveNewMembersEnableForLinksChannel" : "ApproveNewMembersDisableForLinksChannel" : z ? "ApproveNewMembersEnableForLinks" : "ApproveNewMembersDisableForLinks";
         Context context = this.x;
-        stbVar = ((e) jb2Var).resourceProvider;
+        rtbVar = ((e) jb2Var).resourceProvider;
         final byte b2 = 0;
-        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, stbVar, context);
-        String M0 = pf6.M0(2131754189, null);
+        AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, rtbVar, context);
+        String M0 = of6.M0(2131754189, null);
         pd pdVar = alertDialog$Builder.a;
         pdVar.S = M0;
-        pdVar.U = ol.T2(pf6.G(i, str, new Object[0]));
-        alertDialog$Builder.j(pf6.M0(2131754191, null), new md(this) { // from class: eb2
+        pdVar.U = ol.T2(of6.G(i, str, new Object[0]));
+        alertDialog$Builder.j(of6.M0(2131754191, null), new md(this) { // from class: eb2
             public final /* synthetic */ fb2 b;
 
             {
@@ -61,7 +61,7 @@ public final class fb2 extends k06 {
                 }
             }
         });
-        alertDialog$Builder.g(pf6.M0(2131754190, null), new md(this) { // from class: eb2
+        alertDialog$Builder.g(of6.M0(2131754190, null), new md(this) { // from class: eb2
             public final /* synthetic */ fb2 b;
 
             {

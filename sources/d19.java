@@ -1,45 +1,94 @@
 // default package
 
-import j$.util.Objects;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.widget.Button;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class d19 {
-    public final String a;
-    public final String b;
-    public final String c;
-    public final String d;
-    public final String e;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class d19 extends Button {
+    public final RectF a;
+    public final Paint b;
+    public boolean c;
+    public float d;
+    public long e;
+    public int f;
 
-    public d19(String str, String str2, String str3, String str4, String str5) {
-        this.a = str;
-        this.b = str2;
-        this.c = str3;
-        this.d = str4;
-        this.e = str5;
+    public d19(Context context) {
+        super(context);
+        setAllCaps(false);
+        setTextSize(1, 14.0f);
+        setTypeface(ol.o());
+        setOutlineProvider(null);
+        i9f.a(this, 8.0f, 0.0f, 8.0f, 0.0f);
+        int M = ol.M(60.0f);
+        setMinWidth(M);
+        setMinimumWidth(M);
+        this.a = new RectF();
+        Paint paint = new Paint(1);
+        this.b = paint;
+        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStyle(Paint.Style.STROKE);
+        paint.setStrokeWidth(ol.M(2.0f));
     }
 
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
+    public final void a(boolean z, boolean z2) {
+        if (this.c != z) {
+            this.c = z;
+            if (!z2) {
+                this.d = z ? 1.0f : 0.0f;
+            }
+            this.e = System.currentTimeMillis();
+            invalidate();
         }
-        if (!(obj instanceof d19)) {
-            return false;
-        }
-        d19 d19Var = (d19) obj;
-        return Objects.equals(this.a, d19Var.a) && Objects.equals(this.b, d19Var.b) && Objects.equals(this.c, d19Var.c) && Objects.equals(this.d, d19Var.d) && Objects.equals(this.e, d19Var.e);
     }
 
-    public final int hashCode() {
-        String str = this.a;
-        int hashCode = (527 + (str != null ? str.hashCode() : 0)) * 31;
-        String str2 = this.b;
-        int hashCode2 = (hashCode + (str2 != null ? str2.hashCode() : 0)) * 31;
-        String str3 = this.c;
-        int hashCode3 = (hashCode2 + (str3 != null ? str3.hashCode() : 0)) * 31;
-        String str4 = this.d;
-        int hashCode4 = (hashCode3 + (str4 != null ? str4.hashCode() : 0)) * 31;
-        String str5 = this.e;
-        return hashCode4 + (str5 != null ? str5.hashCode() : 0);
+    @Override // android.widget.TextView, android.view.View
+    public final void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (this.c || this.d != 0.0f) {
+            int measuredWidth = getMeasuredWidth() - ol.M(11.0f);
+            float f = measuredWidth;
+            float M = ol.M(3.0f);
+            float M2 = ol.M(8.0f) + measuredWidth;
+            float M3 = ol.M(11.0f);
+            RectF rectF = this.a;
+            rectF.set(f, M, M2, M3);
+            int min = Math.min(ds7.d4, (int) (this.d * 255.0f));
+            Paint paint = this.b;
+            paint.setAlpha(min);
+            canvas.drawArc(rectF, this.f, 220.0f, false, paint);
+            long currentTimeMillis = System.currentTimeMillis();
+            if (Math.abs(this.e - System.currentTimeMillis()) < 1000) {
+                long j = currentTimeMillis - this.e;
+                int i = (int) (this.f + ((360 * j) / 2000.0f));
+                this.f = i - ((i / 360) * 360);
+                boolean z = this.c;
+                float f2 = this.d;
+                if (z) {
+                    if (f2 < 1.0f) {
+                        float f3 = (j / 200.0f) + f2;
+                        this.d = f3;
+                        if (f3 > 1.0f) {
+                            this.d = 1.0f;
+                        }
+                    }
+                } else if (f2 > 0.0f) {
+                    float f4 = f2 - (j / 200.0f);
+                    this.d = f4;
+                    if (f4 < 0.0f) {
+                        this.d = 0.0f;
+                    }
+                }
+            }
+            this.e = currentTimeMillis;
+            postInvalidateOnAnimation();
+        }
+    }
+
+    public void setProgressColor(int i) {
+        this.b.setColor(i);
     }
 }

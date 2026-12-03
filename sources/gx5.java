@@ -1,252 +1,304 @@
 // default package
 
 import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
+import android.app.Activity;
 import android.content.Context;
-import android.util.Property;
-import android.view.View;
+import android.text.TextUtils;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import java.util.ArrayList;
-import org.telegram.tgnet.TLObject;
+import org.telegram.messenger.Utilities;
+import org.telegram.messenger.beta.R;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ActionBar.e;
+import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class gx5 extends ViewGroup {
-    public boolean a;
-    public final ArrayList b;
-    public ug5 c;
-    public boolean d;
-    public final /* synthetic */ hx5 e;
+public class gx5 extends xhc implements zr7 {
+    public final zl6 J1;
+    public final fx5 K1;
+    public final fd L1;
+    public final cx5 M1;
+    public int N1;
+    public int O1;
+    public int P1;
+    public int Q1;
+    public int R1;
+    public int S1;
+    public AnimatorSet T1;
+    public final ArrayList U1;
+    public final zl6 V1;
+    public boolean W1;
+    public float X1;
+    public ValueAnimator Y1;
+    public tg5 Z1;
+    public int a2;
+    public fg5 b2;
+    public iw3 c2;
+    public ArrayList d2;
+    public int e2;
+    public final float f2;
+    public final e g2;
+    public final g6 h2;
+    public int i2;
+    public final qs4 j2;
+    public int k2;
+    public final long l2;
+    public boolean m2;
+    public float n2;
+    public boolean o2;
+    public TLRPC.TL_chatInviteExported p2;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public gx5(hx5 hx5Var, Context context) {
-        super(context);
-        this.e = hx5Var;
-        this.b = new ArrayList();
-    }
-
-    public final void a(ug5 ug5Var, boolean z) {
-        byte b = 1;
-        this.d = true;
-        hx5 hx5Var = this.e;
-        hx5Var.V1.k(ug5Var.getUid(), ug5Var);
-        AnimatorSet animatorSet = hx5Var.T1;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            hx5Var.T1.cancel();
-        }
-        this.a = false;
-        if (z) {
-            AnimatorSet animatorSet2 = new AnimatorSet();
-            hx5Var.T1 = animatorSet2;
-            animatorSet2.addListener(new fx5(this, b));
-            hx5Var.T1.setDuration(150L);
-            hx5Var.T1.setInterpolator(j63.f);
-            ArrayList arrayList = this.b;
-            arrayList.clear();
-            arrayList.add(ObjectAnimator.ofFloat(ug5Var, (Property<ug5, Float>) View.SCALE_X, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(ug5Var, (Property<ug5, Float>) View.SCALE_Y, 0.01f, 1.0f));
-            arrayList.add(ObjectAnimator.ofFloat(ug5Var, (Property<ug5, Float>) View.ALPHA, 0.0f, 1.0f));
-        }
-        addView(ug5Var);
-    }
-
-    public final void b(ug5 ug5Var) {
-        this.d = false;
-        hx5 hx5Var = this.e;
-        hx5Var.V1.l(ug5Var.getUid());
-        ug5Var.setOnClickListener(null);
-        AnimatorSet animatorSet = hx5Var.T1;
-        if (animatorSet != null) {
-            animatorSet.setupEndValues();
-            hx5Var.T1.cancel();
-        }
-        this.a = false;
-        AnimatorSet animatorSet2 = new AnimatorSet();
-        hx5Var.T1 = animatorSet2;
-        animatorSet2.addListener(new v5(this, ug5Var, (byte) 27));
-        hx5Var.T1.setDuration(150L);
-        this.c = ug5Var;
-        ArrayList arrayList = this.b;
-        arrayList.clear();
-        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<ug5, Float>) View.SCALE_X, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<ug5, Float>) View.SCALE_Y, 1.0f, 0.01f));
-        arrayList.add(ObjectAnimator.ofFloat(this.c, (Property<ug5, Float>) View.ALPHA, 1.0f, 0.0f));
-        requestLayout();
-    }
-
-    @Override // android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        int childCount = getChildCount();
-        for (int i5 = 0; i5 < childCount; i5++) {
-            View childAt = getChildAt(i5);
-            childAt.layout(0, 0, childAt.getMeasuredWidth(), childAt.getMeasuredHeight());
-        }
-    }
-
-    @Override // android.view.View
-    public final void onMeasure(int i, int i2) {
-        ArrayList arrayList;
-        pd9 L;
-        AnimatorSet animatorSet;
-        fd fdVar;
-        int i3;
-        hx5 hx5Var = this.e;
-        fd fdVar2 = hx5Var.L1;
-        s1a s1aVar = hx5Var.j1;
-        int childCount = getChildCount();
-        int size = View.MeasureSpec.getSize(i);
-        int M = size - ol.M(26.0f);
-        int M2 = ol.M(10.0f);
-        int M3 = ol.M(10.0f);
-        int i4 = 0;
-        int i5 = 0;
-        int i6 = 0;
-        while (true) {
-            arrayList = this.b;
-            if (i4 >= childCount) {
-                break;
+    public gx5(Context context, int i, zl6 zl6Var, long j, e eVar, rtb rtbVar) {
+        super(i, rtbVar, context);
+        this.U1 = new ArrayList();
+        this.V1 = new zl6();
+        this.X1 = 0.0f;
+        this.h2 = new g6(this, (byte) 7);
+        this.J1 = zl6Var;
+        this.w1 = false;
+        this.g2 = eVar;
+        this.l2 = j;
+        F();
+        this.r1.L.setHint(of6.M0(2131745485, null));
+        this.f2 = ViewConfiguration.get(context).getScaledTouchSlop();
+        cx5 cx5Var = new cx5(this);
+        this.M1 = cx5Var;
+        this.k1 = cx5Var;
+        r1a r1aVar = this.j1;
+        ax5 ax5Var = new ax5(this);
+        this.l1 = ax5Var;
+        r1aVar.setAdapter(ax5Var);
+        this.p1.e(false, false);
+        this.p1.setVisibility(8);
+        ArrayList arrayList = ix2.r(i).f0;
+        for (int i2 = 0; i2 < arrayList.size(); i2++) {
+            TLRPC.User X1 = yg7.s1(this.a).X1(Long.valueOf(((TLRPC.TL_contact) arrayList.get(i2)).user_id));
+            if (X1 != null && !X1.self && !X1.deleted) {
+                this.U1.add(X1);
             }
-            View childAt = getChildAt(i4);
-            if (childAt instanceof ug5) {
-                fdVar = fdVar2;
-                childAt.measure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_31), View.MeasureSpec.makeMeasureSpec(ol.M(32.0f), TLObject.FLAG_30));
-                if (childAt != this.c && childAt.getMeasuredWidth() + i5 > M) {
-                    M2 = dn9.w(8.0f, childAt.getMeasuredHeight(), M2);
-                    i5 = 0;
+        }
+        fx5 fx5Var = new fx5(this, context);
+        this.K1 = fx5Var;
+        this.j1.setOnItemClickListener(new qh1(this, j, eVar, zl6Var, context));
+        r1a r1aVar2 = this.j1;
+        zw5 zw5Var = new zw5();
+        zw5Var.o = j63.f;
+        zw5Var.e = (short) 150;
+        zw5Var.c = (short) 150;
+        zw5Var.d = (short) 150;
+        this.d0 = false;
+        r1aVar2.setItemAnimator(zw5Var);
+        J0();
+        fd fdVar = new fd(this, context, (byte) 3);
+        this.L1 = fdVar;
+        fdVar.setVisibility(8);
+        fdVar.setClipChildren(false);
+        fdVar.addView(fx5Var);
+        this.b.addView(fdVar);
+        qs4 qs4Var = new qs4(rtbVar, context, false);
+        this.j2 = qs4Var;
+        qs4Var.setImageResource(R.drawable.floating_check);
+        qs4Var.setOnClickListener(new kg(this, context, j, (byte) 4));
+        qs4Var.e(false, false);
+        qs4Var.setContentDescription(of6.M0(2131747968, null));
+        this.b.addView(qs4Var, qs4.b());
+        ((ViewGroup.MarginLayoutParams) this.p1.getLayoutParams()).topMargin = ol.M(20.0f);
+        ((ViewGroup.MarginLayoutParams) this.p1.getLayoutParams()).leftMargin = ol.M(4.0f);
+        ((ViewGroup.MarginLayoutParams) this.p1.getLayoutParams()).rightMargin = ol.M(4.0f);
+    }
+
+    @Override // xhc
+    public final void B0(String str) {
+        cx5 cx5Var = this.M1;
+        if (cx5Var.h != null) {
+            Utilities.g.a(cx5Var.h);
+            cx5Var.h = null;
+        }
+        cx5Var.c.clear();
+        cx5Var.d.clear();
+        cx5Var.e.f(null, null);
+        cx5Var.e.g(null, true, false, false, false, 0L, false, 0, 0);
+        cx5Var.f();
+        boolean isEmpty = TextUtils.isEmpty(str);
+        r1a r1aVar = cx5Var.n.j1;
+        if (isEmpty) {
+            rc9 adapter = r1aVar.getAdapter();
+            gx5 gx5Var = cx5Var.n;
+            kc9 kc9Var = gx5Var.l1;
+            if (adapter != kc9Var) {
+                gx5Var.j1.setAdapter(kc9Var);
+                return;
+            }
+            return;
+        }
+        rc9 adapter2 = r1aVar.getAdapter();
+        gx5 gx5Var2 = cx5Var.n;
+        kc9 kc9Var2 = gx5Var2.k1;
+        if (adapter2 != kc9Var2) {
+            gx5Var2.j1.setAdapter(kc9Var2);
+        }
+        cx5Var.n.p1.e(true, false);
+        uq3 uq3Var = Utilities.g;
+        bx5 bx5Var = new bx5(cx5Var, str, (byte) 0);
+        cx5Var.h = bx5Var;
+        uq3Var.d(bx5Var, 300L);
+    }
+
+    @Override // ky0
+    public final void E() {
+        super.E();
+        if (this.m2) {
+            Activity X = ol.X(getContext());
+            if (X instanceof LaunchActivity) {
+                LaunchActivity launchActivity = (LaunchActivity) X;
+                e eVar = (e) launchActivity.N().getFragmentStack().get(launchActivity.N().getFragmentStack().size() - 1);
+                if (eVar instanceof bw1) {
+                    ((bw1) eVar).ia(true, true);
                 }
-                if (childAt.getMeasuredWidth() + i6 > M) {
-                    M3 = dn9.w(8.0f, childAt.getMeasuredHeight(), M3);
-                    i6 = 0;
-                }
-                int M4 = ol.M(13.0f) + i5;
-                if (!this.a) {
-                    ug5 ug5Var = this.c;
-                    if (childAt == ug5Var) {
-                        childAt.setTranslationX(ol.M(13.0f) + i6);
-                        childAt.setTranslationY(M3);
-                    } else if (ug5Var != null) {
-                        float f = M4;
-                        if (childAt.getTranslationX() != f) {
-                            i3 = 1;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_X, f));
-                        } else {
-                            i3 = 1;
-                        }
-                        float f2 = M2;
-                        if (childAt.getTranslationY() != f2) {
-                            float[] fArr = new float[i3];
-                            fArr[0] = f2;
-                            arrayList.add(ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.TRANSLATION_Y, fArr));
-                        }
-                    } else {
-                        childAt.setTranslationX(M4);
-                        childAt.setTranslationY(M2);
-                    }
-                }
-                if (childAt != this.c) {
-                    i5 = dn9.w(9.0f, childAt.getMeasuredWidth(), i5);
-                }
-                i6 = dn9.w(9.0f, childAt.getMeasuredWidth(), i6);
+            }
+        }
+    }
+
+    public boolean H0() {
+        return true;
+    }
+
+    public final void I0(boolean z) {
+        boolean z2 = true;
+        boolean z3 = this.V1.m() > 0;
+        if (this.W1 != z3) {
+            ValueAnimator valueAnimator = this.Y1;
+            if (valueAnimator != null) {
+                valueAnimator.removeAllListeners();
+                this.Y1.cancel();
+            }
+            this.W1 = z3;
+            fd fdVar = this.L1;
+            if (z3) {
+                fdVar.setVisibility(0);
+            }
+            if (z) {
+                ValueAnimator ofFloat = ValueAnimator.ofFloat(this.X1, z3 ? 1.0f : 0.0f);
+                this.Y1 = ofFloat;
+                ofFloat.addUpdateListener(new xh4((Object) this, (byte) 16));
+                this.Y1.addListener(new zh4((byte) 9, this, z3));
+                this.Y1.setDuration(150L);
+                this.Y1.start();
             } else {
-                fdVar = fdVar2;
-            }
-            i4++;
-            fdVar2 = fdVar;
-        }
-        fd fdVar3 = fdVar2;
-        int M5 = ol.M(42.0f) + M3;
-        final int M6 = ol.M(42.0f) + M2;
-        int min = hx5Var.c2 != null ? hx5Var.W1 ? Math.min(hx5Var.i2, M6) : 0 : z00.d(52.0f, Math.min(hx5Var.i2, M6), 0);
-        int i7 = hx5Var.k2;
-        int M7 = (hx5Var.c2 != null || hx5Var.V1.m() <= 0) ? 0 : ol.M(56.0f);
-        hx5Var.k2 = M7;
-        if (min != hx5Var.e2 || i7 != M7) {
-            hx5Var.e2 = min;
-            if (s1aVar.getAdapter() != null && s1aVar.getAdapter().b() > 0 && (L = s1aVar.L(0)) != null) {
-                s1aVar.getAdapter().g(0);
-                hx5Var.H1.g1(0, L.a.getTop() - s1aVar.getPaddingTop());
-                if (s1aVar.getItemAnimator() != null) {
-                    ValueAnimator ofFloat = ValueAnimator.ofFloat(0.0f, 1.0f);
-                    ofFloat.addUpdateListener(new ze0(this, (byte) 6));
-                    ofFloat.setDuration(s1aVar.getItemAnimator().i()).start();
+                this.X1 = z3 ? 1.0f : 0.0f;
+                this.b.invalidate();
+                if (!z3) {
+                    fdVar.setVisibility(8);
                 }
             }
-        }
-        int min2 = Math.min(hx5Var.i2, M6);
-        int i8 = hx5Var.a2;
-        if (i8 != min2) {
-            ValueAnimator ofInt = ValueAnimator.ofInt(i8, min2);
-            ofInt.addUpdateListener(new yh4((Object) this, (byte) 17));
-            arrayList.add(ofInt);
-        }
-        if (this.d) {
-            if (M6 > hx5Var.i2) {
-                final byte b = 0;
-                ol.d3(new Runnable(this) { // from class: ex5
-                    public final /* synthetic */ gx5 b;
-
-                    {
-                        this.b = this;
-                    }
-
-                    @Override // java.lang.Runnable
-                    public final void run() {
-                        byte b2 = b;
-                        int i9 = M6;
-                        gx5 gx5Var = this.b;
-                        switch (b2) {
-                            case 0:
-                                hx5 hx5Var2 = gx5Var.e;
-                                hx5Var2.L1.smoothScrollTo(0, i9 - hx5Var2.i2);
-                                break;
-                            default:
-                                hx5 hx5Var3 = gx5Var.e;
-                                hx5Var3.L1.smoothScrollTo(0, i9 - hx5Var3.i2);
-                                break;
-                        }
-                    }
-                });
+            if (!this.W1 && this.c2 == null) {
+                z2 = false;
             }
-        } else if (fdVar3.getMeasuredHeight() + fdVar3.getScrollY() > M6) {
-            final byte b2 = 1;
-            ol.d3(new Runnable(this) { // from class: ex5
-                public final /* synthetic */ gx5 b;
+            this.j2.e(z2, z);
+        }
+    }
 
-                {
-                    this.b = this;
-                }
+    public final void J0() {
+        int i;
+        this.O1 = -1;
+        this.P1 = -1;
+        this.N1 = -1;
+        this.Q1 = -1;
+        boolean z = true;
+        this.S1 = 1;
+        if (this.c2 == null) {
+            yg7 s1 = yg7.s1(this.a);
+            long j = this.l2;
+            TLRPC.Chat M0 = s1.M0(Long.valueOf(j));
+            TLRPC.ChatFull N0 = yg7.s1(this.a).N0(j);
+            if ((M0 == null || TextUtils.isEmpty(ne2.K(M0, false))) && (N0 == null || N0.exported_invite == null)) {
+                z = H0();
+            }
+            if (z) {
+                int i2 = this.S1;
+                this.S1 = i2 + 1;
+                this.N1 = i2;
+            }
+            ArrayList arrayList = this.U1;
+            int size = arrayList.size();
+            int i3 = this.S1;
+            if (size != 0) {
+                this.O1 = i3;
+                i = arrayList.size() + i3;
+                this.S1 = i;
+                this.P1 = i;
+            } else {
+                i = i3 + 1;
+                this.S1 = i;
+                this.Q1 = i3;
+            }
+        } else {
+            int size2 = this.d2.size();
+            int i4 = this.S1;
+            if (size2 != 0) {
+                this.O1 = i4;
+                i = this.d2.size() + i4;
+                this.S1 = i;
+                this.P1 = i;
+            } else {
+                i = i4 + 1;
+                this.S1 = i;
+                this.Q1 = i4;
+            }
+        }
+        this.S1 = i + 1;
+        this.R1 = i;
+    }
 
-                @Override // java.lang.Runnable
-                public final void run() {
-                    byte b22 = b2;
-                    int i9 = M6;
-                    gx5 gx5Var = this.b;
-                    switch (b22) {
-                        case 0:
-                            hx5 hx5Var2 = gx5Var.e;
-                            hx5Var2.L1.smoothScrollTo(0, i9 - hx5Var2.i2);
-                            break;
-                        default:
-                            hx5 hx5Var3 = gx5Var.e;
-                            hx5Var3.L1.smoothScrollTo(0, i9 - hx5Var3.i2);
-                            break;
-                    }
-                }
-            });
+    @Override // zr7
+    public final void didReceivedNotification(int i, int i2, Object... objArr) {
+        if (i == ds7.r && this.c2 != null && this.d2.isEmpty()) {
+            this.d2 = new ArrayList(yg7.s1(this.a).F);
+            this.l1.f();
         }
-        if (!this.a && (animatorSet = hx5Var.T1) != null) {
-            animatorSet.playTogether(arrayList);
-            hx5Var.T1.addListener(new fx5(this, (byte) 0));
-            hx5Var.T1.start();
-            this.a = true;
+    }
+
+    @Override // xhc, ky0, android.app.Dialog, android.content.DialogInterface, xg0
+    public final void dismiss() {
+        super.dismiss();
+        ds7.f(this.a).n(this, ds7.r);
+    }
+
+    @Override // xhc
+    public final vhc y0(Context context) {
+        return new yw5(this, context);
+    }
+
+    @Override // xhc
+    public final void z0(MotionEvent motionEvent, l7 l7Var) {
+        e eVar;
+        if (motionEvent.getAction() == 0) {
+            this.n2 = this.t1;
+            return;
         }
-        if (hx5Var.T1 == null) {
-            hx5Var.a2 = min2;
-            hx5Var.b.invalidate();
+        if (motionEvent.getAction() != 1 || Math.abs(this.t1 - this.n2) >= this.f2 || this.m2) {
+            return;
         }
-        setMeasuredDimension(size, Math.max(M6, M5));
-        s1aVar.setTranslationY(0.0f);
+        Activity X = ol.X(getContext());
+        if (X instanceof LaunchActivity) {
+            LaunchActivity launchActivity = (LaunchActivity) X;
+            eVar = (e) launchActivity.N().getFragmentStack().get(launchActivity.N().getFragmentStack().size() - 1);
+        } else {
+            eVar = null;
+        }
+        if (eVar instanceof bw1) {
+            boolean ea = ((bw1) eVar).ea();
+            this.m2 = true;
+            ol.e3(new nk5(this, l7Var, (byte) 12), ea ? 200L : 0L);
+        } else {
+            this.m2 = true;
+            r0(true);
+            l7Var.requestFocus();
+            ol.d3(new xw5(l7Var, (byte) 0));
+        }
     }
 }

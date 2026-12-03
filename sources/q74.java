@@ -9,7 +9,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class q74 extends p74 implements vf3 {
     public final Executor c;
@@ -22,23 +22,23 @@ public final class q74 extends p74 implements vf3 {
     }
 
     @Override // vf3
-    public final fr3 a(long j, lyb lybVar, jz2 jz2Var) {
+    public final fr3 a(long j, kyb kybVar, jz2 jz2Var) {
         Executor executor = this.c;
         ScheduledFuture<?> scheduledFuture = null;
         ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
         if (scheduledExecutorService != null) {
             try {
-                scheduledFuture = scheduledExecutorService.schedule(lybVar, j, TimeUnit.MILLISECONDS);
+                scheduledFuture = scheduledExecutorService.schedule(kybVar, j, TimeUnit.MILLISECONDS);
             } catch (RejectedExecutionException e) {
                 CancellationException cancellationException = new CancellationException("The task was rejected");
                 cancellationException.initCause(e);
-                bz5 bz5Var = (bz5) jz2Var.get(kj5.c);
-                if (bz5Var != null) {
-                    bz5Var.cancel(cancellationException);
+                az5 az5Var = (az5) jz2Var.get(jj5.c);
+                if (az5Var != null) {
+                    az5Var.cancel(cancellationException);
                 }
             }
         }
-        return scheduledFuture != null ? new er3(scheduledFuture) : zc3.w.a(j, lybVar, jz2Var);
+        return scheduledFuture != null ? new er3(scheduledFuture) : zc3.w.a(j, kybVar, jz2Var);
     }
 
     @Override // vf3
@@ -47,16 +47,16 @@ public final class q74 extends p74 implements vf3 {
         ScheduledFuture<?> scheduledFuture = null;
         ScheduledExecutorService scheduledExecutorService = executor instanceof ScheduledExecutorService ? (ScheduledExecutorService) executor : null;
         if (scheduledExecutorService != null) {
-            dxd dxdVar = new dxd(this, vb1Var, (byte) 8);
+            cxd cxdVar = new cxd(this, vb1Var, (byte) 8);
             jz2 jz2Var = vb1Var.e;
             try {
-                scheduledFuture = scheduledExecutorService.schedule(dxdVar, j, TimeUnit.MILLISECONDS);
+                scheduledFuture = scheduledExecutorService.schedule(cxdVar, j, TimeUnit.MILLISECONDS);
             } catch (RejectedExecutionException e) {
                 CancellationException cancellationException = new CancellationException("The task was rejected");
                 cancellationException.initCause(e);
-                bz5 bz5Var = (bz5) jz2Var.get(kj5.c);
-                if (bz5Var != null) {
-                    bz5Var.cancel(cancellationException);
+                az5 az5Var = (az5) jz2Var.get(jj5.c);
+                if (az5Var != null) {
+                    az5Var.cancel(cancellationException);
                 }
             }
         }
@@ -74,9 +74,9 @@ public final class q74 extends p74 implements vf3 {
         } catch (RejectedExecutionException e) {
             CancellationException cancellationException = new CancellationException("The task was rejected");
             cancellationException.initCause(e);
-            bz5 bz5Var = (bz5) jz2Var.get(kj5.c);
-            if (bz5Var != null) {
-                bz5Var.cancel(cancellationException);
+            az5 az5Var = (az5) jz2Var.get(jj5.c);
+            if (az5Var != null) {
+                az5Var.cancel(cancellationException);
             }
             pe3 pe3Var = cr3.a;
             pd3.c.c(jz2Var, runnable);

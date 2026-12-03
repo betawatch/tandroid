@@ -14,10 +14,10 @@ import android.graphics.drawable.Drawable;
 import android.view.ContextThemeWrapper;
 import org.telegram.messenger.beta.R;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ti2 extends Drawable {
-    public final stb a;
+    public final rtb a;
     public final Paint b = new Paint(1);
     public final Paint c;
     public final Drawable d;
@@ -31,7 +31,7 @@ public final class ti2 extends Drawable {
     public boolean l;
     public final tm m;
 
-    public ti2(ContextThemeWrapper contextThemeWrapper, int i, stb stbVar) {
+    public ti2(ContextThemeWrapper contextThemeWrapper, int i, rtb rtbVar) {
         Paint paint = new Paint(1);
         this.c = paint;
         this.e = new RectF();
@@ -45,7 +45,7 @@ public final class ti2 extends Drawable {
         this.i = path;
         this.m = new tm(new be2(this, (byte) 6), 320L, j63.h, 0);
         vn vnVar = new vn(this, (byte) 2);
-        this.a = stbVar;
+        this.a = rtbVar;
         this.d = contextThemeWrapper.getResources().getDrawable(i).mutate();
         this.j = contextThemeWrapper.getResources().getDrawable(R.drawable.mini_casting_fill).mutate();
         paint.setColor(-1);
@@ -96,7 +96,7 @@ public final class ti2 extends Drawable {
         Rect bounds = getBounds();
         if (c > 0.0f || c2 > 0.0f || d > 0.0f) {
             canvas2 = canvas;
-            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, es7.d4, 31);
+            canvas2.saveLayerAlpha(bounds.left, bounds.top, bounds.right, bounds.bottom, ds7.d4, 31);
         } else {
             canvas2 = canvas;
         }
@@ -152,7 +152,7 @@ public final class ti2 extends Drawable {
         }
         if (d > 0.0f) {
             canvas2.save();
-            int v0 = xtb.v0(xtb.Fi, this.a);
+            int v0 = wtb.v0(wtb.Fi, this.a);
             int i3 = this.k;
             Drawable drawable2 = this.j;
             if (i3 != v0) {

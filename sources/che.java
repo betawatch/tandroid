@@ -1,11 +1,61 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public abstract class che {
-    public static final /* synthetic */ int a = 0;
+import java.util.Iterator;
+import java.util.Map;
 
-    static {
-        rle rleVar = rle.c;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class che extends yfe {
+    public final transient pid s;
+    public final transient Object[] w;
+    public final transient int x;
+
+    public che(pid pidVar, Object[] objArr, int i) {
+        super((byte) 5);
+        this.s = pidVar;
+        this.w = objArr;
+        this.x = i;
+    }
+
+    public final cfe A() {
+        return new wge(this);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final boolean contains(Object obj) {
+        if (obj instanceof Map.Entry) {
+            Map.Entry entry = (Map.Entry) obj;
+            Object key = entry.getKey();
+            Object value = entry.getValue();
+            if (value != null && value.equals(this.s.get(key))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.lang.Iterable, java.util.Set
+    public final Iterator iterator() {
+        cfe cfeVar = this.n;
+        if (cfeVar == null) {
+            cfeVar = A();
+            this.n = cfeVar;
+        }
+        return cfeVar.listIterator(0);
+    }
+
+    @Override // sad
+    public final int p(Object[] objArr) {
+        cfe cfeVar = this.n;
+        if (cfeVar == null) {
+            cfeVar = A();
+            this.n = cfeVar;
+        }
+        return cfeVar.p(objArr);
+    }
+
+    @Override // java.util.AbstractCollection, java.util.Collection, java.util.Set
+    public final int size() {
+        return this.x;
     }
 }

@@ -7,7 +7,7 @@ import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class z61 extends la {
     public final /* synthetic */ b71 d;
@@ -16,68 +16,68 @@ public final class z61 extends la {
         this.d = b71Var;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
-        int i = pd9Var.f;
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
+        int i = od9Var.f;
         return i == 1 || i == 2 || i == 4;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         return this.d.c.size();
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int d(int i) {
         return ((a71) this.d.c.get(i)).a;
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
         b71 b71Var = this.d;
         ArrayList arrayList = b71Var.c;
         if (((a71) arrayList.get(i)).a == 2) {
-            vgc vgcVar = (vgc) pd9Var.a;
+            ugc ugcVar = (ugc) od9Var.a;
             s61 s61Var = ((a71) arrayList.get(i)).c;
             TLObject b2 = b71Var.getMessagesController().b2(s61Var.a);
             String str = null;
             if (b2 instanceof TLRPC.User) {
                 TLRPC.User user = (TLRPC.User) b2;
-                str = user.self ? pf6.M0(2131745616, null) : ix2.m(0, user.first_name, user.last_name);
+                str = user.self ? of6.M0(2131745616, null) : ix2.m(0, user.first_name, user.last_name);
             } else if (b2 instanceof TLRPC.Chat) {
                 str = ((TLRPC.Chat) b2).title;
             }
-            vgcVar.setSelfAsSavedMessages(true);
-            vgcVar.d(b2, str, u61.f(s61Var.b), i == arrayList.size() - 1 || ((a71) arrayList.get(i + 1)).a == 2);
+            ugcVar.setSelfAsSavedMessages(true);
+            ugcVar.d(b2, str, u61.f(s61Var.b), i == arrayList.size() - 1 || ((a71) arrayList.get(i + 1)).a == 2);
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         View view;
         View view2 = null;
         if (i != 1) {
             if (i == 2) {
-                View vgcVar = new vgc(4, 0, null, viewGroup.getContext(), false, false);
-                vub.h(xtb.d6, null, vgcVar);
-                view2 = vgcVar;
+                View ugcVar = new ugc(4, 0, null, viewGroup.getContext(), false, false);
+                uub.h(wtb.d6, null, ugcVar);
+                view2 = ugcVar;
             } else if (i == 3) {
-                view = new fia(viewGroup.getContext(), (dn9) null);
+                view = new eia(viewGroup.getContext(), (cn9) null);
             } else if (i == 4) {
-                qqb qqbVar = new qqb(viewGroup.getContext());
-                qqbVar.k(pf6.M0(2131747629, null), false);
-                qqbVar.g(-1, xtb.p7);
-                vub.h(xtb.d6, null, qqbVar);
-                view = qqbVar;
+                pqb pqbVar = new pqb(viewGroup.getContext());
+                pqbVar.k(of6.M0(2131747629, null), false);
+                pqbVar.g(-1, wtb.p7);
+                uub.h(wtb.d6, null, pqbVar);
+                view = pqbVar;
             }
-            return ny6.h(view2, view2, -1, -2);
+            return my6.h(view2, view2, -1, -2);
         }
-        qqb qqbVar2 = new qqb(viewGroup.getContext());
-        qqbVar2.o(R.drawable.msg_contact_add, pf6.M0(2131747637, null), true);
-        qqbVar2.g(xtb.v6, xtb.u6);
-        vub.h(xtb.d6, null, qqbVar2);
-        view = qqbVar2;
+        pqb pqbVar2 = new pqb(viewGroup.getContext());
+        pqbVar2.o(R.drawable.msg_contact_add, of6.M0(2131747637, null), true);
+        pqbVar2.g(wtb.v6, wtb.u6);
+        uub.h(wtb.d6, null, pqbVar2);
+        view = pqbVar2;
         view2 = view;
-        return ny6.h(view2, view2, -1, -2);
+        return my6.h(view2, view2, -1, -2);
     }
 }

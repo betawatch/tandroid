@@ -1,17 +1,7 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class ftf {
-    public final Integer a;
-    public final long b = System.currentTimeMillis();
-    public final Boolean c;
-    public long d;
-    public final byte e;
-
-    public ftf(vj8 vj8Var) {
-        this.e = vj8Var.a;
-        this.a = (Integer) vj8Var.b;
-        this.c = (Boolean) vj8Var.c;
-    }
+public abstract class ftf extends lad implements sgd {
+    public static final /* synthetic */ int b = 0;
 }

@@ -1,43 +1,41 @@
 // default package
 
-import java.util.ArrayList;
+import org.telegram.tgnet.InputSerializedData;
+import org.telegram.tgnet.OutputSerializedData;
+import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class f3a implements Runnable {
-    public final /* synthetic */ byte a;
-    public final /* synthetic */ h3a b;
-    public final /* synthetic */ ArrayList c;
+public final class f3a extends TLObject {
+    public int a;
+    public TLRPC.TL_decryptedMessageLayer b;
+    public TLRPC.EncryptedFile c;
+    public boolean d;
+    public byte e;
 
-    public /* synthetic */ f3a(h3a h3aVar, ArrayList arrayList, byte b) {
-        this.a = b;
-        this.b = h3aVar;
-        this.c = arrayList;
+    @Override // org.telegram.tgnet.TLObject
+    public final void readParams(InputSerializedData inputSerializedData, boolean z) {
+        inputSerializedData.readInt64(z);
+        this.a = inputSerializedData.readInt32(z);
+        this.b = TLRPC.TL_decryptedMessageLayer.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        if (inputSerializedData.readBool(z)) {
+            this.c = TLRPC.EncryptedFile.TLdeserialize(inputSerializedData, inputSerializedData.readInt32(z), z);
+        }
+        this.d = inputSerializedData.readBool(z);
     }
 
-    @Override // java.lang.Runnable
-    public final void run() {
-        byte b = this.a;
-        ArrayList arrayList = this.c;
-        h3a h3aVar = this.b;
-        switch (b) {
-            case 0:
-                for (int i = 0; i < arrayList.size(); i++) {
-                    t87 t87Var = new t87(h3aVar.currentAccount, (TLRPC.Message) arrayList.get(i), false, true);
-                    t87Var.C0 = true;
-                    h3aVar.getSendMessagesHelper().j0(0L, t87Var, true);
-                }
-                break;
-            default:
-                h3aVar.getClass();
-                for (int i2 = 0; i2 < arrayList.size(); i2++) {
-                    t87 t87Var2 = (t87) h3aVar.getMessagesController().T.f(((Long) arrayList.get(i2)).longValue());
-                    if (t87Var2 != null) {
-                        t87Var2.Z = true;
-                    }
-                }
-                break;
+    @Override // org.telegram.tgnet.TLObject
+    public final void serializeToStream(OutputSerializedData outputSerializedData) {
+        outputSerializedData.writeInt32(TLRPC.TL_message_secret_layer72.constructor);
+        outputSerializedData.writeInt64(0L);
+        outputSerializedData.writeInt32(this.a);
+        this.b.serializeToStream(outputSerializedData);
+        outputSerializedData.writeBool(this.c != null);
+        TLRPC.EncryptedFile encryptedFile = this.c;
+        if (encryptedFile != null) {
+            encryptedFile.serializeToStream(outputSerializedData);
         }
+        outputSerializedData.writeBool(this.d);
     }
 }

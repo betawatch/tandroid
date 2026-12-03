@@ -14,13 +14,13 @@ import java.util.HashSet;
 import org.telegram.messenger.beta.R;
 import org.telegram.tgnet.TLObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class qm3 extends FrameLayout implements ptb {
+public final class qm3 extends FrameLayout implements otb {
     public final LinearLayout a;
     public final LinearLayout b;
     public final nm c;
-    public final na6 d;
+    public final ma6 d;
     public final ImageView e;
     public final ImageView f;
     public final af0 h;
@@ -42,7 +42,7 @@ public final class qm3 extends FrameLayout implements ptb {
         LinearLayout linearLayout = new LinearLayout(context);
         this.b = linearLayout;
         linearLayout.setOrientation(1);
-        linearLayout.setPadding(pf6.a0 ? ol.M(24.0f) : 0, 0, pf6.a0 ? 0 : ol.M(24.0f), 0);
+        linearLayout.setPadding(of6.a0 ? ol.M(24.0f) : 0, 0, of6.a0 ? 0 : ol.M(24.0f), 0);
         nm nmVar = new nm(context);
         this.c = nmVar;
         TextUtils.TruncateAt truncateAt = TextUtils.TruncateAt.END;
@@ -50,39 +50,39 @@ public final class qm3 extends FrameLayout implements ptb {
         nmVar.setTextSize(1, 14.0f);
         nmVar.setTypeface(ol.o());
         nmVar.setMaxLines(5);
-        linearLayout.addView(nmVar, tye.p(-2, -2, 0.0f, (pf6.a0 ? 5 : 3) | 48));
-        na6 na6Var = new na6(context, null);
-        this.d = na6Var;
-        na6Var.setTextSize(1, 13.0f);
-        na6Var.setEllipsize(truncateAt);
-        na6Var.setMaxLines(5);
-        linearLayout.addView(na6Var, tye.p(-1, -2, 0.0f, 48));
-        es7.i(nmVar);
-        es7.i(na6Var);
+        linearLayout.addView(nmVar, sye.p(-2, -2, 0.0f, (of6.a0 ? 5 : 3) | 48));
+        ma6 ma6Var = new ma6(context, null);
+        this.d = ma6Var;
+        ma6Var.setTextSize(1, 13.0f);
+        ma6Var.setEllipsize(truncateAt);
+        ma6Var.setMaxLines(5);
+        linearLayout.addView(ma6Var, sye.p(-1, -2, 0.0f, 48));
+        ds7.i(nmVar);
+        ds7.i(ma6Var);
         LinearLayout linearLayout2 = new LinearLayout(context);
         this.a = linearLayout2;
         linearLayout2.setOrientation(0);
-        if (pf6.a0) {
-            linearLayout2.addView(linearLayout, tye.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
-            linearLayout2.addView(gd0Var, tye.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
-            linearLayout2.addView(af0Var, tye.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
+        if (of6.a0) {
+            linearLayout2.addView(linearLayout, sye.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+            linearLayout2.addView(gd0Var, sye.d(0, -1.0f, 16, 0.0f, 0.0f, -2.0f, 0.0f));
+            linearLayout2.addView(af0Var, sye.d(36, 36.0f, 21, 0.0f, 0.0f, -2.0f, 0.0f));
         } else {
-            linearLayout2.addView(af0Var, tye.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(gd0Var, tye.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
-            linearLayout2.addView(linearLayout, tye.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
+            linearLayout2.addView(af0Var, sye.d(36, 36.0f, 19, -2.0f, 0.0f, 0.0f, 0.0f));
+            linearLayout2.addView(gd0Var, sye.d(0, -1.0f, 16, -2.0f, 0.0f, 0.0f, 0.0f));
+            linearLayout2.addView(linearLayout, sye.d(-1, -1.0f, 16, 7.0f, 0.0f, 7.0f, 0.0f));
         }
-        addView(linearLayout2, tye.c(-1.0f, -1));
+        addView(linearLayout2, sye.c(-1.0f, -1));
         linearLayout2.setClipChildren(false);
         linearLayout2.setClipToPadding(false);
         ImageView imageView = new ImageView(context);
         this.e = imageView;
         imageView.setImageResource(R.drawable.arrow_newchat);
-        addView(imageView, tye.d(16, 16.0f, (pf6.a0 ? 3 : 5) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
+        addView(imageView, sye.d(16, 16.0f, (of6.a0 ? 3 : 5) | 16, 4.0f, 0.0f, 4.0f, 0.0f));
         ImageView imageView2 = new ImageView(context);
         this.f = imageView2;
         imageView2.setImageResource(R.drawable.msg_close);
         imageView2.setPadding(ol.M(6.0f), ol.M(6.0f), ol.M(6.0f), ol.M(6.0f));
-        addView(imageView2, tye.d(36, 36.0f, (pf6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
+        addView(imageView2, sye.d(36, 36.0f, (of6.a0 ? 3 : 5) | 16, -4.0f, 0.0f, -4.0f, 0.0f));
         imageView2.setVisibility(8);
         setClipToPadding(false);
         setClipChildren(false);
@@ -132,7 +132,7 @@ public final class qm3 extends FrameLayout implements ptb {
         this.e.setVisibility(z ? 0 : 8);
         this.f.setVisibility(8);
         int M = z ? ol.M(24.0f) : 0;
-        if (pf6.a0) {
+        if (of6.a0) {
             i = M;
             M = 0;
         } else {
@@ -175,24 +175,24 @@ public final class qm3 extends FrameLayout implements ptb {
         imageView.setOnClickListener(onClickListener);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
-        this.c.setTextColor(xtb.w0(null, this.r ? xtb.q7 : xtb.G6, false));
-        int i = xtb.y6;
-        int w0 = xtb.w0(null, i, false);
-        na6 na6Var = this.d;
-        na6Var.setTextColor(w0);
-        na6Var.setLinkTextColor(xtb.w0(null, xtb.Xc, false));
-        int w02 = xtb.w0(null, i, false);
+        this.c.setTextColor(wtb.w0(null, this.r ? wtb.q7 : wtb.G6, false));
+        int i = wtb.y6;
+        int w0 = wtb.w0(null, i, false);
+        ma6 ma6Var = this.d;
+        ma6Var.setTextColor(w0);
+        ma6Var.setLinkTextColor(wtb.w0(null, wtb.Xc, false));
+        int w02 = wtb.w0(null, i, false);
         PorterDuff.Mode mode = PorterDuff.Mode.SRC_IN;
         this.e.setColorFilter(w02, mode);
-        int w03 = xtb.w0(null, i, false);
+        int w03 = wtb.w0(null, i, false);
         ImageView imageView = this.f;
         imageView.setColorFilter(w03, mode);
-        imageView.setBackground(otb.c(null, otb.b(xtb.w0(null, otb.a, false))));
+        imageView.setBackground(ntb.c(null, ntb.b(wtb.w0(null, ntb.a, false))));
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
     }
 

@@ -1,22 +1,22 @@
 package androidx.media;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public class AudioAttributesCompatParcelizer {
-    public static AudioAttributesCompat read(zjc zjcVar) {
+    public static AudioAttributesCompat read(yjc yjcVar) {
         AudioAttributesCompat audioAttributesCompat = new AudioAttributesCompat();
-        bkc bkcVar = audioAttributesCompat.a;
-        if (zjcVar.e(1)) {
-            bkcVar = zjcVar.h();
+        akc akcVar = audioAttributesCompat.a;
+        if (yjcVar.e(1)) {
+            akcVar = yjcVar.h();
         }
-        audioAttributesCompat.a = (AudioAttributesImpl) bkcVar;
+        audioAttributesCompat.a = (AudioAttributesImpl) akcVar;
         return audioAttributesCompat;
     }
 
-    public static void write(AudioAttributesCompat audioAttributesCompat, zjc zjcVar) {
-        zjcVar.getClass();
+    public static void write(AudioAttributesCompat audioAttributesCompat, yjc yjcVar) {
+        yjcVar.getClass();
         AudioAttributesImpl audioAttributesImpl = audioAttributesCompat.a;
-        zjcVar.i(1);
-        zjcVar.l(audioAttributesImpl);
+        yjcVar.i(1);
+        yjcVar.l(audioAttributesImpl);
     }
 }

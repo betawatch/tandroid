@@ -1,25 +1,53 @@
 // default package
 
-import android.content.Context;
 import android.graphics.Canvas;
-import android.widget.FrameLayout;
+import android.graphics.PointF;
+import androidx.recyclerview.widget.RecyclerView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class jaa extends FrameLayout {
-    public final /* synthetic */ float a;
+public final class jaa extends yc9 {
+    public final PointF a = new PointF();
+    public final /* synthetic */ kaa b;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public jaa(Context context, float f) {
-        super(context);
-        this.a = f;
+    public jaa(kaa kaaVar) {
+        this.b = kaaVar;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
+    @Override // yc9
+    public final void f(Canvas canvas, RecyclerView recyclerView) {
+        float f;
+        isa isaVar;
+        float height = recyclerView.getHeight();
+        float width = recyclerView.getWidth();
+        kaa kaaVar = this.b;
+        faa faaVar = kaaVar.k2;
+        eaa eaaVar = kaaVar.Y1;
+        lc9 lc9Var = kaaVar.j1;
+        PointF pointF = this.a;
+        float f2 = 0.0f;
+        if (yoc.b(eaaVar, lc9Var, pointF)) {
+            float f3 = pointF.x;
+            height = Math.min(height, pointF.y);
+            f2 = Math.max(0.0f, pointF.y + eaaVar.getMeasuredHeight());
+            f = f3;
+            width = eaaVar.getMeasuredWidth() + f3;
+        } else {
+            f = 0.0f;
+        }
+        if (yoc.b(faaVar, lc9Var, pointF)) {
+            height = Math.min(height, pointF.y);
+            f2 = Math.max(f2, pointF.y + faaVar.getMeasuredHeight() + ol.M(12.0f));
+        }
+        if (height >= f2 || (isaVar = eaaVar.M) == null) {
+            return;
+        }
+        float height2 = (f2 - height) / isaVar.getHeight();
         canvas.save();
-        canvas.clipRect(0.0f, 0.0f, getWidth() * this.a, getHeight());
-        super.dispatchDraw(canvas);
+        canvas.clipRect(f, height, width, f2);
+        canvas.translate(f, height);
+        canvas.scale(height2, height2);
+        eaaVar.M.draw(canvas);
         canvas.restore();
     }
 }

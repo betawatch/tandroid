@@ -1,56 +1,129 @@
 // default package
 
 import android.content.Context;
-import android.graphics.ColorMatrix;
-import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Paint;
-import android.text.TextPaint;
+import android.graphics.Path;
+import android.graphics.PorterDuff;
+import android.graphics.PorterDuffXfermode;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.view.MotionEvent;
+import android.view.TextureView;
+import org.telegram.messenger.ImageReceiver;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class x77 extends em1 {
-    public final TextPaint A2;
-    public final /* synthetic */ z77 B2;
-    public final um0 z2;
+public final class x77 extends ld2 {
+    public final um0 Pd;
+    public final float[] Qd;
+    private final Path Rd;
+    public final Paint Sd;
+    public final Rect Td;
+    public final RectF Ud;
+    public final /* synthetic */ y77 Vd;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public x77(z77 z77Var, Context context, b87 b87Var) {
-        super(b87Var, context, false);
-        this.B2 = z77Var;
-        this.z2 = new um0(z77Var.d, this, 10, false);
-        TextPaint textPaint = new TextPaint(1);
-        this.A2 = textPaint;
-        textPaint.setTypeface(ol.o());
-        textPaint.setTextSize(ol.M(Math.max(16, mka.R0) - 2));
-        textPaint.setColor(-1);
+    public x77(y77 y77Var, Context context, int i, a87 a87Var) {
+        super(context, i, false, null, a87Var);
+        this.Vd = y77Var;
+        this.Pd = new um0(y77Var.d, this, 10, false);
+        this.Qd = new float[8];
+        this.Rd = new Path();
+        Paint paint = new Paint();
+        this.Sd = paint;
+        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.CLEAR));
+        this.Td = new Rect();
+        this.Ud = new RectF();
     }
 
-    @Override // em1
-    public final Paint R(String str) {
-        if ("paintChatActionText".equals(str) || "paintChatActionText2".equals(str)) {
-            return this.A2;
-        }
+    @Override // ld2
+    public final Paint c2(String str) {
         if ("paintChatActionBackground".equals(str)) {
-            t18 t18Var = this.B2.h;
-            t18Var.x0 = true;
-            boolean z = t18Var.D0;
-            um0 um0Var = this.z2;
-            if (um0Var.r != z) {
-                um0Var.r = z;
-                if (um0Var.i == 10) {
-                    ColorMatrix colorMatrix = new ColorMatrix();
-                    colorMatrix.setSaturation(1.6f);
-                    ol.m2(colorMatrix, um0Var.r ? 0.97f : 0.92f);
-                    ol.h(colorMatrix, um0Var.r ? 0.12f : -0.06f);
-                    um0Var.h.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                    um0Var.g.setColorFilter(new ColorMatrixColorFilter(colorMatrix));
-                }
-            }
-            Paint c = um0Var.c(1.0f);
+            this.Vd.h.x0 = true;
+            Paint c = this.Pd.c(1.0f);
             if (c != null) {
                 return c;
             }
         }
-        return super.R(str);
+        return super.c2(str);
+    }
+
+    @Override // ld2
+    public final boolean l1(Canvas canvas) {
+        l10 l10Var;
+        float[] fArr;
+        ImageReceiver photoImage = getPhotoImage();
+        y77 y77Var = this.Vd;
+        s18 s18Var = y77Var.h;
+        if (!y77Var.f || photoImage == null || (((l10Var = y77Var.e) == null || !l10Var.g || !l10Var.d || !s18Var.z0) && !s18Var.w0 && (s18Var.y0 == null || !s18Var.O0.C0))) {
+            return super.l1(canvas);
+        }
+        int i = 0;
+        while (true) {
+            int[] iArr = photoImage.X0;
+            int length = iArr.length;
+            fArr = this.Qd;
+            if (i >= length) {
+                break;
+            }
+            int i2 = i << 1;
+            float f = iArr[i];
+            fArr[i2] = f;
+            fArr[i2 + 1] = f;
+            i++;
+        }
+        RectF rectF = ol.P;
+        rectF.set(photoImage.L0, photoImage.M0, photoImage.w(), photoImage.x());
+        this.Rd.rewind();
+        this.Rd.addRoundRect(rectF, fArr, Path.Direction.CW);
+        TextureView textureView = s18Var.y0;
+        if (textureView == null || !s18Var.O0.C0) {
+            canvas.drawPath(this.Rd, this.Sd);
+            return true;
+        }
+        Bitmap bitmap = textureView.getBitmap();
+        if (bitmap == null) {
+            return super.l1(canvas);
+        }
+        canvas.save();
+        canvas.clipPath(this.Rd);
+        canvas.translate(-getX(), -getY());
+        float max = Math.max(photoImage.N0 / s18Var.A0, photoImage.O0 / s18Var.B0);
+        canvas.translate(photoImage.r() - ((s18Var.A0 * max) / 2.0f), photoImage.s() - ((s18Var.B0 * max) / 2.0f));
+        canvas.scale((s18Var.A0 / s18Var.y0.getWidth()) * max, (s18Var.B0 / s18Var.y0.getHeight()) * max);
+        int width = bitmap.getWidth();
+        int height = bitmap.getHeight();
+        Rect rect = this.Td;
+        rect.set(0, 0, width, height);
+        float width2 = s18Var.y0.getWidth();
+        float height2 = s18Var.y0.getHeight();
+        RectF rectF2 = this.Ud;
+        rectF2.set(0.0f, 0.0f, width2, height2);
+        canvas.drawBitmap(bitmap, rect, rectF2, (Paint) null);
+        canvas.restore();
+        return true;
+    }
+
+    @Override // ld2, android.view.View
+    public final void onDraw(Canvas canvas) {
+        Canvas canvas2;
+        y77 y77Var = this.Vd;
+        l10 l10Var = y77Var.e;
+        if ((l10Var != null && l10Var.g && l10Var.d) || y77Var.h.w0) {
+            canvas2 = canvas;
+            canvas2.saveLayerAlpha(0.0f, 0.0f, getWidth(), getHeight(), ds7.d4, 31);
+        } else {
+            canvas2 = canvas;
+            canvas2.save();
+        }
+        d1(canvas2);
+        canvas2.restore();
+    }
+
+    @Override // ld2, android.view.View
+    public final boolean onTouchEvent(MotionEvent motionEvent) {
+        return false;
     }
 }

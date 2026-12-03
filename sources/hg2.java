@@ -13,7 +13,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_update;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class hg2 implements Runnable {
     public final /* synthetic */ byte a = 1;
@@ -44,14 +44,14 @@ public final /* synthetic */ class hg2 implements Runnable {
         TLRPC.UserFull userFull;
         String str;
         Exception exc;
-        m65 m65Var;
-        c75 s;
+        l65 l65Var;
+        b75 s;
         TLRPC.WallPaper wallPaper = null;
         r3 = null;
         SQLiteCursor sQLiteCursor = null;
         r3 = null;
         r3 = null;
-        m65 m65Var2 = null;
+        l65 l65Var2 = null;
         switch (this.a) {
             case 0:
                 qg2 qg2Var = (qg2) this.e;
@@ -63,10 +63,10 @@ public final /* synthetic */ class hg2 implements Runnable {
                     TLRPC.Updates updates = (TLRPC.Updates) tLObject;
                     int i = qg2Var.currentAccount;
                     if (j >= 0) {
-                        userFull = zg7.s1(i).Y1(j);
+                        userFull = yg7.s1(i).Y1(j);
                         N0 = null;
                     } else {
-                        N0 = zg7.s1(i).N0(-j);
+                        N0 = yg7.s1(i).N0(-j);
                         userFull = null;
                     }
                     if (userFull != null) {
@@ -92,14 +92,14 @@ public final /* synthetic */ class hg2 implements Runnable {
                                             userFull.flags |= 16777216;
                                             qg2Var.p(j, wallPaper2);
                                             qg2Var.getMessagesStorage().l2(userFull, false);
-                                            es7.f(qg2Var.currentAccount).k(68, Long.valueOf(j), userFull);
+                                            ds7.f(qg2Var.currentAccount).k(68, Long.valueOf(j), userFull);
                                         } else if (N0 != null) {
                                             TLRPC.WallPaper wallPaper3 = tL_messageActionSetChatWallPaper.wallpaper;
                                             N0.wallpaper = wallPaper3;
                                             N0.flags2 |= 128;
                                             qg2Var.p(j, wallPaper3);
                                             qg2Var.getMessagesStorage().P1(N0, false);
-                                            es7 f = es7.f(qg2Var.currentAccount);
+                                            ds7 f = ds7.f(qg2Var.currentAccount);
                                             Boolean bool = Boolean.FALSE;
                                             f.k(31, N0, 0, bool, bool);
                                         }
@@ -109,8 +109,8 @@ public final /* synthetic */ class hg2 implements Runnable {
                             i2++;
                         }
                     }
-                    zg7.s1(qg2Var.currentAccount).W3(updates.updates, updates.users, updates.chats, false, updates.date);
-                    es7.f(qg2Var.currentAccount).k(es7.x5, new Object[0]);
+                    yg7.s1(qg2Var.currentAccount).W3(updates.updates, updates.users, updates.chats, false, updates.date);
+                    ds7.f(qg2Var.currentAccount).k(ds7.x5, new Object[0]);
                     return;
                 }
                 return;
@@ -123,14 +123,14 @@ public final /* synthetic */ class hg2 implements Runnable {
                 boolean z2 = this.d;
                 TLRPC.Document document = (TLRPC.Document) this.f;
                 Runnable runnable = (Runnable) this.b;
-                HashSet hashSet = zg7.s1(f30Var.a).G1().b;
+                HashSet hashSet = yg7.s1(f30Var.a).G1().b;
                 if (z2) {
                     hashSet.add(Long.valueOf(j2));
                 } else {
                     hashSet.remove(Long.valueOf(j2));
                 }
-                long e = ygc.h(f30Var.a).e();
-                TLRPC.UserFull Y1 = zg7.s1(f30Var.a).Y1(e);
+                long e = xgc.h(f30Var.a).e();
+                TLRPC.UserFull Y1 = yg7.s1(f30Var.a).Y1(e);
                 if (Y1 != null) {
                     if (z2) {
                         Y1.flags2 |= TLObject.FLAG_21;
@@ -142,71 +142,71 @@ public final /* synthetic */ class hg2 implements Runnable {
                             Y1.saved_music = null;
                         }
                     }
-                    pj7.a0(f30Var.a).l2(Y1, true);
-                    es7.f(f30Var.a).k(es7.X3, Long.valueOf(e));
+                    oj7.a0(f30Var.a).l2(Y1, true);
+                    ds7.f(f30Var.a).k(ds7.X3, Long.valueOf(e));
                 }
                 runnable.run();
                 return;
             case 3:
-                d75 d75Var = (d75) this.e;
+                c75 c75Var = (c75) this.e;
                 long j3 = this.c;
                 String str3 = (String) this.b;
                 boolean z3 = this.d;
-                qic qicVar = (qic) this.f;
+                pic picVar = (pic) this.f;
                 try {
-                    d75Var.f = null;
-                    Object obj = d75.g;
+                    c75Var.f = null;
+                    Object obj = c75.g;
                     synchronized (obj) {
-                        d75Var.c(j3);
-                        s = d75Var.s();
+                        c75Var.c(j3);
+                        s = c75Var.s();
                     }
                     if (((LinkedHashMap) s.e).containsKey(str3)) {
-                        m65Var = d75Var.h(s, str3, j3);
+                        l65Var = c75Var.h(s, str3, j3);
                         try {
                             synchronized (obj) {
-                                d75Var.c(j3);
+                                c75Var.c(j3);
                                 if (z3) {
                                     try {
-                                        s.a = ConnectionsManager.getInstance(d75Var.b).getCurrentTime();
-                                        if (d75Var.d.exists()) {
-                                            d75Var.w(s, new LinkedHashMap());
+                                        s.a = ConnectionsManager.getInstance(c75Var.b).getCurrentTime();
+                                        if (c75Var.d.exists()) {
+                                            c75Var.w(s, new LinkedHashMap());
                                         } else {
-                                            if (!d75Var.r().edit().putInt("lastUsageDate", s.a).commit()) {
+                                            if (!c75Var.r().edit().putInt("lastUsageDate", s.a).commit()) {
                                                 throw new IOException("usage write");
                                             }
                                             ol.d3(new go3((byte) 11));
                                         }
                                     } catch (Exception e2) {
-                                        d75Var.m(e2);
+                                        c75Var.m(e2);
                                     }
                                 }
                             }
-                            m65Var2 = m65Var;
+                            l65Var2 = l65Var;
                         } catch (Exception e3) {
                             exc = e3;
-                            d75Var.m(exc);
-                            if (m65Var != null) {
-                                m65Var.close();
+                            c75Var.m(exc);
+                            if (l65Var != null) {
+                                l65Var.close();
                             }
-                            ol.d3(new fe7(d75Var, m65Var2, qicVar, j3));
+                            ol.d3(new ee7(c75Var, l65Var2, picVar, j3));
                             return;
                         }
                     }
                 } catch (Exception e4) {
                     exc = e4;
-                    m65Var = null;
+                    l65Var = null;
                 }
-                ol.d3(new fe7(d75Var, m65Var2, qicVar, j3));
+                ol.d3(new ee7(c75Var, l65Var2, picVar, j3));
                 return;
             default:
-                pj7 pj7Var = (pj7) this.e;
+                oj7 oj7Var = (oj7) this.e;
                 boolean z4 = this.d;
                 long j4 = this.c;
                 Integer[] numArr = (Integer[]) this.f;
                 CountDownLatch countDownLatch = (CountDownLatch) this.b;
                 try {
                     try {
-                        SQLiteDatabase sQLiteDatabase = pj7Var.b;
+                        SQLiteDatabase sQLiteDatabase = oj7Var.b;
                         if (z4) {
                             sQLiteCursor = sQLiteDatabase.queryFinalized("SELECT outbox_max FROM dialogs WHERE did = " + j4, new Object[0]);
                             if (sQLiteCursor.next()) {
@@ -227,7 +227,7 @@ public final /* synthetic */ class hg2 implements Runnable {
                     } finally {
                     }
                 } catch (Exception e5) {
-                    pj7Var.p(e5, true);
+                    oj7Var.p(e5, true);
                     break;
                 }
                 sQLiteCursor.dispose();
@@ -244,16 +244,16 @@ public final /* synthetic */ class hg2 implements Runnable {
         this.b = str;
     }
 
-    public /* synthetic */ hg2(d75 d75Var, long j, String str, boolean z, qic qicVar) {
-        this.e = d75Var;
+    public /* synthetic */ hg2(c75 c75Var, long j, String str, boolean z, pic picVar) {
+        this.e = c75Var;
         this.c = j;
         this.b = str;
         this.d = z;
-        this.f = qicVar;
+        this.f = picVar;
     }
 
-    public /* synthetic */ hg2(pj7 pj7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
-        this.e = pj7Var;
+    public /* synthetic */ hg2(oj7 oj7Var, boolean z, long j, Integer[] numArr, CountDownLatch countDownLatch) {
+        this.e = oj7Var;
         this.d = z;
         this.c = j;
         this.f = numArr;

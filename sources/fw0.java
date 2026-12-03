@@ -5,7 +5,7 @@ import android.view.View;
 import android.webkit.JsPromptResult;
 import android.widget.TextView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class fw0 implements TextView.OnEditorActionListener {
     public final /* synthetic */ byte a;
@@ -42,15 +42,15 @@ public final class fw0 implements TextView.OnEditorActionListener {
                 }
                 return true;
             default:
-                zy8 zy8Var = (zy8) obj4;
+                yy8 yy8Var = (yy8) obj4;
                 if (i != 6) {
                     return false;
                 }
-                String obj5 = zy8Var.getText().toString();
+                String obj5 = yy8Var.getText().toString();
                 if (obj5.length() <= 0 || obj5.length() > 12) {
-                    ol.A3(zy8Var);
+                    ol.A3(yy8Var);
                 } else {
-                    ((qic) obj3).a(obj5);
+                    ((pic) obj3).a(obj5);
                     pd pdVar = ((pd[]) obj2)[0];
                     if (pdVar != null) {
                         pdVar.dismiss();

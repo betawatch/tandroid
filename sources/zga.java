@@ -1,12 +1,34 @@
 // default package
 
-import android.view.MotionEvent;
+import android.content.Context;
+import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class zga extends uz8 {
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        return false;
+public final class zga extends aec {
+    public static final /* synthetic */ int b = 0;
+
+    static {
+        aec.h(new zga());
+    }
+
+    @Override // aec
+    public final void b(View view, bec becVar, boolean z, kfc kfcVar, pfc pfcVar) {
+        ((aha) view).set(becVar.A);
+    }
+
+    @Override // aec
+    public final boolean c(bec becVar, bec becVar2) {
+        return becVar.A == becVar2.A;
+    }
+
+    @Override // aec
+    public final View d(Context context, lc9 lc9Var, int i, rtb rtbVar) {
+        return new aha(context, rtbVar);
+    }
+
+    @Override // aec
+    public final boolean e(bec becVar, bec becVar2) {
+        return becVar.d == becVar2.d;
     }
 }

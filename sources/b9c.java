@@ -1,44 +1,21 @@
 // default package
 
-import android.view.View;
-import androidx.recyclerview.widget.RecyclerView;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class b9c extends fd9 {
-    public final /* synthetic */ p9c a;
+public final class b9c extends yd3 {
+    public final /* synthetic */ o9c F;
 
-    public b9c(p9c p9cVar) {
-        this.a = p9cVar;
+    public b9c(o9c o9cVar) {
+        this.F = o9cVar;
     }
 
-    @Override // fd9
-    public final void a(RecyclerView recyclerView, int i) {
-        p9c p9cVar = this.a;
-        a9c a9cVar = p9cVar.C1;
-        if (i == 0) {
-            p9cVar.B1 = false;
-        } else if (i != 2) {
-            return;
-        }
-        if (p9cVar.A0(false) <= 0.0f || p9cVar.A0(false) >= ol.M(96.0f) || !a9cVar.canScrollVertically(1) || !p9cVar.D0()) {
-            return;
-        }
-        p9cVar.B1 = true;
-        a9cVar.A0(0, (int) p9cVar.A0(false), null);
+    @Override // yd3
+    public final void O() {
+        this.F.b.invalidate();
     }
 
-    @Override // fd9
-    public final void b(RecyclerView recyclerView, int i, int i2) {
-        p9c p9cVar = this.a;
-        p9cVar.b.invalidate();
-        boolean canScrollVertically = p9cVar.C1.canScrollVertically(1);
-        View view = p9cVar.G1;
-        Boolean bool = p9cVar.M1;
-        if (bool == null || bool.booleanValue() != canScrollVertically) {
-            p9cVar.M1 = Boolean.valueOf(canScrollVertically);
-            view.animate().cancel();
-            op8.t(view.animate().alpha(canScrollVertically ? 1.0f : 0.0f), j63.h, 320L);
-        }
+    @Override // yd3
+    public final void P(od9 od9Var) {
+        this.F.b.invalidate();
     }
 }

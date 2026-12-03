@@ -1,39 +1,57 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import android.os.AsyncTask;
+import java.util.Locale;
+import org.telegram.ui.p;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class ijb extends hjb {
-    public static String c(String str, String str2, String str3) {
-        str.getClass();
-        str3.getClass();
-        int e = ajb.e(0, str, str2, false);
-        if (e < 0) {
-            return str;
-        }
-        int length = str2.length();
-        int i = length >= 1 ? length : 1;
-        int length2 = str3.length() + (str.length() - length);
-        if (length2 < 0) {
-            throw new OutOfMemoryError();
-        }
-        StringBuilder sb = new StringBuilder(length2);
-        int i2 = 0;
-        do {
-            sb.append((CharSequence) str, i2, e);
-            sb.append(str3);
-            i2 = e + length;
-            if (e >= str.length()) {
-                break;
-            }
-            e = ajb.e(e + i, str, str2, false);
-        } while (e > 0);
-        sb.append((CharSequence) str, i2, str.length());
-        return sb.toString();
+public final class ijb extends AsyncTask {
+    public final /* synthetic */ String a;
+    public final /* synthetic */ zd1 b;
+    public final /* synthetic */ zo3 c;
+    public final /* synthetic */ xc9 d;
+
+    public ijb(xc9 xc9Var, String str, zd1 zd1Var, zo3 zo3Var) {
+        this.d = xc9Var;
+        this.a = str;
+        this.b = zd1Var;
+        this.c = zo3Var;
     }
 
-    public static boolean d(String str, String str2) {
-        str.getClass();
-        str2.getClass();
-        return str.startsWith(str2);
+    @Override // android.os.AsyncTask
+    public final Object doInBackground(Object[] objArr) {
+        xc9 xc9Var = this.d;
+        try {
+            xs9 c = ljb.c(d6f.a(this.b), new kz7(this.a));
+            Object obj = xc9Var.b;
+            return new jjb(c, null);
+        } catch (mjb e) {
+            Object obj2 = xc9Var.b;
+            return new jjb(null, e);
+        }
+    }
+
+    @Override // android.os.AsyncTask
+    public final void onPostExecute(Object obj) {
+        jjb jjbVar = (jjb) obj;
+        Object obj2 = this.d.b;
+        xs9 xs9Var = jjbVar.a;
+        zo3 zo3Var = this.c;
+        if (xs9Var != null) {
+            p pVar = (p) zo3Var.b;
+            if (pVar.R0) {
+                return;
+            }
+            pVar.x0 = String.format(Locale.US, "{\"type\":\"%1$s\", \"id\":\"%2$s\"}", (String) xs9Var.c, (String) xs9Var.b);
+            ol.d3(new u58(zo3Var, (byte) 2));
+            return;
+        }
+        mjb mjbVar = jjbVar.b;
+        if (mjbVar != null) {
+            zo3Var.L(mjbVar);
+        } else {
+            zo3Var.L(new RuntimeException("Somehow got neither a token response or an error response"));
+        }
     }
 }

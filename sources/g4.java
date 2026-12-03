@@ -2,22 +2,22 @@
 
 import j$.util.Objects;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class g4 implements dx3 {
     public final /* synthetic */ byte a;
     public final ze1 b;
-    public final d38 c;
+    public final c38 c;
     public final String d;
     public final int e;
     public final String f;
     public String g;
-    public v7c h;
+    public u7c h;
     public byte i;
     public int j;
     public boolean k;
     public long l;
-    public dr4 m;
+    public cr4 m;
     public int n;
     public long o;
 
@@ -27,7 +27,7 @@ public final class g4 implements dx3 {
             case 1:
                 ze1 ze1Var = new ze1(16, new byte[16]);
                 this.b = ze1Var;
-                this.c = new d38(ze1Var.b);
+                this.c = new c38(ze1Var.b);
                 this.i = (byte) 0;
                 this.j = 0;
                 this.k = false;
@@ -39,7 +39,7 @@ public final class g4 implements dx3 {
             default:
                 ze1 ze1Var2 = new ze1(128, new byte[128]);
                 this.b = ze1Var2;
-                this.c = new d38(ze1Var2.b);
+                this.c = new c38(ze1Var2.b);
                 this.i = (byte) 0;
                 this.o = -9223372036854775807L;
                 this.d = str;
@@ -58,7 +58,7 @@ public final class g4 implements dx3 {
     /*
         Code decompiled incorrectly, please refer to instructions dump.
     */
-    public final void b(d38 d38Var) {
+    public final void b(c38 c38Var) {
         int i;
         int i2;
         int i3;
@@ -78,7 +78,7 @@ public final class g4 implements dx3 {
         int i16;
         int i17;
         long j;
-        d38 d38Var2 = d38Var;
+        c38 c38Var2 = c38Var;
         byte b = this.a;
         int i18 = this.e;
         String str2 = this.d;
@@ -88,44 +88,44 @@ public final class g4 implements dx3 {
         byte b2 = 0;
         byte b3 = 1;
         int i19 = 2;
-        d38 d38Var3 = this.c;
+        c38 c38Var3 = this.c;
         int i20 = 16;
         switch (b) {
             case 0:
                 this.h.getClass();
-                while (d38Var2.a() > 0) {
+                while (c38Var2.a() > 0) {
                     int i21 = this.i;
                     if (i21 == 0) {
                         while (true) {
-                            if (d38Var.a() <= 0) {
-                                d38Var2 = d38Var;
+                            if (c38Var.a() <= 0) {
+                                c38Var2 = c38Var;
                                 b2 = 0;
                                 b3 = 1;
                                 i19 = 2;
                             } else if (this.k) {
-                                int A = d38Var.A();
+                                int A = c38Var.A();
                                 if (A == 119) {
                                     this.k = false;
                                     b3 = 1;
                                     this.i = (byte) 1;
-                                    byte[] bArr = d38Var3.a;
+                                    byte[] bArr = c38Var3.a;
                                     bArr[0] = 11;
                                     bArr[1] = 119;
                                     this.j = 2;
-                                    d38Var2 = d38Var;
+                                    c38Var2 = c38Var;
                                     i19 = 2;
                                     b2 = 0;
                                 } else {
                                     this.k = A == 11;
                                 }
                             } else {
-                                this.k = d38Var.A() == 11;
+                                this.k = c38Var.A() == 11;
                             }
                         }
                     } else if (i21 == b3) {
-                        byte[] bArr2 = d38Var3.a;
-                        int min = Math.min(d38Var2.a(), 128 - this.j);
-                        d38Var2.k(this.j, min, bArr2);
+                        byte[] bArr2 = c38Var3.a;
+                        int min = Math.min(c38Var2.a(), 128 - this.j);
+                        c38Var2.k(this.j, min, bArr2);
                         int i22 = this.j + min;
                         this.j = i22;
                         if (i22 == 128) {
@@ -365,43 +365,43 @@ public final class g4 implements dx3 {
                                 i6 = i29;
                             }
                             int i30 = i3;
-                            dr4 dr4Var = this.m;
-                            if (dr4Var == null || i2 != dr4Var.N || i6 != dr4Var.P || !Objects.equals(str, dr4Var.t)) {
-                                cr4 cr4Var = new cr4();
-                                cr4Var.a = this.g;
-                                cr4Var.r = jk7.n(str3);
-                                cr4Var.s = jk7.n(str);
-                                cr4Var.M = i2;
-                                cr4Var.O = i6;
-                                cr4Var.d = str2;
-                                cr4Var.f = i18;
-                                cr4Var.j = i5;
+                            cr4 cr4Var = this.m;
+                            if (cr4Var == null || i2 != cr4Var.N || i6 != cr4Var.P || !Objects.equals(str, cr4Var.t)) {
+                                br4 br4Var = new br4();
+                                br4Var.a = this.g;
+                                br4Var.r = ik7.n(str3);
+                                br4Var.s = ik7.n(str);
+                                br4Var.M = i2;
+                                br4Var.O = i6;
+                                br4Var.d = str2;
+                                br4Var.f = i18;
+                                br4Var.j = i5;
                                 if ("audio/ac3".equals(str)) {
-                                    cr4Var.i = i5;
+                                    br4Var.i = i5;
                                 }
-                                dr4 dr4Var2 = new dr4(cr4Var);
-                                this.m = dr4Var2;
-                                this.h.g(dr4Var2);
+                                cr4 cr4Var2 = new cr4(br4Var);
+                                this.m = cr4Var2;
+                                this.h.g(cr4Var2);
                             }
                             this.n = i4;
                             this.l = (i30 * 1000000) / this.m.P;
-                            d38Var3.N(0);
-                            this.h.e(128, d38Var3);
+                            c38Var3.N(0);
+                            this.h.e(128, c38Var3);
                             this.i = (byte) 2;
-                            d38Var2 = d38Var;
+                            c38Var2 = c38Var;
                             i19 = 2;
                             b2 = 0;
                             b3 = 1;
                         } else {
-                            d38Var2 = d38Var;
+                            c38Var2 = c38Var;
                         }
                     } else if (i21 == i19) {
-                        int min2 = Math.min(d38Var2.a(), this.n - this.j);
-                        this.h.e(min2, d38Var2);
+                        int min2 = Math.min(c38Var2.a(), this.n - this.j);
+                        this.h.e(min2, c38Var2);
                         int i31 = this.j + min2;
                         this.j = i31;
                         if (i31 == this.n) {
-                            w2f.p(this.o != -9223372036854775807L ? b3 : b2);
+                            v2f.p(this.o != -9223372036854775807L ? b3 : b2);
                             this.h.a(this.o, 1, this.n, 0, null);
                             this.o += this.l;
                             this.i = b2;
@@ -412,64 +412,64 @@ public final class g4 implements dx3 {
                 break;
             default:
                 this.h.getClass();
-                while (d38Var2.a() > 0) {
+                while (c38Var2.a() > 0) {
                     byte b5 = this.i;
                     if (b5 == 0) {
                         j = j2;
-                        while (d38Var2.a() > 0) {
+                        while (c38Var2.a() > 0) {
                             if (this.k) {
-                                int A2 = d38Var2.A();
+                                int A2 = c38Var2.A();
                                 this.k = A2 == 172;
                                 if (A2 == 64 || A2 == 65) {
                                     Object[] objArr = A2 == 65;
                                     this.i = (byte) 1;
-                                    byte[] bArr3 = d38Var3.a;
+                                    byte[] bArr3 = c38Var3.a;
                                     bArr3[0] = -84;
                                     bArr3[1] = (byte) (objArr == true ? 65 : 64);
                                     this.j = 2;
                                 }
                             } else {
-                                this.k = d38Var2.A() == 172;
+                                this.k = c38Var2.A() == 172;
                             }
                         }
                     } else if (b5 == 1) {
                         j = j2;
-                        byte[] bArr4 = d38Var3.a;
-                        int min3 = Math.min(d38Var2.a(), 16 - this.j);
-                        d38Var2.k(this.j, min3, bArr4);
+                        byte[] bArr4 = c38Var3.a;
+                        int min3 = Math.min(c38Var2.a(), 16 - this.j);
+                        c38Var2.k(this.j, min3, bArr4);
                         int i32 = this.j + min3;
                         this.j = i32;
                         if (i32 == 16) {
                             ze1Var.l(0);
-                            j4 e2 = ro7.e(ze1Var);
+                            j4 e2 = qo7.e(ze1Var);
                             char c = e2.a;
-                            dr4 dr4Var3 = this.m;
-                            if (dr4Var3 == null || 2 != dr4Var3.N || c != dr4Var3.P || !"audio/ac4".equals(dr4Var3.t)) {
-                                cr4 cr4Var2 = new cr4();
-                                cr4Var2.a = this.g;
-                                cr4Var2.r = jk7.n(str3);
-                                cr4Var2.s = jk7.n("audio/ac4");
-                                cr4Var2.M = 2;
-                                cr4Var2.O = c;
-                                cr4Var2.d = str2;
-                                cr4Var2.f = i18;
-                                dr4 dr4Var4 = new dr4(cr4Var2);
-                                this.m = dr4Var4;
-                                this.h.g(dr4Var4);
+                            cr4 cr4Var3 = this.m;
+                            if (cr4Var3 == null || 2 != cr4Var3.N || c != cr4Var3.P || !"audio/ac4".equals(cr4Var3.t)) {
+                                br4 br4Var2 = new br4();
+                                br4Var2.a = this.g;
+                                br4Var2.r = ik7.n(str3);
+                                br4Var2.s = ik7.n("audio/ac4");
+                                br4Var2.M = 2;
+                                br4Var2.O = c;
+                                br4Var2.d = str2;
+                                br4Var2.f = i18;
+                                cr4 cr4Var4 = new cr4(br4Var2);
+                                this.m = cr4Var4;
+                                this.h.g(cr4Var4);
                             }
                             this.n = e2.b;
                             this.l = (e2.c * 1000000) / this.m.P;
-                            d38Var3.N(0);
-                            this.h.e(16, d38Var3);
+                            c38Var3.N(0);
+                            this.h.e(16, c38Var3);
                             this.i = (byte) 2;
                         }
                     } else if (b5 == 2) {
-                        int min4 = Math.min(d38Var2.a(), this.n - this.j);
-                        this.h.e(min4, d38Var2);
+                        int min4 = Math.min(c38Var2.a(), this.n - this.j);
+                        this.h.e(min4, c38Var2);
                         int i33 = this.j + min4;
                         this.j = i33;
                         if (i33 == this.n) {
-                            w2f.p(this.o != j2);
+                            v2f.p(this.o != j2);
                             j = j2;
                             this.h.a(this.o, 1, this.n, 0, null);
                             this.o += this.l;
@@ -523,21 +523,21 @@ public final class g4 implements dx3 {
     }
 
     @Override // dx3
-    public final void h(ha4 ha4Var, jcc jccVar) {
+    public final void h(ga4 ga4Var, icc iccVar) {
         switch (this.a) {
             case 0:
-                jccVar.a();
-                jccVar.b();
-                this.g = jccVar.e;
-                jccVar.b();
-                this.h = ha4Var.e0(jccVar.d, 1);
+                iccVar.a();
+                iccVar.b();
+                this.g = iccVar.e;
+                iccVar.b();
+                this.h = ga4Var.e0(iccVar.d, 1);
                 break;
             default:
-                jccVar.a();
-                jccVar.b();
-                this.g = jccVar.e;
-                jccVar.b();
-                this.h = ha4Var.e0(jccVar.d, 1);
+                iccVar.a();
+                iccVar.b();
+                this.g = iccVar.e;
+                iccVar.b();
+                this.h = ga4Var.e0(iccVar.d, 1);
                 break;
         }
     }

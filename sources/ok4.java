@@ -1,14 +1,13 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes.dex */
-public final class ok4 extends vj9 {
-    public final float c;
-    public final int d;
+import java.io.Serializable;
+import java.util.Comparator;
 
-    public ok4(float f, float f2, float f3, int i) {
-        super(f, f2);
-        this.c = f3;
-        this.d = i;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class ok4 implements Comparator, Serializable {
+    @Override // java.util.Comparator
+    public final int compare(Object obj, Object obj2) {
+        return Float.compare(((nk4) obj).c, ((nk4) obj2).c);
     }
 }

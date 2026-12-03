@@ -11,7 +11,7 @@ import android.text.TextPaint;
 import android.view.MotionEvent;
 import android.view.View;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
 public final class fs3 extends View {
     public float E;
@@ -35,7 +35,7 @@ public final class fs3 extends View {
     public final Paint e;
     public final Paint f;
     public final t51 h;
-    public l79 n;
+    public k79 n;
     public final StaticLayout r;
     public final float s;
     public final float w;
@@ -102,14 +102,14 @@ public final class fs3 extends View {
     }
 
     public final void b(int i, int i2, String str) {
-        l79 l79Var = this.n;
-        if (l79Var != null) {
-            l79Var.setCallback(null);
-            this.n.x(true);
+        k79 k79Var = this.n;
+        if (k79Var != null) {
+            k79Var.setCallback(null);
+            this.n.y(true);
         }
-        l79 l79Var2 = new l79(i, ol.M(36.0f), ol.M(36.0f));
-        this.n = l79Var2;
-        l79Var2.setCallback(this);
+        k79 k79Var2 = new k79(i, ol.M(36.0f), ol.M(36.0f));
+        this.n = k79Var2;
+        k79Var2.setCallback(this);
         this.n.start();
         StaticLayout staticLayout = new StaticLayout(str, this.c, ol.q.x, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         this.x = staticLayout;
@@ -218,15 +218,15 @@ public final class fs3 extends View {
         }
         if (e2 > 0.0f) {
             float f7 = f2 * e2;
-            l79 l79Var = this.n;
-            if (l79Var != null) {
-                l79Var.setAlpha((int) (f7 * f4));
+            k79 k79Var = this.n;
+            if (k79Var != null) {
+                k79Var.setAlpha((int) (f7 * f4));
                 this.n.setBounds((int) (rectF.left + ol.M(9.0f)), (int) (rectF.top + ol.M(6.0f)), (int) (rectF.left + ol.M(45.0f)), (int) (rectF.top + ol.M(f)));
                 this.n.draw(canvas2);
             }
             if (this.x != null) {
                 canvas2.save();
-                dn9.n(this.x.getHeight(), f3, rectF.centerY(), (rectF.left + ol.M(52.0f)) - this.E, canvas2);
+                cn9.n(this.x.getHeight(), f3, rectF.centerY(), (rectF.left + ol.M(52.0f)) - this.E, canvas2);
                 this.c.setAlpha((int) (f7 * f4));
                 this.x.draw(canvas2);
                 canvas2.restore();
@@ -286,6 +286,6 @@ public final class fs3 extends View {
     }
 
     public fs3(Context context) {
-        this(context, pf6.M0(2131746634, null));
+        this(context, of6.M0(2131746634, null));
     }
 }

@@ -1,64 +1,176 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import j$.util.concurrent.ConcurrentHashMap;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.Map;
+import org.telegram.tgnet.ConnectionsManager;
+import org.telegram.tgnet.TLObject;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class cqf implements Cloneable {
-    public final dqf a;
-    public dqf b;
+public abstract class cqf extends qof {
+    private static final Map zzb = new ConcurrentHashMap();
+    protected jsf zzc;
+    private int zzd;
 
-    public cqf(dqf dqfVar) {
-        this.a = dqfVar;
-        if (dqfVar.g()) {
-            of6.i("Default instance must be immutable.");
-            throw null;
-        }
-        this.b = (dqf) dqfVar.h(4, null);
+    public cqf() {
+        this.zza = 0;
+        this.zzd = -1;
+        this.zzc = jsf.e;
     }
 
-    /* JADX WARN: Code restructure failed: missing block: B:8:0x0029, code lost:
-    
-        if (r2 != false) goto L10;
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final dqf a() {
-        dqf b = b();
-        byte byteValue = ((Byte) b.h(1, null)).byteValue();
-        if (byteValue != 1) {
-            if (byteValue != 0) {
-                boolean f = yrf.c.a(b.getClass()).f(b);
-                b.h(2, true == f ? b : null);
+    public static kqf b(kqf kqfVar) {
+        int size = kqfVar.size();
+        return kqfVar.zzg(size == 0 ? 10 : size << 1);
+    }
+
+    public static Object c(Method method, cqf cqfVar, Object... objArr) {
+        try {
+            return method.invoke(cqfVar, objArr);
+        } catch (IllegalAccessException e) {
+            qkc.f("Couldn't use Java reflection to implement protocol message reflection.", e);
+            return null;
+        } catch (InvocationTargetException e2) {
+            Throwable cause = e2.getCause();
+            if (cause instanceof RuntimeException) {
+                throw ((RuntimeException) cause);
             }
-            throw new pr2("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+            if (cause instanceof Error) {
+                throw ((Error) cause);
+            }
+            qkc.f("Unexpected exception thrown by generated accessor method.", cause);
+            return null;
         }
-        return b;
     }
 
-    public final dqf b() {
-        boolean g = this.b.g();
-        dqf dqfVar = this.b;
-        if (!g) {
-            return dqfVar;
-        }
-        dqfVar.getClass();
-        yrf.c.a(dqfVar.getClass()).a(dqfVar);
-        dqfVar.d();
-        return this.b;
+    public static void e(Class cls, cqf cqfVar) {
+        cqfVar.d();
+        zzb.put(cls, cqfVar);
     }
 
-    public final void c() {
-        if (this.b.g()) {
-            return;
+    public static cqf k(Class cls) {
+        Map map = zzb;
+        cqf cqfVar = (cqf) map.get(cls);
+        if (cqfVar == null) {
+            try {
+                Class.forName(cls.getName(), true, cls.getClassLoader());
+                cqfVar = (cqf) map.get(cls);
+            } catch (ClassNotFoundException e) {
+                xt3.f("Class initialization cannot fail.", e);
+                return null;
+            }
         }
-        dqf dqfVar = (dqf) this.a.h(4, null);
-        yrf.c.a(dqfVar.getClass()).c(dqfVar, this.b);
-        this.b = dqfVar;
+        if (cqfVar != null) {
+            return cqfVar;
+        }
+        try {
+            cqf cqfVar2 = (cqf) ((cqf) nsf.a.allocateInstance(cls)).h(6, null);
+            if (cqfVar2 != null) {
+                map.put(cls, cqfVar2);
+                return cqfVar2;
+            }
+            jnb.c();
+            return null;
+        } catch (InstantiationException e2) {
+            bqa.k(e2);
+            return null;
+        }
     }
 
-    public final Object clone() {
-        cqf cqfVar = (cqf) this.a.h(5, null);
-        cqfVar.b = b();
-        return cqfVar;
+    @Override // qof
+    public final int a(asf asfVar) {
+        if (g()) {
+            int d = asfVar.d(this);
+            if (d >= 0) {
+                return d;
+            }
+            jnb.g(cn9.k(d, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i != Integer.MAX_VALUE) {
+            return i;
+        }
+        int d2 = asfVar.d(this);
+        if (d2 >= 0) {
+            this.zzd = (this.zzd & TLObject.FLAG_31) | d2;
+            return d2;
+        }
+        jnb.g(cn9.k(d2, "serialized size must be non-negative, was "));
+        return 0;
+    }
+
+    public final void d() {
+        this.zzd &= ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public final boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        return xrf.c.a(getClass()).b(this, (cqf) obj);
+    }
+
+    public final void f() {
+        this.zzd = (this.zzd & TLObject.FLAG_31) | ConnectionsManager.DEFAULT_DATACENTER_ID;
+    }
+
+    public final boolean g() {
+        return (this.zzd & TLObject.FLAG_31) != 0;
+    }
+
+    public abstract Object h(int i, cqf cqfVar);
+
+    public final int hashCode() {
+        if (g()) {
+            return xrf.c.a(getClass()).e(this);
+        }
+        int i = this.zza;
+        if (i != 0) {
+            return i;
+        }
+        int e = xrf.c.a(getClass()).e(this);
+        this.zza = e;
+        return e;
+    }
+
+    public final int i() {
+        if (g()) {
+            int d = xrf.c.a(getClass()).d(this);
+            if (d >= 0) {
+                return d;
+            }
+            jnb.g(cn9.k(d, "serialized size must be non-negative, was "));
+            return 0;
+        }
+        int i = this.zzd & ConnectionsManager.DEFAULT_DATACENTER_ID;
+        if (i != Integer.MAX_VALUE) {
+            return i;
+        }
+        int d2 = xrf.c.a(getClass()).d(this);
+        if (d2 >= 0) {
+            this.zzd = (this.zzd & TLObject.FLAG_31) | d2;
+            return d2;
+        }
+        jnb.g(cn9.k(d2, "serialized size must be non-negative, was "));
+        return 0;
+    }
+
+    public final bqf j() {
+        return (bqf) h(5, null);
+    }
+
+    public final String toString() {
+        String obj = super.toString();
+        char[] cArr = lrf.a;
+        StringBuilder sb = new StringBuilder();
+        sb.append("# ");
+        sb.append(obj);
+        lrf.c(this, sb, 0);
+        return sb.toString();
     }
 }

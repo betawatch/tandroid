@@ -1,9 +1,9 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class pa0 {
-    public static final pa0 f = new pa0(10485760, es7.d3, 10000, 81920, 604800000);
+    public static final pa0 f = new pa0(10485760, ds7.d3, 10000, 81920, 604800000);
     public final long a;
     public final int b;
     public final int c;
@@ -48,6 +48,6 @@ public final class pa0 {
         sb.append(", eventCleanUpAge=");
         sb.append(this.d);
         sb.append(", maxBlobByteSizePerRow=");
-        return dn9.l(sb, this.e, "}");
+        return cn9.l(sb, this.e, "}");
     }
 }

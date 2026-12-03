@@ -2,9 +2,9 @@
 
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class oa2 implements md, jj7, rg6, gj7 {
+public final /* synthetic */ class oa2 implements md, ij7, qg6, fj7 {
     public final /* synthetic */ byte a;
     public final /* synthetic */ ua2 b;
 
@@ -13,7 +13,7 @@ public final /* synthetic */ class oa2 implements md, jj7, rg6, gj7 {
         this.b = ua2Var;
     }
 
-    @Override // rg6
+    @Override // qg6
     public final void b(TLRPC.MessageMedia messageMedia, int i, boolean z, int i2, long j) {
         TLRPC.TL_channelLocation tL_channelLocation = new TLRPC.TL_channelLocation();
         tL_channelLocation.address = messageMedia.address;
@@ -26,10 +26,10 @@ public final /* synthetic */ class oa2 implements md, jj7, rg6, gj7 {
         ua2Var.getMessagesController().d3(0, ua2Var.w0, true);
     }
 
-    @Override // gj7
+    @Override // fj7
     public final void i(boolean z) {
         boolean P1 = ol.P1();
-        int i = es7.s;
+        int i = ds7.s;
         ua2 ua2Var = this.b;
         if (P1) {
             ua2Var.getNotificationCenter().k(i, Long.valueOf(-ua2Var.w0));
@@ -37,7 +37,7 @@ public final /* synthetic */ class oa2 implements md, jj7, rg6, gj7 {
             ua2Var.getNotificationCenter().k(i, new Object[0]);
         }
         ua2Var.finishFragment();
-        ua2Var.getNotificationCenter().k(es7.J2, Long.valueOf(-ua2Var.x0.id), null, ua2Var.x0, Boolean.valueOf(z));
+        ua2Var.getNotificationCenter().k(ds7.J2, Long.valueOf(-ua2Var.x0.id), null, ua2Var.x0, Boolean.valueOf(z));
     }
 
     @Override // md
@@ -60,7 +60,7 @@ public final /* synthetic */ class oa2 implements md, jj7, rg6, gj7 {
         }
     }
 
-    @Override // jj7
+    @Override // ij7
     public final void run(long j) {
         byte b = this.a;
         ua2 ua2Var = this.b;

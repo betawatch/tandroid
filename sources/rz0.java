@@ -2,33 +2,33 @@
 
 import android.os.SystemClock;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class rz0 implements jw7 {
+public final class rz0 implements iw7 {
     public long a;
     public long b;
     public Object c;
     public Object d;
 
     public rz0(long j, int i) {
-        w2f.p(((uj) this.c) == null);
+        v2f.p(((uj) this.c) == null);
         this.a = j;
         this.b = j + i;
     }
 
-    @Override // jw7
-    public final k4a D() {
-        w2f.p(this.a != -1);
-        return new nd0((zm4) this.c, this.a, (byte) 1);
+    @Override // iw7
+    public final j4a D() {
+        v2f.p(this.a != -1);
+        return new nd0((ym4) this.c, this.a, (byte) 1);
     }
 
-    public final xc4 a(int i, long j) {
+    public final wc4 a(int i, long j) {
         boolean z = j != 0 && j == this.a;
         for (int i2 : (int[]) this.d) {
             z |= i2 == i;
         }
-        xc4 xc4Var = (xc4) this.c;
-        return new xc4(xc4Var.a, xc4Var.b, z ? "opened" : "neighbour");
+        wc4 wc4Var = (wc4) this.c;
+        return new wc4(wc4Var.a, wc4Var.b, z ? "opened" : "neighbour");
     }
 
     public final void b(Exception exc) {
@@ -62,7 +62,7 @@ public final class rz0 implements jw7 {
         throw exc3;
     }
 
-    @Override // jw7
+    @Override // iw7
     public final long o(bd3 bd3Var) {
         long j = this.b;
         if (j < 0) {
@@ -73,10 +73,10 @@ public final class rz0 implements jw7 {
         return j2;
     }
 
-    @Override // jw7
+    @Override // iw7
     public final void p0(long j) {
-        long[] jArr = (long[]) ((n17) this.d).b;
-        this.b = jArr[hic.f(jArr, j, true)];
+        long[] jArr = (long[]) ((m17) this.d).b;
+        this.b = jArr[gic.f(jArr, j, true)];
     }
 
     public /* synthetic */ rz0(Object obj, Object obj2, long j, long j2) {

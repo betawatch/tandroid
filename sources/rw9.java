@@ -1,90 +1,63 @@
 // default package
 
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import java.nio.ByteBuffer;
-import org.telegram.messenger.ImageReceiver;
+import android.os.SystemClock;
+import android.view.View;
+import android.widget.FrameLayout;
+import org.telegram.messenger.voip.VideoCapturerDevice;
 import org.telegram.messenger.voip.VoIPService;
-import org.telegram.tgnet.TLRPC;
-import org.webrtc.JavaI420Buffer;
-import org.webrtc.VideoFrame;
+import org.telegram.ui.LaunchActivity;
+import org.webrtc.RendererCommon;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes3.dex */
-public final class rw9 {
-    public final ImageReceiver a;
-    public VideoFrame b;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes2.dex */
+public final class rw9 extends FrameLayout {
+    public final jsc a;
+    public boolean b;
+    public boolean c;
+    public final long d;
+    public final y87 e;
+    public final /* synthetic */ sw9 f;
 
-    public rw9() {
-        ImageReceiver imageReceiver = new ImageReceiver(null);
-        this.a = imageReceiver;
-        VoIPService sharedInstance = VoIPService.getSharedInstance();
-        TLRPC.Chat chat = sharedInstance != null ? sharedInstance.getChat() : null;
-        oc0 oc0Var = new oc0((stb) null);
-        if (chat != null) {
-            sharedInstance.getAccount();
-            oc0Var.p(chat);
-            imageReceiver.d = sharedInstance.getAccount();
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public rw9(sw9 sw9Var, LaunchActivity launchActivity) {
+        super(launchActivity);
+        this.f = sw9Var;
+        this.c = true;
+        this.d = SystemClock.elapsedRealtime();
+        this.e = new y87(this, (byte) 25);
+        setBackgroundColor(-16777216);
+        la1 la1Var = new la1(launchActivity);
+        addView(la1Var, sye.c(-1.0f, -1));
+        jsc jscVar = new jsc(launchActivity, false, false, false, false);
+        this.a = jscVar;
+        RendererCommon.ScalingType scalingType = RendererCommon.ScalingType.SCALE_ASPECT_FILL;
+        isc iscVar = jscVar.d;
+        iscVar.setScalingType(scalingType);
+        jscVar.b0 = (byte) 0;
+        iscVar.setRotateTextureWithScreen(true);
+        iscVar.b(VideoCapturerDevice.getEglBase().getEglBaseContext(), null);
+        View view = jscVar.h;
+        if (view != null) {
+            view.setVisibility(8);
         }
-        imageReceiver.q0(60);
-        imageReceiver.h1 = new jk9(this, (byte) 13);
-        imageReceiver.I();
-        imageReceiver.d0(chat != null ? dr5.a(1, chat) : null, "100_100", oc0Var, null, chat, 0);
-        a();
+        addView(jscVar, sye.c(-1.0f, -1));
+        le2 c = sw9.c();
+        VoIPService sharedInstance = VoIPService.getSharedInstance();
+        if (c == null || sharedInstance == null || sharedInstance.getChat() == null) {
+            return;
+        }
+        sharedInstance.getAccount();
+        la1Var.a(sharedInstance.getChat());
     }
 
     public final void a() {
-        ByteBuffer byteBuffer;
-        Bitmap createBitmap = Bitmap.createBitmap(640, 360, Bitmap.Config.ARGB_8888);
-        Canvas canvas = new Canvas(createBitmap);
-        canvas.drawColor(-14999773);
-        ImageReceiver imageReceiver = this.a;
-        imageReceiver.i0(260.0f, 120.0f, 120.0f, 120.0f);
-        imageReceiver.h(canvas, null);
-        int width = createBitmap.getWidth();
-        int height = createBitmap.getHeight();
-        int[] iArr = new int[width * height];
-        createBitmap.getPixels(iArr, 0, width, 0, 0, width, height);
-        JavaI420Buffer allocate = JavaI420Buffer.allocate(width, height);
-        ByteBuffer dataY = allocate.getDataY();
-        ByteBuffer dataU = allocate.getDataU();
-        ByteBuffer dataV = allocate.getDataV();
-        int strideY = allocate.getStrideY();
-        int strideU = allocate.getStrideU();
-        int strideV = allocate.getStrideV();
-        for (int i = 0; i < height; i++) {
-            int i2 = 0;
-            while (i2 < width) {
-                int i3 = iArr[(i * width) + i2];
-                Bitmap bitmap = createBitmap;
-                int i4 = (i3 >> 16) & es7.d4;
-                int i5 = (i3 >> 8) & es7.d4;
-                int i6 = i3 & es7.d4;
-                int[] iArr2 = iArr;
-                int i7 = width;
-                dataY.put((i * strideY) + i2, (byte) (((((i6 * 25) + ((i5 * es7.M1) + (i4 * 66))) + 128) >> 8) + 16));
-                if ((i & 1) == 0 && (i2 & 1) == 0) {
-                    int i8 = i >> 1;
-                    int i9 = i2 >> 1;
-                    byteBuffer = dataY;
-                    dataU.put((i8 * strideU) + i9, (byte) (((((i6 * es7.w1) + ((i4 * (-38)) - (i5 * 74))) + 128) >> 8) + 128));
-                    dataV.put((i8 * strideV) + i9, (byte) ((((((i4 * es7.w1) - (i5 * 94)) - (i6 * 18)) + 128) >> 8) + 128));
-                } else {
-                    byteBuffer = dataY;
-                }
-                i2++;
-                createBitmap = bitmap;
-                iArr = iArr2;
-                width = i7;
-                dataY = byteBuffer;
-            }
+        boolean a = this.f.b.a(this.d);
+        if (this.c == a) {
+            return;
         }
-        VideoFrame videoFrame = new VideoFrame(allocate, 0, 0L);
-        createBitmap.recycle();
-        VideoFrame videoFrame2 = this.b;
-        if (videoFrame2 != null) {
-            videoFrame2.release();
-        }
-        this.b = videoFrame;
+        this.c = a;
+        jsc jscVar = this.a;
+        jscVar.animate().cancel();
+        np8.s(jscVar.animate(), a ? 1.0f : 0.0f, 200L);
     }
 }

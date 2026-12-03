@@ -1,20 +1,35 @@
 // default package
 
-import android.content.Context;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class rxc extends yxc {
-    public final /* synthetic */ txc E;
+public final class rxc extends AnimatorListenerAdapter {
+    public final /* synthetic */ w22 a;
+    public final /* synthetic */ eyc b;
+    public final /* synthetic */ sxc c;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public rxc(txc txcVar, Context context, pxc pxcVar) {
-        super(context, pxcVar, 2);
-        this.E = txcVar;
+    public rxc(sxc sxcVar, w22 w22Var, eyc eycVar) {
+        this.c = sxcVar;
+        this.a = w22Var;
+        this.b = eycVar;
     }
 
-    @Override // yxc
-    public final void a() {
-        this.E.s = true;
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationCancel(Animator animator) {
+        this.c.a(false);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationEnd(Animator animator) {
+        this.c.a(true);
+    }
+
+    @Override // android.animation.AnimatorListenerAdapter, android.animation.Animator.AnimatorListener
+    public final void onAnimationStart(Animator animator) {
+        if (this.a != null) {
+            ol.u1(this.b);
+        }
     }
 }

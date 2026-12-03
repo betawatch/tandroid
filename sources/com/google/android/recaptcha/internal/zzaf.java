@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-final class zzaf extends ulb implements av4 {
+final class zzaf extends tlb implements zu4 {
     int zza;
     final /* synthetic */ zzaj zzb;
     final /* synthetic */ String zzc;
@@ -28,9 +28,9 @@ final class zzaf extends ulb implements av4 {
         return zzafVar;
     }
 
-    @Override // av4
+    @Override // zu4
     public final /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
-        return ((zzaf) create((rz2) obj, (wy2) obj2)).invokeSuspend(gfc.a);
+        return ((zzaf) create((rz2) obj, (wy2) obj2)).invokeSuspend(ffc.a);
     }
 
     @Override // ng0
@@ -38,7 +38,7 @@ final class zzaf extends ulb implements av4 {
         zzxx zzp;
         List list;
         int i = this.zza;
-        k4f.b(obj);
+        j4f.b(obj);
         if (i == 0) {
             rz2 rz2Var = (rz2) this.zze;
             ArrayList arrayList = new ArrayList();
@@ -55,18 +55,18 @@ final class zzaf extends ulb implements av4 {
             }
             int size = arrayList3.size();
             for (int i2 = 0; i2 < size; i2++) {
-                arrayList2.add(k1e.b(rz2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
+                arrayList2.add(j1e.b(rz2Var, new zzae(this.zzd, (zzar) arrayList3.get(i2), str, arrayList, null)));
             }
-            bz5[] bz5VarArr = (bz5[]) arrayList2.toArray(new bz5[0]);
-            bz5[] bz5VarArr2 = (bz5[]) Arrays.copyOf(bz5VarArr, bz5VarArr.length);
+            az5[] az5VarArr = (az5[]) arrayList2.toArray(new az5[0]);
+            az5[] az5VarArr2 = (az5[]) Arrays.copyOf(az5VarArr, az5VarArr.length);
             this.zza = 1;
-            Object c = fzd.c(bz5VarArr2, this);
+            Object c = ezd.c(az5VarArr2, this);
             sz2 sz2Var = sz2.a;
             if (c == sz2Var) {
                 return sz2Var;
             }
         }
         zzp = this.zzb.zzp(this.zzc);
-        return new sj9(zzp);
+        return new rj9(zzp);
     }
 }

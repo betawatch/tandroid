@@ -1,47 +1,61 @@
 // default package
 
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffXfermode;
-import android.graphics.RectF;
-import android.graphics.Shader;
+import android.content.Context;
+import android.graphics.SurfaceTexture;
+import android.widget.ImageView;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes3.dex */
-public final class bvc extends ve6 {
-    public final Paint M;
-    public final /* synthetic */ dvc N;
+public final class bvc extends xxc {
+    public final /* synthetic */ byte E = 0;
+    public final /* synthetic */ Object F;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public bvc(dvc dvcVar, stb stbVar) {
-        super(stbVar);
-        this.N = dvcVar;
-        Paint paint = new Paint(1);
-        this.M = paint;
-        paint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
+    public bvc(ozc ozcVar, Context context, hqc hqcVar) {
+        super(context, hqcVar, 0);
+        this.F = ozcVar;
     }
 
-    @Override // ve6
-    public final void b(Canvas canvas, Path path) {
-        super.b(canvas, path);
-        dvc dvcVar = this.N;
-        RectF rectF = dvcVar.f;
-        if (dvcVar.o0 != null) {
-            canvas.saveLayer(rectF, null);
-            dvcVar.o0.c((ol.M(206.0f) - dvcVar.o0.j()) / 2.0f, (rectF.bottom - ol.M(7.0f)) - dvcVar.o0.h(), 1.0f, -1, canvas);
-            Shader shader = this.x.getShader();
-            Paint paint = this.M;
-            paint.setShader(shader);
-            canvas.drawRect(rectF, paint);
-            canvas.restore();
+    @Override // xxc
+    public final void a() {
+        byte b = this.E;
+        Object obj = this.F;
+        switch (b) {
+            case 0:
+                cvc cvcVar = (cvc) obj;
+                cvcVar.o = true;
+                setPaused(true);
+                setVisibility(8);
+                cvcVar.a.invalidate();
+                break;
+            default:
+                setPaused(true);
+                setVisibility(8);
+                ((ozc) obj).a.setVisibility(0);
+                break;
         }
     }
 
-    @Override // android.graphics.drawable.Drawable
-    public final void invalidateSelf() {
-        super.invalidateSelf();
-        this.N.a.invalidate();
+    @Override // xxc, android.view.TextureView.SurfaceTextureListener
+    public final void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+        switch (this.E) {
+            case 1:
+                ImageView imageView = ((ozc) this.F).a;
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                if (this.n && imageView.getVisibility() == 0) {
+                    imageView.setVisibility(4);
+                    break;
+                }
+                break;
+            default:
+                super.onSurfaceTextureUpdated(surfaceTexture);
+                break;
+        }
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public bvc(cvc cvcVar, Context context, yuc yucVar) {
+        super(context, yucVar, 2);
+        this.F = cvcVar;
     }
 }

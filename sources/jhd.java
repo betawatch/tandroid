@@ -1,26 +1,32 @@
 // default package
 
-import android.content.Intent;
-import android.os.Bundle;
-import com.google.android.gms.tasks.Continuation;
-import com.google.android.gms.tasks.Task;
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.Arrays;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final /* synthetic */ class jhd implements Continuation, w8c, hqf {
-    public static final /* synthetic */ jhd a = new jhd();
+public final class jhd extends c4 {
+    public static final Parcelable.Creator<jhd> CREATOR = new dgd((byte) 14);
+    public final boolean a;
 
-    @Override // w8c
-    public final Object apply(Object obj) {
-        return ((b0f) obj).a();
+    public jhd(boolean z) {
+        this.a = z;
     }
 
-    @Override // com.google.android.gms.tasks.Continuation
-    public final /* synthetic */ Object then(Task task) {
-        Intent intent = (Intent) ((Bundle) task.getResult()).getParcelable("notification_data");
-        if (intent != null) {
-            return new ll2(intent);
-        }
-        return null;
+    public final boolean equals(Object obj) {
+        return (obj instanceof jhd) && this.a == ((jhd) obj).a;
+    }
+
+    public final int hashCode() {
+        return Arrays.hashCode(new Object[]{Boolean.valueOf(this.a)});
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int r = v4f.r(parcel, 20293);
+        v4f.q(parcel, 1, 4);
+        parcel.writeInt(this.a ? 1 : 0);
+        v4f.s(parcel, r);
     }
 }

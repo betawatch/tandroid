@@ -1,59 +1,20 @@
 // default package
 
-import android.graphics.drawable.Drawable;
-import org.telegram.ui.PhotoViewer;
+import android.util.FloatProperty;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class vf8 implements jd8 {
-    public final /* synthetic */ PhotoViewer a;
-
-    public /* synthetic */ vf8(PhotoViewer photoViewer) {
-        this.a = photoViewer;
+public final class vf8 extends FloatProperty {
+    public vf8() {
+        super("progress");
     }
 
-    public final void a() {
-        ldb ldbVar;
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.p7 == null) {
-            return;
-        }
-        nlc nlcVar = photoViewer.l7;
-        boolean z = false;
-        boolean z2 = (nlcVar == null || (ldbVar = nlcVar.b) == null || ldbVar.f == null) ? false : true;
-        if (z2 && nlcVar.d) {
-            z = true;
-        }
-        photoViewer.p0.Q(es7.J1, z2);
-        photoViewer.q7.a(z, true);
-        photoViewer.p7.setSubtext(pf6.M0(z ? 2131743227 : 2131743228, null));
+    @Override // android.util.Property
+    public final Object get(Object obj) {
+        return Float.valueOf(((mi8) obj).a);
     }
 
-    public final void b(boolean z) {
-        boolean z2 = !z;
-        Drawable[] drawableArr = PhotoViewer.e9;
-        PhotoViewer photoViewer = this.a;
-        if (photoViewer.W0.isClickable() != z2) {
-            photoViewer.W0.setClickable(z2);
-            photoViewer.W0.setVisibility(0);
-            photoViewer.W0.clearAnimation();
-            photoViewer.W0.animate().alpha(!z ? 1.0f : 0.0f).setInterpolator(j63.f).setDuration(150L).withEndAction(new r88((byte) 1, (Object) photoViewer, z2));
-        }
-    }
-
-    public final void c() {
-        PhotoViewer photoViewer = this.a;
-        mlc mlcVar = photoViewer.G2;
-        if (mlcVar == null) {
-            return;
-        }
-        mlcVar.o0((long) (mlcVar.U() * photoViewer.C8));
-        photoViewer.G2.f0();
-        photoViewer.Y7.setProgress(photoViewer.C8);
-        photoViewer.m();
-        v58 v58Var = new v58(this, (byte) 19);
-        photoViewer.I2 = v58Var;
-        ol.e3(v58Var, 860L);
+    public final void setValue(Object obj, float f) {
+        ((mi8) obj).b(f);
     }
 }

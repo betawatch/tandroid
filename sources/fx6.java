@@ -1,52 +1,24 @@
 // default package
 
-import android.os.Parcel;
-import android.os.Parcelable;
-import java.util.Arrays;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public final class fx6 extends c4 {
-    public final long a;
-    public final long b;
-    public final boolean c;
-    public final boolean d;
-    public static final ji6 e = new ji6("MediaLiveSeekableRange", null);
-    public static final Parcelable.Creator<fx6> CREATOR = new srd((byte) 1);
+public final class fx6 {
+    public final byte a;
+    public final int b;
+    public final cr4 c;
+    public final int d;
+    public final Object e;
+    public final long f;
+    public final long g;
 
-    public fx6(long j, long j2, boolean z, boolean z2) {
-        this.a = Math.max(j, 0L);
-        this.b = Math.max(j2, 0L);
-        this.c = z;
-        this.d = z2;
-    }
-
-    public final boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!(obj instanceof fx6)) {
-            return false;
-        }
-        fx6 fx6Var = (fx6) obj;
-        return this.a == fx6Var.a && this.b == fx6Var.b && this.c == fx6Var.c && this.d == fx6Var.d;
-    }
-
-    public final int hashCode() {
-        return Arrays.hashCode(new Object[]{Long.valueOf(this.a), Long.valueOf(this.b), Boolean.valueOf(this.c), Boolean.valueOf(this.d)});
-    }
-
-    @Override // android.os.Parcelable
-    public final void writeToParcel(Parcel parcel, int i) {
-        int r = w4f.r(parcel, 20293);
-        w4f.q(parcel, 2, 8);
-        parcel.writeLong(this.a);
-        w4f.q(parcel, 3, 8);
-        parcel.writeLong(this.b);
-        w4f.q(parcel, 4, 4);
-        parcel.writeInt(this.c ? 1 : 0);
-        w4f.q(parcel, 5, 4);
-        parcel.writeInt(this.d ? 1 : 0);
-        w4f.s(parcel, r);
+    /* JADX WARN: Multi-variable type inference failed */
+    public fx6(int i, int i2, cr4 cr4Var, int i3, Object obj, long j, long j2) {
+        this.a = i;
+        this.b = i2;
+        this.c = cr4Var;
+        this.d = i3;
+        this.e = obj;
+        this.f = j;
+        this.g = j2;
     }
 }

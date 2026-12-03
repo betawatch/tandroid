@@ -1,6 +1,6 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class h22 extends d6 {
     public final /* synthetic */ byte a;
@@ -28,7 +28,7 @@ public final class h22 extends d6 {
                 }
                 break;
             default:
-                bra braVar = w22Var.h2;
+                ara araVar = w22Var.h2;
                 if (i != -100) {
                     if (i != -101) {
                         if (i != -102) {
@@ -41,7 +41,7 @@ public final class h22 extends d6 {
                                     break;
                                 }
                             } else {
-                                braVar.U(w22Var.o2, w22Var.w2);
+                                araVar.U(w22Var.o2, w22Var.w2);
                                 break;
                             }
                         } else {
@@ -56,7 +56,7 @@ public final class h22 extends d6 {
                         break;
                     }
                 } else {
-                    braVar.U(w22Var.l2, w22Var.q2);
+                    araVar.U(w22Var.l2, w22Var.q2);
                     break;
                 }
                 break;

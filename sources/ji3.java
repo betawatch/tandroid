@@ -2,7 +2,7 @@
 
 import android.view.ViewGroup;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class ji3 extends la {
     public final boolean d;
@@ -13,21 +13,21 @@ public final class ji3 extends la {
         this.d = z;
     }
 
-    @Override // lc9
-    public final boolean D(pd9 pd9Var) {
+    @Override // kc9
+    public final boolean D(od9 od9Var) {
         return false;
     }
 
-    @Override // sc9
+    @Override // rc9
     public final int b() {
         boolean z = this.d;
         gk3 gk3Var = this.e;
         return (z ? gk3Var.E : gk3Var.y).size();
     }
 
-    @Override // sc9
-    public final void t(pd9 pd9Var, int i) {
-        mi3 mi3Var = (mi3) pd9Var.a;
+    @Override // rc9
+    public final void t(od9 od9Var, int i) {
+        mi3 mi3Var = (mi3) od9Var.a;
         mi3Var.b = i;
         boolean z = this.d;
         gk3 gk3Var = this.e;
@@ -38,14 +38,14 @@ public final class ji3 extends la {
         }
     }
 
-    @Override // sc9
-    public final pd9 x(ViewGroup viewGroup, int i) {
+    @Override // rc9
+    public final od9 x(ViewGroup viewGroup, int i) {
         mi3 mi3Var = new mi3(this.e, viewGroup.getContext());
         boolean z = this.d;
         mi3Var.O = z;
         if (z) {
             mi3Var.d(1.0f, 1.0f, 0.0f, false);
         }
-        return new wb9(mi3Var);
+        return new vb9(mi3Var);
     }
 }

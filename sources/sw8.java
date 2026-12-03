@@ -1,379 +1,176 @@
 // default package
 
-import android.app.Activity;
-import android.content.Context;
-import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.drawable.Drawable;
-import android.view.MotionEvent;
-import android.view.View;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import org.telegram.messenger.beta.R;
-import org.telegram.tgnet.TLObject;
+import android.util.SparseIntArray;
+import java.util.ArrayList;
+import org.telegram.tgnet.TLRPC;
+import org.telegram.ui.ProfileActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class sw8 extends FrameLayout {
-    public final /* synthetic */ byte a;
+public final class sw8 extends rpe {
+    public int a;
+    public final SparseIntArray b = new SparseIntArray();
+    public final SparseIntArray c = new SparseIntArray();
+    public final ArrayList d = new ArrayList();
+    public final ArrayList e = new ArrayList();
+    public int f;
+    public int g;
+    public final /* synthetic */ ProfileActivity h;
 
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sw8(Context context, ph9 ph9Var, stb stbVar) {
-        super(context);
-        this.a = (byte) 3;
-        LinearLayout j = dn9.j(context, 1);
-        addView(j, tye.e(-1, -2, 23));
-        af0 af0Var = new af0(context);
-        af0Var.setImageDrawable(new l79(R.raw.utyan_empty, ol.M(130.0f), ol.M(130.0f)));
-        j.addView(af0Var, tye.r(es7.N1, es7.N1, 17));
-        TextView textView = new TextView(context);
-        vub.X(textView, xtb.G6, stbVar);
-        textView.setTextSize(1, 17.0f);
-        textView.setGravity(17);
-        textView.setTypeface(ol.o());
-        textView.setText(pf6.M0(2131749950, null));
-        j.addView(textView, tye.t(-2, -2, 17, 32, 12, 32, 9));
-        na6 na6Var = new na6(context, null);
-        vub.X(na6Var, xtb.A6, stbVar);
-        na6Var.setTextSize(1, 14.0f);
-        na6Var.setGravity(17);
-        na6Var.setText(pf6.M0(2131749951, null));
-        na6Var.setMaxWidth(ol.M(200.0f));
-        j.addView(na6Var, tye.t(-2, -2, 17, 32, 0, 32, 12));
-        TextView textView2 = new TextView(context);
-        int i = xtb.Fi;
-        vub.X(textView2, i, stbVar);
-        eg0 Y = xtb.Y(xtb.p1(0.1f, xtb.v0(i, stbVar)), 6, 6);
-        rub K = vub.K(0.1f, i);
-        textView2.setBackground(Y);
-        vub.j(textView2, Y, null, K, stbVar);
-        textView2.setGravity(17);
-        textView2.setText(pf6.M0(2131749952, null));
-        textView2.setPadding(ol.M(13.0f), 0, ol.M(13.0f), 0);
-        e5f.a(textView2);
-        j.addView(textView2, tye.t(-2, 27, 17, 32, 0, 32, 12));
-        textView2.setOnClickListener(ph9Var);
+    public sw8(ProfileActivity profileActivity) {
+        this.h = profileActivity;
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final void dispatchDraw(Canvas canvas) {
-        switch (this.a) {
-            case 18:
-                xtb.i3.setBounds(0, 0, getMeasuredWidth(), xtb.i3.getIntrinsicHeight());
-                xtb.i3.draw(canvas);
-                super.dispatchDraw(canvas);
-                break;
-            case 19:
-                super.dispatchDraw(canvas);
-                break;
-            default:
-                super.dispatchDraw(canvas);
-                break;
+    public static void f(int i, int i2, SparseIntArray sparseIntArray) {
+        if (i2 >= 0) {
+            sparseIntArray.put(i2, i);
         }
     }
 
-    @Override // android.view.ViewGroup, android.view.View
-    public final boolean dispatchTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 23:
-                return false;
-            default:
-                return super.dispatchTouchEvent(motionEvent);
-        }
+    @Override // rpe
+    public final boolean a(int i, int i2) {
+        return b(i, i2);
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean drawChild(Canvas canvas, View view, long j) {
-        switch (this.a) {
-            case 10:
-            case 23:
-                return false;
-            default:
-                return super.drawChild(canvas, view, j);
+    @Override // rpe
+    public final boolean b(int i, int i2) {
+        ProfileActivity profileActivity = this.h;
+        if (i2 < profileActivity.x4 || i2 >= profileActivity.y4 || i < this.f || i >= this.g) {
+            int i3 = this.b.get(i, -1);
+            return i3 == this.c.get(i2, -1) && i3 >= 0;
         }
+        ArrayList arrayList = this.e;
+        boolean isEmpty = arrayList.isEmpty();
+        int i4 = this.f;
+        ArrayList arrayList2 = this.d;
+        int i5 = i - i4;
+        TLRPC.ChatParticipant chatParticipant = !isEmpty ? (TLRPC.ChatParticipant) arrayList2.get(((Integer) arrayList.get(i5)).intValue()) : (TLRPC.ChatParticipant) arrayList2.get(i5);
+        boolean isEmpty2 = profileActivity.D2.isEmpty();
+        ArrayList arrayList3 = profileActivity.U4;
+        return chatParticipant.user_id == (!isEmpty2 ? (TLRPC.ChatParticipant) arrayList3.get(((Integer) profileActivity.V4.get(i2 - profileActivity.x4)).intValue()) : (TLRPC.ChatParticipant) arrayList3.get(i2 - profileActivity.x4)).user_id;
     }
 
-    @Override // android.view.View
-    public final void onDraw(Canvas canvas) {
-        switch (this.a) {
-            case 8:
-                canvas.drawLine(0.0f, ol.M(40.0f), getMeasuredWidth(), ol.M(40.0f), xtb.j0);
-                break;
-            case 17:
-                super.onDraw(canvas);
-                canvas.drawRect(0.0f, 0.0f, getMeasuredWidth(), 1.0f, xtb.j0);
-                break;
-            default:
-                super.onDraw(canvas);
-                break;
-        }
+    @Override // rpe
+    public final int c() {
+        return this.h.O2;
     }
 
-    @Override // android.view.ViewGroup
-    public final boolean onInterceptTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 13:
-                getParent().requestDisallowInterceptTouchEvent(true);
-                return true;
-            default:
-                return super.onInterceptTouchEvent(motionEvent);
-        }
+    @Override // rpe
+    public final int d() {
+        return this.a;
     }
 
-    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
-    public final void onLayout(boolean z, int i, int i2, int i3, int i4) {
-        switch (this.a) {
-            case 12:
-                int childCount = getChildCount();
-                int i5 = 0;
-                int i6 = 0;
-                for (int i7 = 0; i7 < childCount; i7++) {
-                    if (getChildAt(i7).getMeasuredWidth() + i5 > getMeasuredWidth()) {
-                        i6 += getChildAt(i7).getMeasuredHeight();
-                        i5 = 0;
-                    }
-                    getChildAt(i7).layout(i5, i6, getChildAt(i7).getMeasuredWidth() + i5, getChildAt(i7).getMeasuredHeight() + i6);
-                    i5 += getChildAt(i7).getMeasuredWidth();
-                }
-                break;
-            case 13:
-            default:
-                super.onLayout(z, i, i2, i3, i4);
-                break;
-            case 14:
-                int childCount2 = getChildCount();
-                int i8 = 0;
-                int i9 = 0;
-                for (int i10 = 0; i10 < childCount2; i10++) {
-                    if (getChildAt(i10).getVisibility() != 8) {
-                        if (getChildAt(i10).getMeasuredWidth() + i8 > getMeasuredWidth()) {
-                            i9 = dn9.w(8.0f, getChildAt(i10).getMeasuredHeight(), i9);
-                            i8 = 0;
-                        }
-                        getChildAt(i10).layout(i8, i9, getChildAt(i10).getMeasuredWidth() + i8, getChildAt(i10).getMeasuredHeight() + i9);
-                        i8 = dn9.w(16.0f, getChildAt(i10).getMeasuredWidth(), i8);
-                    }
-                }
-                break;
-        }
-    }
-
-    @Override // android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        switch (this.a) {
-            case 1:
-                super.onMeasure(i, View.MeasureSpec.makeMeasureSpec(Math.max(View.MeasureSpec.getSize(i2), ol.M(60.0f)), View.MeasureSpec.getMode(i2)));
-                break;
-            case 2:
-            case 3:
-            case 4:
-            case 5:
-            case 10:
-            case 11:
-            case 13:
-            case 17:
-            case 18:
-            case 19:
-            case 22:
-            default:
-                super.onMeasure(i, i2);
-                break;
-            case 6:
-                super.onMeasure(i, op8.E(36.0f, View.MeasureSpec.getSize(i2), TLObject.FLAG_30));
-                break;
-            case 7:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(Math.min(ol.M(300.0f), View.MeasureSpec.getSize(i) - ol.M(32.0f)), TLObject.FLAG_31), i2);
-                break;
-            case 8:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), op8.E(48.0f, 1, TLObject.FLAG_30));
-                break;
-            case 9:
-                super.onMeasure(i, i2);
-                break;
-            case 12:
-                int size = View.MeasureSpec.getSize(i);
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
-                int childCount = getChildCount();
-                int measuredHeight = childCount > 0 ? getChildAt(0).getMeasuredHeight() : 0;
-                int i3 = 0;
-                int i4 = 0;
-                for (int i5 = 0; i5 < childCount; i5++) {
-                    if (getChildAt(i5).getMeasuredWidth() + i3 > size) {
-                        i4 += getChildAt(i5).getMeasuredHeight();
-                        i3 = 0;
-                    }
-                    i3 += getChildAt(i5).getMeasuredWidth();
-                }
-                setMeasuredDimension(getMeasuredWidth(), getChildCount() != 0 ? ol.M(16.0f) + measuredHeight + i4 : 0);
-                break;
-            case 14:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-                int childCount2 = getChildCount();
-                int i6 = 0;
-                int i7 = 0;
-                int i8 = 0;
-                for (int i9 = 0; i9 < childCount2; i9++) {
-                    if (getChildAt(i9).getVisibility() != 8) {
-                        if (getChildAt(i9).getMeasuredWidth() + i7 > View.MeasureSpec.getSize(i)) {
-                            i8 = dn9.w(8.0f, getChildAt(i9).getMeasuredHeight(), i8);
-                            i7 = 0;
-                        }
-                        i7 = dn9.w(16.0f, getChildAt(i9).getMeasuredWidth(), i7);
-                        i6 = getChildAt(i9).getMeasuredHeight() + i8;
-                    }
-                }
-                setMeasuredDimension(getMeasuredWidth(), i6);
-                break;
-            case 15:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(60.0f), TLObject.FLAG_30));
-                break;
-            case 16:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(60.0f), TLObject.FLAG_30));
-                break;
-            case 20:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30), i2);
-                break;
-            case 21:
-                int makeMeasureSpec = View.MeasureSpec.makeMeasureSpec(View.MeasureSpec.getSize(i), TLObject.FLAG_30);
-                measureChildren(makeMeasureSpec, i2);
-                int i10 = 0;
-                for (int i11 = 0; i11 < getChildCount(); i11++) {
-                    i10 = Math.max(i10, getChildAt(i11).getMeasuredHeight());
-                }
-                super.onMeasure(makeMeasureSpec, View.MeasureSpec.makeMeasureSpec(i10, TLObject.FLAG_30));
-                break;
-            case 23:
-                super.onMeasure(View.MeasureSpec.makeMeasureSpec(ol.M(500.0f), TLObject.FLAG_30), View.MeasureSpec.makeMeasureSpec(ol.M(500.0f), TLObject.FLAG_30));
-                break;
-        }
-    }
-
-    @Override // android.view.View
-    public final boolean onTouchEvent(MotionEvent motionEvent) {
-        switch (this.a) {
-            case 23:
-                return false;
-            default:
-                return super.onTouchEvent(motionEvent);
-        }
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sw8(rh5 rh5Var, Activity activity, int i, String str, CharSequence charSequence) {
-        super(activity);
+    public final void e(SparseIntArray sparseIntArray) {
+        int i;
         int i2;
-        float f;
-        float f2;
         int i3;
-        int i4;
-        int i5;
-        this.a = (byte) 5;
-        boolean z = pf6.a0;
-        ImageView imageView = new ImageView(getContext());
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        int i6 = xtb.G6;
-        vub.x(this, mutate, i6, rh5Var.H0, PorterDuff.Mode.MULTIPLY);
-        imageView.setImageDrawable(mutate);
-        if (z) {
-            i2 = 5;
-            f = 0.0f;
-        } else {
-            i2 = 3;
-            f = 27.0f;
-        }
-        addView(imageView, tye.d(24, 24.0f, i2, f, 6.0f, z ? 27.0f : 0.0f, 0.0f));
-        TextView textView = new TextView(getContext());
-        textView.setText(str);
-        jg4.w(textView, i6, rh5Var.H0, 1, 14.0f);
-        if (z) {
-            i3 = 5;
-            f2 = 27.0f;
-        } else {
-            f2 = 68.0f;
-            i3 = 3;
-        }
-        addView(textView, tye.d(-2, -2.0f, i3, f2, 0.0f, z ? 68.0f : 27.0f, 0.0f));
-        na6 na6Var = new na6(getContext(), null);
-        na6Var.setText(charSequence);
-        na6Var.setTextSize(1, 14.0f);
-        vub.X(na6Var, xtb.Gj, rh5Var.H0);
-        vub.G(na6Var, xtb.Xc, rh5Var.H0);
-        na6Var.setLineSpacing(ol.M(2.0f), 1.0f);
-        na6Var.setPadding(ol.M(4.0f), 0, ol.M(4.0f), 0);
-        if (z) {
-            i5 = 5;
-            i4 = 27;
-        } else {
-            i4 = 68;
-            i5 = 3;
-        }
-        addView(na6Var, tye.d(-2, -2.0f, i5, i4 - 4, 18.0f, (z ? 68 : 27) - 4, 0.0f));
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sw8(rh5 rh5Var, Context context, int i, String str, CharSequence charSequence) {
-        super(context);
-        float f;
-        int i2;
-        float f2;
-        int i3;
-        float f3;
-        int i4;
-        this.a = (byte) 4;
-        boolean z = pf6.a0;
-        ImageView imageView = new ImageView(getContext());
-        Drawable mutate = getContext().getResources().getDrawable(i).mutate();
-        int i5 = xtb.G6;
-        vub.x(this, mutate, i5, rh5Var.H0, PorterDuff.Mode.SRC_IN);
-        imageView.setImageDrawable(mutate);
-        if (z) {
-            f = 0.0f;
-            i2 = 5;
-        } else {
-            f = 24.0f;
-            i2 = 3;
-        }
-        addView(imageView, tye.d(24, 24.0f, i2, f, 8.0f, z ? 24.0f : 0.0f, 0.0f));
-        TextView textView = new TextView(getContext());
-        textView.setText(str);
-        jg4.w(textView, i5, rh5Var.H0, 1, 15.0f);
-        if (z) {
-            f2 = 12.0f;
-            i3 = 5;
-        } else {
-            f2 = 66.0f;
-            i3 = 3;
-        }
-        addView(textView, tye.d(-2, -2.0f, i3, f2, 0.0f, z ? 66.0f : 12.0f, 0.0f));
-        na6 na6Var = new na6(getContext(), null);
-        na6Var.setText(charSequence);
-        na6Var.setTextSize(1, 14.0f);
-        vub.X(na6Var, xtb.Gj, rh5Var.H0);
-        vub.G(na6Var, xtb.q6, rh5Var.H0);
-        na6Var.setLineSpacing(ol.M(2.0f), 1.0f);
-        na6Var.setBreakStrategy(0);
-        if (z) {
-            f3 = 12.0f;
-            i4 = 5;
-        } else {
-            f3 = 66.0f;
-            i4 = 3;
-        }
-        addView(na6Var, tye.d(-2, -2.0f, i4, f3, 21.0f, z ? 66.0f : 12.0f, 0.0f));
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public /* synthetic */ sw8(Context context, byte b) {
-        super(context);
-        this.a = b;
-    }
-
-    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public sw8(Context context) {
-        super(context);
-        this.a = (byte) 0;
-        setPadding(ol.M(11.0f), ol.M(11.0f), ol.M(11.0f), ol.M(11.0f));
+        sparseIntArray.clear();
+        ProfileActivity profileActivity = this.h;
+        f(1, profileActivity.P2, sparseIntArray);
+        f(2, profileActivity.Q2, sparseIntArray);
+        f(3, profileActivity.T2, sparseIntArray);
+        f(4, profileActivity.U2, sparseIntArray);
+        f(5, profileActivity.W2, sparseIntArray);
+        f(6, profileActivity.X2, sparseIntArray);
+        f(7, profileActivity.b3, sparseIntArray);
+        f(8, profileActivity.Y2, sparseIntArray);
+        f(9, profileActivity.d3, sparseIntArray);
+        f(10, profileActivity.c3, sparseIntArray);
+        f(11, profileActivity.Z2, sparseIntArray);
+        f(12, profileActivity.a3, sparseIntArray);
+        f(13, profileActivity.e3, sparseIntArray);
+        f(14, profileActivity.f3, sparseIntArray);
+        f(15, profileActivity.g3, sparseIntArray);
+        f(16, profileActivity.h3, sparseIntArray);
+        f(17, profileActivity.f4, sparseIntArray);
+        f(18, profileActivity.g4, sparseIntArray);
+        f(19, profileActivity.i4, sparseIntArray);
+        f(20, profileActivity.k4, sparseIntArray);
+        f(21, profileActivity.j4, sparseIntArray);
+        f(22, profileActivity.i3, sparseIntArray);
+        f(23, profileActivity.j3, sparseIntArray);
+        f(24, profileActivity.m3, sparseIntArray);
+        f(25, profileActivity.k3, sparseIntArray);
+        f(26, profileActivity.l3, sparseIntArray);
+        f(27, profileActivity.n3, sparseIntArray);
+        f(28, profileActivity.o3, sparseIntArray);
+        f(29, profileActivity.p3, sparseIntArray);
+        f(30, profileActivity.q3, sparseIntArray);
+        f(31, profileActivity.r3, sparseIntArray);
+        f(32, profileActivity.s3, sparseIntArray);
+        f(33, profileActivity.t3, sparseIntArray);
+        f(34, profileActivity.u3, sparseIntArray);
+        f(35, profileActivity.v3, sparseIntArray);
+        f(36, profileActivity.w3, sparseIntArray);
+        f(37, profileActivity.x3, sparseIntArray);
+        f(38, profileActivity.y3, sparseIntArray);
+        f(39, profileActivity.z3, sparseIntArray);
+        f(40, profileActivity.A3, sparseIntArray);
+        f(41, profileActivity.B3, sparseIntArray);
+        f(42, profileActivity.C3, sparseIntArray);
+        f(43, profileActivity.D3, sparseIntArray);
+        f(44, profileActivity.E3, sparseIntArray);
+        f(45, profileActivity.F3, sparseIntArray);
+        f(46, profileActivity.G3, sparseIntArray);
+        f(47, profileActivity.H3, sparseIntArray);
+        f(48, profileActivity.I3, sparseIntArray);
+        f(49, profileActivity.J3, sparseIntArray);
+        f(50, profileActivity.K3, sparseIntArray);
+        f(51, profileActivity.L3, sparseIntArray);
+        f(52, profileActivity.M3, sparseIntArray);
+        f(53, profileActivity.N3, sparseIntArray);
+        f(54, profileActivity.Z3, sparseIntArray);
+        f(55, profileActivity.O3, sparseIntArray);
+        f(56, profileActivity.S3, sparseIntArray);
+        f(57, profileActivity.T3, sparseIntArray);
+        f(58, profileActivity.U3, sparseIntArray);
+        f(59, profileActivity.m4, sparseIntArray);
+        f(60, profileActivity.V3, sparseIntArray);
+        f(61, profileActivity.W3, sparseIntArray);
+        f(62, profileActivity.X3, sparseIntArray);
+        f(63, profileActivity.Y3, sparseIntArray);
+        f(64, profileActivity.a4, sparseIntArray);
+        f(65, profileActivity.t4, sparseIntArray);
+        f(66, profileActivity.u4, sparseIntArray);
+        f(67, profileActivity.v4, sparseIntArray);
+        f(68, profileActivity.w4, sparseIntArray);
+        f(69, profileActivity.z4, sparseIntArray);
+        f(70, profileActivity.A4, sparseIntArray);
+        f(71, profileActivity.B4, sparseIntArray);
+        f(72, profileActivity.C4, sparseIntArray);
+        f(73, profileActivity.D4, sparseIntArray);
+        f(74, profileActivity.J4, sparseIntArray);
+        f(75, profileActivity.K4, sparseIntArray);
+        f(76, profileActivity.H4, sparseIntArray);
+        f(77, profileActivity.N4, sparseIntArray);
+        f(78, profileActivity.O4, sparseIntArray);
+        f(79, profileActivity.b4, sparseIntArray);
+        f(80, profileActivity.c4, sparseIntArray);
+        f(81, profileActivity.d4, sparseIntArray);
+        f(82, profileActivity.e4, sparseIntArray);
+        f(83, profileActivity.P4, sparseIntArray);
+        f(84, profileActivity.Q4, sparseIntArray);
+        f(85, profileActivity.R3, sparseIntArray);
+        f(86, profileActivity.P3, sparseIntArray);
+        f(87, profileActivity.Q3, sparseIntArray);
+        f(88, profileActivity.V2, sparseIntArray);
+        f(89, profileActivity.R2, sparseIntArray);
+        f(90, profileActivity.E4, sparseIntArray);
+        f(91, profileActivity.F4, sparseIntArray);
+        f(92, profileActivity.G4, sparseIntArray);
+        f(93, profileActivity.I4, sparseIntArray);
+        f(94, profileActivity.l4, sparseIntArray);
+        f(95, profileActivity.q4, sparseIntArray);
+        i = profileActivity.botPermissionLocation;
+        f(96, i, sparseIntArray);
+        i2 = profileActivity.botPermissionEmojiStatus;
+        f(97, i2, sparseIntArray);
+        i3 = profileActivity.botPermissionBiometry;
+        f(98, i3, sparseIntArray);
+        f(99, profileActivity.s4, sparseIntArray);
+        f(100, profileActivity.S2, sparseIntArray);
+        f(101, profileActivity.n4, sparseIntArray);
+        f(ds7.m1, profileActivity.o4, sparseIntArray);
+        f(ds7.n1, profileActivity.p4, sparseIntArray);
     }
 }

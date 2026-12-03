@@ -37,9 +37,9 @@ import org.telegram.ui.Wallet.c;
 import org.telegram.ui.m;
 import org.telegram.ui.o;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final /* synthetic */ class st implements qic {
+public final /* synthetic */ class st implements pic {
     public final /* synthetic */ byte a;
     public final /* synthetic */ Object b;
     public final /* synthetic */ Object c;
@@ -52,7 +52,7 @@ public final /* synthetic */ class st implements qic {
         this.d = obj3;
     }
 
-    @Override // qic
+    @Override // pic
     public final void a(Object obj) {
         Uri uri;
         Intent intent;
@@ -91,7 +91,7 @@ public final /* synthetic */ class st implements qic {
                     if ((uRLSpanArr.length <= 0 || length != 0 || i3 <= 0) && (uri == null || uri.getScheme() == null)) {
                         fb.b(activity, str);
                         kw0 webView = mVar.getWebView();
-                        String str2 = m1a.a().b;
+                        String str2 = l1a.a().b;
                         webView.loadUrl(str2 != null ? str2 + URLEncoder.encode(str) : null);
                         break;
                     } else {
@@ -108,9 +108,9 @@ public final /* synthetic */ class st implements qic {
                 String str3 = (String) this.c;
                 String str4 = (String) this.d;
                 Boolean bool = (Boolean) obj;
-                zg7.s1(oVar2.Y).m(str3, true);
+                yg7.s1(oVar2.Y).m(str3, true);
                 if (!TextUtils.isEmpty(str4) && !TextUtils.equals(str4, str3)) {
-                    zg7.s1(oVar2.Y).m(str4, true);
+                    yg7.s1(oVar2.Y).m(str4, true);
                 }
                 if (bool.booleanValue()) {
                     LaunchActivity.J1 = new kt(oVar2, b);
@@ -123,16 +123,16 @@ public final /* synthetic */ class st implements qic {
             case 2:
                 sz szVar = (sz) this.b;
                 ((boolean[]) this.c)[0] = false;
-                new p5(szVar.getContext(), (stb) this.d, szVar.c2, (List) obj).show();
+                new p5(szVar.getContext(), (rtb) this.d, szVar.c2, (List) obj).show();
                 break;
             case 3:
                 d00 d00Var = (d00) this.b;
                 boolean[] zArr = (boolean[]) this.c;
-                stb stbVar = (stb) this.d;
+                rtb rtbVar = (rtb) this.d;
                 List list = (List) obj;
                 zArr[0] = false;
                 if (d00Var.d2 != null) {
-                    new p5(d00Var.getContext(), stbVar, d00Var.d2, list).show();
+                    new p5(d00Var.getContext(), rtbVar, d00Var.d2, list).show();
                     d00Var.dismiss();
                     break;
                 }
@@ -147,7 +147,7 @@ public final /* synthetic */ class st implements qic {
                     break;
                 } else {
                     TLRPC.TL_messages_uploadMedia tL_messages_uploadMedia = new TLRPC.TL_messages_uploadMedia();
-                    tL_messages_uploadMedia.peer = zg7.s1(f30Var.a).j1(ygc.h(f30Var.a).e());
+                    tL_messages_uploadMedia.peer = yg7.s1(f30Var.a).j1(xgc.h(f30Var.a).e());
                     TLRPC.TL_inputMediaUploadedDocument tL_inputMediaUploadedDocument = new TLRPC.TL_inputMediaUploadedDocument();
                     tL_messages_uploadMedia.media = tL_inputMediaUploadedDocument;
                     tL_inputMediaUploadedDocument.file = inputFile;
@@ -167,28 +167,28 @@ public final /* synthetic */ class st implements qic {
                     ow0Var.u(mw0Var, "biometry_token_updated", jSONObject);
                     break;
                 } catch (Exception e) {
-                    ve4.g(e, true);
+                    ue4.g(e, true);
                     return;
                 }
             case 6:
                 xh1 xh1Var = (xh1) this.b;
                 TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus = (TL_stories.TL_premium_boostsStatus) this.c;
-                qic qicVar = (qic) this.d;
+                pic picVar = (pic) this.d;
                 TL_stories.TL_premium_myBoosts tL_premium_myBoosts = (TL_stories.TL_premium_myBoosts) obj;
                 xh1Var.m = tL_premium_boostsStatus.next_level_boosts <= 0;
                 xh1Var.a(tL_premium_myBoosts);
-                qicVar.a(xh1Var);
+                picVar.a(xh1Var);
                 break;
             case 7:
                 bw1 bw1Var = (bw1) this.b;
-                o87 o87Var = (o87) this.c;
-                t87 t87Var = (t87) this.d;
+                n87 n87Var = (n87) this.c;
+                s87 s87Var = (s87) this.d;
                 Long l = (Long) obj;
-                if (o87Var != null) {
-                    ArrayList arrayList2 = o87Var.d;
+                if (n87Var != null) {
+                    ArrayList arrayList2 = n87Var.d;
                     int i5 = 0;
                     while (i5 < arrayList2.size()) {
-                        if (!bw1Var.getSendMessagesHelper().j0(l.longValue(), (t87) arrayList2.get(i5), false)) {
+                        if (!bw1Var.getSendMessagesHelper().j0(l.longValue(), (s87) arrayList2.get(i5), false)) {
                             z = false;
                         }
                         i5++;
@@ -198,7 +198,7 @@ public final /* synthetic */ class st implements qic {
                         bw1Var.da(false);
                         break;
                     }
-                } else if (bw1Var.getSendMessagesHelper().j0(l.longValue(), t87Var, false)) {
+                } else if (bw1Var.getSendMessagesHelper().j0(l.longValue(), s87Var, false)) {
                     bw1Var.Gd(false);
                     if (bw1Var.g4 == 0) {
                         bw1Var.da(false);
@@ -232,7 +232,7 @@ public final /* synthetic */ class st implements qic {
                         try {
                             bufferedReader = new BufferedReader(new InputStreamReader(a.b.getResources().getAssets().open("countries.txt")));
                         } catch (Exception e2) {
-                            ve4.g(e2, true);
+                            ue4.g(e2, true);
                         }
                         while (true) {
                             String readLine = bufferedReader.readLine();
@@ -265,7 +265,7 @@ public final /* synthetic */ class st implements qic {
                                             if (str10.endsWith("0") && str6.startsWith("0")) {
                                                 str6 = str6.substring(1);
                                             }
-                                            str6 = jg4.y("+", str10, str6);
+                                            str6 = ig4.y("+", str10, str6);
                                             b2 = 1;
                                         }
                                     }
@@ -276,7 +276,7 @@ public final /* synthetic */ class st implements qic {
                                     if (upperCase.endsWith("0") && str6.startsWith("0")) {
                                         str6 = str6.substring(1);
                                     }
-                                    str6 = jg4.y("+", upperCase, str6);
+                                    str6 = ig4.y("+", upperCase, str6);
                                 }
                             }
                         }
@@ -299,7 +299,7 @@ public final /* synthetic */ class st implements qic {
                 ld2 ld2Var = (ld2) this.d;
                 TL_account.contentSettings contentsettings = (TL_account.contentSettings) obj;
                 pdVar2.b(200L);
-                boolean z2 = lv1Var.a.getMessagesController().l4.l.f && !TextUtils.isEmpty(lv1Var.a.getMessagesController().l4.Y2.f);
+                boolean z2 = lv1Var.a.getMessagesController().l4.l.f && !TextUtils.isEmpty(lv1Var.a.getMessagesController().l4.Z2.f);
                 boolean z3 = (contentsettings == null || !contentsettings.sensitive_can_change) && z2;
                 boolean[] zArr2 = new boolean[1];
                 FrameLayout frameLayout = new FrameLayout(lv1Var.a.getParentActivity());
@@ -308,37 +308,37 @@ public final /* synthetic */ class st implements qic {
                     zArr2[0] = true;
                 } else if (contentsettings != null && contentsettings.sensitive_can_change) {
                     ii2 ii2Var = new ii2(1, lv1Var.a.getResourceProvider(), lv1Var.a.getParentActivity());
-                    ii2Var.setBackground(xtb.L0(false));
-                    ii2Var.e(pf6.M0(2131748225, null), "", zArr2[0], false, false);
-                    ii2Var.setPadding(pf6.a0 ? ol.M(16.0f) : ol.M(8.0f), 0, pf6.a0 ? ol.M(8.0f) : ol.M(16.0f), 0);
-                    frameLayout.addView(ii2Var, tye.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+                    ii2Var.setBackground(wtb.L0(false));
+                    ii2Var.e(of6.M0(2131748225, null), "", zArr2[0], false, false);
+                    ii2Var.setPadding(of6.a0 ? ol.M(16.0f) : ol.M(8.0f), 0, of6.a0 ? ol.M(8.0f) : ol.M(16.0f), 0);
+                    frameLayout.addView(ii2Var, sye.d(-1, 48.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
                     ii2Var.setOnClickListener(new ke(zArr2, b3));
                 }
                 AlertDialog$Builder alertDialog$Builder = new AlertDialog$Builder(0, lv1Var.a.getResourceProvider(), lv1Var.a.getParentActivity());
-                alertDialog$Builder.a.S = pf6.M0(2131748216, null);
-                alertDialog$Builder.a.U = pf6.M0(z3 ? 2131748218 : 2131748219, null);
+                alertDialog$Builder.a.S = of6.M0(2131748216, null);
+                alertDialog$Builder.a.U = of6.M0(z3 ? 2131748218 : 2131748219, null);
                 alertDialog$Builder.n(frameLayout);
                 alertDialog$Builder.a.H = (byte) 9;
-                alertDialog$Builder.g(pf6.M0(z3 ? 2131748217 : 2131752562, null), null);
+                alertDialog$Builder.g(of6.M0(z3 ? 2131748217 : 2131752562, null), null);
                 if (!z3) {
-                    alertDialog$Builder.j(pf6.M0(2131748224, null), new zf(lv1Var, ld2Var, zArr2, z2, contentsettings));
+                    alertDialog$Builder.j(of6.M0(2131748224, null), new zf(lv1Var, ld2Var, zArr2, z2, contentsettings));
                 }
                 lv1Var.a.showDialog(alertDialog$Builder.a);
                 break;
             case 11:
                 lv1 lv1Var2 = (lv1) this.b;
-                t87 t87Var2 = (t87) this.c;
+                s87 s87Var2 = (s87) this.c;
                 vu1 vu1Var = (vu1) this.d;
                 if (((Boolean) obj).booleanValue()) {
                     bw1 bw1Var3 = lv1Var2.a;
-                    int D0 = t87Var2.D0();
-                    TLRPC.MessageMedia n1 = t87.n1(t87Var2.k);
+                    int D0 = s87Var2.D0();
+                    TLRPC.MessageMedia n1 = s87.n1(s87Var2.k);
                     if (n1 instanceof TLRPC.TL_messageMediaDice) {
                         TLRPC.TL_messages_emojiGameOutcome tL_messages_emojiGameOutcome = ((TLRPC.TL_messageMediaDice) n1).game_outcome;
                     }
-                    y0 y0Var = new y0(lv1Var2, t87Var2, (byte) 25);
-                    int i7 = kwa.U1;
-                    TLRPC.EmojiGameInfo emojiGameInfo = zg7.s1(bw1Var3.getCurrentAccount()).m5;
+                    y0 y0Var = new y0(lv1Var2, s87Var2, (byte) 25);
+                    int i7 = jwa.U1;
+                    TLRPC.EmojiGameInfo emojiGameInfo = yg7.s1(bw1Var3.getCurrentAccount()).m5;
                     if (emojiGameInfo instanceof TLRPC.TL_emojiGameDiceInfo) {
                         long j = ((TLRPC.TL_emojiGameDiceInfo) emojiGameInfo).prev_stake;
                         a31 a31Var = new a31(bw1Var3.getContext(), bw1Var3.getResourceProvider());
@@ -349,24 +349,24 @@ public final /* synthetic */ class st implements qic {
                         } else if (D0 == 2) {
                             a31Var.a.setImageResource(R.drawable.dice2);
                         } else {
-                            o79 o79Var = a31Var.a;
+                            n79 n79Var = a31Var.a;
                             if (D0 == 3) {
-                                o79Var.setImageResource(R.drawable.dice3);
+                                n79Var.setImageResource(R.drawable.dice3);
                             } else if (D0 == 4) {
-                                o79Var.setImageResource(R.drawable.dice4);
+                                n79Var.setImageResource(R.drawable.dice4);
                             } else if (D0 == 5) {
-                                o79Var.setImageResource(R.drawable.dice5);
+                                n79Var.setImageResource(R.drawable.dice5);
                             } else if (D0 == 6) {
-                                o79Var.setImageResource(R.drawable.dice6);
+                                n79Var.setImageResource(R.drawable.dice6);
                             } else {
-                                o79Var.setScaleX(0.8f);
+                                n79Var.setScaleX(0.8f);
                                 a31Var.a.setScaleY(0.8f);
                                 a31Var.a.setImageDrawable(sx3.f("🎲"));
                             }
                         }
-                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(pf6.M0(2131744879, null));
-                        spannableStringBuilder2.append((CharSequence) f5b.K0(j));
-                        spannableStringBuilder2.append((CharSequence) "  ").append((CharSequence) x51.b(pf6.M0(2131744877, null), new kca((Object) bw1Var3, (Object) y0Var, (byte) 16), bw1Var3.getResourceProvider(), null));
+                        SpannableStringBuilder spannableStringBuilder2 = new SpannableStringBuilder(of6.M0(2131744879, null));
+                        spannableStringBuilder2.append((CharSequence) e5b.K0(j));
+                        spannableStringBuilder2.append((CharSequence) "  ").append((CharSequence) x51.b(of6.M0(2131744877, null), new jca((Object) bw1Var3, (Object) y0Var, (byte) 16), bw1Var3.getResourceProvider(), null));
                         ol.C2(a31Var.b);
                         w51 w51Var = new w51(bw1Var3.getContext());
                         a31Var.b = w51Var;
@@ -375,15 +375,15 @@ public final /* synthetic */ class st implements qic {
                         a31Var.b.setTextSize(1, 15.0f);
                         a31Var.b.setEllipsize(TextUtils.TruncateAt.END);
                         a31Var.b.setPadding(0, ol.M(8.0f), 0, ol.M(8.0f));
-                        a31Var.addView(a31Var.b, tye.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
-                        a31Var.b.setText(f5b.S0(spannableStringBuilder2, 0.9f, 0.0f, 1.0f));
-                        vub.G(a31Var.b, xtb.xj, bw1Var3.getResourceProvider());
-                        a31Var.setTextColor(xtb.v0(xtb.yj, bw1Var3.getResourceProvider()));
+                        a31Var.addView(a31Var.b, sye.i(-2.0f, -2.0f, 8388627, 56.0f, 0.0f, 16.0f, 0.0f));
+                        a31Var.b.setText(e5b.S0(spannableStringBuilder2, 0.9f, 0.0f, 1.0f));
+                        uub.G(a31Var.b, wtb.xj, bw1Var3.getResourceProvider());
+                        a31Var.setTextColor(wtb.v0(wtb.yj, bw1Var3.getResourceProvider()));
                         a31Var.b.setSingleLine(false);
                         a31Var.b.setMaxLines(2);
                         r31 r31Var = new r31(bw1Var3.getResourceProvider(), bw1Var3.getContext(), true);
-                        r31Var.e(pf6.M0(2131744878, null));
-                        r31Var.b = new hwa(y0Var, j, b2);
+                        r31Var.e(of6.M0(2131744878, null));
+                        r31Var.b = new gwa(y0Var, j, b2);
                         a31Var.setButton(r31Var);
                         b41.b0(bw1Var3).b(a31Var, 2750).j();
                         break;
@@ -436,7 +436,7 @@ public final /* synthetic */ class st implements qic {
                     if (stickerSetCovered instanceof TLRPC.TL_stickerSetFullCovered) {
                         arrayList = ((TLRPC.TL_stickerSetFullCovered) stickerSetCovered).documents;
                     } else if (stickerSetCovered instanceof TLRPC.TL_stickerSetNoCovered) {
-                        TLRPC.TL_messages_stickerSet m0 = hw6.d0(q34Var.a.G.d1).m0(hw6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
+                        TLRPC.TL_messages_stickerSet m0 = gw6.d0(q34Var.a.G.d1).m0(gw6.b0(stickerSetCovered.set), Integer.valueOf(stickerSetCovered.set.hash), true, false, null);
                         arrayList = m0 != null ? m0.documents : null;
                     } else {
                         arrayList = stickerSetCovered.covers;
@@ -448,23 +448,23 @@ public final /* synthetic */ class st implements qic {
                 runnable2.run();
                 break;
             case 16:
-                ra4 ra4Var = (ra4) this.b;
-                qa4 qa4Var = (qa4) this.c;
-                t87 t87Var3 = (t87) this.d;
+                qa4 qa4Var = (qa4) this.b;
+                pa4 pa4Var = (pa4) this.c;
+                s87 s87Var3 = (s87) this.d;
                 TLRPC.TL_factCheck tL_factCheck = (TLRPC.TL_factCheck) obj;
-                ra4Var.b.put(qa4Var.b, tL_factCheck);
-                t87Var3.k.factcheck = tL_factCheck;
+                qa4Var.b.put(pa4Var.b, tL_factCheck);
+                s87Var3.k.factcheck = tL_factCheck;
                 break;
             case 17:
-                Utilities.d.c(new cp1((qf4) this.b, (String) this.c, (String) this.d, (jbb) obj, (byte) 19));
+                Utilities.d.c(new cp1((pf4) this.b, (String) this.c, (String) this.d, (ibb) obj, (byte) 19));
                 break;
             case 18:
                 c cVar = (c) this.b;
-                jic jicVar = (jic) this.c;
+                iic iicVar = (iic) this.c;
                 String str11 = (String) this.d;
                 byte[] bArr = (byte[]) obj;
                 if (bArr == null) {
-                    jicVar.a(null, null);
+                    iicVar.a(null, null);
                     break;
                 } else {
                     TL_wallet.walletUserAddress walletuseraddress = new TL_wallet.walletUserAddress();
@@ -472,55 +472,55 @@ public final /* synthetic */ class st implements qic {
                     walletuseraddress.address = str11;
                     walletuseraddress.public_key = bArr;
                     cVar.P.put(str11, walletuseraddress);
-                    jicVar.a(walletuseraddress, null);
+                    iicVar.a(walletuseraddress, null);
                     break;
                 }
             case 19:
                 c cVar2 = (c) this.b;
-                qic qicVar2 = (qic) this.c;
+                pic picVar2 = (pic) this.c;
                 Runnable runnable3 = (Runnable) this.d;
                 TL_wallet.walletTransaction wallettransaction = (TL_wallet.walletTransaction) obj;
-                cVar2.q.put(wallettransaction, qicVar2);
+                cVar2.q.put(wallettransaction, picVar2);
                 cVar2.r.put(wallettransaction, runnable3);
                 break;
             case 20:
-                z65 z65Var = (z65) this.b;
+                y65 y65Var = (y65) this.b;
                 TL_wallet.walletStakingInfo walletstakinginfo = (TL_wallet.walletStakingInfo) this.c;
                 c cVar3 = (c) this.d;
                 if (((Boolean) obj).booleanValue()) {
-                    z65Var.h(walletstakinginfo);
+                    y65Var.h(walletstakinginfo);
                 } else {
-                    z65Var.m();
-                    z65Var.g(true);
+                    y65Var.m();
+                    y65Var.g(true);
                 }
                 cVar3.M();
                 break;
             case 21:
-                s85 s85Var = (s85) this.b;
+                r85 r85Var = (r85) this.b;
                 TL_wallet.tonConnectSession tonconnectsession = (TL_wallet.tonConnectSession) this.c;
                 a82 a82Var = (a82) this.d;
-                s85Var.getClass();
-                ol.d3(new cp1(s85Var, tonconnectsession, (String) obj, a82Var, (byte) 27));
+                r85Var.getClass();
+                ol.d3(new cp1(r85Var, tonconnectsession, (String) obj, a82Var, (byte) 27));
                 break;
             case 22:
-                s85 s85Var2 = (s85) this.b;
-                o85 o85Var = (o85) this.c;
+                r85 r85Var2 = (r85) this.b;
+                n85 n85Var = (n85) this.c;
                 y82 y82Var = (y82) this.d;
                 String str12 = (String) obj;
-                s85Var2.getClass();
-                o85Var.p = !o85Var.n && !s85Var2.i(o85Var) && s85Var2.A(o85Var) && str12 == null;
+                r85Var2.getClass();
+                n85Var.p = !n85Var.n && !r85Var2.i(n85Var) && r85Var2.A(n85Var) && str12 == null;
                 y82Var.a(null, str12);
                 break;
             case 23:
-                s85 s85Var3 = (s85) this.b;
-                o85 o85Var2 = (o85) this.c;
-                qic qicVar3 = (qic) this.d;
+                r85 r85Var3 = (r85) this.b;
+                n85 n85Var2 = (n85) this.c;
+                pic picVar3 = (pic) this.d;
                 String str13 = (String) obj;
-                o85Var2.m = false;
-                if (o85Var2.r == null && s85Var3.g == o85Var2) {
-                    s85Var3.g = null;
+                n85Var2.m = false;
+                if (n85Var2.r == null && r85Var3.g == n85Var2) {
+                    r85Var3.g = null;
                 }
-                qicVar3.a(str13);
+                picVar3.a(str13);
                 break;
             case 24:
                 LaunchActivity launchActivity = (LaunchActivity) this.b;
@@ -531,8 +531,8 @@ public final /* synthetic */ class st implements qic {
                 if (j11Var != null) {
                     j11Var.b();
                 }
-                if ((l4 != null ? zg7.s1(launchActivity.P).b2(l4.longValue()) : null) != null) {
-                    new h15(launchActivity, iArr[0], l4.longValue(), null, null).show();
+                if ((l4 != null ? yg7.s1(launchActivity.P).b2(l4.longValue()) : null) != null) {
+                    new g15(launchActivity, iArr[0], l4.longValue(), null, null).show();
                     break;
                 } else {
                     e Q = LaunchActivity.Q();
@@ -543,49 +543,49 @@ public final /* synthetic */ class st implements qic {
                 }
                 break;
             case 25:
-                j86 j86Var = (j86) this.b;
-                ke6 ke6Var = (ke6) this.c;
+                i86 i86Var = (i86) this.b;
+                je6 je6Var = (je6) this.c;
                 TL_stories.TL_premium_myBoosts tL_premium_myBoosts2 = (TL_stories.TL_premium_myBoosts) this.d;
                 TL_stories.TL_premium_boostsStatus tL_premium_boostsStatus2 = (TL_stories.TL_premium_boostsStatus) obj;
-                ke6Var.setLoading(false);
+                je6Var.setLoading(false);
                 if (tL_premium_boostsStatus2 != null) {
-                    j86Var.S1.boosts++;
-                    if (j86Var.Y1 == 32 && (N0 = zg7.s1(j86Var.a).N0(-j86Var.R1)) != null) {
+                    i86Var.S1.boosts++;
+                    if (i86Var.Y1 == 32 && (N0 = yg7.s1(i86Var.a).N0(-i86Var.R1)) != null) {
                         N0.boosts_applied++;
                     }
-                    j86Var.f1();
-                    j86Var.l1(tL_premium_boostsStatus2, j86Var.V1);
-                    xh1 xh1Var2 = j86Var.T1;
-                    xh1Var2.m = j86Var.S1.next_level_boosts <= 0;
+                    i86Var.f1();
+                    i86Var.l1(tL_premium_boostsStatus2, i86Var.V1);
+                    xh1 xh1Var2 = i86Var.T1;
+                    xh1Var2.m = i86Var.S1.next_level_boosts <= 0;
                     xh1Var2.l = true;
                     xh1Var2.a(tL_premium_myBoosts2);
-                    j86Var.h1();
+                    i86Var.h1();
                     break;
                 }
                 break;
             case 26:
-                ca6 ca6Var = (ca6) this.b;
+                ba6 ba6Var = (ba6) this.b;
                 TLRPC.User[] userArr = (TLRPC.User[]) this.c;
-                z95 z95Var = (z95) this.d;
+                y95 y95Var = (y95) this.d;
                 Long l5 = (Long) obj;
-                TLRPC.User X1 = l5 == null ? null : zg7.s1(ca6Var.b).X1(l5);
+                TLRPC.User X1 = l5 == null ? null : yg7.s1(ba6Var.b).X1(l5);
                 userArr[0] = X1;
                 if (X1 == null) {
-                    ca6Var.c();
-                    utb.x(null, 2131747852, ca6.d(), null);
+                    ba6Var.c();
+                    ttb.x(null, 2131747852, ba6.d(), null);
                     break;
                 } else {
-                    z95Var.run();
+                    y95Var.run();
                     break;
                 }
             case 27:
                 boolean[] zArr3 = (boolean[]) this.b;
                 ArrayList[] arrayListArr = (ArrayList[]) this.c;
-                bv6 bv6Var = (bv6) this.d;
+                av6 av6Var = (av6) this.d;
                 ArrayList arrayList7 = (ArrayList) obj;
                 if (!zArr3[0]) {
                     arrayListArr[0] = arrayList7;
-                    bv6Var.run();
+                    av6Var.run();
                     zArr3[0] = true;
                     break;
                 }
@@ -620,7 +620,7 @@ public final /* synthetic */ class st implements qic {
                         i9++;
                     }
                     if (document != null) {
-                        af0Var.q(dr5.b(document), str16, mr3.f(document, xtb.m6, 0.2f, null), document);
+                        af0Var.q(cr5.b(document), str16, mr3.f(document, wtb.m6, 0.2f, null), document);
                         af0Var.invalidate();
                         break;
                     }
@@ -629,13 +629,13 @@ public final /* synthetic */ class st implements qic {
             default:
                 boolean[] zArr4 = (boolean[]) this.b;
                 TL_bots.BotInfo[] botInfoArr = (TL_bots.BotInfo[]) this.c;
-                ed7 ed7Var = (ed7) this.d;
+                dd7 dd7Var = (dd7) this.d;
                 TLRPC.UserFull userFull = (TLRPC.UserFull) obj;
                 if (!zArr4[0]) {
                     if (userFull != null) {
                         botInfoArr[0] = userFull.bot_info;
                     }
-                    ol.d3(ed7Var);
+                    ol.d3(dd7Var);
                     break;
                 }
                 break;

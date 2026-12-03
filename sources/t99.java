@@ -1,53 +1,19 @@
 // default package
 
-import android.app.Activity;
-import android.view.View;
-import org.telegram.tgnet.TLRPC;
-import org.telegram.tgnet.tl.TL_stars;
-import org.telegram.ui.ActionBar.e;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class t99 extends y6a {
-    public final /* synthetic */ v99 f2;
-    public final /* synthetic */ o6a[] g2;
-    public final /* synthetic */ w99 h2;
+public final class t99 extends n6a {
+    public final /* synthetic */ v99 e;
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    public t99(w99 w99Var, w99 w99Var2, Activity activity, Integer num, v99 v99Var, o6a[] o6aVarArr) {
-        super(w99Var2, activity, false, num, 2, null);
-        this.h2 = w99Var;
-        this.f2 = v99Var;
-        this.g2 = o6aVarArr;
+    public t99(v99 v99Var, s99 s99Var) {
+        super(s99Var);
+        this.e = v99Var;
     }
 
-    @Override // y6a
-    public final void o(View view, Long l, TLRPC.Document document, TL_stars.TL_starGiftUnique tL_starGiftUnique, Integer num) {
-        int i;
-        if (l != null) {
-            w99 w99Var = this.h2;
-            i = ((e) w99Var).currentAccount;
-            hw6.d0(i).d2("animated_" + l);
-            this.f2.a(true);
-            o6a o6aVar = this.g2[0];
-            if (o6aVar != null) {
-                w99Var.n = null;
-                o6aVar.dismiss();
-            }
-        }
-    }
-
-    @Override // y6a
-    public final void q(h6a h6aVar, fa9 fa9Var) {
-        int i;
-        w99 w99Var = this.h2;
-        i = ((e) w99Var).currentAccount;
-        hw6.d0(i).d2(fa9Var.f);
-        this.f2.a(true);
-        o6a o6aVar = this.g2[0];
-        if (o6aVar != null) {
-            w99Var.n = null;
-            o6aVar.dismiss();
-        }
+    @Override // n6a, android.widget.PopupWindow
+    public final void dismiss() {
+        super.dismiss();
+        this.e.n = null;
     }
 }

@@ -4,21 +4,21 @@ import android.text.TextUtils;
 import android.view.View;
 import java.util.ArrayList;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class vk3 implements oj, it4 {
+public final class vk3 implements oj, ht4 {
     public final /* synthetic */ rl3 a;
 
     public /* synthetic */ vk3(rl3 rl3Var) {
         this.a = rl3Var;
     }
 
-    public final void a(kk4 kk4Var) {
+    public final void a(jk4 jk4Var) {
         rl3 rl3Var = this.a;
         if (rl3Var.s3) {
             yk3 yk3Var = rl3Var.D0;
             if (yk3Var != null) {
-                yk3Var.D0.remove(kk4Var);
+                yk3Var.D0.remove(jk4Var);
                 yk3 yk3Var2 = rl3Var.D0;
                 String obj = rl3Var.k0.getSearchField().getText().toString();
                 View currentView = yk3Var2.getCurrentView();
@@ -43,7 +43,7 @@ public final class vk3 implements oj, it4 {
         }
         ArrayList arrayList2 = new ArrayList();
         for (int i3 = 0; i3 < arrayList.size(); i3++) {
-            arrayList2.add(oj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
+            arrayList2.add(nj7.a(((Long) rl3Var.K2.get(i3)).longValue(), 0L));
         }
         rl3Var.E2.r(rl3Var, arrayList2, rl3Var.D1.getFieldText(), false, z, i, i2, null);
     }

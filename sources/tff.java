@@ -1,67 +1,199 @@
 // default package
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
-public abstract class tff {
-    public xmf a(dnf dnfVar) {
-        xmf xmfVar;
-        xmf xmfVar2 = xmf.d;
-        synchronized (dnfVar) {
-            xmfVar = dnfVar.b;
-            if (xmfVar != xmfVar2) {
-                dnfVar.b = xmfVar2;
+public final class tff extends cqf {
+    private static final tff zzb;
+    private int zzd;
+    private phf zze;
+    private long zzf;
+    private int zzg;
+    private kqf zzh;
+    private kqf zzi;
+    private kqf zzj;
+    private kqf zzk;
+
+    static {
+        tff tffVar = new tff();
+        zzb = tffVar;
+        cqf.e(tff.class, tffVar);
+    }
+
+    public tff() {
+        yrf yrfVar = yrf.d;
+        this.zzh = yrfVar;
+        this.zzi = yrfVar;
+        this.zzj = yrfVar;
+        this.zzk = yrfVar;
+    }
+
+    public static rff l() {
+        return (rff) zzb.j();
+    }
+
+    public static /* synthetic */ void m(tff tffVar, phf phfVar) {
+        tffVar.zze = phfVar;
+        tffVar.zzd |= 1;
+    }
+
+    public static /* synthetic */ void n(tff tffVar, long j) {
+        tffVar.zzd |= 2;
+        tffVar.zzf = j;
+    }
+
+    public static void o(tff tffVar, ArrayList arrayList) {
+        kqf kqfVar = tffVar.zzh;
+        if (!((sof) kqfVar).a) {
+            kqfVar = cqf.b(kqfVar);
+            tffVar.zzh = kqfVar;
+        }
+        Charset charset = lqf.a;
+        if (kqfVar instanceof ArrayList) {
+            ((ArrayList) kqfVar).ensureCapacity(arrayList.size() + kqfVar.size());
+        }
+        int size = kqfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ig4.n(kqfVar.size() - size, "Element at index ", " is null.");
+                int size3 = kqfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        g7d.j(n);
+                        return;
+                    }
+                    kqfVar.remove(size3);
+                }
+            } else {
+                kqfVar.add(obj);
             }
         }
-        return xmfVar;
     }
 
-    public bnf b(dnf dnfVar) {
-        bnf bnfVar;
-        bnf bnfVar2 = bnf.c;
-        synchronized (dnfVar) {
-            bnfVar = dnfVar.c;
-            if (bnfVar != bnfVar2) {
-                dnfVar.c = bnfVar2;
+    public static void p(tff tffVar, ArrayList arrayList) {
+        kqf kqfVar = tffVar.zzi;
+        if (!((sof) kqfVar).a) {
+            kqfVar = cqf.b(kqfVar);
+            tffVar.zzi = kqfVar;
+        }
+        Charset charset = lqf.a;
+        if (kqfVar instanceof ArrayList) {
+            ((ArrayList) kqfVar).ensureCapacity(arrayList.size() + kqfVar.size());
+        }
+        int size = kqfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ig4.n(kqfVar.size() - size, "Element at index ", " is null.");
+                int size3 = kqfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        g7d.j(n);
+                        return;
+                    }
+                    kqfVar.remove(size3);
+                }
+            } else {
+                kqfVar.add(obj);
             }
         }
-        return bnfVar;
     }
 
-    public void c(bnf bnfVar, bnf bnfVar2) {
-        bnfVar.b = bnfVar2;
-    }
-
-    public void d(bnf bnfVar, Thread thread) {
-        bnfVar.a = thread;
-    }
-
-    public boolean e(dnf dnfVar, xmf xmfVar, xmf xmfVar2) {
-        synchronized (dnfVar) {
-            if (dnfVar.b != xmfVar) {
-                return false;
+    public static void q(tff tffVar, ArrayList arrayList) {
+        kqf kqfVar = tffVar.zzj;
+        if (!((sof) kqfVar).a) {
+            kqfVar = cqf.b(kqfVar);
+            tffVar.zzj = kqfVar;
+        }
+        Charset charset = lqf.a;
+        if (kqfVar instanceof ArrayList) {
+            ((ArrayList) kqfVar).ensureCapacity(arrayList.size() + kqfVar.size());
+        }
+        int size = kqfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ig4.n(kqfVar.size() - size, "Element at index ", " is null.");
+                int size3 = kqfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        g7d.j(n);
+                        return;
+                    }
+                    kqfVar.remove(size3);
+                }
+            } else {
+                kqfVar.add(obj);
             }
-            dnfVar.b = xmfVar2;
-            return true;
         }
     }
 
-    public boolean f(dnf dnfVar, Object obj, Object obj2) {
-        synchronized (dnfVar) {
-            if (dnfVar.a != obj) {
-                return false;
+    public static void r(tff tffVar, ArrayList arrayList) {
+        kqf kqfVar = tffVar.zzk;
+        if (!((sof) kqfVar).a) {
+            kqfVar = cqf.b(kqfVar);
+            tffVar.zzk = kqfVar;
+        }
+        Charset charset = lqf.a;
+        if (kqfVar instanceof ArrayList) {
+            ((ArrayList) kqfVar).ensureCapacity(arrayList.size() + kqfVar.size());
+        }
+        int size = kqfVar.size();
+        int size2 = arrayList.size();
+        int i = 0;
+        while (i < size2) {
+            Object obj = arrayList.get(i);
+            i++;
+            if (obj == null) {
+                String n = ig4.n(kqfVar.size() - size, "Element at index ", " is null.");
+                int size3 = kqfVar.size();
+                while (true) {
+                    size3--;
+                    if (size3 < size) {
+                        g7d.j(n);
+                        return;
+                    }
+                    kqfVar.remove(size3);
+                }
+            } else {
+                kqfVar.add(obj);
             }
-            dnfVar.a = obj2;
-            return true;
         }
     }
 
-    public boolean g(dnf dnfVar, bnf bnfVar, bnf bnfVar2) {
-        synchronized (dnfVar) {
-            if (dnfVar.c != bnfVar) {
-                return false;
-            }
-            dnfVar.c = bnfVar2;
-            return true;
+    @Override // cqf
+    public final Object h(int i, cqf cqfVar) {
+        int i2 = i - 1;
+        if (i2 == 0) {
+            return (byte) 1;
         }
+        if (i2 == 2) {
+            return new zrf(zzb, "\u0001\u0007\u0000\u0001\u0001\u0007\u0007\u0000\u0004\u0000\u0001ဉ\u0000\u0002စ\u0001\u0003᠌\u0002\u0004\u001b\u0005\u001b\u0006\u001b\u0007\u001b", new Object[]{"zzd", "zze", "zzf", "zzg", qdf.y, "zzh", pff.class, "zzi", lff.class, "zzj", cgf.class, "zzk", xff.class});
+        }
+        if (i2 == 3) {
+            return new tff();
+        }
+        if (i2 == 4) {
+            return new rff(zzb);
+        }
+        if (i2 != 5) {
+            return null;
+        }
+        return zzb;
     }
 }

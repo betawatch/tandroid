@@ -1,137 +1,68 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PointF;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.view.animation.LinearInterpolator;
+import java.util.Iterator;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public class x86 extends ld9 {
-    public final LinearInterpolator i;
-    public final DecelerateInterpolator j;
-    public final float k;
-    public int l;
-    public int m;
-    public final byte n;
-    public final float o;
-    public int p;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class x86 implements Iterator {
+    public final CharSequence a;
+    public byte b;
+    public int c;
+    public int d;
+    public int e;
 
-    /* JADX WARN: Multi-variable type inference failed */
-    public x86(Context context, int i) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = 1.0f;
-        this.k = 25.0f / context.getResources().getDisplayMetrics().densityDpi;
-        this.n = i;
+    public x86(CharSequence charSequence) {
+        this.a = charSequence;
     }
 
-    @Override // ld9
-    public final PointF a(int i) {
-        ad9 ad9Var = this.c;
-        if (ad9Var instanceof v86) {
-            return ((v86) ad9Var).D0(i);
-        }
-        return null;
-    }
-
-    @Override // ld9
-    public final void d(int i, int i2, kd9 kd9Var) {
-        if (this.b.y.r() == 0) {
-            h();
-            return;
-        }
-        int i3 = this.l;
-        int i4 = i3 - i;
-        if (i3 * i4 <= 0) {
-            i4 = 0;
-        }
-        this.l = i4;
-        int i5 = this.m;
-        int i6 = i5 - i2;
-        int i7 = i5 * i6 > 0 ? i6 : 0;
-        this.m = i7;
-        if (i4 == 0 && i7 == 0) {
-            PointF a = a(this.a);
-            if (a == null || (a.x == 0.0f && a.y == 0.0f)) {
-                kd9Var.d = this.a;
-                h();
-            } else {
-                ld9.b(a);
-                this.l = (int) (a.x * 10000.0f);
-                this.m = (int) (a.y * 10000.0f);
-                kd9Var.b((int) (this.l * 1.2f), (int) (this.m * 1.2f), (int) (((int) Math.ceil(10000.0f * this.k)) * 1.2f), this.i);
-            }
-        }
-    }
-
-    @Override // ld9
-    public final void f() {
-        this.m = 0;
-        this.l = 0;
-    }
-
-    /* JADX WARN: Code restructure failed: missing block: B:11:0x0058, code lost:
-    
-        if (r0 >= 0) goto L18;
-     */
-    /* JADX WARN: Removed duplicated region for block: B:14:0x0077  */
-    /* JADX WARN: Removed duplicated region for block: B:17:0x0088  */
-    @Override // ld9
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-    */
-    public final void g(View view, kd9 kd9Var) {
+    @Override // java.util.Iterator
+    public final boolean hasNext() {
         int i;
-        int ceil;
-        ad9 ad9Var = this.c;
-        if (ad9Var != null && ad9Var.e()) {
-            bd9 bd9Var = (bd9) view.getLayoutParams();
-            int y = ad9.y(view) - ((ViewGroup.MarginLayoutParams) bd9Var).topMargin;
-            int v = ad9.v(view) + ((ViewGroup.MarginLayoutParams) bd9Var).bottomMargin;
-            int B = (ad9Var.n - ad9Var.B()) - ad9Var.E();
-            int i2 = v - y;
-            byte b = this.n;
-            int E = b == 2 ? ad9Var.E() + this.p : i2 > B ? 0 : b == 0 ? (B - i2) / 2 : (ad9Var.E() + this.p) - ol.M(88.0f);
-            int i3 = i2 + E;
-            i = E - y;
-            if (i <= 0) {
-                i = i3 - v;
-            }
-            ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-            if (ceil <= 0) {
-                kd9Var.b(0, -i, Math.max((int) (this.o * 400.0f), ceil), this.j);
-                return;
-            } else {
-                i();
-                return;
+        int i2;
+        byte b = this.b;
+        if (b != 0) {
+            return b == 1;
+        }
+        if (this.e < 0) {
+            this.b = (byte) 2;
+            return false;
+        }
+        CharSequence charSequence = this.a;
+        int length = charSequence.length();
+        int length2 = charSequence.length();
+        for (int i3 = this.c; i3 < length2; i3++) {
+            char charAt = charSequence.charAt(i3);
+            if (charAt == '\n' || charAt == '\r') {
+                i = (charAt == '\r' && (i2 = i3 + 1) < charSequence.length() && charSequence.charAt(i2) == '\n') ? 2 : 1;
+                length = i3;
+                this.b = (byte) 1;
+                this.e = i;
+                this.d = length;
+                return true;
             }
         }
-        i = 0;
-        ceil = (int) Math.ceil(((int) Math.ceil(Math.abs(i) * this.k)) / 0.3356d);
-        if (ceil <= 0) {
+        i = -1;
+        this.b = (byte) 1;
+        this.e = i;
+        this.d = length;
+        return true;
+    }
+
+    @Override // java.util.Iterator
+    public final Object next() {
+        if (!hasNext()) {
+            u95.m();
+            return null;
         }
+        this.b = (byte) 0;
+        int i = this.d;
+        int i2 = this.c;
+        this.c = this.e + i;
+        return this.a.subSequence(i2, i).toString();
     }
 
-    @Override // ld9
-    public void e() {
-    }
-
-    public void i() {
-    }
-
-    /* JADX WARN: Multi-variable type inference failed */
-    public x86(Context context, int i, float f) {
-        this.i = new LinearInterpolator();
-        this.j = new DecelerateInterpolator(1.5f);
-        this.l = 0;
-        this.m = 0;
-        this.o = f;
-        this.k = (25.0f / context.getResources().getDisplayMetrics().densityDpi) * f;
-        this.n = i;
+    @Override // java.util.Iterator
+    public final void remove() {
+        throw new UnsupportedOperationException("Operation is not supported for read-only collection");
     }
 }

@@ -31,7 +31,7 @@ import org.telegram.ui.Dictation.DictationLid;
 import org.telegram.ui.LaunchActivity;
 import org.telegram.ui.Wallet.c;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final /* synthetic */ class en3 implements Runnable {
     public final /* synthetic */ byte a;
@@ -63,8 +63,8 @@ public final /* synthetic */ class en3 implements Runnable {
         long nativeFileNew;
         String nativeFileNext;
         int i;
-        z4d z4dVar;
-        z4d z4dVar2;
+        y4d y4dVar;
+        y4d y4dVar2;
         SQLiteCursor sQLiteCursor;
         byte b = 5;
         long j = 0;
@@ -134,7 +134,7 @@ public final /* synthetic */ class en3 implements Runnable {
                                     try {
                                         DictationAsr.m(qo3Var.e, new JSONArray(nativeFileNext), null, 0);
                                     } catch (Exception e) {
-                                        ve4.d("Dictation: tinyasr: unreadable words (" + nativeFileNext.length() + " chars): " + e.getClass().getSimpleName());
+                                        ue4.d("Dictation: tinyasr: unreadable words (" + nativeFileNext.length() + " chars): " + e.getClass().getSimpleName());
                                     }
                                     qo3Var.b(null);
                                 } catch (Throwable th) {
@@ -152,7 +152,7 @@ public final /* synthetic */ class en3 implements Runnable {
                                     throw th;
                                 }
                             }
-                            ve4.b("Dictation: tinyasr: file pass in " + qo3Var.c + ", " + (length / 16) + " ms of audio in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
+                            ue4.b("Dictation: tinyasr: file pass in " + qo3Var.c + ", " + (length / 16) + " ms of audio in " + (SystemClock.elapsedRealtime() - elapsedRealtime) + " ms");
                             if (nativeFileNew != j2) {
                                 DictationAsr.nativeFileFree(nativeFileNew);
                             }
@@ -170,12 +170,12 @@ public final /* synthetic */ class en3 implements Runnable {
                 String str = a.split(",")[0];
                 nativeSessionNew = DictationAsr.nativeSessionNew(h, a, str, DictationAsr.B() ? 4 : 2, !DictationAsr.B());
                 StringBuilder sb2 = new StringBuilder("Dictation: tinyasr: session ");
-                ny6.u(sb2, qo3Var.b.a, " in ", a, " (from ");
+                my6.u(sb2, qo3Var.b.a, " in ", a, " (from ");
                 sb2.append(str);
                 sb2.append("), audio from ");
                 sb2.append(i3);
                 sb2.append(" ms");
-                ve4.b(sb2.toString());
+                ue4.b(sb2.toString());
                 long elapsedRealtime2 = SystemClock.elapsedRealtime();
                 int i6 = i2;
                 long j3 = 0;
@@ -204,7 +204,7 @@ public final /* synthetic */ class en3 implements Runnable {
                                         sb.append(" ms busy, ");
                                         sb.append(SystemClock.elapsedRealtime() - elapsedRealtime2);
                                         sb.append(" ms in all");
-                                        ve4.b(sb.toString());
+                                        ue4.b(sb.toString());
                                     }
                                     DictationAsr.nativeSessionFree(nativeSessionNew);
                                     DictationAsr.Z(qo3Var.b);
@@ -214,7 +214,7 @@ public final /* synthetic */ class en3 implements Runnable {
                                     th = th2;
                                     i6 = min;
                                     if (qo3Var.n) {
-                                        ve4.b("Dictation: tinyasr: cancelled, " + ((i6 - i2) / 32) + " ms of audio, " + j3 + " ms busy, " + (SystemClock.elapsedRealtime() - elapsedRealtime2) + " ms in all");
+                                        ue4.b("Dictation: tinyasr: cancelled, " + ((i6 - i2) / 32) + " ms of audio, " + j3 + " ms busy, " + (SystemClock.elapsedRealtime() - elapsedRealtime2) + " ms in all");
                                     }
                                     DictationAsr.nativeSessionFree(nativeSessionNew);
                                     DictationAsr.Z(qo3Var.b);
@@ -223,7 +223,7 @@ public final /* synthetic */ class en3 implements Runnable {
                             } else if (z2) {
                                 nativeSessionFinish = DictationAsr.nativeSessionFinish(nativeSessionNew);
                                 qo3Var.a(nativeSessionFinish);
-                                ve4.b("Dictation: tinyasr: finished, " + ((i6 - i2) / 32) + " ms of audio, " + j3 + " ms busy, " + (SystemClock.elapsedRealtime() - elapsedRealtime2) + " ms in all");
+                                ue4.b("Dictation: tinyasr: finished, " + ((i6 - i2) / 32) + " ms of audio, " + j3 + " ms busy, " + (SystemClock.elapsedRealtime() - elapsedRealtime2) + " ms in all");
                             } else {
                                 Thread.sleep(40L);
                             }
@@ -241,17 +241,17 @@ public final /* synthetic */ class en3 implements Runnable {
                     sb.append(" ms busy, ");
                     sb.append(SystemClock.elapsedRealtime() - elapsedRealtime2);
                     sb.append(" ms in all");
-                    ve4.b(sb.toString());
+                    ue4.b(sb.toString());
                 }
                 DictationAsr.nativeSessionFree(nativeSessionNew);
                 DictationAsr.Z(qo3Var.b);
                 qo3Var.b(qo3Var.q);
                 return;
             case 2:
-                qic qicVar = (qic) this.c;
+                pic picVar = (pic) this.c;
                 int i7 = this.b;
                 ExecutorService executorService = DictationLid.a;
-                qicVar.a(Integer.valueOf(i7));
+                picVar.a(Integer.valueOf(i7));
                 return;
             case 3:
                 lp3 lp3Var = (lp3) this.c;
@@ -311,34 +311,34 @@ public final /* synthetic */ class en3 implements Runnable {
                 return;
             case 8:
                 jf jfVar = (jf) this.c;
-                ((bd4) jfVar.c).a(jfVar.b, this.b, (ArrayList) jfVar.d);
+                ((ad4) jfVar.c).a(jfVar.b, this.b, (ArrayList) jfVar.d);
                 return;
             case 9:
                 FilesMigrationService filesMigrationService = (FilesMigrationService) this.c;
                 int i11 = this.b;
                 boolean z3 = FilesMigrationService.c;
                 wt2.q();
-                ((NotificationManager) filesMigrationService.getSystemService("notification")).notify(es7.X4, nk.a(filesMigrationService, fu7.k0).setContentTitle(pf6.M0(2131748173, null)).setContentText(i11 + "/" + filesMigrationService.a).setSmallIcon(R.drawable.notification).setAutoCancel(false).setProgress(filesMigrationService.a, i11, false).build());
+                ((NotificationManager) filesMigrationService.getSystemService("notification")).notify(ds7.X4, nk.a(filesMigrationService, eu7.k0).setContentTitle(of6.M0(2131748173, null)).setContentText(i11 + "/" + filesMigrationService.a).setSmallIcon(R.drawable.notification).setAutoCancel(false).setProgress(filesMigrationService.a, i11, false).build());
                 return;
             case 10:
                 ((m34) this.c).A0(this.b, 0, null);
                 return;
             case 11:
-                ((xz4) this.c).A0(this.b, true);
+                ((wz4) this.c).A0(this.b, true);
                 return;
             case 12:
                 int i12 = this.b;
-                x96 x96Var = (x96) this.c;
+                w96 w96Var = (w96) this.c;
                 c D = c.D(i12);
-                es7 f = es7.f(i12);
-                d65 d65Var = new d65(f, x96Var, D);
-                f.a(d65Var, es7.c4);
-                ol.e3(d65Var, 10000L);
+                ds7 f = ds7.f(i12);
+                c65 c65Var = new c65(f, w96Var, D);
+                f.a(c65Var, ds7.c4);
+                ol.e3(c65Var, 10000L);
                 if (D.e == null && D.C < 0) {
                     D.l0();
                 }
                 D.j0();
-                d65Var.a();
+                c65Var.a();
                 return;
             case 13:
                 c cVar = (c) this.c;
@@ -351,19 +351,19 @@ public final /* synthetic */ class en3 implements Runnable {
                 }
                 return;
             case 14:
-                es7.f(this.b).n((u85) this.c, es7.c4);
+                ds7.f(this.b).n((t85) this.c, ds7.c4);
                 return;
             case 15:
-                fc5 fc5Var = (fc5) this.c;
+                ec5 ec5Var = (ec5) this.c;
                 int i14 = this.b;
-                ed5 ed5Var = fc5Var.b;
+                dd5 dd5Var = ec5Var.b;
                 VoIPService sharedInstance = VoIPService.getSharedInstance();
                 if (sharedInstance != null) {
                     sharedInstance.setAudioOutput(i14);
-                    ed5Var.j5 = Integer.valueOf(i14);
+                    dd5Var.j5 = Integer.valueOf(i14);
                 }
-                b41 b41Var = new b41(ed5Var.E, new v73());
-                Resources resources = ed5Var.getContext().getResources();
+                b41 b41Var = new b41(dd5Var.E, new v73());
+                Resources resources = dd5Var.getContext().getResources();
                 if (i14 == 2) {
                     i = R.drawable.msg_voice_bluetooth;
                 } else if (i14 == 0) {
@@ -372,19 +372,19 @@ public final /* synthetic */ class en3 implements Runnable {
                     VoIPService sharedInstance2 = VoIPService.getSharedInstance();
                     i = (sharedInstance2 == null || !sharedInstance2.isHeadsetPlugged()) ? R.drawable.msg_voice_phone : R.drawable.msg_voice_headphones;
                 }
-                b41Var.M(resources.getDrawable(i).mutate(), ed5.S0(i14)).k(ed5Var.a1());
+                b41Var.M(resources.getDrawable(i).mutate(), dd5.S0(i14)).k(dd5Var.a1());
                 return;
             case 16:
-                mg5 mg5Var = (mg5) this.c;
+                lg5 lg5Var = (lg5) this.c;
                 int i15 = this.b;
                 AnimatorSet animatorSet = new AnimatorSet();
-                int childCount = mg5Var.n.getChildCount();
+                int childCount = lg5Var.n.getChildCount();
                 for (int i16 = 0; i16 < childCount; i16++) {
-                    View childAt = mg5Var.n.getChildAt(i16);
-                    mg5Var.n.getClass();
+                    View childAt = lg5Var.n.getChildAt(i16);
+                    lg5Var.n.getClass();
                     if (RecyclerView.S(childAt) >= i15) {
                         childAt.setAlpha(0.0f);
-                        int min2 = (int) ((Math.min(mg5Var.n.getMeasuredHeight(), Math.max(0, childAt.getTop())) / mg5Var.n.getMeasuredHeight()) * 100.0f);
+                        int min2 = (int) ((Math.min(lg5Var.n.getMeasuredHeight(), Math.max(0, childAt.getTop())) / lg5Var.n.getMeasuredHeight()) * 100.0f);
                         ObjectAnimator ofFloat = ObjectAnimator.ofFloat(childAt, (Property<View, Float>) View.ALPHA, 0.0f, 1.0f);
                         ofFloat.setStartDelay(min2);
                         ofFloat.setDuration(200L);
@@ -394,21 +394,21 @@ public final /* synthetic */ class en3 implements Runnable {
                 animatorSet.start();
                 return;
             case 17:
-                sv5 sv5Var = (sv5) this.c;
+                rv5 rv5Var = (rv5) this.c;
                 int i17 = this.b;
-                int i18 = sv5.E;
-                sv5Var.a(R.drawable.intro_powerful_mask, 17, i17, true);
-                sv5Var.c();
-                sv5Var.b(sv5Var.w, 23, true);
-                sv5Var.d();
+                int i18 = rv5.E;
+                rv5Var.a(R.drawable.intro_powerful_mask, 17, i17, true);
+                rv5Var.c();
+                rv5Var.b(rv5Var.w, 23, true);
+                rv5Var.d();
                 Intro.a(i17);
                 return;
             case 18:
-                kh8 kh8Var = (kh8) this.c;
+                jh8 jh8Var = (jh8) this.c;
                 int i19 = this.b;
-                emb embVar = kh8Var.E1;
-                kh8Var.w0(embVar, null);
-                ac8.e(i19).j(embVar.c);
+                dmb dmbVar = jh8Var.E1;
+                jh8Var.w0(dmbVar, null);
+                zb8.e(i19).j(dmbVar.c);
                 return;
             case 19:
                 LaunchActivity launchActivity = (LaunchActivity) this.c;
@@ -417,7 +417,7 @@ public final /* synthetic */ class en3 implements Runnable {
                 ConnectionsManager.getInstance(launchActivity.P).cancelRequest(i20, true);
                 return;
             case 20:
-                ((fj6) this.c).a.f[this.b].E(1.0f);
+                ((ej6) this.c).a.f[this.b].E(1.0f);
                 return;
             case 21:
                 MediaController mediaController = (MediaController) this.c;
@@ -456,13 +456,13 @@ public final /* synthetic */ class en3 implements Runnable {
                     pdVar.n(i22);
                     return;
                 } catch (Exception e2) {
-                    ve4.g(e2, true);
+                    ue4.g(e2, true);
                     return;
                 }
             case 23:
-                yr6 yr6Var = (yr6) this.c;
+                xr6 xr6Var = (xr6) this.c;
                 int i23 = this.b;
-                MediaController mediaController2 = yr6Var.a;
+                MediaController mediaController2 = xr6Var.a;
                 if (i23 == 1) {
                     if (mediaController2.G(mediaController2.v0) && !mediaController2.F()) {
                         mediaController2.T(mediaController2.v0, true);
@@ -470,10 +470,10 @@ public final /* synthetic */ class en3 implements Runnable {
                         mediaController2.E0(2, 0, false, false);
                     }
                     lx3 lx3Var = lx3.N1;
-                    if (lx3Var != null && (z4dVar2 = lx3Var.i1) != null && z4dVar2.x) {
-                        z4dVar2.a.f0();
-                        z4dVar2.n();
-                        z4dVar2.g0.d(true, true);
+                    if (lx3Var != null && (y4dVar2 = lx3Var.i1) != null && y4dVar2.x) {
+                        y4dVar2.a.f0();
+                        y4dVar2.n();
+                        y4dVar2.g0.d(true, true);
                     }
                     mediaController2.X = true;
                     return;
@@ -484,21 +484,21 @@ public final /* synthetic */ class en3 implements Runnable {
                 }
                 if (i23 == 2) {
                     lx3 lx3Var2 = lx3.N1;
-                    if (lx3Var2 != null && (z4dVar = lx3Var2.i1) != null && z4dVar.x) {
-                        z4dVar.a.f0();
-                        z4dVar.n();
-                        z4dVar.g0.d(true, true);
+                    if (lx3Var2 != null && (y4dVar = lx3Var2.i1) != null && y4dVar.x) {
+                        y4dVar.a.f0();
+                        y4dVar.n();
+                        y4dVar.g0.d(true, true);
                     }
                     mediaController2.X = true;
                     return;
                 }
                 return;
             case 24:
-                hw6 hw6Var = (hw6) this.c;
+                gw6 gw6Var = (gw6) this.c;
                 int i24 = this.b;
-                hw6Var.W[i24] = false;
-                hw6Var.X[i24] = true;
-                Runnable[] runnableArr = hw6Var.V;
+                gw6Var.W[i24] = false;
+                gw6Var.X[i24] = true;
+                Runnable[] runnableArr = gw6Var.V;
                 Runnable runnable = runnableArr[i24];
                 if (runnable != null) {
                     runnable.run();
@@ -507,13 +507,13 @@ public final /* synthetic */ class en3 implements Runnable {
                 }
                 return;
             case 25:
-                ((y67) this.c).b.b.I(this.b);
+                ((x67) this.c).b.b.I(this.b);
                 return;
             case 26:
                 int i25 = this.b;
                 TLRPC.TL_help_appConfig tL_help_appConfig = (TLRPC.TL_help_appConfig) this.c;
                 try {
-                    SQLiteDatabase sQLiteDatabase = pj7.a0(i25).b;
+                    SQLiteDatabase sQLiteDatabase = oj7.a0(i25).b;
                     if (sQLiteDatabase != null) {
                         sQLiteDatabase.executeFast("DELETE FROM app_config").stepThis().dispose();
                         if (tL_help_appConfig != null) {
@@ -531,14 +531,14 @@ public final /* synthetic */ class en3 implements Runnable {
                     }
                     return;
                 } catch (Exception e3) {
-                    ve4.g(e3, true);
+                    ue4.g(e3, true);
                     return;
                 }
             case 27:
                 int i26 = this.b;
                 TLRPC.messages_AvailableEffects messages_availableeffects = (TLRPC.messages_AvailableEffects) this.c;
                 try {
-                    SQLiteDatabase sQLiteDatabase2 = pj7.a0(i26).b;
+                    SQLiteDatabase sQLiteDatabase2 = oj7.a0(i26).b;
                     if (sQLiteDatabase2 != null) {
                         sQLiteDatabase2.executeFast("DELETE FROM effects").stepThis().dispose();
                         if (messages_availableeffects != null) {
@@ -556,30 +556,30 @@ public final /* synthetic */ class en3 implements Runnable {
                     }
                     return;
                 } catch (Exception e4) {
-                    ve4.g(e4, true);
+                    ue4.g(e4, true);
                     return;
                 }
             case 28:
                 ?? r1 = this.b;
-                jic jicVar = (jic) this.c;
+                iic iicVar = (iic) this.c;
                 try {
                     try {
-                        SQLiteDatabase sQLiteDatabase3 = pj7.a0(r1).b;
+                        SQLiteDatabase sQLiteDatabase3 = oj7.a0(r1).b;
                         if (sQLiteDatabase3 != null) {
                             sQLiteCursor = sQLiteDatabase3.queryFinalized("SELECT data FROM web_browser_settings", new Object[0]);
                             try {
-                                TL_account.WebBrowserSettings webBrowserSettings = sQLiteCursor.next() ? (TL_account.WebBrowserSettings) sQLiteCursor.tlObjectValue(0, new b37((byte) 22), true) : null;
+                                TL_account.WebBrowserSettings webBrowserSettings = sQLiteCursor.next() ? (TL_account.WebBrowserSettings) sQLiteCursor.tlObjectValue(0, new a37((byte) 22), true) : null;
                                 if (webBrowserSettings instanceof TL_account.TL_webBrowserSettings) {
                                     TL_account.TL_webBrowserSettings tL_webBrowserSettings = (TL_account.TL_webBrowserSettings) webBrowserSettings;
-                                    jicVar.a(Long.valueOf(tL_webBrowserSettings.hash), tL_webBrowserSettings);
+                                    iicVar.a(Long.valueOf(tL_webBrowserSettings.hash), tL_webBrowserSettings);
                                 } else {
-                                    jicVar.a(0L, null);
+                                    iicVar.a(0L, null);
                                 }
                                 sQLiteCursor2 = sQLiteCursor;
                             } catch (Exception e5) {
                                 e = e5;
-                                ve4.g(e, true);
-                                jicVar.a(0L, null);
+                                ue4.g(e, true);
+                                iicVar.a(0L, null);
                                 if (sQLiteCursor != null) {
                                     sQLiteCursor.dispose();
                                     return;
@@ -613,7 +613,7 @@ public final /* synthetic */ class en3 implements Runnable {
                 int i27 = this.b;
                 TL_account.TL_webBrowserSettings tL_webBrowserSettings2 = (TL_account.TL_webBrowserSettings) this.c;
                 try {
-                    SQLiteDatabase sQLiteDatabase4 = pj7.a0(i27).b;
+                    SQLiteDatabase sQLiteDatabase4 = oj7.a0(i27).b;
                     if (sQLiteDatabase4 != null) {
                         sQLiteDatabase4.executeFast("DELETE FROM web_browser_settings").stepThis().dispose();
                         if (tL_webBrowserSettings2 != null) {
@@ -628,7 +628,7 @@ public final /* synthetic */ class en3 implements Runnable {
                     }
                     return;
                 } catch (Exception e7) {
-                    ve4.g(e7, true);
+                    ue4.g(e7, true);
                     return;
                 }
         }

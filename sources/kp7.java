@@ -1,19 +1,18 @@
 // default package
 
-import android.telephony.TelephonyCallback;
-import android.telephony.TelephonyDisplayInfo;
+import java.lang.ref.WeakReference;
+import java.util.concurrent.Executor;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
-/* loaded from: classes2.dex */
-public final class kp7 extends TelephonyCallback implements TelephonyCallback.DisplayInfoListener {
-    public final vx2 a;
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
+/* loaded from: classes.dex */
+public final class kp7 {
+    public final WeakReference a;
+    public final Executor b;
+    public final /* synthetic */ vx2 c;
 
-    public kp7(vx2 vx2Var) {
-        this.a = vx2Var;
-    }
-
-    public final void onDisplayInfoChanged(TelephonyDisplayInfo telephonyDisplayInfo) {
-        int overrideNetworkType = telephonyDisplayInfo.getOverrideNetworkType();
-        this.a.i(overrideNetworkType == 3 || overrideNetworkType == 4 || overrideNetworkType == 5 ? 10 : 5);
+    public kp7(vx2 vx2Var, jc3 jc3Var, Executor executor) {
+        this.c = vx2Var;
+        this.a = new WeakReference(jc3Var);
+        this.b = executor;
     }
 }

@@ -6,22 +6,22 @@ import org.telegram.tgnet.tl.TL_keyboard;
 import org.telegram.ui.Components.ChatActivityEnterView;
 import org.telegram.ui.LaunchActivity;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public final class mz1 implements Runnable {
-    public final /* synthetic */ t87 a;
+    public final /* synthetic */ s87 a;
     public final /* synthetic */ long b;
     public final /* synthetic */ TL_keyboard.KeyboardButtonProto c;
-    public final /* synthetic */ t87 d;
+    public final /* synthetic */ s87 d;
     public final /* synthetic */ TLRPC.User e;
     public final /* synthetic */ ChatActivityEnterView f;
 
-    public mz1(ChatActivityEnterView chatActivityEnterView, t87 t87Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, t87 t87Var2, TLRPC.User user) {
+    public mz1(ChatActivityEnterView chatActivityEnterView, s87 s87Var, long j, TL_keyboard.KeyboardButtonProto keyboardButtonProto, s87 s87Var2, TLRPC.User user) {
         this.f = chatActivityEnterView;
-        this.a = t87Var;
+        this.a = s87Var;
         this.b = j;
         this.c = keyboardButtonProto;
-        this.d = t87Var2;
+        this.d = s87Var2;
         this.e = user;
     }
 
@@ -41,9 +41,9 @@ public final class mz1 implements Runnable {
             TL_keyboard.KeyboardButtonProto keyboardButtonProto = this.c;
             String text = keyboardButtonProto.getText();
             String url = keyboardButtonProto.getUrl();
-            boolean c = anb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
-            t87 t87Var = this.d;
-            x5d b = x5d.b(i, j, this.b, text, url, c ? 1 : 0, t87Var != null ? t87Var.k.id : 0, bw1Var == null ? 0L : bw1Var.j7(), null, false, null, null, 0, false, false);
+            boolean c = zmb.c(keyboardButtonProto, TL_keyboard.TL_buttonTypeSimpleWebView.class);
+            s87 s87Var = this.d;
+            w5d b = w5d.b(i, j, this.b, text, url, c ? 1 : 0, s87Var != null ? s87Var.k.id : 0, bw1Var == null ? 0L : bw1Var.j7(), null, false, null, null, 0, false, false);
             LaunchActivity launchActivity = LaunchActivity.H1;
             if (launchActivity != null && launchActivity.O() != null && LaunchActivity.H1.O().l(b) != null) {
                 bq0 bq0Var = chatActivityEnterView.m0;
@@ -54,10 +54,10 @@ public final class mz1 implements Runnable {
                 return;
             }
             TLRPC.User user = this.e;
-            String E1 = user == null ? null : zg7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
+            String E1 = user == null ? null : yg7.s1(chatActivityEnterView.R).E1(user.restriction_reason);
             if (!TextUtils.isEmpty(E1)) {
-                zg7.s1(chatActivityEnterView.R);
-                zg7.e5(E1, bw1Var);
+                yg7.s1(chatActivityEnterView.R);
+                yg7.e5(E1, bw1Var);
             } else {
                 ux0 ux0Var = new ux0(chatActivityEnterView.getContext(), chatActivityEnterView.K4);
                 ux0Var.m0 = chatActivityEnterView.D3;

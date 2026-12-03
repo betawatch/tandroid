@@ -9,7 +9,7 @@ import java.util.zip.GZIPOutputStream;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final /* synthetic */ class fd3 implements Callable {
     public final /* synthetic */ byte a;
@@ -24,9 +24,9 @@ public final /* synthetic */ class fd3 implements Callable {
         String byteArrayOutputStream;
         gd3 gd3Var = this.b;
         synchronized (gd3Var) {
-            oj5 oj5Var = (oj5) gd3Var.a.get();
-            ArrayList b = oj5Var.b();
-            oj5Var.a();
+            nj5 nj5Var = (nj5) gd3Var.a.get();
+            ArrayList b = nj5Var.b();
+            nj5Var.a();
             JSONArray jSONArray = new JSONArray();
             for (int i = 0; i < b.size(); i++) {
                 ta0 ta0Var = (ta0) b.get(i);
@@ -63,7 +63,7 @@ public final /* synthetic */ class fd3 implements Callable {
             default:
                 gd3 gd3Var = this.b;
                 synchronized (gd3Var) {
-                    ((oj5) gd3Var.a.get()).i(System.currentTimeMillis(), ((mf3) gd3Var.c.get()).a());
+                    ((nj5) gd3Var.a.get()).i(System.currentTimeMillis(), ((mf3) gd3Var.c.get()).a());
                 }
                 return null;
         }

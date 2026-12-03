@@ -10,9 +10,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import org.telegram.tgnet.ConnectionsManager;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class t82 extends k22 implements ptb, as7, ta4 {
+public final class t82 extends k22 implements otb, zr7, sa4 {
     public final cn0 J;
     public final FrameLayout K;
     public final ru L;
@@ -24,14 +24,14 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
     public final o22 R;
     public final u22 S;
 
-    public t82(w22 w22Var, stb stbVar, Context context) {
-        super(w22Var, stbVar, context);
+    public t82(w22 w22Var, rtb rtbVar, Context context) {
+        super(w22Var, rtbVar, context);
         this.J = new cn0(0, this, j63.h, 380L, false);
         this.N = new HashSet();
         this.P = new r82(this, context);
         FrameLayout frameLayout = new FrameLayout(context);
         this.K = frameLayout;
-        o22 o22Var = new o22(this.d, stbVar, context);
+        o22 o22Var = new o22(this.d, rtbVar, context);
         this.R = o22Var;
         u22 u22Var = new u22(context, this.d, new re1((Object) o22Var, (byte) 20));
         this.S = u22Var;
@@ -40,22 +40,22 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
         b7 b7Var = new b7(this, b);
         l7 l7Var = o22Var.r;
         l7Var.addTextChangedListener(b7Var);
-        l7Var.setHint(pf6.M0(2131752629, null));
-        frameLayout.addView(u22Var, tye.g());
-        FrameLayout.LayoutParams d = tye.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
+        l7Var.setHint(of6.M0(2131752629, null));
+        frameLayout.addView(u22Var, sye.g());
+        FrameLayout.LayoutParams d = sye.d(-1, 48.0f, 51, 7.0f, 8.0f, 7.0f, 4.0f);
         ((ViewGroup.MarginLayoutParams) d).topMargin += this.d.T.c;
         frameLayout.addView(o22Var, d);
-        e54 e54Var = new e54(context, stbVar);
+        e54 e54Var = new e54(context, rtbVar);
         this.Q = e54Var;
         e54Var.c();
-        addView(e54Var, tye.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
-        ru ruVar = new ru(this, context, stbVar, (byte) 11);
+        addView(e54Var, sye.d(-1, -1.0f, 51, 0.0f, 52.0f, 0.0f, 0.0f));
+        ru ruVar = new ru(this, context, rtbVar, (byte) 11);
         this.L = ruVar;
         ruVar.y1();
         setBlur3Capture(ruVar);
         this.r = true;
         this.n = true;
-        es7.e().h(ruVar, es7.l4, new jg2(this, (byte) 19));
+        ds7.e().h(ruVar, ds7.l4, new jg2(this, (byte) 19));
         ruVar.setClipToPadding(false);
         getContext();
         y32 y32Var = new y32(this, ol.M(9.0f), ruVar, (byte) 4);
@@ -65,14 +65,14 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
         ruVar.setHorizontalScrollBarEnabled(false);
         ruVar.setVerticalScrollBarEnabled(false);
         ruVar.setClipToPadding(false);
-        addView(ruVar, tye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
+        addView(ruVar, sye.d(-1, -1.0f, 51, 0.0f, 0.0f, 0.0f, 0.0f));
         q82 q82Var = new q82(this, context);
         this.O = q82Var;
         ruVar.setAdapter(q82Var);
-        vub.l(ruVar, 21, xtb.A5, stbVar);
+        uub.l(ruVar, 21, wtb.A5, rtbVar);
         ruVar.setOnItemClickListener(new u(this, b));
         ruVar.setOnScrollListener(new y(this, (byte) 23));
-        FrameLayout.LayoutParams e = tye.e(-1, 60, 51);
+        FrameLayout.LayoutParams e = sye.e(-1, 60, 51);
         ((ViewGroup.MarginLayoutParams) e).height += this.d.T.c;
         addView(frameLayout, e);
         d0();
@@ -86,19 +86,19 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
         }
         int i = 0;
         View childAt = ruVar.getChildAt(0);
-        wb9 wb9Var = (wb9) ruVar.H(childAt);
-        if (wb9Var == null) {
+        vb9 vb9Var = (vb9) ruVar.H(childAt);
+        if (vb9Var == null) {
             return -1000;
         }
         int paddingTop = ruVar.getPaddingTop();
-        if (wb9Var.b() == 0 && childAt.getTop() >= 0) {
+        if (vb9Var.b() == 0 && childAt.getTop() >= 0) {
             i = childAt.getTop();
         }
         return paddingTop - i;
     }
 
-    @Override // ta4
-    public final void D(int i, float f, float f2, ua4 ua4Var) {
+    @Override // sa4
+    public final void D(int i, float f, float f2, ta4 ta4Var) {
         if (i == 0) {
             this.S.setFadeAlpha(f);
         }
@@ -128,19 +128,19 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
         this.L.C0(0);
     }
 
-    @Override // ptb
+    @Override // otb
     public final void addColorKeys(HashSet hashSet) {
-        hashSet.add(Integer.valueOf(xtb.U7));
-        hashSet.add(Integer.valueOf(xtb.T7));
-        hashSet.add(Integer.valueOf(xtb.S7));
-        hashSet.add(Integer.valueOf(xtb.R7));
-        hashSet.add(Integer.valueOf(xtb.Q7));
-        hashSet.add(Integer.valueOf(xtb.P7));
-        hashSet.add(Integer.valueOf(xtb.O7));
-        hashSet.add(Integer.valueOf(xtb.J7));
-        hashSet.add(Integer.valueOf(xtb.q5));
-        hashSet.add(Integer.valueOf(xtb.d7));
-        hashSet.add(Integer.valueOf(xtb.i6));
+        hashSet.add(Integer.valueOf(wtb.U7));
+        hashSet.add(Integer.valueOf(wtb.T7));
+        hashSet.add(Integer.valueOf(wtb.S7));
+        hashSet.add(Integer.valueOf(wtb.R7));
+        hashSet.add(Integer.valueOf(wtb.Q7));
+        hashSet.add(Integer.valueOf(wtb.P7));
+        hashSet.add(Integer.valueOf(wtb.O7));
+        hashSet.add(Integer.valueOf(wtb.J7));
+        hashSet.add(Integer.valueOf(wtb.q5));
+        hashSet.add(Integer.valueOf(wtb.d7));
+        hashSet.add(Integer.valueOf(wtb.i6));
     }
 
     public final void d0() {
@@ -164,11 +164,11 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
             return ConnectionsManager.DEFAULT_DATACENTER_ID;
         }
         View childAt = ruVar.getChildAt(0);
-        wb9 wb9Var = (wb9) ruVar.H(childAt);
+        vb9 vb9Var = (vb9) ruVar.H(childAt);
         int top = (childAt.getTop() - this.d.T.c) - ol.M(8.0f);
-        int i = (top <= 0 || wb9Var == null || wb9Var.b() != 0) ? 0 : top;
+        int i = (top <= 0 || vb9Var == null || vb9Var.b() != 0) ? 0 : top;
         cn0 cn0Var = this.J;
-        if (top < 0 || wb9Var == null || wb9Var.b() != 0) {
+        if (top < 0 || vb9Var == null || vb9Var.b() != 0) {
             cn0Var.a(true, true);
             top = i;
         } else {
@@ -194,12 +194,12 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
     }
 
     @Override // k22
-    public ArrayList<xub> getThemeDescriptions() {
-        ArrayList<xub> arrayList = new ArrayList<>();
-        arrayList.add(new xub(this.Q, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.c7));
-        arrayList.add(new xub(this.Q, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (wub) null, xtb.h6));
-        int i = xtb.q5;
-        arrayList.add(new xub(this.L, 0, new Class[]{s82.class}, new String[]{"nameTextView"}, (Drawable[]) null, (wub) null, i));
+    public ArrayList<wub> getThemeDescriptions() {
+        ArrayList<wub> arrayList = new ArrayList<>();
+        arrayList.add(new wub(this.Q, 4, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.c7));
+        arrayList.add(new wub(this.Q, 2048, (Class[]) null, (Paint) null, (Drawable[]) null, (vub) null, wtb.h6));
+        int i = wtb.q5;
+        arrayList.add(new wub(this.L, 0, new Class[]{s82.class}, new String[]{"nameTextView"}, (Drawable[]) null, (vub) null, i));
         return arrayList;
     }
 
@@ -229,11 +229,11 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
     public void setupBlurredSearchField(im0 im0Var) {
         o22 o22Var = this.R;
         if (o22Var != null) {
-            o22Var.setupBlurredBackground(im0Var.c(o22Var, i0e.a(this.c), false));
+            o22Var.setupBlurredBackground(im0Var.c(o22Var, h0e.a(this.c), false));
         }
     }
 
-    @Override // ptb
+    @Override // otb
     public final void updateColors() {
     }
 
@@ -241,11 +241,11 @@ public final class t82 extends k22 implements ptb, as7, ta4 {
     public final void v() {
     }
 
-    @Override // ta4
+    @Override // sa4
     public final void G(float f, int i) {
     }
 
-    @Override // as7
+    @Override // zr7
     public final void didReceivedNotification(int i, int i2, Object... objArr) {
     }
 }

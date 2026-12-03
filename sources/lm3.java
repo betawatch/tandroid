@@ -5,9 +5,9 @@ import java.util.ArrayList;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public abstract class lm3 extends lfc {
+public abstract class lm3 extends kfc {
     public final int Q;
     public final int R;
     public final ArrayList S;
@@ -25,16 +25,16 @@ public abstract class lm3 extends lfc {
     public String e0;
     public final bf3 f0;
 
-    public lm3(mc9 mc9Var, Activity activity, int i, int i2) {
-        super(mc9Var, activity, i, 0, false, null, null);
+    public lm3(lc9 lc9Var, Activity activity, int i, int i2) {
+        super(lc9Var, activity, i, 0, false, null, null);
         this.S = new ArrayList();
         this.T = new ArrayList();
         this.U = new ArrayList();
         this.V = new ArrayList();
         this.Y = new ArrayList();
-        u2a u2aVar = (u2a) this;
-        this.f0 = new bf3(u2aVar, (byte) 12);
-        this.w = new ba2(u2aVar, (byte) 20);
+        t2a t2aVar = (t2a) this;
+        this.f0 = new bf3(t2aVar, (byte) 12);
+        this.w = new ba2(t2aVar, (byte) 20);
         this.Q = i;
         this.R = i2;
         O(false);
@@ -65,13 +65,13 @@ public abstract class lm3 extends lfc {
         if (z) {
             ArrayList arrayList = this.S;
             if (!arrayList.isEmpty()) {
-                t87 t87Var = (t87) z00.g(1, arrayList);
+                s87 s87Var = (s87) z00.g(1, arrayList);
                 tL_messages_searchGlobal.offset_rate = this.c0;
-                tL_messages_searchGlobal.offset_id = t87Var.e1();
-                if (t87Var.k.peer_id == null) {
+                tL_messages_searchGlobal.offset_id = s87Var.e1();
+                if (s87Var.k.peer_id == null) {
                     tL_messages_searchGlobal.offset_peer = new TLRPC.TL_inputPeerEmpty();
                 } else {
-                    tL_messages_searchGlobal.offset_peer = zg7.s1(i3).m1(t87Var.k.peer_id);
+                    tL_messages_searchGlobal.offset_peer = yg7.s1(i3).m1(s87Var.k.peer_id);
                 }
                 ol.e3(new qt1(this, i, tL_messages_searchGlobal, z, (byte) 4), !z ? 800L : 0L);
                 if (z) {
@@ -97,13 +97,13 @@ public abstract class lm3 extends lfc {
     public final void X() {
         ArrayList arrayList = new ArrayList();
         int i = this.Q;
-        ArrayList arrayList2 = zg7.s1(i).y;
+        ArrayList arrayList2 = yg7.s1(i).y;
         int size = arrayList2.size();
         int i2 = 0;
         while (i2 < size) {
             Object obj = arrayList2.get(i2);
             i2++;
-            TLRPC.Chat M0 = zg7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
+            TLRPC.Chat M0 = yg7.s1(i).M0(Long.valueOf(-((TLRPC.Dialog) obj).id));
             if (M0 != null && ne2.V(M0) && ne2.t0(M0) && !ne2.r0(M0)) {
                 arrayList.add(M0);
                 if (arrayList.size() >= 100) {

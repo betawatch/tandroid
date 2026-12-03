@@ -2,18 +2,18 @@
 
 import java.nio.ByteBuffer;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes.dex */
 public final class cb1 extends sh0 {
     public final rb3 K;
-    public final d38 L;
+    public final c38 L;
     public p84 M;
     public long N;
 
     public cb1() {
         super(6);
         this.K = new rb3(1, 0);
-        this.L = new d38();
+        this.L = new c38();
     }
 
     @Override // sh0
@@ -22,9 +22,9 @@ public final class cb1 extends sh0 {
         while (!m() && this.N < 100000 + j) {
             rb3 rb3Var = this.K;
             rb3Var.clear();
-            em4 em4Var = this.c;
-            em4Var.i();
-            if (A(em4Var, rb3Var, 0) != -4 || rb3Var.isEndOfStream()) {
+            dm4 dm4Var = this.c;
+            dm4Var.i();
+            if (A(dm4Var, rb3Var, 0) != -4 || rb3Var.isEndOfStream()) {
                 return;
             }
             long j3 = rb3Var.e;
@@ -33,18 +33,18 @@ public final class cb1 extends sh0 {
             if (this.M != null && !z) {
                 rb3Var.e();
                 ByteBuffer byteBuffer = rb3Var.c;
-                String str = hic.a;
+                String str = gic.a;
                 if (byteBuffer.remaining() != 16) {
                     fArr = null;
                 } else {
                     byte[] array = byteBuffer.array();
                     int limit = byteBuffer.limit();
-                    d38 d38Var = this.L;
-                    d38Var.L(limit, array);
-                    d38Var.N(byteBuffer.arrayOffset() + 4);
+                    c38 c38Var = this.L;
+                    c38Var.L(limit, array);
+                    c38Var.N(byteBuffer.arrayOffset() + 4);
                     float[] fArr2 = new float[3];
                     for (int i = 0; i < 3; i++) {
-                        fArr2[i] = Float.intBitsToFloat(d38Var.o());
+                        fArr2[i] = Float.intBitsToFloat(c38Var.o());
                     }
                     fArr = fArr2;
                 }
@@ -55,7 +55,7 @@ public final class cb1 extends sh0 {
         }
     }
 
-    @Override // sh0, rl8
+    @Override // sh0, ql8
     public final void d(int i, Object obj) {
         if (i == 8) {
             this.M = (p84) obj;

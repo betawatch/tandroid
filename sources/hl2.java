@@ -7,7 +7,7 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
 public abstract class hl2 extends Drawable {
     public final Paint a;
@@ -22,7 +22,7 @@ public abstract class hl2 extends Drawable {
         Paint paint = new Paint(1);
         this.a = paint;
         this.c = new RectF();
-        this.g = es7.d4;
+        this.g = ds7.d4;
         paint.setColor(-1);
         paint.setStrokeWidth(ol.M(f));
         paint.setStrokeCap(Paint.Cap.ROUND);
@@ -31,7 +31,7 @@ public abstract class hl2 extends Drawable {
     }
 
     public int a() {
-        return xtb.w0(null, xtb.fg, false);
+        return wtb.w0(null, wtb.fg, false);
     }
 
     /* JADX WARN: Removed duplicated region for block: B:32:0x0149  */
@@ -59,7 +59,7 @@ public abstract class hl2 extends Drawable {
         Paint paint2 = this.a;
         if (a != 0) {
             this.g = Color.alpha(a);
-            paint2.setColor(lo2.o(a, es7.d4));
+            paint2.setColor(lo2.o(a, ds7.d4));
         }
         long j = this.b;
         if (j != 0) {
@@ -88,7 +88,7 @@ public abstract class hl2 extends Drawable {
         float f7 = this.d;
         if (f7 < 0.0f || f7 >= 90.0f) {
             if (f7 >= 90.0f && f7 < 180.0f) {
-                f4 = jg4.x(f7, 90.0f, 90.0f, 1.0f);
+                f4 = ig4.x(f7, 90.0f, 90.0f, 1.0f);
                 f2 = 0.0f;
                 f = 0.0f;
                 f3 = 1.0f;
@@ -96,7 +96,7 @@ public abstract class hl2 extends Drawable {
                 if (f7 >= 270.0f && f7 < 360.0f) {
                     x = (f7 - 270.0f) / 90.0f;
                 } else if (f7 >= 360.0f && f7 < 450.0f) {
-                    x = jg4.x(f7, 360.0f, 90.0f, 1.0f);
+                    x = ig4.x(f7, 360.0f, 90.0f, 1.0f);
                 } else if (f7 >= 450.0f && f7 < 540.0f) {
                     f2 = (f7 - 450.0f) / 90.0f;
                     f4 = 0.0f;
@@ -121,7 +121,7 @@ public abstract class hl2 extends Drawable {
                 f2 = 0.0f;
                 f4 = f2;
             } else {
-                f3 = jg4.x(f7, 180.0f, 90.0f, 1.0f);
+                f3 = ig4.x(f7, 180.0f, 90.0f, 1.0f);
                 f2 = 0.0f;
                 f4 = 0.0f;
                 f = 0.0f;

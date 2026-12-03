@@ -1,37 +1,30 @@
 // default package
 
-import android.content.Context;
-import android.graphics.PorterDuff;
-import android.view.View;
-import org.telegram.tgnet.TLObject;
-
-/* compiled from: r8-map-id-ba393c585da00baac83b6d7f9ee8e5d62b3d2bde997b6b230f12026b1b5a583e */
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* compiled from: r8-map-id-7bfe5b19638e8f1970d503d8f2e7d2c0354244465e818af8d3e4f652bc60daf6 */
 /* loaded from: classes2.dex */
-public final class ni9 extends a8 {
-    public final int W;
-    public long a0;
-    public li9 b0;
+public final class ni9 {
+    public static final ni9 a;
+    public static final ni9 b;
+    public static final ni9 c;
+    public static final /* synthetic */ ni9[] d;
 
-    public ni9(int i, stb stbVar, Context context) {
-        super(0, stbVar, context, false, false);
-        this.W = i;
-        setPadding(ol.M(18.0f), 0, ol.M(18.0f), 0);
-        int i2 = xtb.E8;
-        int i3 = xtb.F8;
-        c(i2, i3);
-        g(xtb.v0(i3, stbVar), PorterDuff.Mode.SRC_IN);
-        this.c.setTranslationX(ol.M(2.0f));
-        a(2);
-        setBackground(null);
-        this.c.addOnAttachStateChangeListener(new ed(this, (byte) 17));
+    static {
+        ni9 ni9Var = new ni9("BY_PRICE", 0);
+        a = ni9Var;
+        ni9 ni9Var2 = new ni9("BY_DATE", 1);
+        b = ni9Var2;
+        ni9 ni9Var3 = new ni9("BY_NUMBER", 2);
+        c = ni9Var3;
+        d = new ni9[]{ni9Var, ni9Var2, ni9Var3};
     }
 
-    @Override // a8, android.widget.FrameLayout, android.view.View
-    public final void onMeasure(int i, int i2) {
-        int size = View.MeasureSpec.getSize(i);
-        if (View.MeasureSpec.getMode(i) == Integer.MIN_VALUE) {
-            size = ol.M(250.0f);
-        }
-        super.onMeasure(View.MeasureSpec.makeMeasureSpec(size, TLObject.FLAG_30), i2);
+    public static ni9 valueOf(String str) {
+        return (ni9) Enum.valueOf(ni9.class, str);
+    }
+
+    public static ni9[] values() {
+        return (ni9[]) d.clone();
     }
 }
